@@ -18,6 +18,15 @@ import { BackIcon } from '../../components/icons';
 import { LinkButton } from '../../components/links';
 import { BoardAndTier, newChoice } from './BoardAndTier';
 import { ChoiceGroup } from './ChoiceGroup';
+import {
+  clashLine,
+  clashingChoices,
+  listNames,
+  nameOf,
+  studyClashes,
+  type SubjectView,
+} from './courseClash';
+import { useSubjectViews } from './useSubjectViews';
 import { useOnboardingApi } from './OnboardingApiContext';
 import './onboarding.css';
 
@@ -176,11 +185,16 @@ function SubjectChips({
   subjects,
   picked,
   onPick,
+  disabled = new Set<string>(),
+  describedBy,
 }: {
   label: string;
   subjects: readonly { id: string; name: string }[];
   picked?: string;
   onPick: (subjectId: string) => void;
+  /** W36: choices that clash with a study subject the child has, greyed out. */
+  disabled?: ReadonlySet<string>;
+  describedBy?: string;
 }) {
   return (
     <div role="group" aria-label={label} className="chip-row">
@@ -190,6 +204,8 @@ function SubjectChips({
           type="button"
           className="chip"
           aria-pressed={picked === s.id}
+          disabled={disabled.has(s.id)}
+          aria-describedby={disabled.has(s.id) ? describedBy : undefined}
           onClick={() => onPick(s.id)}
         >
           {s.name}
@@ -202,16 +218,27 @@ function SubjectChips({
 function AddSubject({
   child,
   taken,
+  studyTaken,
+  views,
   onAdd,
 }: {
   child: OnboardedChild;
   taken: string[];
+  /** The child's study subjects, for the Combined Science clash (W36). */
+  studyTaken: string[];
+  views: readonly SubjectView[];
   /** Resolves true once the subject is added; false when it failed (the error is shown). */
   onAdd: (choice: AddSubjectRequest) => Promise<boolean>;
 }) {
   const [kind, setKind] = useState<EnrolmentKind>('study');
   const [choice, setChoice] = useState<AddSubjectRequest>();
   const [saving, setSaving] = useState(false);
+  const clashId = useId();
+  // W36: for study only, Combined Science or the separate sciences, never both.
+  const clashing = kind === 'study' ? clashingChoices(views, studyTaken) : new Set<string>();
+  const clashCourse = views.find(
+    (v) => v.drawsOn.length > 0 && [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
+  );
   // A study subject fits the school year; an interest subject can be any subject (F36).
   const offered = useMemo(
     () =>
@@ -263,12 +290,21 @@ function AddSubject({
           })}
         </>
       ) : (
-        <SubjectChips
-          label="Add a subject"
-          subjects={offered}
-          picked={choice?.subjectId}
-          onPick={pick}
-        />
+        <>
+          <SubjectChips
+            label="Add a subject"
+            subjects={offered}
+            picked={choice?.subjectId}
+            onPick={pick}
+            disabled={clashing}
+            describedBy={clashId}
+          />
+          {clashCourse && (
+            <p id={clashId} className="secondary-text">
+              {clashLine(clashCourse)}
+            </p>
+          )}
+        </>
       )}
       {choice && picked && (
         <div className="stack">
@@ -299,6 +335,8 @@ export function SubjectsPage() {
   const [child, setChild] = useState<OnboardedChild | null>();
   const [subjects, setSubjects] = useState<ParentSubject[]>([]);
   const [error, setError] = useState<string>();
+  const views = useSubjectViews();
+  const studyIds = subjects.filter((s) => enrolmentKind(s) === 'study').map((s) => s.subjectId);
 
   const reload = useCallback(
     async () => setSubjects(await api.getChildSubjects(studentId)),
@@ -360,6 +398,18 @@ export function SubjectsPage() {
           {error}
         </p>
       )}
+      {child &&
+        studyClashes(views, studyIds).map((c) => (
+          <Card key={c.course} title="Pick one" className="subject-choice">
+            <p>
+              {child.student.nickname} has {nameOf(c.course)} and {listNames(c.subjects)} as study
+              subjects. {clashLine(views.find((v) => v.subjectId === c.course)!)}
+            </p>
+            <p className="secondary-text">
+              Remove the one {child.student.nickname} is not taking. Their progress is kept.
+            </p>
+          </Card>
+        ))}
       {child && (
         <>
           {subjects.map((s) => (
@@ -377,6 +427,8 @@ export function SubjectsPage() {
           <AddSubject
             child={child}
             taken={subjects.map((s) => s.subjectId)}
+            studyTaken={studyIds}
+            views={views}
             onAdd={(choice) => run(() => api.addChildSubject(studentId, choice))}
           />
         </>

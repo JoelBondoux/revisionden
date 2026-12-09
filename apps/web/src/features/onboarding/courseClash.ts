@@ -38,10 +38,14 @@ export function studyClashes(
     .filter((c) => c.subjects.length > 0);
 }
 
-const nameOf = (id: string) => findSubject(id)?.name ?? id;
+/** A subject's name from the catalogue, or its id when unknown. */
+export const nameOf = (id: string) => findSubject(id)?.name ?? id;
 
 const list = (names: string[]) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+/** "Biology and Chemistry" from subject ids. */
+export const listNames = (ids: readonly string[]) => list(ids.map(nameOf));
 
 /** "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick …" */
 export function clashLine(course: SubjectView): string {

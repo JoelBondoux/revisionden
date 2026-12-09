@@ -34,10 +34,15 @@ const child: OnboardedChild = {
 };
 
 /** A fake API that keeps the child's subjects in memory, like the real one. */
-function setup(initial: ParentSubject[], children: OnboardedChild[] = [child]) {
+function setup(
+  initial: ParentSubject[],
+  children: OnboardedChild[] = [child],
+  views: { subjectId: string; drawsOn: string[] }[] = [],
+) {
   let subjects = [...initial];
   const api = fakeOnboardingApi({
     getFamily: vi.fn(async () => ({ children })),
+    getSubjectViews: vi.fn(async () => views),
     getChildSubjects: vi.fn(async () => [...subjects]),
     addChildSubject: vi.fn(async (_id: string, choice: AddSubjectRequest) => {
       subjects = [
@@ -276,5 +281,69 @@ describe('SubjectsPage (parent)', () => {
   it('says so when the child is not in this family', async () => {
     setup([], []);
     expect(await screen.findByText('We could not find that child.')).toBeInTheDocument();
+  });
+
+  describe('Combined Science or the separate sciences (W36)', () => {
+    const VIEWS = [
+      {
+        subjectId: 'gcse-combined-science',
+        drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      },
+    ];
+    const LINE =
+      'Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate sciences.';
+
+    it('greys out the separate sciences when adding a study subject to a Combined pupil', async () => {
+      setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
+      await screen.findByRole('region', { name: 'Combined Science' });
+      const picker = screen.getByRole('group', { name: 'Add a subject' });
+      const physics = await within(picker).findByRole('button', { name: 'Physics' });
+      await vi.waitFor(() => expect(physics).toBeDisabled());
+      expect(physics).toHaveAccessibleDescription(LINE);
+      expect(within(picker).getByRole('button', { name: 'History' })).toBeEnabled();
+    });
+
+    it('still offers a separate science just for fun', async () => {
+      const { user } = setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
+      await screen.findByRole('region', { name: 'Combined Science' });
+      await user.click(
+        within(screen.getByRole('radiogroup', { name: 'Kind of subject to add' })).getByRole(
+          'radio',
+          { name: 'Interest' },
+        ),
+      );
+      const gcse = screen.getByRole('group', { name: 'Add a GCSE subject' });
+      expect(within(gcse).getByRole('button', { name: 'Physics' })).toBeEnabled();
+    });
+
+    it('asks the parent to pick one when a child already has both for study', async () => {
+      setup(
+        [
+          subject('gcse-combined-science', 'AQA', 'higher'),
+          subject('gcse-biology', 'AQA', 'higher'),
+        ],
+        [child],
+        VIEWS,
+      );
+      const notice = await screen.findByRole('region', { name: 'Pick one' });
+      expect(notice).toHaveTextContent(
+        'Comet_7 has Combined Science and Biology as study subjects.',
+      );
+      expect(notice).toHaveTextContent(LINE);
+      expect(notice).toHaveTextContent('Remove the one Comet_7 is not taking.');
+    });
+
+    it('does not ask when the separate science is just for fun', async () => {
+      setup(
+        [
+          subject('gcse-combined-science', 'AQA', 'higher'),
+          subject('gcse-biology', 'AQA', 'higher', true, 'interest'),
+        ],
+        [child],
+        VIEWS,
+      );
+      await screen.findByRole('region', { name: 'Biology' });
+      expect(screen.queryByRole('region', { name: 'Pick one' })).toBeNull();
+    });
   });
 });

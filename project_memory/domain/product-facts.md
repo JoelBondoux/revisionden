@@ -138,6 +138,14 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice asking them to remove the one the child is not taking.
 - Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
   rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
   in display order; it then has no topic tree of its own; one level only, same level, every
