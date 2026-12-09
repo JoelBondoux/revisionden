@@ -19,6 +19,10 @@ first line that does not follow from the line before (`null` when every step is 
   joined by `or` or commas) with exactly these values.
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
+- `{"equation": "y = 2x + 1"}` for an answer that is itself an equation, right in any form
+  (`2y = 4x + 2`): only the last line is marked, as the same relation (`app/equation.py`).
+
+Exactly one of the three is given.
 
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
@@ -98,9 +102,19 @@ equation as written: a function of the unknown makes it not a polynomial even wh
 cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
 zeros, cancelled or not. The list of what counts as restricted as written is one function,
 `restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
-out. Model-solution `steps` are not checked in complex mode yet, so the schema
-refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
-used by content validation only.
+out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+expected answer has `mode: "complex"` (a mode sent as `domain` is refused, never ignored): expression lines follow when they are the same complex
+number, equation lines in one unknown when they have the same complex roots (the same root polynomial,
+so no solver is used here either). A final root set is
+written `z = ... or z = ...`, with the same letter for every root and each root once. A whole line
+obeys the length limit of one expression before it is split into alternatives, an equation line
+with no unknown or more than one never follows, and a value that is not a number (`1/0`) is never
+a right answer. When a `form` is asked, the reply also carries
+`final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
+marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
+means both are right. The field is left out when no complex form was asked, so replies for real
+working are unchanged. The API and app side of live marking (sending `mode` and `form`) is a
+separate piece of work.
 
 ## sec, cosec and cot
 
@@ -125,6 +139,31 @@ function (`same_value` in `app/equivalence.py`) decides "the same value" for exp
 lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
 in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
 
+## Matrices (opt-in)
+
+`app/matrices.py`. The ordinary parser refuses square brackets, and that does not change. An item
+opts in with `verify.mode: "matrix"`; the check kind is `matrix_value` (numeric items and
+worked maths with `method: "expression"`).
+
+- A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
+  ordinary expressions, read by the ordinary parser.
+- A leading `+` or `-` sign is read. An entry may use every character the ordinary reader takes
+  (so `|x|` is allowed inside an entry); bars outside an entry are refused: write `det(A)`.
+- `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
+  side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
+  `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).
+- Two matrices are equal when they are the same size and every entry is equal. A 1 by 1 matrix is
+  not a number.
+- Sizes that do not fit, a singular inverse, a determinant of a non-square matrix, and anything
+  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20. The work is bounded by the value, however it is written: a
+  product or power whose entries would be too large (a matrix of letters to a high power) is
+  refused before it is worked out, and a determinant or inverse of a matrix with letters is at
+  most 4 by 4. With letters, an inverse is refused when the determinant is proved to be 0; the
+  letters otherwise stand for values where it is not 0, which the question must state.
+- Lines of working and a typed final answer are checked with `mode: "matrix"` on the expected
+  answer (`check_working`, `POST /check-working`): each line must have the same value as the one
+  before. A matrix answer has no `form` and no `solutions`.
+
 ## Content checks
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
@@ -132,10 +171,15 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 
 A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
 `integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`differential_equation`,
 `compose`, `inverse` and `partial_fractions`. The engine works the
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
 
 ## Question templates
 

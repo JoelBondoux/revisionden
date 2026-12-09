@@ -83,6 +83,63 @@ const UNITS = {
   '%': [0.01, NONE, false],
   '\u00b0': [Math.PI / 180, NONE, false],
 };
+// Units written out in words, as the app spells them (packages/core unitSpellings; S4 for the
+// lead, 2026-12-08). Each word stands for exactly one unit; words never take a prefix, and any
+// word not listed is refused.
+const WORD_SYMBOLS = {
+  second: 's',
+  seconds: 's',
+  sec: 's',
+  secs: 's',
+  minute: 'min',
+  minutes: 'min',
+  mins: 'min',
+  hour: 'h',
+  hours: 'h',
+  hr: 'h',
+  hrs: 'h',
+  metre: 'm',
+  metres: 'm',
+  meter: 'm',
+  meters: 'm',
+  millimetre: 'mm',
+  millimetres: 'mm',
+  millimeter: 'mm',
+  millimeters: 'mm',
+  centimetre: 'cm',
+  centimetres: 'cm',
+  centimeter: 'cm',
+  centimeters: 'cm',
+  kilometre: 'km',
+  kilometres: 'km',
+  kilometer: 'km',
+  kilometers: 'km',
+  gram: 'g',
+  grams: 'g',
+  milligram: 'mg',
+  milligrams: 'mg',
+  kilogram: 'kg',
+  kilograms: 'kg',
+  tonne: 't',
+  tonnes: 't',
+  litre: 'l',
+  litres: 'l',
+  liter: 'l',
+  liters: 'l',
+  millilitre: 'ml',
+  millilitres: 'ml',
+  milliliter: 'ml',
+  milliliters: 'ml',
+  degree: '\u00b0',
+  degrees: '\u00b0',
+  percent: '%',
+  pound: '£',
+  pounds: '£',
+  penny: 'p',
+  pence: 'p',
+};
+const DAY = [86400, D(0, 0, 1), false];
+
 const PREFIXES = {
   G: 1e9,
   M: 1e6,
@@ -106,6 +163,9 @@ const SUPERSCRIPTS = {
 
 function lookup(symbol) {
   if (UNITS[symbol]) return UNITS[symbol];
+  const word = symbol.toLowerCase();
+  if (word === 'day' || word === 'days') return DAY;
+  if (Object.hasOwn(WORD_SYMBOLS, word)) return lookup(WORD_SYMBOLS[word]);
   const prefix = PREFIXES[symbol[0]];
   const base = UNITS[symbol.slice(1)];
   if (prefix && base?.[2]) return [prefix * base[0], base[1], false, base[3]];
@@ -128,6 +188,7 @@ function parseFactor(token, sign, original) {
 export function parseUnit(text) {
   const original = text;
   const plain = text
+    .replace(/\s+per\s+/gi, '/')
     .replace(/[\u2070\u00b9\u00b2\u00b3\u2074\u207b]/g, (c) => `^${SUPERSCRIPTS[c]}`)
     .replace(/\^\^/g, '^')
     .replace(/\^-\^/g, '^-')
