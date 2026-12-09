@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   budgetedRun,
   checkFactRow,
+  factHash,
   costOf,
   estimateRowCost,
   factRowPrompt,
@@ -18,15 +19,19 @@ const ROW = {
   statement: 'Xylem carries water and mineral ions from the roots to the stem and leaves.',
   tier: 'foundation',
   source_route: 'curriculum',
-  status: 'draft',
   citations: [
     {
       role: 'scope',
       quote: 'explain how water and mineral ions are taken up by plants',
     },
   ],
-  checks: [{ name: 'human-approval', result: 'pass', tool: 'human:owner' }],
+  verification: {
+    status: 'draft',
+    version: 1,
+    checks: [{ name: 'human-approval', result: 'pass', tool: 'human:owner' }],
+  },
 };
+const SCOPE = ROW.citations[0].quote;
 const NOW = () => new Date('2026-12-08T17:00:00Z');
 const PRICES = {
   'openai:m-o': { input_per_million: 1, output_per_million: 4 },
@@ -69,6 +74,11 @@ test('a row passes when both providers say correct and in scope, and records one
     ],
   );
   assert.match(r.checks[0].notes, /openai-resp/);
+  // Each check says which statement and which DfE line it was run on (content validator rule).
+  for (const c of r.checks) {
+    assert.equal(c.statement_sha256, factHash(ROW.statement));
+    assert.equal(c.scope_quote_sha256, factHash(SCOPE));
+  }
   assert.equal(a.calls.length, 1);
   assert.equal(b.calls.length, 1);
 });
@@ -112,24 +122,36 @@ test('it refuses a row with no scope quote', async () => {
 });
 
 test('only draft curriculum rows with a scope quote and no model checks yet are picked', () => {
-  const done = {
-    ...ROW,
-    id: 'done',
-    checks: [
-      { name: 'model-fact-check:openai', result: 'pass' },
-      { name: 'model-fact-check:gemini', result: 'pass' },
-    ],
-  };
+  const on = { statement_sha256: factHash(ROW.statement), scope_quote_sha256: factHash(SCOPE) };
+  const withChecks = (id, extra = {}, row = ROW) => ({
+    ...row,
+    id,
+    verification: {
+      ...ROW.verification,
+      checks: [
+        { name: 'model-fact-check:openai', result: 'pass', ...on, ...extra },
+        { name: 'model-fact-check:gemini', result: 'pass', ...on, ...extra },
+      ],
+    },
+  });
   const rows = [
     ROW,
     { ...ROW, id: 'official', source_route: 'official' },
-    { ...ROW, id: 'verified', status: 'verified' },
+    { ...ROW, id: 'verified', verification: { ...ROW.verification, status: 'verified' } },
     { ...ROW, id: 'no-quote', citations: [] },
-    done,
+    { ...ROW, id: 'held', held: true },
+    withChecks('done'),
   ];
   assert.deepEqual(
     rowsToCheck(rows, ['openai', 'gemini']).map((r) => r.id),
     [ROW.id],
+  );
+  // A reworded or re-cited row is checked again from the start: its earlier checks do not count.
+  const reworded = withChecks('reworded', {}, { ...ROW, statement: 'Xylem carries water.' });
+  const recited = withChecks('recited', { scope_quote_sha256: factHash('another DfE line') });
+  assert.deepEqual(
+    rowsToCheck([withChecks('done'), reworded, recited], ['openai', 'gemini']).map((r) => r.id),
+    ['reworded', 'recited'],
   );
 });
 

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useApi } from '../api/ApiContext';
 import { LoadingOrError } from '../api/LoadingOrError';
-import type { MapSubject } from '@revisionden/core';
+import { findSubject, type MapSubject } from '@revisionden/core';
 import { useApiResource } from '../api/useApiResource';
 import { FlameIcon } from '../components/icons';
 import { Pill } from '../components/Pill';
@@ -107,6 +107,13 @@ function SubjectPicker({
       {/* W20: the visible words are the name (WCAG 2.5.3), so speech users can say them. */}
       <PipFigure outfit={outfitFor(s.subjectId)} look={look} />
       <span>{s.subject}</span>
+      {/* W36: a science reached through Combined Science says so (F40's `course`). */}
+      {s.course && (
+        <>
+          {' '}
+          <small>{findSubject(s.course)?.name ?? s.course}</small>
+        </>
+      )}
       {interest.has(s.subjectId) && (
         <>
           {' '}

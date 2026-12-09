@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courseRoutes, itemShownInCourse, type SubjectViews } from './course-view';
+import { courseClashes, courseRoutes, itemShownInCourse, type SubjectViews } from './course-view';
 
 /**
  * F39 (Combined Science, design docs/design/combined-science.md; owner "offer combined and
@@ -77,5 +77,30 @@ describe('which items a course shows', () => {
     expect(itemShownInCourse(plain, none)).toBe(true);
     expect(itemShownInCourse(separateOnly, none)).toBe(true);
     expect(itemShownInCourse(combinedOnly, none)).toBe(false);
+  });
+});
+
+describe('courseClashes (lead ruling: Combined or separate sciences, never both as study)', () => {
+  const views: SubjectViews = new Map([
+    ['gcse-combined-science', ['gcse-biology', 'gcse-chemistry', 'gcse-physics']],
+  ]);
+
+  it('a separate science clashes with a Combined subject that draws on it', () => {
+    expect(courseClashes('gcse-physics', ['gcse-maths', 'gcse-combined-science'], views)).toEqual([
+      'gcse-combined-science',
+    ]);
+  });
+
+  it('a Combined subject clashes with each separate science it draws on, in the order given', () => {
+    expect(
+      courseClashes('gcse-combined-science', ['gcse-physics', 'gcse-maths', 'gcse-biology'], views),
+    ).toEqual(['gcse-physics', 'gcse-biology']);
+  });
+
+  it('unrelated subjects, and the subject itself, never clash', () => {
+    expect(courseClashes('gcse-maths', ['gcse-physics', 'gcse-combined-science'], views)).toEqual(
+      [],
+    );
+    expect(courseClashes('gcse-physics', ['gcse-physics', 'gcse-biology'], views)).toEqual([]);
   });
 });

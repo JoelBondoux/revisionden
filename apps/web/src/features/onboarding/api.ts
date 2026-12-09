@@ -1,4 +1,5 @@
 import { failureRef, reportClientError } from '../../api/client';
+import type { SubjectView } from './courseClash';
 import { z, type ZodType } from 'zod';
 import {
   AvatarCodeSchema,
@@ -33,6 +34,11 @@ import {
 } from '@revisionden/core';
 
 /** A failed onboarding request, with the server's own message when it sent one. */
+/** GET /v1/subjects (W36, F's #721): every onboarding subject, `drawsOn` [] when ordinary. */
+const SubjectViewsSchema = z.object({
+  subjects: z.array(z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) })),
+});
+
 export class OnboardingApiError extends Error {
   constructor(
     readonly code: string,
@@ -104,6 +110,11 @@ export interface OnboardingApi {
     change: ParentUpdateSubjectRequest,
   ): Promise<Enrolment>;
   /** Student device: their own subjects and how many are left to check. */
+  /**
+   * Which subjects a course draws on (W36, GET /v1/subjects from subject_views): Combined Science
+   * covers Biology, Chemistry and Physics, so the pickers never offer both.
+   */
+  getSubjectViews(): Promise<SubjectView[]>;
   /** Parent: a child's subjects, each saying whether questions are ready yet (E5). */
   getChildSubjects(studentId: string): Promise<ParentSubject[]>;
   /** Parent: add a subject from the catalogue (same choices as onboarding). */
@@ -254,6 +265,7 @@ export function createOnboardingApi({
         'DELETE',
       );
     },
+    getSubjectViews: async () => (await request('v1/subjects', SubjectViewsSchema)).subjects,
     getMySubjects: () => request('v1/student/subjects', StudentSubjectsSchema),
     addMySubject: (choice) => request('v1/student/subjects', EnrolmentSchema, choice),
     removeMySubject: async (subjectId) => {
