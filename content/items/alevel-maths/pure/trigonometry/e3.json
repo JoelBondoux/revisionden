@@ -1,0 +1,783 @@
+[
+  {
+    "id": "alevel-maths-e3-0101",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
+    "expected_seconds": 60,
+    "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = sin 4x.",
+    "answer": {
+      "value": "90"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "sin(4x)",
+      "unit": "degrees",
+      "find": "period"
+    },
+    "marks": 1,
+    "hint": "sin x and cos x repeat every 360°, and tan x every 180°. Multiplying x by a number divides the period by that number.",
+    "explanation": "sin x has period 360°. For sin 4x the period is 360° ÷ 4 = 90°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.",
+        "ask": "What are the periods of the graphs of sin x, cos x and tan x in degrees, and what happens to the period when x is replaced by kx?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "sin(2x)",
+          "unit": "degrees",
+          "find": "period",
+          "answer": "180"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:08Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:08Z",
+          "notes": "model answered \"90 degrees\"; expected \"90\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:11Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFlyNBDnenpEnRpjFKyjbnWulin): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.) | run 2 (chatcmpl-EsiFmBTyVWUUK7JdcEinmTzOwsr1L): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0102",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
+    "expected_seconds": 70,
+    "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = 3cos(x/2).",
+    "answer": {
+      "value": "720"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "3cos(x/2)",
+      "unit": "degrees",
+      "find": "period"
+    },
+    "marks": 1,
+    "hint": "sin x and cos x repeat every 360°, and tan x every 180°. Multiplying x by a number divides the period by that number.",
+    "explanation": "cos x has period 360°. Here x is multiplied by 1/2, so the period is 360° ÷ (1/2) = 720°. The 3 stretches the graph up and down and does not change the period.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.",
+        "ask": "What are the periods of the graphs of sin x, cos x and tan x in degrees, and what happens to the period when x is replaced by kx?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "sin(2x)",
+          "unit": "degrees",
+          "find": "period",
+          "answer": "180"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:09Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:13Z",
+          "notes": "model answered \"720 degrees\"; expected \"720\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:15Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFphFsTc1KmY8u2gflArptjrY0W): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.) | run 2 (chatcmpl-EsiFqkU2x2jNXbmJTTiwGtvEq6GMI): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0103",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
+    "expected_seconds": 60,
+    "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = tan 3x.",
+    "answer": {
+      "value": "60"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "tan(3x)",
+      "unit": "degrees",
+      "find": "period"
+    },
+    "marks": 1,
+    "hint": "sin x and cos x repeat every 360°, and tan x every 180°. Multiplying x by a number divides the period by that number.",
+    "explanation": "tan x has period 180°. For tan 3x the period is 180° ÷ 3 = 60°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.",
+        "ask": "What are the periods of the graphs of sin x, cos x and tan x in degrees, and what happens to the period when x is replaced by kx?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "sin(2x)",
+          "unit": "degrees",
+          "find": "period",
+          "answer": "180"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:10Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:17Z",
+          "notes": "model answered \"60 degrees\"; expected \"60\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:21Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFtSSU7rUBIIWb54UOuRJUuFJwv): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.) | run 2 (chatcmpl-EsiFvwGy4fkY7ijcvjXO19pdArPdg): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0104",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
+    "expected_seconds": 60,
+    "prompt": "x is measured in degrees. Find the greatest value of y = 5 + 2sin x.",
+    "answer": {
+      "value": "7"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "5 + 2sin(x)",
+      "unit": "degrees",
+      "find": "maximum"
+    },
+    "marks": 1,
+    "hint": "sin and cos are never more than 1 and never less than -1. Put those two values into the equation to see how high and how low y can go.",
+    "explanation": "The greatest value of sin x is 1. So the greatest value of y is 5 + 2 × 1 = 7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.",
+        "ask": "What are the greatest and least values of sin x and cos x, and so of a + b sin x when b is positive?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "1 + 2sin(x)",
+          "unit": "degrees",
+          "find": "maximum",
+          "answer": "3"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:10Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:23Z",
+          "notes": "model answered \"7\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:26Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiG0lzeEuZ0kHTuhFLoxk2Rv5m5L): no problems found; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.) | run 2 (chatcmpl-EsiG1S9phwaxqSDbU909hX1QlRYqc): no problems found; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0105",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
+    "expected_seconds": 80,
+    "prompt": "x is measured in degrees. Find the least value of y = 3 - 5cos 2x.",
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "3 - 5cos(2x)",
+      "unit": "degrees",
+      "find": "minimum"
+    },
+    "marks": 1,
+    "hint": "sin and cos are never more than 1 and never less than -1. Put those two values into the equation to see how high and how low y can go.",
+    "explanation": "cos 2x is subtracted, so y is least when cos 2x is greatest, which is 1. The least value of y is 3 - 5 × 1 = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.",
+        "ask": "What are the greatest and least values of sin x and cos x, and so of a + b sin x when b is positive?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "1 + 2sin(x)",
+          "unit": "degrees",
+          "find": "maximum",
+          "answer": "3"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:11Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:28Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:30Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiG4j7EJDI70NnXif9QWvSq1b7Vs): no problems found; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.) | run 2 (chatcmpl-EsiG5lJddyA2N9wpt6E4x7u6ylfIK): no problems found; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0106",
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
+    "expected_seconds": 80,
+    "prompt": "x is measured in degrees. Find the greatest value of y = 2sin(x + 30) - 5.",
+    "answer": {
+      "value": "-3"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "2sin(x + 30) - 5",
+      "unit": "degrees",
+      "find": "maximum"
+    },
+    "marks": 1,
+    "hint": "sin and cos are never more than 1 and never less than -1. Put those two values into the equation to see how high and how low y can go.",
+    "explanation": "The greatest value of sin(x + 30) is 1; the shift of 30° moves the graph sideways and does not change its height. So the greatest value of y is 2 × 1 - 5 = -3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.",
+        "ask": "What are the greatest and least values of sin x and cos x, and so of a + b sin x when b is positive?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "1 + 2sin(x)",
+          "unit": "degrees",
+          "find": "maximum",
+          "answer": "3"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:12Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:32Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:36Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiG8OG2eF10QytLr1jkld75IkQiA): unsupported_claim (explanation): The explanation says \"the shift of 30° moves the graph sideways and does not change its height.\" This is a factual claim about the effect of a phase shift on a sine graph, but no quoted source states this claim. The declared fact only covers the range of sin x and cos x, not graph transformations.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.) | run 2 (chatcmpl-EsiGAOEif41srqD22JiOKLB71eeE4): unsupported_claim (explanation): The explanation claims that 'the shift of 30° moves the graph sideways and does not change its height.' This is a factual claim about graph transformations, but no quoted source states this, and it is not one of the declared standard facts.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0107",
+    "relies_on": ["alevel-maths-result-angles-180-minus-x", "alevel-maths-result-exact-values-60"],
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-exact-values",
+    "expected_seconds": 70,
+    "prompt": "Without a calculator, find the exact value of cos(2π/3).",
+    "answer": {
+      "value": "-1/2"
+    },
+    "verify": {
+      "expression": "cos(2pi/3)"
+    },
+    "marks": 1,
+    "hint": "Use the exact values for π/6, π/4 and π/3, then decide the sign from the quadrant the angle is in.",
+    "explanation": "2π/3 is in the second quadrant, where cosine is negative, and it is π/3 short of π. So cos(2π/3) = -cos(π/3) = -1/2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos(π/3) = 1/2.",
+        "ask": "What is the exact value of cos(π/3)?",
+        "engine": {
+          "kind": "expression",
+          "expression": "cos(pi/3)",
+          "answer": "1/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Know and use exact values of sin and cos for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:12Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:38Z",
+          "notes": "model answered \"-1/2\"; expected \"-1/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:44Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGEZdAqJIlhkuHkRVfLPtYRRJcJ): unsupported_claim (hint): The hint says to 'decide the sign from the quadrant the angle is in.' This introduces the factual claim that the sign of cosine can be determined from the quadrant, but no quoted source states this.; unsupported_claim (explanation): The explanation states that 2π/3 is in the second quadrant. No quoted source states this claim.; unsupported_claim (explanation): The explanation states that in the second quadrant, cosine is negative. No quoted source states this claim.; unsupported_claim (explanation): The explanation states that 2π/3 is π/3 short of π. No quoted source states this claim.; unsupported_claim (explanation): The step 'cos(2π/3) = -cos(π/3)' uses a trigonometric relationship not stated in the quoted sources or declared facts.; relied on declared fact 1 (cos(π/3) = 1/2.) | run 2 (chatcmpl-EsiGIsx2EgH22nouEwPpmDz5iOqno): unsupported_claim (hint): The hint says to \"decide the sign from the quadrant the angle is in\", which introduces the factual claim that the sign of cosine can be determined from the quadrant. No quoted source states this claim.; unsupported_claim (explanation): The explanation states that 2π/3 is in the second quadrant. No quoted source states this claim.; unsupported_claim (explanation): The explanation states that cosine is negative in the second quadrant. No quoted source states this claim.; unsupported_claim (explanation): The explanation states that 2π/3 is π/3 short of π. No quoted source states this claim.; unsupported_claim (explanation): The step cos(2π/3) = -cos(π/3) is used without any quoted source supporting this identity or transformation.; relied on declared fact 1 (cos(π/3) = 1/2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0108",
+    "relies_on": ["alevel-maths-result-angles-180-minus-x", "alevel-maths-result-exact-values-45"],
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e3-lp-exact-values",
+    "expected_seconds": 70,
+    "prompt": "Without a calculator, find the exact value of tan(3π/4).",
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "tan(3pi/4)"
+    },
+    "marks": 1,
+    "hint": "Use the exact values for π/6, π/4 and π/3, then decide the sign from the quadrant the angle is in.",
+    "explanation": "3π/4 is in the second quadrant, where tangent is negative, and it is π/4 short of π. So tan(3π/4) = -tan(π/4) = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "tan(π/4) = 1.",
+        "ask": "What is the exact value of tan(π/4)?",
+        "engine": {
+          "kind": "expression",
+          "expression": "tan(pi/4)",
+          "answer": "1"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Know and use exact values of sin and cos for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:13Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:47Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:55Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGNpsCxqfUhRArhd990pYJ5uUb3): unsupported_claim (explanation): The claim \"3π/4 is in the second quadrant\" is a factual claim used in the explanation, but no quoted source or declared fact states it.; unsupported_claim (explanation): The claim \"in the second quadrant, where tangent is negative\" is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that 3π/4 \"is π/4 short of π\" is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The step \"tan(3π/4) = -tan(π/4)\" uses a trigonometric symmetry/sign fact that is not backed by any quoted source or declared fact.; unsupported_claim (hint): The hint's instruction to \"decide the sign from the quadrant the angle is in\" introduces the factual claim that the sign can be determined from the quadrant, but no quoted source or declared fact states this.; relied on declared fact 1 (tan(π/4) = 1.) | run 2 (chatcmpl-EsiGRTu7xJP6Fu30xiC2DVsuBrSOa): unsupported_claim (hint): The hint says to use exact values for π/6, π/4 and π/3. Only exact values of sin and cos are quoted from the official source; no quoted source here supports exact values involving tangent or the use of π/6 and π/3 for this question.; unsupported_claim (hint): The hint says to decide the sign from the quadrant the angle is in. No quoted source here states quadrant sign rules for tangent.; unsupported_claim (explanation): The explanation states that 3π/4 is in the second quadrant. No quoted source here supports this factual claim.; unsupported_claim (explanation): The explanation states that tangent is negative in the second quadrant. No quoted source here supports this quadrant sign rule.; unsupported_claim (explanation): The explanation states that 3π/4 is π/4 short of π. No quoted source here supports this factual claim.; not counted: computation (explanation) backed by declared_fact 1: The step tan(3π/4) = -tan(π/4) and then = -1 is mathematically correct, using tan(π/4)=1 and the sign change described.; relied on declared fact 1 (tan(π/4) = 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e3-0109",
+    "relies_on": ["alevel-maths-result-exact-values-60", "alevel-maths-result-exact-values-30"],
+    "topic": "alevel-maths-e3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e3-lp-exact-values",
+    "expected_seconds": 90,
+    "prompt": "Without a calculator, find the exact value of sin(π/3)cos(π/6). Give your answer as a fraction.",
+    "answer": {
+      "value": "3/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sin(pi/3)cos(pi/6)"
+    },
+    "marks": 1,
+    "hint": "Write down the exact values of sin(π/3) and cos(π/6), then multiply them.",
+    "explanation": "sin(π/3) = √3/2 and cos(π/6) = √3/2. Their product is (√3 × √3)/(2 × 2) = 3/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin(π/3) = √3/2 and cos(π/6) = √3/2.",
+        "ask": "What are the exact values of sin(π/3) and cos(π/6)?",
+        "engine": {
+          "kind": "expression",
+          "expression": "sin(pi/3) + cos(pi/6)",
+          "answer": "sqrt(3)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+        "quote": "Know and use exact values of sin and cos for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:14Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:57Z",
+          "notes": "model answered \"3/4\"; expected \"3/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:45:01Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiITZzFMeMQqQcAz2AHwrMyeyu9T): no problems found; relied on declared fact 1 (sin(π/3) = √3/2 and cos(π/6) = √3/2.) | run 2 (chatcmpl-EsiIU0bYKqgo92FQt1UEI0ARVCNyc): unsupported_claim (question): The prompt asks for the exact value of sin(π/3)cos(π/6), which relies on the exact values at π/3 and π/6, but the quoted source only says \"Know and use exact values of sin and cos for\" and does not include the specific angles in the quoted text.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states sin(π/3) = √3/2 and cos(π/6) = √3/2. Although this matches a declared fact, there is no quoted source stating these exact values, and every factual claim in the explanation needs a quoted source or declared fact; here the claim is backed by the declared fact, not a quoted source.; not counted: computation (explanation): The multiplication step gives (√3 × √3)/(2 × 2) = 3/4, which is correct.; relied on declared fact 1 (sin(π/3) = √3/2 and cos(π/6) = √3/2.)"
+        }
+      ]
+    }
+  }
+]

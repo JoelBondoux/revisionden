@@ -1,0 +1,313 @@
+[
+  {
+    "id": "alevel-maths-e8-0101",
+    "relies_on": [
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-sin-double-angle"
+    ],
+    "topic": "alevel-maths-e8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e8-lp-proving-an-identity",
+    "expected_seconds": 130,
+    "prompt": "A proof starts from (sin x + cos x)^2 and uses sin^2 x + cos^2 x = 1 and a double angle formula. Which expression does it show (sin x + cos x)^2 is equal to for every x?",
+    "options": ["1 + cos 2x", "1 + sin 2x", "1", "sin 2x"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
+    "explanation": "(sin x + cos x)^2 = sin^2 x + 2sin x cos x + cos^2 x. sin^2 x + cos^2 x = 1 and 2sin x cos x = sin 2x, so this is 1 + sin 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E8",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
+      },
+      {
+        "statement": "sin 2x = 2 sin x cos x for every x.",
+        "ask": "What is the double angle formula for sin 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(2x) = 2sin(x)cos(x)"
+        }
+      },
+      {
+        "statement": "(sin x + cos x)^2 = 1 + sin 2x for every x.",
+        "ask": "What does (sin x + cos x)^2 simplify to, using a double angle?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(sin(x) + cos(x))^2 = 1 + sin(2x)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E8 (page 9)",
+        "quote": "Construct proofs involving trigonometric functions and identities",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:40Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:07Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:15Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFkbUuxYLvMZ4o56O13gILptktL): unsupported_claim (question): The question says the proof 'uses ... a double angle formula', but the quoted source only supports constructing proofs involving trigonometric functions and identities and does not specifically state use of a double-angle formula.; outside_specification (option 0): The option '1 + cos 2x' requires knowledge of a double-angle expression involving cos 2x, which is not supported by the quoted source provided.; outside_specification (option 3): The option 'sin 2x' requires knowledge of a double-angle expression, but the quoted source provided does not specify double-angle formulae.; unsupported_claim (explanation): The expansion '(sin x + cos x)^2 = sin^2 x + 2sin x cos x + cos^2 x' is used as a factual mathematical step, but no quoted source or declared fact backs this claim.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (sin 2x = 2 sin x cos x for every x.); confidence medium | run 2 (chatcmpl-EsiFoxskzN3P0fJCefroPV1baWC3J): unsupported_claim (question): The question says the proof 'uses sin^2 x + cos^2 x = 1 and a double angle formula'. The source only supports constructing proofs with trigonometric identities in general; it does not specifically support or state use of these particular identities. This is a new factual claim not stated by a quoted source or declared fact.; unsupported_claim (hint): The hint says 'Start from the more complicated side.' This introduces a method claim about how to approach the proof, but no quoted source states this advice.; unsupported_claim (hint): The hint says 'Use an identity you know to rewrite it one step at a time until it is the other side.' This is a method claim not stated by the quoted source.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (sin 2x = 2 sin x cos x for every x.); relied on declared fact 3 ((sin x + cos x)^2 = 1 + sin 2x for every x.); confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e8-0102",
+    "relies_on": [
+      "alevel-maths-result-difference-of-two-squares",
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-cos-double-angle"
+    ],
+    "topic": "alevel-maths-e8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e8-lp-proving-an-identity",
+    "expected_seconds": 130,
+    "prompt": "A proof starts from cos^4 x - sin^4 x and factorises it as a difference of two squares. Which expression does it show cos^4 x - sin^4 x is equal to for every x?",
+    "options": ["sin 2x", "1", "cos 2x", "cos^2 2x"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
+    "explanation": "cos^4 x - sin^4 x = (cos^2 x - sin^2 x)(cos^2 x + sin^2 x). The second bracket is 1 and the first is cos 2x, so this is cos 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E8",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
+      },
+      {
+        "statement": "cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.",
+        "ask": "What are the three forms of the double angle formula for cos 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(cos(2x) - (2cos(x)^2 - 1))^2 + (cos(2x) - (1 - 2sin(x)^2))^2 + (cos(2x) - (cos(x)^2 - sin(x)^2))^2 = 0"
+        }
+      },
+      {
+        "statement": "cos^4 x - sin^4 x = cos 2x for every x.",
+        "ask": "What does cos^4 x - sin^4 x simplify to?",
+        "engine": {
+          "kind": "identity",
+          "equation": "cos(x)^4 - sin(x)^4 = cos(2x)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E8 (page 9)",
+        "quote": "Construct proofs involving trigonometric functions and identities",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:40Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:17Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:19Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFujUFGWbmQLpp1iSFJINwoHphl): no problems found; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.); relied on declared fact 3 (cos^4 x - sin^4 x = cos 2x for every x.) | run 2 (chatcmpl-EsiFvTy74T102GntA9d5juztBCiGp): no problems found; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.); relied on declared fact 3 (cos^4 x - sin^4 x = cos 2x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e8-0103",
+    "relies_on": [
+      "alevel-maths-result-tan-is-sin-over-cos",
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-sin-double-angle"
+    ],
+    "topic": "alevel-maths-e8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e8-lp-proving-an-identity",
+    "expected_seconds": 140,
+    "prompt": "A proof starts from tan x + cot x, writes both terms with sin x and cos x, and adds the fractions. Which expression does it show tan x + cot x is equal to, wherever both are defined?",
+    "options": ["2sec 2x", "cosec 2x", "1", "2cosec 2x"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
+    "explanation": "tan x + cot x = sin x/cos x + cos x/sin x = (sin^2 x + cos^2 x)/(sin x cos x) = 1/(sin x cos x). Since sin 2x = 2sin x cos x, this is 2/sin 2x = 2cosec 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E8",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
+      },
+      {
+        "statement": "sin 2x = 2 sin x cos x for every x.",
+        "ask": "What is the double angle formula for sin 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(2x) = 2sin(x)cos(x)"
+        }
+      },
+      {
+        "statement": "tan x = sin x / cos x wherever cos x is not zero.",
+        "ask": "How is tan x written in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) = sin(x)/cos(x)"
+        }
+      },
+      {
+        "statement": "tan x + cot x = 2cosec 2x wherever both sides are defined.",
+        "ask": "What does tan x + cot x simplify to, in terms of the angle 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) + cot(x) = 2cosec(2x)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E8 (page 9)",
+        "quote": "Construct proofs involving trigonometric functions and identities",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:41Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:21Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:28Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFyygTvofbTkivDqM5ESowQo2Qk): unsupported_claim (question): The question asks about writing both tan x and cot x in terms of sin x and cos x, but only tan x = sin x/cos x is declared. No quoted source or declared fact provided states cot x = cos x/sin x.; unsupported_claim (hint): The hint says to 'Use an identity you know to rewrite it one step at a time until it is the other side.' This introduces the claim that an identity-based proof method is appropriate here, but no quoted source states this method and the hint is to be judged for new factual claims.; unsupported_claim (explanation): The step cot x = cos x/sin x is used in 'tan x + cot x = sin x/cos x + cos x/sin x', but no quoted source or declared fact provided states this identity.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (sin 2x = 2 sin x cos x for every x.); relied on declared fact 3 (tan x = sin x / cos x wherever cos x is not zero.); relied on declared fact 4 (tan x + cot x = 2cosec 2x wherever both sides are defined.) | run 2 (chatcmpl-EsiG21YuLXATsMbrtCOIG2t13Yajm): unsupported_claim (question): The question asks students to rewrite both tan x and cot x in terms of sin x and cos x, but only tan x = sin x / cos x is backed by a declared fact. No quoted source or declared fact provided states the corresponding identity for cot x in this item.; unsupported_claim (explanation): The step cot x = cos x / sin x is used in 'tan x + cot x = sin x/cos x + cos x/sin x', but this claim is not stated in the quoted source or among the declared facts.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.); relied on declared fact 2 (sin 2x = 2 sin x cos x for every x.); relied on declared fact 3 (tan x = sin x / cos x wherever cos x is not zero.); relied on declared fact 4 (tan x + cot x = 2cosec 2x wherever both sides are defined.)"
+        }
+      ]
+    }
+  }
+]

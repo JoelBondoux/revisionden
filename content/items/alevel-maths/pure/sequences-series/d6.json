@@ -1,0 +1,524 @@
+[
+  {
+    "id": "alevel-maths-d6-0101",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-arithmetic-sequences",
+    "expected_seconds": 110,
+    "prompt": "In a model, a salary is £24 000 in year 1 and rises by £800 each year. Find the salary, in pounds, in year 10.",
+    "answer": {
+      "value": "31200",
+      "unit": "pounds"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "24000",
+      "difference": "800",
+      "find": "term",
+      "n": 10
+    },
+    "marks": 2,
+    "hint": "A quantity that goes up or down by the same amount each time is an arithmetic sequence. Decide what the first term and the common difference are, then use the nth term or the sum.",
+    "explanation": "The salaries form an arithmetic sequence with a = 24 000 and d = 800. In year 10 the salary is 24 000 + 9 × 800 = 24 000 + 7200 = £31 200.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:53Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:02Z",
+          "notes": "model answered \"£31,200\"; expected \"31200\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:07Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d6-0102",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-arithmetic-sequences",
+    "expected_seconds": 140,
+    "prompt": "In a model, a salary is £24 000 in year 1 and rises by £800 each year. Find the total amount earned, in pounds, over the first 10 years.",
+    "answer": {
+      "value": "276000",
+      "unit": "pounds"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "24000",
+      "difference": "800",
+      "find": "sum",
+      "n": 10
+    },
+    "marks": 3,
+    "hint": "A quantity that goes up or down by the same amount each time is an arithmetic sequence. Decide what the first term and the common difference are, then use the nth term or the sum.",
+    "explanation": "The total is the sum of the first 10 terms: 10 × (2 × 24 000 + 9 × 800)/2 = 5 × (48 000 + 7200) = 5 × 55 200 = £276 000.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:54Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:09Z",
+          "notes": "model answered \"276000 pounds\"; expected \"276000\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:10Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d6-0103",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-arithmetic-sequences",
+    "expected_seconds": 150,
+    "prompt": "A runner trains for 20 minutes on day 1 and, in a model, for 5 minutes longer on each day after that. Find the first day on which the runner trains for more than 90 minutes.",
+    "answer": {
+      "value": "16"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "20",
+      "difference": "5",
+      "find": "least_n",
+      "term_above": "90"
+    },
+    "marks": 3,
+    "hint": "A quantity that goes up or down by the same amount each time is an arithmetic sequence. Decide what the first term and the common difference are, then use the nth term or the sum.",
+    "explanation": "On day n the time is 20 + 5(n - 1) = 5n + 15 minutes. We need 5n + 15 > 90, so n > 15. The first day is day 16 (95 minutes); on day 15 the time is exactly 90 minutes, which is not more than 90.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:55Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:13Z",
+          "notes": "model answered \"16th day\"; expected \"16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:15Z",
+          "notes": "unsupported_claim (explanation): The explanation states that on day 15 the time is exactly 90 minutes and on day 16 it is 95 minutes. These are correct calculations, but they are new factual claims not covered by the declared fact or the quoted source, which only supports using sequences and series in modelling.; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d6-0104",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-geometric-sequences",
+    "expected_seconds": 140,
+    "prompt": "A car is worth £12 000 at the start of year 1. In a model, its value at the start of each year is 0.85 times its value at the start of the year before. Find the value of the car, in pounds, at the start of year 4.",
+    "answer": {
+      "value": "7369.5",
+      "unit": "pounds"
+    },
+    "verify": {
+      "method": "geometric",
+      "first": "12000",
+      "ratio": "0.85",
+      "find": "term",
+      "n": 4
+    },
+    "marks": 2,
+    "hint": "A quantity that is multiplied by the same number each time is a geometric sequence. A fall of 15% means multiplying by 0.85. Decide what the first term and the common ratio are.",
+    "explanation": "The values form a geometric sequence with a = 12 000 and r = 0.85. At the start of year 4 the value is 12 000 × 0.85^3 = 12 000 × 0.614125 = £7369.50.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of a geometric series with first term a and common ratio r (not 1) is a(1 - r^n)/(1 - r), and its nth term is ar^(n - 1).",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of a geometric series with first term a and common ratio r?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a(1 - r^4)/(1 - r))(1 - r) = (a + a r + a r^2 + a r^3)(1 - r)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method geometric); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:56Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:17Z",
+          "notes": "model answered \"£7369.50\"; expected \"7369.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:18Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of a geometric series with first term a and common ratio r (not 1) is a(1 - r^n)/(1 - r), and its nth term is ar^(n - 1).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d6-0105",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-geometric-sequences",
+    "expected_seconds": 180,
+    "prompt": "A car is worth £12 000 at the start of year 1. In a model, its value at the start of each year is 0.85 times its value at the start of the year before. Find the first year at the start of which the car is worth less than £5000.",
+    "answer": {
+      "value": "7"
+    },
+    "verify": {
+      "method": "geometric",
+      "first": "12000",
+      "ratio": "0.85",
+      "find": "least_n",
+      "term_below": "5000"
+    },
+    "marks": 3,
+    "hint": "A quantity that is multiplied by the same number each time is a geometric sequence. A fall of 15% means multiplying by 0.85. Decide what the first term and the common ratio are.",
+    "explanation": "At the start of year n the value is 12 000 × 0.85^(n - 1). The values are 12 000, 10 200, 8670, 7369.50, then about 6264, 5324 and 4526. The first value below £5000 is the 7th, so the answer is year 7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of a geometric series with first term a and common ratio r (not 1) is a(1 - r^n)/(1 - r), and its nth term is ar^(n - 1).",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of a geometric series with first term a and common ratio r?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a(1 - r^4)/(1 - r))(1 - r) = (a + a r + a r^2 + a r^3)(1 - r)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method geometric); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:57Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:21Z",
+          "notes": "model answered \"7th year\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:22Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of a geometric series with first term a and common ratio r (not 1) is a(1 - r^n)/(1 - r), and its nth term is ar^(n - 1).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d6-0106",
+    "topic": "alevel-maths-d6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-d6-lp-modelling-with-geometric-sequences",
+    "expected_seconds": 150,
+    "prompt": "A ball is dropped and bounces. In a model, the first bounce reaches a height of 6 m and each bounce reaches 0.6 times the height of the bounce before. Find the sum to infinity, in metres, of the heights of all the bounces.",
+    "answer": {
+      "value": "15",
+      "unit": "metres"
+    },
+    "verify": {
+      "method": "geometric",
+      "first": "6",
+      "ratio": "0.6",
+      "find": "sum_to_infinity"
+    },
+    "marks": 3,
+    "hint": "The bounce heights form a geometric series. Its common ratio is between -1 and 1, so it has a sum to infinity, a/(1 - r).",
+    "explanation": "The heights form a geometric series with a = 6 and r = 0.6. Since 0.6 is between -1 and 1 the series converges, and the sum to infinity is 6/(1 - 0.6) = 6/0.4 = 15 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A geometric series with first term a and common ratio r has a sum to infinity only when |r| < 1, and then the sum is a/(1 - r).",
+        "ask": "When does a geometric series have a sum to infinity, and what is that sum?",
+        "engine": {
+          "kind": "series_sum",
+          "term": "8(1/2)^r",
+          "lower": 0,
+          "upper": "infinity",
+          "answer": "8/(1 - 1/2)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+        "quote": "Use sequences and series in modelling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D6); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method geometric); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:58Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:25Z",
+          "notes": "model answered \"15 m\"; expected \"15\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:26Z",
+          "notes": "no problems found; relied on declared fact 1 (A geometric series with first term a and common ratio r has a sum to infinity only when |r| < 1, and then the sum is a/(1 - r).)"
+        }
+      ]
+    }
+  }
+]

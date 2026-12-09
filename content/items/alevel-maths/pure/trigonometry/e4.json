@@ -1,0 +1,797 @@
+[
+  {
+    "id": "alevel-maths-e4-0101",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-60"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
+    "expected_seconds": 70,
+    "prompt": "Without a calculator, find the exact value of sec(π/3).",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "sec(pi/3)"
+    },
+    "marks": 1,
+    "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
+    "explanation": "sec(π/3) = 1/cos(π/3) = 1 ÷ (1/2) = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:14Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:07Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:11Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFkzi9GSQCl5HHEEAvu1382r2F3): unsupported_claim (explanation): The step cos(π/3) = 1/2 is used in the explanation but this claim is not stated in the quoted source or declared facts.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.) | run 2 (chatcmpl-EsiFmv3SzXHKFxDKMrac4OO7UJBSt): unsupported_claim (explanation): The step \"cos(π/3) = 1/2\" is required for the explanation, but this exact trigonometric value is not stated in the quoted source or declared facts.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0102",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-exact-values-30"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
+    "expected_seconds": 80,
+    "prompt": "Without a calculator, find the exact value of cosec(7π/6).",
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "expression": "cosec(7pi/6)"
+    },
+    "marks": 1,
+    "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
+    "explanation": "7π/6 is π/6 past π, in the third quadrant, where sine is negative: sin(7π/6) = -sin(π/6) = -1/2. So cosec(7π/6) = 1 ÷ (-1/2) = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:15Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:14Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:21Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFqniRsLYM2cVzz8ObHIOg5ANV0): unsupported_claim (explanation): The explanation claims \"7π/6 is π/6 past π, in the third quadrant, where sine is negative\" and then uses this to deduce sin(7π/6) = -sin(π/6). The quoted source only supports understanding the reciprocal definitions/relationships of secant, cosecant and cotangent; it does not state quadrant facts or reference-angle sign rules for sine.; unsupported_claim (explanation): The explanation claims sin(π/6) = 1/2. No quoted source states this exact trigonometric value.; not counted: computation (explanation) backed by declared_fact 1: The final step computes cosec(7π/6) = 1 ÷ (-1/2) = -2. This arithmetic is correct.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.) | run 2 (chatcmpl-EsiFuuYpJLfwaDd8E54WV2RcTauoM): unsupported_claim (explanation): The claim \"7π/6 is π/6 past π, in the third quadrant, where sine is negative\" is not stated in the quoted source. The source only supports understanding and using the definitions/relationships of secant, cosecant and cotangent, not quadrant facts or angle-location/sign facts for sine.; unsupported_claim (explanation): The claim \"sin(7π/6) = -sin(π/6) = -1/2\" is not stated in the quoted source. While the final answer is correct, this exact trigonometric value/sign claim is not backed by the provided source.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0103",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-45"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
+    "expected_seconds": 80,
+    "prompt": "Without a calculator, find the exact value of cot(3π/4).",
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "cot(3pi/4)"
+    },
+    "marks": 1,
+    "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
+    "explanation": "tan(3π/4) = -tan(π/4) = -1, because 3π/4 is in the second quadrant where tangent is negative. So cot(3π/4) = 1 ÷ (-1) = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:16Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:23Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:31Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFzd7CCX0XEFy2ALRRAQIXD4CFU): unsupported_claim (explanation): The claim \"tan(3π/4) = -tan(π/4)\" is used without support from a quoted source or declared fact. The only quoted source supports understanding definitions/relationships of sec, cosec and cot, not this tangent identity.; unsupported_claim (explanation): The claim \"3π/4 is in the second quadrant where tangent is negative\" is not stated by the quoted source or declared fact.; unsupported_claim (explanation): The claim \"tan(π/4) = 1\" is not stated by the quoted source or declared fact.; factual_error (hint): The hint says \"cot is 1 over tan\", but the declared fact states cot x = cos x/sin x. Since tan x = sin x/cos x is not provided by a quoted source or declared fact here, this equivalence is not established from the allowed backing and so the hint is not consistent with the stated definition basis for this item.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.); confidence medium | run 2 (chatcmpl-EsiG3HmZW0nG0CuDkqEPYWVSxLbU7): factual_error (hint): The hint says 'cot is 1 over tan', but the declared fact gives cot x = cos x/sin x, not 1/tan x. Under the stated checking rules, this is not consistent with the declared definition provided in the item.; unsupported_claim (explanation): The claim 'tan(3π/4) = -tan(π/4)' is a new factual claim about tangent values/identities and is not supported by the quoted source, which only states that students should understand definitions and relationships of secant, cosecant and cotangent.; unsupported_claim (explanation): The claim '3π/4 is in the second quadrant where tangent is negative' is a new factual claim about quadrant signs and is not supported by the quoted source provided.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0104",
+    "relies_on": ["alevel-maths-result-inverse-trig-ranges", "alevel-maths-result-exact-values-30"],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e4-lp-inverse-functions",
+    "expected_seconds": 80,
+    "prompt": "Without a calculator, find the exact value of arcsin(1/2)/π. Give your answer as a fraction.",
+    "answer": {
+      "value": "1/6",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arcsin(1/2)/pi"
+    },
+    "marks": 1,
+    "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
+    "explanation": "sin(π/6) = 1/2 and π/6 is between -π/2 and π/2, so arcsin(1/2) = π/6. Dividing by π gives 1/6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.",
+        "ask": "What ranges of angle do arcsin, arccos and arctan give?",
+        "engine": {
+          "kind": "expression",
+          "expression": "arcsin(-1) + arccos(-1) + arctan(-1)",
+          "answer": "pi/4"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:16Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:32Z",
+          "notes": "model answered \"1/6\"; expected \"1/6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:35Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiG9VawUdcpMMjMW9G55VTDwAD5i): no problems found; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.) | run 2 (chatcmpl-EsiGAo555fvFzokyXAmjlCRsPu7yq): no problems found; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0105",
+    "relies_on": [
+      "alevel-maths-result-inverse-trig-ranges",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-60"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e4-lp-inverse-functions",
+    "expected_seconds": 90,
+    "prompt": "Without a calculator, find the exact value of arccos(-1/2)/π. Give your answer as a fraction.",
+    "answer": {
+      "value": "2/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arccos(-1/2)/pi"
+    },
+    "marks": 1,
+    "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
+    "explanation": "cos(2π/3) = -1/2 and 2π/3 is between 0 and π, so arccos(-1/2) = 2π/3. Dividing by π gives 2/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.",
+        "ask": "What ranges of angle do arcsin, arccos and arctan give?",
+        "engine": {
+          "kind": "expression",
+          "expression": "arcsin(-1) + arccos(-1) + arctan(-1)",
+          "answer": "pi/4"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:17Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:37Z",
+          "notes": "model answered \"2/3\"; expected \"2/3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:40Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiGEAxRB1wCbeduoz6iL7SCgwlA6): unsupported_claim (explanation): The claim \"cos(2π/3) = -1/2\" is needed for the solution but is not stated in the declared fact or the quoted source.; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.) | run 2 (chatcmpl-EsiGF2q6rxvmrbufqiZBtetfdk365): no problems found; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0106",
+    "relies_on": [
+      "alevel-maths-result-inverse-trig-ranges",
+      "alevel-maths-result-negative-angles",
+      "alevel-maths-result-exact-values-45"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e4-lp-inverse-functions",
+    "expected_seconds": 90,
+    "prompt": "Without a calculator, find the exact value of arctan(-1)/π. Give your answer as a fraction.",
+    "answer": {
+      "value": "-1/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arctan(-1)/pi"
+    },
+    "marks": 1,
+    "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
+    "explanation": "tan(-π/4) = -1 and -π/4 is between -π/2 and π/2, so arctan(-1) = -π/4. Dividing by π gives -1/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.",
+        "ask": "What ranges of angle do arcsin, arccos and arctan give?",
+        "engine": {
+          "kind": "expression",
+          "expression": "arcsin(-1) + arccos(-1) + arctan(-1)",
+          "answer": "pi/4"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:18Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:42Z",
+          "notes": "model answered \"-1/4\"; expected \"-1/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:45Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiGIZDuvqqpOjV39NT9CrAuW289x): no problems found; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.) | run 2 (chatcmpl-EsiGJZz2nqGMab3xplJ3rCzfDlUo5): unsupported_claim (explanation): The claim \"tan(-π/4) = -1\" is needed for the solution, but no quoted source states this exact trigonometric value, and the maths engine checked only the answer, not the explanation.; relied on declared fact 1 (arcsin x is the angle from -π/2 to π/2 whose sine is x, arccos x is the angle from 0 to π whose cosine is x, and arctan x is the angle strictly between -π/2 and π/2 whose tangent is x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0107",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
+    "expected_seconds": 120,
+    "prompt": "Solve sec x = -2 for 0° ≤ x ≤ 360°.",
+    "answer": {
+      "solutions": ["120", "240"]
+    },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sec(x) = -2",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 2,
+    "hint": "Rewrite the equation using sin, cos or tan (turn both sides upside down), then find every angle in the interval.",
+    "explanation": "sec x = -2 means cos x = -1/2. Cosine is negative in the second and third quadrants, and cos 60° = 1/2, so x = 180° - 60° = 120° or x = 180° + 60° = 240°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:19Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:47Z",
+          "notes": "model answered \"120°, 240°\"; expected \"120, 240\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:51Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGNj4qUCRaa3xeYRrmrKTchQst4): unsupported_claim (explanation): The claim 'Cosine is negative in the second and third quadrants' is a factual claim used to justify the solutions, but no quoted source states this.; unsupported_claim (explanation): The claim 'cos 60° = 1/2' is a factual claim used in the working, but no quoted source states this.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.) | run 2 (chatcmpl-EsiGPrR5KYtVxcGL8lYfTo0C0SRio): unsupported_claim (explanation): The claim 'Cosine is negative in the second and third quadrants' is not backed by the quoted source. The only quoted source supports using definitions and relationships of secant/cosecant/cotangent, not quadrant sign rules for cosine.; unsupported_claim (explanation): The claim 'cos 60° = 1/2' is not backed by the quoted source or by a declared fact.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0108",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
+    "expected_seconds": 120,
+    "prompt": "Solve cosec x = 2 for 0° ≤ x ≤ 360°.",
+    "answer": {
+      "solutions": ["30", "150"]
+    },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cosec(x) = 2",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 2,
+    "hint": "Rewrite the equation using sin, cos or tan (turn both sides upside down), then find every angle in the interval.",
+    "explanation": "cosec x = 2 means sin x = 1/2. Sine is positive in the first and second quadrants, so x = 30° or x = 180° - 30° = 150°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:19Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:53Z",
+          "notes": "model answered \"30, 150\"; expected \"30, 150\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:57Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiGTrOC7mS4XVcX3ysyOT6eM4JBk): unsupported_claim (explanation): The explanation states \"Sine is positive in the first and second quadrants\". This is a factual claim used to justify the solutions, but no quoted source states this quadrant sign rule.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.) | run 2 (chatcmpl-EsiGWJ6ssRDsh5GTXVJgJBqeORMhI): no problems found; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e4-0109",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-45",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
+    "topic": "alevel-maths-e4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
+    "expected_seconds": 130,
+    "prompt": "Solve cot x = -1 for 0° ≤ x ≤ 360°.",
+    "answer": {
+      "solutions": ["135", "315"]
+    },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cot(x) = -1",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 2,
+    "hint": "Rewrite the equation using sin, cos or tan (turn both sides upside down), then find every angle in the interval.",
+    "explanation": "cot x = -1 means tan x = -1. Tangent is negative in the second and fourth quadrants, and tan 45° = 1, so x = 180° - 45° = 135° or x = 360° - 45° = 315°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
+        "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+        "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E4); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:20Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:59Z",
+          "notes": "model answered \"135°, 315°\"; expected \"135, 315\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:03Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGZ8VpWkpraApdBSz9L6O8Y8vP9): unsupported_claim (explanation): The claim 'Tangent is negative in the second and fourth quadrants' is a factual claim used to justify the solutions, but no quoted source states this.; unsupported_claim (explanation): The claim 'tan 45° = 1' is a factual claim used in the working, but no quoted source states this.; not counted: computation (explanation): From x = 180° - 45° and x = 360° - 45°, the resulting values 135° and 315° are computed correctly.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.) | run 2 (chatcmpl-EsiGbm3vInll2hxcOsFt2blaGN0ne): unsupported_claim (explanation): The statement \"Tangent is negative in the second and fourth quadrants\" is a factual claim used to justify the solutions, but no quoted source states quadrant signs of tangent.; unsupported_claim (explanation): The statement \"tan 45° = 1\" is a factual claim used in the solution, but no quoted source states this value.; relied on declared fact 1 (sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.)"
+        }
+      ]
+    }
+  }
+]
