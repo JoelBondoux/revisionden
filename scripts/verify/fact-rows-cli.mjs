@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// pnpm content:fact-rows --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
+// pnpm content:fact-rows --rows <fact table file, e.g. content/fact-tables/gcse-biology.json>
+//   options: --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
 // The two-model check for curriculum-cited fact rows (docs/design/biology-curriculum-cited-rows.md).
 // Without --paid it is a dry run: it counts the rows, estimates the cost and calls no model.
 // With --paid it calls OpenAI and Google and writes both checks onto each row. Every call has an
@@ -44,9 +45,16 @@ async function saveJson(path, data) {
   await writeFile(path, await prettier.format(JSON.stringify(data), { parser: 'json' }));
 }
 
+// New checks replace earlier ones of the same name (kept elsewhere, under "superseded", by hand).
 const withChecks = (row, checks) => ({
   ...row,
-  checks: [...(row.checks ?? []).filter((c) => !checks.some((n) => n.name === c.name)), ...checks],
+  verification: {
+    ...row.verification,
+    checks: [
+      ...(row.verification.checks ?? []).filter((c) => !checks.some((n) => n.name === c.name)),
+      ...checks,
+    ],
+  },
 });
 
 export async function run(argv, deps = {}) {
@@ -88,14 +96,22 @@ export async function run(argv, deps = {}) {
     err('--limit must be a whole number, 1 or more.');
     return 2;
   }
-  const ledgerPath = values.ledger ?? values.rows.replace(/\.json$/, '.spend.json');
+  // The ledger is never guessed from the rows file: a fresh, empty one would hide what has
+  // already been spent, and a JSON file left next to a fact table would be read as one.
+  const ledgerPath = values.ledger;
+  if (values.paid && !ledgerPath) {
+    err('A paid run needs --ledger <file>: the spend record that counts towards the budget.');
+    return 2;
+  }
   let file;
   let prices;
   let ledger;
   try {
     file = await readJson(values.rows);
     prices = values.prices ? await readJson(values.prices, null) : null;
-    ledger = await readJson(ledgerPath, { spent_usd: 0, runs: [] });
+    ledger = ledgerPath
+      ? await readJson(ledgerPath, { spent_usd: 0, runs: [] })
+      : { spent_usd: 0, runs: [] };
   } catch (e) {
     err(e.message);
     return 2;
@@ -116,7 +132,11 @@ export async function run(argv, deps = {}) {
   if (!values.paid) {
     out('Dry run: no model is called and nothing is written.');
     out(`${todo.length} rows to check (of ${file.rows.length} in the file).`);
-    out(`Spent so far: ${usd(ledger.spent_usd)} of ${usd(budget)}.`);
+    out(
+      ledgerPath
+        ? `Spent so far: ${usd(ledger.spent_usd)} of ${usd(budget)}.`
+        : 'Spent so far: not known (give --ledger <file>).',
+    );
     if (!prices) {
       out("Estimated cost: not known (give --prices <file> with each model's price).");
       return 0;

@@ -10,9 +10,8 @@ const row = (id, extra = {}) => ({
   statement: `Statement ${id}.`,
   tier: 'foundation',
   source_route: 'curriculum',
-  status: 'draft',
   citations: [{ role: 'scope', quote: 'a line from the subject content' }],
-  checks: [],
+  verification: { status: 'draft', version: 1, checks: [] },
   ...extra,
 });
 const PRICES = {
@@ -63,7 +62,7 @@ test('without --paid it only reports: row count, estimate and spend so far, and 
   assert.match(text, /Estimated cost: \$0\.0\d+/);
   assert.match(text, /Spent so far: \$0\.00 of \$5\.00/);
   assert.equal(s.calls.length, 0);
-  assert.deepEqual((await json(s.files.rows)).rows[0].checks, []);
+  assert.deepEqual((await json(s.files.rows)).rows[0].verification.checks, []);
   await assert.rejects(readFile(s.files.ledger));
 });
 
@@ -73,7 +72,7 @@ test('with --paid it writes both checks onto each row and records the spend', as
   assert.equal(code, 0);
   const { rows } = await json(s.files.rows);
   assert.deepEqual(
-    rows[0].checks.map((c) => `${c.name} ${c.result}`),
+    rows[0].verification.checks.map((c) => `${c.name} ${c.result}`),
     ['model-fact-check:openai pass', 'model-fact-check:gemini pass'],
   );
   const ledger = await json(s.files.ledger);
@@ -143,7 +142,7 @@ test('a row sent back to the owner is reported and makes the exit code 1', async
   assert.equal(code, 1);
   assert.match(s.lines.join('\n'), /BACK TO OWNER {2}a/);
   const { rows } = await json(s.files.rows);
-  assert.equal(rows[0].checks[1].result, 'fail');
+  assert.equal(rows[0].verification.checks[1].result, 'fail');
 });
 
 test('--limit checks only the first rows', async () => {
@@ -176,7 +175,7 @@ test('when the second call fails, the first call is in the spend record and a re
   assert.ok(Math.abs(ledger.spent_usd - ledger.charges.reduce((sum, c) => sum + c.usd, 0)) < 1e-12);
   assert.equal(ledger.runs.length, 1);
   assert.match(s.lines.join('\n'), /1 charge is unresolved/);
-  assert.deepEqual((await json(s.files.rows)).rows[0].checks, []);
+  assert.deepEqual((await json(s.files.rows)).rows[0].verification.checks, []);
 
   s.deps.providerFor = base;
   assert.equal(await run([...s.args, '--paid'], s.deps), 0);
@@ -195,4 +194,19 @@ test('the dry run also says the most a row can cost', async () => {
   const s = await setup([row('a')]);
   await run(s.args, s.deps);
   assert.match(s.lines.join('\n'), /Most one row can cost: \$0\.\d+ \(held back before each row/);
+});
+
+test('a paid run is refused without --ledger, so the spend already made is never left out', async () => {
+  const s = await setup([row('a')]);
+  const args = ['--rows', s.files.rows, '--prices', s.files.prices, '--paid'];
+  assert.equal(await run(args, s.deps), 2);
+  assert.match(s.lines.join('\n'), /--ledger/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a dry run without --ledger says the spend so far is not known, and writes no ledger', async () => {
+  const s = await setup([row('a')]);
+  assert.equal(await run(['--rows', s.files.rows, '--prices', s.files.prices], s.deps), 0);
+  assert.match(s.lines.join('\n'), /Spent so far: not known \(give --ledger <file>\)/);
+  await assert.rejects(readFile(s.files.rows.replace(/\.json$/, '.spend.json')));
 });
