@@ -188,25 +188,6 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
-- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
-  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
-  Combined Science is chosen, and Combined Science once a separate science is, with the line
-  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
-  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
-  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
-  exempt. A child who already has both for study keeps them (the "Pick one" notice, from the
-  API's `clashesWith`, follows in W36 part 2).
-- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
-  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
-  in display order; it then has no topic tree of its own; one level only, same level, every
-  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
-  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
-  at any level may set `combined_only` (in Combined Science but in no separate science; covers
-  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
-  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
-  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
-  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
-  F40; see the entry below).
 - Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
   2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
   - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
@@ -230,6 +211,36 @@ Tags: #product #rules #limits #defaults
     1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
     qualification-level conditions, double award section, and Combined Science subject-level
     conditions, read on gov.uk 2026-12-09). Web screens to follow.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
+  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
+  (paired grade)" row shows the pair's grade, with its target from the paired scale. The
+  map's Subject selection labels a science reached through Combined Science.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see "Combined Science in the app" above).
+- A-Level-only flags (S5, lead 2026-12-09, for S9's A-Level Physics tree): a topic leaf or a
+  learning point may set `a_level_only: true` (assessed only in the full A-Level, not at AS), only in
+  a tree whose subject is A-Level; every learning point of an A-Level-only leaf is A-Level only too
+  (as with `higher_only`). A tree with any such flag carries `level_flags` (`status`: `provisional`
+  or `checked`, and `source`: where and how the flags were read); while provisional, no item in the
+  tree can be verified. Items carry no flag (they inherit their leaf's). Checked by
+  `scripts/content/validate.mjs`; the app does not read it yet (no AS enrolment exists).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
@@ -1081,7 +1092,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)",
   "Little Man Computer program" or "SQL query" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
   tokens); read aloud says the caption and line count, then reads it line by line in words (no
-  indentation for Little Man Computer, whose label column is padding).
+  indentation for Little Man Computer, whose label column is padding, or for SQL, whose clause
+  layout is only formatting; in SQL `*` is read "star" and `%` "wildcard", W37).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -1295,7 +1307,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three draft engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, wait for the owner's sign-off, and are relied on by g3-0105, g3-0112 and g6-0107.
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,

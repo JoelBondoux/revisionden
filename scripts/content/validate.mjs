@@ -260,6 +260,43 @@ function learningPoints(node, file, errors) {
   return map;
 }
 
+/**
+ * A-Level-only flags (lead, 2026-12-09, for S9's A-Level Physics tree): a leaf or learning point may
+ * be a_level_only only in an A-Level subject's tree; every learning point of an A-Level-only leaf is
+ * A-Level only too (as with higher_only); and a tree with any such flag records where the flags
+ * came from and whether a person has checked them in level_flags.
+ */
+function levelErrors(content) {
+  const errors = [];
+  const levels = new Map(content.subjects.map(({ data }) => [data.id, data.level]));
+  for (const { file, data: tree } of content.topicTrees) {
+    const level = levels.get(tree.subject);
+    const fail = (id, message) => errors.push({ file, id, message });
+    let flagged = false;
+    for (const node of walkTopics(tree.topics)) {
+      const points = node.learning_points ?? [];
+      const marked = [node.a_level_only ? node.id : null]
+        .concat(points.filter((p) => p.a_level_only).map((p) => p.id))
+        .filter(Boolean);
+      if (marked.length) flagged = true;
+      if (marked.length && level !== 'A-Level') {
+        for (const id of marked) {
+          fail(id, `${id} is A-Level only, but ${tree.subject} is a ${level} subject`);
+        }
+      }
+      if (node.a_level_only) {
+        for (const p of points.filter((p) => !p.a_level_only)) {
+          fail(node.id, `${node.id} is A-Level only, so learning point ${p.id} needs a_level_only`);
+        }
+      }
+    }
+    if (flagged && !tree.level_flags) {
+      fail(tree.id, `${tree.id} has A-Level-only topics, so it needs level_flags`);
+    }
+  }
+  return errors;
+}
+
 /** Every topic node with whether it, or an ancestor, is combined only or separate only. */
 function* walkWithFlags(nodes, inherited = { combined: false, separate: false }) {
   for (const node of nodes) {
@@ -397,6 +434,14 @@ function linkErrors(content) {
     // a person has checked them, and until then nothing in that tree is released.
     if (topic?.tree.tier_flags === 'provisional' && item.verification?.status === 'verified') {
       fail(`the tier flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
+    // Lead, 2026-12-09 (S9): A-Level-only flags read from bold text wait for a person's check the
+    // same way.
+    if (
+      topic?.tree.level_flags?.status === 'provisional' &&
+      item.verification?.status === 'verified'
+    ) {
+      fail(`the level flags of ${topic.tree.id} are provisional, so its items stay draft`);
     }
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
@@ -1104,6 +1149,7 @@ export async function validateContent(content, { checkMaths, validators = create
   errors.push(
     ...linkErrors(content),
     ...combinedErrors(content),
+    ...levelErrors(content),
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),

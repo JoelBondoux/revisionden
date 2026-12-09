@@ -47,3 +47,20 @@ export function refusalLine(views: readonly SubjectView[]): string {
     ? clashLine(course)
     : 'Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate sciences.';
 }
+
+/**
+ * An existing pair the server reports (`clashesWith` on GET /v1/students/:id/subjects, F40): the
+ * course first (the subject with the most clashes), then the subjects it clashes with. Null when
+ * nothing clashes. The rule itself lives on the server.
+ */
+export function reportedClash(
+  subjects: readonly { subjectId: string; clashesWith?: readonly string[] }[],
+): { course: string; subjects: readonly string[] } | null {
+  const course = [...subjects]
+    .filter((s) => (s.clashesWith ?? []).length > 0)
+    .sort((a, b) => (b.clashesWith?.length ?? 0) - (a.clashesWith?.length ?? 0))[0];
+  return course ? { course: course.subjectId, subjects: course.clashesWith ?? [] } : null;
+}
+
+/** "Combined Science, Biology and Physics" from subject ids. */
+export const listNames = (ids: readonly string[]) => list(ids.map(nameOf));
