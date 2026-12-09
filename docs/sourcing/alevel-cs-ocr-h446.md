@@ -262,6 +262,20 @@ committed (public repository); the quote checker caches it outside the repo.
   items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
   blind misses stay recorded for individual review with the hand trace above.
 
+## Items, strand 5b (SQL)
+
+- 35 template items (5 templates) for 1.3.2 (d): SELECT with AND, OR and LIKE, an INNER JOIN and
+  DELETE. Answers come from the CS engine's SQL runner (`app/cs/sql.py`, Python's sqlite3 in
+  memory), each rechecked by the template's own Python (see `docs/TEMPLATES.md`).
+- Citations: each item cites its leaf by location and quotes the DfE subject content line "the use
+  of databases to store, retrieve and manipulate data, including database programming and producing
+  a data model" (paragraph 5, page 2), the line the topic tree's 1.3.2 leaves quote. No OCR text is
+  quoted, and no OCR appendix was read for this strand. Quote check, 2026-12-09: 35 of 35 pass
+  (exact).
+- Unsupported by any quoted source (listed in `facts`): how SELECT ... WHERE, AND, OR, LIKE with
+  `%`, INNER JOIN and DELETE behave. All 35 need individual approval.
+- Model checks: not run yet.
+
 ## Still open
 
 - Nothing open for the topic tree.

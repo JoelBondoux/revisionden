@@ -2551,3 +2551,258 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-3-2-d-and-count (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, office, 260, 50), (2, Ink, craft, 380, 40), (3, Eraser, office, 460, 25), (4, Pencil, craft, 310, 35) and (5, Pen, office, 320, 10). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'office' and Price > 290 are Eraser and Pen, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, stationery, 80, 30), (2, Card, office, 480, 50), (3, Eraser, office, 280, 5), (4, Ruler, office, 120, 10) and (5, Stapler, stationery, 340, 60). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'office' and Price > 210 are Card and Eraser, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 110, 45), (2, Pen, craft, 470, 5), (3, Eraser, office, 350, 15), (4, Marker, stationery, 410, 35) and (5, Pencil, stationery, 270, 50). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 110 are Marker and Pencil, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, stationery, 420, 45), (2, Stapler, stationery, 270, 30), (3, Tape, stationery, 60, 10), (4, Card, craft, 480, 55) and (5, Eraser, craft, 220, 20). Price is in pence. How many rows does this query return?
+
+- **Answer:** 1
+- **Explanation:** The rows where Category = 'craft' and Price > 360 is Card, so the query returns 1 row.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 260, 20), (2, Tape, office, 410, 35), (3, Ink, stationery, 170, 40), (4, Paint, stationery, 450, 20) and (5, Marker, office, 350, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 180 are Pencil and Paint, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, stationery, 220, 25), (2, Card, stationery, 400, 5), (3, Folder, stationery, 400, 50), (4, Stapler, craft, 290, 20) and (5, Marker, office, 80, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 240 are Card and Folder, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 410, 15), (2, Pen, office, 140, 45), (3, Folder, stationery, 440, 0), (4, Marker, stationery, 450, 35) and (5, Pencil, stationery, 330, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 1
+- **Explanation:** The rows where Category = 'office' and Price > 170 is Ruler, so the query returns 1 row.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-or-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, craft, 260, 40), (2, Paint, stationery, 390, 55), (3, Glue, office, 110, 10), (4, Folder, stationery, 70, 55) and (5, Pencil, craft, 70, 60). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Glue
+- **Explanation:** Stock < 30 holds for Glue, and Price > 300 holds for Paint, so the query returns Paint, Glue.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, office, 80, 15), (2, Tape, stationery, 70, 30), (3, Paint, stationery, 170, 35), (4, Glue, stationery, 250, 45) and (5, Marker, stationery, 360, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Stapler, Marker
+- **Explanation:** Stock < 30 holds for Stapler, and Price > 350 holds for Marker, so the query returns Stapler, Marker.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 230, 20), (2, Ruler, stationery, 320, 0), (3, Paint, craft, 480, 45), (4, Stapler, office, 300, 15) and (5, Pencil, craft, 340, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ruler, Paint, Pencil
+- **Explanation:** Stock < 15 holds for Ruler and Pencil, and Price > 370 holds for Paint, so the query returns Ruler, Paint, Pencil.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, craft, 460, 25), (2, Paint, craft, 70, 10), (3, Pencil, stationery, 260, 55), (4, Tape, craft, 380, 55) and (5, Card, office, 300, 55). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Folder, Paint, Tape
+- **Explanation:** Stock < 25 holds for Paint, and Price > 370 holds for Folder and Tape, so the query returns Folder, Paint, Tape.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 330, 60), (2, Ink, stationery, 420, 15), (3, Pen, craft, 100, 0), (4, Tape, stationery, 60, 60) and (5, Ruler, craft, 130, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Ink, Pen
+- **Explanation:** Stock < 15 holds for Pen, and Price > 230 holds for Pencil and Ink, so the query returns Pencil, Ink, Pen.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 180, 40), (2, Marker, office, 450, 45), (3, Pen, office, 160, 0), (4, Tape, office, 220, 40) and (5, Paint, office, 230, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Marker, Pen, Paint
+- **Explanation:** Stock < 30 holds for Pen and Paint, and Price > 400 holds for Marker, so the query returns Marker, Pen, Paint.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 240, 20), (2, Card, office, 210, 50), (3, Pen, craft, 100, 45), (4, Stapler, office, 320, 55) and (5, Glue, stationery, 360, 30). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ruler, Glue
+- **Explanation:** Stock < 30 holds for Ruler, and Price > 340 holds for Glue, so the query returns Ruler, Glue.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-like-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Paint, stationery, 280, 20), (2, Pen, office, 330, 55), (3, Stapler, office, 90, 45), (4, Ink, office, 100, 50) and (5, Eraser, craft, 300, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Pen
+- **Explanation:** Paint and Pen begin with P, so the query returns Paint, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 180, 40), (2, Ink, office, 200, 30), (3, Paint, office, 150, 50), (4, Glue, stationery, 120, 35) and (5, Eraser, craft, 210, 50). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Paint
+- **Explanation:** Pencil and Paint begin with P, so the query returns Pencil, Paint.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 240, 30), (2, Paint, office, 110, 30), (3, Marker, craft, 400, 0), (4, Pencil, craft, 130, 45) and (5, Card, office, 70, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Pencil
+- **Explanation:** Paint and Pencil begin with P, so the query returns Paint, Pencil.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 450, 20), (2, Tape, office, 90, 10), (3, Ink, stationery, 320, 35), (4, Card, office, 400, 60) and (5, Pen, office, 160, 0). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Pen
+- **Explanation:** Pencil and Pen begin with P, so the query returns Pencil, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pen, craft, 340, 15), (2, Eraser, craft, 250, 25), (3, Pencil, office, 140, 0), (4, Tape, office, 340, 0) and (5, Ruler, office, 100, 15). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Pencil
+- **Explanation:** Pen and Pencil begin with P, so the query returns Pen, Pencil.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, craft, 130, 5), (2, Ruler, office, 420, 5), (3, Pen, office, 470, 40), (4, Pencil, stationery, 230, 55) and (5, Paint, stationery, 150, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Pencil, Paint
+- **Explanation:** Pen, Pencil and Paint begin with P, so the query returns Pen, Pencil, Paint.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 480, 20), (2, Tape, craft, 360, 45), (3, Pencil, stationery, 140, 25), (4, Stapler, stationery, 130, 15) and (5, Pen, stationery, 340, 20). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Pen
+- **Explanation:** Pencil and Pen begin with P, so the query returns Pencil, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-join-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 1), (2, Ink, 3), (3, Stapler, 2), (4, Paint, 3) and (5, Marker, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Eraser, Marker
+- **Explanation:** Supplier 1 is in Leeds, and the products with SupplierID 1 are Eraser and Marker, so the query returns Eraser, Marker.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Card, 2), (3, Paint, 3), (4, Pen, 3) and (5, Ink, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Tape, Card, Ink
+- **Explanation:** Supplier 2 is in Hull, and the products with SupplierID 2 are Tape, Card and Ink, so the query returns Tape, Card, Ink.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item and SupplierID, and rows (1, Pen, 3), (2, Ink, 2), (3, Stapler, 2), (4, Marker, 3) and (5, Glue, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Marker, Glue
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Pen, Marker and Glue, so the query returns Pen, Marker, Glue.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item and SupplierID, and rows (1, Marker, 2), (2, Paint, 3), (3, Tape, 3), (4, Glue, 1) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Tape
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Paint and Tape, so the query returns Paint, Tape.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item and SupplierID, and rows (1, Ink, 2), (2, Tape, 2), (3, Pencil, 3), (4, Marker, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ink, Tape, Pen
+- **Explanation:** Supplier 2 is in Hull, and the products with SupplierID 2 are Ink, Tape and Pen, so the query returns Ink, Tape, Pen.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item and SupplierID, and rows (1, Stapler, 1), (2, Glue, 1), (3, Card, 3), (4, Paint, 2) and (5, Ruler, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Card, Ruler
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Card and Ruler, so the query returns Card, Ruler.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item and SupplierID, and rows (1, Folder, 3), (2, Marker, 2), (3, Eraser, 1), (4, Pencil, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Folder, Pencil
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Folder and Pencil, so the query returns Folder, Pencil.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-delete-count (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, office, 130, 30), (2, Ink, stationery, 140, 25), (3, Marker, stationery, 460, 5), (4, Pen, office, 160, 20) and (5, Stapler, craft, 330, 60). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 2
+- **Explanation:** The rows where Stock < 30 are Ink, Marker and Pen, so they are deleted and 2 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, craft, 170, 25), (2, Eraser, craft, 110, 20), (3, Folder, office, 190, 35), (4, Glue, craft, 290, 5) and (5, Pen, craft, 190, 60). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 2
+- **Explanation:** The rows where Stock < 35 are Marker, Eraser and Glue, so they are deleted and 2 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 370, 60), (2, Ink, office, 230, 5), (3, Paint, craft, 410, 15), (4, Folder, stationery, 80, 20) and (5, Marker, office, 230, 50). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 15 is Ink, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 120, 55), (2, Pencil, stationery, 190, 10), (3, Eraser, office, 310, 20), (4, Marker, office, 220, 30) and (5, Pen, craft, 180, 45). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 20 is Pencil, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 350, 50), (2, Folder, office, 250, 5), (3, Pencil, craft, 100, 30), (4, Stapler, office, 350, 45) and (5, Eraser, stationery, 290, 30). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 25 is Folder, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, office, 410, 30), (2, Eraser, craft, 160, 55), (3, Paint, craft, 480, 50), (4, Tape, craft, 190, 35) and (5, Pen, office, 390, 0). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 3
+- **Explanation:** The rows where Stock < 35 are Pencil and Pen, so they are deleted and 3 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, craft, 380, 35), (2, Tape, office, 450, 0), (3, Ruler, stationery, 420, 35), (4, Paint, stationery, 440, 10) and (5, Pencil, office, 190, 40). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 3
+- **Explanation:** The rows where Stock < 30 are Tape and Paint, so they are deleted and 3 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-07`. Checks: grounded-writing pass, maths-engine pass.

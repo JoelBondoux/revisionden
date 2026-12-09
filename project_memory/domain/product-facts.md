@@ -752,6 +752,14 @@ Tags: #product #rules #limits #defaults
   parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
   line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
   until the app shows `code` as a code block (W29).
+- A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
+  (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
+  `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
+  only reading, or deleting from the one named table). The query is in `code` as `sql` and the
+  table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
+  people; list answers are in the order the rows are listed. They cite OCR by location and quote
+  the DfE line on databases. All 35 list `facts` and need individual human approval, and stay draft
+  until the app handles `sql`.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
