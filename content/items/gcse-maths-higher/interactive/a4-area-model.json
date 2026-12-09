@@ -112,6 +112,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      },
       "version": 1,
       "checks": [
         {
@@ -135,13 +138,10 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:17Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0BfxDIYcz8R9fCCN3AaS0vH0rk): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0C5ihXDA0AZAnseLyFcu45NdjD): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:30:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0klqT3XImEeivsRUz260uasCDO): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1) | run 2 (chatcmpl-Esj0lRihOFb7qlJ2liHkxWkku6F1Y): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
-      }
+      ]
     }
   },
   {

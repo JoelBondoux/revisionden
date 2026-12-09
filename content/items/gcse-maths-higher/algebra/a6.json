@@ -12,7 +12,9 @@
     "expected_seconds": 25,
     "prompt": "Which of these is true for every value of x (an identity)?",
     "options": ["2(x + 4) = 2x + 4", "(x + 1)^2 = x^2 + 2x + 1", "x^2 = 2x", "3x + 1 = 10"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "(x + 1)^2 = (x + 1)(x + 1) = x^2 + 2x + 1 for every x. 2(x + 4) is 2x + 8, and the other two are equations true only for some values.",
     "hint": "Expand each left-hand side and see which one matches its right-hand side exactly.",
@@ -80,17 +82,13 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:20Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0E0nL4Q3bBILk1uDuk7JEKq7m3): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2); claim scope answer-path | run 2 (chatcmpl-EtF0FvNY02HwnNyQgafgvN0OtqBej): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2); claim scope answer-path"
+          "at": "2026-12-08T06:30:48Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj0mwsli2HM0C3Spw5kZCRVvzzTp): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2) | run 2 (chatcmpl-Esj0ofPxx6Xg0OD7cva7wZzEMA3uL): unsupported_claim (explanation): The explanation states that 'the other two are equations true only for some values.' This is a factual claim about the solution sets of x^2 = 2x and 3x + 1 = 10, but no quoted source states those specific equations are true only for some values.; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-expand-single-bracket": "b6a8a1b5960b2dd3fc56a222afe14f037fab03f5c253f44751cf5c96b3763415",
-        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
-      }
+      ]
     }
   },
   {
@@ -108,7 +106,9 @@
       "(x + 2)^2 = x^2 + 4",
       "4(x - 1) = 4x - 4"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "(x + 2)^2 = x^2 + 4x + 4, not x^2 + 4, so the two sides are not equal for every x: for example, x = 1 gives 9 on the left and 5 on the right.",
     "hint": "Expand each left-hand side carefully: squaring a bracket gives three terms, not two.",
@@ -194,7 +194,9 @@
     "expected_seconds": 25,
     "prompt": "(x + 3)^2 - 5 ≡ x^2 + ax + b. Find the values of a and b.",
     "options": ["a = 6, b = 4", "a = 3, b = 4", "a = 6, b = -5", "a = 6, b = 14"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "(x + 3)^2 - 5 = x^2 + 6x + 9 - 5 = x^2 + 6x + 4, so a = 6 and b = 4.",
     "hint": "Expand (x + 3)^2 first, take away 5, then compare the terms with x^2 + ax + b.",
@@ -279,8 +281,12 @@
     "learning_point": "gcse-maths-h-a6-lp-identity-or-equation",
     "expected_seconds": 45,
     "prompt": "5(x - 2) + 3x ≡ ax + b. Find the value of b.",
-    "answer": { "value": "-10" },
-    "verify": { "expression": "5*(0 - 2) + 3*0" },
+    "answer": {
+      "value": "-10"
+    },
+    "verify": {
+      "expression": "5*(0 - 2) + 3*0"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for -10"],
     "explanation": "5(x - 2) + 3x = 8x - 10, so a = 8 and b = -10.",
@@ -374,8 +380,13 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 120,
     "prompt": "Simplify (x + 4)^2 - (x - 4)^2.",
-    "answer": { "expression": "16x" },
-    "verify": { "method": "expression", "expression": "(x + 4)^2 - (x - 4)^2" },
+    "answer": {
+      "expression": "16x"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(x + 4)^2 - (x - 4)^2"
+    },
     "steps": [
       "(x + 4)^2 - (x - 4)^2",
       "x^2 + 8x + 16 - (x^2 - 8x + 16)",
@@ -498,8 +509,13 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 60,
     "prompt": "Expand and simplify (n + 1)^2 - n^2",
-    "answer": { "expression": "2n + 1" },
-    "verify": { "method": "expression", "expression": "(n + 1)^2 - n^2" },
+    "answer": {
+      "expression": "2n + 1"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(n + 1)^2 - n^2"
+    },
     "steps": ["(n + 1)^2 - n^2", "n^2 + 2n + 1 - n^2", "2n + 1"],
     "marks": 2,
     "mark_scheme": [
@@ -596,7 +612,9 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 120,
     "prompt": "Expand and simplify (2n + 3)^2 - (2n - 3)^2",
-    "answer": { "expression": "24n" },
+    "answer": {
+      "expression": "24n"
+    },
     "verify": {
       "method": "expression",
       "expression": "(2n + 3)^2 - (2n - 3)^2",
@@ -747,6 +765,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      },
       "version": 1,
       "checks": [
         {
@@ -786,13 +807,10 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:23Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0Hj5pxGvjfkc3dLfFdzJOKZPU2): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0ICdlBhcTAo5W8Te9dWixVG382): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:30:51Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0rLPXDDkvnzVfaEAGdl0QZ0Zpl): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1) | run 2 (chatcmpl-Esj0sSZCfGBSsgtbevUt8ZyZgDMCu): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
-      }
+      ]
     }
   },
   {
@@ -1259,7 +1277,9 @@
     "expected_seconds": 30,
     "prompt": "Which expression is equivalent to 3(x + 4)?",
     "options": ["3x + 4", "x + 12", "3x + 12", "3x + 7"],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "Multiply each term in the bracket by 3: 3 × x = 3x and 3 × 4 = 12, so 3(x + 4) = 3x + 12.",
     "hint": "Multiply both terms inside the bracket by the number outside.",

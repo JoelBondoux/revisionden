@@ -349,8 +349,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:37Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EtF0NstIcyd6GKc961DKfzElaP5Ld): factual_error (explanation): The explanation says a rhombus has only 2 lines of symmetry. In general a rhombus has 2 lines of symmetry only if it is a square; a non-square rhombus has 2 lines of rotational symmetry? No: it has rotational symmetry of order 2 and typically 2 axes? Actually the standard school fact is that a non-square rhombus has 2 lines? This is false: a general rhombus has 2 lines? Rechecking, its diagonals are symmetry lines only for a square, so an ordinary rhombus does not have 2 lines of symmetry. Thus the statement is wrong.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0RDdNlUDktTNMFGdASKic70MnY): factual_error (explanation): The explanation says a rhombus has only 2 lines of symmetry, but a general rhombus does not have 2 lines of symmetry; typically it has 2 rotational symmetry of order 2 and usually 2? No: only a square has 4, and a non-square rhombus has 2 lines? This statement is doubtful as stated because 'rhombus' as a class is ambiguous here and the symmetry count is not true for every rhombus students may know. The explanation overstates the property.; ambiguity (option 2): 'Rhombus' can be read as including a square, since a square is a special rhombus. Then this option also has exactly 4 lines of symmetry and rotational symmetry of order 4 in that special case.; second_correct_option (option 2): If 'rhombus' is interpreted inclusively, a square is a rhombus, so option 2 could also be correct.; accepted without a quote (explanation): The explanation claims 'A rectangle and a rhombus have only 2 lines and order 2; a kite has 1 line.' These factual claims are not stated in any quoted source or declared fact.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1); confidence medium; claim scope answer-path"
+          "at": "2026-12-08T06:31:03Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj10bFwE7B4DmlyvSFlkaMxQkIps): unsupported_claim (explanation): The explanation states that a rectangle has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a rhombus has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a kite has 1 line of symmetry, but no quoted source or declared fact provided states this.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj13bWCrBU6NcVkRHtRYg5ctFAmI): unsupported_claim (explanation): The claim that a rectangle has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a rhombus has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a kite has 1 line of symmetry is not backed by any quoted source or declared fact.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
       ]
     }
@@ -524,6 +524,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-triangle-side-labels": "76338afc3fdc3e2cac109abecb747b1463bb2179a487d5845a38199c97d48c3f"
+      },
       "version": 1,
       "checks": [
         {
@@ -563,13 +566,10 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:39Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0XI7kJMl2K9OAGcEb4ig0dPPJm): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0ZLuxoXf3SdbUpXWxdpqVZ6c0O): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:31:06Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj16FrcWTKRrxM0LvRWPadOsXZaX): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1) | run 2 (chatcmpl-Esj17VzUIxyRJ4NP75VyNgccdyfSY): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-triangle-side-labels": "76338afc3fdc3e2cac109abecb747b1463bb2179a487d5845a38199c97d48c3f"
-      }
+      ]
     }
   },
   {
@@ -868,6 +868,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-regular-polygon": "411b45adb80a1a8a0eb55e4d1a595c024da01faecc353de67755d357b292a768"
+      },
       "version": 1,
       "checks": [
         {
@@ -907,13 +910,10 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:44Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0a7i29kiz4ObHaDzWOFDnMYzUv): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0dH6QcFs31kixewLrtwjZgl3Xk): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:31:09Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj190djgzClLpgXC79zZWdDhWKNe): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj1AhrUB6cm7WqrVqdny29her3WZ): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-regular-polygon": "411b45adb80a1a8a0eb55e4d1a595c024da01faecc353de67755d357b292a768"
-      }
+      ]
     }
   },
   {
@@ -1186,11 +1186,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:47Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0f7PE9QOBVgy0YKchZALUB0P3l): no problems found; claim scope answer-path | run 2 (chatcmpl-EtF0g9pxLvsrtQCKBQWrlBwCyY45D): no problems found; claim scope answer-path"
+          "at": "2026-12-08T06:31:17Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1Cw9C5qGV9qT9vojDTWirJLUu9): unsupported_claim (hint): The hint makes a new factual claim by implying that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim. (encodes \"A honeycomb cell is hexagonal (has 6 sides).\"); unsupported_claim (explanation): The explanation states that a 6-sided polygon is a hexagon, but no quoted source gives the names of polygons by number of sides; this is only covered by the declared standard definition, not by a quoted source. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that a pentagon has 5 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that a heptagon has 7 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that an octagon has 8 sides, but no quoted source or declared definition here explicitly supports that claim. | run 2 (chatcmpl-Esj1GAEfr6uLLxjPEhvH4qJ8ejaUX): unsupported_claim (hint): The hint refers to 'the shape of a honeycomb cell', which adds the factual claim that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim.; unsupported_claim (explanation): The explanation states that 'A 6-sided polygon is a hexagon', but no quoted source states the names of polygons by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that 'A pentagon has 5 sides, a heptagon 7 and an octagon 8', but no quoted source states these polygon names by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve)"
         }
       ]
     }

@@ -552,16 +552,13 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:41:11Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF13S9HefJvaIg9fus46CvaPlVA0): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF146oaB38ozjjDl1z15yOW3JW6n): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:31:48Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj1lbeB0ODSOGrlBWcwvyowD4Xpm): unsupported_claim (explanation): The explanation states that the computed value 12 × sin 35° is 6.882… , but this numerical claim is not backed by a quoted source, declared fact, definition, or engine record. The engine checked only the answer, not this intermediate value.; relied on standard result gcse-maths-result-trig-ratios (declared fact 1) | run 2 (chatcmpl-Esj1nmSndRK9NbHYZbPTTOPSXv5Fs): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-trig-ratios": "eb380d5ba5729bd619ad7c261fa36dc08408f89be6c708e88b1655f5ab8455f4"
-      }
+      ]
     }
   },
   {
@@ -909,6 +906,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-trig-ratios": "eb380d5ba5729bd619ad7c261fa36dc08408f89be6c708e88b1655f5ab8455f4"
+      },
       "version": 1,
       "checks": [
         {
@@ -948,13 +948,10 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:41:14Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF16mxwCpf0g9XTanCc7a1RQKW52): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF18bpWiHs8Asf8uQQ34yrOB3CUP): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:31:50Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj1oDNBBmiz8BdaoEWVzY54FXzAh): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1) | run 2 (chatcmpl-Esj1pSEkOCjvDH1tlzBBvyYtyfxcN): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-trig-ratios": "eb380d5ba5729bd619ad7c261fa36dc08408f89be6c708e88b1655f5ab8455f4"
-      }
+      ]
     }
   },
   {

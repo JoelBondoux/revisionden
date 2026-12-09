@@ -162,11 +162,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:49Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0hyyAGNd0NMCxfTbCoHLfYjq11): no problems found; claim scope answer-path | run 2 (chatcmpl-EtF0i1yKLI9HbPX8zeS6QKbjECy0e): no problems found; claim scope answer-path"
+          "at": "2026-12-08T06:31:23Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1KvuTKq30udIeZc4eQ9AowmPOb): unsupported_claim (explanation): The explanation states that from the front, a standing cone looks like a triangle. This factual claim is not stated in any quoted source; the specification only says students should construct and interpret plans and elevations of 3D shapes.; unsupported_claim (explanation): The explanation adds that the cone is 'wide at the base and coming to a point'. This is an uncited factual description of the elevation, not supported by any quoted source. | run 2 (chatcmpl-Esj1NdfbFgtxeoUIscC3ZtO3ANBeL): unsupported_claim (explanation): The explanation states that from the front, a standing cone looks like a triangle. This factual claim is not stated in any quoted source.; unsupported_claim (explanation): The explanation adds that the cone is wide at the base and comes to a point. This descriptive factual claim is not stated in any quoted source."
         }
       ]
     }
@@ -779,16 +779,13 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:55Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0kKJotYzoJN3JgDyRiIOjifGFB): no problems found; relied on standard result gcse-maths-result-cube (declared fact 1); claim scope answer-path | run 2 (chatcmpl-EtF0lazH9U0OaFdkYo3Cq8vsAmCwR): no problems found; relied on standard result gcse-maths-result-cube (declared fact 1); claim scope answer-path"
+          "at": "2026-12-08T06:31:28Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1Q1rhVfM9Jq0L2pEiqpVqin7oO): unsupported_claim (explanation): The explanation states that from above, a cube shows one square face, but no quoted source or declared definition/fact provided states this specific claim.; relied on standard result gcse-maths-result-cube (declared fact 1) | run 2 (chatcmpl-Esj1Sj015WNQ8jQi7ApqlA3lG3NRB): unsupported_claim (explanation): The explanation says 'From above, a cube shows one square face.' This makes a factual claim about the plan/view of a cube, but no quoted source states this, and the declared fact only states that cube faces are identical squares, not what is seen from above.; relied on standard result gcse-maths-result-cube (declared fact 1)"
         }
-      ],
-      "relies_on_hashes": {
-        "gcse-maths-result-cube": "ed95c054c695e59b7ae20a74a275e71fee0c114c7fd6169f2555a85f80ff2cca"
-      }
+      ]
     }
   },
   {

@@ -363,11 +363,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T16:40:14Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF08qf9YY8exYqurkwjQnTLF4r5S): no problems found; claim scope answer-path | run 2 (chatcmpl-EtF0AJBJ6fw0lASKxnAphxYdfj5Jn): no problems found; claim scope answer-path"
+          "at": "2026-12-08T06:30:41Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj0fhNECVcEZHpHap62vcEyuBsgH): no problems found | run 2 (chatcmpl-Esj0g7NtPeHUaYP6tWYCxgywBeM6n): wrong_answer (answer): The marked answer 1.905 is not equal to x_2 for the iteration x_(n+1)=∛(x_n+5) with x_0=2. Computing gives x_1=∛7≈1.912931 and then x_2=∛(1.912931+5)=∛6.912931≈1.905728, which rounds to 1.906 to 3 decimal places.; factual_error (mark_scheme): The final accuracy mark awards 1.905, but carrying out the iteration gives x_2≈1.905728, so the correct 3 d.p. value is 1.906."
         }
       ]
     }
