@@ -8872,6 +8872,7 @@
       "statement": "Measles is caused by a virus and is spread in droplets from coughs and sneezes.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -8912,7 +8913,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -8963,6 +8964,7 @@
       "statement": "The symptoms of measles include a fever and a red skin rash.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -9025,7 +9027,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -9076,6 +9078,7 @@
       "statement": "Salmonella food poisoning is caused by bacteria in food.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -9127,7 +9130,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -9352,6 +9355,7 @@
       "statement": "Gonorrhoea is a sexually transmitted infection caused by bacteria, and is treated with antibiotics.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -9392,7 +9396,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -9443,6 +9447,7 @@
       "statement": "Malaria is caused by a protist and is spread by mosquitoes.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -9483,7 +9488,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -11095,6 +11100,7 @@
       "statement": "A vaccine contains a small amount of a dead or inactive form of a pathogen.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -11135,7 +11141,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -11186,6 +11192,7 @@
       "statement": "A vaccine makes white blood cells produce antibodies, so the body responds quickly if the real pathogen enters later.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -11226,7 +11233,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -11484,6 +11491,7 @@
       "statement": "Some bacteria have become resistant to antibiotics.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -11524,7 +11532,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -11793,6 +11801,7 @@
       "statement": "In a double blind trial, neither the patients nor the doctors know who is given the medicine and who is given a placebo.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -11833,7 +11842,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -12080,6 +12089,7 @@
       "statement": "Mosquito nets reduce the spread of malaria.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -12120,7 +12130,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -12263,6 +12273,7 @@
       "statement": "Smoking increases the risk of lung cancer, lung disease and cardiovascular disease.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -12303,7 +12314,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -12492,6 +12503,7 @@
       "statement": "Regular exercise and a balanced diet lower the risk of cardiovascular disease.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -12543,7 +12555,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -12779,6 +12791,7 @@
       "statement": "A faulty heart valve can be replaced with a biological or a mechanical valve.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -12830,7 +12843,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
@@ -12881,6 +12894,7 @@
       "statement": "A heart transplant can be used to treat heart failure.",
       "tier": "foundation",
       "source_route": "curriculum",
+      "held": true,
       "citations": [
         {
           "role": "scope",
@@ -12921,7 +12935,7 @@
         ]
       },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
