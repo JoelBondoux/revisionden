@@ -106,14 +106,19 @@ def _value(text: str, names: Names, conditions: list | None = None) -> Value:
     return value
 
 
-def _equal(left: str, right: str, names: Names) -> bool | None:
+def _compare(left: str, right: str, names: Names, different: bool) -> bool | None:
+    """X = Y, or X != Y when ``different``. Something that does not exist is not equal to anything,
+    so X = Y is false. X != Y is then not decided either way: it is no proof that an option is
+    right, and no proof that it is wrong. Say that X does not exist with ``not defined(X)``."""
     try:
         a, b = _value(left, names), _value(right, names)
     except NotDefined:
-        return False  # something that is not defined is not equal to anything
+        return None if different else False
     if same_value(a, b):
-        return True
-    return False if _proved_different(a, b) else None
+        return not different
+    if _proved_different(a, b):
+        return different
+    return None
 
 
 def _defined(arguments: list[str], names: Names) -> bool | None:
@@ -195,8 +200,7 @@ def _decide_one(claim: str, text: str, names: Names) -> bool | None:
     left, right = text.split("!=" if different else "=")
     if not left.strip() or not right.strip():
         raise ValueError(f"A claim needs something on each side of the = sign: {claim!r}")
-    result = _equal(left, right, names)
-    return (None if result is None else not result) if different else result
+    return _compare(left, right, names, different)
 
 
 def _names(where) -> Names:
