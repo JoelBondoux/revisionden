@@ -256,6 +256,92 @@ function learningPoints(node, file, errors) {
   return map;
 }
 
+/** Every topic node with whether it, or an ancestor, is combined only or separate only. */
+function* walkWithFlags(nodes, inherited = { combined: false, separate: false }) {
+  for (const node of nodes) {
+    const flags = {
+      combined: inherited.combined || node.combined_only === true,
+      separate: inherited.separate || node.separate_only === true,
+    };
+    yield { node, flags };
+    if (node.children) yield* walkWithFlags(node.children, flags);
+  }
+}
+
+/**
+ * Combined Science (docs/design/combined-science-schema.md). A subject with draws_on is built
+ * from other subjects' trees and has none of its own; combined_only topics are in Combined
+ * Science but in no separate science, and cite the combined document.
+ */
+function combinedErrors(content) {
+  const errors = [];
+  const subjects = new Map(content.subjects.map(({ file, data }) => [data.id, { file, data }]));
+  const treesBySubject = new Map();
+  for (const { data } of content.topicTrees) {
+    if (!treesBySubject.has(data.subject)) treesBySubject.set(data.subject, new Set());
+    treesBySubject.get(data.subject).add(data.board);
+  }
+  const drawnOn = new Set();
+  for (const { file, data: subject } of content.subjects) {
+    if (!subject.draws_on) continue;
+    const fail = (message) => errors.push({ file, id: subject.id, message });
+    for (const id of subject.draws_on) {
+      drawnOn.add(id);
+      if (id === subject.id) {
+        fail(`${subject.id} may not draw on itself`);
+        continue;
+      }
+      const other = subjects.get(id)?.data;
+      if (!other) {
+        fail(`${subject.id} draws on ${id}, which does not exist`);
+        continue;
+      }
+      if (other.level !== subject.level) {
+        fail(`${id} is ${other.level}, not ${subject.level}`);
+      }
+      if (other.draws_on) fail(`${id} draws on other subjects itself, so it cannot be drawn on`);
+      for (const board of subject.boards) {
+        if (!treesBySubject.get(id)?.has(board.board)) {
+          fail(`${id} has no ${board.board} topic tree`);
+        }
+        const offered = new Set(other.boards.find((b) => b.board === board.board)?.tiers ?? []);
+        for (const tier of board.tiers ?? []) {
+          if (!offered.has(tier)) fail(`tier ${tier} on ${board.board} is not offered by ${id}`);
+        }
+      }
+    }
+  }
+  for (const { file, data: tree } of content.topicTrees) {
+    const fail = (id, message) => errors.push({ file, id, message });
+    if (subjects.get(tree.subject)?.data.draws_on) {
+      fail(tree.id, `${tree.subject} draws on other subjects, so it has no topic tree`);
+    }
+    let hasCombinedOnly = false;
+    for (const { node, flags } of walkWithFlags(tree.topics)) {
+      if (!flags.combined) continue;
+      hasCombinedOnly = true;
+      if (flags.separate) fail(node.id, `${node.id} is both combined only and separate only`);
+      for (const point of node.learning_points ?? []) {
+        if (point.separate_only) {
+          fail(node.id, `learning point ${point.id} is separate only under a combined only topic`);
+        }
+      }
+      const url = tree.combined_specification?.url;
+      if (!node.children && url && !node.citations.some((c) => c.url === url)) {
+        fail(node.id, `${node.id} is combined only, so it needs a citation of ${url}`);
+      }
+    }
+    if (!hasCombinedOnly) continue;
+    if (!drawnOn.has(tree.subject)) {
+      fail(tree.id, `no subject draws on ${tree.subject}, so it can have no combined only topics`);
+    }
+    if (!tree.combined_specification) {
+      fail(tree.id, `${tree.id} has combined only topics, so it needs combined_specification`);
+    }
+  }
+  return errors;
+}
+
 function linkErrors(content) {
   const errors = [];
   const seen = new Map();
@@ -1009,6 +1095,7 @@ export async function validateContent(content, { checkMaths, validators = create
   if (errors.length) return errors;
   errors.push(
     ...linkErrors(content),
+    ...combinedErrors(content),
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
