@@ -17,18 +17,18 @@ that reproduces the bug.
 
 ## 2. Test layers
 
-| Layer                 | Tool                                                              | Where            | Runs                                 |
-| --------------------- | ----------------------------------------------------------------- | ---------------- | ------------------------------------ |
-| Unit (pure logic)     | Vitest                                                            | `packages/core`  | Every push, every PR                 |
-| Unit (scripts)        | `node --test`                                                     | `scripts/`       | Every push, every PR                 |
-| Component             | Vitest + Testing Library                                          | `apps/web`       | Every push, every PR                 |
-| API integration       | Vitest + Hono `app.request`, Postgres via PGlite or a Neon branch | `apps/api`       | Every push, every PR                 |
-| Contract              | Shared Zod schemas used by both web and API                       | `packages/core`  | Every PR                             |
-| Maths engine          | pytest                                                            | `services/maths` | Every push, every PR                 |
-| Content validation    | JSON Schema + answer checks (maths answers checked by the engine) | `content/`       | Every PR touching content            |
-| End-to-end            | Playwright (phone, tablet, desktop viewports)                     | `e2e/`           | PRs into `dev`, `staging` and `main` |
-| Accessibility         | axe-core inside Playwright; WCAG 2.2 AA                           | `e2e/`           | PRs into `dev`, `staging` and `main` |
-| AI marking evaluation | Golden set of answers with known marks; tolerance ±1 level        | `evals/`         | Weekly and on prompt changes         |
+| Layer                 | Tool                                                                                                                                                                            | Where            | Runs                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------ |
+| Unit (pure logic)     | Vitest                                                                                                                                                                          | `packages/core`  | Every push, every PR                 |
+| Unit (scripts)        | `node --test`                                                                                                                                                                   | `scripts/`       | Every push, every PR                 |
+| Component             | Vitest + Testing Library                                                                                                                                                        | `apps/web`       | Every push, every PR                 |
+| API integration       | Vitest + Hono `app.request`, Postgres via PGlite or a Neon branch                                                                                                               | `apps/api`       | Every push, every PR                 |
+| Contract              | Shared Zod schemas used by both web and API                                                                                                                                     | `packages/core`  | Every PR                             |
+| Maths engine          | pytest                                                                                                                                                                          | `services/maths` | Every push, every PR                 |
+| Content validation    | JSON Schema + answer checks (maths answers checked by the engine); `pnpm content:exact-check` re-checks every item's units, chemical equations and equation-sheet lookups (G16) | `content/`       | Every PR touching content            |
+| End-to-end            | Playwright (phone, tablet, desktop viewports)                                                                                                                                   | `e2e/`           | PRs into `dev`, `staging` and `main` |
+| Accessibility         | axe-core inside Playwright; WCAG 2.2 AA                                                                                                                                         | `e2e/`           | PRs into `dev`, `staging` and `main` |
+| AI marking evaluation | Golden set of answers with known marks; tolerance ±1 level                                                                                                                      | `evals/`         | Weekly and on prompt changes         |
 
 ## 3. Coverage gates
 
@@ -108,9 +108,17 @@ sweep does this (W21, section 7): its tier 1 tests are tagged `@contrast`, the s
 too. Tier 2 (`@contrast-painted`) has its own workflow, `contrast-painted.yml`. Before each
 `playwright install --with-deps` the jobs delete the runner image's `packages.microsoft.com` apt
 source, which is no longer signed on ubuntu-26.04 and can fail `apt-get update` (G12). The install
-itself runs through `bash scripts/retry.sh 3 20 …` (up to three attempts, 20 s then 40 s apart),
-after a step that points apt at the runner's Azure mirror instead of security.ubuntu.com and sets
-`Acquire::Retries "5"`, because security.ubuntu.com sometimes refuses a runner for minutes (G15).
+itself runs through `bash scripts/retry.sh 3 20 --timeout 240 …` (up to three attempts, 20 s then
+40 s apart, each stopped after 240 s), after a step that points apt at the runner's Azure mirror
+instead of security.ubuntu.com and sets `Acquire::Retries "5"` and `Acquire::http::Timeout "30"`,
+because security.ubuntu.com sometimes refuses a runner for minutes (G15) and a stalled download
+otherwise hangs until the 15-minute job limit cancels the shard instead of failing and retrying (G17).
+The same step sets `DPkg::Lock::Timeout "120"`, so a retry waits for the dpkg lock if a stopped
+attempt's root `apt-get` is still finishing. Before each retry, `--before-retry 'bash scripts/apt-unstick.sh'` kills a
+stopped attempt's leftover root `apt-get` (it survives the stop and holds the dpkg lock), runs
+`dpkg --configure -a`, and moves apt (its sources and `/etc/apt/apt-mirrors.txt`) to another
+Ubuntu mirror, so the retry does not wait on the same slow host. The mirror step also replaces the
+regional EC2 mirror that AWS-hosted runners list (24 kB/s on #691) with the Azure mirror up front (G18).
 Every axe check goes through `axeWhenSettled(page)` (`e2e/tests/support/axe.ts`): it waits for
 finite animations to finish first, because axe measures colours as drawn and a button still fading
 in reads as low contrast. The rules stay WCAG 2.2 A/AA (or what the check passes in `configure`).

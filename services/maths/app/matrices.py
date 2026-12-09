@@ -37,7 +37,8 @@ import re
 from typing import Callable
 
 from sympy import (
-    Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, count_ops, diag, expand, eye, pi, simplify, sin, zeros,
+    Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, count_ops, diag, expand, eye, nan, oo, pi,
+    preorder_traversal, simplify, sin, zeros, zoo,
 )
 
 from app.equivalence import is_zero, parse
@@ -73,6 +74,26 @@ def _is_matrix(value) -> bool:
     return isinstance(value, ImmutableMatrix)
 
 
+def _exists(value: Value) -> Value:
+    """The value, when every number in it is a number. 1/0, 0^-1, 0/0 and log(0) are read without
+    complaint by the ordinary reader and are not values: a matrix holding one is not a matrix, and
+    no later step (rank, an inverse, a product with 0, an entry picked from elsewhere) may swallow
+    it. Every value the reader produces passes through here, so the rule holds at every step."""
+    entries = value if _is_matrix(value) else [value]
+    if any(entry.has(zoo, oo, nan) for entry in entries):
+        raise NotDefined("That has no value: it divides by zero or is otherwise not a number")
+    return value
+
+
+def _entry(text: str) -> Expr:
+    """One entry of a matrix, read by the ordinary reader. Whether it is a number is decided from
+    the entry AS WRITTEN: the reader simplifies (1/0)^-1 to 0, so every part of what was written is
+    checked before anything is cancelled."""
+    for part in preorder_traversal(parse(text, evaluate=False, exact=True)):
+        _exists(part.doit())
+    return _exists(parse(text, exact=True))
+
+
 def _literal(text: str) -> ImmutableMatrix:
     """``[[a, b], [c, d]]`` as a matrix; every entry goes through the ordinary safe parser."""
     inner = text.strip()[1:-1].strip()
@@ -85,7 +106,7 @@ def _literal(text: str) -> ImmutableMatrix:
         cells = [cell.strip() for cell in row.split(",")]
         if any(not cell for cell in cells):
             raise ValueError(f"A matrix entry is missing in {text!r}")
-        rows.append([parse(cell, exact=True) for cell in cells])
+        rows.append([_entry(cell) for cell in cells])
     if len({len(row) for row in rows}) != 1:
         raise ValueError(f"Every row of a matrix needs the same number of entries: {text!r}")
     if len(rows) > MAX_SIZE or len(rows[0]) > MAX_SIZE:
@@ -207,7 +228,12 @@ class _Reader:
         return self.power()
 
     def power(self) -> Value:
-        base = self.atom()
+        # Every value passes through here on its way into the expression: a literal, a name, a
+        # bracket, a function, a power. Sums and products of values that exist also exist.
+        return _exists(self.raised())
+
+    def raised(self) -> Value:
+        base = _exists(self.atom())
         if self.peek() != "^":
             return base
         self.take("^")

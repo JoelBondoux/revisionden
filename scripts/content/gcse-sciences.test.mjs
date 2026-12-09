@@ -194,7 +194,8 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
 // formulas, so each formula is a definition for the owner's individual approval; the one number
 // the DfE does give (24 dm3) is a quote. Relative atomic masses are "taken as" values, rounded
 // by us, citing CIAAW by page only; the Avogadro constant cites BIPM. Nothing from iupac.org.
-test('the chemistry standard results: definitions, one DfE quote, and cited constants, all draft', () => {
+// The owner signed off all 22 on 2026-12-08 and gave the chlorine wording; the lead recorded it.
+test('the chemistry standard results: definitions, one DfE quote, and cited constants, signed off by the owner', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-chemistry');
   assert.ok(file, 'content/standard-results/gcse-chemistry.json should exist');
   const results = file.data.results;
@@ -204,8 +205,11 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   assert.equal(byRoute('definition').length, 21);
   for (const r of results) {
     assert.match(r.id, /^gcse-chemistry-result-[a-z0-9-]+$/);
-    assert.equal(r.verification.status, 'draft', r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    assert.equal(r.verification.status, 'verified', r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].result, 'pass', r.id);
     assert.ok(r.citations?.length >= 1, `${r.id} cites its source`);
     assert.doesNotMatch(JSON.stringify(r.citations), /iupac\.org|aqa\.org\.uk/i, r.id);
     if (r.route === 'definition') assert.equal(r.needs_human_approval, true, r.id);
@@ -221,8 +225,15 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
     assert.equal(new URL(c.url).hostname, 'www.ciaaw.org', r.id);
     assert.equal(c.quote, undefined, `${r.id}: CIAAW is cited, never quoted`);
     assert.match(r.statement, /is taken as \d+(\.5)?[,.]/, r.id);
-    assert.match(r.statement, /rounded by RevisionDen/, r.id);
+    // Chlorine carries the owner's own wording, which makes no rounding claim.
+    if (r.id !== 'gcse-chemistry-result-ar-chlorine')
+      assert.match(r.statement, /rounded by RevisionDen/, r.id);
   }
+  const chlorine = results.find((r) => r.id === 'gcse-chemistry-result-ar-chlorine');
+  assert.equal(
+    chlorine.statement,
+    "For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.",
+  );
   const avogadro = results.find((r) => r.id === 'gcse-chemistry-result-avogadro-constant');
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);

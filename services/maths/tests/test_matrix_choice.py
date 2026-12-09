@@ -417,3 +417,27 @@ def test_the_zero_vector_counts_as_parallel_to_every_vector():
     assert decide("parallel([[0], [0]], [[1], [2]])") is True
     assert decide("parallel([[1, 1], [1, 1]] [[1], [-1]], [[1], [-1]])") is True
     assert decide("parallel([[1], [2]], [[2], [5]])") is False
+
+
+def test_two_values_that_differ_only_through_the_first_and_ninth_letters_are_proved_different():
+    # Each letter is tried with its own value. When the values were reused after eight letters, a and
+    # i were always given the same number and a difference that is a multiple of (a - i) vanished.
+    from app.matrix_choice import _proved_different
+
+    left = evaluate("[[a b, a c, a d, a e], [a f, a g, a h, 0]]")
+    right = evaluate("[[i b, i c, i d, i e], [i f, i g, i h, 0]]")
+    assert _proved_different(left, right)
+    assert _proved_different(evaluate("[[a, b, c], [d, e, f], [g, h, i]]"), evaluate("[[i, b, c], [d, e, f], [g, h, a]]"))
+    assert not _proved_different(left, left)
+
+
+@pytest.mark.parametrize("count", [1, 8, 9, 16, 17, 26, 52])
+def test_every_letter_is_tried_with_a_value_of_its_own_however_many_letters_there_are(count):
+    from app.matrix_choice import samples
+
+    tried = list(samples(count))
+    assert len(tried) >= 3
+    for values in tried:
+        assert len(values) == count
+        assert len(set(values)) == count
+        assert all(value != 0 and value.is_rational for value in values)
