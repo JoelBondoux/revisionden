@@ -256,6 +256,35 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
+
+`app/templates/alevel_cs_scheduling.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.2.1 (d): first come first served (when a process finishes), shortest job first (the
+finishing order with every process waiting from time 0, and when a process finishes with staggered
+arrivals), shortest remaining time and round robin (when a process finishes).
+
+- The CS engine (`app/cs/scheduling.py`) works out each schedule for the answer. Each `recheck`
+  checks the question is the one its parameters draw, reads the processes back from the question
+  and works the schedule out by its own second method (a closed formula for first come first
+  served, event-to-event jumps for shortest remaining time, one time unit at a time round the
+  remaining processes for round robin), then checks the answer, every stretch of processor time
+  the explanation lists and its final clause. The cross-check caught a recheck bug while the
+  templates were written (round robin skipped the next process after one finished), so the engine
+  and the recheck do disagree when either is wrong.
+- Every question states what it depends on: no time to switch between processes; for shortest job
+  first, that a process runs to the end once it starts; for shortest remaining time, that a shorter
+  arrival interrupts; for round robin, the time quantum, that all processes arrive at time 0 in
+  the listed order, that a process that still needs time joins the back of the queue and that a
+  process gives up the processor as soon as it finishes. Parameters are drawn so that no tie ever
+  decides a schedule (distinct needs; `srt_has_tie` for shortest remaining time).
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items the way each statement rules out (a wrong answer or order, a wrong stretch, a
+  changed need in the question) and expect the recheck to fail.
+- Every item declares how its algorithm works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the need for and functions of
+  systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
+- No model checks yet (no live model calls in this change).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
