@@ -267,7 +267,7 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
 software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
-waits on a ruling on how to show a table and a query.
+is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
