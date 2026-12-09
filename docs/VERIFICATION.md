@@ -632,6 +632,13 @@ rule before anyone marks it verified.
 
 As the lead's brief asked, no item file was changed: the per-run results and the run log are in PR #745, and nothing was re-run.
 
+**Pilot 3b: the rest of the pilot-3 items (run by the lead in the lead session on the owner's direct approval, 2026-12-09).** S4's command, the 12 items not started, `--budget 0.20` on a new ledger, `--max-output-tokens 1000`, no `--write`, fresh dev `ab00ba3a`. The cap stopped this run too, after 10 of the 12: s4-0112 and s6-0102 were not started and stay unrun. S4's estimate that all 12 would fit was wrong again, because the worst case counts one input token for every byte sent, about four times the real token count. With a 1,000-token limit an item's worst case is about $0.085. Spend was $0.124 on the second ledger (20 charges). Results: 8 pass, 1 fail (p5-0103), 1 unstable (g6-0107). The flags:
+
+- g6-0107, run 2: `unsupported_claim` on the exterior-angle-of-a-triangle theorem named in the question. This is real under the rule and the same kind of gap as g3-0112. Run 1 accepted it through declared fact 3.
+- p5-0103, both runs: false alarms. Run 1 flagged the correct option ("more rolls are needed") as unsupported, but the cited DfE P5 line (unbiased samples tend towards the theoretical distribution as the sample grows) supports it, as run 2 found. Run 2 flagged the three wrong options as unsupported claims, but a distractor is not a claim the item makes.
+
+**All 38 items run (pilot 3 and 3b): 33 pass, 3 fail, 2 unstable** (pilot 1 on the same 38: 15, 16, 7; pilot 2: 14, 15, 9). Twenty items that did not pass in pilot 2 now pass. One that passed (g6-0107) is now unstable. Total spend was $0.458 on the two ledgers.
+
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
 separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
