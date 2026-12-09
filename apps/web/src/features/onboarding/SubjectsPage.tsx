@@ -17,8 +17,11 @@ import { Button, Card, Pill } from '../../components';
 import { BackIcon } from '../../components/icons';
 import { LinkButton } from '../../components/links';
 import { BoardAndTier, newChoice } from './BoardAndTier';
+import { OnboardingApiError } from './api';
 import { ChoiceGroup } from './ChoiceGroup';
 import {
+  COMBINED_CLASH,
+  refusalLine,
   clashLine,
   clashingChoices,
   listNames,
@@ -369,7 +372,11 @@ export function SubjectsPage() {
       await reload();
       return true;
     } catch (err) {
-      setError(errorText(err, 'Could not save that.'));
+      setError(
+        err instanceof OnboardingApiError && err.code === COMBINED_CLASH
+          ? refusalLine(views)
+          : errorText(err, 'Could not save that.'),
+      );
       return false;
     }
   };

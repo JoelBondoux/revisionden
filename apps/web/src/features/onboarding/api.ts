@@ -34,10 +34,10 @@ import {
 } from '@revisionden/core';
 
 /** A failed onboarding request, with the server's own message when it sent one. */
-/** GET /v1/subjects (W36). Defined here until F's endpoint brings a core schema. */
-const SubjectViewsSchema = z.array(
-  z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) }),
-);
+/** GET /v1/subjects (W36, F's #721): every onboarding subject, `drawsOn` [] when ordinary. */
+const SubjectViewsSchema = z.object({
+  subjects: z.array(z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) })),
+});
 
 export class OnboardingApiError extends Error {
   constructor(
@@ -265,7 +265,7 @@ export function createOnboardingApi({
         'DELETE',
       );
     },
-    getSubjectViews: () => request('v1/subjects', SubjectViewsSchema),
+    getSubjectViews: async () => (await request('v1/subjects', SubjectViewsSchema)).subjects,
     getMySubjects: () => request('v1/student/subjects', StudentSubjectsSchema),
     addMySubject: (choice) => request('v1/student/subjects', EnrolmentSchema, choice),
     removeMySubject: async (subjectId) => {

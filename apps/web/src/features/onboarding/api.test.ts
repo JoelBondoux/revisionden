@@ -261,7 +261,7 @@ describe('onboarding API client', () => {
         drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
       },
     ];
-    const fetch = fakeFetch(200, views);
+    const fetch = fakeFetch(200, { subjects: views });
     const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch });
     expect(await api.getSubjectViews()).toEqual(views);
     expect(String(fetch.mock.calls[0]![0])).toBe('https://api.test/v1/subjects');

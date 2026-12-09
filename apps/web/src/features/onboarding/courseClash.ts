@@ -51,3 +51,14 @@ export const listNames = (ids: readonly string[]) => list(ids.map(nameOf));
 export function clashLine(course: SubjectView): string {
   return `${nameOf(course.subjectId)} already covers ${list(course.drawsOn.map(nameOf))}. Pick it, or pick the separate sciences.`;
 }
+
+/** The server refused a clashing study subject (409 `combined_clash`, F's #721). */
+export const COMBINED_CLASH = 'combined_clash';
+
+/** The reason to show for a refusal: from the course when known, else the design's own line. */
+export function refusalLine(views: readonly SubjectView[]): string {
+  const course = courses(views)[0];
+  return course
+    ? clashLine(course)
+    : 'Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate sciences.';
+}

@@ -333,6 +333,21 @@ describe('SubjectsPage (parent)', () => {
       expect(notice).toHaveTextContent('Remove the one Comet_7 is not taking.');
     });
 
+    it('says why when the server refuses a clashing study subject', async () => {
+      const { api, user } = setup([subject('gcse-maths', 'AQA', 'higher')]);
+      api.addChildSubject = vi.fn(async () => {
+        throw new OnboardingApiError('combined_clash', 'Refused.', 409);
+      });
+      await screen.findByRole('region', { name: 'Maths' });
+      await user.click(
+        within(screen.getByRole('group', { name: 'Add a subject' })).getByRole('button', {
+          name: 'Combined Science',
+        }),
+      );
+      await user.click(screen.getByRole('button', { name: 'Add Combined Science' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent(LINE);
+    });
+
     it('does not ask when the separate science is just for fun', async () => {
       setup(
         [
