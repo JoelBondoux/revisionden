@@ -292,7 +292,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
-- Proof: maths engine, identity proved: a**m * a**n = a**(m + n)
+- Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -304,7 +304,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
-- Proof: maths engine, identity proved: a**m / a**n = a**(m - n)
+- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -316,7 +316,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "multiplying a single term over a bracket"
-- Proof: maths engine, identity proved: a*(b + c) = a*b + a*c
+- Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -328,7 +328,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "expanding products of two or more binomials"
-- Proof: maths engine, identity proved: (x + a)*(x + b) = x**2 + (a + b)*x + a*b
+- Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes

@@ -537,3 +537,48 @@ def test_increasing_is_proved_for_every_n_or_refused_never_read_off_a_few_terms(
 def test_a_value_that_is_not_a_number_is_refused_in_every_sequences_input(kind, check):
     message = _refused(kind, **check)
     assert "not a number" in message or "not defined in the real numbers" in message, message
+
+
+# --- self-review for wrong passes (2026-12-09): what is written, not what it simplifies to -----
+
+def wrong(kind: str, **check) -> str:
+    """The reason a check fails as a wrong answer (not as an error in the check itself)."""
+    result = run_check({"id": "s", "kind": kind, **check})
+    assert not result["ok"] and not result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+def test_a_binomial_answer_must_be_defined_wherever_the_expansion_is():
+    cube = {"expression": "(1 + 2x)^3"}
+    assert ok("binomial", **cube, answer="1 + 6x + 12x^2 + 8x^3")
+    for answer in ("1 + 6x + 12x^2 + 8x^4/x", "1 + 6x + 12x^2 + 8sqrt(x)^6",
+                   "(1 + 6x + 12x^2 + 8x^3)*ln(x)/ln(x)"):
+        assert "not defined everywhere" in wrong("binomial", **cube, answer=answer), answer
+    series = {"expression": "(1 + x)^(-1)", "terms": 3}
+    assert ok("binomial", **series, answer="1 - x + x^2")
+    assert "not defined everywhere" in wrong("binomial", **series, answer="1 - x + x^3/x")
+    # Not defined only outside where the expansion is valid (|x| < 1): still the expansion.
+    assert ok("binomial", **series, answer="1 - x + x^2*(x - 2)/(x - 2)")
+
+
+def test_a_binomial_expression_must_have_the_form_as_written():
+    for expression in ("(1 + 2x^2/x)^3", "(1 + 2sqrt(x)^2)^3", "(1 + 2x)^3*x/x",
+                       "(1 + 2x)^4/(1 + 2x)"):
+        message = error("binomial", expression=expression, answer="1 + 6x + 12x^2 + 8x^3")
+        assert message.startswith("could not check") and "form" in message, message
+    assert ok("binomial", expression="1/(1 + x)", terms=3, answer="1 - x + x^2")
+    assert ok("binomial", expression="sqrt(1 + x)", terms=2, answer="1 + x/2")
+    assert ok("binomial", expression="(2 + x/2)^2", answer="4 + 2x + x^2/4")
+
+
+def test_an_nth_term_answer_must_be_defined_at_every_term():
+    line = {"first": "3", "difference": "4", "find": "nth_term"}
+    assert ok("arithmetic", **line, answer="4n - 1")
+    assert ok("arithmetic", **line, answer="4n^2/n - 1")          # n is never 0
+    for answer in ("4n - 1 + 0*sqrt(n - 5)", "(4n - 1)*(n - 2)/(n - 2)", "4n - 1 + 0*ln(n - 1)"):
+        assert "not defined" in wrong("arithmetic", **line, answer=answer), answer
+    powers = {"first": "2", "ratio": "3", "find": "nth_term"}
+    assert ok("geometric", **powers, answer="2*3^(n - 1)")
+    assert "not defined" in wrong("geometric", **powers, answer="2*3^(n - 1)*(n - 2)/(n - 2)")
+    assert "not defined" in wrong("arithmetic", first="3", difference="4", find="sum_formula",
+                                  answer="n(2n + 1)*(n - 3)/(n - 3)")

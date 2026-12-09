@@ -652,3 +652,49 @@ def test_a_value_that_is_not_a_number_is_refused_in_every_coordinate_input(kind,
     message = error(kind, **check)
     assert message.startswith("could not check") and (
         "not a number" in message or "not defined in the real numbers" in message), message
+
+
+# --- review findings on #518 (2026-12-09) -----------------------------------------------------
+
+def test_one_substitution_is_chosen_for_both_coordinates():
+    """x = t, y = sin(t) was read with u = t for x and u = tan(t/2) for y, giving the algebraic
+    curve y = 2x/(1 + x^2), which is not the curve (that is y = sin(x))."""
+    mixed = {"x": "t", "y": "sin(t)"}
+    assert error("cartesian", **mixed, answer="y = 2x/(1 + x^2)").startswith("could not check")
+    assert error("cartesian", **mixed, answer="y = sin(x)").startswith("could not check")
+    assert error("cartesian", x="cos(t)", y="t^2", answer="y = x").startswith("could not check")
+    assert error("cartesian", x="t + cos(t)", y="sin(t)",
+                 answer="y = x").startswith("could not check")
+    # A coordinate that does not change is still fine beside trigonometry, and so is all-trig.
+    assert ok("cartesian", x="3cos(t)", y="3sin(t)", answer="x^2 + y^2 = 9")
+    assert ok("cartesian", x="t", y="3", answer="y = 3")
+
+
+def test_an_intersection_equation_restricted_as_written_is_refused():
+    """y = x^2/x reads as y = x, which is defined at 0; as written it is not, so 0 was accepted
+    as a meeting point with y = 0 though the first curve is not there."""
+    for equations in (["y = x^2/x", "y = 0"], ["y = 0", "y = x^2/x"],
+                      ["y = sqrt(x)^2", "y = x"], ["y*x/x = 1", "y = x"]):
+        message = error("intersection", equations=equations, find="x", solutions=["0"])
+        assert message.startswith("could not check") and "as written" in message, message
+    # A number under a fraction bar restricts nothing.
+    assert ok("intersection", equations=["y = x^2/2", "y = x/2"], find="x", solutions=["0", "1"])
+
+
+def test_a_cartesian_answer_must_be_defined_where_the_curve_is():
+    """y = sqrt(x)^4 simplifies to y = x^2 but covers only x >= 0; x = t, y = t^2 covers it all."""
+    whole = {"x": "t", "y": "t^2"}
+    assert not ok("cartesian", **whole, answer="y = sqrt(x)^4")
+    assert "only part" in error("cartesian", **whole, answer="y = sqrt(x)^4")
+    assert not ok("cartesian", **whole, answer="y = x^2*sqrt(x)/sqrt(x)")
+    assert not ok("cartesian", **whole, answer="sqrt(y)^2 = x^2*ln(x)/ln(x)")
+    # One point removed is not the curve either (the engine's rule everywhere: 2x^2/x is not 2x).
+    assert "only part" in error("cartesian", **whole, answer="y = x^3/x")
+    assert not ok("cartesian", x="3cos(t)", y="3sin(t)", answer="x^2 + y^2 = 9x/x")
+    # Restricted only where the curve is not anyway: fine.
+    assert ok("cartesian", x="t^2", y="t^4", x_range=[[0, None]], answer="y = sqrt(x)^4")
+    assert ok("cartesian", x="t + 1", y="1/t", answer="y = 1/(x - 1)")
+    assert ok("cartesian", x="t + 1", y="1/t", answer="y(x - 1) = 1")
+    assert ok("cartesian", x="2t", y="t^2", answer="y = sqrt(x^4)/4")
+    assert ok("cartesian", x="1/t", y="t", answer="y = 1/x")
+    assert ok("cartesian", x="1/t", y="t", answer="x = 1/y")
