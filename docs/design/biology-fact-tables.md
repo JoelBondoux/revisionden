@@ -23,7 +23,12 @@ row is wrong or the generating code is wrong, and both are checked.
 
 ## 2. The fact row
 
-Proposed file: `content/fact-tables/gcse-biology-<section>.json`, one per tree section.
+File: `content/fact-tables/<subject>.json`, one per subject (built 2026-12-09:
+`content/schemas/fact-table.schema.json`, rules in `scripts/content/fact-tables.mjs`). The row as
+built differs a little from the first sketch below: `status`, `version` and `checks` sit in a
+`verification` block; each citation has a `role` (states, scope or partial); `source_route` is
+dfe, official or curriculum (never none); a row can be `held`; `parts`, `learning_point` and
+`batch` are not there yet (they come with the generator).
 
 ```json
 {
@@ -179,12 +184,12 @@ rate a batch of 50 rows is **about $0.16**, or under $0.25 allowing for re-runs 
 
 ## 7. What is needed outside S8's lane
 
-| Area                               | Change                                                                                                                            |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Content schemas and validator (S5) | A fact-table schema; the row rules in section 2; a `fact_rows` list on items; refuse an item built on a row that is not verified. |
-| Quote checker (V)                  | Allow each newly approved source's host (for example nhs.uk), with its attribution line recorded.                                 |
-| Credits page (L, W)                | The NHS website's required statement, if the lead approves it as a source.                                                        |
-| Lead                               | Take the paid-check cost estimate to the owner; confirm the reading of the NHS attribution rule; record each batch's approvals.   |
+| Area                          | Change                                                                                                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Content schemas and validator | A fact-table schema and the row rules: built by S8 on the lead's ruling (2026-12-09). Still to come with the generator: a `fact_rows` list on items, and refusing an item built on a row that is not verified. |
+| Quote checker (V)             | Allow each newly approved source's host (for example nhs.uk), with its attribution line recorded.                                                                                                              |
+| Credits page (L, W)           | The NHS website's required statement, if the lead approves it as a source.                                                                                                                                     |
+| Lead                          | Take the paid-check cost estimate to the owner; confirm the reading of the NHS attribution rule; record each batch's approvals.                                                                                |
 
 S8 then builds, test first: the generator (plain code, no model), the clash check, the sign-off
 page, and the first verified rows.
