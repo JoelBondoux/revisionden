@@ -138,7 +138,7 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
-- Combined Science in the app (F39 foundations; F40 to follow; lead rulings and owner decision
+- Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
   2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
   - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
     and `combined_only` marks, inherited from the topics above and, for separate only, from the
@@ -151,6 +151,9 @@ Tags: #product #rules #limits #defaults
   - Lead: one tier, from the Combined enrolment, for all three sciences. Only new study adds of
     Combined with a separate science are refused; an existing pair keeps working and the parent
     is asked to pick one. The rule is for study subjects only; interest subjects are unaffected.
+  - F40: every reader (map, lessons, starting test, recall, Today's plan, deck, stats) uses
+    `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
+    an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. Web screens to follow.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own

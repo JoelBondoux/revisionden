@@ -348,8 +348,24 @@ once alongside them. No answer is dropped from the stats. The grouping is a disp
 
 **Built so far.** F39 adds the marks, the stored views and the rules (`courseRoutes`,
 `itemShownInCourse` in `packages/core/src/course-view.ts`; `courseAllowedItem` in
-`apps/api/src/learning/course-view.ts`). No screen uses them yet. F40 routes every reading path
-through them, applies the one tier and the "never both" rule, and maps the stats.
+`apps/api/src/learning/course-view.ts`). F40 wires them in on the server:
+
+- Every path that reads a pupil's subjects goes through `studentCourse`: the map, lessons,
+  starting tests, recall, Today's plan, the flashcard deck and its interest limit, and the stats.
+  A Combined pupil sees Biology, Chemistry and Physics as their own subjects, never a
+  separate-only topic or item.
+- One tier: each science reached through Combined Science takes the Combined enrolment's tier
+  (Foundation hides Higher-only items in all three).
+- Stats: each science is its own mastery row and every answer counts. A science reached through
+  Combined Science is study or interest as the Combined enrolment is.
+- "Never both": a new study add that would pair Combined Science with a separate science it draws
+  on is refused with 409 `combined_clash`, on every parent add path (Add a subject, the Add a
+  child form, switching an interest subject to study, and the older enrolments route). Adding
+  for interest is always allowed. An existing pair keeps working, and
+  `GET /v1/students/:id/subjects` gives each of its subjects `clashesWith` so the parent can be
+  asked to pick one.
+- Still to come (web): the three science rows with the paired grade shown once, the "pick one"
+  line, and greying out a clashing choice in the picker.
 
 ## Interest subjects (F36, owner approved 2026-12-08; lead rulings on #622)
 

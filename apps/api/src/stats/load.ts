@@ -4,16 +4,9 @@
  */
 import { asc, eq, isNotNull, and } from 'drizzle-orm';
 import type { ActivityEvent, DayXp, StatsAnswer } from '@revisionden/core';
-import {
-  attempts,
-  dailyXp,
-  enrolments,
-  flashcards,
-  items,
-  topics,
-  type Database,
-} from '@revisionden/db';
+import { attempts, dailyXp, flashcards, items, topics, type Database } from '@revisionden/db';
 import { getProgress } from '../learning/progress';
+import { studentCourse } from '../learning/course-view';
 import { loadReminderSettings } from '../notifications/runner';
 import { limitOn, loadLimitContext } from '../daily-limit/state';
 import type { ReminderSettings } from '../notifications/schedule';
@@ -95,12 +88,11 @@ export async function loadStatsData(
     })),
   ];
 
-  const enrolled = await db
-    .select({ subjectId: enrolments.subjectId, kind: enrolments.kind })
-    .from(enrolments)
-    .where(eq(enrolments.studentId, studentId));
+  // F40: answers carry their content subject (a Combined pupil's sciences), so the course's
+  // content subjects decide study or interest: no answer is dropped, and each science is a row.
+  const course = await studentCourse(db, studentId);
   const ofKind = (kind: 'study' | 'interest') =>
-    new Set(enrolled.filter((e) => e.kind === kind).map((e) => e.subjectId));
+    new Set(course.subjectIds.filter((s) => course.kindOf(s) === kind));
 
   return {
     answers,

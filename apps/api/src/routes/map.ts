@@ -8,9 +8,9 @@
  * never opens an empty lesson (UX-3).
  */
 import { Hono } from 'hono';
-import { and, asc, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { buildTopicMap, type CardsDue, type TopicMap } from '@revisionden/core';
-import { attempts, enrolments, items, mastery, topics } from '@revisionden/db';
+import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { ApiError } from '../errors';
 import { todaysCards } from '../learning/card-limit';
@@ -19,6 +19,7 @@ import { lessonReadyItem, servableItem } from '../learning/items';
 import { getProgress } from '../learning/progress';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
+import { courseAllowedTopic, studentCourse } from '../learning/course-view';
 
 const noSubject = () =>
   new ApiError(404, 'no_subject', 'Choose a subject first: the student has none yet');
@@ -34,11 +35,12 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
     const studentId = c.var.student.studentId;
     // Tier filter (F30): a Higher-only topic never opens for a Foundation pupil.
     const pickable = await pickableFor(db, studentId, ready);
-    const enrolled = await db
-      .select()
-      .from(enrolments)
-      .where(eq(enrolments.studentId, studentId))
-      .orderBy(asc(enrolments.createdAt), asc(enrolments.subjectId));
+    // F40: a Combined pupil's sciences are each a subject here (three rows, owner 2026-12-09).
+    const course = await studentCourse(db, studentId);
+    const enrolled = course.subjectIds.map((subjectId) => ({
+      subjectId,
+      tier: course.tierOf(subjectId),
+    }));
     // Servable items per enrolled subject: the map opens on the first subject with questions,
     // and the subject switcher marks the others "coming soon" (owner bug RD-MBXKTC).
     const counts =
@@ -102,7 +104,8 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
       })
       .from(topics)
       .leftJoin(items, and(eq(items.topicId, topics.id), pickable))
-      .where(eq(topics.subjectId, subjectId))
+      // F40: a topic outside the pupil's course (separate only, for a Combined pupil) is hidden.
+      .where(and(eq(topics.subjectId, subjectId), courseAllowedTopic(course.routes)))
       .groupBy(topics.id);
     // An unknown subject (no topics and not one the student takes) is still "choose a subject".
     if (treeTopics.length === 0 && !subjects.some((s) => s.subjectId === subjectId)) {

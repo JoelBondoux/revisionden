@@ -32,6 +32,7 @@ import {
   topics,
   type Database,
 } from '@revisionden/db';
+import { refuseClashingChoices, refuseStudyClash, studyClashes } from '../learning/course-view';
 import { servableItem } from '../learning/items';
 import type { AppEnv } from '../context';
 import { ApiError, notFound } from '../errors';
@@ -125,6 +126,10 @@ export function onboardingRoutes({ db, clock }: { db: Database; clock: Clock }) 
         problems.map((p) => `${p.subjectId}: ${SUBJECT_PROBLEMS[p.problem]}`),
       );
     }
+    await refuseClashingChoices(
+      db,
+      input.subjects.map((s) => s.subjectId),
+    );
 
     let student: StudentRow;
     try {
@@ -268,6 +273,9 @@ async function saveChoice(
     if (!(e instanceof ApiError)) throw e;
     throw new ApiError(400, 'invalid_subjects', 'That board, tier or kind does not fit', e.details);
   }
+  if (row.kind !== 'study' && kind === 'study') {
+    await refuseStudyClash(db, row.studentId, row.subjectId);
+  }
   // Only the fields sent are written, so two quick picks (board, then tier) cannot undo each
   // other. Each is valid on its own: a board depends only on the subject, and so does a tier.
   const where = and(
@@ -347,8 +355,13 @@ export function parentSubjectRoutes({
       rows.map((r) => r.subjectId),
       config.serveDraftContent,
     );
+    const clashes = await studyClashes(db, rows);
     return c.json({
-      subjects: rows.map((r) => ({ ...toEnrolment(r), hasQuestions: ready.has(r.subjectId) })),
+      subjects: rows.map((r) => ({
+        ...toEnrolment(r),
+        hasQuestions: ready.has(r.subjectId),
+        ...(clashes.has(r.subjectId) ? { clashesWith: clashes.get(r.subjectId) } : {}),
+      })),
     });
   });
 
@@ -357,6 +370,7 @@ export function parentSubjectRoutes({
     const choice = await readJson(c, AddSubjectRequestSchema);
     const kind = enrolmentKind(choice);
     checkChoice(student.yearGroup, choice, kind);
+    if (kind === 'study') await refuseStudyClash(db, student.id, choice.subjectId);
     const [row] = await db
       .insert(enrolments)
       .values({ studentId: student.id, ...choice, kind })

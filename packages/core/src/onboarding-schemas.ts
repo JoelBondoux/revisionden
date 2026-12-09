@@ -153,7 +153,17 @@ export type AddSubjectRequest = z.infer<typeof AddSubjectRequestSchema>;
  * whether any questions are ready yet ("questions coming soon" when not).
  */
 export const ParentSubjectsSchema = z.object({
-  subjects: z.array(EnrolmentSchema.extend({ hasQuestions: z.boolean() })),
+  subjects: z.array(
+    EnrolmentSchema.extend({
+      hasQuestions: z.boolean(),
+      /**
+       * F40: other study subjects this one clashes with (Combined Science and a separate science
+       * it draws on). Only an existing pair has one; the parent is asked to pick one. Missing
+       * means none.
+       */
+      clashesWith: z.array(z.string()).optional(),
+    }),
+  ),
 });
 export type ParentSubjects = z.infer<typeof ParentSubjectsSchema>;
 export type ParentSubject = ParentSubjects['subjects'][number];
