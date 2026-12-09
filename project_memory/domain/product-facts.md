@@ -166,10 +166,13 @@ Tags: #product #rules #limits #defaults
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
 - Two-model check, first run (S8, 2026-12-09): all 123 curriculum-route draft biology rows were
   checked with `gpt-5.4-2026-03-05` and `gemini-3.1-pro-preview` (`gemini-2.5-pro` has no listed
-  price, so it is not used; lead ruling). 115 rows passed both checks; 8 go back to the owner
-  (rows 9, 12, 64, 67, 117, 122, 138, and 121, which was dropped because no DfE line covers it, so
-  175 draft rows remain). Spend: US$0.86 of the US$5 cap. Record, prices with their sources, and
-  ledger: `docs/drafts/biology-fact-rows-model-check.md`, `biology-fact-rows.prices.json`,
+  price, so it is not used; lead ruling). 115 passed both checks at once; of the 8 that did not,
+  rows 12 and 117 were re-cited to a better-fitting DfE line and then passed, rows 9, 64, 67, 121
+  and 122 were dropped (no DfE line covers them; they stay listed with reasons and can come back
+  if a stating source is found), and row 138 is held for the owner (wording). So 117 rows have
+  passed both checks and 171 draft rows remain. A split verdict does not pass. Spend: US$0.88
+  of the US$5 cap. Record, prices with their sources, and ledger:
+  `docs/drafts/biology-fact-rows-model-check.md`, `biology-fact-rows.prices.json`,
   `biology-fact-rows.spend.json`. Model checks only: no row is verified until the lead records the
   owner's approval.
 - Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and

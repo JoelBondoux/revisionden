@@ -9,6 +9,7 @@ human-approved" only once the lead has recorded the owner's approval
 - Tool: `pnpm content:fact-rows --paid` at commit `e9adcc8` (the hard-cap fix, #710), unchanged.
 - Rows: all 123 curriculum-route rows in `biology-fact-rows.json`, in three runs on 2026-12-09
   from 13:22 UTC: 1 row (to confirm both providers accept the output limit), 19 rows, 103 rows.
+  A fourth run re-checked rows 12 and 117 after they were re-cited (see below).
 - Models, as each provider reported them: `gpt-5.4-2026-03-05` (OpenAI) and
   `gemini-3.1-pro-preview` (Google). `gemini-2.5-pro` was not used because it has no listed price
   (lead ruling, 2026-12-09).
@@ -28,20 +29,23 @@ Read by the lead on 2026-12-09 from the providers' own pages; the tool's copy is
 ## Spend
 
 Counted from the token use each provider reported; every charge is in
-`biology-fact-rows.spend.json` (246 charges, all settled, none held or unresolved).
+`biology-fact-rows.spend.json` (250 charges, all settled, none held or unresolved).
 
 |                             | US$        |
 | --------------------------- | ---------- |
-| OpenAI                      | 0.2089     |
-| Google                      | 0.6557     |
-| **Total, of the $5.00 cap** | **0.8645** |
+| OpenAI                      | 0.2121     |
+| Google                      | 0.6710     |
+| **Total, of the $5.00 cap** | **0.8831** |
 
 About $0.007 a row. The dearest single call was $0.0190.
 
 ## Results
 
-- 115 of 123 rows: both models said "correct" and "in scope".
-- 8 rows go back to the owner. Both checks sit on each row in `biology-fact-rows.json`.
+First check of the 123 rows:
+
+- 115 rows: both models said "correct" and "in scope".
+- 8 rows went back. The rule needs both models to say "correct" and "in scope", so a split does
+  not pass. The table gives both reasons for each.
 
 | Row | Statement                                                                                                           | OpenAI                                                                                                                                                                                                                                                                                                                        | Google                                                                                                                                                                                                                                                                                                                   |
 | --- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -54,13 +58,24 @@ About $0.007 a row. The dearest single call was $0.0190.
 | 138 | An antibody is specific: it works against one kind of pathogen and not against others.                              | fail: verdict incorrect: GCSE courses usually teach that an antibody is specific to one antigen, not to one whole kind of pathogen, because different pathogens can share antigens and one pathogen can have several antigens; this is part of explaining how the immune system defends the body against disease.             | pass: Explaining the role of the immune system includes describing how white blood cells produce specific antibodies to target specific pathogens.                                                                                                                                                                       |
 | 121 | Bacteria can reproduce quickly inside the body and may release toxins that make a person feel ill.                  | fail: not under the quoted DfE line: At GCSE level this is a correct description of how some bacterial pathogens cause disease, but the quoted curriculum line is about how communicable diseases are spread, not about how bacteria reproduce or produce toxins once inside the body.                                        | fail: not under the quoted DfE line: The statement explains how bacteria cause symptoms once inside the body, whereas the quoted curriculum line specifically focuses on how diseases are transmitted (spread) between organisms.                                                                                        |
 
-## What happens to the eight
+## What happened to the eight (lead's rulings, 2026-12-09)
 
-- **Row 121: dropped** (lead ruling, 2026-12-09). Both models said the fact is correct but not
-  under its DfE line, which is about how diseases spread. The DfE biology subject content has no
-  line on how pathogens make a person ill, so the row has no scope citation. It sits under
-  `dropped` in the data file.
-- **Rows 9, 12, 64, 67, 117, 122, 138: not decided.** They stay draft, with their failed checks,
-  until the lead rules. Row 138 is the only one where a model challenged the fact itself (an
-  antibody is specific to an antigen, not to a kind of pathogen); any rewording needs the owner,
-  and a reworded or re-cited row is checked again from scratch.
+For each, the DfE document itself (the cited PDF, same checksum) was read for a better-fitting
+line. A re-cited row is checked again from scratch, once.
+
+| Row | Outcome                                                                                                                                                                                                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 9   | **Dropped.** The only other DfE mention of the cell wall is as a plant defence, which does not cover the statement.                                                                                          |
+| 12  | **Re-cited and passed both checks.** New line: Appendix 4, list of apparatus and techniques, Biology item 7 (page 50), which names magnification and microscopes.                                            |
+| 64  | **Dropped.** The other candidate lines (diffusion into and out of cells; the key idea about adapted structures) are broader, not better fitting.                                                             |
+| 67  | **Dropped.** The other candidate lines (substances transported into organisms; the key idea about adapted structures) are broader, not better fitting.                                                       |
+| 117 | **Re-cited and passed both checks.** New line: "explain the role of the immune system of the human body in defence against disease" (page 12).                                                               |
+| 121 | **Dropped.** No DfE line covers how pathogens make a person ill.                                                                                                                                             |
+| 122 | **Dropped.** Same case as 121.                                                                                                                                                                               |
+| 138 | **Held, still draft, check failed.** One model said an antibody is specific to an antigen, not to a kind of pathogen. Rewording is the owner's decision; if reworded, the row is checked again from scratch. |
+
+Where things stand: of the 123 curriculum-route rows, **117 have passed both checks**, 5 are
+dropped and 1 (row 138) is held. Dropped rows sit under `dropped` in the data file with their
+reasons, so a stating source found later can bring one back under the official route. A re-cited
+row keeps its earlier citation and failed checks under `superseded`. The data file now holds 171
+rows.

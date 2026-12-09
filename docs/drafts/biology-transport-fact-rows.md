@@ -1,5 +1,8 @@
 # DRAFT: Transport systems fact rows (unapproved, not content)
 
+> **2026-12-09:** rows 64 and 67 were dropped after the two-model check (no DfE line covers
+> the statement); see `biology-fact-rows-model-check.md`. The wording is left below for the record.
+
 > **Unapproved. Not content.** The second batch of draft GCSE Biology fact rows for the owner to
 > read (S8, 2026-12-08), in the same format as `biology-cell-fact-rows.md`. Nothing here is in
 > `content/`, nothing is generated from it and no question uses it.

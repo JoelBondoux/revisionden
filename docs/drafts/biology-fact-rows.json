@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT, not content, no approvals recorded. The 176 draft rows of the three biology-*-fact-rows.md files as data, for the two-model check (pnpm content:fact-rows). Each row's scope citation is the DfE quote already on its topic-tree leaf. source_route: dfe = the row restates a DfE line; official = a permitted source states it (see the three check files); curriculum = no stating source found, so it goes through the curriculum-cited route. Rows marked held rest on the NHS website alone and wait for the solicitor. Built by script on 2026-12-08; if a draft row's wording changes, this file must be rebuilt. 2026-12-09: the two-model check was run on all 123 curriculum rows (record: biology-fact-rows-model-check.md); row 121 was dropped and sits under \"dropped\", so 175 rows remain.",
+  "_note": "DRAFT, not content, no approvals recorded. The 176 draft rows of the three biology-*-fact-rows.md files as data, for the two-model check (pnpm content:fact-rows). Each row's scope citation is the DfE quote already on its topic-tree leaf. source_route: dfe = the row restates a DfE line; official = a permitted source states it (see the three check files); curriculum = no stating source found, so it goes through the curriculum-cited route. Rows marked held rest on the NHS website alone and wait for the solicitor. Built by script on 2026-12-08; if a draft row's wording changes, this file must be rebuilt. 2026-12-09: the two-model check was run on all 123 curriculum rows (record: biology-fact-rows-model-check.md); rows 9, 64, 67, 121 and 122 were dropped and sit under \"dropped\" with their reasons (a stating source found later can bring one back under the official route), so 171 rows remain; rows 12 and 117 were re-cited and checked again.",
   "rows": [
     {
       "id": "gcse-biology-draft-row-001",
@@ -300,58 +300,6 @@
       }
     },
     {
-      "id": "gcse-biology-draft-row-009",
-      "row": 9,
-      "topic": "gcse-biology-1-1-1",
-      "statement": "Plant cells have a cell wall made of cellulose; animal cells have no cell wall.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "status": "draft",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
-          "location": "Biology: Cell biology (page 10)",
-          "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
-          "date_read": "2026-12-08"
-        }
-      ],
-      "checks": [
-        {
-          "name": "model-fact-check:openai",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:29:30Z",
-          "notes": "not under the quoted DfE line: At GCSE level this is taught as correct: plant cells have a cellulose cell wall and animal cells do not; however, the quoted line lists examples such as nucleus, genetic material, plasmids, mitochondria, chloroplasts and cell membranes, and does not specifically cover cell walls. (chatcmpl-EtC1YEzkFq0moGxwmG7MB5QjB2K2p)"
-        },
-        {
-          "name": "model-fact-check:gemini",
-          "result": "pass",
-          "tool": "gemini:gemini-3.1-pro-preview",
-          "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:29:38Z",
-          "notes": "The cell wall is a main sub-cellular structure of plant cells, so learning its composition and absence in animal cells falls directly under the requirement to understand eukaryotic cell structures. (ulcZa7nTE7GV_uMPz7zS4Ag)"
-        }
-      ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      }
-    },
-    {
       "id": "gcse-biology-draft-row-010",
       "row": 10,
       "topic": "gcse-biology-1-1-2",
@@ -469,27 +417,27 @@
           "source_type": "dfe_subject_content",
           "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
-          "location": "Biology: Cell biology (page 10)",
-          "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
-          "date_read": "2026-12-08"
+          "location": "Appendix 4: List of apparatus and techniques, Biology item 7 (page 50)",
+          "quote": "Use of appropriate apparatus, techniques and magnification, including microscopes, to make observations of biological specimens and produce labelled scientific drawings",
+          "date_read": "2026-12-09"
         }
       ],
       "checks": [
         {
           "name": "model-fact-check:openai",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:29:51Z",
-          "notes": "not under the quoted DfE line: This is the standard GCSE formula for magnification, but it is a general microscopy/calculation fact rather than content about how electron microscopy improved understanding of sub-cellular structures. (chatcmpl-EtC1uxkhgLt6Z2BTw5lkmcOFzXXUW)"
+          "at": "2026-12-09T13:45:05Z",
+          "notes": "This is the standard GCSE biology formula for magnification (image size ÷ actual size), and using magnification with microscopes is directly covered by the quoted curriculum line. (chatcmpl-EtCGdIVZj7Dglz79GmOEyk3tTnCFO)"
         },
         {
           "name": "model-fact-check:gemini",
-          "result": "fail",
+          "result": "pass",
           "tool": "gemini:gemini-3.1-pro-preview",
           "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:29:58Z",
-          "notes": "not under the quoted DfE line: The quoted line relates to the conceptual impact of electron microscopes on biological knowledge (such as discovering organelles due to higher resolution), whereas the statement provides a mathematical formula that falls under a different quantitative curriculum requirement. (z1cZa6qsOuqijrEP4t-u-Qg)"
+          "at": "2026-12-09T13:45:15Z",
+          "notes": "Understanding and applying the magnification formula is directly required to accurately determine and label the scale of scientific drawings made from microscope observations. (YVsZa4GDF9a1_PUPho_JgQ0)"
         }
       ],
       "sources_searched": {
@@ -505,7 +453,42 @@
           "usgs.gov",
           "niddk.nih.gov"
         ]
-      }
+      },
+      "superseded": [
+        {
+          "date": "2026-12-09",
+          "reason": "Re-cited after the first two-model check found the statement not under this line (lead ruling 2026-12-09); checked again from scratch.",
+          "citations": [
+            {
+              "role": "scope",
+              "source_type": "dfe_subject_content",
+              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+              "location": "Biology: Cell biology (page 10)",
+              "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
+              "date_read": "2026-12-08"
+            }
+          ],
+          "checks": [
+            {
+              "name": "model-fact-check:openai",
+              "result": "fail",
+              "tool": "openai:gpt-5.4-2026-03-05",
+              "tool_version": "gpt-5.4-2026-03-05",
+              "at": "2026-12-09T13:29:51Z",
+              "notes": "not under the quoted DfE line: This is the standard GCSE formula for magnification, but it is a general microscopy/calculation fact rather than content about how electron microscopy improved understanding of sub-cellular structures. (chatcmpl-EtC1uxkhgLt6Z2BTw5lkmcOFzXXUW)"
+            },
+            {
+              "name": "model-fact-check:gemini",
+              "result": "fail",
+              "tool": "gemini:gemini-3.1-pro-preview",
+              "tool_version": "gemini-3.1-pro-preview",
+              "at": "2026-12-09T13:29:58Z",
+              "notes": "not under the quoted DfE line: The quoted line relates to the conceptual impact of electron microscopes on biological knowledge (such as discovering organelles due to higher resolution), whereas the statement provides a mathematical formula that falls under a different quantitative curriculum requirement. (z1cZa6qsOuqijrEP4t-u-Qg)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gcse-biology-draft-row-013",
@@ -2740,58 +2723,6 @@
       }
     },
     {
-      "id": "gcse-biology-draft-row-064",
-      "row": 64,
-      "topic": "gcse-biology-2-2-1",
-      "statement": "An effective exchange surface has a large surface area and a thin wall, which gives a short distance for diffusion.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "status": "draft",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
-          "location": "Biology: Transport systems (page 11)",
-          "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
-          "date_read": "2026-12-08"
-        }
-      ],
-      "checks": [
-        {
-          "name": "model-fact-check:openai",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:33:20Z",
-          "notes": "This is a standard GCSE description of features of exchange surfaces, and it fits under teaching about why multicellular organisms need specialised exchange surfaces because large surface area and thin walls help diffusion when surface area:volume ratio is limiting. (chatcmpl-EtC5GBW4hMaPiuscp9atwTOKXeaQS)"
-        },
-        {
-          "name": "model-fact-check:gemini",
-          "result": "fail",
-          "tool": "gemini:gemini-3.1-pro-preview",
-          "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:33:26Z",
-          "notes": "not under the quoted DfE line: The curriculum line focuses on why multicellular organisms need exchange surfaces based on their decreasing surface area to volume ratio, rather than the specific structural adaptations that make these surfaces effective. (oFgZa-T8HqTijrEPk-vn8Aw)"
-        }
-      ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      }
-    },
-    {
       "id": "gcse-biology-draft-row-065",
       "row": 65,
       "topic": "gcse-biology-2-2-1",
@@ -2864,58 +2795,6 @@
       ],
       "checks": [],
       "stated_by": "nhlbi.nih.gov"
-    },
-    {
-      "id": "gcse-biology-draft-row-067",
-      "row": 67,
-      "topic": "gcse-biology-2-2-1",
-      "statement": "In the small intestine, villi increase the surface area for absorbing digested food.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "status": "draft",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
-          "location": "Biology: Transport systems (page 11)",
-          "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
-          "date_read": "2026-12-08"
-        }
-      ],
-      "checks": [
-        {
-          "name": "model-fact-check:openai",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:33:41Z",
-          "notes": "GCSE biology teaches that villi in the small intestine increase surface area to absorb digested food molecules, and this is a standard example of an exchange surface linked to surface area:volume considerations in multicellular organisms. (chatcmpl-EtC5cWoSXqaYOsFyKJp7Y1zmssZ55)"
-        },
-        {
-          "name": "model-fact-check:gemini",
-          "result": "fail",
-          "tool": "gemini:gemini-3.1-pro-preview",
-          "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:33:51Z",
-          "notes": "not under the quoted DfE line: The statement describes a specific anatomical adaptation for absorption in the digestive system rather than explaining the general need for exchange surfaces in terms of surface area to volume ratio. (tlgZa_RDzoz-4w_D2b6RDg)"
-        }
-      ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      }
     },
     {
       "id": "gcse-biology-draft-row-068",
@@ -5005,26 +4884,26 @@
           "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
           "location": "Biology: Health, disease and the development of medicines (page 12)",
-          "quote": "describe the interactions between different types of disease.",
-          "date_read": "2026-12-08"
+          "quote": "explain the role of the immune system of the human body in defence against disease",
+          "date_read": "2026-12-09"
         }
       ],
       "checks": [
         {
           "name": "model-fact-check:openai",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:36:33Z",
-          "notes": "not under the quoted DfE line: People with weakened immune systems are generally more susceptible to communicable diseases, but this is about risk factors and immune defence rather than describing interactions between different types of disease. (chatcmpl-EtC8OAPPxYlvB3Td774OUhddfQrkf)"
+          "at": "2026-12-09T13:45:17Z",
+          "notes": "A weakened immune system provides less effective defence against pathogens, so at GCSE level such a person is more likely to get communicable diseases, and this is directly covered by explaining the immune system’s role in defence against disease. (chatcmpl-EtCGqtdQVvcFbdw6mzTnI0QnYi0rB)"
         },
         {
           "name": "model-fact-check:gemini",
           "result": "pass",
           "tool": "gemini:gemini-3.1-pro-preview",
           "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:36:38Z",
-          "notes": "The statement correctly provides a key example of how different diseases interact, specifically how an immune-suppressing condition increases susceptibility to infectious diseases. (YVkZa-zbJ7zRjMcP98DK6As)"
+          "at": "2026-12-09T13:45:21Z",
+          "notes": "Understanding that a weakened immune system leads to increased susceptibility to communicable diseases directly demonstrates its role in defending the body. (bVsZa66QLdrA39IP-vndoAE)"
         }
       ],
       "sources_searched": {
@@ -5040,7 +4919,42 @@
           "usgs.gov",
           "niddk.nih.gov"
         ]
-      }
+      },
+      "superseded": [
+        {
+          "date": "2026-12-09",
+          "reason": "Re-cited after the first two-model check found the statement not under this line (lead ruling 2026-12-09); checked again from scratch.",
+          "citations": [
+            {
+              "role": "scope",
+              "source_type": "dfe_subject_content",
+              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+              "location": "Biology: Health, disease and the development of medicines (page 12)",
+              "quote": "describe the interactions between different types of disease.",
+              "date_read": "2026-12-08"
+            }
+          ],
+          "checks": [
+            {
+              "name": "model-fact-check:openai",
+              "result": "fail",
+              "tool": "openai:gpt-5.4-2026-03-05",
+              "tool_version": "gpt-5.4-2026-03-05",
+              "at": "2026-12-09T13:36:33Z",
+              "notes": "not under the quoted DfE line: People with weakened immune systems are generally more susceptible to communicable diseases, but this is about risk factors and immune defence rather than describing interactions between different types of disease. (chatcmpl-EtC8OAPPxYlvB3Td774OUhddfQrkf)"
+            },
+            {
+              "name": "model-fact-check:gemini",
+              "result": "pass",
+              "tool": "gemini:gemini-3.1-pro-preview",
+              "tool_version": "gemini-3.1-pro-preview",
+              "at": "2026-12-09T13:36:38Z",
+              "notes": "The statement correctly provides a key example of how different diseases interact, specifically how an immune-suppressing condition increases susceptibility to infectious diseases. (YVkZa-zbJ7zRjMcP98DK6As)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gcse-biology-draft-row-118",
@@ -5152,58 +5066,6 @@
           "tool_version": "gemini-3.1-pro-preview",
           "at": "2026-12-09T13:36:48Z",
           "notes": "The statement directly describes the transmission methods of pathogens, which directly addresses the requirement to explain how communicable diseases are spread. (bVkZa_bcG7zM39IPzpmlwQo)"
-        }
-      ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      }
-    },
-    {
-      "id": "gcse-biology-draft-row-122",
-      "row": 122,
-      "topic": "gcse-biology-3-2-1",
-      "statement": "Viruses reproduce inside cells and damage them.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "status": "draft",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
-          "location": "Biology: Health, disease and the development of medicines (page 12)",
-          "quote": "explain how communicable diseases (caused by viruses, bacteria, protists and fungi) are spread in animals and plants",
-          "date_read": "2026-12-08"
-        }
-      ],
-      "checks": [
-        {
-          "name": "model-fact-check:openai",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-09T13:36:50Z",
-          "notes": "not under the quoted DfE line: At GCSE level it is correct that viruses reproduce only inside living cells and can damage those cells; however, this statement is about what viruses do in the body, not about how communicable diseases are spread, so it does not fall under the quoted line. (chatcmpl-EtC8fVXjlVXJhfVI7VuTCgUMaCUTm)"
-        },
-        {
-          "name": "model-fact-check:gemini",
-          "result": "fail",
-          "tool": "gemini:gemini-3.1-pro-preview",
-          "tool_version": "gemini-3.1-pro-preview",
-          "at": "2026-12-09T13:36:58Z",
-          "notes": "not under the quoted DfE line: The quoted line relates to the transmission of diseases between organisms, whereas the statement describes how viruses reproduce and cause damage within a host. (clkZa5TfOKnK_uMPtrGp0AE)"
         }
       ],
       "sources_searched": {
@@ -7545,6 +7407,174 @@
   ],
   "dropped": [
     {
+      "id": "gcse-biology-draft-row-009",
+      "row": 9,
+      "topic": "gcse-biology-1-1-1",
+      "statement": "Plant cells have a cell wall made of cellulose; animal cells have no cell wall.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "status": "dropped",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+          "location": "Biology: Cell biology (page 10)",
+          "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+          "date_read": "2026-12-08"
+        }
+      ],
+      "checks": [
+        {
+          "name": "model-fact-check:openai",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-09T13:29:30Z",
+          "notes": "not under the quoted DfE line: At GCSE level this is taught as correct: plant cells have a cellulose cell wall and animal cells do not; however, the quoted line lists examples such as nucleus, genetic material, plasmids, mitochondria, chloroplasts and cell membranes, and does not specifically cover cell walls. (chatcmpl-EtC1YEzkFq0moGxwmG7MB5QjB2K2p)"
+        },
+        {
+          "name": "model-fact-check:gemini",
+          "result": "pass",
+          "tool": "gemini:gemini-3.1-pro-preview",
+          "tool_version": "gemini-3.1-pro-preview",
+          "at": "2026-12-09T13:29:38Z",
+          "notes": "The cell wall is a main sub-cellular structure of plant cells, so learning its composition and absence in animal cells falls directly under the requirement to understand eukaryotic cell structures. (ulcZa7nTE7GV_uMPz7zS4Ag)"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-08",
+        "sources": [
+          "dfe",
+          "nhs.uk",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "nhlbi.nih.gov",
+          "training.seer.cancer.gov",
+          "usgs.gov",
+          "niddk.nih.gov"
+        ]
+      },
+      "dropped": {
+        "date": "2026-12-09",
+        "reason": "The model checks (2026-12-09) split: one said the statement is correct but that the quoted DfE line (sub-cellular structures, \"including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes\") does not cover cell walls; the other passed it. A split does not pass. The DfE document was read for a better-fitting line: the only other mention of the cell wall is as a physical plant defence, which does not cover this statement. No better line, so the row comes out (lead ruling 2026-12-09)."
+      }
+    },
+    {
+      "id": "gcse-biology-draft-row-064",
+      "row": 64,
+      "topic": "gcse-biology-2-2-1",
+      "statement": "An effective exchange surface has a large surface area and a thin wall, which gives a short distance for diffusion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "status": "dropped",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+          "location": "Biology: Transport systems (page 11)",
+          "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+          "date_read": "2026-12-08"
+        }
+      ],
+      "checks": [
+        {
+          "name": "model-fact-check:openai",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-09T13:33:20Z",
+          "notes": "This is a standard GCSE description of features of exchange surfaces, and it fits under teaching about why multicellular organisms need specialised exchange surfaces because large surface area and thin walls help diffusion when surface area:volume ratio is limiting. (chatcmpl-EtC5GBW4hMaPiuscp9atwTOKXeaQS)"
+        },
+        {
+          "name": "model-fact-check:gemini",
+          "result": "fail",
+          "tool": "gemini:gemini-3.1-pro-preview",
+          "tool_version": "gemini-3.1-pro-preview",
+          "at": "2026-12-09T13:33:26Z",
+          "notes": "not under the quoted DfE line: The curriculum line focuses on why multicellular organisms need exchange surfaces based on their decreasing surface area to volume ratio, rather than the specific structural adaptations that make these surfaces effective. (oFgZa-T8HqTijrEPk-vn8Aw)"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-08",
+        "sources": [
+          "dfe",
+          "nhs.uk",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "nhlbi.nih.gov",
+          "training.seer.cancer.gov",
+          "usgs.gov",
+          "niddk.nih.gov"
+        ]
+      },
+      "dropped": {
+        "date": "2026-12-09",
+        "reason": "The model checks (2026-12-09) split: one passed it; the other said the quoted DfE line is about why exchange surfaces are needed (surface area:volume ratio), not the features that make them effective. A split does not pass. The DfE document was read for a better-fitting line: the diffusion line (transport into and out of cells) and the general key idea about adapted structures are broader, not better fitting. No better line, so the row comes out (lead ruling 2026-12-09)."
+      }
+    },
+    {
+      "id": "gcse-biology-draft-row-067",
+      "row": 67,
+      "topic": "gcse-biology-2-2-1",
+      "statement": "In the small intestine, villi increase the surface area for absorbing digested food.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "status": "dropped",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+          "location": "Biology: Transport systems (page 11)",
+          "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+          "date_read": "2026-12-08"
+        }
+      ],
+      "checks": [
+        {
+          "name": "model-fact-check:openai",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-09T13:33:41Z",
+          "notes": "GCSE biology teaches that villi in the small intestine increase surface area to absorb digested food molecules, and this is a standard example of an exchange surface linked to surface area:volume considerations in multicellular organisms. (chatcmpl-EtC5cWoSXqaYOsFyKJp7Y1zmssZ55)"
+        },
+        {
+          "name": "model-fact-check:gemini",
+          "result": "fail",
+          "tool": "gemini:gemini-3.1-pro-preview",
+          "tool_version": "gemini-3.1-pro-preview",
+          "at": "2026-12-09T13:33:51Z",
+          "notes": "not under the quoted DfE line: The statement describes a specific anatomical adaptation for absorption in the digestive system rather than explaining the general need for exchange surfaces in terms of surface area to volume ratio. (tlgZa_RDzoz-4w_D2b6RDg)"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-08",
+        "sources": [
+          "dfe",
+          "nhs.uk",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "nhlbi.nih.gov",
+          "training.seer.cancer.gov",
+          "usgs.gov",
+          "niddk.nih.gov"
+        ]
+      },
+      "dropped": {
+        "date": "2026-12-09",
+        "reason": "The model checks (2026-12-09) split: one passed it; the other said the quoted DfE line is about the general need for exchange surfaces, not a specific adaptation of the small intestine. A split does not pass. The DfE document was read for a better-fitting line: the line on substances transported into organisms (\"dissolved food molecules\") and the general key idea about adapted structures are broader, not better fitting. No better line, so the row comes out (lead ruling 2026-12-09)."
+      }
+    },
+    {
       "id": "gcse-biology-draft-row-121",
       "row": 121,
       "topic": "gcse-biology-3-2-1",
@@ -7598,6 +7628,62 @@
       "dropped": {
         "date": "2026-12-09",
         "reason": "Both model checks (2026-12-09) said the statement is correct but does not fall under its quoted DfE line, which is about how communicable diseases are spread. The DfE biology subject content has no line on how pathogens make a person ill (every health and disease line in content/topic-trees/gcse-biology-aqa.json was read), so the row has no scope citation and comes out (lead ruling 2026-12-09)."
+      }
+    },
+    {
+      "id": "gcse-biology-draft-row-122",
+      "row": 122,
+      "topic": "gcse-biology-3-2-1",
+      "statement": "Viruses reproduce inside cells and damage them.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "status": "dropped",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "explain how communicable diseases (caused by viruses, bacteria, protists and fungi) are spread in animals and plants",
+          "date_read": "2026-12-08"
+        }
+      ],
+      "checks": [
+        {
+          "name": "model-fact-check:openai",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-09T13:36:50Z",
+          "notes": "not under the quoted DfE line: At GCSE level it is correct that viruses reproduce only inside living cells and can damage those cells; however, this statement is about what viruses do in the body, not about how communicable diseases are spread, so it does not fall under the quoted line. (chatcmpl-EtC8fVXjlVXJhfVI7VuTCgUMaCUTm)"
+        },
+        {
+          "name": "model-fact-check:gemini",
+          "result": "fail",
+          "tool": "gemini:gemini-3.1-pro-preview",
+          "tool_version": "gemini-3.1-pro-preview",
+          "at": "2026-12-09T13:36:58Z",
+          "notes": "not under the quoted DfE line: The quoted line relates to the transmission of diseases between organisms, whereas the statement describes how viruses reproduce and cause damage within a host. (clkZa5TfOKnK_uMPtrGp0AE)"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-08",
+        "sources": [
+          "dfe",
+          "nhs.uk",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "nhlbi.nih.gov",
+          "training.seer.cancer.gov",
+          "usgs.gov",
+          "niddk.nih.gov"
+        ]
+      },
+      "dropped": {
+        "date": "2026-12-09",
+        "reason": "Both model checks (2026-12-09) said the statement is correct but does not fall under its quoted DfE line, which is about how communicable diseases are spread. Same case as row 121: the DfE biology subject content has no line on what pathogens do inside the body, so the row has no scope citation and comes out (lead ruling 2026-12-09)."
       }
     }
   ]

@@ -1,5 +1,8 @@
 # DRAFT: Cell biology fact rows (unapproved, not content)
 
+> **2026-12-09:** row 9 was dropped after the two-model check (no DfE line covers
+> the statement); see `biology-fact-rows-model-check.md`. The wording is left below for the record.
+
 > **Unapproved. Not content.** A plain list for the owner to read (S8, 2026-12-08, lead's
 > ruling). Nothing here is in `content/`, nothing is generated from it and no question uses it.
 > Its purpose is to measure how long a person takes to check rows like these, and to decide
