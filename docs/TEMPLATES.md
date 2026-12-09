@@ -256,6 +256,58 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## GCSE Physics, first calculations (S8, 2026-12-08)
+
+Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
+built with `python -m app.templates.build --course gcse-physics` (part of `pnpm content:templates`)
+into `content/items/gcse-physics/templated/`, 5 items per template; preview for the owner:
+`docs/TEMPLATE_PREVIEW_PHYSICS.md`.
+
+- **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
+  whole-number ranges, and one question sentence per unknown) gives three templates: find y
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 14 relations, 42
+  templates, 210 items:
+
+  | Relation                                    | Topic leaf           | Tier        |
+  | ------------------------------------------- | -------------------- | ----------- |
+  | force = mass × acceleration                 | `gcse-physics-3-2-2` | both        |
+  | momentum = mass × velocity                  | `gcse-physics-3-2-5` | Higher only |
+  | distance travelled = speed × time           | `gcse-physics-3-4-4` | both        |
+  | wave speed = frequency × wavelength         | `gcse-physics-4-3-1` | both        |
+  | work done = force × distance                | `gcse-physics-2-2-1` | both        |
+  | charge flow = current × time                | `gcse-physics-6-1-1` | both        |
+  | potential difference = current × resistance | `gcse-physics-6-1-2` | both        |
+  | power = potential difference × current      | `gcse-physics-6-4-1` | both        |
+  | energy transferred = power × time           | `gcse-physics-6-4-1` | both        |
+
+  | power = work done ÷ time | `gcse-physics-1-1-3` | both |
+  | acceleration = change in velocity ÷ time | `gcse-physics-3-4-4` | both |
+  | density = mass ÷ volume | `gcse-physics-8-4-1` | both |
+  | pressure = force ÷ area | `gcse-physics-2-3-1` | both; separate-only |
+
+  | energy transferred = charge flow × potential difference | `gcse-physics-6-6-1` | both |
+
+  Batches 1 to 4, all 2026-12-08: four, five, four and one relations.
+
+- **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
+  is marked `quotient`: the numbers are still a, b and their product y, but the explanation
+  starts from the DfE's line, finding a is the substitution, and y and b are the
+  rearrangements.
+
+- **Whole numbers, SI units, no rounding.** Every parameter is a whole number of at least 1, and
+  y is their product, so every answer is an exact whole number and nothing divides by zero.
+  Unit conversions, decimals and rounding (the design below) are not built yet.
+- **Sources.** Each item cites its topic leaf's DfE bullet (supports the question) and the DfE
+  Appendix 1 equation (supports the answer), both copied from the tree and from
+  `content/standard-results/gcse-physics.json`, never typed in the template. It names that
+  standard result in `relies_on`, so it cannot be verified until the result is.
+- **Three checks on every instance:** the maths engine (`verify.expression`), the template's
+  `recheck` (reads the numbers back from the question text; multiplies by repeated addition, or
+  divides and multiplies back, in exact fractions), and the units checker
+  (`exact.quantity`, `pnpm content:exact-check`).
+- Every question says which unit to answer in, and a guard test fails if one does not.
+- `core.make_item` now copies a template's `relies_on` and `exact` onto the item.
+
 ## Later
 
 - Fresh numbers per student at run time (the engine serves a new seed per attempt, marked against
@@ -264,8 +316,12 @@ Computer).
 
 ## Design: physics and chemistry calculation templates (not built)
 
-> Design only (T1, 2026-11-26). No science template or item exists yet. Nothing here is a
-> product fact until it is built and recorded in `project_memory/`.
+> Design only (T1, 2026-11-26). Nothing here is a product fact until it is built and recorded in
+> `project_memory/`. **Update 2026-12-08 (S8):** a first, simpler slice is built (section "GCSE
+> Physics, first calculations" above): whole numbers in SI units, equations from the DfE
+> Appendix 1 as standard results rather than a board equation sheet (decision 0014 rules out
+> AQA's sheet), and citations taken from the topic tree rather than from hand-written items.
+> `QuantityParam`, `pint`, unit conversions, rounding and chemistry below are still not built.
 
 The same idea carries over to science calculations: an answer built from the parameters and
 cross-checked independently before anything is written. Science adds three things maths does

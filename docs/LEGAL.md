@@ -105,12 +105,29 @@ hints, so the policies do not change version):
   About page under "Content credits", next to "Exam board specifications are referred to by
   section number only. Their text is not copied." (Pearson documents are cited by location only.)
 
+- **All rights reserved** (L18, owner request 2026-12-08). The root `LICENSE` file says "©
+  2026 JoelBondoux.net. All rights reserved." and "RevisionDen is made and owned by
+  JoelBondoux.net." The code, questions, answers, mark schemes, diagrams, artwork and text may
+  be viewed but not copied, modified, redistributed, sold or used to train, test or evaluate
+  machine-learning systems without written permission, and text and data mining is reserved (to
+  the extent the law allows). It carves out gov.uk quotations (Crown copyright, Open Government
+  Licence v3.0), open-source packages (their own licences) and exam board specifications (not
+  reproduced; section numbers only), and gives `help@revisionden.com` as the contact. Terms of use
+  1.1 section 8 says the same. Every `package.json` is `"private": true` and
+  `"license": "UNLICENSED"`. A test (`apps/web/src/features/legal/rightsNotice.test.ts`) guards all
+  of this. The rights holder is written out as the trading name JoelBondoux.net: the product owner
+  confirmed it in the lead session on 2026-12-08 ("You can say RevisionDen is made and owned by
+  JoelBondoux.net"), and the lead made that change (see "No personal details" below). Draft: the solicitor reviews the notice and the text
+  and data mining reservation.
+
 - **Truthful to the code.** Every statement about data must match what the code does today
   (`docs/PRIVACY.md`, `docs/AI.md`, `docs/ARCHITECTURE.md`, the code). If the code and a policy
   disagree, it is a bug: fix one in the same PR or record it in
   `project_memory/operations/contradictions.md`. A new kind of data, processor or purpose needs the
   policy updated in the same PR.
-- **No personal details in the repository.** The operator's name and contact email are
+- **No personal details in the repository.** The rights holder in the root `LICENSE` is the
+  trading name JoelBondoux.net, the one name the owner has approved for the repository (see "All
+  rights reserved"); no personal name, email or address goes with it. The operator's name and contact email are
   placeholders (`{{OPERATOR_NAME}}`, `{{CONTACT_EMAIL}}`), filled at build from
   `VITE_OPERATOR_NAME` and `VITE_CONTACT_EMAIL`. The contact is `privacy@revisionden.com` and no
   postal address is shown (product owner, 2026-11-25); `{{POSTAL_ADDRESS}}` is still supported if

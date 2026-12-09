@@ -177,6 +177,12 @@ def make_item(template: Template, seed: int, now: str) -> dict:
         # for individual human approval until then.
         item["facts"] = [dict(f) for f in q["facts"]]
         item["needs_human_approval"] = True
+    if q.get("exact"):
+        # Facts for the exact checkers (units, equation sheets): docs/VERIFICATION.md step 5.
+        item["exact"] = dict(q["exact"])
+    if q.get("relies_on"):
+        # Shared standard results the item rests on (content/standard-results/), by id.
+        item["relies_on"] = list(q["relies_on"])
     if template.tags:
         item["tags"] = list(template.tags)
     item["source_ref"] = template.source_ref
