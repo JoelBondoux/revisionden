@@ -113,3 +113,44 @@ def test_ordinary_expressions_are_still_read():
     assert are_equivalent("log(1)", "0")
     assert parse("1/x").free_symbols and parse("tan(x)").free_symbols
     assert parse("(x - x)/1") == 0
+
+
+# Each name the reader knows that has a pole, with a point where it is not a number. The
+# hyperbolic names (S7) join this list by themselves on a branch whose reader knows them.
+POLES = {
+    "cot": "0", "cosec": "0", "sec": "pi/2", "tan": "pi/2", "log": "0", "ln": "0",
+    "coth": "0", "cosech": "0",
+}
+
+
+def _pole_cases():
+    from app.equivalence import is_name
+    known = [f"{name}({at})" for name, at in POLES.items() if is_name(name)]
+    more = ["cot(pi)", "cosec(pi)", "cosec(2pi)", "sec(3pi/2)", "cot(x - x)", "sec(pi/2 + x - x)"]
+    # coth, cosech and sech written out as the reciprocals they are, which is how they are read.
+    written_out = ["cosh(0)/sinh(0)", "1/sinh(0)"]
+    return known + more + written_out
+
+
+@pytest.mark.parametrize("pole", _pole_cases())
+@pytest.mark.parametrize("around", ["{}", "1/{}", "x/{}", "({})^-1", "0*{}", "1/(1 + {})", "x - x/{}"])
+def test_a_function_at_a_pole_is_not_a_number_wherever_it_is_written(pole, around):
+    """Not only a literal division by zero: 1/cot(0), 1/cosec(0), 1/sec(pi/2), 1/log(0) and (S7's
+    cases) 1/coth(0), 1/cosech(0) all read as 0 before, and could be marked right."""
+    from sympy import nan, oo, zoo
+
+    from app.equivalence import are_equivalent, parse
+    typed = around.format(pole)
+    assert parse(typed).has(zoo, oo, -oo, nan), parse(typed)
+    for other in ("0", "1", "x", typed):
+        assert are_equivalent(typed, other) is False, other
+        assert are_equivalent(other, typed) is False, other
+
+
+@pytest.mark.parametrize(("typed", "value"), [
+    ("cot(pi/2)", "0"), ("1/sec(0)", "1"), ("cosec(pi/2)", "1"), ("log(1)", "0"),
+    ("1/cosh(0)", "1"), ("tan(pi/4)", "1"), ("x/sec(0)", "x"),
+])
+def test_a_function_away_from_its_poles_is_still_read(typed, value):
+    from app.equivalence import are_equivalent
+    assert are_equivalent(typed, value) is True
