@@ -34,7 +34,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -45,6 +45,15 @@
             "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "29bc166c2bc52bfa4a1bfee0b706a47218ba5cd1bae805953b5075d31cc064e4"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 1 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "831644736273afebd85bd83efffd8cbfabb583a120510543fce857d29f05fc0f"
           }
         ]
       }
@@ -85,7 +94,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -116,6 +125,15 @@
             "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 2 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "fc578e2a7392b36baae90b58f800f1210b645a76e0542d151b9c97b940e3029d"
           }
         ]
       }
@@ -153,7 +171,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -164,6 +182,15 @@
             "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "53e5fe7d5ea814c5846ddc66e902fd34523ea868a509c858f950b6879135d033"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 3 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "569bd09f8cef6951a1e332fbaccfd83d7afded7ba9222b0eab3f9453c51c8b91"
           }
         ]
       }
@@ -215,7 +242,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -246,6 +273,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "db59ac705fde67949196cbc635714f96897182a8e2354ce043b644b50b2f1f53"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 4 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "de5165ab05a3a5d91a6fe624d10cd672849b60b26b6d619119891eb989b66134"
           }
         ]
       }
@@ -286,7 +322,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -317,6 +353,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 5 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "db89db4e4db3798411b812ab5314a7de3f94683aa6704210a3ffe2eccec1d337"
           }
         ]
       }
@@ -354,7 +399,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -365,6 +410,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "b8d31b02d84fdf1644988ac64273a145630d3f60053c0858d4c5fd229bb42909"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 6 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "4c40422ebe4c8d974ff8f8010f32ae77b9dc0c26b0ab086694f78413dc655c13"
           }
         ]
       }
@@ -402,7 +456,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -413,6 +467,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "92f551bbbe830f51f8297170717232ae2622dfa77d62c51b3cd9eda1244be97c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 7 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "fa6c4f183bc45eb54a6f4c5dede116d2208ce87f6829f96df17f60c23c9b375d"
           }
         ]
       }
@@ -453,7 +516,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -484,6 +547,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 8 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "854acb829f619d545af20f22053850240b79cfc3561a3d4401beeb3c6eb78a48"
           }
         ]
       }
@@ -524,7 +596,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -555,6 +627,15 @@
             "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "ef2848354bc770f6e9d2cf3b2a4d17c884b04abc0f4506c743f38884c7c4da48"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 10 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0c740b08ba72536a839485fe8c11c4685edb7ed0d806a64cef9156f19959a729"
           }
         ]
       }
@@ -595,7 +676,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -626,6 +707,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "ef2848354bc770f6e9d2cf3b2a4d17c884b04abc0f4506c743f38884c7c4da48"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 11 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6ecf277e528228d6f807835b1ec7deb3af8a806e01beffa43ea4830390aad680"
           }
         ]
       }
@@ -708,7 +798,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -739,6 +829,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 50",
             "quotes_sha256": "2bd193b78c8f54366f67a61fa7e98aa7e857160f5a47dd650ed6ffa5ee54c7bf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 12 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "73f9b3a71deb7af1b333828faa4e1585787947a119cebd8775077222496c49ff"
           }
         ]
       }
@@ -779,7 +878,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -810,6 +909,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 13 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "97e82bd9074d41929b7d2d88b88bd87ad83aece9793705ee7d7276642014f5cc"
           }
         ]
       }
@@ -850,7 +958,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -881,6 +989,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 14 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "4a2b879dd3356fd865cb838bf123dc8978d99cf9fca288b7e39d07253f13cdd0"
           }
         ]
       }
@@ -921,7 +1038,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -952,6 +1069,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 15 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d9094b4deddf1b4785feb9b4ddd33597b813d447df7590cb742b12ed0476bf2a"
           }
         ]
       }
@@ -992,7 +1118,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1023,6 +1149,15 @@
             "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 16, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "613ea7e8866554d91af413778023d24d58e53089a51b86652a2ca5d98d0d49e9"
           }
         ]
       }
@@ -1063,7 +1198,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1094,6 +1229,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 17, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "ff8f13a14482f039678dfae8797cab15021ba7cc872698d6ccb9b46859c7f9ec"
           }
         ]
       }
@@ -1131,7 +1275,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1142,6 +1286,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "c620197cc505e063e831ccf33b9919ce33b7de914282418bd1a441f45f3e0586"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 18 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6956b17549b76888984c22d970d0a5f0b36b7ace4e9cf67be26096801347e416"
           }
         ]
       }
@@ -1179,7 +1332,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1190,6 +1343,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "bb7e133a3fd29e0d030770f9083787a2bd923cb1de8bb97b62408fa0f8438fda"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 19 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b2e86b50b8b6656b077d86f800e09ed083d36152278d282bce75a7b5b67c2d7d"
           }
         ]
       }
@@ -1227,7 +1389,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1238,6 +1400,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "48871b595f4c8c520d550981d0dfb371059269fe691401d61db0e8952eaf0859"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 20 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3e7d364603a99c80c26986d023ce76ab1007b29b08d990f0e85cd9c6285d7417"
           }
         ]
       }
@@ -1278,7 +1449,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1309,6 +1480,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "65c49f3545f7378c06d74966ebde2eabbccb8ef0f5d7252a77b038a70f38517e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 21 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "de87885003170e44f108ee3614676ac34a6279e2c19e48901a02105e93834eda"
           }
         ]
       }
@@ -1349,7 +1529,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1380,6 +1560,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 22 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a8dab6e23e253c8b74211dc6e7d553d1d51df9fa4fb3f1f14261bb8029906410"
           }
         ]
       }
@@ -1420,7 +1609,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1451,6 +1640,15 @@
             "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 23 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8e69b3e44d3e286d2d39249f1a966680a02581ad9f903b9ae4a0fbd063dd612f"
           }
         ]
       }
@@ -1491,7 +1689,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1522,6 +1720,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 24, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "d5f910dffdaefbd7c4ebf112fb9a7c3933685a1c03dc7aff60b9a125e5d1e2cf"
           }
         ]
       }
@@ -1548,7 +1755,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1559,6 +1766,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "d6a8f157754a993e4ccae32c1fc4cdd18ff28af8dd028a43472ab91a560c3201"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 25 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "357a851614f1f11a938193850c202272d7fc1d70a32e2632fe49570a97476acc"
           }
         ]
       }
@@ -1596,7 +1812,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1607,6 +1823,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "a27161ad20a798478081919e2b33f1f72f5ce77103da5aa5f331a085bc1d5501"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 26 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5f006844352c4e6875871a08ace3384dcce23e752cdd34f2eff4c0c288d8385c"
           }
         ]
       }
@@ -1655,7 +1880,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1666,6 +1891,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 10",
             "quotes_sha256": "0fc1b066c34275666f96cb0ffb92f2f7af1fe874700307f43dbe14c2a7a95b6a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 27, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "4dc4b8eeb226352d98afae36e1370035a1b63d20483d5fb8773478b030cc65e2"
           }
         ]
       }
@@ -1703,7 +1937,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1714,6 +1948,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "6645b54f5b3832522b3b3497c5f3afd7416300e68a7b8bee99ba0940619ebe72"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 28 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "17a44a82a1707dbdb580f8d7164c49f3d58dc05f1c1b75c0258adbf68a2c8a41"
           }
         ]
       }
@@ -1765,7 +2008,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1796,6 +2039,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "c4541b2f49d51dc4d2c5a14c148c6ba6516e8ce19f5ec93e56e6681b5cd120ef"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 29 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8b9cf87e5427f52482d6c6d02cdff3dc4855d4c139d648c52f309e648eb00b7c"
           }
         ]
       }
@@ -1847,7 +2099,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1878,6 +2130,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "efca9a65db826a747f9aa2af9c82cf09b66ea74e39e42d1d24aa1fb46985c3ff"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 30, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "039d2e6de4eb09ef29333775ba78cf1adb34043c602fb4ff44f62fa0877195e3"
           }
         ]
       }
@@ -1918,7 +2179,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1949,6 +2210,15 @@
             "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "04f6549931b5808fccf9842b2d97304d98fc4e71ceee5996ad93112a7549cb7d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 31 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2a9189bb84ed88d60dc60bab0fd920daf8c88a8a0d8b18c2695290a9acc58f35"
           }
         ]
       }
@@ -2000,7 +2270,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2031,6 +2301,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "1da175bce34e0e6ff223cd06802eaff4f38c56ecd40e169a147fa96e3044e7a1"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 32, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "b04e83cb0e31a007aac233a98b8338f8835c30d2ce808a5d48d854727cbf1f1e"
           }
         ]
       }
@@ -2071,7 +2350,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2102,6 +2381,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 33, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "bc0d7558d4a94d1503a2b10c259ed867f87501737e3ef5ed63aa85a041e2557b"
           }
         ]
       }
@@ -2142,7 +2430,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2173,6 +2461,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 34 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "efd6ef712d0ea186377ad1fe6b7078dd4a816727c20e57a2c59723800921b26c"
           }
         ]
       }
@@ -2210,7 +2507,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2221,6 +2518,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "396d8873d2d3f89ecf576aa0d48f95f2f178db0d2c35ecd4f22918a476cfb722"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 35 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ada2900c57dc08e61ebb1ba12c35d007d40ace55c1d6042e3dca22b7c9c9e882"
           }
         ]
       }
@@ -2247,7 +2553,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2258,6 +2564,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "d4e04c4026b064eeab346e550fcc705bd1e02f867170b9a989bd82c3ba75f853"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 36 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0ae1a244e6a058440684e37322ed7e923c4779d108d8aece2c40583b0da47a07"
           }
         ]
       }
@@ -2309,7 +2624,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2340,6 +2655,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "a9a704b2f11769419612bfc10112655e60e228ba0fbd07b2991e2b4b5597b37d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 37 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "42ab1b689ea6095a37d022f75ad11d8ffd32e3ddc45a57d97a42e116cba22f71"
           }
         ]
       }
@@ -2377,7 +2701,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2388,6 +2712,15 @@
             "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "76c170597e2ba95964971018a484edde8db7d6fe7383be944180d166fee27020"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 38 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "388f6ce0a5ce5989afbb7485fc9c1d975e8df79bc4454529987e200a12e88722"
           }
         ]
       }
@@ -2426,7 +2759,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2437,6 +2770,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 26; citation 2: found on page 10",
             "quotes_sha256": "a1e64dde3bb669ff18166ade681ae681b24352dfb0aac3038d10d78289194687"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 39 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a95588fa9c9908b493a51b094c313dfc1d376d32e8275ceb991844b6190a807d"
           }
         ]
       }
@@ -2477,7 +2819,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2508,6 +2850,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 40 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c44663a8a75f46c8cb2103a38005b5be03b66c4f51d3c758634f9f3188bc4685"
           }
         ]
       }
@@ -2559,7 +2910,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2590,6 +2941,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10; citation 2: found",
             "quotes_sha256": "604ed2ed7dc8913ba9c31b3ba7502deb08f1ffabaddcaebca32257b62781c23c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 41 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e9dc6064b4671f0e199b17f3c0c46dd3cb6abc34fd33e319cf87384511c635e7"
           }
         ]
       }
@@ -2630,7 +2990,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2661,6 +3021,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 42 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "996ebf6c9957886ba17b5b6713b7f5b18897a3c723b22210106afd1ffaf7dbe7"
           }
         ]
       }
@@ -2701,7 +3070,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2732,6 +3101,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 43 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2f439afbf0660d685875077869c3060d3146fb3e06292133787f41f37bdf2488"
           }
         ]
       }
@@ -2758,7 +3136,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2769,6 +3147,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "df9731acb23f070e7fd91e7a2f934164b3d7f4947e44f746de201d4543876c5a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 44 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0b586ddf995177a0badfb67e44d20fc8afbdf535d7d1fcfd37788ad9975fee2a"
           }
         ]
       }
@@ -2809,7 +3196,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2840,6 +3227,15 @@
             "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "df9731acb23f070e7fd91e7a2f934164b3d7f4947e44f746de201d4543876c5a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 45 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3435e52137c39a2b8dbd9cdff21b34d2084f83962fa07bea6517828f1e20679b"
           }
         ]
       }
@@ -2880,7 +3276,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2911,6 +3307,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 46 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "683073a98ee988d55e8e69d9892feeec658cc5ce3d09f65e9b73016fd26f6b30"
           }
         ]
       }
@@ -2951,7 +3356,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2982,6 +3387,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 47 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "97d7761a915c00ac44e08ab4000dfe13e86a3e9d25d72032e3a622e796e9b24e"
           }
         ]
       }
@@ -3022,7 +3436,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3053,6 +3467,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 48 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c59f3cac4226f9f2cbb380459fdd87e8a5e812b73c1f645436f9acc682443a39"
           }
         ]
       }
@@ -3093,7 +3516,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3124,6 +3547,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 49 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c6c0355befffb16244f5a274555e1d78dc324347f55734748c4e4baebd424458"
           }
         ]
       }
@@ -3164,7 +3596,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3195,6 +3627,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 50 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "695fd6fa400e346d6dfbb2fe206666fa2871407db5362c60e97504734e3ec6da"
           }
         ]
       }
@@ -3235,7 +3676,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3266,6 +3707,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 51 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa"
           }
         ]
       }
@@ -3303,7 +3753,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3314,6 +3764,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found; citation 2: found on page 10",
             "quotes_sha256": "41470c36dbccf471eeb8914e040ac8ddb974f89bd481bfd80120ba203d6f06b6"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 52 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "50f5a8d2728371543a4cf56897ba23c75941482dd5313775e7618bde4350995a"
           }
         ]
       }
@@ -3354,7 +3813,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3385,6 +3844,15 @@
             "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:14:00Z",
+            "notes": "Owner review in the lead session: draft row 53 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974"
           }
         ]
       }
@@ -3411,7 +3879,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3422,6 +3890,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 54 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5408b4fcbe36fbafe45bc7e5dd9a6d8128292a15e18e511cf37e2637dade1f4c"
           }
         ]
       }
@@ -3462,7 +3939,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3493,6 +3970,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 55 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ebb013c3215d165d64080b6562495ecdf5661c9490b44627032d064b3f687a44"
           }
         ]
       }
@@ -3533,7 +4019,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3564,6 +4050,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 56 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1bdc79b009c019bbf97dde0116ad22a07a2140d9749d04a530c02d119d77e390"
           }
         ]
       }
@@ -3604,7 +4099,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3635,6 +4130,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 57 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "62cf611dd6f2a9aae73d8cdc6e02916d50dea386cb3f376e226b8320a79468d9"
           }
         ]
       }
@@ -3675,7 +4179,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3706,6 +4210,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 58 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f07070cfb7db5ca2c35d12774ae25cb840b23961d72d129211aad2922daf87bb"
           }
         ]
       }
@@ -3746,7 +4259,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3777,6 +4290,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 59 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "9d7958e4c2307027cd2f04a159c5f56c718485ba16b08dd08db0a7732312ffe4"
           }
         ]
       }
@@ -3817,7 +4339,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3848,6 +4370,15 @@
             "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 60 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "616c9c960982ab16d375c740cf7d0a338215d2de5b4acbf032a481236489d3cc"
           }
         ]
       }
@@ -3888,7 +4419,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3919,6 +4450,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 61 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ab97ee5c0e8dd180816ec09a678fabf5ee5a11cddfa252333f41cb0942aa6c23"
           }
         ]
       }
@@ -3959,7 +4499,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3990,6 +4530,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 62 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "06a29a4d8b651f8c1c98157ce13b299afc9947ee17bd8fb27d439db36d5d5dcd"
           }
         ]
       }
@@ -4030,7 +4579,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4061,6 +4610,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 63 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b31b8419806a3662194ed400985ea67b0095d297469186a16ba6387ec2eb3298"
           }
         ]
       }
@@ -4101,7 +4659,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4132,6 +4690,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 65 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c30f16981ee71d02b2ef36a5baec6b0059597f6a4966336ff498b9550e43530b"
           }
         ]
       }
@@ -4169,7 +4736,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4180,6 +4747,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "5e9d85f4501dfdf5c1dd842e153c9a8af3bab394695517dfd3455230c3ce4e22"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 66 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5d1ba7f341c7a16194084ca4fd1dd4aa0f97189cc1fa0c87715f866147ba3620"
           }
         ]
       }
@@ -4206,7 +4782,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4217,6 +4793,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 68 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "534c54911afe38ae8191f44d585ad12be2917089b2115ea565bc6d1619c2c55a"
           }
         ]
       }
@@ -4257,7 +4842,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4288,6 +4873,15 @@
             "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 69 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1c8f566170bf797e4690b0dd93138b9ceb02d74ecedd8dcf755f75a74be4932e"
           }
         ]
       }
@@ -4339,7 +4933,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4370,6 +4964,15 @@
             "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11; citation 2: found",
             "quotes_sha256": "46eb1fecca31776cabe25b72f4bee8a66a87faf605f575688d19f5c97a90f19f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 70 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6db7b4668439cbea99ab2cbb55fd105b873108d7e0cc8c45316946ea1e93f3d1"
           }
         ]
       }
@@ -4410,7 +5013,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4441,6 +5044,15 @@
             "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 71 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "be96ccc5de17c0d1c9300d0c84850d32217d7aa46b43c1910f3dea5d77ee4129"
           }
         ]
       }
@@ -4481,7 +5093,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4512,6 +5124,15 @@
             "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 72 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0d37e2c2e800cfd3507746fa9cc3ff4a7c1bb775cf7ab1cf809ed6ceef003ceb"
           }
         ]
       }
@@ -4563,7 +5184,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4594,6 +5215,15 @@
             "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11; citation 2: found",
             "quotes_sha256": "3c59a0f82525be2deada225e9ac8924a003b5dd9f8dd39e3680741db7857130d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 73 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f73357f493f93abfa3031f53d31173497ec560ccf95c3cc0fdaaeb17205501e5"
           }
         ]
       }
@@ -4631,7 +5261,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4642,6 +5272,15 @@
             "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "c590d22c9d4de8752a0952cd27f517662daed17f88bd14439cfed092185cfcd8"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 74 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a36a36a777b745e319a6a7ff76e0ff4083bc3515f4ced20b393a6ffa3be8d73e"
           }
         ]
       }
@@ -4679,7 +5318,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4690,6 +5329,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "e852edb69ce8b56edef3688fc86dd81c7de6d9f2573d97a7ee82c2aa624d6cc1"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 75 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8534686b4dd98ac99ec1e13e75616c502bfe8cca9c1cab57af6edc276fd0b3e2"
           }
         ]
       }
@@ -4727,7 +5375,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4738,6 +5386,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "9dbb3c4fac1f9c35890d71ca1913f451c51685a8d152618fce7bf8ce0fb8364a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 76 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "18afb1df7f310b7dc5cd47cc9ca24744aef927bffe156ee947307c244ccde7a2"
           }
         ]
       }
@@ -4800,7 +5457,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4831,6 +5488,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
             "quotes_sha256": "0dab03ccdef09e046d2ab955e7b3af476a8d19d135e56d4e924db6293508a9f7"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 77 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "af70413b0ae890b6d2746a47c81705b741d4408d10f40ce763347ec7a93500f6"
           }
         ]
       }
@@ -4868,7 +5534,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4879,6 +5545,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "daa4ef6999c175cbea60e3accf1b634d3edd370b2f19ef1b0433718229d82e67"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 78 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "36409d57ad40eb93282761bed696792c361814b7199dbf1ca8613d5462552282"
           }
         ]
       }
@@ -4916,7 +5591,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -4927,6 +5602,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "ae7892fa86b2cefb5a3836097bf5867c2d24774bf0523243588f5a38ecd2c454"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 79 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5d1f6f60dcfabb35e04618a707263e47373dfb8f763095844d5f326c8580f695"
           }
         ]
       }
@@ -4989,7 +5673,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5020,6 +5704,15 @@
             "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
             "quotes_sha256": "466b5ed87928b8f90cdcf523a828d19e33efea920afe9e139673d20fe4ef836f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 80 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ec107d43f1510a87d9aa9ef1ed46ab8cd420096b67a760d9c3bf28f625d1a8cb"
           }
         ]
       }
@@ -5068,7 +5761,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5079,6 +5772,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
             "quotes_sha256": "0749e0dabcca969f5f41fec6fce28bceb0069e02c792e13e90befa398ffb7b25"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 81 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8a858be1e557c9c2eba236395a87512563509d855dc38ff6af0b609bc3bbba04"
           }
         ]
       }
@@ -5130,7 +5832,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5161,6 +5863,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11; citation 2: found",
             "quotes_sha256": "581bd383906a761d377498fbf5600cc1101aeb9ae4c06130416e22266e4765f5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 82 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "94270d1d2f80f0eff81e1c3b12a5d99676bf2140e2943f26281ff3fbe25f9076"
           }
         ]
       }
@@ -5209,7 +5920,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5220,6 +5931,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
             "quotes_sha256": "a468878ef0c4da847cb3c33a7cbcaecf757dd3ac891ca71c4d048a25ef014d67"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 83 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "02d37df90a280c5cba9168c41572a0fbf448fe74685676ce0b3c2f12b824b5dd"
           }
         ]
       }
@@ -5268,7 +5988,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5279,6 +5999,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
             "quotes_sha256": "54dd4a0ee2307d74b5ce1d470668ac1dc72f728d79bdd1ca07b6fbcfc20e8831"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 84 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f4e0e8559066376a086680d41303e96f4ad2c357bcffa593ca5531b0a30b841d"
           }
         ]
       }
@@ -5316,7 +6045,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5327,6 +6056,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "9aedbaa4b54bd0a1bbca527c51785129501ea8b64e4a9f30ba43365be382aa61"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 85 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d06ff0f2ed82bef80db44288b4e5d8f62d9a0bfcd4550a0f6ebd8830b04c8bbe"
           }
         ]
       }
@@ -5367,7 +6105,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5398,6 +6136,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 86 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3c667c06e35dfef31fde86a7a6627e687206097a03dcbf1914b587e50e5cd0f0"
           }
         ]
       }
@@ -5438,7 +6185,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5469,6 +6216,15 @@
             "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 87 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "7922b7f005d5df033f0e1aa421ba77f07f6e723f5a0089bd951e26ec137d01a1"
           }
         ]
       }
@@ -5509,7 +6265,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5540,6 +6296,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 88 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e6e4c7beeacb8bed655ab65d5d9fc6746519ecf07ab7d961ea3b3ed28cb9eef2"
           }
         ]
       }
@@ -5577,7 +6342,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5588,6 +6353,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found; citation 2: found on page 11",
             "quotes_sha256": "d90d70a18b755748e4b78f9e9712719166c3c5ced36c041cbea6d4938d23fd61"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 89 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0f344ca458a43d95568d047727871700511861c6ae0c45ad71d133655c4d8517"
           }
         ]
       }
@@ -5639,7 +6413,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5670,6 +6444,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11; citation 2: found",
             "quotes_sha256": "8e1be6876ca3df6ffae5f97efedc5bc5d4605457424cab951ba90d9acabed932"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 90 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "dd20c91556afc367feae4b3243b16c7b713042492dda7d04d42cb6f34c8f89ed"
           }
         ]
       }
@@ -5721,7 +6504,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5752,6 +6535,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11; citation 2: found",
             "quotes_sha256": "c05c311a2e139ac2a349655ead5d4235afb723841b8f7b3ebe29828abfb076c7"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 91 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3a7239644ee84f79fc3e6dc4c71579ea55390b4e1bcef9bcecb16c4bd309f068"
           }
         ]
       }
@@ -5792,7 +6584,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5823,6 +6615,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 92 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ed4ae380d86360f12048676f710b31acb372ce891d3dcaa0578b5e9848c72823"
           }
         ]
       }
@@ -5863,7 +6664,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5894,6 +6695,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 93 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "49beef86806c9e238cccba8ac52d6d9bf24a39fdff0037db702652049e8e721c"
           }
         ]
       }
@@ -5934,7 +6744,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -5965,6 +6775,15 @@
             "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 94 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5ab52431ac0abb2f13cc9fe27b1fc3830931806a45bdc69f5f1d52fde3c90776"
           }
         ]
       }
@@ -6005,7 +6824,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6036,6 +6855,15 @@
             "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 95, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "9bd7aa4c4e0da93efcbbe8b9a57a4b2dfe954ee2a41eb788f5c9d1165df747c1"
           }
         ]
       }
@@ -6076,7 +6904,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6107,6 +6935,15 @@
             "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 96 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "42fe2613953d8561a6bd0bb348b193aaa84dfdc4c75a349dbddeec0970db2ce3"
           }
         ]
       }
@@ -6147,7 +6984,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6178,6 +7015,15 @@
             "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 97 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8a9b737491e0eadc6c30ed8f3a8c964c21272f04451b174b325ad713947bc913"
           }
         ]
       }
@@ -6218,7 +7064,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6249,6 +7095,15 @@
             "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 98 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8bc1469d8a82da5ede3cc7f20880457fdf7245bc0e93e049270fc7340c19a09c"
           }
         ]
       }
@@ -6289,7 +7144,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6320,6 +7175,15 @@
             "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 99 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6fd99f98d89139c8dbe1854c7190bce90e8b06074d7eccc8ee4505348354f41e"
           }
         ]
       }
@@ -6379,6 +7243,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 3: found on page 11",
             "quotes_sha256": "7da46c2f73520909ae987f17aa3edca17ed5610da9d7537b2138a0e35e3e3652"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 100 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2efdafdec991cfe9dce421c7be2e2ed25914b38f6d3533bc4b9a36dfe2da4810"
           }
         ]
       }
@@ -6419,7 +7292,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6450,6 +7323,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 101 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "7ad288beed173257e6df2096104510e6685f28f0a3cbf34f1211ffe8b18001ff"
           }
         ]
       }
@@ -6490,7 +7372,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6521,6 +7403,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 102 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0257f3aa3ce855a93bb0f0c66970286b73ffbeb067cbafc816094fd0da932630"
           }
         ]
       }
@@ -6561,7 +7452,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6592,6 +7483,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 103 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "7d0aa410567210f21212d26888332af43475ac680de4754dd2e4f3ed30228a6a"
           }
         ]
       }
@@ -6632,7 +7532,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6663,6 +7563,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 104 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "cb798db62265835f4b6d19698300b5e00464899fde805b78e5cf5a7619573582"
           }
         ]
       }
@@ -6689,7 +7598,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6700,6 +7609,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 105 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "96a76c4fa05dbd6c3c8c185ac8ed57873447b907667286f2ba63bc567d032e3a"
           }
         ]
       }
@@ -6740,7 +7658,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -6771,6 +7689,15 @@
             "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 106 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "57a3c7b0db359e7804f3d2c9b31828984cd7bda0ec749af170b247b037a75750"
           }
         ]
       }
@@ -6853,6 +7780,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403",
             "quotes_sha256": "2d2c37c9827f8d35f06583ce02aaa8020332b911e52449af7e9731809c0f82c9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 107 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f4aae90f703cd180bb3ecd3959b13904372c964be6557807c956bf215c9f1d74"
           }
         ]
       }
@@ -6901,6 +7837,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
             "quotes_sha256": "ea5b79859da0e7e9e5c16e1a0d480d5fd02540d9474b59270fa74a0078f9904e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 108 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "77216c12df197cf0f2a3a1c8570deb93ccd31582a0cbaf271473003f173054d0"
           }
         ]
       }
@@ -6949,6 +7894,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
             "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 109 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "584ffb8fa7b7a69c2a96841a0405c629fa13bc61912b1833c33fc3adea04f9eb"
           }
         ]
       }
@@ -6989,7 +7943,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7020,6 +7974,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 110, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "6118c2dce286d1af350a1bbea0546e364e4ac5a8a9d61b2f197177212ca7543d"
           }
         ]
       }
@@ -7060,7 +8023,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7091,6 +8054,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "dace6f26c7d3005c796d7e3e970761f19b378485834b849558aefb6de4021614"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 111 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "711cc56d0c9254d152162405812178251c2022888a4fb439a8f40c247cdf888c"
           }
         ]
       }
@@ -7131,7 +8103,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7162,6 +8134,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "dace6f26c7d3005c796d7e3e970761f19b378485834b849558aefb6de4021614"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 112 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "bc78cadf667b7520082abd8c7aec41ecf2d86b9d800dac5e7cbc4da24cced1f8"
           }
         ]
       }
@@ -7202,7 +8183,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7233,6 +8214,15 @@
             "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 113 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "00d1622a1d7df7b7021e60d7afe3b56e8fe96f822f5818a2b55b078b730fa7dc"
           }
         ]
       }
@@ -7273,7 +8263,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7304,6 +8294,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 114 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1a92fb7835d6b0e9684c2d3c4b194ad38402f6d8c1b1d6824de0e2c80e03e664"
           }
         ]
       }
@@ -7344,7 +8343,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7375,6 +8374,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 115 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "aad60a0fc0bfcb877e929379ed8863ecbf536170e923f2f5bb0dc78ddb8e194f"
           }
         ]
       }
@@ -7413,7 +8421,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7424,6 +8432,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12; citation 2: found on page 12",
             "quotes_sha256": "efe7b720e87d3d828095b20d38cd470a986f920f3952fa5e72a7296d9a9afb6a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 116 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "650464da8cf3eca177ecef713f92364ce763754f95d65d8856192137c20e4f42"
           }
         ]
       }
@@ -7506,7 +8523,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7537,6 +8554,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 117 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e86a6bc26d44c437778dec2c39db28169cfb08f6eee7331f7c13712c82522e37"
           }
         ]
       }
@@ -7586,6 +8612,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found; citation 2: found on page 12",
             "quotes_sha256": "cc2cd3e603c22d90912f8f99451b694478eb858cc0b799826d5d7e4612e9d396"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 118 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "43361ab2be3f21a88d6a9cf18dc194d1520c3a280f5460487753b869991b0ece"
           }
         ]
       }
@@ -7626,7 +8661,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7657,6 +8692,15 @@
             "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "cce3cf4fe15619df81689e0da1bd9d2d127982607eabfd6a411c425ade912339"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 119 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200"
           }
         ]
       }
@@ -7697,7 +8741,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7728,6 +8772,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "4516a8bb230731a11270732f9f06e9f8c4b3300ef0a1dc76db6467afa5261b18"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 120 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "36c85b84dda8dbcb23df633eac45f2dd66f85c1e9d47d9a67029e4f2a7112c29"
           }
         ]
       }
@@ -7768,7 +8821,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7799,6 +8852,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "4516a8bb230731a11270732f9f06e9f8c4b3300ef0a1dc76db6467afa5261b18"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 123 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f5d486ea74a79b43d24d9c667d3b9a4d9cd59301a0c0dc94215cab1f1dd3c5a0"
           }
         ]
       }
@@ -7850,7 +8912,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7881,6 +8943,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found",
             "quotes_sha256": "5b57dc55aa166343c0d7371a2747a5b3453f122fa4f97df5e69da37fd571db90"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 124 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "cd099a3a7e8af8ade35f9d171f4d8adfbc9bd48ef691b2aa9b0ad37b39594567"
           }
         ]
       }
@@ -7954,7 +9025,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -7985,6 +9056,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found; citation 3: found; citation 4: found",
             "quotes_sha256": "66b1dbcf6cb763b34ed57b1e1f85e1169c942391cadcce9b792aa25f9d0c54ae"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 125 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "9b61918171cf3cb008defeb8ed6262424ca99d83855c1b8bacf6bdbcbdc10986"
           }
         ]
       }
@@ -8047,7 +9127,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8078,6 +9158,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found; citation 3: found",
             "quotes_sha256": "2963d6a6e84e8fbe1573e3496b08c4e2663668b795e1edc2b8e9bbbfc69a1bd9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 126 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ee56496b3092627875e36f454a5250ef197412e43dc3042a0ac455096a5bb695"
           }
         ]
       }
@@ -8127,6 +9216,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found; citation 2: found on page 12",
             "quotes_sha256": "9079f3e58f0741657471024e49c2e34a1963044819ac28a4074c384b588fc335"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 127 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a60dc1558bade4b070fa5b8ed91cf4aa55489674ec671776efe60ac16486c85f"
           }
         ]
       }
@@ -8176,6 +9274,15 @@
             "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found; citation 2: found on page 12",
             "quotes_sha256": "064a6572be2ecac7564d7af0576b22b187795830976bc2d587f1268b5c7e65de"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 128 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "da005f544e65c9468ef8cfa48298b92ea0d5636dc1a696fdff0f1cea10ab7e8d"
           }
         ]
       }
@@ -8225,6 +9332,15 @@
             "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found; citation 2: found on page 12",
             "quotes_sha256": "549d87bc963b1be738ee5a6b6d6475cebc6848ad6138e06d677eb1a0cab881e9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 129 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1d442e84adbda4224aea38257a3deabe2ebe3673720c5a3a1f60e896c4beb9dc"
           }
         ]
       }
@@ -8276,7 +9392,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8307,6 +9423,15 @@
             "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12; citation 2: found",
             "quotes_sha256": "ea9ce31df45f58506bcff599dad35dbc1b41466da5b52dd2d173758909c57a70"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 130 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5b7d3a33fc5194c99563b60d28cf9a58ccb97dd256f77b46cbb8d9913dc0d178"
           }
         ]
       }
@@ -8358,7 +9483,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8389,6 +9514,15 @@
             "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12; citation 2: found",
             "quotes_sha256": "f1db350901dbf76cf26145b175f24a876f56e2fea93ef1b86203b993b0370cf9"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 131 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "67d97cfe756e18ba478b80e0677fa83d9cfee3db3a6d31a557184cc6644f9af1"
           }
         ]
       }
@@ -8429,7 +9563,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8460,6 +9594,15 @@
             "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "e844a5c1ad446b801f2ae3615da465dedefd5ef7592d8a421e0e8c1b1f9ae654"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 132 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "da9c1556bd6008a459b1489ba722d403da00e6abef9ad169fdb78b7ea10a4e18"
           }
         ]
       }
@@ -8500,7 +9643,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8531,6 +9674,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "e844a5c1ad446b801f2ae3615da465dedefd5ef7592d8a421e0e8c1b1f9ae654"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 133 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "fd4ad8ac5e4f151f727ec3ff79f2cf5235514deb87b403b22587816921bedfd2"
           }
         ]
       }
@@ -8571,7 +9723,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8602,6 +9754,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 134 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c76abe377575d3bbe6194daf2a66fab6b19785771bb7e5b543dab3829fc937ce"
           }
         ]
       }
@@ -8642,7 +9803,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8673,6 +9834,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 135 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "81055fc344ec2a9ee549b128af1010cd1aa235eff6c257a60f0af1469026dcc0"
           }
         ]
       }
@@ -8713,7 +9883,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8744,6 +9914,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 136 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ee8d990488043369d9cc5d938894e0433b0e339f30dce6d17ee4b13725516eac"
           }
         ]
       }
@@ -8784,7 +9963,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8815,6 +9994,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 137 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "35c92139b93bcaeafdb03dcc8eb77445ac8ba05c7769a5afd769cb2801e5b1a5"
           }
         ]
       }
@@ -8884,7 +10072,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8915,6 +10103,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T14:31:00Z",
+            "notes": "Owner review in the lead session: draft row 138, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
+            "statement_sha256": "77841ef99faa9db291bc48b27aeaaa43c374eeecac57963f7a3dce2e31782357"
           }
         ]
       }
@@ -8955,7 +10152,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -8986,6 +10183,15 @@
             "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 139 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a581415eaa0e6ef778a19d7c678c2fa4f77be192b78cce8e45ac9e3ea43580de"
           }
         ]
       }
@@ -9026,7 +10232,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9057,6 +10263,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 140 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a9024c0be7fc35fe8958117a53214587dd1cd6502061293a2a319fca3f9d7a85"
           }
         ]
       }
@@ -9097,7 +10312,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9128,6 +10343,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 141 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6871ad0329bc0abe76f453592803512c493414c5d050f9e88696dd2e3ac37fc7"
           }
         ]
       }
@@ -9168,7 +10392,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9199,6 +10423,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 142 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "165b836b0dcc02da1c8e8fafa455985263e0b0dfb7357bbb0877d774c3552a6c"
           }
         ]
       }
@@ -9239,7 +10472,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9270,6 +10503,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 143 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "44335060abd563a183cd654cbcd66debe5696aaa62730f829fd96d376dee1296"
           }
         ]
       }
@@ -9310,7 +10552,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9341,6 +10583,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 144 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "7cbbf677cab5ec86cf5b99b7fc3fe996b834e0c9bd028e51bed987dc33e3bb7c"
           }
         ]
       }
@@ -9381,7 +10632,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9412,6 +10663,15 @@
             "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 145 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b1babd10b31e69090fb65dd0c5516f938a35b0dee3a3cf302ffebd1a66ae4aed"
           }
         ]
       }
@@ -9438,7 +10698,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9449,6 +10709,15 @@
             "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 146 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95"
           }
         ]
       }
@@ -9489,7 +10758,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9520,6 +10789,15 @@
             "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 147 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "0ed5bc866028b9cd8a5572858730e377ea7eaf2c75337409fe95d29b484ed12d"
           }
         ]
       }
@@ -9546,7 +10824,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9557,6 +10835,15 @@
             "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "56ca1e99a039a1e8196a7e747b41819374e95449e2b88db01cdc746b5992f1bf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 148 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5b9b75da9ba06fa5f654213e14e481fc1b98ed86d5c3d3784fe477722938ed7c"
           }
         ]
       }
@@ -9597,7 +10884,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9628,6 +10915,15 @@
             "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "56ca1e99a039a1e8196a7e747b41819374e95449e2b88db01cdc746b5992f1bf"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 149 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e8aeb4f0b3955598f8c9502e27b7d4f72b4e7b803874dcc5c3105b4fbbb43e8e"
           }
         ]
       }
@@ -9668,7 +10964,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9699,6 +10995,15 @@
             "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "a4f33ac756ce9ad544a2ad29c5c1295983c3d8562501050ecc7b5082c84f59f4"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 150 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f1338f09a6b26123fe09ba21007ca1f161b28e26aaab7c9417de1386b387207c"
           }
         ]
       }
@@ -9739,7 +11044,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9770,6 +11075,15 @@
             "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 12",
             "quotes_sha256": "a4f33ac756ce9ad544a2ad29c5c1295983c3d8562501050ecc7b5082c84f59f4"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 151 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2a50b605bc362999b7b14b2f4ab7a6fb18186741ec4585992fa3a85e035341da"
           }
         ]
       }
@@ -9821,7 +11135,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9852,6 +11166,15 @@
             "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "64e9de324624d5699216a4d7db3833f4e8ffb018accfc8d3ca48f3617b51baf2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 152 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "eb6ff5dbff318c86eaeab088632dba3de06b839c5e2428aef1fd62f904e54d51"
           }
         ]
       }
@@ -9903,7 +11226,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -9934,6 +11257,15 @@
             "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "a17ccb74c69313abd3bf6a11e6211f73220d58c1e1dc38b8058e7df2fe0d4875"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 153 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "4cf9e79ae36726af6b2e3d51eba64b2dd8ba182beb36b720218190e04f5590aa"
           }
         ]
       }
@@ -9983,6 +11315,15 @@
             "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "6da2203451ea7185f319b74367c9f8d6d5ddd2f53f90f9f41e63f7ee97b28dd6"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 154 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d1cccec783d6e105df4f6934156e86162e0d518770de4554cdd74a10b750b6a3"
           }
         ]
       }
@@ -10043,6 +11384,15 @@
             "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
             "quotes_sha256": "214a5191b50cbe7da9c21ed1eeae19226f1476eb43f512fddfe0421189d15e49"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 155 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c09e10899e59132d4508bb534eb4e0fec6d0bd148444d26caae2c5eccb8c84af"
           }
         ]
       }
@@ -10083,7 +11433,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10114,6 +11464,15 @@
             "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "ee3b68dc341684bd001987b7ba16018536a658d033abe449b62feaa88298d413"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 156 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "502f6d30805969f16c06512f7b659b499753782f785e78406998b2cd0cf6f23d"
           }
         ]
       }
@@ -10165,7 +11524,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10196,6 +11555,15 @@
             "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "5e62e18f5be5864eab6e70d2f07cefc29ba95eab434e1888446b1653aabe9436"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 157 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ac0c057711ab9497f5e5fc29732bb1cac5c31d9c11df6ee5717ac1ab7554bf37"
           }
         ]
       }
@@ -10256,6 +11624,15 @@
             "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
             "quotes_sha256": "faa686295b6f75c814ee882e16bd70f2523cc095986ee6fb5a3477fabe41fdae"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 158 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1213ccbf6d24c5636e19eaf901378ffe59ea4ab9384654e797df3e233fbdb5fa"
           }
         ]
       }
@@ -10296,7 +11673,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10327,6 +11704,15 @@
             "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "b15faa19a9dd9fcc79906fe320cddfb83aaac130ffa3103ef385b4b7fc8660a6"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 159 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "ac1f7e440692e7aca0490f82cec86917ef1a7403bc13556822f9fbed950873db"
           }
         ]
       }
@@ -10387,6 +11773,15 @@
             "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
             "quotes_sha256": "663d4b30703581e9095acc23d1b89bda4c853916617fa583d8b6cec6de6823b8"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 160 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "a8ae514c4dad48ae7476752adc9846dee5c27e7c03dddfc9de66a175c079a2c7"
           }
         ]
       }
@@ -10438,7 +11833,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10469,6 +11864,15 @@
             "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "7547b8adf11f1452edac5c9089ac266c79f6f68e6253e6639dfa4c4509d3bc00"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 161 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b3067522e1b39f7ab012a961df4f6351520ac98e86c928c3b0de5578f6914036"
           }
         ]
       }
@@ -10518,6 +11922,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "5f9b4e9bed0fa028a97699109d201162e968a9fc5fb781b9ebc265cf98a0d52e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 162 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "c8b6577888b665a9ee1e4e500d9c00ef85b4bec9c33df71c62b94b8c91ae2d6e"
           }
         ]
       }
@@ -10567,6 +11980,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "fde697195e1f38c69b388efd8ea2a1fc1d912a742fae0ffff14833494bfcb6e5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 163 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b7245bf433181142def31ae349506d972a9caa641ba7ad7ce7cfee288227c29b"
           }
         ]
       }
@@ -10607,7 +12029,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10638,6 +12060,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "d8924ce9117816019d034e211e0f1c9d72451dcf6d6e1c5c51584c439ea19ee7"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 164 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "71eb4803b106561d582b28cb0ee39e5b417759a1ff0e5b9c8cba507d431b228a"
           }
         ]
       }
@@ -10689,7 +12120,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10720,6 +12151,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "e30d9f6887ce0cd61e37e1373b799cae56c9a6bb18a6c22719658dcb11e09a77"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 165 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6734b960d1409a17e64c9941d8038a53c421210219657e2cc50fa43fa83e029a"
           }
         ]
       }
@@ -10746,7 +12186,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10757,6 +12197,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "67c87188ad8fca44422bed043d53ccd61a3d3e1f5eba360906c1ffa435e157c2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 166 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f82945da3dbd56faa079c54233abd2787436b90fce6a8a39d033c27da8e70f4f"
           }
         ]
       }
@@ -10783,7 +12232,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10794,6 +12243,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "67c87188ad8fca44422bed043d53ccd61a3d3e1f5eba360906c1ffa435e157c2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 167 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "54d149d90fff13f11e7c9934fa6b56298aa380990b2654febb00dfaaf75f7920"
           }
         ]
       }
@@ -10845,7 +12303,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10876,6 +12334,15 @@
             "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "9e89d265fb2d5e14ffe55bc24fe5943bd6f4d8ceb01c4cdd70f2e029b7957536"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 168 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2729ed16b25c1f2149998e352819878c54ec45610ee9fca01ab00085ace669da"
           }
         ]
       }
@@ -10925,6 +12392,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "ddf7c89abcbc1d3a8e6926a8cc538cda509041e9abcb55f204cbed82d857780c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 169 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e42dd7a6b7084ab21009241c4d3f598315686f7c1f07870c8658e6840056848b"
           }
         ]
       }
@@ -10965,7 +12441,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -10996,6 +12472,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13",
             "quotes_sha256": "0b5982dfe6eda4f8384c4a3cf8ae8eedfe0a74ca40a8c6b1ebf0881e230657e1"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 170 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3dc479b8f9036606f2faba847c4763c448fca713500adc65430c19fb0f10dff3"
           }
         ]
       }
@@ -11058,7 +12543,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -11089,6 +12574,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
             "quotes_sha256": "b13ca18c332ec4c04bda0197f13201503cc2172f490adeb5c1e1ef5616ef8c0b"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 171 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "21a540c4c36d544c9f67cb32e5cd0417fdb733ae75fde97e1aee94a02b59c903"
           }
         ]
       }
@@ -11149,6 +12643,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
             "quotes_sha256": "9f24c6e38ef435d94728189fed83ce8279c9c4ef6a135189b817f692d521caa4"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 172 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "161d236d0bd9bdc7551a390d11057daf42933016447fcfaf12c1ae90872ab30f"
           }
         ]
       }
@@ -11198,6 +12701,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "8d31f31c335e0ee4a33eaedd79289ff8c4118e814a67624b177ad95d2d2effca"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 173 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "3d2f1fb83db80969eae9d01f2a59b466216eefa470b3ae8cd45eb1fca3eb24d0"
           }
         ]
       }
@@ -11247,6 +12759,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
             "quotes_sha256": "0ea71887bdeb0c74284af7472d061e43c37f02ec2ad848c087c97602e0f11958"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 174 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "592d0ade515dbc0c3c4358e029a64638df911db5486c62bba8afdba506c977ea"
           }
         ]
       }
@@ -11309,7 +12830,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -11340,6 +12861,15 @@
             "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
             "quotes_sha256": "dd4edc3a6bb88f531a87c856547a08bc434d891d83db836bb49da8288d5a179e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 175 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f00a6d094c2a432f6cce2eeef2d54269a1d7f74d18162e64dd500a239872c1b2"
           }
         ]
       }
@@ -11391,7 +12921,7 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -11422,6 +12952,15 @@
             "at": "2026-12-09T17:27:23Z",
             "notes": "citation 1: found on page 13; citation 2: found",
             "quotes_sha256": "cb000b95ed7def4c65069a768f1e35135d8a910112a0bb3355a5686f7aa013a3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T15:11:00Z",
+            "notes": "Owner review in the lead session: draft row 176 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "6e8c26e07a8d77aecd8279698d9cb2b510a846e097fb6b9d2ab74692c26832f7"
           }
         ]
       }
