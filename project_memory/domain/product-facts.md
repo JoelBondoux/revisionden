@@ -172,11 +172,13 @@ Tags: #product #rules #limits #defaults
   view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
   no copied items). Combined Science grading and
   separate sciences. The content subject exists (S8, 2026-12-09):
+  separate sciences. The app's foundations were built in F39 (see the Combined Science entry
+  below). The content subject exists (S8, 2026-12-09):
   `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
   draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
   view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
   one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
-  copied items. The app's views of it are not built here (`docs/design/combined-science.md`,
+  copied items (`docs/design/combined-science.md`,
   `docs/design/combined-science-schema.md`). Combined Science grading and
   tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
   paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
@@ -228,8 +230,8 @@ Tags: #product #rules #limits #defaults
   every topic below it; never together with `separate_only` on the topic or an ancestor; not on
   learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
   `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
-  `scripts/content/validate.mjs`; no content uses these fields yet, and the app does not read
-  them yet.
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see the entry below).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
@@ -240,7 +242,14 @@ Tags: #product #rules #limits #defaults
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
-  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). No table exists yet. A
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
+  `content/fact-tables/gcse-biology.json`: 171 rows, all draft (12 on the dfe route, 41 official,
+  118 curriculum; 14 NHS-cited rows are `held: true` and can never be used until the solicitor
+  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
+  row's wording; no row has a quote-check record or an approval yet, so none is verified. Each
+  row keeps its number from the draft list as `draft_row`. The model-check spend record
+  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
   row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
   `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
   citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`

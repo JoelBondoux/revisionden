@@ -131,6 +131,7 @@ export function onboardingRoutes({ db, clock }: { db: Database; clock: Clock }) 
         problems.map((p) => `${p.subjectId}: ${SUBJECT_PROBLEMS[p.problem]}`),
       );
     }
+    // Every add-a-child choice is a study subject (the schema has no kind), so all are checked.
     await refuseClashingChoices(
       db,
       input.subjects.map((s) => s.subjectId),
