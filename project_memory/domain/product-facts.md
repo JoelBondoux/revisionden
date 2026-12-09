@@ -157,6 +157,25 @@ Tags: #product #rules #limits #defaults
     (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
     Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once (target
     empty until a Combined grade scale exists). Web screens to follow.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them (the "Pick one" notice, from the
+  API's `clashesWith`, follows in W36 part 2).
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`; no content uses these fields yet, and the app does not read
+  them yet.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
@@ -172,8 +191,14 @@ Tags: #product #rules #limits #defaults
   its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
   check per provider on the row; anything other than "correct" and "in scope" from either sends
   the row back to the owner. Spend is counted from the tokens each provider reports, against
-  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
-  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
+  prices given in a file. The US$5 cap (the owner's cap for biology; `--budget` can only lower
+  it) is a hard stop: every call carries an output limit (6,000 tokens, answer plus hidden
+  reasoning); a row starts only if the worst case of both its calls (the whole output limit, and
+  one input token per byte sent plus a margin) fits in what is left; each call is written to the
+  ledger as a charge before it is sent ("held" at its worst case) and again when it returns
+  ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
+  without usage figures); a provider that reports more output than the limit stops the run.
+  No paid run has been made.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
@@ -188,8 +213,8 @@ Tags: #product #rules #limits #defaults
   the DfE subject content for scope, with the owner's recorded approval and two model checks
   (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
   human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
-  biology fact-table rows only; model-check spend capped at US$5 for biology. Takes effect when
-  the lead applies it to `docs/VERIFICATION.md` (decision record 0015 to come). Rule:
+  biology fact-table rows only; model-check spend capped at US$5 for biology. In force:
+  `docs/VERIFICATION.md` sections 2 and 3 and `decisions/0015-curriculum-cited-fact-rows.md`. Rule:
   `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
@@ -1184,7 +1209,9 @@ Tags: #product #rules #limits #defaults
   possible in the hint or explanation. A backing resolves only when the reviewer's
   `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
-  limit: the words are proved present, not proved to mean the claim. A review
+  limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
+  (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

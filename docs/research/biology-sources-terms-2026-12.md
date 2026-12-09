@@ -289,7 +289,9 @@ yet.
 
 ## Rows with no permitted source
 
-Lead's ruling: they stay draft, are listed so a source can be added later, and are excluded from
-question generation. There is no "owner-attested" route: verified content needs an official
-citation. Rows 16 and 17 of the first batch (Petri dish taping; incubating at 25 °C) are in this
+Lead's first ruling was that they stay draft with no "owner-attested" route. The owner replaced
+that on 2026-12-08 (decision 0015): such a row may be verified as "curriculum-cited,
+human-approved" (DfE scope citation, the owner's approval and two model checks;
+`docs/VERIFICATION.md` section 3). Until those are recorded a row stays draft and is excluded
+from question generation. Rows 16 and 17 of the first batch (Petri dish taping; incubating at 25 °C) are in this
 state.
