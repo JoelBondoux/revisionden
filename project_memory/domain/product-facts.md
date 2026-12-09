@@ -160,7 +160,7 @@ Tags: #product #rules #limits #defaults
   ledger as a charge before it is sent ("held" at its worst case) and again when it returns
   ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
   without usage figures); a provider that reports more output than the limit stops the run.
-  No paid run has been made.
+  The first paid run was made on 2026-12-09 (see the "Two-model check, first run" entry below).
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
