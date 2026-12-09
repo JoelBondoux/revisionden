@@ -146,13 +146,32 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
+<file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
+  rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
+  provider that drafted the rows) whether each statement is correct at GCSE level and falls under
+  its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
+  check per provider on the row; anything other than "correct" and "in scope" from either sends
+  the row back to the owner. Spend is counted from the tokens each provider reports, against
+  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
+  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
-  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), and ECDC (text
-  only, CC BY 4.0). Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
+  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
+  only, CC BY 4.0), and four more US federal sites, text only with credit: nhlbi.nih.gov,
+  training.seer.cancer.gov (under the National Cancer Institute's reuse policy), usgs.gov and
+  niddk.nih.gov. Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
   official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
   translations must agree and a doubtful row stays draft. Details and terms read:
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and
+  2", then "Yes to both. But use 'curriculum-cited, human-approved'"): approved. Such a row cites
+  the DfE subject content for scope, with the owner's recorded approval and two model checks
+  (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
+  human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
+  biology fact-table rows only; model-check spend capped at US$5 for biology. Takes effect when
+  the lead applies it to `docs/VERIFICATION.md` (decision record 0015 to come). Rule:
+  `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
@@ -195,15 +214,20 @@ Tags: #product #rules #limits #defaults
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
-- GCSE Physics calculation items (S8, 2026-12-08): 135 draft template items in
-  `content/items/gcse-physics/templated/` from 27 templates (`services/maths/app/templates/gcse_physics.py`,
-  course `gcse-physics`, 5 per template): nine DfE equations of the form y = a × b (force,
-  momentum (Higher only), distance travelled, wave speed, work done, charge flow, potential
-  difference, electrical power, energy transferred), each asked three ways (substitute, and
+- Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
+  stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
+  2026-12-08; not built yet).
+- GCSE Physics calculation items (S8, 2026-12-08): 210 draft template items in
+  `content/items/gcse-physics/templated/` from 42 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
+  a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
+  flow, potential difference, electrical power, energy transferred, power from work done,
+  acceleration, density, pressure (separate-only), energy from charge flow), each asked three
+  ways (substitute, and
   rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 135. Template items can now carry
+  independent recheck, units check and quote check pass on all 210. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
@@ -1151,9 +1175,10 @@ Tags: #product #rules #limits #defaults
   a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
   a resolving backing (normally a relied-on standard result); a missing or unknown content counts
   as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
-  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
-  exists (a declared fact at that number, a passing engine record); nothing checks that it states
-  the fact needed. A review
+  possible in the hint or explanation. A backing resolves only when the reviewer's
+  `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
+  strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
+  limit: the words are proved present, not proved to mean the claim. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

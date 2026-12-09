@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+// pnpm content:fact-rows --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
+// The two-model check for curriculum-cited fact rows (docs/design/biology-curriculum-cited-rows.md).
+// Without --paid it is a dry run: it counts the rows, estimates the cost and calls no model.
+// With --paid it calls OpenAI and Google, writes both checks onto each row, and records the spend
+// in the ledger after every row. It stops before the budget (US$5, the owner's cap for biology;
+// --budget can only lower it). It calls real models and costs money: it never runs in CI.
+import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import prettier from 'prettier';
+import {
+  budgetedRun,
+  CHECK_PREFIX,
+  estimateRowCost,
+  meteredProviderFromEnv,
+  rowsToCheck,
+} from './fact-rows.mjs';
+import { stamp } from './record.mjs';
+
+export const APPROVED_CAP_USD = 5;
+const CHECKERS = ['openai', 'gemini'];
+
+const isMoney = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+const usd = (n, places = 2) => `$${n.toFixed(places)}`;
+
+async function readJson(path, fallback) {
+  let text;
+  try {
+    text = await readFile(path, 'utf8');
+  } catch (e) {
+    if (e.code === 'ENOENT' && fallback !== undefined) return fallback;
+    throw e;
+  }
+  return JSON.parse(text);
+}
+
+async function saveJson(path, data) {
+  await writeFile(path, await prettier.format(JSON.stringify(data), { parser: 'json' }));
+}
+
+const withChecks = (row, checks) => ({
+  ...row,
+  checks: [...(row.checks ?? []).filter((c) => !checks.some((n) => n.name === c.name)), ...checks],
+});
+
+export async function run(argv, deps = {}) {
+  const {
+    out = console.log,
+    err = console.error,
+    now = () => new Date(),
+    providerFor = (n) => meteredProviderFromEnv(n),
+  } = deps;
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: argv,
+      options: {
+        rows: { type: 'string' },
+        prices: { type: 'string' },
+        ledger: { type: 'string' },
+        budget: { type: 'string' },
+        limit: { type: 'string' },
+        only: { type: 'string' },
+        paid: { type: 'boolean' },
+      },
+    }));
+  } catch (e) {
+    err(e.message);
+    return 2;
+  }
+  if (!values.rows) {
+    err('Give --rows <file> (a JSON file with a "rows" list).');
+    return 2;
+  }
+  const budget = values.budget === undefined ? APPROVED_CAP_USD : Number(values.budget);
+  if (!isMoney(budget) || budget > APPROVED_CAP_USD) {
+    err(`--budget must be a number from 0 to ${APPROVED_CAP_USD} (the cap the owner approved).`);
+    return 2;
+  }
+  const limit = values.limit === undefined ? Infinity : Number(values.limit);
+  if (!(Number.isInteger(limit) || limit === Infinity) || limit < 1) {
+    err('--limit must be a whole number, 1 or more.');
+    return 2;
+  }
+  const ledgerPath = values.ledger ?? values.rows.replace(/\.json$/, '.spend.json');
+  let file;
+  let prices;
+  let ledger;
+  try {
+    file = await readJson(values.rows);
+    prices = values.prices ? await readJson(values.prices, null) : null;
+    ledger = await readJson(ledgerPath, { spent_usd: 0, runs: [] });
+  } catch (e) {
+    err(e.message);
+    return 2;
+  }
+  if (!Array.isArray(file.rows)) {
+    err(`${values.rows} has no "rows" list.`);
+    return 2;
+  }
+  if (!isMoney(ledger.spent_usd) || !Array.isArray(ledger.runs)) {
+    err(`${ledgerPath} does not hold a usable spend record; fix it before spending more.`);
+    return 2;
+  }
+  const todo = rowsToCheck(file.rows, CHECKERS)
+    .filter((r) => !values.only || r.id === values.only)
+    .slice(0, limit);
+
+  if (!values.paid) {
+    out('Dry run: no model is called and nothing is written.');
+    out(`${todo.length} rows to check (of ${file.rows.length} in the file).`);
+    out(`Spent so far: ${usd(ledger.spent_usd)} of ${usd(budget)}.`);
+    if (!prices) {
+      out("Estimated cost: not known (give --prices <file> with each model's price).");
+      return 0;
+    }
+    try {
+      const tools = Object.keys(prices);
+      const estimate = todo.reduce((sum, r) => sum + estimateRowCost(r, tools, prices), 0);
+      out(`Estimated cost: ${usd(estimate, 4)} for ${tools.join(' and ')} (an upper guess).`);
+    } catch (e) {
+      err(e.message);
+      return 2;
+    }
+    return 0;
+  }
+
+  if (!prices) {
+    err('A paid run needs --prices <file>, so the spend can be counted against the budget.');
+    return 2;
+  }
+  let providers;
+  try {
+    providers = CHECKERS.map((n) => providerFor(n));
+  } catch (e) {
+    err(e.message);
+    return 2;
+  }
+  const entry = {
+    at: stamp(now()),
+    tools: providers.map((p) => `${p.provider}:${p.model}`),
+    rows: 0,
+    cost_usd: 0,
+  };
+  const before = ledger.spent_usd;
+  let rows = file.rows;
+  let run;
+  try {
+    run = await budgetedRun(todo, providers, {
+      now,
+      prices,
+      budget,
+      spentBefore: before,
+      onRow: async (result, spentTotal) => {
+        rows = rows.map((r) => (r.id === result.id ? withChecks(r, result.checks) : r));
+        entry.rows += 1;
+        entry.cost_usd = spentTotal - before;
+        await saveJson(values.rows, { ...file, rows });
+        await saveJson(ledgerPath, {
+          ...ledger,
+          spent_usd: spentTotal,
+          runs: [...ledger.runs, entry],
+        });
+        const notes = result.checks.map((c) => `${c.name.slice(CHECK_PREFIX.length)}: ${c.notes}`);
+        out(
+          `${result.result === 'pass' ? 'pass' : 'BACK TO OWNER'}  ${result.id}  ${notes.join(' | ')}`,
+        );
+      },
+    });
+  } catch (e) {
+    err(`Stopped on an error: ${e.message}`);
+    err(
+      `Recorded spend so far: ${usd(before + entry.cost_usd, 4)}. Check the providers' own usage pages before running again.`,
+    );
+    return 1;
+  }
+  out(`Rows checked: ${run.results.length} of ${todo.length}.`);
+  out(
+    `Spent this run: ${usd(run.spent, 4)}. Spent in total: ${usd(run.spentTotal, 4)} of ${usd(budget)}.`,
+  );
+  if (run.stopped === 'budget') {
+    out('Stopped: the budget would be passed by another row.');
+    return 1;
+  }
+  return run.results.every((r) => r.result === 'pass') ? 0 : 1;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exitCode = await run(process.argv.slice(2));
+}
