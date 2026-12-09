@@ -1167,9 +1167,12 @@ Tags: #product #rules #limits #defaults
   and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
   engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
-  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
+  table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
+  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
+  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
