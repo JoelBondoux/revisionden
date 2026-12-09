@@ -1111,6 +1111,96 @@
     }
   },
   {
+    "id": "gcse-maths-h-a22-0202",
+    "topic": "gcse-maths-h-a22",
+    "type": "short_answer",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a22-lp-quadratic",
+    "expected_seconds": 180,
+    "prompt": "Solve 2x^2 + 5x - 3 ≥ 0",
+    "answer": {
+      "accepted": [
+        "x ≤ -3 or x ≥ 1/2",
+        "x <= -3 or x >= 1/2",
+        "x ≤ -3 or x ≥ 0.5",
+        "x <= -3 or x >= 0.5",
+        "x ≤ −3 or x ≥ 1/2",
+        "x ≤ −3 or x ≥ 0.5"
+      ]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for (2x - 1)(x + 3)",
+      "M1 for critical values 1/2 and -3",
+      "A1 for x ≤ -3 or x ≥ 1/2"
+    ],
+    "explanation": "Factorise: (2x - 1)(x + 3) ≥ 0. The roots are x = 1/2 and x = -3. The graph is a U shape, so it is above (or on) the x-axis outside the roots: x ≤ -3 or x ≥ 1/2.",
+    "hint": "Find where 2x^2 + 5x - 3 = 0, then sketch the graph to see where it is above the x-axis.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A22",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 22 (page 7)",
+        "quote": "and quadratic inequalities in one variable",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A22; the question is original. Pitched with docs/DIFFICULTY.md at level 4: solves a quadratic inequality by deciding which region satisfies it. Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:03Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:20Z",
+          "notes": "model answered \"x \\le -3 \\text{ or } x \\ge \\tfrac12\"; expected \"x ≤ -3 or x ≥ 1/2 | x <= -3 or x >= 1/2 | x ≤ -3 or x ≥ 0.5 | x <= -3 or x >= 0.5 | x ≤ −3 or x ≥ 1/2 | x ≤ −3 or x ≥ 0.5\"; answer has LaTeX the check cannot read, so it is not accepted"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
     "id": "gcse-maths-h-a22-0201",
     "topic": "gcse-maths-h-a22",
     "type": "numeric",
