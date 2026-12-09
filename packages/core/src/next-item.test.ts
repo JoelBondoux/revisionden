@@ -308,4 +308,21 @@ describe('look-alike items (F42, owner bug report)', () => {
     });
     expect(cardsFirst.map((c) => c.itemId)).toEqual(['c1', 'c2', 'q1']);
   });
+
+  it('a kind already given as a card waits behind a new kind of question (re-review of #768)', () => {
+    const card = (itemId: string, group: string): Candidate => ({
+      itemId,
+      topicId: 'cs',
+      kind: 'flashcard',
+      due: true,
+      group,
+    });
+    const picked = selectNextItems({
+      topics: [{ topicId: 'cs', subjectId: 'cs', mastery: 30 }],
+      candidates: [card('cA', 'A'), card('cB', 'B'), q('qA', 'cs', 'A'), q('qC', 'cs', 'C')],
+      count: 3,
+      rng: createRng(1),
+    });
+    expect(picked.map((c) => c.itemId)).toEqual(['cA', 'cB', 'qC']);
+  });
 });

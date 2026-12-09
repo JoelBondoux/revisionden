@@ -163,7 +163,7 @@ function poolsByTopic(topics: readonly TopicState[], candidates: readonly Candid
     const spreadCards = spreadLookAlikes(cards, groupOf);
     pools.set(topicId, [
       ...spreadCards,
-      ...spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf).slice(-1)),
+      ...spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf)),
     ]);
   }
   return pools;
