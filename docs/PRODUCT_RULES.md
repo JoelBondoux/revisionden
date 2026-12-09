@@ -315,6 +315,42 @@ Product owner decision, 2026-11-25: **parent view only**.
 /v1/students/:id/link-tokens/:tokenId`, `POST /v1/device/link` with `{ code }`,
   `GET /v1/students/:id/devices` (with `deviceType`).
 
+## Combined Science (F39, F40; owner 2026-12-08 and 2026-12-09)
+
+The owner decided to offer GCSE Combined Science and the three separate sciences. The design is
+in `docs/design/combined-science.md` and the content schema in
+`docs/design/combined-science-schema.md`.
+
+**One set of content.** Combined Science has no topic tree of its own: its subject entry lists
+`draws_on` (Biology, Chemistry, Physics, in display order), and its pupils use those subjects'
+topics and items. There is no fourth tree and no copied item.
+
+- **Separate only.** A topic or learning point marked `separate_only` is in the separate science
+  but not in Combined Science. A Combined pupil never gets an item on it.
+- **Combined only.** A topic marked `combined_only` is in Combined Science but in no separate
+  science. A separate-science pupil never gets an item on it.
+- A mark on a topic applies to every topic below it. Content sync stores the marks on topics
+  and items, and stores each subject's `draws_on` (F39).
+- A pupil who has both courses (an older pair) gets what either shows.
+
+**Choosing (lead rulings, 2026-12-08).**
+
+- A pupil takes Combined Science or separate sciences, never both, as **study** subjects. A new
+  study add that would make a pair is refused. An existing pair keeps working, and the parent is
+  asked to pick one: nothing is moved or deleted.
+- The rule is for study subjects only. Interest subjects (F36) are unaffected.
+- Combined Science has one tier for the whole qualification. Its enrolment's tier applies to all
+  three sciences.
+
+**Progress (owner, 2026-12-09).** A Combined pupil's progress shows three rows (Biology,
+Chemistry, Physics), not one "Combined Science" row, with the paired Combined Science grade shown
+once alongside them. No answer is dropped from the stats. The grouping is a display choice.
+
+**Built so far.** F39 adds the marks, the stored views and the rules (`courseRoutes`,
+`itemShownInCourse` in `packages/core/src/course-view.ts`; `courseAllowedItem` in
+`apps/api/src/learning/course-view.ts`). No screen uses them yet. F40 routes every reading path
+through them, applies the one tier and the "never both" rule, and maps the stats.
+
 ## Interest subjects (F36, owner approved 2026-12-08; lead rulings on #622)
 
 A pupil may take any GCSE or A-Level subject just for interest, outside their normal study. This
