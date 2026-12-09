@@ -1,0 +1,49 @@
+/**
+ * Combined Science and the separate sciences (W36; design docs/design/combined-science.md, lead
+ * rulings 2026-12-09). A course that draws on other subjects (`drawsOn`, from GET /v1/subjects)
+ * covers them, so a child takes it or them for study, never both. Interest subjects are exempt:
+ * callers pass study choices only. Reads the relation from the data, never a subject id.
+ */
+import { findSubject } from '@revisionden/core';
+
+export interface SubjectView {
+  subjectId: string;
+  drawsOn: readonly string[];
+}
+
+const courses = (views: readonly SubjectView[]) => views.filter((v) => v.drawsOn.length > 0);
+
+/** The choices to grey out, given the study subjects already chosen. */
+export function clashingChoices(
+  views: readonly SubjectView[],
+  chosen: readonly string[],
+): Set<string> {
+  const out = new Set<string>();
+  for (const course of courses(views)) {
+    if (chosen.includes(course.subjectId)) course.drawsOn.forEach((s) => out.add(s));
+    if (course.drawsOn.some((s) => chosen.includes(s))) out.add(course.subjectId);
+  }
+  for (const s of chosen) out.delete(s);
+  return out;
+}
+
+/** Pairs a child already holds for study (made before the rule): the course and what it covers. */
+export function studyClashes(
+  views: readonly SubjectView[],
+  held: readonly string[],
+): { course: string; subjects: string[] }[] {
+  return courses(views)
+    .filter((c) => held.includes(c.subjectId))
+    .map((c) => ({ course: c.subjectId, subjects: c.drawsOn.filter((s) => held.includes(s)) }))
+    .filter((c) => c.subjects.length > 0);
+}
+
+const nameOf = (id: string) => findSubject(id)?.name ?? id;
+
+const list = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+/** "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick …" */
+export function clashLine(course: SubjectView): string {
+  return `${nameOf(course.subjectId)} already covers ${list(course.drawsOn.map(nameOf))}. Pick it, or pick the separate sciences.`;
+}

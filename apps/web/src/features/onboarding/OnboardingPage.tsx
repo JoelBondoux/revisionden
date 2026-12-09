@@ -8,6 +8,7 @@ import { OnboardingApiError } from './api';
 import { LinkDeviceStep } from './LinkDeviceStep';
 import { useOnboardingApi } from './OnboardingApiContext';
 import { FamilyListStep, FinishStep, SchoolReportStep } from './steps';
+import { useSubjectViews } from './useSubjectViews';
 import { FamilyDataPanel } from '../family-data/FamilyDataPanel';
 import './onboarding.css';
 
@@ -29,6 +30,7 @@ export function OnboardingPage({
   random = Math.random,
 }: OnboardingPageProps) {
   const api = useOnboardingApi();
+  const subjectViews = useSubjectViews();
   const [children, setChildren] = useState<OnboardedChild[]>();
   const [loadError, setLoadError] = useState<string>();
   const [signedOut, setSignedOut] = useState(false);
@@ -88,6 +90,7 @@ export function OnboardingPage({
           onCancel={() => setStep({ name: 'family' })}
           random={random}
           today={now()}
+          subjectViews={subjectViews}
         />
       );
     case 'report':

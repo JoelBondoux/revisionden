@@ -22,12 +22,15 @@ import { AvatarBuilder } from '../avatar/AvatarBuilder';
 import { AvatarSvg } from '../avatar/AvatarSvg';
 import { STARTER_LOOKS, starterCode, type StarterId } from '../avatar/starters';
 import { ChoiceGroup } from './ChoiceGroup';
+import { clashLine, clashingChoices, type SubjectView } from './courseClash';
 
 interface AddChildFormProps {
   onSubmit: (request: OnboardChildRequest) => Promise<void>;
   onCancel: () => void;
   random?: () => number;
   today?: Date;
+  /** Which subjects a course draws on (W36), so clashing study choices are greyed out. */
+  subjectViews?: readonly SubjectView[];
 }
 
 const YEARS = { gcse: [9, 10, 11], a_level: [12, 13] } as const;
@@ -47,7 +50,9 @@ export function AddChildForm({
   onCancel,
   random = Math.random,
   today = new Date(),
+  subjectViews = [],
 }: AddChildFormProps) {
+  const clashId = useId();
   const nicknameId = useId();
   const [nickname, setNickname] = useState('');
   const [look, setLook] = useState<StarterId | undefined>('neutral');
@@ -83,6 +88,15 @@ export function AddChildForm({
     ...(yearGroup === undefined ? [{ field: 'year' as const, text: 'Choose a school year' }] : []),
   ];
   const levelSubjects = useMemo(() => (level ? subjectsForLevel(level) : []), [level]);
+  // W36: Combined Science or the separate sciences, never both.
+  const chosenIds = subjects.map((s) => s.subjectId);
+  const clashing = clashingChoices(subjectViews, chosenIds);
+  const clashCourse = subjectViews.find(
+    (v) =>
+      v.drawsOn.length > 0 &&
+      [v.subjectId, ...v.drawsOn].some((id) => chosenIds.includes(id)) &&
+      [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
+  );
 
   const chooseYear = (year: number) => {
     if (levelForYear(year) !== level) setSubjects([]);
@@ -202,12 +216,19 @@ export function AddChildForm({
                 type="button"
                 className="chip"
                 aria-pressed={subjects.some((c) => c.subjectId === s.id)}
+                disabled={clashing.has(s.id)}
+                aria-describedby={clashing.has(s.id) ? clashId : undefined}
                 onClick={() => toggleSubject(s.id)}
               >
                 {s.name}
               </button>
             ))}
           </div>
+          {clashCourse && (
+            <p id={clashId} className="secondary-text">
+              {clashLine(clashCourse)}
+            </p>
+          )}
         </div>
       )}
 
