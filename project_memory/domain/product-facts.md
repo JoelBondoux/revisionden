@@ -244,7 +244,9 @@ Tags: #product #rules #limits #defaults
   `content/fact-tables/gcse-biology.json`: 171 rows, all draft (12 on the dfe route, 41 official,
   118 curriculum; 14 NHS-cited rows are `held: true` and can never be used until the solicitor
   has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
-  row's wording; no row has a quote-check record or an approval yet, so none is verified. Each
+  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
+  No row has an approval yet, so none is verified. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
   (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
   `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
@@ -257,7 +259,14 @@ Tags: #product #rules #limits #defaults
   human-approval; on the curriculum route also passing model checks from two different
   providers, neither the drafting provider. Approvals and model checks store the SHA-256 of the
   statement they were run on (model checks also of the DfE quote), so a reworded or re-cited row
-  cannot be verified on stale checks. A `held` row cannot be verified and is never among the
+  cannot be verified on stale checks. The quote check for fact tables is `pnpm
+content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`, S8,
+  2026-12-09; free, no model): every quote on a row, whatever its role, must be found word for
+  word (a PDF quote on its stated page; a web page is cited whole). Its record stores a hash of
+  the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
+  current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
+  (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
   most.

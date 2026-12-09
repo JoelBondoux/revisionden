@@ -385,6 +385,16 @@ fact-table rows only (GCSE Biology at first); it is never used for calculable fa
 results or hand-written questions. When the DfE replaces a cited document, every row citing the
 old file is flagged for re-review and stays in use until it has been re-reviewed.
 
+The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
+Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
+stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
+quote only has to be on the page. A near match fails. The record stores one hash over the row's
+quotes, addresses, locations and recorded file hashes, and a verified row's quote check must
+match the current ones.
+Besides the item checker's hosts the tool may read only the hosts the lead has cleared for fact
+rows (`FACT_TABLE_HOSTS` in `scripts/verify/fact-quote-check.mjs`); the item quote checker never
+reads those.
+
 ## 4. Diagrams and images
 
 - No AI-generated images for teaching content.
