@@ -364,6 +364,12 @@ once alongside them. No answer is dropped from the stats. The grouping is a disp
   for interest is always allowed. An existing pair keeps working, and
   `GET /v1/students/:id/subjects` gives each of its subjects `clashesWith` so the parent can be
   asked to pick one.
+- For the web: `GET /v1/subjects` (public, no personal data) lists every subject with `drawsOn`
+  (from `subject_views`; `[]` for an ordinary subject), so pickers can grey out a clashing study
+  choice without keying off a subject id. The map lists the sciences flat, each reached through
+  Combined Science carrying `course`. The parent dashboard has one row per science (with
+  `course`, and no grade of its own) and `pairedGrades`, the Combined grade shown once. Its target
+  grade is empty until a Combined Science grade scale is added.
 - Still to come (web): the three science rows with the paired grade shown once, the "pick one"
   line, and greying out a clashing choice in the picker.
 

@@ -24,6 +24,10 @@ export interface StudentStatsData {
   interestSubjects?: ReadonlySet<string>;
   /** F36: subjects taken for study now; only these count in grades and study effort figures. */
   studySubjects?: ReadonlySet<string>;
+  /** F40: the combined subject a science is reached through only (see `StudentCourse`). */
+  courseOf?: (subjectId: string) => string | undefined;
+  /** F40: the study combined subjects, whose grade the dashboard shows once. */
+  pairedCourses?: { subjectId: string; drawsOn: string[] }[];
 }
 
 export async function loadStatsData(
@@ -99,6 +103,10 @@ export async function loadStatsData(
     activity,
     interestSubjects: ofKind('interest'),
     studySubjects: ofKind('study'),
+    courseOf: (s) => course.courseOf(s),
+    pairedCourses: course.combined
+      .filter((c) => c.kind === 'study')
+      .map(({ subjectId, drawsOn }) => ({ subjectId, drawsOn })),
     days,
     streak: { current: streak.current, best: streak.best },
     topicTitles,

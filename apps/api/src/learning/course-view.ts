@@ -33,6 +33,13 @@ export interface StudentCourse {
   tierOf(subjectId: string): StudentTier;
   /** Study when any enrolment leading here is a study one (F36), else interest. */
   kindOf(subjectId: string): EnrolmentKind;
+  /**
+   * The combined subject a content subject is reached through, when it is reached only that way
+   * (F40: the web labels or groups it). Undefined for a separate (or both-ways) subject.
+   */
+  courseOf(subjectId: string): string | undefined;
+  /** The pupil's combined enrolments, each with the subjects it draws on, in display order. */
+  combined: { subjectId: string; drawsOn: string[]; kind: EnrolmentKind }[];
 }
 
 export async function studentCourse(db: Database, studentId: string): Promise<StudentCourse> {
@@ -41,7 +48,8 @@ export async function studentCourse(db: Database, studentId: string): Promise<St
     .from(enrolments)
     .where(eq(enrolments.studentId, studentId))
     .orderBy(enrolments.createdAt, enrolments.subjectId);
-  const routes = courseRoutes(enrolled, await loadSubjectViews(db));
+  const views = await loadSubjectViews(db);
+  const routes = courseRoutes(enrolled, views);
   const bySubject = new Map(enrolled.map((e) => [e.subjectId, e]));
   return {
     routes,
@@ -56,6 +64,18 @@ export async function studentCourse(db: Database, studentId: string): Promise<St
       const via = routes.get(subjectId)?.via ?? [];
       return via.some((s) => bySubject.get(s)?.kind === 'study') ? 'study' : 'interest';
     },
+    courseOf(subjectId) {
+      const route = routes.get(subjectId);
+      if (!route?.combined || route.separate) return undefined;
+      return route.via.find((v) => views.has(v));
+    },
+    combined: enrolled
+      .filter((e) => views.has(e.subjectId))
+      .map((e) => ({
+        subjectId: e.subjectId,
+        drawsOn: [...views.get(e.subjectId)!],
+        kind: e.kind,
+      })),
   };
 }
 

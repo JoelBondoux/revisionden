@@ -153,7 +153,10 @@ Tags: #product #rules #limits #defaults
     is asked to pick one. The rule is for study subjects only; interest subjects are unaffected.
   - F40: every reader (map, lessons, starting test, recall, Today's plan, deck, stats) uses
     `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
-    an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. Web screens to follow.
+    an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. `GET /v1/subjects`
+    (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
+    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once (target
+    empty until a Combined grade scale exists). Web screens to follow.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own

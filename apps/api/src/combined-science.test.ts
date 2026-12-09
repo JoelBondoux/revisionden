@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
+import { SUBJECTS } from '@revisionden/core';
 import { attempts, enrolments, flashcards, items } from '@revisionden/db';
 import { syncContent, type ContentItem, type ContentTopicTree } from './learning/content-sync';
 import { AVATAR, createTestContext, jsonRequest, type TestContext } from './test/helpers';
@@ -187,6 +188,66 @@ describe('a Combined pupil sees each drawn-on science as its own subject', () =>
       'gcse-physics',
     ]);
     expect((stats.tiles as { answered: { value: number } }).answered.value).toBe(2);
+  });
+});
+
+describe('what the web needs to show Combined Science (shapes in #721)', () => {
+  it('lists every subject with what it draws on, without a sign-in', async () => {
+    const res = await t.app.request('/v1/subjects');
+    expect(res.status).toBe(200);
+    const { subjects } = (await res.json()) as {
+      subjects: { subjectId: string; drawsOn: string[] }[];
+    };
+    expect(subjects.map((s) => s.subjectId)).toEqual(SUBJECTS.map((s) => s.id));
+    expect(subjects.find((s) => s.subjectId === COMBINED)).toEqual({
+      subjectId: COMBINED,
+      drawsOn: ['gcse-biology', 'gcse-physics'],
+    });
+    expect(subjects.find((s) => s.subjectId === 'gcse-maths')).toEqual({
+      subjectId: 'gcse-maths',
+      drawsOn: [],
+    });
+  });
+
+  it('marks each map subject reached through Combined Science with its course', async () => {
+    const kid = await pupil('f40_course', [[COMBINED, 'higher']]);
+    const map = await get('/v1/student/map', kid.headers);
+    expect((map.subjects as { course?: string }[]).map((s) => s.course)).toEqual([
+      COMBINED,
+      COMBINED,
+    ]);
+    const sep = await pupil('f40_course_sep', [['gcse-physics', 'higher']]);
+    const sepMap = await get('/v1/student/map', sep.headers);
+    expect((sepMap.subjects as { course?: string }[])[0]).not.toHaveProperty('course');
+  });
+
+  it('shows three science rows on the dashboard and the paired grade once', async () => {
+    const kid = await pupil('f40_dash', [[COMBINED, 'higher']]);
+    await answered(kid.studentId, 'f40p-q1');
+    await answered(kid.studentId, 'f40b-q1');
+    const dash = await get(`/v1/students/${kid.studentId}/dashboard`, kid.parent.headers);
+    const rows = dash.subjects as {
+      subjectId: string;
+      course?: string;
+      predictedGrade: string | null;
+      targetGrade: string | null;
+    }[];
+    expect(rows.map((r) => [r.subjectId, r.course, r.targetGrade]).sort()).toEqual([
+      ['gcse-biology', COMBINED, null],
+      ['gcse-physics', COMBINED, null],
+    ]);
+    expect(dash.pairedGrades).toEqual([
+      {
+        subjectId: COMBINED,
+        name: 'Combined Science',
+        drawsOn: ['gcse-biology', 'gcse-physics'],
+        predictedGrade: null,
+        targetGrade: null,
+      },
+    ]);
+    const sep = await pupil('f40_dash_sep', [['gcse-physics', 'higher']]);
+    const sepDash = await get(`/v1/students/${sep.studentId}/dashboard`, sep.parent.headers);
+    expect(sepDash.pairedGrades).toEqual([]);
   });
 });
 

@@ -87,6 +87,8 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
       subjectId: e.subjectId,
       hasContent: withContent.has(e.subjectId),
       lastPractisedAt: lastPractised.get(e.subjectId) ?? null,
+      // F40: a science reached through Combined Science names it, so the web can group them.
+      ...(course.courseOf(e.subjectId) ? { course: course.courseOf(e.subjectId) } : {}),
     }));
     const subjectId =
       c.req.query('subjectId') ??

@@ -166,4 +166,13 @@ export const ParentSubjectsSchema = z.object({
   ),
 });
 export type ParentSubjects = z.infer<typeof ParentSubjectsSchema>;
+
+/**
+ * GET /v1/subjects (F40): every onboarding subject with the subjects it draws on (`[]` for an
+ * ordinary subject). Two subjects clash as study subjects when one draws on the other.
+ */
+export const SubjectCatalogueSchema = z.object({
+  subjects: z.array(z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) })),
+});
+export type SubjectCatalogue = z.infer<typeof SubjectCatalogueSchema>;
 export type ParentSubject = ParentSubjects['subjects'][number];
