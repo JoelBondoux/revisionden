@@ -368,8 +368,10 @@ once alongside them. No answer is dropped from the stats. The grouping is a disp
   (from `subject_views`; `[]` for an ordinary subject), so pickers can grey out a clashing study
   choice without keying off a subject id. The map lists the sciences flat, each reached through
   Combined Science carrying `course`. The parent dashboard has one row per science (with
-  `course`, and no grade of its own) and `pairedGrades`, the Combined grade shown once. Its target
-  grade is empty until a Combined Science grade scale is added.
+  `course`, and no grade of its own) and `pairedGrades`, the Combined grade shown once.
+- Target grades: a subject whose content entry says `award: "double"` (synced to
+  `subject_views.award`, migration 0040) takes the GCSE double-award scale, on any board (see
+  Target grades below). Nothing keys off the subject id.
 - Still to come (web): the three science rows with the paired grade shown once, the "pick one"
   line, and greying out a clashing choice in the picker.
 
@@ -963,6 +965,12 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
     1 and U while the tier is not chosen (Ofqual GCSE qualification-level conditions, Condition
     GCSE3.1; GCSE maths subject-level conditions, tiering paragraphs 4 and 5). Other subjects and boards, and every A-Level,
     say "not available yet" until their scale is cited.
+  - A double-award subject (GCSE Combined Science; content `award: "double"`, lead ruling
+    2026-12-09) takes the paired scale on every board (`AWARD_GRADE_SCALES`): all 17 grades from
+    9-9 to 1-1 and U while the tier is not chosen, foundation 5-5 to 1-1 and U, higher 9-9 to
+    4-4, 4-3 and U. Cited to Ofqual's qualification-level conditions ("Specified levels of
+    attainment for GCSE double award qualifications") and its Combined Science subject-level
+    conditions (awarding of grades in each tier, paragraphs 6 and 7), read on gov.uk 2026-12-09.
   - Changing a subject's board or tier (parent in Parent home, or the child turning Not sure into
     a value in Settings > My subjects) clears either target that is not on the new scale, for
     example a 9 when the tier becomes foundation; a target still on the scale is kept.

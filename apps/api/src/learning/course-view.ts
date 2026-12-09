@@ -13,6 +13,7 @@ import {
   type CourseRoute,
   type EnrolmentKind,
   type StudentTier,
+  type SubjectAward,
   type SubjectViews,
 } from '@revisionden/core';
 import { enrolments, items, subjectViews, topics, type Database } from '@revisionden/db';
@@ -22,6 +23,14 @@ import { ApiError } from '../errors';
 export async function loadSubjectViews(db: Database): Promise<SubjectViews> {
   const rows = await db.select().from(subjectViews);
   return new Map(rows.map((r) => [r.subjectId, r.drawsOn]));
+}
+
+/** F40: each subject's award from content (only `double` is stored), for its grade scale. */
+export async function loadSubjectAwards(db: Database): Promise<Map<string, SubjectAward>> {
+  const rows = await db.select().from(subjectViews);
+  return new Map(
+    rows.flatMap((r) => (r.award === 'double' ? [[r.subjectId, 'double' as const]] : [])),
+  );
 }
 
 /** A pupil's course: the content subjects they take, how each is reached, and its tier and kind. */

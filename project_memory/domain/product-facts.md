@@ -155,8 +155,12 @@ Tags: #product #rules #limits #defaults
     `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
     an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. `GET /v1/subjects`
     (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
-    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once (target
-    empty until a Combined grade scale exists). Web screens to follow.
+    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once.
+  - Target grades for a content subject with `award: "double"` (synced to `subject_views.award`)
+    use the double-award scale on any board: 9-9 to 1-1 (17 grades) and U; foundation 5-5 to
+    1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
+    qualification-level conditions, double award section, and Combined Science subject-level
+    conditions, read on gov.uk 2026-12-09). Web screens to follow.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
