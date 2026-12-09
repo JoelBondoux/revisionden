@@ -188,6 +188,16 @@ test('claims must cover every option, and the item must say the engine checked i
     verify: { ...choice.verify, options: choice.verify.options.slice(1) },
   };
   assert.ok((await messages(short)).some((m) => /claims for each of the 4 options/.test(m)));
+  // A verify block with no claims at all is reported by the schema, before any code reads the claims:
+  // the validator must never crash on it.
+  for (const verify of [
+    { mode: 'matrix' },
+    { mode: 'matrix', options: null },
+    { mode: 'matrix', options: 'x' },
+  ]) {
+    const found = await messages({ ...choice, verify });
+    assert.ok(found.length > 0, JSON.stringify(verify));
+  }
   const unsigned = { ...choice, checked_by: ['author'] };
   assert.ok((await messages(unsigned)).some((m) => /checked_by must include maths-engine/.test(m)));
 });
