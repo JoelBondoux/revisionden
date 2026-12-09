@@ -1316,7 +1316,7 @@ Tags: #product #rules #limits #defaults
   two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
   about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
   are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
-  the next unbacked claim, so more results alone do not shorten the queue. Real
+  the next unbacked claim, so more results alone do not shorten the queue. A third pilot under `--claim-scope answer-path` and the US$0.50 cap (2026-12-09) stopped after 28 items (the output limit's worst case no longer fitted): 25 pass, 2 fail, 1 unstable on those 28 (pilot 2: 9, 11, 8), $0.334 on the ledger; one failure is a reviewer false alarm (rhombus symmetry), the others are question-part sourcing gaps. The lead ran 10 of the remaining 12 (pilot 3b, $0.20 cap, 1,000-token limit, stopped by the cap): 8 pass, 1 fail, 1 unstable. All 38 run: 33 pass, 3 fail, 2 unstable (pilot 2 on the same 38: 14, 15, 9), $0.458 in total. A wrong option (distractor) flagged as an unsupported claim is a false alarm. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
