@@ -2,10 +2,11 @@
 // docs/VERIFICATION.md section 3, "Fact tables" (decision 0010; curriculum route, decision 0015).
 // A row is verified by one of two routes, and its source_route says which: an official source
 // states it (dfe, official), or it is curriculum-cited and human-approved (curriculum).
-import { CHECK_PREFIX, DRAFTING_PROVIDER, factHash } from '../verify/fact-rows.mjs';
+import { CHECK_PREFIX, DRAFTING_PROVIDER, factHash, quotesHash } from '../verify/fact-rows.mjs';
 
 // SHA-256 (hex) of a statement or quote; checks store it to say what they were run on.
-export { factHash };
+// quotesHash covers every quote on a row with its address and place.
+export { factHash, quotesHash };
 
 const isDfe = (c) => c.source_type === 'dfe_subject_content';
 const states = (c) => c.role === 'states' && Boolean(c.quote);
@@ -63,6 +64,13 @@ function verifiedErrors(row) {
   for (const c of onThisRow) {
     if (c.statement_sha256 !== statement) {
       errors.push(`${c.name} was run on a different statement; check the row again`);
+    }
+  }
+  // The same for the quote check: it counts only for the quotes, addresses and places it read.
+  const quotes = quotesHash(row);
+  for (const c of checks.filter((x) => x.name === 'quote-check' && x.result === 'pass')) {
+    if (c.quotes_sha256 !== quotes) {
+      errors.push('quote-check was run on different quotes; check the row again');
     }
   }
   if (row.source_route !== 'curriculum') return errors;

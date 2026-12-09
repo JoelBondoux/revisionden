@@ -16,6 +16,10 @@ export const DRAFTING_PROVIDER = 'anthropic';
 /** SHA-256 (hex) of a statement or quote; a check stores it to say what it was run on. */
 export const factHash = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 
+/** One hash over every quote on a row with its address and place: a quote check counts only for these. */
+export const quotesHash = (row) =>
+  factHash(JSON.stringify((row.citations ?? []).map((c) => [c.url, c.location, c.quote])));
+
 export const FACT_ROW_SCHEMA = {
   type: 'object',
   properties: {

@@ -213,6 +213,6 @@ needs a source; then, once S5 has the schema, build the generator test first.
 
 Update 2026-12-09: the rows now live in `content/fact-tables/gcse-biology.json` (171 rows, all
 draft), built from the draft list. The schema and rules are S8's (`content/schemas/fact-table.schema.json`,
-`scripts/content/fact-tables.mjs`), by the lead's ruling, not S5's. Still to do before any row can
-be verified: quote-check records (the quote checker does not read fact tables yet, and the
-non-DfE hosts need adding to it, with S4), then the owner's approvals, recorded by the lead.
+`scripts/content/fact-tables.mjs`), by the lead's ruling, not S5's. Quote checks are recorded (`pnpm content:fact-quote-check`): 167 of 171 rows pass; the four
+rows citing a USGS page fail because the page refuses the tool's fetch. Still to do before any
+row can be verified: the owner's approvals, recorded by the lead.

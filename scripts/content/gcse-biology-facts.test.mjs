@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, validateContent } from './validate.mjs';
-import { factHash, usableFactRows } from './fact-tables.mjs';
+import { factHash, quotesHash, usableFactRows } from './fact-tables.mjs';
+
+const USGS_ROWS = [100, 107, 108, 109];
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
 const content = await loadContent(CONTENT);
@@ -68,7 +70,7 @@ test('each row keeps the number the owner read it under, and the five dropped ro
 test('every curriculum row has passed both model checks on its present wording and DfE line', () => {
   for (const r of rows.filter((x) => x.source_route === 'curriculum')) {
     const scope = r.citations.find((c) => c.role === 'scope');
-    const checks = r.verification.checks;
+    const checks = r.verification.checks.filter((c) => c.name !== 'quote-check');
     assert.deepEqual(
       checks.map((c) => `${c.name} ${c.result}`),
       ['model-fact-check:openai pass', 'model-fact-check:gemini pass'],
@@ -80,6 +82,22 @@ test('every curriculum row has passed both model checks on its present wording a
       assert.ok(c.tool.startsWith(`${c.name.split(':')[1]}:`), r.id);
     }
   }
+});
+
+test('every row has a quote check on its present quotes; only the four citing the USGS page failed', () => {
+  const failed = [];
+  for (const r of rows) {
+    const checks = r.verification.checks.filter((c) => c.name === 'quote-check');
+    assert.equal(checks.length, 1, r.id);
+    assert.equal(checks[0].quotes_sha256, quotesHash(r), r.id);
+    if (checks[0].result !== 'pass') failed.push(r);
+  }
+  assert.deepEqual(
+    failed.map((r) => r.draft_row),
+    USGS_ROWS,
+  );
+  // That page refuses our fetch (HTTP 403), so its quotes are unconfirmed by the tool.
+  for (const r of failed) assert.match(r.verification.checks.at(-1).notes, /usgs\.gov.*HTTP 403/);
 });
 
 test('the rows that rest on the NHS website alone are held, and only those', () => {

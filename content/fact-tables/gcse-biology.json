@@ -36,7 +36,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:15Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "185ba2717c847bd2d88b485175a01a29b4a419498e3d406de4100b1be460565a"
+          }
+        ]
       }
     },
     {
@@ -97,6 +107,15 @@
             "notes": "The statement defines prokaryotic cells by the absence of a nucleus for their genetic material, directly addressing the curriculum's requirement to cover prokaryotic structures including the nucleus and genetic material. (n1cZa7LtJoOM_uMPxbmfoAo)",
             "statement_sha256": "fc578e2a7392b36baae90b58f800f1210b645a76e0542d151b9c97b940e3029d",
             "scope_quote_sha256": "3791333e978f1986cd791bb7be20aaa5b00d93b5a45998be4eab71e1465291d0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:15Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
           }
         ]
       }
@@ -136,7 +155,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:15Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "e5d28967991bc534e043c81ac11767c0872a2147528bf81f5482f18fc5e3f653"
+          }
+        ]
       }
     },
     {
@@ -208,6 +237,15 @@
             "notes": "The statement directly describes the function of mitochondria, which the curriculum line explicitly requires students to know. (DlYZa877DuOc_uMPyt-muAk)",
             "statement_sha256": "de5165ab05a3a5d91a6fe624d10cd672849b60b26b6d619119891eb989b66134",
             "scope_quote_sha256": "3791333e978f1986cd791bb7be20aaa5b00d93b5a45998be4eab71e1465291d0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "240fa58ddb7f2881d76f674a1afa307e7b3f8d3f923685bda81341073935412d"
           }
         ]
       }
@@ -270,6 +308,15 @@
             "notes": "The statement directly describes the function of chloroplasts, which aligns perfectly with the curriculum requirement to explain how sub-cellular structures like chloroplasts are related to their functions. (plcZa-ORLNyd-8YP77OY4QM)",
             "statement_sha256": "db89db4e4db3798411b812ab5314a7de3f94683aa6704210a3ffe2eccec1d337",
             "scope_quote_sha256": "3791333e978f1986cd791bb7be20aaa5b00d93b5a45998be4eab71e1465291d0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
           }
         ]
       }
@@ -309,7 +356,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "544dc66bcafd995ed42ccb6fd9ec3212702d2b58161f448e4b40781dcb0f72ae"
+          }
+        ]
       }
     },
     {
@@ -347,7 +404,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "0e573c28801f7475dc84e57dd5a67e8fd1997b9e9426b066659c4198d6b7a0dd"
+          }
+        ]
       }
     },
     {
@@ -408,6 +475,15 @@
             "notes": "Although the curriculum line specifically mentions sub-cellular structures, comparing the overall relative sizes of prokaryotic and eukaryotic cells is an essential and standard part of introducing these two cell types. (rVcZa92HGZHG-8YPnprdiA0)",
             "statement_sha256": "854acb829f619d545af20f22053850240b79cfc3561a3d4401beeb3c6eb78a48",
             "scope_quote_sha256": "3791333e978f1986cd791bb7be20aaa5b00d93b5a45998be4eab71e1465291d0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
           }
         ]
       }
@@ -470,6 +546,15 @@
             "notes": "To explain how electron microscopy increases our understanding of sub-cellular structures, students must know that it provides higher magnification and higher resolution than a light microscope. (xFcZa_reEcKz_PUP1L738Ak)",
             "statement_sha256": "0c740b08ba72536a839485fe8c11c4685edb7ed0d806a64cef9156f19959a729",
             "scope_quote_sha256": "5edbf04e4b1449b0b21515ba4932c3175b019c1a6c0a020973af0d8df0891c8c"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "569a12201f57d4001bec82db9c070639fde7e7645495ca0d0fc69131318c320d"
           }
         ]
       }
@@ -532,6 +617,15 @@
             "notes": "The statement directly addresses how electron microscopes provide the higher resolution and magnification needed to increase our understanding of sub-cellular structures. (ylcZa9SnD6aMjMcP0MC02A8)",
             "statement_sha256": "6ecf277e528228d6f807835b1ec7deb3af8a806e01beffa43ea4830390aad680",
             "scope_quote_sha256": "5edbf04e4b1449b0b21515ba4932c3175b019c1a6c0a020973af0d8df0891c8c"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:16Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "569a12201f57d4001bec82db9c070639fde7e7645495ca0d0fc69131318c320d"
           }
         ]
       }
@@ -636,6 +730,15 @@
             "notes": "Understanding and applying the magnification formula is directly required to accurately determine and label the scale of scientific drawings made from microscope observations. (YVsZa4GDF9a1_PUPho_JgQ0)",
             "statement_sha256": "73f9b3a71deb7af1b333828faa4e1585787947a119cebd8775077222496c49ff",
             "scope_quote_sha256": "0016ae69abbecd99c8e8f9136a5759c9ddafffe61a7d07d304270887ad962f72"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 50",
+            "quotes_sha256": "05c34f3ad9bd654f6e71398522bdaeca353829ea3707b61464733359e3cbc8c7"
           }
         ]
       }
@@ -698,6 +801,15 @@
             "notes": "The statement correctly identifies the primary purpose of aseptic techniques, which is an essential part of explaining their use in culturing organisms. (2FcZa5aIHr2M_uMP44mo2QI)",
             "statement_sha256": "97e82bd9074d41929b7d2d88b88bd87ad83aece9793705ee7d7276642014f5cc",
             "scope_quote_sha256": "0bd0ec2a43e6fc49dc257a83192702f8f2a15d26c759e4b139414d5f5e9b0909"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
           }
         ]
       }
@@ -760,6 +872,15 @@
             "notes": "The statement describes a fundamental aseptic technique and its purpose, which directly matches the requirement to explain aseptic techniques used in culturing organisms. (31cZa5XHOuju_uMP3Z_FyQY)",
             "statement_sha256": "4a2b879dd3356fd865cb838bf123dc8978d99cf9fca288b7e39d07253f13cdd0",
             "scope_quote_sha256": "0bd0ec2a43e6fc49dc257a83192702f8f2a15d26c759e4b139414d5f5e9b0909"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
           }
         ]
       }
@@ -822,6 +943,15 @@
             "notes": "Passing an inoculating loop through a flame is a standard aseptic technique used to prevent contamination when culturing microorganisms, which directly addresses the curriculum requirement. (5VcZa7bxH_yd-8YPzP2lmQE)",
             "statement_sha256": "d9094b4deddf1b4785feb9b4ddd33597b813d447df7590cb742b12ed0476bf2a",
             "scope_quote_sha256": "0bd0ec2a43e6fc49dc257a83192702f8f2a15d26c759e4b139414d5f5e9b0909"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
           }
         ]
       }
@@ -884,6 +1014,15 @@
             "notes": "The statement correctly describes the standard GCSE aseptic techniques for securing and storing a Petri dish to prevent contamination and anaerobic bacteria growth, matching the requirement to explain these techniques. (J1YZa43PIaaMjMcP0MC02A8)",
             "statement_sha256": "613ea7e8866554d91af413778023d24d58e53089a51b86652a2ca5d98d0d49e9",
             "scope_quote_sha256": "0bd0ec2a43e6fc49dc257a83192702f8f2a15d26c759e4b139414d5f5e9b0909"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
           }
         ]
       }
@@ -946,6 +1085,15 @@
             "notes": "Incubating at a maximum of 25 °C is a safety measure taught alongside aseptic techniques to prevent the growth of harmful human pathogens when culturing organisms. (61cZa9OlJPHR_uMPjKSbmQY)",
             "statement_sha256": "ff8f13a14482f039678dfae8797cab15021ba7cc872698d6ccb9b46859c7f9ec",
             "scope_quote_sha256": "0bd0ec2a43e6fc49dc257a83192702f8f2a15d26c759e4b139414d5f5e9b0909"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:17Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
           }
         ]
       }
@@ -985,7 +1133,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:18Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "b42a1a8ba75c81d08a73d52fad0fdfd811fa16d0b3f61b86d92899ede0d0d124"
+          }
+        ]
       }
     },
     {
@@ -1023,7 +1181,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:18Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "1838d58efed0c2b2a3c1bfbfea4f76f95671ad1df57157a181b175b709bb802b"
+          }
+        ]
       }
     },
     {
@@ -1061,7 +1229,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:18Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "7943d47b0b616aab41e4fdaf83fa904286054bf93b68c983ab7772f019bc91f2"
+          }
+        ]
       }
     },
     {
@@ -1122,6 +1300,15 @@
             "notes": "The statement correctly identifies the roles of mitosis, which directly aligns with the curriculum line specifying mitosis in growth. (9VcZa8q2K5fNjMcPi7PM8AQ)",
             "statement_sha256": "de87885003170e44f108ee3614676ac34a6279e2c19e48901a02105e93834eda",
             "scope_quote_sha256": "3ee5a76f3c68849679c5153e3fd45d0d5bc76fd0153ac6ff14941104dde170ea"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:18Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "280e32cde56c4faa3bc82f9b4551f936b88cd3ea657fd147827c733bbee51a43"
           }
         ]
       }
@@ -1184,6 +1371,15 @@
             "notes": "Defining what cell differentiation means is a necessary prerequisite for students to be able to explain its importance, so it falls squarely within this curriculum line. (_VcZa9STOYzAsOIPgKGl8Qg)",
             "statement_sha256": "a8dab6e23e253c8b74211dc6e7d553d1d51df9fa4fb3f1f14261bb8029906410",
             "scope_quote_sha256": "e8c51d173f91a89337cef2d6212a511bfc7d3ca56e6d2cacf14676bd1e3c1064"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:18Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
           }
         ]
       }
@@ -1246,6 +1442,15 @@
             "notes": "Cell differentiation involves cells acquiring specialised structures to perform specific functions, which is central to explaining its importance. (A1gZa5X-L8z3jMcPhK2ewAs)",
             "statement_sha256": "8e69b3e44d3e286d2d39249f1a966680a02581ad9f903b9ae4a0fbd063dd612f",
             "scope_quote_sha256": "e8c51d173f91a89337cef2d6212a511bfc7d3ca56e6d2cacf14676bd1e3c1064"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
           }
         ]
       }
@@ -1308,6 +1513,15 @@
             "notes": "This standard GCSE comparison between plant and animal cell development is taught to contextualise the importance of cell differentiation for growth, repair, and specialisation. (C1gZa6uZHYmx-sAPi9qjgAg)",
             "statement_sha256": "d5f910dffdaefbd7c4ebf112fb9a7c3933685a1c03dc7aff60b9a125e5d1e2cf",
             "scope_quote_sha256": "e8c51d173f91a89337cef2d6212a511bfc7d3ca56e6d2cacf14676bd1e3c1064"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
           }
         ]
       }
@@ -1336,7 +1550,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "cce6f18cfe822a9a17e9b354e1f40016127007bc0f89ecbef28311695fe349da"
+          }
+        ]
       }
     },
     {
@@ -1374,7 +1598,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "ec2a3c0bfa802290f29d5127619bd0c8c6a7724632e1a6bfdcb314c4ddb46775"
+          }
+        ]
       }
     },
     {
@@ -1423,7 +1657,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 10",
+            "quotes_sha256": "6ca82253d997aabe3d8ca92bce1c6fd16a4cdf7c315fd5f271e229ca635508af"
+          }
+        ]
       }
     },
     {
@@ -1461,7 +1705,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:19Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "4b71c06e43e0b49d3f9255d7a326c78d76d012ce27bb0c9f2fe6248a3ba8c641"
+          }
+        ]
       }
     },
     {
@@ -1533,6 +1787,15 @@
             "notes": "Differentiating into most types of cells is the primary function of embryonic stem cells, directly addressing the curriculum's requirement to describe their function. (FVgZa4LoLtrA39IP-vndoAE)",
             "statement_sha256": "8b9cf87e5427f52482d6c6d02cdff3dc4855d4c139d648c52f309e648eb00b7c",
             "scope_quote_sha256": "b6e362bf54cdab10be33eca30fe336a8f693e36f6032f9721fbb619a685eb209"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:20Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "3f47d5547715e55e73fce259d9f5bbbfddab6883ab2e7a2ed313faaac3478eda"
           }
         ]
       }
@@ -1606,6 +1869,15 @@
             "notes": "The statement correctly details the function of adult stem cells, which is to differentiate into a limited range of cell types such as blood cells, directly addressing the curriculum requirement. (LlYZa4m1M8Kz_PUPqsr38Ak)",
             "statement_sha256": "039d2e6de4eb09ef29333775ba78cf1adb34043c602fb4ff44f62fa0877195e3",
             "scope_quote_sha256": "b6e362bf54cdab10be33eca30fe336a8f693e36f6032f9721fbb619a685eb209"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:20Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "09b004eb4e63cb3b8dcb2a1d1887b3f21214ffe77b6863da5968dda8265eadac"
           }
         ]
       }
@@ -1668,6 +1940,15 @@
             "notes": "The statement accurately identifies the location of plant stem cells in meristems at root and shoot tips, which is essential context for describing their function as required by the syllabus. (G1gZa7uEIuyc_uMPnezEmAo)",
             "statement_sha256": "2a9189bb84ed88d60dc60bab0fd920daf8c88a8a0d8b18c2695290a9acc58f35",
             "scope_quote_sha256": "b6e362bf54cdab10be33eca30fe336a8f693e36f6032f9721fbb619a685eb209"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:20Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "ad38a544211a20313658da8e6418c2d73b62bc86e28e4a9c8a10edfab30d263c"
           }
         ]
       }
@@ -1741,6 +2022,15 @@
             "notes": "The statement correctly identifies treating diabetes and paralysis as potential medical benefits of stem cells, directly matching the curriculum requirement to discuss their uses in medicine. (I1gZa5_yLYmNjMcPv_iPgAI)",
             "statement_sha256": "b04e83cb0e31a007aac233a98b8338f8835c30d2ce808a5d48d854727cbf1f1e",
             "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:20Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "39064a194dac19a7c17e94b5909c54a44755228da4236c5bf88e1b53fae4d246"
           }
         ]
       }
@@ -1803,6 +2093,15 @@
             "notes": "The statement explicitly details specific risks of using stem cells in medicine, directly addressing the quoted curriculum requirement. (KlgZa-ibPIvP-8YP_MLNqAQ)",
             "statement_sha256": "bc0d7558d4a94d1503a2b10c259ed867f87501737e3ef5ed63aa85a041e2557b",
             "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:20Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "d2420b7b3b5958dc1671bee865fc74ba0bd840cf6a8a743cefe0b803a1fd85b2"
           }
         ]
       }
@@ -1865,6 +2164,15 @@
             "notes": "Discussing the risks and drawbacks of stem cell use in medicine includes evaluating the ethical and religious objections to using embryonic stem cells. (L1gZa5j2ON6ljMcP6v-98AM)",
             "statement_sha256": "efd6ef712d0ea186377ad1fe6b7078dd4a816727c20e57a2c59723800921b26c",
             "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:21Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "d2420b7b3b5958dc1671bee865fc74ba0bd840cf6a8a743cefe0b803a1fd85b2"
           }
         ]
       }
@@ -1904,7 +2212,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:21Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "7d8f2bc90ab640bb82ccb171e396f97324b59f908d25642e79fd5511ae88d54f"
+          }
+        ]
       }
     },
     {
@@ -1931,7 +2249,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:21Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "31668155d86d6fecabe002ca10f1cb05887eec54c7cbe427ab19c4fce0870e26"
+          }
+        ]
       }
     },
     {
@@ -2003,6 +2331,15 @@
             "notes": "Explaining the process of meiotic cell division to form gametes includes teaching its outcome, which is the production of four genetically distinct cells. (N1gZa6jrOZT2jrEPk_iX8Qs)",
             "statement_sha256": "42ab1b689ea6095a37d022f75ad11d8ffd32e3ddc45a57d97a42e116cba22f71",
             "scope_quote_sha256": "62875e2c9cdcb2e975823690c50a5e545776d405839fc5b47fe82ae8799d02c6"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:21Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "5d67e78db2af6f2231d6e60b05622dff233cb3004f7347736329d428d07e8eb8"
           }
         ]
       }
@@ -2042,7 +2379,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:21Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "a546532b5c3ffb4ee35fd85dc21f7a25dbbe269bcfac3d556e04a3e3f5b947b1"
+          }
+        ]
       }
     },
     {
@@ -2081,7 +2428,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 26; citation 2: found on page 10",
+            "quotes_sha256": "e5612b94c26c15886dca8fdf99928e6847091409e796d2ec2df2a5f4056fc275"
+          }
+        ]
       }
     },
     {
@@ -2142,6 +2499,15 @@
             "notes": "The statement accurately describes the mechanism of enzyme action and specificity using the concept of the active site, which directly addresses the curriculum requirement. (PVgZa5fbNJe-39IPhuD3kA8)",
             "statement_sha256": "c44663a8a75f46c8cb2103a38005b5be03b66c4f51d3c758634f9f3188bc4685",
             "scope_quote_sha256": "db13502fc74dc2cca4eae5631f950e5207e4c3b3fd6c23a3148ea9363f84428e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
           }
         ]
       }
@@ -2215,6 +2581,15 @@
             "notes": "The statement directly explains enzyme specificity and the role of the active site, perfectly matching the required curriculum content. (NlYZa66ZLpbP_uMP2pugkQI)",
             "statement_sha256": "e9dc6064b4671f0e199b17f3c0c46dd3cb6abc34fd33e319cf87384511c635e7",
             "scope_quote_sha256": "db13502fc74dc2cca4eae5631f950e5207e4c3b3fd6c23a3148ea9363f84428e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10; citation 2: found",
+            "quotes_sha256": "f5cec3aecaee1f2a84ec1f103c66b16623da8d55371e906a51b2666b091b4958"
           }
         ]
       }
@@ -2277,6 +2652,15 @@
             "notes": "Temperature and pH are the primary factors taught at GCSE that affect the rate of enzymatic reactions, directly matching the quoted subject content. (Q1gZa9fkBNDB_uMPg96_gAU)",
             "statement_sha256": "996ebf6c9957886ba17b5b6713b7f5b18897a3c723b22210106afd1ffaf7dbe7",
             "scope_quote_sha256": "db13502fc74dc2cca4eae5631f950e5207e4c3b3fd6c23a3148ea9363f84428e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
           }
         ]
       }
@@ -2339,6 +2723,15 @@
             "notes": "Explaining how extreme temperature and pH denature an enzyme by changing the shape of its active site directly addresses the factors affecting the rate of enzymatic reactions. (SVgZa9eoEMLl-sAP9LLLyA0)",
             "statement_sha256": "2f439afbf0660d685875077869c3060d3146fb3e06292133787f41f37bdf2488",
             "scope_quote_sha256": "db13502fc74dc2cca4eae5631f950e5207e4c3b3fd6c23a3148ea9363f84428e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
           }
         ]
       }
@@ -2367,7 +2760,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "b76eb1ecf1a2dd6f3266636fedf39b0ffd37e0f38823883ec8dff188977fba0d"
+          }
+        ]
       }
     },
     {
@@ -2428,6 +2831,15 @@
             "notes": "Teaching that respiration is an exothermic reaction inherently covers its role in releasing or transferring the energy required for cellular processes. (UlgZa7fiLO2wjMcPgcWK0AI)",
             "statement_sha256": "3435e52137c39a2b8dbd9cdff21b34d2084f83962fa07bea6517828f1e20679b",
             "scope_quote_sha256": "14b19d36913d3ad7238a09a0cef8c1d2ae8ef0ebde21e8565dc73f0821474353"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:22Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "b76eb1ecf1a2dd6f3266636fedf39b0ffd37e0f38823883ec8dff188977fba0d"
           }
         ]
       }
@@ -2490,6 +2902,15 @@
             "notes": "The statement directly compares aerobic and anaerobic respiration by stating a fundamental difference in their use of oxygen. (WVgZa5KiLKaajrEPrNi90QQ)",
             "statement_sha256": "683073a98ee988d55e8e69d9892feeec658cc5ce3d09f65e9b73016fd26f6b30",
             "scope_quote_sha256": "f4eefaa4ccafd870621df568826b3b38770fb8c45ec80f953549c1eff8abac3f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
           }
         ]
       }
@@ -2552,6 +2973,15 @@
             "notes": "To compare aerobic and anaerobic respiration, students must know the word equations for both processes, including the reactants and products. (PFYZa5iWOPGa-8YP9OLz2QE)",
             "statement_sha256": "97d7761a915c00ac44e08ab4000dfe13e86a3e9d25d72032e3a622e796e9b24e",
             "scope_quote_sha256": "f4eefaa4ccafd870621df568826b3b38770fb8c45ec80f953549c1eff8abac3f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
           }
         ]
       }
@@ -2614,6 +3044,15 @@
             "notes": "To compare aerobic and anaerobic respiration, students must know the reactants and products of both processes, including that anaerobic respiration in muscle cells produces lactic acid from glucose. (XVgZa9PxNv-Z_uMPtNWB8QQ)",
             "statement_sha256": "c59f3cac4226f9f2cbb380459fdd87e8a5e812b73c1f645436f9acc682443a39",
             "scope_quote_sha256": "f4eefaa4ccafd870621df568826b3b38770fb8c45ec80f953549c1eff8abac3f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
           }
         ]
       }
@@ -2676,6 +3115,15 @@
             "notes": "Knowing the products of anaerobic respiration in plants and yeast is necessary to compare aerobic and anaerobic respiration. (Y1gZa4i8BsTSjMcPxtKDUA)",
             "statement_sha256": "c6c0355befffb16244f5a274555e1d78dc324347f55734748c4e4baebd424458",
             "scope_quote_sha256": "f4eefaa4ccafd870621df568826b3b38770fb8c45ec80f953549c1eff8abac3f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
           }
         ]
       }
@@ -2738,6 +3186,15 @@
             "notes": "Comparing the energy yield of aerobic and anaerobic respiration is a key aspect of comparing the two processes. (aFgZa_PsBIHijMcP48uD4A8)",
             "statement_sha256": "695fd6fa400e346d6dfbb2fe206666fa2871407db5362c60e97504734e3ec6da",
             "scope_quote_sha256": "f4eefaa4ccafd870621df568826b3b38770fb8c45ec80f953549c1eff8abac3f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
           }
         ]
       }
@@ -2800,6 +3257,15 @@
             "notes": "The statement directly addresses the curriculum requirement by explaining how simple sugars are used in the synthesis of complex carbohydrates. (bFgZa9nLA6af-8YPkNLq-Qg)",
             "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa",
             "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:23Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "903d67b64ca9252de4179f69433265ae449b5491842ff88b7ce84cbfcede6b08"
           }
         ]
       }
@@ -2839,7 +3305,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found; citation 2: found on page 10",
+            "quotes_sha256": "8da0f92a6432da103450f6ba043046e27aab17fbbc84557d37270fbe4ed5dcdd"
+          }
+        ]
       }
     },
     {
@@ -2900,6 +3376,15 @@
             "notes": "The statement correctly identifies the components of a triglyceride, which teaches the role of fatty acids and glycerol in lipid synthesis as required by the curriculum. (cFgZa5z3MZXcjMcP79rIqAs)",
             "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974",
             "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "903d67b64ca9252de4179f69433265ae449b5491842ff88b7ce84cbfcede6b08"
           }
         ]
       }
@@ -2928,7 +3413,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+          }
+        ]
       }
     },
     {
@@ -2989,6 +3484,15 @@
             "notes": "The statement provides the standard GCSE definition of diffusion, which is fundamentally required to explain how substances are transported into and out of cells via this process. (dVgZa773IuG839IPgebGmQE)",
             "statement_sha256": "ebb013c3215d165d64080b6562495ecdf5661c9490b44627032d064b3f687a44",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3051,6 +3555,15 @@
             "notes": "Explaining how substances are transported via diffusion requires knowing that it is a passive process that, unlike active transport, does not require energy from respiration. (fFgZa-GmGfya_uMP1sTu6Ak)",
             "statement_sha256": "1bdc79b009c019bbf97dde0116ad22a07a2140d9749d04a530c02d119d77e390",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3113,6 +3626,15 @@
             "notes": "The statement provides the standard definition of osmosis, which is essential for explaining how substances are transported into and out of cells via this process. (QlYZa7u3J_i0-8YPltTd0Qc)",
             "statement_sha256": "62cf611dd6f2a9aae73d8cdc6e02916d50dea386cb3f376e226b8320a79468d9",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:24Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3175,6 +3697,15 @@
             "notes": "The statement accurately defines active transport for GCSE level and directly fulfills the curriculum requirement to explain how this mechanism transports substances. (glgZa6vIF-W_39IPu7-I0AQ)",
             "statement_sha256": "f07070cfb7db5ca2c35d12774ae25cb840b23961d72d129211aad2922daf87bb",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3237,6 +3768,15 @@
             "notes": "Explaining how active transport works requires distinguishing it from passive processes by noting that it moves substances against a concentration gradient using energy released by cellular respiration. (iFgZa9COHtyd-8YP7NSYsQQ)",
             "statement_sha256": "9d7958e4c2307027cd2f04a159c5f56c718485ba16b08dd08db0a7732312ffe4",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3299,6 +3839,15 @@
             "notes": "The statement correctly identifies the key factors that affect the rate of diffusion, which is directly taught when explaining how substances are transported into and out of cells. (jlgZa96GGvTDjMcP-6OkgAo)",
             "statement_sha256": "616c9c960982ab16d375c740cf7d0a338215d2de5b4acbf032a481236489d3cc",
             "scope_quote_sha256": "245883470047fb4d2bba8c11b78dada8dec42fd31aee544d4c70201ffb2d9f41"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
           }
         ]
       }
@@ -3361,6 +3910,15 @@
             "notes": "Explaining why multicellular organisms need transport systems relies on contrasting them with single-celled organisms, which have a large enough surface area to volume ratio to rely solely on simple diffusion. (lFgZa8GrOcDh_uMPo5GZ4Qk)",
             "statement_sha256": "ab97ee5c0e8dd180816ec09a678fabf5ee5a11cddfa252333f41cb0942aa6c23",
             "scope_quote_sha256": "2b2218132fce5dbf3cab88cdf66547b590a3ddb46c96a6a1fa7c96ed6f467834"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
           }
         ]
       }
@@ -3423,6 +3981,15 @@
             "notes": "The statement states how the surface area to volume ratio changes with size, which is the foundational concept needed to explain why multicellular organisms require specialised exchange surfaces and transport systems. (SFYZa5OSPO_M-sAPv47ziAM)",
             "statement_sha256": "06a29a4d8b651f8c1c98157ce13b299afc9947ee17bd8fb27d439db36d5d5dcd",
             "scope_quote_sha256": "2b2218132fce5dbf3cab88cdf66547b590a3ddb46c96a6a1fa7c96ed6f467834"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
           }
         ]
       }
@@ -3485,6 +4052,15 @@
             "notes": "The statement directly introduces the core concept required by the curriculum, explaining why multicellular organisms cannot rely on simple diffusion and thus need specialised exchange surfaces and transport systems. (mlgZa-SSDaiDjMcP0p24oA4)",
             "statement_sha256": "b31b8419806a3662194ed400985ea67b0095d297469186a16ba6387ec2eb3298",
             "scope_quote_sha256": "2b2218132fce5dbf3cab88cdf66547b590a3ddb46c96a6a1fa7c96ed6f467834"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
           }
         ]
       }
@@ -3547,6 +4123,15 @@
             "notes": "A good blood supply represents the transport system mentioned in the curriculum line, which works alongside the exchange surface to compensate for a small surface area to volume ratio. (qFgZa5CCNcml_PUP1oO04Ao)",
             "statement_sha256": "c30f16981ee71d02b2ef36a5baec6b0059597f6a4966336ff498b9550e43530b",
             "scope_quote_sha256": "2b2218132fce5dbf3cab88cdf66547b590a3ddb46c96a6a1fa7c96ed6f467834"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
           }
         ]
       }
@@ -3586,7 +4171,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:25Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "7c828556f0b66c1ba8ca7158ac63d4e9d6860be11ec4e9a053707136ad578c66"
+          }
+        ]
       }
     },
     {
@@ -3613,7 +4208,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
+          }
+        ]
       }
     },
     {
@@ -3674,6 +4279,15 @@
             "notes": "The statement explains the biological requirement for oxygen and the production of carbon dioxide as waste, directly addressing why these specific substances must be transported into and out of organisms as required by the curriculum. (wVgZa8vYEJT3jrEPgMGO0A8)",
             "statement_sha256": "1c8f566170bf797e4690b0dd93138b9ceb02d74ecedd8dcf755f75a74be4932e",
             "scope_quote_sha256": "e61dd1c0b688b2b674083544a10baf5beef2c3b6dfb16855699eb6a4e2e4b901"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
           }
         ]
       }
@@ -3747,6 +4361,15 @@
             "notes": "The statement directly describes how urea, one of the specifically named substances in the curriculum line, is transported out of the human organism. (T1YZa-uqPKqojrEPnKGs6Qw)",
             "statement_sha256": "6db7b4668439cbea99ab2cbb55fd105b873108d7e0cc8c45316946ea1e93f3d1",
             "scope_quote_sha256": "e61dd1c0b688b2b674083544a10baf5beef2c3b6dfb16855699eb6a4e2e4b901"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11; citation 2: found",
+            "quotes_sha256": "b97361acb5695da0c88a5608c2d856fccba847ff931f31226d595c31d848fa7b"
           }
         ]
       }
@@ -3809,6 +4432,15 @@
             "notes": "The statement directly addresses the curriculum by describing a specific substance (carbon dioxide) that is transported into an organism (a plant) to fulfill a biological requirement (photosynthesis). (x1gZa-foCJ3e-sAPhPzuyQg)",
             "statement_sha256": "be96ccc5de17c0d1c9300d0c84850d32217d7aa46b43c1910f3dea5d77ee4129",
             "scope_quote_sha256": "e61dd1c0b688b2b674083544a10baf5beef2c3b6dfb16855699eb6a4e2e4b901"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
           }
         ]
       }
@@ -3871,6 +4503,15 @@
             "notes": "The subject content explicitly lists mineral ions among the substances transported into organisms, which includes plants absorbing them from the soil via their roots. (zFgZa7b7JMze_uMPxKy2uAg)",
             "statement_sha256": "0d37e2c2e800cfd3507746fa9cc3ff4a7c1bb775cf7ab1cf809ed6ceef003ceb",
             "scope_quote_sha256": "e61dd1c0b688b2b674083544a10baf5beef2c3b6dfb16855699eb6a4e2e4b901"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
           }
         ]
       }
@@ -3944,6 +4585,15 @@
             "notes": "The statement correctly defines the human double circulatory system, directly addressing the curriculum requirement to describe the human circulatory system. (0VgZa8LNBPfGjMcPyPDQgQo)",
             "statement_sha256": "f73357f493f93abfa3031f53d31173497ec560ccf95c3cc0fdaaeb17205501e5",
             "scope_quote_sha256": "7f2721e8d068b3df492435c6750156fce940b15ebc8ec757ebf70fb9c2080435"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found on page 11; citation 2: found",
+            "quotes_sha256": "ed0ac65789fa758f5aafe40b7dc56a106acf326c5b21a91eccf93ae3f7da1b69"
           }
         ]
       }
@@ -3983,7 +4633,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "398d32880d2271b795b5e0f34b1b46ea5749f87cb6d28b172a0bfcd35eeb2102"
+          }
+        ]
       }
     },
     {
@@ -4021,7 +4681,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:26Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "504d8b86aefc729148ef6e860e83bab3c901eb15d61f6d9d86f09d539a3de0da"
+          }
+        ]
       }
     },
     {
@@ -4059,7 +4729,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "1c4a28eb3111305cda9f04e820153a33133d179b15a4efc3149cbf4ea14b2887"
+          }
+        ]
       }
     },
     {
@@ -4142,6 +4822,15 @@
             "notes": "The statement explains a structural adaptation of the heart (the thicker wall of the left ventricle) for its function (pumping blood around the whole body), which directly matches the curriculum line. (VlYZa_zCF7PMjrEP-tCM4AM)",
             "statement_sha256": "af70413b0ae890b6d2746a47c81705b741d4408d10f40ce763347ec7a93500f6",
             "scope_quote_sha256": "7f2721e8d068b3df492435c6750156fce940b15ebc8ec757ebf70fb9c2080435"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
+            "quotes_sha256": "778562ef4684412887ee6082ba5c30b9ebd19f6d883005cd2ce626eb855aa071"
           }
         ]
       }
@@ -4181,7 +4870,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "ada777a055d3b92b97df6fc8f96c1bfc99c810e83a9f9544be9ae56669dbb068"
+          }
+        ]
       }
     },
     {
@@ -4219,7 +4918,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "ffabb1b62adeacf62102ad7d373d244dedbc9f0b3e66f1d164bd708132ec23d6"
+          }
+        ]
       }
     },
     {
@@ -4302,6 +5011,15 @@
             "notes": "The statement explains how the structure of an artery is adapted to the high pressure of the blood it carries, directly addressing the requirement to explain how blood vessels are adapted to their functions. (11gZa-bCONa1_PUPho_JgQ0)",
             "statement_sha256": "ec107d43f1510a87d9aa9ef1ed46ab8cd420096b67a760d9c3bf28f625d1a8cb",
             "scope_quote_sha256": "7f2721e8d068b3df492435c6750156fce940b15ebc8ec757ebf70fb9c2080435"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
+            "quotes_sha256": "adc0b43c56e078e48425c12a3273112147b7af51ae8d19f127ae16caa5c2ec33"
           }
         ]
       }
@@ -4352,7 +5070,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
+            "quotes_sha256": "8627764d5317271efa58bf51b3955ef6ed53a1437ae7085ceed46b6fe335361b"
+          }
+        ]
       }
     },
     {
@@ -4424,6 +5152,15 @@
             "notes": "The statement directly explains how the structure of a specific blood vessel (capillaries being one cell thick) is adapted to its function (allowing substances to diffuse). (3FgZa4iEA8Kz_PUP9Mn38Ak)",
             "statement_sha256": "94270d1d2f80f0eff81e1c3b12a5d99676bf2140e2943f26281ff3fbe25f9076",
             "scope_quote_sha256": "7f2721e8d068b3df492435c6750156fce940b15ebc8ec757ebf70fb9c2080435"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found on page 11; citation 2: found",
+            "quotes_sha256": "11f6fd8734939444d82d16c287a4310645aa0c638843edc6527e645ccc061902"
           }
         ]
       }
@@ -4474,7 +5211,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:27Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
+            "quotes_sha256": "6a83ab43e389339607b9657987b026d4a61e25a9026cb2523d247fb872938871"
+          }
+        ]
       }
     },
     {
@@ -4523,7 +5270,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
+            "quotes_sha256": "188f18463f4de1901b9383243b0f2acac3edddb3cda1f1065bfdf12afd1a88d6"
+          }
+        ]
       }
     },
     {
@@ -4561,7 +5318,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "423e048a1cde19471d85bb629bc36273ea8d382c434b7f7e7a82c985b11b9379"
+          }
+        ]
       }
     },
     {
@@ -4622,6 +5389,15 @@
             "notes": "The presence of haemoglobin is a key adaptation of red blood cells that allows them to carry out their function of transporting oxygen. (4VgZa__QI-KV_uMPlZ-B2Aw)",
             "statement_sha256": "3c667c06e35dfef31fde86a7a6627e687206097a03dcbf1914b587e50e5cd0f0",
             "scope_quote_sha256": "3c6958b2b97960070f22e9d13707142b8d1a11955d629096095d1bf95d7347a5"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
           }
         ]
       }
@@ -4684,6 +5460,15 @@
             "notes": "The statement explicitly describes a structural adaptation of red blood cells that enhances their ability to carry oxygen via haemoglobin, which directly matches the curriculum requirement to explain how these cells are adapted to their function. (5lgZa4u4JMS5sOIPkrWNwAM)",
             "statement_sha256": "7922b7f005d5df033f0e1aa421ba77f07f6e723f5a0089bd951e26ec137d01a1",
             "scope_quote_sha256": "3c6958b2b97960070f22e9d13707142b8d1a11955d629096095d1bf95d7347a5"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
           }
         ]
       }
@@ -4746,6 +5531,15 @@
             "notes": "The statement describes the specific structural adaptation of red blood cells that helps them perform their function, directly addressing the curriculum line. (7lgZa9m2INCcjMcPlNnR-A8)",
             "statement_sha256": "e6e4c7beeacb8bed655ab65d5d9fc6746519ecf07ab7d961ea3b3ed28cb9eef2",
             "scope_quote_sha256": "3c6958b2b97960070f22e9d13707142b8d1a11955d629096095d1bf95d7347a5"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
           }
         ]
       }
@@ -4785,7 +5579,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:28Z",
+            "notes": "citation 1: found; citation 2: found on page 11",
+            "quotes_sha256": "c7a30ed183b81542d6f3b4f0fe58bdf892bc2ee7198ec25eab4d7d06f2ff0dd7"
+          }
+        ]
       }
     },
     {
@@ -4857,6 +5661,15 @@
             "notes": "The statement correctly identifies the structure and function of platelets, which directly addresses the curriculum requirement to explain their adaptations and role in the blood. (81gZa-ejC43p-8YPgdCVqQo)",
             "statement_sha256": "dd20c91556afc367feae4b3243b16c7b713042492dda7d04d42cb6f34c8f89ed",
             "scope_quote_sha256": "3c6958b2b97960070f22e9d13707142b8d1a11955d629096095d1bf95d7347a5"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11; citation 2: found",
+            "quotes_sha256": "c3306eb048d06161e98fedc0ea26cd8dce5b454474950726c270fb1f5cac62da"
           }
         ]
       }
@@ -4930,6 +5743,15 @@
             "notes": "The statement correctly identifies plasma as the liquid component of blood and describes its function in transporting cells and dissolved substances, which is necessary knowledge for explaining its role in the blood. (-lgZa9KzCvq939IPiZGOwQs)",
             "statement_sha256": "3a7239644ee84f79fc3e6dc4c71579ea55390b4e1bcef9bcecb16c4bd309f068",
             "scope_quote_sha256": "3c6958b2b97960070f22e9d13707142b8d1a11955d629096095d1bf95d7347a5"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11; citation 2: found",
+            "quotes_sha256": "582b10b356477f1e748da94c53a76b5cfefd9f5bbf535d8432645ebbebf02498"
           }
         ]
       }
@@ -4992,6 +5814,15 @@
             "notes": "To explain how xylem is adapted to its function, students must first know that its function is to transport water and mineral ions from the roots to the stem and leaves. (AFkZa5vyCYjgsOIPjI2r2As)",
             "statement_sha256": "ed4ae380d86360f12048676f710b31acb372ce891d3dcaa0578b5e9848c72823",
             "scope_quote_sha256": "5e0243a331c39785fbc22424d86b3a306c71b16e847cc9fd2d64458f91b587ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
           }
         ]
       }
@@ -5054,6 +5885,15 @@
             "notes": "The statement describes the function of the phloem, which must be taught in order to explain how its structure is adapted to that function. (BVkZa5T9EqqojrEPnKGs6Qw)",
             "statement_sha256": "49beef86806c9e238cccba8ac52d6d9bf24a39fdff0037db702652049e8e721c",
             "scope_quote_sha256": "5e0243a331c39785fbc22424d86b3a306c71b16e847cc9fd2d64458f91b587ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
           }
         ]
       }
@@ -5116,6 +5956,15 @@
             "notes": "The statement directly describes the structural adaptations of xylem vessels, which is necessary knowledge for explaining how they are adapted for water transport and support. (DVkZa63LEtLljMcP5vHd4Q4)",
             "statement_sha256": "5ab52431ac0abb2f13cc9fe27b1fc3830931806a45bdc69f5f1d52fde3c90776",
             "scope_quote_sha256": "5e0243a331c39785fbc22424d86b3a306c71b16e847cc9fd2d64458f91b587ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
           }
         ]
       }
@@ -5178,6 +6027,15 @@
             "notes": "The statement accurately describes the structural adaptations of phloem, specifically the presence of living cells and sieve plates, that directly enable its function of transporting dissolved sugars. (XVYZa_2yLuKV_uMPlZ-B2Aw)",
             "statement_sha256": "9bd7aa4c4e0da93efcbbe8b9a57a4b2dfe954ee2a41eb788f5c9d1165df747c1",
             "scope_quote_sha256": "5e0243a331c39785fbc22424d86b3a306c71b16e847cc9fd2d64458f91b587ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:29Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
           }
         ]
       }
@@ -5240,6 +6098,15 @@
             "notes": "The statement correctly identifies osmosis as the mechanism for water uptake in root hair cells, directly fulfilling the curriculum requirement to explain how plants take up water. (Z1YZa4XWPLmOjMcP04aOuQI)",
             "statement_sha256": "42fe2613953d8561a6bd0bb348b193aaa84dfdc4c75a349dbddeec0970db2ce3",
             "scope_quote_sha256": "db591b506c8efa5d4d95ce924777d61fc71a93e4850a22a4864892940e983669"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:30Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
           }
         ]
       }
@@ -5302,6 +6169,15 @@
             "notes": "The statement explicitly identifies the mechanism of active transport used for the uptake of mineral ions by root hair cells, directly addressing the requirement to explain how plants take up mineral ions. (E1kZa8-GKK-__uMPjLbmSA)",
             "statement_sha256": "8a9b737491e0eadc6c30ed8f3a8c964c21272f04451b174b325ad713947bc913",
             "scope_quote_sha256": "db591b506c8efa5d4d95ce924777d61fc71a93e4850a22a4864892940e983669"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:30Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
           }
         ]
       }
@@ -5364,6 +6240,15 @@
             "notes": "The statement directly describes the structural adaptation of root hair cells, which the curriculum specifically requires students to relate to their function. (GlkZa82PArep_PUPo7arkAo)",
             "statement_sha256": "8bc1469d8a82da5ede3cc7f20880457fdf7245bc0e93e049270fc7340c19a09c",
             "scope_quote_sha256": "db591b506c8efa5d4d95ce924777d61fc71a93e4850a22a4864892940e983669"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:30Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
           }
         ]
       }
@@ -5426,6 +6311,15 @@
             "notes": "The statement directly links a structural feature of root hair cells to their function of absorbing mineral ions via active transport. (IlkZa4D2Ctb5-sAPvMePmQ8)",
             "statement_sha256": "6fd99f98d89139c8dbe1854c7190bce90e8b06074d7eccc8ee4505348354f41e",
             "scope_quote_sha256": "db591b506c8efa5d4d95ce924777d61fc71a93e4850a22a4864892940e983669"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:30Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
           }
         ]
       }
@@ -5476,7 +6370,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "fail",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:30Z",
+            "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 3: found on page 11",
+            "quotes_sha256": "58ac354da52cb6f8580c2c58446f47269a67df37647c4a7e915e20645311f6b5"
+          }
+        ]
       }
     },
     {
@@ -5537,6 +6441,15 @@
             "notes": "Defining the transpiration stream is a fundamental part of describing the process of transpiration. (LFkZa7rgEpSD-8YPndjxwA8)",
             "statement_sha256": "7ad288beed173257e6df2096104510e6685f28f0a3cbf34f1211ffe8b18001ff",
             "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
           }
         ]
       }
@@ -5599,6 +6512,15 @@
             "notes": "The statement correctly defines the process of translocation, which directly matches the curriculum requirement to describe it. (MVkZa724GK7WjrEP08mPyQ0)",
             "statement_sha256": "0257f3aa3ce855a93bb0f0c66970286b73ffbeb067cbafc816094fd0da932630",
             "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
           }
         ]
       }
@@ -5661,6 +6583,15 @@
             "notes": "The statement directly describes both the structure and the function of stomata, perfectly matching the quoted curriculum requirement. (N1kZa-CtB9i739IPztqm0AM)",
             "statement_sha256": "7d0aa410567210f21212d26888332af43475ac680de4754dd2e4f3ed30228a6a",
             "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
           }
         ]
       }
@@ -5723,6 +6654,15 @@
             "notes": "The statement directly describes both the structure and function of stomata by identifying the guard cells and explaining their role in opening and closing the pore. (blYZa7eIKsb0jrEPy97YqAc)",
             "statement_sha256": "cb798db62265835f4b6d19698300b5e00464899fde805b78e5cf5a7619573582",
             "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
           }
         ]
       }
@@ -5751,7 +6691,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
+          }
+        ]
       }
     },
     {
@@ -5812,6 +6762,15 @@
             "notes": "The statement correctly explains how light intensity affects the rate of transpiration and therefore water uptake, which directly addresses the specified curriculum line. (PVkZa-26LazUjMcP74Ll2A4)",
             "statement_sha256": "57a3c7b0db359e7804f3d2c9b31828984cd7bda0ec749af170b247b037a75750",
             "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
           }
         ]
       }
@@ -5885,6 +6844,15 @@
             "notes": "The statement accurately explains how an increase in temperature increases the rate of transpiration, directly addressing the requirement to explain the effect of temperature on water uptake. (d1YZa5K-DoXV39IPkY-QyAo)",
             "statement_sha256": "f4aae90f703cd180bb3ecd3959b13904372c964be6557807c956bf215c9f1d74",
             "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
+          },
+          {
+            "name": "quote-check",
+            "result": "fail",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:31Z",
+            "notes": "citation 1: found on page 12; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403",
+            "quotes_sha256": "d867298bf839f72a0b81d983603adec0081ea0a9ab05f42f28b2c31c08fdad6a"
           }
         ]
       }
@@ -5924,7 +6892,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "fail",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
+            "quotes_sha256": "25ab3145088f56a4834d6b45206231614f593d038f9f07247d481753d785ed70"
+          }
+        ]
       }
     },
     {
@@ -5962,7 +6940,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "fail",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
+            "quotes_sha256": "c9f789e15c34c14e02e9fef93fbc39a2a46ba9b28b38fa9a08bb3088f5de3267"
+          }
+        ]
       }
     },
     {
@@ -6023,6 +7011,15 @@
             "notes": "Teaching how environmental factors affect the rate of water uptake naturally includes learning about the potometer, which is the standard GCSE apparatus used to measure this rate in practical experiments. (flYZa9SZD5CzjrEPtvSroQs)",
             "statement_sha256": "6118c2dce286d1af350a1bbea0546e364e4ac5a8a9d61b2f197177212ca7543d",
             "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
           }
         ]
       }
@@ -6085,6 +7082,15 @@
             "notes": "Defining health as encompassing physical and mental well-being, rather than just the absence of disease, is central to understanding the relationship between health and disease. (RFkZa5unL9-UjrEP0_no0Qg)",
             "statement_sha256": "711cc56d0c9254d152162405812178251c2022888a4fb439a8f40c247cdf888c",
             "scope_quote_sha256": "f4352743509d58ebf01d089dd6a7b050d2726ade514100ca2cbdd4bfec0742a3"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "e1bff756496ecb14aed52655cb501b8404e608c8a5156ee4af78815440a062e8"
           }
         ]
       }
@@ -6147,6 +7153,15 @@
             "notes": "The statement correctly identifies disease as a major cause of ill health alongside other factors, which directly addresses the curriculum requirement to describe the relationship between health and disease. (SlkZa5GBHKLSjMcP9Y-_-Q4)",
             "statement_sha256": "bc78cadf667b7520082abd8c7aec41ecf2d86b9d800dac5e7cbc4da24cced1f8",
             "scope_quote_sha256": "f4352743509d58ebf01d089dd6a7b050d2726ade514100ca2cbdd4bfec0742a3"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "e1bff756496ecb14aed52655cb501b8404e608c8a5156ee4af78815440a062e8"
           }
         ]
       }
@@ -6209,6 +7224,15 @@
             "notes": "Defining a communicable disease directly addresses the curriculum requirement to describe different types of diseases. (h1YZa9-GIqzUjMcP74Ll2A4)",
             "statement_sha256": "00d1622a1d7df7b7021e60d7afe3b56e8fe96f822f5818a2b55b078b730fa7dc",
             "scope_quote_sha256": "c0e33b5eb3f3b25f3a5372c9b6fde621b41ac495e69c068010df5ade9494cd99"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
           }
         ]
       }
@@ -6271,6 +7295,15 @@
             "notes": "The statement correctly defines a non-communicable disease, directly addressing the curriculum's requirement to describe this type of disease. (T1kZa5X_POvQjMcPycrh0A0)",
             "statement_sha256": "1a92fb7835d6b0e9684c2d3c4b194ad38402f6d8c1b1d6824de0e2c80e03e664",
             "scope_quote_sha256": "c0e33b5eb3f3b25f3a5372c9b6fde621b41ac495e69c068010df5ade9494cd99"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
           }
         ]
       }
@@ -6333,6 +7366,15 @@
             "notes": "To describe communicable diseases and distinguish them from non-communicable ones, a course must teach that they are caused by pathogens, which are disease-causing microorganisms. (VVkZa8jFGtmZ_uMPtpyeuQ4)",
             "statement_sha256": "aad60a0fc0bfcb877e929379ed8863ecbf536170e923f2f5bb0dc78ddb8e194f",
             "scope_quote_sha256": "c0e33b5eb3f3b25f3a5372c9b6fde621b41ac495e69c068010df5ade9494cd99"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:33Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
           }
         ]
       }
@@ -6373,7 +7415,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:33Z",
+            "notes": "citation 1: found on page 12; citation 2: found on page 12",
+            "quotes_sha256": "4d40ca1a41e0fe963699266b0c53aac1032eb7e8aa2126a8c3403c4ed44148c3"
+          }
+        ]
       }
     },
     {
@@ -6476,6 +7528,15 @@
             "notes": "Understanding that a weakened immune system leads to increased susceptibility to communicable diseases directly demonstrates its role in defending the body. (bVsZa66QLdrA39IP-vndoAE)",
             "statement_sha256": "e86a6bc26d44c437778dec2c39db28169cfb08f6eee7331f7c13712c82522e37",
             "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:33Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
           }
         ]
       }
@@ -6516,7 +7577,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:33Z",
+            "notes": "citation 1: found; citation 2: found on page 12",
+            "quotes_sha256": "6f31d0fbfbf6714b33072524bb503f03c06c456ab0739a2079859420fb1e4de4"
+          }
+        ]
       }
     },
     {
@@ -6577,6 +7648,15 @@
             "notes": "The statement correctly provides a standard GCSE example of an interaction between physical and mental health issues, directly addressing the curriculum line. (aFkZa4K7HMuojMcP2I670AI)",
             "statement_sha256": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200",
             "scope_quote_sha256": "e18e14aa1327f069b858fc7783458853648032145a76bf0adc1cca7654f5a49c"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "491778c9d7869be9d5d2e2c0b2bb024f8aaa73f215d3f10dd6e5a883536d297b"
           }
         ]
       }
@@ -6639,6 +7719,15 @@
             "notes": "The statement directly describes the transmission methods of pathogens, which directly addresses the requirement to explain how communicable diseases are spread. (bVkZa_bcG7zM39IPzpmlwQo)",
             "statement_sha256": "36c85b84dda8dbcb23df633eac45f2dd66f85c1e9d47d9a67029e4f2a7112c29",
             "scope_quote_sha256": "55dea24d7acc342d91554881213eadfb17d1964b335fb0fabd92542502c5bc90"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1467ce63091e7a2353d3172e12c621a440dc2d62b18faee40b56447878f9a86e"
           }
         ]
       }
@@ -6701,6 +7790,15 @@
             "notes": "The statement directly addresses how communicable diseases are spread in plants by listing the specific mechanisms of pathogen transmission. (fFkZa8KJH8DTjMcP0tC5eA)",
             "statement_sha256": "f5d486ea74a79b43d24d9c667d3b9a4d9cd59301a0c0dc94215cab1f1dd3c5a0",
             "scope_quote_sha256": "55dea24d7acc342d91554881213eadfb17d1964b335fb0fabd92542502c5bc90"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1467ce63091e7a2353d3172e12c621a440dc2d62b18faee40b56447878f9a86e"
           }
         ]
       }
@@ -6774,6 +7872,15 @@
             "notes": "Measles is a standard example of a common human viral infection taught at GCSE, and describing its cause and transmission falls directly under this curriculum line. (gVkZa-a5ObrA39IP6PbDyQY)",
             "statement_sha256": "cd099a3a7e8af8ade35f9d171f4d8adfbc9bd48ef691b2aa9b0ad37b39594567",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12; citation 2: found",
+            "quotes_sha256": "715eb1e275c269128c257be4e899484a3925ce65905a1c703784cd23bd31a016"
           }
         ]
       }
@@ -6869,6 +7976,15 @@
             "notes": "Measles is a frequently taught example of a common human infection, and describing it includes knowing its symptoms. (h1kZa-2_H9LljMcP4-7d4Q4)",
             "statement_sha256": "9b61918171cf3cb008defeb8ed6262424ca99d83855c1b8bacf6bdbcbdc10986",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12; citation 2: found; citation 3: found; citation 4: found",
+            "quotes_sha256": "626baa93cb3bc54c1906db2f32c487d52e31490754e72bae2628a657c2afbe88"
           }
         ]
       }
@@ -6953,6 +8069,15 @@
             "notes": "Salmonella is widely taught in GCSE courses as an example of a common human bacterial infection. (lVYZa4ajOd7a-8YPtpuCsAQ)",
             "statement_sha256": "ee56496b3092627875e36f454a5250ef197412e43dc3042a0ac455096a5bb695",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:34Z",
+            "notes": "citation 1: found on page 12; citation 2: found; citation 3: found",
+            "quotes_sha256": "ac9427e1d77e4f2aba1756850561a16785a8404174fbc8263ef9fd68877f0640"
           }
         ]
       }
@@ -6993,7 +8118,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found; citation 2: found on page 12",
+            "quotes_sha256": "b4623dffda7185be2e649d9ee98c079d2630d492bb6f1b62a97d55e4ed8e7de5"
+          }
+        ]
       }
     },
     {
@@ -7032,7 +8167,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found; citation 2: found on page 12",
+            "quotes_sha256": "2c95eef0e2cad1dfd5f617f07f61efb26df31b307bf60c7bc8f8eca8f7853c84"
+          }
+        ]
       }
     },
     {
@@ -7071,7 +8216,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found; citation 2: found on page 12",
+            "quotes_sha256": "859289481abd2ddd49ae8b7f8d25068379f4d084c85b8f170785e4a877b30104"
+          }
+        ]
       }
     },
     {
@@ -7143,6 +8298,15 @@
             "notes": "The statement correctly describes the pathogen and treatment for gonorrhoea, directly fulfilling the curriculum requirement to describe sexually transmitted infections in humans. (i1kZa43fOPHW39IPsN--mQ0)",
             "statement_sha256": "5b7d3a33fc5194c99563b60d28cf9a58ccb97dd256f77b46cbb8d9913dc0d178",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found on page 12; citation 2: found",
+            "quotes_sha256": "113e54ae3e57a82b3fe369d445640473ae2fac59c0815370f2ea670ae432d510"
           }
         ]
       }
@@ -7216,6 +8380,15 @@
             "notes": "Malaria is a standard example of a common human infection taught at GCSE, and stating its pathogen and vector directly addresses the requirement to describe human infections. (klkZa7n0Ht7a-8YPtpuCsAQ)",
             "statement_sha256": "67d97cfe756e18ba478b80e0677fa83d9cfee3db3a6d31a557184cc6644f9af1",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found on page 12; citation 2: found",
+            "quotes_sha256": "9cbba2adf5a60b179aea4c4d05b35548bf7caeedd09aaed5a1d62126882539d2"
           }
         ]
       }
@@ -7278,6 +8451,15 @@
             "notes": "Tobacco mosaic virus is widely taught as the standard example of a plant disease in GCSE courses to fulfil this specific curriculum requirement, and its symptoms and effects are described accurately. (l1kZa7e-NOOc_uMPyt-muAk)",
             "statement_sha256": "da9c1556bd6008a459b1489ba722d403da00e6abef9ad169fdb78b7ea10a4e18",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:35Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "fe4b5cba7910270bd8720e3d54b81905845c02508fdd9fced4a7ab77428bcb7e"
           }
         ]
       }
@@ -7340,6 +8522,15 @@
             "notes": "The statement describes the cause and symptoms of rose black spot, directly fulfilling the curriculum requirement to describe at least one plant disease. (m1YZa9fbJ5XcjMcP79rIqAs)",
             "statement_sha256": "fd4ad8ac5e4f151f727ec3ff79f2cf5235514deb87b403b22587816921bedfd2",
             "scope_quote_sha256": "6028e962e284f072756a966e2458e0adb23b46a2f241c51781b33ae01e704b39"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "fe4b5cba7910270bd8720e3d54b81905845c02508fdd9fced4a7ab77428bcb7e"
           }
         ]
       }
@@ -7402,6 +8593,15 @@
             "notes": "The skin acts as a primary non-specific physical defence system by preventing pathogens from entering the human body. (nVkZa87CAuTSjMcP45uZSQ)",
             "statement_sha256": "c76abe377575d3bbe6194daf2a66fab6b19785771bb7e5b543dab3829fc937ce",
             "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
           }
         ]
       }
@@ -7464,6 +8664,15 @@
             "notes": "The statement correctly describes the function of mucus and cilia as physical barriers, directly addressing the requirement to describe non-specific defence systems. (pFkZa6qWAdKCjMcP7aaSoA8)",
             "statement_sha256": "81055fc344ec2a9ee549b128af1010cd1aa235eff6c257a60f0af1469026dcc0",
             "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
           }
         ]
       }
@@ -7526,6 +8735,15 @@
             "notes": "Stomach acid is a key non-specific chemical defence mechanism against ingested pathogens taught at GCSE level. (qVkZa4q8M4-Y-8YPqYuyoQU)",
             "statement_sha256": "ee8d990488043369d9cc5d938894e0433b0e339f30dce6d17ee4b13725516eac",
             "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
           }
         ]
       }
@@ -7588,6 +8806,15 @@
             "notes": "The immune system's primary defence mechanisms involve white blood cells performing phagocytosis and producing antibodies and antitoxins, which directly addresses the curriculum statement. (rlkZa4S8Fvaf_uMPs8C8qAk)",
             "statement_sha256": "35c92139b93bcaeafdb03dcc8eb77445ac8ba05c7769a5afd769cb2801e5b1a5",
             "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
           }
         ]
       }
@@ -7679,6 +8906,15 @@
             "notes": "Explaining the role of the immune system involves detailing how specific antibodies target specific antigens to defend against disease. (N2YZa_LQD6zi_uMPwuiNkAg)",
             "statement_sha256": "77841ef99faa9db291bc48b27aeaaa43c374eeecac57963f7a3dce2e31782357",
             "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:36Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
           }
         ]
       }
@@ -7741,6 +8977,15 @@
             "notes": "Rapid antibody production upon reinfection is a fundamental mechanism taught at GCSE to explain how the immune system provides immunity and defends against disease. (uFkZa-eHBfOK-sAPl_-NmAc)",
             "statement_sha256": "a581415eaa0e6ef778a19d7c678c2fa4f77be192b78cce8e45ac9e3ea43580de",
             "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
           }
         ]
       }
@@ -7803,6 +9048,15 @@
             "notes": "The statement provides the accurate, standard GCSE definition of monoclonal antibodies, which is a necessary foundation for describing how they are produced. (vFkZa5moFdqMjMcPlP25CA)",
             "statement_sha256": "a9024c0be7fc35fe8958117a53214587dd1cd6502061293a2a319fca3f9d7a85",
             "scope_quote_sha256": "483b68dd07bb67d73e1d0bb5ce64ade3553a7043e1fdc84173d9ba6281c3e8f4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
           }
         ]
       }
@@ -7865,6 +9119,15 @@
             "notes": "The statement accurately describes the standard GCSE-level process of producing monoclonal antibodies, directly fulfilling the curriculum requirement. (wVkZa8a8G6HU39IPuZe1wA0)",
             "statement_sha256": "6871ad0329bc0abe76f453592803512c493414c5d050f9e88696dd2e3ac37fc7",
             "scope_quote_sha256": "483b68dd07bb67d73e1d0bb5ce64ade3553a7043e1fdc84173d9ba6281c3e8f4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
           }
         ]
       }
@@ -7927,6 +9190,15 @@
             "notes": "The production of monoclonal antibodies involves creating hybridoma cells specifically because they have the combined ability to divide indefinitely and produce the desired antibodies. (o1YZa-yeMonj_uMPsLXT6QU)",
             "statement_sha256": "165b836b0dcc02da1c8e8fafa455985263e0b0dfb7357bbb0877d774c3552a6c",
             "scope_quote_sha256": "483b68dd07bb67d73e1d0bb5ce64ade3553a7043e1fdc84173d9ba6281c3e8f4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
           }
         ]
       }
@@ -7989,6 +9261,15 @@
             "notes": "Pregnancy tests use monoclonal antibodies to detect the hormone hCG, making this a standard example of their use taught at GCSE. (xVkZa-vkIY_cjMcPk5SRsAk)",
             "statement_sha256": "44335060abd563a183cd654cbcd66debe5696aaa62730f829fd96d376dee1296",
             "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
           }
         ]
       }
@@ -8051,6 +9332,15 @@
             "notes": "Measuring hormone levels and detecting pathogens in the laboratory are specific examples of the uses of monoclonal antibodies. (zFkZa6enMMj-jrEP343KiAI)",
             "statement_sha256": "7cbbf677cab5ec86cf5b99b7fc3fe996b834e0c9bd028e51bed987dc33e3bb7c",
             "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
           }
         ]
       }
@@ -8113,6 +9403,15 @@
             "notes": "Treating cancer by delivering targeted drugs or radioactive substances is a standard GCSE example of the uses of monoclonal antibodies. (0VkZa8XfA7qV_uMPlqSosQo)",
             "statement_sha256": "b1babd10b31e69090fb65dd0c5516f938a35b0dee3a3cf302ffebd1a66ae4aed",
             "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
           }
         ]
       }
@@ -8141,7 +9440,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:37Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "db1114ba3a6e6f6c60da705d38d2560ebfdcfcb45467896c048ce1ae82b3a695"
+          }
+        ]
       }
     },
     {
@@ -8202,6 +9511,15 @@
             "notes": "Layers of dead cells around stems, such as tree bark, are a standard example of physical plant defence responses taught at GCSE. (2FkZa_6pE4y2jMcPycm4-A0)",
             "statement_sha256": "0ed5bc866028b9cd8a5572858730e377ea7eaf2c75337409fe95d29b484ed12d",
             "scope_quote_sha256": "b7d642596e5453ecd5f6760dfc4b97e536142b577d18db508f8cc4d7ee5b15e0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "db1114ba3a6e6f6c60da705d38d2560ebfdcfcb45467896c048ce1ae82b3a695"
           }
         ]
       }
@@ -8230,7 +9548,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2c02853aeddfebd689a8484eb37f28c703e4cdcb16d51b8acc54e85d63375a88"
+          }
+        ]
       }
     },
     {
@@ -8291,6 +9619,15 @@
             "notes": "Producing poisons to deter herbivores is a primary example of a chemical plant defence response covered by this curriculum line. (3VkZa9v7EJbP_uMP2pugkQI)",
             "statement_sha256": "e8aeb4f0b3955598f8c9502e27b7d4f72b4e7b803874dcc5c3105b4fbbb43e8e",
             "scope_quote_sha256": "02d0fad6eb0041b4ce9eeed62b56cdaa9c1fd47e962768a371cca193f5389f4a"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "2c02853aeddfebd689a8484eb37f28c703e4cdcb16d51b8acc54e85d63375a88"
           }
         ]
       }
@@ -8353,6 +9690,15 @@
             "notes": "Detecting and identifying plant diseases in the field relies on observing visual symptoms like those listed in the statement. (qFYZa_XrNqqq_uMPmr772AU)",
             "statement_sha256": "f1338f09a6b26123fe09ba21007ca1f161b28e26aaab7c9417de1386b387207c",
             "scope_quote_sha256": "301c56a0562df2056c9e38de5a007b4a6f843e7537a9223640187f7be755af36"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1c927830e01aa16687f69ceff606ba22310d2dffc28cf5c85d15d976f63db781"
           }
         ]
       }
@@ -8415,6 +9761,15 @@
             "notes": "The statement accurately describes common methods taught at GCSE for identifying plant diseases in both field and laboratory settings, matching the quoted curriculum line. (5lkZa9D6F_fU_PUPlt_liQI)",
             "statement_sha256": "2a50b605bc362999b7b14b2f4ab7a6fb18186741ec4585992fa3a85e035341da",
             "scope_quote_sha256": "301c56a0562df2056c9e38de5a007b4a6f843e7537a9223640187f7be755af36"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1c927830e01aa16687f69ceff606ba22310d2dffc28cf5c85d15d976f63db781"
           }
         ]
       }
@@ -8488,6 +9843,15 @@
             "notes": "To explain the use of vaccines in preventing disease, students must first understand what a vaccine contains. (61kZa96nHaGY_uMP4ar26AQ)",
             "statement_sha256": "eb6ff5dbff318c86eaeab088632dba3de06b839c5e2428aef1fd62f904e54d51",
             "scope_quote_sha256": "2eff260b8b6470ade75820f0def9ded1813b27cb2577c480c3d5efe3295827a4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:38Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "29c49c3287c89ddff3b2ca6b8f2e638f1475debdbe82c3765c087eaf97a8f646"
           }
         ]
       }
@@ -8561,6 +9925,15 @@
             "notes": "The statement accurately explains the basic mechanism of how vaccines prevent disease by triggering an immune response, directly addressing the curriculum requirement. (8VkZa6zcFdvL_uMP6PO38Qk)",
             "statement_sha256": "4cf9e79ae36726af6b2e3d51eba64b2dd8ba182beb36b720218190e04f5590aa",
             "scope_quote_sha256": "2eff260b8b6470ade75820f0def9ded1813b27cb2577c480c3d5efe3295827a4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "d885e2eddd5dd88950f0f1a5a1b1dfc0af1d1134070199db9aedc431ef27b976"
           }
         ]
       }
@@ -8601,7 +9974,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "729dd980fd8f37f35512facbb13ccbf34dfc0ad7873ef205bb2b845a54360623"
+          }
+        ]
       }
     },
     {
@@ -8651,7 +10034,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "4f8c89fea12c588440096cbf970cf8322948958c3ac99c248c72089a4480cf23"
+          }
+        ]
       }
     },
     {
@@ -8712,6 +10105,15 @@
             "notes": "The statement correctly distinguishes painkillers from other medicines by explaining they only relieve symptoms rather than curing the infection, directly addressing the requirement to explain the use of medicines in treating disease. (-VkZa9WmHZ3MjrEP2JzguAk)",
             "statement_sha256": "502f6d30805969f16c06512f7b659b499753782f785e78406998b2cd0cf6f23d",
             "scope_quote_sha256": "2eff260b8b6470ade75820f0def9ded1813b27cb2577c480c3d5efe3295827a4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "8b697612701f956b44f208e35e282552e38679d4bb4daebe781391ed6c66a781"
           }
         ]
       }
@@ -8785,6 +10187,15 @@
             "notes": "Explaining the use of medicines includes teaching about antibiotics and the significant issue of bacteria developing resistance to them. (AVoZa77gEpyNjMcPxNWt-As)",
             "statement_sha256": "ac0c057711ab9497f5e5fc29732bb1cac5c31d9c11df6ee5717ac1ab7554bf37",
             "scope_quote_sha256": "2eff260b8b6470ade75820f0def9ded1813b27cb2577c480c3d5efe3295827a4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "52292d5cb6341341ccf85bb15a55cb2602909bdbccdc1d305e1fecfb98257578"
           }
         ]
       }
@@ -8836,7 +10247,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "528de68dc9caeb6d51e581f21cef8b676707f76ed416e303df6b4b60dfbfcda9"
+          }
+        ]
       }
     },
     {
@@ -8897,6 +10318,15 @@
             "notes": "The statement accurately describes what preclinical testing involves, which directly addresses the curriculum requirement to describe the development of new medicines. (CFoZa6a5CJ6N_uMP2LLuoQo)",
             "statement_sha256": "ac1f7e440692e7aca0490f82cec86917ef1a7403bc13556822f9fbed950873db",
             "scope_quote_sha256": "8c33420418ff30a12f87d3f7215e9d81ceb8a4ed3f493ae44d8f21593947a4e4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:39Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "385ae7b8560d63bee21ae5a35502701f19a9d9161b470497490f34865a9036a3"
           }
         ]
       }
@@ -8948,7 +10378,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "a962419f5aa639f6be711422ca0f4c82aae8b2ca38395aa4a82c23e3cc4fac48"
+          }
+        ]
       }
     },
     {
@@ -9020,6 +10460,15 @@
             "notes": "Double blind trials and the use of placebos are key concepts in the clinical testing stage of new medicine development. (DVoZa6vODeDSjMcPgJSMiA8)",
             "statement_sha256": "b3067522e1b39f7ab012a961df4f6351520ac98e86c928c3b0de5578f6914036",
             "scope_quote_sha256": "8c33420418ff30a12f87d3f7215e9d81ceb8a4ed3f493ae44d8f21593947a4e4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "43ef9d6b2e3a0d69f61a202d1a37520b2a8a3c448ab1f5e9e9d205b4ba71ffcc"
           }
         ]
       }
@@ -9060,7 +10509,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "d75a51ce4be277c862a1169d7e3045acb66a0ff80cf3899e9c95286b0c11c3fc"
+          }
+        ]
       }
     },
     {
@@ -9099,7 +10558,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "a0ec676d34cbb37fcc2b11fb9133d1a9ff607d540b94904137328db3b8b8efa4"
+          }
+        ]
       }
     },
     {
@@ -9160,6 +10629,15 @@
             "notes": "The statement correctly identifies isolation and destruction as methods to reduce disease spread, directly answering the curriculum's requirement to explain how to reduce or prevent communicable diseases in animals and plants. (EloZa9z0EeWyjMcP-Pi2uAw)",
             "statement_sha256": "71eb4803b106561d582b28cb0ee39e5b417759a1ff0e5b9c8cba507d431b228a",
             "scope_quote_sha256": "a4c6b2fdd66259c036c8db2e133246d8f4100e3df28365cade84a4a13b47168f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "5897726e73788f406318e7ea3abc3233297930da89066b6932c1d714b4f2b3a7"
           }
         ]
       }
@@ -9233,6 +10711,15 @@
             "notes": "Malaria is a communicable human infection, and using mosquito nets is a standard method taught at this level for reducing its spread. (GVoZa9mjFurQjMcPxv7diQ8)",
             "statement_sha256": "6734b960d1409a17e64c9941d8038a53c421210219657e2cc50fa43fa83e029a",
             "scope_quote_sha256": "a4c6b2fdd66259c036c8db2e133246d8f4100e3df28365cade84a4a13b47168f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "a746d29ab8afc8b2ac6dca431902ea6466ac16d0c03d188665c7707f5840b69c"
           }
         ]
       }
@@ -9261,7 +10748,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "2266a3f5f1d652b01318c239677ed8c014c00b870683487bbd885cdc41739bd0"
+          }
+        ]
       }
     },
     {
@@ -9288,7 +10785,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:40Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "2266a3f5f1d652b01318c239677ed8c014c00b870683487bbd885cdc41739bd0"
+          }
+        ]
       }
     },
     {
@@ -9360,6 +10867,15 @@
             "notes": "The curriculum explicitly requires explaining the effect of smoking on non-communicable diseases, of which lung cancer, lung disease, and cardiovascular disease are key examples. (H1oZa4h747KOsQ-GuurYCg)",
             "statement_sha256": "2729ed16b25c1f2149998e352819878c54ec45610ee9fca01ab00085ace669da",
             "scope_quote_sha256": "38c078b6fe794e219ec2bca654679fd595dd336372e55a8f8cbcf9bdec60adf7"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "48920f3810926f6fcd49b1a2da8041a2938c2330a2e34bfceaa5a55f5c542c8a"
           }
         ]
       }
@@ -9400,7 +10916,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "d60bad3fb8c62dcd71996abdf06e492609edeccef52ea3e2117087dd7f70859d"
+          }
+        ]
       }
     },
     {
@@ -9461,6 +10987,15 @@
             "notes": "Type 2 diabetes is a non-communicable disease, and obesity is a major risk factor directly linked to the lifestyle factors of diet and exercise mentioned in the curriculum. (JFoZa7ewK4fUjMcPptW6eA)",
             "statement_sha256": "3dc479b8f9036606f2faba847c4763c448fca713500adc65430c19fb0f10dff3",
             "scope_quote_sha256": "38c078b6fe794e219ec2bca654679fd595dd336372e55a8f8cbcf9bdec60adf7"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "23ec031a3cdcd0554abc16c0fb47fdbe6e4e7b2fa344fdd38e1f849b28ef2b4c"
           }
         ]
       }
@@ -9545,6 +11080,15 @@
             "notes": "The statement correctly describes how specific lifestyle factors such as exercise and diet affect the risk of cardiovascular disease, which is a non-communicable disease, matching the curriculum requirement. (KVoZa7zKIbiOjMcP_9n7aA)",
             "statement_sha256": "21a540c4c36d544c9f67cb32e5cd0417fdb733ae75fde97e1aee94a02b59c903",
             "scope_quote_sha256": "38c078b6fe794e219ec2bca654679fd595dd336372e55a8f8cbcf9bdec60adf7"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
+            "quotes_sha256": "ffa33c243c4d4ce9e817eab4e056f5645f4c938ace56b59e5c45d2764bd5f6b3"
           }
         ]
       }
@@ -9596,7 +11140,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "7d9a423d17fd07bca0f893e6f774b82d6171a31171e59853462605f2006e6f60"
+          }
+        ]
       }
     },
     {
@@ -9635,7 +11189,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "60c34f15efef163bf6526c82f00dc70e00a3a7d8be3e4067aed75c2ec87292e4"
+          }
+        ]
       }
     },
     {
@@ -9674,7 +11238,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "b94f35066cc1ae0f1b966cc82996bee490fa1b96273f34ea181c04aaaebfe538"
+          }
+        ]
       }
     },
     {
@@ -9757,6 +11331,15 @@
             "notes": "Replacing a faulty heart valve with a biological or mechanical valve is a standard treatment for cardiovascular disease covered at GCSE level. (LloZa5uwHvG2sOIPiK2qiAI)",
             "statement_sha256": "f00a6d094c2a432f6cce2eeef2d54269a1d7f74d18162e64dd500a239872c1b2",
             "scope_quote_sha256": "b33b536a3eef840e29da27cc8839d9dd2c5d790db8864c5e421341c1b5f3b97a"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:41Z",
+            "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
+            "quotes_sha256": "87b37a9d9f5f4f5d7dba3c88c35f2b4060fe2b77dabf411b81e4325d4e783fb3"
           }
         ]
       }
@@ -9830,6 +11413,15 @@
             "notes": "A heart transplant is a recognized medical intervention for severe heart failure, making it directly relevant to evaluating treatments for cardiovascular disease. (M1oZa5-eNIyN_uMPk9Tv2Qw)",
             "statement_sha256": "6e8c26e07a8d77aecd8279698d9cb2b510a846e097fb6b9d2ab74692c26832f7",
             "scope_quote_sha256": "b33b536a3eef840e29da27cc8839d9dd2c5d790db8864c5e421341c1b5f3b97a"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T15:38:42Z",
+            "notes": "citation 1: found on page 13; citation 2: found",
+            "quotes_sha256": "e884da9ff7b3881bf24aacd3dd0f80bd121b2262891b512df48ca884bf497515"
           }
         ]
       }

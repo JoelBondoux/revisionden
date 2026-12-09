@@ -253,6 +253,10 @@
         "scope_quote_sha256": {
           "$ref": "#/$defs/sha256",
           "description": "SHA-256 of the DfE scope quote a model check was run against. It counts only while it matches the row's scope citation."
+        },
+        "quotes_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "On a quote-check: SHA-256 over every quote on the row with its address and location, as the check read them. A verified row's quote check must match the row's current quotes."
         }
       }
     }

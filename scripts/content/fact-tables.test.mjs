@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { immutabilityErrors, loadContent, validateContent } from './validate.mjs';
-import { factHash, usableFactRows } from './fact-tables.mjs';
+import { factHash, quotesHash, usableFactRows } from './fact-tables.mjs';
 import { citation, draft } from './test-helpers.mjs';
 
 const DFE_URL = 'https://assets.publishing.service.gov.uk/media/example/GCSE_single_science.pdf';
@@ -104,7 +104,7 @@ const onRow = (r, extra = {}) => ({
 /** The checks of a fully verified curriculum row; change one to see it refused. */
 const curriculumChecks = (r, change = (list) => list) =>
   change([
-    check('quote-check'),
+    check('quote-check', { quotes_sha256: quotesHash(r) }),
     check('human-approval', { tool: 'human:owner', statement_sha256: factHash(r.statement) }),
     check('model-fact-check:openai', onRow(r)),
     check('model-fact-check:gemini', onRow(r)),
@@ -373,6 +373,17 @@ test('a reworded row with stale checks cannot be verified: checks name the text 
 test('a check with no record of the statement it was run on does not count', async () => {
   const strip = (list) => list.map((c) => without(c, 'statement_sha256'));
   await refused([verifiedRow({}, strip)], /human-approval was run on a different statement/);
+});
+
+test('a row whose quotes changed after its quote check cannot be verified', async () => {
+  const stale = verifiedRow();
+  stale.citations = [{ ...stale.citations[0], location: 'Somewhere else (page 99)' }];
+  await refused([stale], /quote-check was run on different quotes; check the row again/);
+});
+
+test('a quote check with no record of the quotes it was run on does not count', async () => {
+  const strip = (list) => list.map((c) => without(c, 'quotes_sha256'));
+  await refused([verifiedRow({}, strip)], /quote-check was run on different quotes/);
 });
 
 test('a re-cited row with stale model checks cannot be verified', async () => {
