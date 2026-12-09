@@ -209,7 +209,9 @@ Two rules hold for every one of these methods:
   when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
 - **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
   input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
-  domain or interval. Infinity and nan cannot be typed at all.
+  domain or interval. Infinity and nan cannot be typed at all. This holds wherever the part
+  sits: the reader looks at every written part, so (1/0)^-1, x/(1/0) and 1/log(0), which would
+  otherwise read as 0, are not numbers either, and nothing equals them.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
   (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,

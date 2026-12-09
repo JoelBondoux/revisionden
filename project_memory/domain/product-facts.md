@@ -802,6 +802,10 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Not a number anywhere (S6, 2026-12-09): the engine's one reader looks at every written part
+  of an expression, so one that divides by zero inside ((1/0)^-1, x/(1/0), 1/log(0), which
+  SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
+  not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a

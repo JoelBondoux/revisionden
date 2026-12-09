@@ -32,6 +32,8 @@ from sympy import (
     I,
     log,
     N,
+    nan,
+    oo,
     pi,
     Pow,
     preorder_traversal,
@@ -44,6 +46,7 @@ from sympy import (
     Symbol,
     tan,
     tanh,
+    zoo,
 )
 from sympy.parsing.sympy_parser import (
     convert_xor,
@@ -197,6 +200,32 @@ def _check_powers(expr: Expr) -> None:
             raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
 
 
+def _hidden_non_number(tree: Expr) -> bool:
+    """A written part is not a number (1/0, 0/0, log(0)), wherever it sits in the expression.
+
+    SymPy turns 1/(1/0) into 0 while it reads, so the finished value alone cannot show that the
+    expression divided by zero: (1/0)^-1, x/(1/0) and 1/log(0) would all read as 0 and could be
+    marked right. So the expression is walked as written, from the inside out, and each part's
+    value is looked at. Also what bounds that work: a huge power (9^(9^9)) is refused before it
+    is worked out."""
+    found = False
+
+    def value_of(part: Expr) -> Expr:
+        nonlocal found
+        if not part.args:
+            return part
+        inside = [value_of(argument) for argument in part.args]
+        if part.is_Pow and inside[1].is_number and not abs(inside[1]) <= MAX_EXPONENT:
+            if not inside[1].has(zoo, oo, -oo, nan):
+                raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
+        value = part.func(*inside)
+        found = found or value.has(zoo, oo, -oo, nan)
+        return value
+
+    value_of(tree)
+    return found
+
+
 def parse(
     text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
     euler: bool = False,
@@ -235,16 +264,22 @@ def parse(
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
             raise ValueError(f"Could not read expression: {typed!r}")
-        _check_powers(unevaluated)
+        not_a_number = _hidden_non_number(unevaluated)
+        if not not_a_number:
+            _check_powers(unevaluated)
         if not evaluate:
             return unevaluated
-        return parse_expr(
+        value = parse_expr(
             text,
             local_dict=names,
             global_dict={"__builtins__": {}, **_sympy_core()},
             transformations=transformations,
             evaluate=True,
         )
+        # A part that is not a number makes the whole expression not one: never a value that
+        # another answer could equal (see _hidden_non_number). Every comparison already treats
+        # zoo, oo and nan as equal to nothing, itself included.
+        return nan if not_a_number and not value.has(zoo, oo, -oo, nan) else value
     except ValueError:
         raise
     except Exception as err:  # SymPy raises many error types for malformed input
