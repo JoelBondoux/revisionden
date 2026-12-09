@@ -155,8 +155,12 @@ Tags: #product #rules #limits #defaults
     `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
     an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. `GET /v1/subjects`
     (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
-    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once (target
-    empty until a Combined grade scale exists). Web screens to follow.
+    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once.
+  - Target grades for a content subject with `award: "double"` (synced to `subject_views.award`)
+    use the double-award scale on any board: 9-9 to 1-1 (17 grades) and U; foundation 5-5 to
+    1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
+    qualification-level conditions, double award section, and Combined Science subject-level
+    conditions, read on gov.uk 2026-12-09). Web screens to follow.
 - Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
   subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
   Combined Science is chosen, and Combined Science once a separate science is, with the line
@@ -167,7 +171,7 @@ Tags: #product #rules #limits #defaults
   "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
   child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
   Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
-  (paired grade)" row shows the pair's grade (target empty until a Combined scale exists). The
+  (paired grade)" row shows the pair's grade, with its target from the paired scale. The
   map's Subject selection labels a science reached through Combined Science.
 - Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
   rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,

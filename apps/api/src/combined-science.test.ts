@@ -74,7 +74,7 @@ beforeAll(async () => {
       card('f40p-card', 'f40p-shared'),
       card('f40p-sep-card', 'f40p-sep'),
     ],
-    subjects: [{ id: COMBINED, draws_on: ['gcse-biology', 'gcse-physics'] }],
+    subjects: [{ id: COMBINED, draws_on: ['gcse-biology', 'gcse-physics'], award: 'double' }],
   });
   for (const r of await t.db.select().from(items)) if (r.contentId) idOf.set(r.contentId, r.id);
 });
@@ -248,6 +248,46 @@ describe('what the web needs to show Combined Science (shapes in #721)', () => {
     const sep = await pupil('f40_dash_sep', [['gcse-physics', 'higher']]);
     const sepDash = await get(`/v1/students/${sep.studentId}/dashboard`, sep.parent.headers);
     expect(sepDash.pairedGrades).toEqual([]);
+  });
+});
+
+describe('Combined Science target grades use the double-award scale (lead ruling)', () => {
+  const target = (studentId: string, grade: string | null, headers: H) =>
+    t.app.request(
+      `/v1/students/${studentId}/target-grades/${COMBINED}`,
+      jsonRequest('PUT', { targetGrade: grade }, headers),
+    );
+
+  it('offers the paired grades, takes one, and shows it once on the dashboard', async () => {
+    const kid = await pupil('f40_target', [[COMBINED, 'higher']]);
+    const list = await get(`/v1/students/${kid.studentId}/target-grades`, kid.parent.headers);
+    const combined = (list.subjects as { subjectId: string; grades: string[] | null }[]).find(
+      (s) => s.subjectId === COMBINED,
+    );
+    expect(combined?.grades?.slice(0, 3)).toEqual(['9-9', '9-8', '8-8']);
+    expect(combined?.grades).toContain('4-3');
+    expect(combined?.grades).not.toContain('3-3');
+
+    expect((await target(kid.studentId, '7', kid.parent.headers)).status).toBe(422);
+    expect((await target(kid.studentId, '7-6', kid.parent.headers)).status).toBe(200);
+    await answered(kid.studentId, 'f40p-q1');
+    const dash = await get(`/v1/students/${kid.studentId}/dashboard`, kid.parent.headers);
+    expect((dash.pairedGrades as { targetGrade: string | null }[])[0]?.targetGrade).toBe('7-6');
+  });
+
+  it('clears a target that a tier change takes off the scale', async () => {
+    const kid = await pupil('f40_target_tier', [[COMBINED, 'higher']]);
+    expect((await target(kid.studentId, '7-6', kid.parent.headers)).status).toBe(200);
+    const res = await t.app.request(
+      `/v1/students/${kid.studentId}/enrolments/${COMBINED}`,
+      jsonRequest('PATCH', { tier: 'foundation' }, kid.parent.headers),
+    );
+    expect(res.status).toBe(200);
+    const [row] = await t.db
+      .select()
+      .from(enrolments)
+      .where(eq(enrolments.studentId, kid.studentId));
+    expect(row?.parentTargetGrade).toBeNull();
   });
 });
 

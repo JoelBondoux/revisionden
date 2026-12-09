@@ -32,7 +32,12 @@ import {
   topics,
   type Database,
 } from '@revisionden/db';
-import { refuseClashingChoices, refuseStudyClash, studyClashes } from '../learning/course-view';
+import {
+  loadSubjectAwards,
+  refuseClashingChoices,
+  refuseStudyClash,
+  studyClashes,
+} from '../learning/course-view';
 import { servableItem } from '../learning/items';
 import type { AppEnv } from '../context';
 import { ApiError, notFound } from '../errors';
@@ -298,9 +303,10 @@ async function saveChoice(
   // only ever set to null, and only while the row still has the board, tier and target checked
   // here, so a request that lost a race cannot bring back a target another one cleared.
   const saved = { ...updated! };
+  const award = (await loadSubjectAwards(db)).get(row.subjectId);
   for (const column of ['parentTargetGrade', 'studentTargetGrade'] as const) {
     const grade = updated![column];
-    if (grade === null || isAllowedTarget(updated!, grade)) continue;
+    if (grade === null || isAllowedTarget(updated!, grade, award)) continue;
     await db
       .update(enrolments)
       .set({ [column]: null })

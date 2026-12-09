@@ -2,7 +2,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { and, eq, inArray } from 'drizzle-orm';
 import { enrolments, items, subjectViews, topics } from '@revisionden/db';
 import { syncContent, type ContentItem, type ContentTopicTree } from './learning/content-sync';
-import { courseAllowedItem, courseRoutesFor, loadSubjectViews } from './learning/course-view';
+import {
+  courseAllowedItem,
+  courseRoutesFor,
+  loadSubjectAwards,
+  loadSubjectViews,
+} from './learning/course-view';
 import { createTestContext, type TestContext } from './test/helpers';
 
 /**
@@ -136,7 +141,7 @@ describe('content sync stores course marks (F39)', () => {
 describe('content sync stores the subjects a combined subject draws on (F39)', () => {
   it('keeps only subjects with draws_on, in order, and reads them back as views', async () => {
     expect(await t.db.select().from(subjectViews)).toEqual([
-      { subjectId: 'cm-combined', drawsOn: ['cm-biology', 'cm-physics'] },
+      { subjectId: 'cm-combined', drawsOn: ['cm-biology', 'cm-physics'], award: null },
     ]);
     expect(await loadSubjectViews(t.db)).toEqual(
       new Map([['cm-combined', ['cm-biology', 'cm-physics']]]),
@@ -148,6 +153,26 @@ describe('content sync stores the subjects a combined subject draws on (F39)', (
     expect(await t.db.select().from(subjectViews)).toHaveLength(1);
     await syncContent(t.db, { topicTrees: [tree], items: [], subjects: [{ id: 'cm-physics' }] });
     expect(await t.db.select().from(subjectViews)).toEqual([]);
+  });
+});
+
+describe("content sync stores a subject's award (F40, lead ruling)", () => {
+  it('keeps award double from content and reads it back; anything else is no award', async () => {
+    await syncContent(t.db, {
+      topicTrees: [tree],
+      items: [],
+      subjects: [
+        { id: 'cm-combined', draws_on: ['cm-biology', 'cm-physics'], award: 'double' },
+        { id: 'cm-odd', draws_on: ['cm-physics'], award: 'triple' },
+      ],
+    });
+    expect(await loadSubjectAwards(t.db)).toEqual(new Map([['cm-combined', 'double']]));
+    await syncContent(t.db, {
+      topicTrees: [tree],
+      items: [],
+      subjects: [{ id: 'cm-combined', draws_on: ['cm-biology', 'cm-physics'] }],
+    });
+    expect(await loadSubjectAwards(t.db)).toEqual(new Map());
   });
 });
 
