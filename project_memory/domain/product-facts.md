@@ -234,6 +234,13 @@ Tags: #product #rules #limits #defaults
   `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
   `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
   F40; see "Combined Science in the app" above).
+- A-Level-only flags (S5, lead 2026-12-09, for S9's A-Level Physics tree): a topic leaf or a
+  learning point may set `a_level_only: true` (assessed only in the full A-Level, not at AS), only in
+  a tree whose subject is A-Level; every learning point of an A-Level-only leaf is A-Level only too
+  (as with `higher_only`). A tree with any such flag carries `level_flags` (`status`: `provisional`
+  or `checked`, and `source`: where and how the flags were read); while provisional, no item in the
+  tree can be verified. Items carry no flag (they inherit their leaf's). Checked by
+  `scripts/content/validate.mjs`; the app does not read it yet (no AS enrolment exists).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
