@@ -231,7 +231,7 @@ Tags: #product #rules #limits #defaults
   learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
   `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
   `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
-  F40; see the entry below).
+  F40; see "Combined Science in the app" above).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
