@@ -226,7 +226,14 @@ Tags: #product #rules #limits #defaults
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
-  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). No table exists yet. A
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
+  `content/fact-tables/gcse-biology.json`: 171 rows, all draft (12 on the dfe route, 41 official,
+  118 curriculum; 14 NHS-cited rows are `held: true` and can never be used until the solicitor
+  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
+  row's wording; no row has a quote-check record or an approval yet, so none is verified. Each
+  row keeps its number from the draft list as `draft_row`. The model-check spend record
+  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
   row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
   `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
   citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`

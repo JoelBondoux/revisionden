@@ -2,11 +2,10 @@
 // docs/VERIFICATION.md section 3, "Fact tables" (decision 0010; curriculum route, decision 0015).
 // A row is verified by one of two routes, and its source_route says which: an official source
 // states it (dfe, official), or it is curriculum-cited and human-approved (curriculum).
-import { createHash } from 'node:crypto';
-import { CHECK_PREFIX, DRAFTING_PROVIDER } from '../verify/fact-rows.mjs';
+import { CHECK_PREFIX, DRAFTING_PROVIDER, factHash } from '../verify/fact-rows.mjs';
 
-/** SHA-256 (hex) of a statement or quote; checks store it to say what they were run on. */
-export const factHash = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+// SHA-256 (hex) of a statement or quote; checks store it to say what they were run on.
+export { factHash };
 
 const isDfe = (c) => c.source_type === 'dfe_subject_content';
 const states = (c) => c.role === 'states' && Boolean(c.quote);
