@@ -216,3 +216,71 @@ describe('selectNextItems', () => {
     expect(selectNextItems({ topics, candidates: stray, count: 5, rng: createRng(1) })).toEqual([]);
   });
 });
+
+describe('look-alike items (F42, owner bug report)', () => {
+  const q = (itemId: string, topicId: string, group: string): Candidate => ({
+    itemId,
+    topicId,
+    kind: 'question',
+    group,
+  });
+  const lmc = [1, 2, 3, 4].map((n) => q(`lmc${n}`, 'cs-lmc', 'lp-lmc'));
+
+  it('never serves two look-alikes back to back while another kind is left in the topic', () => {
+    const picked = selectNextItems({
+      topics: [{ topicId: 'cs-lmc', subjectId: 'cs', mastery: 30 }],
+      candidates: [...lmc, q('trace1', 'cs-lmc', 'lp-trace')],
+      count: 3,
+      rng: createRng(1),
+    });
+    expect(picked.map((c) => c.itemId)).toEqual(['lmc1', 'trace1', 'lmc2']);
+  });
+
+  it('takes at most one of a kind while other kinds can fill the lesson', () => {
+    const picked = selectNextItems({
+      topics: [
+        { topicId: 'cs-lmc', subjectId: 'cs', mastery: 10 },
+        { topicId: 'cs-bin', subjectId: 'cs', mastery: 90 },
+      ],
+      candidates: [...lmc, q('bin1', 'cs-bin', 'lp-bin'), q('hex1', 'cs-bin', 'lp-hex')],
+      count: 3,
+      rng: createRng(7),
+    });
+    const groups = picked.map((c) => c.group);
+    expect(groups.filter((g) => g === 'lp-lmc')).toHaveLength(1);
+    expect(picked).toHaveLength(3);
+  });
+
+  it('falls back to look-alikes when nothing else is left', () => {
+    const picked = selectNextItems({
+      topics: [{ topicId: 'cs-lmc', subjectId: 'cs', mastery: 30 }],
+      candidates: lmc,
+      count: 3,
+      rng: createRng(2),
+    });
+    expect(picked.map((c) => c.itemId)).toEqual(['lmc1', 'lmc2', 'lmc3']);
+  });
+
+  it('after one of each kind, still keeps repeats apart when another kind can go between', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const picked = selectNextItems({
+        topics: [
+          { topicId: 'a', subjectId: 'cs', mastery: 40 },
+          { topicId: 'b', subjectId: 'cs', mastery: 40 },
+          { topicId: 'c', subjectId: 'cs', mastery: 10 },
+        ],
+        candidates: [
+          ...[1, 2, 3, 4, 5].map((n) => q(`lmc${n}`, 'a', 'lp-lmc')),
+          ...[1, 2].map((n) => q(`trace${n}`, 'a', 'lp-trace')),
+          q('bin1', 'b', 'lp-bin'),
+          ...[1, 2, 3, 4].map((n) => q(`only${n}`, 'c', 'lp-only')),
+        ],
+        count: 6,
+        rng: createRng(seed),
+      });
+      const groups = picked.map((c) => c.group);
+      for (let i = 1; i < groups.length; i++)
+        expect(groups[i], `seed ${seed}`).not.toBe(groups[i - 1]);
+    }
+  });
+});

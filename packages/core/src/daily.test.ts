@@ -160,3 +160,29 @@ describe('daily 5-a-day', () => {
     expect(() => DailySetResponseSchema.parse({ day: 'today' })).toThrow();
   });
 });
+
+describe('look-alikes in the daily set (F42)', () => {
+  it('tops up a one-topic set without two look-alikes in a row while another kind is left', () => {
+    const lmc = [1, 2, 3, 4, 5].map((n) => ({
+      itemId: `lmc${n}`,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group: 'lp-lmc',
+    }));
+    const trace = [1, 2].map((n) => ({
+      itemId: `trace${n}`,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group: 'lp-trace',
+    }));
+    const picked = selectDailySet({
+      topics: [topic('cs', 'computing', 40, 1)],
+      candidates: [...lmc, ...trace],
+      now: NOW,
+      rng: createRng(3),
+    });
+    expect(picked).toHaveLength(5);
+    const groups = picked.map((c) => c.group);
+    for (let i = 1; i < groups.length - 1; i++) expect(groups[i]).not.toBe(groups[i - 1]);
+  });
+});

@@ -14,6 +14,7 @@
 import { z } from 'zod';
 import { LearnItemSchema } from './learning-schemas';
 import { MASTERY_HALF_LIFE_DAYS } from './mastery';
+import { spreadLookAlikes } from './look-alikes';
 import { selectNextItems, type Candidate, type TopicState } from './next-item';
 import type { Rng } from './rng';
 import { DAY_MS } from './spaced-repetition';
@@ -70,7 +71,16 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
     ...spare.filter((c) => c.kind === 'flashcard'),
     ...spare.filter((c) => c.kind === 'question'),
   ];
-  return [...picked, ...byKind.slice(0, count - picked.length)];
+  // F42: look-alikes spread out, carrying on from the kinds just picked.
+  const groupOf = (c: Candidate) => c.group ?? `item:${c.itemId}`;
+  const cards = byKind.filter((c) => c.kind === 'flashcard');
+  const rest = byKind.filter((c) => c.kind === 'question');
+  const recent = picked.map(groupOf);
+  const topUp = [
+    ...spreadLookAlikes(cards, groupOf, recent),
+    ...spreadLookAlikes(rest, groupOf, [...recent, ...cards.map(groupOf)]),
+  ];
+  return [...picked, ...topUp.slice(0, count - picked.length)];
 }
 
 /** A stable seed for one student's set on one day (FNV-1a hash), so a reload shows the same set. */
