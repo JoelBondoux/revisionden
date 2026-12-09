@@ -39,7 +39,7 @@ function claimScopeOf(claimScope = 'strict') {
 const STRICT_CLAIMS =
   'Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing.';
 const ANSWER_PATH_CLAIMS =
-  'Report unsupported_claim only for the question, the answer, the mark scheme and the worked steps: there, report every claim that no quoted source states, even one you think something else in the item backs, and say what backs it in backed_by. A fact in the hint or the explanation needs no quoted source, but check every fact in the hint and the explanation for truth: report any you believe false or doubtful as factual_error, and say why.';
+  'Report unsupported_claim only for the question, the answer, the mark scheme and the worked steps: there, report every claim that no quoted source states, even one you think something else in the item backs, and say what backs it in backed_by. A fact in the hint or the explanation needs no quoted source, but check every fact in the hint and the explanation for truth: report any you believe false or doubtful as factual_error, and say why. A wrong option is not a claim the item makes: do not report unsupported_claim for a wrong option, but report it as second_correct_option if it is also correct.';
 
 export const REVIEW_SCHEMA = {
   type: 'object',
@@ -486,7 +486,25 @@ export async function runAdversarialReview(
   // hint still counts.
   const acceptedUnquoted = (p) =>
     scope === 'answer-path' && needsSource(p) && strategyPart(p) && !backed(p);
-  const exempt = (p) => pureComputation(p) || bareStrategy(p) || backed(p) || acceptedUnquoted(p);
+  // Lead, 2026-12-09 (S4 pilot 3b, #745): a wrong option is not a claim the item makes, so in
+  // answer-path mode a sourcing flag on one is not counted. Only a part that names a numbered
+  // option other than the answer qualifies; a wrong option that is right (second_correct_option)
+  // or false (factual_error) still counts.
+  const wrongOption = (p) =>
+    scope === 'answer-path' &&
+    needsSource(p) &&
+    !backed(p) &&
+    Array.isArray(item.options) &&
+    typeof item.answer?.option === 'number' &&
+    (() => {
+      const m =
+        typeof p.part === 'string' && p.part.match(/^\s*(?:options?|distractor)\W*(\d+)\W*$/i);
+      if (!m) return false;
+      const n = Number(m[1]);
+      return n < item.options.length && n !== item.answer.option;
+    })();
+  const exempt = (p) =>
+    pureComputation(p) || bareStrategy(p) || backed(p) || acceptedUnquoted(p) || wrongOption(p);
   const problems = listed.filter((p) => !exempt(p));
   const label = (p) => (content(p) === 'fact' ? p.kind : content(p));
   const notCounted = listed.filter(exempt).map((p) => {
@@ -496,6 +514,8 @@ export async function runAdversarialReview(
       return `not counted: ${p.kind} (${p.part}) computation: ${p.description}`;
     if (bareStrategy(p)) return `not counted: strategy (${p.part}): ${p.description}`;
     if (acceptedUnquoted(p)) return `accepted without a quote (${p.part}): ${p.description}`;
+    if (wrongOption(p))
+      return `not counted: ${p.kind} on a wrong option (${p.part}): ${p.description}`;
     return `not counted: ${label(p)} (${p.part})${encodes(p)} backed by ${backs(p)} ("${p.backing_quote.replace(/\s+/g, ' ').trim()}"): ${p.description}`;
   });
   // A review with no counted problems passes whatever its stated confidence (lead ruling

@@ -1136,13 +1136,76 @@ test('in answer-path mode the answer path still needs a quote', async () => {
     'answer',
     'mark_scheme',
     'steps',
-    'option 1',
+    'option 0', // the correct option is part of the answer path; a wrong one is not (below)
     '',
     undefined,
   ]) {
     const r = await scoped([inHint(part)], 'answer-path');
     assert.equal(r.result, 'fail', String(part));
   }
+});
+
+// Lead, 2026-12-09 (S4 pilot 3b, #745): a wrong option is not a claim the item makes, so under
+// answer-path a "no source states it" flag on one is not counted. A wrong option that is in fact
+// right, or a false statement about one, still counts.
+const fourOptions = draftItem(
+  'fixture-mc-four',
+  [quoted({ quote: 'fixture quoted words', location: 'page 2', supports: ['question'] })],
+  {
+    type: 'multiple_choice',
+    prompt: 'Fixture question with four options?',
+    options: ['wrong a', 'wrong b', 'wrong c', 'right d'],
+    answer: { option: 3 },
+    explanation: 'Fixture explanation.',
+  },
+);
+
+test('in answer-path mode an unsupported_claim on a wrong option is not counted', async () => {
+  for (const part of ['option 0', 'Option 1', 'options[2]', 'distractor:1', 'distractor 2']) {
+    const r = await scoped([inHint(part)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'pass', part);
+    assert.match(r.check.notes, /not counted: unsupported_claim on a wrong option/, part);
+  }
+});
+
+test('in answer-path mode the correct option, or an option with no number, still needs a quote', async () => {
+  for (const part of ['option 3', 'options', 'option']) {
+    const r = await scoped([inHint(part)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'fail', part);
+  }
+});
+
+test('in answer-path mode a wrong option that is right or false still counts', async () => {
+  for (const kind of ['second_correct_option', 'factual_error', 'ambiguity', 'wording']) {
+    const r = await scoped([inHint('option 1', kind)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('in strict mode an unsupported_claim on a wrong option still counts', async () => {
+  assert.equal((await scoped([inHint('option 1')], 'strict', fourOptions)).result, 'fail');
+});
+
+test('the pilot 3b response on three wrong options passes under answer-path (#745, recorded shape)', async () => {
+  // Modelled on run 2 of gcse-maths-h-p5-0103: three unsupported_claim flags, one per wrong
+  // option, each saying no quoted source states it, backed by nothing.
+  const recorded = [0, 1, 2].map((n) =>
+    inHint(`option ${n}`, 'unsupported_claim', {
+      description: `The statement in option ${n} is not stated by any quoted source.`,
+      backed_by: 'nothing',
+      backed_ref: 0,
+    }),
+  );
+  const r = await scoped(recorded, 'answer-path', fourOptions);
+  assert.equal(r.result, 'pass');
+  assert.equal(r.problems.length, 0);
+});
+
+test('in answer-path mode the prompt says a wrong option is not a claim the item makes', () => {
+  const answerPath = reviewPrompt(fourOptions, { claimScope: 'answer-path' }).system;
+  assert.match(answerPath, /A wrong option is not a claim the item makes/);
+  assert.match(answerPath, /second_correct_option/);
+  assert.doesNotMatch(reviewPrompt(fourOptions).system, /A wrong option is not a claim/);
 });
 
 test('in answer-path mode a false, doubtful or wrong hint is still a fail', async () => {
