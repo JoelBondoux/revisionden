@@ -349,6 +349,19 @@ RELATIONS = (
         ask_b=("A force of {y} N acts at right angles to a surface. The pressure on the "
                "surface is {a} Pa. Calculate the area of the surface."),
     ),
+    Relation(
+        slug="energy-charge-pd", topic="gcse-physics-6-6-1",
+        result="gcse-physics-result-energy-transferred",
+        y=Quantity("energy transferred", "J", "joules (J)", "energy"),
+        a=Quantity("charge flow", "C", "coulombs (C)", "charge", 2, 50),
+        b=Quantity("potential difference", low=2, high=24, **_VOLTS),
+        ask_y=("A charge of {a} C flows through a lamp. The potential difference across the "
+               "lamp is {b} V. Calculate the energy transferred."),
+        ask_a=("A lamp transfers {y} J of energy. The potential difference across the lamp "
+               "is {b} V. Calculate the charge flow through the lamp."),
+        ask_b=("A lamp transfers {y} J of energy when a charge of {a} C flows through it. "
+               "Calculate the potential difference across the lamp."),
+    ),
 )
 
 TEMPLATES = [_template(rel, unknown) for rel in RELATIONS for unknown in ("y", "a", "b")]

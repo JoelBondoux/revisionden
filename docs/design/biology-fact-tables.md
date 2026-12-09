@@ -135,6 +135,7 @@ The lead's rulings (2026-12-08). Terms as read are in
 | ECDC (ecdc.europa.eu)                  | **Permitted**, text only (CC BY 4.0). Credit ECDC, link the licence, mark changes. Third-party content excluded. Infectious disease only.                                                                                                                     |
 | Serlo (de.serlo.org)                   | **Not a source on its own**: not an official body. Its content is not read.                                                                                                                                                                                   |
 | NDLA (ndla.no), ZPE (zpe.gov.pl)       | No ruling. One NDLA page read for its licence line only (text CC BY-SA 4.0, pictures non-commercial); ZPE not reached.                                                                                                                                        |
+| NHLBI, SEER training, USGS, NIDDK      | **Permitted**, text only (US federal sites; terms read 2026-12-08). Credit each as its terms ask; SEER under the National Cancer Institute's policy; third-party pictures excluded.                                                                           |
 | HSE, NICE                              | Not opened.                                                                                                                                                                                                                                                   |
 | AQA, Oak                               | Never.                                                                                                                                                                                                                                                        |
 
@@ -142,10 +143,11 @@ Rules that go with them:
 
 - **The quote must state the fact in its own words.** No chain of inference from a quote to a
   row; the same standard as a DfE quote.
-- **A row with no permitted source stays draft and is left out of generation.** There is no
-  "owner-attested" route: the owner's knowledge alone never makes content. Such rows stay listed
-  so a source can be added later. Rows 16 and 17 of the first batch (Petri dish taping, 25 °C)
-  are there now.
+- **A row with no permitted source takes the curriculum route** (decision 0015, owner,
+  2026-12-08; this replaces the lead's earlier ruling that such rows stay draft). The owner's
+  knowledge alone still never makes content: the row also cites the DfE statement it falls under
+  and must pass two model checks (`docs/VERIFICATION.md` section 3). Until all of that is
+  recorded the row stays draft and is left out of generation.
 - **The DfE bullet still says what is in the course.** A US or NHS source shows that a fact is
   true; it does not show that the fact belongs in GCSE Biology. Every row hangs on a DfE leaf for
   that.
@@ -187,10 +189,17 @@ rate a batch of 50 rows is **about $0.16**, or under $0.25 allowing for re-runs 
 S8 then builds, test first: the generator (plain code, no model), the clash check, the sign-off
 page, and the first verified rows.
 
+> **Change approved by the owner (2026-12-08):** a row with no stating source may cite the DfE
+> subject content for scope and rest on the owner's approval plus two model checks, labelled
+> "curriculum-cited, human-approved". The rule is in `docs/design/biology-curriculum-cited-rows.md`
+> and takes effect when the lead applies it to `docs/VERIFICATION.md`. It replaces "rows with no
+> permitted source stay draft" below.
+
 ## 8. Settled by the lead, and what is next
 
 Settled on 2026-12-08: which sources are permitted (section 6); NHS pages may be read and quoted;
-rows with no permitted source stay draft with no owner-attested route; no paid check on fact rows
+rows with no permitted source stay draft with no owner-attested route (replaced the same day by
+the owner's curriculum route, decision 0015); no paid check on fact rows
 yet, with the cost estimate above going to the owner.
 
 Next for S8, in order: find and quote the permitted source for each drafted row (DfE first, then
