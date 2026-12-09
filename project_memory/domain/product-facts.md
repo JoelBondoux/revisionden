@@ -216,6 +216,22 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
+  in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). No table exists yet. A
+  row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
+  `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
+  citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`
+  needs any citation that states it; `curriculum` needs the DfE line it falls under (role
+  `scope`, with quote and file hash) and is refused if a stating citation is attached; a
+  `partial` quote never counts as stating. A verified row needs a passing quote-check and
+  human-approval; on the curriculum route also passing model checks from two different
+  providers, neither the drafting provider. Approvals and model checks store the SHA-256 of the
+  statement they were run on (model checks also of the DfE quote), so a reworded or re-cited row
+  cannot be verified on stale checks. A `held` row cannot be verified and is never among the
+  rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
+  version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
+  most.
 - Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
 <file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
   rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
