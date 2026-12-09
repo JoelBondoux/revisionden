@@ -688,8 +688,13 @@ def test_a_cartesian_answer_must_be_defined_where_the_curve_is():
     assert "only part" in error("cartesian", **whole, answer="y = sqrt(x)^4")
     assert not ok("cartesian", **whole, answer="y = x^2*sqrt(x)/sqrt(x)")
     assert not ok("cartesian", **whole, answer="sqrt(y)^2 = x^2*ln(x)/ln(x)")
-    # Restricted exactly where the curve is anyway, or at a few single points only: fine.
+    # One point removed is not the curve either (the engine's rule everywhere: 2x^2/x is not 2x).
+    assert "only part" in error("cartesian", **whole, answer="y = x^3/x")
+    assert not ok("cartesian", x="3cos(t)", y="3sin(t)", answer="x^2 + y^2 = 9x/x")
+    # Restricted only where the curve is not anyway: fine.
     assert ok("cartesian", x="t^2", y="t^4", x_range=[[0, None]], answer="y = sqrt(x)^4")
     assert ok("cartesian", x="t + 1", y="1/t", answer="y = 1/(x - 1)")
+    assert ok("cartesian", x="t + 1", y="1/t", answer="y(x - 1) = 1")
     assert ok("cartesian", x="2t", y="t^2", answer="y = sqrt(x^4)/4")
-    assert ok("cartesian", x="t", y="t^2", answer="y = x^3/x")
+    assert ok("cartesian", x="1/t", y="t", answer="y = 1/x")
+    assert ok("cartesian", x="1/t", y="t", answer="x = 1/y")
