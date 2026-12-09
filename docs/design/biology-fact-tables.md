@@ -143,10 +143,11 @@ Rules that go with them:
 
 - **The quote must state the fact in its own words.** No chain of inference from a quote to a
   row; the same standard as a DfE quote.
-- **A row with no permitted source stays draft and is left out of generation.** There is no
-  "owner-attested" route: the owner's knowledge alone never makes content. Such rows stay listed
-  so a source can be added later. Rows 16 and 17 of the first batch (Petri dish taping, 25 °C)
-  are there now.
+- **A row with no permitted source takes the curriculum route** (decision 0015, owner,
+  2026-12-08; this replaces the lead's earlier ruling that such rows stay draft). The owner's
+  knowledge alone still never makes content: the row also cites the DfE statement it falls under
+  and must pass two model checks (`docs/VERIFICATION.md` section 3). Until all of that is
+  recorded the row stays draft and is left out of generation.
 - **The DfE bullet still says what is in the course.** A US or NHS source shows that a fact is
   true; it does not show that the fact belongs in GCSE Biology. Every row hangs on a DfE leaf for
   that.
@@ -197,7 +198,8 @@ page, and the first verified rows.
 ## 8. Settled by the lead, and what is next
 
 Settled on 2026-12-08: which sources are permitted (section 6); NHS pages may be read and quoted;
-rows with no permitted source stay draft with no owner-attested route; no paid check on fact rows
+rows with no permitted source stay draft with no owner-attested route (replaced the same day by
+the owner's curriculum route, decision 0015); no paid check on fact rows
 yet, with the cost estimate above going to the owner.
 
 Next for S8, in order: find and quote the permitted source for each drafted row (DfE first, then

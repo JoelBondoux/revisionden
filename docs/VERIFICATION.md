@@ -41,6 +41,9 @@ different places. Stored with the content (`content/`), never shown to students.
 
 Commercial revision sites, forums and AI output are never sources.
 
+A citation records whether its quote **states** the claim or only shows it is in **scope**; a
+scope citation is enough only for a fact-table row on the curriculum route (section 3).
+
 **Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
 and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
 by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
@@ -327,16 +330,16 @@ storage exists, so a citation still works if a board moves a document.
 
 ## 3. The pipeline every item passes before release
 
-| Step | Check              | Who or what                                                                                                       | Fails if                                                             |
-| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                      | Any claim lacks a citation                                           |
-| 2    | Quote check        | Code                                                                                                              | The quoted text is not found in the source at the stated location    |
-| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                      | Its answer differs                                                   |
-| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification        | Any problem found                                                    |
-| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement         | A fact neither cited nor proved and matched (then individual review) |
-| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks | Any mismatch                                                         |
-| 6    | Schema and links   | Content validator in CI                                                                                           | Missing fields, broken topic links, duplicate IDs                    |
-| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                             | Rejected, or any earlier step marked uncertain                       |
+| Step | Check              | Who or what                                                                                                                                                                           | Fails if                                                             |
+| ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                                                                                          | Any claim lacks a citation                                           |
+| 2    | Quote check        | Code                                                                                                                                                                                  | The quoted text is not found in the source at the stated location    |
+| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                                                                                          | Its answer differs                                                   |
+| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification                                                                            | Any problem found                                                    |
+| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement. A fact backed by a verified fact-table row of either route counts as cited | A fact neither cited nor proved and matched (then individual review) |
+| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks                                                                     | Any mismatch                                                         |
+| 6    | Schema and links   | Content validator in CI                                                                                                                                                               | Missing fields, broken topic links, duplicate IDs                    |
+| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                                                                                                 | Rejected, or any earlier step marked uncertain                       |
 
 **Extended answers and essays.** There is no single correct answer to check blind, so step 3
 becomes **blind marking**: the writer also produces three exemplar answers from the mark scheme
@@ -364,8 +367,23 @@ correction resets the count. A note may start from an Oak lesson published after
 is never a citation source: every claim still needs an official citation. Oak content from before
 that date and anything Oak marks as third-party are never used.
 
-**Fact tables** (decision 0010). Items generated by code from fact-table rows that were each
-approved individually may be batch-sampled; every item still passes steps 1 to 6.
+**Fact tables** (decision 0010; curriculum route, decision 0015). Items generated by code from
+fact-table rows that were each approved individually may be batch-sampled; every item still
+passes steps 1 to 6. A fact-table row is verified by one of two routes, and its `source_route`
+says which. **Official source states it** (`dfe`, `official`): a permitted official source
+states the fact in its own words and the quote is attached. **Curriculum-cited, human-approved**
+(`curriculum`): used only where no permitted source states the fact. The row cites the DfE GCSE
+subject content statement it falls under (document, SHA-256, location, quote), marked as showing
+scope; it carries a human-approval check from the owner; and two models from two different
+providers, neither the provider that drafted the row, each judge the statement `correct` at GCSE
+level and within the quoted DfE statement, without being told of the owner's approval. Any other
+answer from either model returns the row to the owner, and a reworded row is checked again from
+the start. A quote that only partly states the fact (citation role `partial`) never counts as
+stating it; such a row takes the curriculum route with the partial quote kept. A source that
+states the fact, when one exists, takes precedence and is attached. The curriculum route is for
+fact-table rows only (GCSE Biology at first); it is never used for calculable facts, standard
+results or hand-written questions. When the DfE replaces a cited document, every row citing the
+old file is flagged for re-review and stays in use until it has been re-reviewed.
 
 ## 4. Diagrams and images
 
@@ -549,6 +567,22 @@ Nothing else is loosened: named rules still need a backing, the two-run rule is 
 call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**Claim scope (owner approved 2026-12-08, via the lead; off by default).** `--claim-scope
+answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
+the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
+the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for
+truth and to report any false or doubtful one as `factual_error`, which counts. The hint
+instructions in this mode never ask for a quote, and in every scope the prompt says a statement
+the reviewer believes false is always a `factual_error`, never an `unsupported_claim`, so a false
+hint cannot slip through as merely unsourced (lead's stand-in review of #649). Only the sourcing
+kinds are let through there (`unsupported_claim`, and a `computation` that names a rule); a
+factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
+reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
+without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
+answer-path". Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
+under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
 
 **The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
 calls and passes only if both runs pass. If they disagree, the check fails with the notes

@@ -123,6 +123,25 @@ Tags: #product #rules #limits #defaults
   allow downloading only for personal non-commercial or school use. No text and data mining
   wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
   yet. `docs/research/aqa-terms-2026-12.md`.
+- A-Level Physics sourcing (S9, 2026-12-09; groundwork, nothing shipped): the primary quoted
+  source is the DfE "GCE AS and A level subject content for biology, chemistry, physics and
+  psychology" (April 2014; physics is Appendix 3, practical skills Appendix 5, maths skills
+  Appendix 6c). The file names the Open Government Licence v2.0 and its GOV.UK page v3.0. It
+  covers about 60 per cent of a specification, names no optional topics, has no equation list
+  and no constants list; AS content is normal type and A-Level-only content bold. BIPM (SI
+  Brochure and "SI defining constants" page, Creative Commons Attribution 4.0) is cited for
+  units, prefixes and the seven defining constants. No AQA, Pearson or OCR document is read.
+  Open questions (licence version, board options, constants BIPM does not state) and the
+  wording: `docs/research/alevel-physics-sources-terms-2026-12.md`.
+- A-Level Physics topic map (S9, 2026-12-09, draft): `content/subjects/alevel-physics.json` (AQA
+  7408, a label; no tiers) and `content/topic-trees/alevel-physics-aqa.json`: 11 topics, 135
+  leaves, one per DfE bullet (68 physics content from Appendix 3, 32 practical skills from
+  Appendix 5a, 5b and 5c, 35 maths skills from Appendix 6c). This is the DfE common core only;
+  the board's additions, optional topics and required practicals are not in it (open question).
+  `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
+  A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
+  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
@@ -138,6 +157,17 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see the entry below).
 - Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
   2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
   - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
@@ -176,8 +206,14 @@ Tags: #product #rules #limits #defaults
   its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
   check per provider on the row; anything other than "correct" and "in scope" from either sends
   the row back to the owner. Spend is counted from the tokens each provider reports, against
-  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
-  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
+  prices given in a file. The US$5 cap (the owner's cap for biology; `--budget` can only lower
+  it) is a hard stop: every call carries an output limit (6,000 tokens, answer plus hidden
+  reasoning); a row starts only if the worst case of both its calls (the whole output limit, and
+  one input token per byte sent plus a margin) fits in what is left; each call is written to the
+  ledger as a charge before it is sent ("held" at its worst case) and again when it returns
+  ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
+  without usage figures); a provider that reports more output than the limit stops the run.
+  No paid run has been made.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
@@ -192,8 +228,8 @@ Tags: #product #rules #limits #defaults
   the DfE subject content for scope, with the owner's recorded approval and two model checks
   (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
   human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
-  biology fact-table rows only; model-check spend capped at US$5 for biology. Takes effect when
-  the lead applies it to `docs/VERIFICATION.md` (decision record 0015 to come). Rule:
+  biology fact-table rows only; model-check spend capped at US$5 for biology. In force:
+  `docs/VERIFICATION.md` sections 2 and 3 and `decisions/0015-curriculum-cited-fact-rows.md`. Rule:
   `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
@@ -1188,7 +1224,9 @@ Tags: #product #rules #limits #defaults
   possible in the hint or explanation. A backing resolves only when the reviewer's
   `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
-  limit: the words are proved present, not proved to mean the claim. A review
+  limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
+  (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
