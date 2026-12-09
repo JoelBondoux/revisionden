@@ -22,11 +22,16 @@ is Euler's number.
   is the tangent's equation, with ``layout`` and ``find`` as for ``line``.
 - ``intersection``: ``equations`` (two, polynomial in x and y), ``find`` (``x`` or ``y``) and
   ``solutions``: exactly the real values of that coordinate where the two curves meet. Curves
-  that meet endlessly often are an error.
+  that meet endlessly often are an error. An equation must be a polynomial as written: one with
+  a letter in a denominator, root or function (y = x^2/x) is an error, as it is for a line or
+  circle given by its equation.
 - ``cartesian``: ``x`` and ``y`` in a ``parameter`` (default t), ``answer`` (an equation in x and
   y). The engine eliminates the parameter (polynomials and fractions of them, and sin, cos and
   tan of the parameter) and the answer must be that curve: a zero multiple, an extra factor or a
-  different curve fails. Optional ``parameter_range`` ([lower, upper]).
+  different curve fails. Optional ``parameter_range`` ([lower, upper]). When either coordinate
+  has trigonometry both are written in tan(t/2), so a bare parameter beside it (x = t,
+  y = sin(t)) is an error. The answer as written must be defined wherever the curve is, bar a
+  few single points: y = sqrt(x)^4 for the whole of y = x^2 fails.
 
   A parametrisation may trace only part of its curve (x = t^2, y = t^4 gives y = x^2 only for
   x >= 0). The check decides this, and where only part is traced it is an error unless the check
@@ -50,7 +55,7 @@ from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
 from app.equation import equation
-from app.equivalence import is_zero
+from app.equivalence import is_zero, restricted_parts
 
 X, Y = letter("x"), letter("y")      # the reader's own real variables
 Line = tuple[Expr, Expr, Expr]      # (a, b, c): ax + by + c = 0
@@ -92,6 +97,12 @@ def _sides(text: str, name: str) -> tuple[str, str]:
 def _polynomial(text: str, name: str) -> Poly:
     """An equation in x and y as the polynomial left - right, or an error when it is not one."""
     left, right = _sides(text, name)
+    # Read as written first: x^2/x reads as x, which is defined at 0, but the written curve is
+    # not there. A denominator, root or function of a letter makes it not a polynomial equation.
+    for side in (left, right):
+        if any(part.free_symbols for part in restricted_parts(read(side, evaluate=False))):
+            raise ValueError(f"{name} is not a polynomial equation in x and y as written: "
+                             f"{side.strip()} is not defined everywhere")
     difference = expand(read(left) - read(right))
     if not difference.free_symbols <= {X, Y}:
         raise ValueError(f"{name} must be an equation in x and y only")
@@ -382,9 +393,13 @@ def _parameter(check: dict) -> Symbol:
     return letter(name)
 
 
-def _rational(expr: Expr, t: Symbol, u: Symbol) -> Expr:
-    """The expression as a fraction of polynomials in u: u is t, or tan(t/2) when it has trig."""
-    if expr.has(sin, cos, tan):
+def _rational(expr: Expr, t: Symbol, u: Symbol, trig: bool) -> Expr:
+    """The expression as a fraction of polynomials in u: u is t, or tan(t/2) when ``trig``.
+
+    ``trig`` is decided once for both coordinates (either has sin, cos or tan), so u means the
+    same thing in each. A coordinate that then still holds the bare parameter (x = t beside
+    y = sin(t)) cannot be written in tan(t/2), and is refused."""
+    if trig:
         expr = expand_trig(expr.replace(tan, lambda angle: sin(angle) / cos(angle)))
         expr = expr.subs({cos(t): (1 - u**2) / (1 + u**2), sin(t): 2 * u / (1 + u**2)})
         if expr.has(sin, cos) or t in expr.free_symbols:
@@ -481,6 +496,32 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     return axis, image
 
 
+def _lost_by_answer(check: dict, sides: tuple[str, str], t: Symbol) -> str | None:
+    """The reason the answer AS WRITTEN leaves out part of the curve, or None when it does not.
+
+    y = sqrt(x)^4 simplifies to y = x^2 but is only there for x >= 0. Where the written answer
+    is not defined (for x, then for y) is compared with the values the parametrisation reaches;
+    a few single points (a hole) do not count. Anything that cannot be decided is an error."""
+    domain = _parameter_domain(check)
+    for text in (check["x"], check["y"]):
+        domain = written_domain(text, t, domain)
+    for symbol, name in ((X, "x"), (Y, "y")):
+        allowed = S.Reals
+        for side in sides:
+            allowed = written_domain(side, symbol, allowed)
+        gap = S.Reals - allowed
+        if gap.is_empty or gap.is_FiniteSet:
+            continue
+        reach = function_range(read(check[name]), t, domain)
+        if not _plain(reach) or not _plain(gap):
+            raise ValueError(f"could not tell whether the answer covers every value {name} takes")
+        missed = reach.intersect(gap)
+        if not (missed.is_empty or missed.is_FiniteSet):
+            return (f"{check['answer']} is only part of the curve: as written it is not defined "
+                    f"for {name} in {missed}")
+    return None
+
+
 MAX_PARAMETRIC_DEGREE = 8
 
 
@@ -490,7 +531,8 @@ def cartesian(check: dict) -> str | None:
     px, py = read(check["x"]), read(check["y"])
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
-    rx, ry = _rational(px, t, u), _rational(py, t, u)
+    trig = px.has(sin, cos, tan) or py.has(sin, cos, tan)
+    rx, ry = _rational(px, t, u, trig), _rational(py, t, u, trig)
     # What bounds the work: eliminating the parameter grows with these degrees.
     if max(_size(rx, u), _size(ry, u)) > MAX_PARAMETRIC_DEGREE:
         raise ValueError(f"the curve is too large to eliminate the parameter from: degree above "
@@ -506,6 +548,9 @@ def cartesian(check: dict) -> str | None:
 
     left, right = _sides(check["answer"], "answer")
     wrong = f"{check['answer']} is not the curve"
+    lost = _lost_by_answer(check, (left, right), t)
+    if lost is not None:
+        return lost
     top = fraction(cancel(together(read(left) - read(right))))[0]
     if top == 0 or not top.free_symbols <= {X, Y} or not top.is_polynomial(X, Y):
         return wrong
