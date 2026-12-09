@@ -41,6 +41,9 @@ different places. Stored with the content (`content/`), never shown to students.
 
 Commercial revision sites, forums and AI output are never sources.
 
+A citation records whether its quote **states** the claim or only shows it is in **scope**; a
+scope citation is enough only for a fact-table row on the curriculum route (section 3).
+
 **Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
 and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
 by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
@@ -101,7 +104,7 @@ item's review passes, the tool stores the SHA-256 of each relied-on statement in
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled. Twelve shared basics were added after the two-run review pilot (lead ruling 2026-12-08), so that items stop failing on facts no quoted source states: the trigonometric ratios (quote route, DfE G20; two-run quote check passed); two index laws, multiplying a single term over a bracket and multiplying two binomials (engine identities, proved); and seven definitions for individual owner sign-off (gf(x) notation, column-vector directions, triangle side labels, bearings, a full turn of 360° and pie charts, regular polygons and their symmetry, the cube). 127 GCSE Higher items now name them in `relies_on` (generated template items cannot yet: the generator in `services/maths` does not emit `relies_on`). All twelve stay draft until the owner signs them off.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled. Twelve shared basics were added after the two-run review pilot (lead ruling 2026-12-08), so that items stop failing on facts no quoted source states: the trigonometric ratios (quote route, DfE G20; two-run quote check passed); two index laws, multiplying a single term over a bracket and multiplying two binomials (engine identities, proved); and seven definitions for individual owner sign-off (gf(x) notation, column-vector directions, triangle side labels, bearings, a full turn of 360° and pie charts, regular polygons and their symmetry, the cube). 127 GCSE Higher items now name them in `relies_on` (generated template items cannot yet: the generator in `services/maths` does not emit `relies_on`). All twelve stay draft until the owner signs them off. Two more engine-route basics were added after the third pilot (lead's go-ahead 2026-12-09), for the facts named in g3-0105 and g3-0112 that the DfE G3 text does not state word for word: co-interior angles on parallel lines add up to 180° (cited to "understand and use alternate and corresponding angles on parallel lines"; the identity `a + (180 - a) = 180` is proved by the engine) and the exterior angles of a convex polygon add up to 360° (cited to the G3 polygon angle-sum line; `n*180 - (n - 2)*180 = 360` is proved). A third followed for g6-0107 (pilot 3b): an exterior angle of a triangle equals the sum of the two interior angles opposite it (cited to the same G3 line; `180 - (180 - a - b) = a + b` is proved). All three passed the quote check (page 9) and the engine. All three stay draft until the owner signs them off.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
@@ -409,16 +412,16 @@ storage exists, so a citation still works if a board moves a document.
 
 ## 3. The pipeline every item passes before release
 
-| Step | Check              | Who or what                                                                                                       | Fails if                                                             |
-| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                      | Any claim lacks a citation                                           |
-| 2    | Quote check        | Code                                                                                                              | The quoted text is not found in the source at the stated location    |
-| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                      | Its answer differs                                                   |
-| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification        | Any problem found                                                    |
-| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement         | A fact neither cited nor proved and matched (then individual review) |
-| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks | Any mismatch                                                         |
-| 6    | Schema and links   | Content validator in CI                                                                                           | Missing fields, broken topic links, duplicate IDs                    |
-| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                             | Rejected, or any earlier step marked uncertain                       |
+| Step | Check              | Who or what                                                                                                                                                                           | Fails if                                                             |
+| ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                                                                                          | Any claim lacks a citation                                           |
+| 2    | Quote check        | Code                                                                                                                                                                                  | The quoted text is not found in the source at the stated location    |
+| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                                                                                          | Its answer differs                                                   |
+| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification                                                                            | Any problem found                                                    |
+| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement. A fact backed by a verified fact-table row of either route counts as cited | A fact neither cited nor proved and matched (then individual review) |
+| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks                                                                     | Any mismatch                                                         |
+| 6    | Schema and links   | Content validator in CI                                                                                                                                                               | Missing fields, broken topic links, duplicate IDs                    |
+| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                                                                                                 | Rejected, or any earlier step marked uncertain                       |
 
 **Extended answers and essays.** There is no single correct answer to check blind, so step 3
 becomes **blind marking**: the writer also produces three exemplar answers from the mark scheme
@@ -446,8 +449,33 @@ correction resets the count. A note may start from an Oak lesson published after
 is never a citation source: every claim still needs an official citation. Oak content from before
 that date and anything Oak marks as third-party are never used.
 
-**Fact tables** (decision 0010). Items generated by code from fact-table rows that were each
-approved individually may be batch-sampled; every item still passes steps 1 to 6.
+**Fact tables** (decision 0010; curriculum route, decision 0015). Items generated by code from
+fact-table rows that were each approved individually may be batch-sampled; every item still
+passes steps 1 to 6. A fact-table row is verified by one of two routes, and its `source_route`
+says which. **Official source states it** (`dfe`, `official`): a permitted official source
+states the fact in its own words and the quote is attached. **Curriculum-cited, human-approved**
+(`curriculum`): used only where no permitted source states the fact. The row cites the DfE GCSE
+subject content statement it falls under (document, SHA-256, location, quote), marked as showing
+scope; it carries a human-approval check from the owner; and two models from two different
+providers, neither the provider that drafted the row, each judge the statement `correct` at GCSE
+level and within the quoted DfE statement, without being told of the owner's approval. Any other
+answer from either model returns the row to the owner, and a reworded row is checked again from
+the start. A quote that only partly states the fact (citation role `partial`) never counts as
+stating it; such a row takes the curriculum route with the partial quote kept. A source that
+states the fact, when one exists, takes precedence and is attached. The curriculum route is for
+fact-table rows only (GCSE Biology at first); it is never used for calculable facts, standard
+results or hand-written questions. When the DfE replaces a cited document, every row citing the
+old file is flagged for re-review and stays in use until it has been re-reviewed.
+
+The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
+Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
+stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
+quote only has to be on the page. A near match fails. The record stores one hash over the row's
+quotes, addresses, locations and recorded file hashes, and a verified row's quote check must
+match the current ones.
+Besides the item checker's hosts the tool may read only the hosts the lead has cleared for fact
+rows (`FACT_TABLE_HOSTS` in `scripts/verify/fact-quote-check.mjs`); the item quote checker never
+reads those.
 
 ## 4. Diagrams and images
 
@@ -508,15 +536,30 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                                                                               |
-| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
+| Command                                                | Step | What it does                                                                                                                                                                                           |
+| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                                                                      |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money, so a run with `--review` is capped (below) |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                                                                        |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                                                                   |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                                                              |
 
 `--write` only changes draft content: verified versions are immutable.
+
+**The spending cap on the review** (S4, lead ruling 2026-12-09, the same pieces as the fact-row
+cap in #710). A run with `--review` needs four arguments: `--budget <usd>` (the approved cap),
+`--max-output-tokens <n>`, `--prices <file>` (US dollars per million input and output tokens for
+each `provider:model`, as `{"openai:<model>": {"input_per_million": 2.5, "output_per_million": 15}}`)
+and `--ledger <file>`. Every call in the run (blind answer and fact-check too) carries the output
+limit (`max_completion_tokens` for OpenAI, `maxOutputTokens` for Gemini; hidden reasoning bills as
+output) and is held at its worst case (the whole output limit plus one input token per byte sent
+and a margin) before it is sent. An item starts only if the worst case of all its review calls
+fits in what is left of the budget, counting the spend the ledger already records; a call that
+would not fit is never sent. Each charge goes to the ledger as `held`, then `settled` at the usage
+the provider reported, or `unresolved` (counted at its worst case) if it reported none; an
+unresolved charge, a refused call or a ledger write that fails ends the run. Calls and ledger writes run one at a time; the ledger is written to a temporary file and renamed over the old one, and the budget check counts the charges held in memory, so a failed write can never lower the spend it counts; no call is sent until its held charge is written. When the budget stops a run, the items not
+started are listed. All input is priced at the full input rate, so cached input is over-counted,
+never under. A blind-answer or fact-check run without `--review` is not capped yet.
 
 **Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
 symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
@@ -618,13 +661,35 @@ fact, and a strategy with no `fact` field counts as encoding one, so the model c
 Lead review of #629: a bare computation names no rule and no fact, and a bare strategy names
 neither; a strategy is only possible in the hint or the explanation (in the question, answer or
 anywhere else it counts as a fact). Blank means a string of whitespace at most: a missing, null or
-non-string `rule` or `fact` is not blank. **Known limit** (already on dev, follow-up proposed):
-"the backing resolves" checks only that the pointer exists (a declared fact at that number, a
-passing engine record), not that it states the fact the claim or strategy needs.
+non-string `rule` or `fact` is not blank. **The backing must state the claim** (lead, 2026-12-08, closing the earlier limit that only the
+pointer was checked): every problem copies into `backing_quote`, word for word, the words of its
+backing that state the claim, and the pointer resolves only if at least three of those words, as a
+run, are really in that declared fact, definition, passing engine record or quoted source
+(compared with the quote checker's normaliser, `normaliseText`: spacing, curly quotes, dashes and minus signs evened out; case and words exact; the quote must start and end on whole words and whole numbers, so "angle is isosceles" is not found in "triangle is isosceles" and "3 means" is not found in "-3 means" or "1.3 means"). A strategy's fact is backed only by a
+verified standard result the item relies on: not the item's own declared fact, a definition, the
+engine record or a quoted source. The notes record the quote ("backed by declared_fact 2 (…)
+("…")") for audit. Remaining limit: the code proves the words are in the backing, not that they
+mean the same as the claim; the two runs and the person who approves the item cover that.
 Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
 call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**Claim scope (owner approved 2026-12-08, via the lead; off by default).** `--claim-scope
+answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
+the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
+the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for
+truth and to report any false or doubtful one as `factual_error`, which counts. The hint
+instructions in this mode never ask for a quote, and in every scope the prompt says a statement
+the reviewer believes false is always a `factual_error`, never an `unsupported_claim`, so a false
+hint cannot slip through as merely unsourced (lead's stand-in review of #649). Only the sourcing
+kinds are let through there (`unsupported_claim`, and a `computation` that names a rule); a
+factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
+reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
+without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
+answer-path". Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
+under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
 
 **The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
 calls and passes only if both runs pass. If they disagree, the check fails with the notes
@@ -650,6 +715,21 @@ rule before anyone marks it verified.
 **Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
 
 **Second two-run pilot, same 40 items (S4, 2026-12-08, after the twelve shared basics, their sign-off and S5's strategy and computation fix #629):** 16 pass, 15 fail in both runs, 9 unstable (first pilot: 17, 16, 7). 80 calls, 153,310 input and 7,744 output tokens, about $0.50. The reviewer now cites the shared results, but flags the next claim along: a rectangle's or kite's symmetry, a cube's view from above, due east as 90° from north, the equal sides of a right-angled isosceles triangle, "a pie chart is a full circle" against the declared "angles add up to 360°". Verdicts also moved for reasons unrelated to the change: 8 of 40 items switched between pass and fail (4 each way), for claims one run listed and the other did not ("milli means one thousandth"). Adding standard results one claim at a time does not shorten the owner's queue on this evidence.
+
+**Third two-run pilot, answer-path scope (S4, 2026-12-09, owner's approval, run under the spending cap).** The same 40 items (seed 532), in id order, reviewed twice each by `openai:gpt-5.4-2026-03-05` with `--claim-scope answer-path`, `--budget 0.50` and `--max-output-tokens 4000` on dev `b8730a1d`. The cap stopped the run after 28 items. With the output limit, each item's worst case (two calls of about 2,400 input tokens plus 4,000 output tokens each) is about $0.17, and after 28 items that no longer fitted in what was left of $0.50, so g6-0107 and the 11 items after it were not started. Real spend was $0.334 on the ledger (56 calls, 119,384 input and 2,361 output tokens, no reasoning tokens, all input at the full rate). At the $0.25 cached rate it would be about $0.23, because 46,592 input tokens were cached. That is about $0.012 an item on the ledger. On those 28 items: 25 pass, 2 fail, 1 unstable (pilot 1: 9, 14 and 5; pilot 2: 9, 11 and 8). Sixteen items that did not pass in pilot 2 now pass, and none that passed now fails. What is left:
+
+- g1-0104 failed in both runs on `factual_error`, and this is a false alarm. The reviewer said a non-square rhombus does not have 2 lines of symmetry, but it does (its diagonals); its own notes contradict themselves. Run 2 also raised `ambiguity` and `second_correct_option`: a square is a rhombus under the inclusive definition. That point is for the owner to judge.
+- g3-0105 failed in both runs on `unsupported_claim`. The question names co-interior angles, the DfE quote names only alternate and corresponding angles, and the declared fact was not counted as backing. The question is on the answer path, so this follows the rule; a shared basic for co-interior angles would answer it.
+- g3-0112 was unstable. One run raised the same kind of gap for the exterior-angle sum named in the question.
+
+As the lead's brief asked, no item file was changed: the per-run results and the run log are in PR #745, and nothing was re-run.
+
+**Pilot 3b: the rest of the pilot-3 items (run by the lead in the lead session on the owner's direct approval, 2026-12-09).** S4's command, the 12 items not started, `--budget 0.20` on a new ledger, `--max-output-tokens 1000`, no `--write`, fresh dev `ab00ba3a`. The cap stopped this run too, after 10 of the 12: s4-0112 and s6-0102 were not started and stay unrun. S4's estimate that all 12 would fit was wrong again, because the worst case counts one input token for every byte sent, about four times the real token count. With a 1,000-token limit an item's worst case is about $0.085. Spend was $0.124 on the second ledger (20 charges). Results: 8 pass, 1 fail (p5-0103), 1 unstable (g6-0107). The flags:
+
+- g6-0107, run 2: `unsupported_claim` on the exterior-angle-of-a-triangle theorem named in the question. This is real under the rule and the same kind of gap as g3-0112. Run 1 accepted it through declared fact 3.
+- p5-0103, both runs: false alarms. Run 1 flagged the correct option ("more rolls are needed") as unsupported, but the cited DfE P5 line (unbiased samples tend towards the theoretical distribution as the sample grows) supports it, as run 2 found. Run 2 flagged the three wrong options as unsupported claims, but a distractor is not a claim the item makes.
+
+**All 38 items run (pilot 3 and 3b): 33 pass, 3 fail, 2 unstable** (pilot 1 on the same 38: 15, 16, 7; pilot 2: 14, 15, 9). Twenty items that did not pass in pilot 2 now pass. One that passed (g6-0107) is now unstable. Total spend was $0.458 on the two ledgers.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked

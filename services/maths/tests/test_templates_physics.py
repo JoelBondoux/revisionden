@@ -45,7 +45,8 @@ def test_the_relations_built_so_far():
     assert [r.slug for r in RELATIONS] == [
         "newton2", "momentum", "speed", "wave",
         "work", "charge", "pd", "electrical-power", "energy-power-time",
-        "power", "acceleration", "density", "pressure"]
+        "power", "acceleration", "density", "pressure",
+        "energy-charge-pd"]
 
 
 QUOTIENTS = {"power", "acceleration", "density", "pressure"}

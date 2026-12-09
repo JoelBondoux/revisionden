@@ -265,8 +265,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 13 relations, 39
-  templates, 195 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 14 relations, 42
+  templates, 210 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -285,7 +285,9 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   | density = mass ÷ volume | `gcse-physics-8-4-1` | both |
   | pressure = force ÷ area | `gcse-physics-2-3-1` | both; separate-only |
 
-  Batches 1 to 3, all 2026-12-08: four, five and four relations.
+  | energy transferred = charge flow × potential difference | `gcse-physics-6-6-1` | both |
+
+  Batches 1 to 4, all 2026-12-08: four, five, four and one relations.
 
 - **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
   is marked `quotient`: the numbers are still a, b and their product y, but the explanation
