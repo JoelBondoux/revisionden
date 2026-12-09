@@ -9,7 +9,9 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   that (an extra or missing term fails). For any other rational n only the first ``terms`` can be
   asked for. ``find``: ``coefficient`` (of x to the ``power``); ``valid_below`` (the k in
   |x| < k, for a power that is not a positive whole number); ``approximation`` (the first
-  ``terms`` at x = ``at``, an error when the expansion is not valid there).
+  ``terms`` at x = ``at``, an error when the expansion is not valid there). The expression must
+  have that form as written ((1 + 2x^2/x)^3 is an error), and the answer as written must be
+  defined wherever the expansion is used (8x^4/x is not 8x^3).
 - ``choose``: ``n`` and ``r`` (whole, 0 <= r <= n): nCr. Without ``r``: n!.
 - ``sequence``: ``nth_term`` (a formula in n), or ``first`` and ``next`` (x_(n+1) in terms of x).
   ``find``: ``term`` (the ``n``-th) or ``period`` (the least number of terms after which it
@@ -27,7 +29,8 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   ``last`` or ``total``; it must come to a positive whole number) or ``least_n`` (with exactly one
   of ``term_above``, ``term_below``, ``sum_above``, ``sum_below``: found by stepping through).
 - ``geometric``: ``first`` and ``ratio``, or ``terms`` (two, with ``ratio_sign`` ``positive`` or
-  ``negative`` when both are possible). ``find``: ``term``, ``sum``, ``first``, ``ratio``,
+  ``negative`` when both are possible). A formula answer in n (``nth_term``, ``sum_formula``)
+  must, as written, be defined at every term. ``find``: ``term``, ``sum``, ``first``, ``ratio``,
   ``nth_term``, ``least_n`` as above, and ``sum_to_infinity``, which is an error unless the ratio
   is between -1 and 1.
 """
@@ -38,8 +41,10 @@ from sympy import (
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, read, real_here, same, value_at, written_domain, written_here
-from app.equivalence import is_zero
+from app.calculus import (
+    defined_wherever, letter, read, real_here, same, value_at, written_domain, written_here,
+)
+from app.equivalence import is_zero, restricted_parts
 
 X, N = letter("x"), letter("n")      # the reader's own real variables
 MAX_TERMS = 20          # of an expansion
@@ -111,6 +116,14 @@ def _compare(check: dict, value: Expr, what: str) -> str | None:
     return f"{check['answer']} is not {what}"
 
 
+def _defined_at_every_term(check: dict) -> str | None:
+    """A formula in n, as written, must be defined at every term: n = 1, 2, 3, ... It is asked
+    for every n from 1 up, so (4n - 1)(n - 2)/(n - 2) fails and 4n^2/n - 1 passes."""
+    if defined_wherever(check["answer"], N, lambda window: Interval(1, oo).intersect(window)):
+        return None
+    return f"{check['answer']} is not defined at every term"
+
+
 # --- binomial expansion -----------------------------------------------------------------------
 
 def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
@@ -118,6 +131,15 @@ def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     expression = read(check["expression"])
     if not isinstance(expression, Pow) or not expression.free_symbols <= {X}:
         raise ValueError("expression must have the form (a + bx)^n, in x only")
+    # The form as written, too: (1 + 2x^2/x)^3 reads as (1 + 2x)^3 but is not defined at 0, and
+    # (1 + 2x)^4/(1 + 2x) is not a power of a bracket at all.
+    written = read(check["expression"], evaluate=False)
+    if written.is_Mul:      # 1/(1 + x) is written as 1 times a power
+        rest = [factor for factor in written.args if factor != 1]
+        written = rest[0] if len(rest) == 1 else written
+    if not written.is_Pow or any(
+            part.free_symbols for part in restricted_parts(written.base)):
+        raise ValueError("expression must have the form (a + bx)^n as written")
     base, n = expression.args
     if n.is_rational is not True or n == 0:
         raise ValueError("the power must be a rational number that is not zero")
@@ -174,9 +196,14 @@ def binomial(check: dict) -> str | None:
     else:
         raise ValueError("this expansion never ends: say how many terms are wanted")
     answer = read(check["answer"])
-    if answer.free_symbols <= {X} and expand(answer - wanted) == 0:
-        return None
-    return f"{check['answer']} is not the expansion of {check['expression']}"
+    if not (answer.free_symbols <= {X} and expand(answer - wanted) == 0):
+        return f"{check['answer']} is not the expansion of {check['expression']}"
+    # The answer as written is defined wherever the expansion is used: everywhere for a positive
+    # whole power, otherwise where it is valid, |x| < |a/b|. 8x^4/x is not 8x^3.
+    valid = S.Reals if whole else Interval.open(-Abs(a / b), Abs(a / b))
+    if not defined_wherever(check["answer"], X, lambda window: valid.intersect(window)):
+        return f"{check['answer']} is not defined everywhere the expansion is"
+    return None
 
 
 # --- nCr and n! -------------------------------------------------------------------------------
@@ -444,7 +471,7 @@ def arithmetic(check: dict) -> str | None:
         formula = a + (N - 1) * d if check["find"] == "nth_term" else N * (2 * a + (N - 1) * d) / 2
         answer = read(check["answer"])
         if answer.free_symbols <= {N} and same(formula, answer):
-            return None
+            return _defined_at_every_term(check)
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')}"
     return _compare(check, arithmetic_value(check), f"the {check['find'].replace('_', ' ')}")
 
@@ -507,7 +534,7 @@ def geometric(check: dict) -> str | None:
         position = Symbol("n", integer=True, positive=True)
         answer = read(check["answer"])
         if answer.free_symbols <= {N} and is_zero((a * r ** (N - 1) - answer).subs(N, position)):
-            return None
+            return _defined_at_every_term(check)
         return f"{check['answer']} is not the nth term"
     return _compare(check, geometric_value(check), f"the {check['find'].replace('_', ' ')}")
 
