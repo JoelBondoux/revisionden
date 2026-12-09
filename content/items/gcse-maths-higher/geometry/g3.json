@@ -397,6 +397,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0105",
+    "relies_on": ["gcse-maths-result-co-interior-angles"],
     "topic": "gcse-maths-h-g3",
     "type": "numeric",
     "difficulty": 1,
@@ -1084,7 +1085,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0112",
-    "relies_on": ["gcse-maths-result-full-turn"],
+    "relies_on": ["gcse-maths-result-full-turn", "gcse-maths-result-exterior-angle-sum"],
     "topic": "gcse-maths-h-g3",
     "type": "flashcard",
     "difficulty": 1,

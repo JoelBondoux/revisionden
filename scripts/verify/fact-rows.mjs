@@ -6,11 +6,26 @@
 // "correct" and "in scope" from either sends the row back to the owner.
 // Calls cost money, so every call has an output limit, its worst case is held back before it is
 // sent, and a run stops before the budget could be passed.
+import { createHash } from 'node:crypto';
 import { providerFromEnv } from './providers.mjs';
 import { stamp } from './record.mjs';
 
 export const CHECK_PREFIX = 'model-fact-check:';
 export const DRAFTING_PROVIDER = 'anthropic';
+
+/** SHA-256 (hex) of a statement or quote; a check stores it to say what it was run on. */
+export const factHash = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+
+/**
+ * One hash over every quote on a row with its address, its place and the recorded hash of its
+ * file (null for a web page): a quote check counts only for these.
+ */
+export const quotesHash = (row) =>
+  factHash(
+    JSON.stringify(
+      (row.citations ?? []).map((c) => [c.url, c.location, c.quote, c.sha256 ?? null]),
+    ),
+  );
 
 export const FACT_ROW_SCHEMA = {
   type: 'object',
@@ -81,8 +96,14 @@ const requestFor = (row) => ({
   schemaName: 'fact_row_check',
 });
 
-/** The check record for one provider's answer. */
-function checkOf(provider, { output, modelVersion, responseId }, now) {
+/** What a check was run on: the row's statement and the DfE line, as hashes. */
+const ranOn = (row) => ({
+  statement_sha256: factHash(row.statement),
+  scope_quote_sha256: factHash(scopeQuoteOf(row)),
+});
+
+/** The check record for one provider's answer on a row. */
+function checkOf(row, provider, { output, modelVersion, responseId }, now) {
   const ok = output.verdict === 'correct' && output.in_scope === true;
   const problems = [
     ...(output.verdict === 'correct' ? [] : [`verdict ${output.verdict}`]),
@@ -95,6 +116,7 @@ function checkOf(provider, { output, modelVersion, responseId }, now) {
     tool_version: modelVersion,
     at: stamp(now()),
     notes: `${problems.length ? `${problems.join('; ')}: ` : ''}${output.reason} (${responseId ?? 'no response id'})`,
+    ...ranOn(row),
   };
 }
 
@@ -113,17 +135,32 @@ export async function checkFactRow(row, providers, { now = () => new Date() } = 
   for (const provider of providers) {
     const response = await provider.complete(request);
     usage.push({ tool: toolOf(provider), usage: response.usage });
-    checks.push(checkOf(provider, response, now));
+    checks.push(checkOf(row, provider, response, now));
   }
   return { id: row.id, result: resultOf(checks), checks, usage };
 }
 
-/** Draft curriculum rows that have a scope quote and lack a check from one of these providers. */
+/**
+ * Rows of a fact table (content/fact-tables) that still need a model check from one of these
+ * providers: draft curriculum rows that are not held and have a scope quote. A check counts only
+ * if it was run on the row's present statement and DfE line, so a reworded or re-cited row is
+ * picked again.
+ */
 export function rowsToCheck(rows, providerNames) {
   return rows.filter((row) => {
-    if (row.source_route !== 'curriculum' || row.status !== 'draft') return false;
+    if (row.source_route !== 'curriculum' || row.verification?.status !== 'draft') return false;
+    if (row.held === true) return false;
     if (!(row.citations ?? []).some((c) => c.role === 'scope' && c.quote)) return false;
-    const have = new Set((row.checks ?? []).map((c) => c.name));
+    const on = ranOn(row);
+    const have = new Set(
+      (row.verification.checks ?? [])
+        .filter(
+          (c) =>
+            c.statement_sha256 === on.statement_sha256 &&
+            c.scope_quote_sha256 === on.scope_quote_sha256,
+        )
+        .map((c) => c.name),
+    );
     return providerNames.some((n) => !have.has(`${CHECK_PREFIX}${n}`));
   });
 }
@@ -263,7 +300,7 @@ export async function budgetedRun(
       }
       cost += charge.usd;
       usage.push({ tool, usage: response.usage });
-      checks.push(checkOf(provider, response, now));
+      checks.push(checkOf(row, provider, response, now));
     }
     const result = { id: row.id, result: resultOf(checks), checks, usage, cost };
     results.push(result);

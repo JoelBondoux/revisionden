@@ -24,6 +24,17 @@ export const onboardingHandlers: RequestHandler[] = [
       ],
     }),
   ),
+  // W36: which subjects a course draws on (F40's GET /v1/subjects).
+  http.get('*/v1/subjects', () =>
+    HttpResponse.json({
+      subjects: [
+        {
+          subjectId: 'gcse-combined-science',
+          drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+        },
+      ],
+    }),
+  ),
   // Parent Subjects page (E5): the demo child's subjects; no questions are ready in the demo.
   http.get('*/v1/students/:id/subjects', ({ params }) =>
     HttpResponse.json({

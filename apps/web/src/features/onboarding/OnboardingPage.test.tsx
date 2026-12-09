@@ -57,6 +57,7 @@ function fakeApi(initial: OnboardedChild[] = []): OnboardingApi & { children: On
     redeemLink: vi.fn(),
     verifyLink: vi.fn(),
     updateChildSubject: vi.fn(),
+    getSubjectViews: vi.fn(async () => []),
     getChildSubjects: vi.fn(),
     addChildSubject: vi.fn(),
     removeChildSubject: vi.fn(),
@@ -122,6 +123,23 @@ describe('OnboardingPage', () => {
     expect(
       await screen.findByText(/Accounts nobody uses for 12 months are deleted automatically/),
     ).toBeInTheDocument();
+  });
+
+  it('greys out the separate sciences once Combined Science is picked (W36)', async () => {
+    const api = fakeApi();
+    api.getSubjectViews = vi.fn(async () => [
+      {
+        subjectId: 'gcse-combined-science',
+        drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      },
+    ]);
+    const user = userEvent.setup();
+    renderPage(api);
+    await screen.findByRole('heading', { name: "Who's studying?" });
+    await user.click(screen.getByRole('button', { name: 'Add a child' }));
+    await user.click(screen.getByRole('radio', { name: 'Year 11' }));
+    await user.click(screen.getByRole('button', { name: 'Combined Science' }));
+    expect(screen.getByRole('button', { name: 'Physics' })).toBeDisabled();
   });
 
   it('adds two children, links a device, and finishes', async () => {
