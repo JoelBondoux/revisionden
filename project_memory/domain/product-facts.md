@@ -1182,7 +1182,9 @@ Tags: #product #rules #limits #defaults
   possible in the hint or explanation. A backing resolves only when the reviewer's
   `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
-  limit: the words are proved present, not proved to mean the claim. A review
+  limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
+  (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
