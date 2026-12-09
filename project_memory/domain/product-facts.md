@@ -249,7 +249,7 @@ Tags: #product #rules #limits #defaults
 content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`, S8,
   2026-12-09; free, no model): every quote on a row, whatever its role, must be found word for
   word (a PDF quote on its stated page; a web page is cited whole). Its record stores a hash of
-  the row's quotes, addresses and locations, and a verified row's quote check must match the
+  the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
   niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the

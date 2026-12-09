@@ -158,12 +158,15 @@ test('a verified row is never rewritten', async () => {
   assert.throws(() => applyFactQuoteCheck(t, results), /verified/);
 });
 
-test('the quotes hash changes when a quote, its place or its address changes', () => {
+test('the quotes hash changes when a quote, its place, its address or its recorded file changes', () => {
   const base = quotesHash(row('a', [states(), scope()]));
   assert.notEqual(quotesHash(row('a', [states({ quote: 'Other words.' }), scope()])), base);
   assert.notEqual(quotesHash(row('a', [states({ location: 'Elsewhere' }), scope()])), base);
   assert.notEqual(quotesHash(row('a', [states({ url: `${WEB_URL}2` }), scope()])), base);
   assert.notEqual(quotesHash(row('a', [scope()])), base);
+  // A different recorded file is a different source, even with the same words quoted.
+  assert.notEqual(quotesHash(row('a', [states(), scope({ sha256: 'b'.repeat(64) })])), base);
+  assert.notEqual(quotesHash(row('a', [states({ sha256: 'b'.repeat(64) }), scope()])), base);
   assert.equal(quotesHash(row('b', [states({ title: 'x' }), scope()])), base);
 });
 

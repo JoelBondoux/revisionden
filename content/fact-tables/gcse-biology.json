@@ -42,9 +42,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:15Z",
+            "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "185ba2717c847bd2d88b485175a01a29b4a419498e3d406de4100b1be460565a"
+            "quotes_sha256": "29bc166c2bc52bfa4a1bfee0b706a47218ba5cd1bae805953b5075d31cc064e4"
           }
         ]
       }
@@ -113,9 +113,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:15Z",
+            "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
+            "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
           }
         ]
       }
@@ -161,9 +161,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:15Z",
+            "at": "2026-12-09T17:26:55Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "e5d28967991bc534e043c81ac11767c0872a2147528bf81f5482f18fc5e3f653"
+            "quotes_sha256": "53e5fe7d5ea814c5846ddc66e902fd34523ea868a509c858f950b6879135d033"
           }
         ]
       }
@@ -243,9 +243,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "240fa58ddb7f2881d76f674a1afa307e7b3f8d3f923685bda81341073935412d"
+            "quotes_sha256": "db59ac705fde67949196cbc635714f96897182a8e2354ce043b644b50b2f1f53"
           }
         ]
       }
@@ -314,9 +314,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
+            "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
           }
         ]
       }
@@ -362,9 +362,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "544dc66bcafd995ed42ccb6fd9ec3212702d2b58161f448e4b40781dcb0f72ae"
+            "quotes_sha256": "b8d31b02d84fdf1644988ac64273a145630d3f60053c0858d4c5fd229bb42909"
           }
         ]
       }
@@ -410,9 +410,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "0e573c28801f7475dc84e57dd5a67e8fd1997b9e9426b066659c4198d6b7a0dd"
+            "quotes_sha256": "92f551bbbe830f51f8297170717232ae2622dfa77d62c51b3cd9eda1244be97c"
           }
         ]
       }
@@ -481,9 +481,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "07be8882ddb25f4d4c4a276cfa4462da0547d13130e3518c0e4d59c5b12134da"
+            "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
           }
         ]
       }
@@ -552,9 +552,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:56Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "569a12201f57d4001bec82db9c070639fde7e7645495ca0d0fc69131318c320d"
+            "quotes_sha256": "ef2848354bc770f6e9d2cf3b2a4d17c884b04abc0f4506c743f38884c7c4da48"
           }
         ]
       }
@@ -623,9 +623,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:16Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "569a12201f57d4001bec82db9c070639fde7e7645495ca0d0fc69131318c320d"
+            "quotes_sha256": "ef2848354bc770f6e9d2cf3b2a4d17c884b04abc0f4506c743f38884c7c4da48"
           }
         ]
       }
@@ -736,9 +736,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 50",
-            "quotes_sha256": "05c34f3ad9bd654f6e71398522bdaeca353829ea3707b61464733359e3cbc8c7"
+            "quotes_sha256": "2bd193b78c8f54366f67a61fa7e98aa7e857160f5a47dd650ed6ffa5ee54c7bf"
           }
         ]
       }
@@ -807,9 +807,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
+            "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
           }
         ]
       }
@@ -878,9 +878,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
+            "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
           }
         ]
       }
@@ -949,9 +949,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
+            "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
           }
         ]
       }
@@ -1020,9 +1020,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:57Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
+            "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
           }
         ]
       }
@@ -1091,9 +1091,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:17Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "4cb5f96e280d3b9d487b11d6dd709db692989786f3db0aa26f1070c104ef5d1c"
+            "quotes_sha256": "962a0541fee8f6c51c38f12487c0acaad516807c4e1c43c5d15ce6b0ce12dd52"
           }
         ]
       }
@@ -1139,9 +1139,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:18Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "b42a1a8ba75c81d08a73d52fad0fdfd811fa16d0b3f61b86d92899ede0d0d124"
+            "quotes_sha256": "c620197cc505e063e831ccf33b9919ce33b7de914282418bd1a441f45f3e0586"
           }
         ]
       }
@@ -1187,9 +1187,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:18Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "1838d58efed0c2b2a3c1bfbfea4f76f95671ad1df57157a181b175b709bb802b"
+            "quotes_sha256": "bb7e133a3fd29e0d030770f9083787a2bd923cb1de8bb97b62408fa0f8438fda"
           }
         ]
       }
@@ -1235,9 +1235,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:18Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "7943d47b0b616aab41e4fdaf83fa904286054bf93b68c983ab7772f019bc91f2"
+            "quotes_sha256": "48871b595f4c8c520d550981d0dfb371059269fe691401d61db0e8952eaf0859"
           }
         ]
       }
@@ -1306,9 +1306,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:18Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "280e32cde56c4faa3bc82f9b4551f936b88cd3ea657fd147827c733bbee51a43"
+            "quotes_sha256": "65c49f3545f7378c06d74966ebde2eabbccb8ef0f5d7252a77b038a70f38517e"
           }
         ]
       }
@@ -1377,9 +1377,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:18Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
+            "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
           }
         ]
       }
@@ -1448,9 +1448,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:58Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
+            "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
           }
         ]
       }
@@ -1519,9 +1519,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "0abe39bdc86e617e2c45bacad519335e46e22e5a62fbf20d312b16cbf8e94ccd"
+            "quotes_sha256": "49d5e0c5be4fe3e27f150999c7c82334cfcd8c6d3b74831e47a7488d6e2e12f3"
           }
         ]
       }
@@ -1556,9 +1556,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "cce6f18cfe822a9a17e9b354e1f40016127007bc0f89ecbef28311695fe349da"
+            "quotes_sha256": "d6a8f157754a993e4ccae32c1fc4cdd18ff28af8dd028a43472ab91a560c3201"
           }
         ]
       }
@@ -1604,9 +1604,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "ec2a3c0bfa802290f29d5127619bd0c8c6a7724632e1a6bfdcb314c4ddb46775"
+            "quotes_sha256": "a27161ad20a798478081919e2b33f1f72f5ce77103da5aa5f331a085bc1d5501"
           }
         ]
       }
@@ -1663,9 +1663,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 10",
-            "quotes_sha256": "6ca82253d997aabe3d8ca92bce1c6fd16a4cdf7c315fd5f271e229ca635508af"
+            "quotes_sha256": "0fc1b066c34275666f96cb0ffb92f2f7af1fe874700307f43dbe14c2a7a95b6a"
           }
         ]
       }
@@ -1711,9 +1711,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:19Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "4b71c06e43e0b49d3f9255d7a326c78d76d012ce27bb0c9f2fe6248a3ba8c641"
+            "quotes_sha256": "6645b54f5b3832522b3b3497c5f3afd7416300e68a7b8bee99ba0940619ebe72"
           }
         ]
       }
@@ -1793,9 +1793,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:20Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "3f47d5547715e55e73fce259d9f5bbbfddab6883ab2e7a2ed313faaac3478eda"
+            "quotes_sha256": "c4541b2f49d51dc4d2c5a14c148c6ba6516e8ce19f5ec93e56e6681b5cd120ef"
           }
         ]
       }
@@ -1875,9 +1875,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:20Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "09b004eb4e63cb3b8dcb2a1d1887b3f21214ffe77b6863da5968dda8265eadac"
+            "quotes_sha256": "efca9a65db826a747f9aa2af9c82cf09b66ea74e39e42d1d24aa1fb46985c3ff"
           }
         ]
       }
@@ -1946,9 +1946,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:20Z",
+            "at": "2026-12-09T17:26:59Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "ad38a544211a20313658da8e6418c2d73b62bc86e28e4a9c8a10edfab30d263c"
+            "quotes_sha256": "04f6549931b5808fccf9842b2d97304d98fc4e71ceee5996ad93112a7549cb7d"
           }
         ]
       }
@@ -2028,9 +2028,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:20Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "39064a194dac19a7c17e94b5909c54a44755228da4236c5bf88e1b53fae4d246"
+            "quotes_sha256": "1da175bce34e0e6ff223cd06802eaff4f38c56ecd40e169a147fa96e3044e7a1"
           }
         ]
       }
@@ -2099,9 +2099,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:20Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "d2420b7b3b5958dc1671bee865fc74ba0bd840cf6a8a743cefe0b803a1fd85b2"
+            "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
           }
         ]
       }
@@ -2170,9 +2170,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:21Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "d2420b7b3b5958dc1671bee865fc74ba0bd840cf6a8a743cefe0b803a1fd85b2"
+            "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
           }
         ]
       }
@@ -2218,9 +2218,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:21Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "7d8f2bc90ab640bb82ccb171e396f97324b59f908d25642e79fd5511ae88d54f"
+            "quotes_sha256": "396d8873d2d3f89ecf576aa0d48f95f2f178db0d2c35ecd4f22918a476cfb722"
           }
         ]
       }
@@ -2255,9 +2255,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:21Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "31668155d86d6fecabe002ca10f1cb05887eec54c7cbe427ab19c4fce0870e26"
+            "quotes_sha256": "d4e04c4026b064eeab346e550fcc705bd1e02f867170b9a989bd82c3ba75f853"
           }
         ]
       }
@@ -2337,9 +2337,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:21Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "5d67e78db2af6f2231d6e60b05622dff233cb3004f7347736329d428d07e8eb8"
+            "quotes_sha256": "a9a704b2f11769419612bfc10112655e60e228ba0fbd07b2991e2b4b5597b37d"
           }
         ]
       }
@@ -2385,9 +2385,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:21Z",
+            "at": "2026-12-09T17:27:00Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "a546532b5c3ffb4ee35fd85dc21f7a25dbbe269bcfac3d556e04a3e3f5b947b1"
+            "quotes_sha256": "76c170597e2ba95964971018a484edde8db7d6fe7383be944180d166fee27020"
           }
         ]
       }
@@ -2434,9 +2434,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 26; citation 2: found on page 10",
-            "quotes_sha256": "e5612b94c26c15886dca8fdf99928e6847091409e796d2ec2df2a5f4056fc275"
+            "quotes_sha256": "a1e64dde3bb669ff18166ade681ae681b24352dfb0aac3038d10d78289194687"
           }
         ]
       }
@@ -2505,9 +2505,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
+            "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
           }
         ]
       }
@@ -2587,9 +2587,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10; citation 2: found",
-            "quotes_sha256": "f5cec3aecaee1f2a84ec1f103c66b16623da8d55371e906a51b2666b091b4958"
+            "quotes_sha256": "604ed2ed7dc8913ba9c31b3ba7502deb08f1ffabaddcaebca32257b62781c23c"
           }
         ]
       }
@@ -2658,9 +2658,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
+            "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
           }
         ]
       }
@@ -2729,9 +2729,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "d1095c6528c3edfb275f719b6fd223a743211c4f5705f9480469515b45a582c0"
+            "quotes_sha256": "ed66cd86d536a70bfcbdd333693b9a1fb45ebdae92e959830952ce692f993bd2"
           }
         ]
       }
@@ -2766,9 +2766,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "b76eb1ecf1a2dd6f3266636fedf39b0ffd37e0f38823883ec8dff188977fba0d"
+            "quotes_sha256": "df9731acb23f070e7fd91e7a2f934164b3d7f4947e44f746de201d4543876c5a"
           }
         ]
       }
@@ -2837,9 +2837,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:22Z",
+            "at": "2026-12-09T17:27:01Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "b76eb1ecf1a2dd6f3266636fedf39b0ffd37e0f38823883ec8dff188977fba0d"
+            "quotes_sha256": "df9731acb23f070e7fd91e7a2f934164b3d7f4947e44f746de201d4543876c5a"
           }
         ]
       }
@@ -2908,9 +2908,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
+            "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
           }
         ]
       }
@@ -2979,9 +2979,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
+            "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
           }
         ]
       }
@@ -3050,9 +3050,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
+            "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
           }
         ]
       }
@@ -3121,9 +3121,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
+            "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
           }
         ]
       }
@@ -3192,9 +3192,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "48884bbb0ea822cd18710259673ece1d37c0cf6c368a66b502babdb5794c278e"
+            "quotes_sha256": "c15b196c132d32570e9c6e4449df7e9c20bb7ae53ddec0824e468479f315b64e"
           }
         ]
       }
@@ -3263,9 +3263,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:23Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "903d67b64ca9252de4179f69433265ae449b5491842ff88b7ce84cbfcede6b08"
+            "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
           }
         ]
       }
@@ -3311,9 +3311,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found; citation 2: found on page 10",
-            "quotes_sha256": "8da0f92a6432da103450f6ba043046e27aab17fbbc84557d37270fbe4ed5dcdd"
+            "quotes_sha256": "41470c36dbccf471eeb8914e040ac8ddb974f89bd481bfd80120ba203d6f06b6"
           }
         ]
       }
@@ -3382,9 +3382,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:02Z",
             "notes": "citation 1: found on page 10",
-            "quotes_sha256": "903d67b64ca9252de4179f69433265ae449b5491842ff88b7ce84cbfcede6b08"
+            "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
           }
         ]
       }
@@ -3419,9 +3419,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3490,9 +3490,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3561,9 +3561,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3632,9 +3632,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:24Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3703,9 +3703,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3774,9 +3774,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3845,9 +3845,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:03Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f136080cdb3ce174ce4aabb227f17f92ca7e169c376097360b7c08298d433970"
+            "quotes_sha256": "f73c5ddd21b012d67bc3243ff704dc23192d6b76da8a80065e17e6901a16a23d"
           }
         ]
       }
@@ -3916,9 +3916,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
+            "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
           }
         ]
       }
@@ -3987,9 +3987,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
+            "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
           }
         ]
       }
@@ -4058,9 +4058,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
+            "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
           }
         ]
       }
@@ -4129,9 +4129,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "fb97596a3c13cc1aeeca147465d686645aefae50cf80726c094fd931f5580e65"
+            "quotes_sha256": "7fbf50b4b0010119fbef563a6af30e323c77e519acb0234c4d00a6b87e5f04dd"
           }
         ]
       }
@@ -4177,9 +4177,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:25Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "7c828556f0b66c1ba8ca7158ac63d4e9d6860be11ec4e9a053707136ad578c66"
+            "quotes_sha256": "5e9d85f4501dfdf5c1dd842e153c9a8af3bab394695517dfd3455230c3ce4e22"
           }
         ]
       }
@@ -4214,9 +4214,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
+            "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
           }
         ]
       }
@@ -4285,9 +4285,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:04Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
+            "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
           }
         ]
       }
@@ -4367,9 +4367,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11; citation 2: found",
-            "quotes_sha256": "b97361acb5695da0c88a5608c2d856fccba847ff931f31226d595c31d848fa7b"
+            "quotes_sha256": "46eb1fecca31776cabe25b72f4bee8a66a87faf605f575688d19f5c97a90f19f"
           }
         ]
       }
@@ -4438,9 +4438,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
+            "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
           }
         ]
       }
@@ -4509,9 +4509,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "f375699e134f11d72d1eef667baeb90b5843cad951030215230b87010a6b4e6b"
+            "quotes_sha256": "cc2e60a1d5c9edb18fe525d9a1566d33b6f9f8218fa2e59943ef3aa3b1b9f3c5"
           }
         ]
       }
@@ -4591,9 +4591,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found on page 11; citation 2: found",
-            "quotes_sha256": "ed0ac65789fa758f5aafe40b7dc56a106acf326c5b21a91eccf93ae3f7da1b69"
+            "quotes_sha256": "3c59a0f82525be2deada225e9ac8924a003b5dd9f8dd39e3680741db7857130d"
           }
         ]
       }
@@ -4639,9 +4639,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:05Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "398d32880d2271b795b5e0f34b1b46ea5749f87cb6d28b172a0bfcd35eeb2102"
+            "quotes_sha256": "c590d22c9d4de8752a0952cd27f517662daed17f88bd14439cfed092185cfcd8"
           }
         ]
       }
@@ -4687,9 +4687,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:26Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "504d8b86aefc729148ef6e860e83bab3c901eb15d61f6d9d86f09d539a3de0da"
+            "quotes_sha256": "e852edb69ce8b56edef3688fc86dd81c7de6d9f2573d97a7ee82c2aa624d6cc1"
           }
         ]
       }
@@ -4735,9 +4735,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "1c4a28eb3111305cda9f04e820153a33133d179b15a4efc3149cbf4ea14b2887"
+            "quotes_sha256": "9dbb3c4fac1f9c35890d71ca1913f451c51685a8d152618fce7bf8ce0fb8364a"
           }
         ]
       }
@@ -4828,9 +4828,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
-            "quotes_sha256": "778562ef4684412887ee6082ba5c30b9ebd19f6d883005cd2ce626eb855aa071"
+            "quotes_sha256": "0dab03ccdef09e046d2ab955e7b3af476a8d19d135e56d4e924db6293508a9f7"
           }
         ]
       }
@@ -4876,9 +4876,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "ada777a055d3b92b97df6fc8f96c1bfc99c810e83a9f9544be9ae56669dbb068"
+            "quotes_sha256": "daa4ef6999c175cbea60e3accf1b634d3edd370b2f19ef1b0433718229d82e67"
           }
         ]
       }
@@ -4924,9 +4924,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "ffabb1b62adeacf62102ad7d373d244dedbc9f0b3e66f1d164bd708132ec23d6"
+            "quotes_sha256": "ae7892fa86b2cefb5a3836097bf5867c2d24774bf0523243588f5a38ecd2c454"
           }
         ]
       }
@@ -5017,9 +5017,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:06Z",
             "notes": "citation 1: found on page 11; citation 2: found; citation 3: found",
-            "quotes_sha256": "adc0b43c56e078e48425c12a3273112147b7af51ae8d19f127ae16caa5c2ec33"
+            "quotes_sha256": "466b5ed87928b8f90cdcf523a828d19e33efea920afe9e139673d20fe4ef836f"
           }
         ]
       }
@@ -5076,9 +5076,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
-            "quotes_sha256": "8627764d5317271efa58bf51b3955ef6ed53a1437ae7085ceed46b6fe335361b"
+            "quotes_sha256": "0749e0dabcca969f5f41fec6fce28bceb0069e02c792e13e90befa398ffb7b25"
           }
         ]
       }
@@ -5158,9 +5158,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11; citation 2: found",
-            "quotes_sha256": "11f6fd8734939444d82d16c287a4310645aa0c638843edc6527e645ccc061902"
+            "quotes_sha256": "581bd383906a761d377498fbf5600cc1101aeb9ae4c06130416e22266e4765f5"
           }
         ]
       }
@@ -5217,9 +5217,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:27Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
-            "quotes_sha256": "6a83ab43e389339607b9657987b026d4a61e25a9026cb2523d247fb872938871"
+            "quotes_sha256": "a468878ef0c4da847cb3c33a7cbcaecf757dd3ac891ca71c4d048a25ef014d67"
           }
         ]
       }
@@ -5276,9 +5276,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 11",
-            "quotes_sha256": "188f18463f4de1901b9383243b0f2acac3edddb3cda1f1065bfdf12afd1a88d6"
+            "quotes_sha256": "54dd4a0ee2307d74b5ce1d470668ac1dc72f728d79bdd1ca07b6fbcfc20e8831"
           }
         ]
       }
@@ -5324,9 +5324,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "423e048a1cde19471d85bb629bc36273ea8d382c434b7f7e7a82c985b11b9379"
+            "quotes_sha256": "9aedbaa4b54bd0a1bbca527c51785129501ea8b64e4a9f30ba43365be382aa61"
           }
         ]
       }
@@ -5395,9 +5395,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
+            "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
           }
         ]
       }
@@ -5466,9 +5466,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:07Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
+            "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
           }
         ]
       }
@@ -5537,9 +5537,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "0e8e0d419efa692dfd16cc05187ea4250fa0d855acaea41ef04a66337693883b"
+            "quotes_sha256": "52f2c72a78e2a77bb09faebd91735a9a27c08038aef453dc924a854ff503dd1c"
           }
         ]
       }
@@ -5585,9 +5585,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:28Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found; citation 2: found on page 11",
-            "quotes_sha256": "c7a30ed183b81542d6f3b4f0fe58bdf892bc2ee7198ec25eab4d7d06f2ff0dd7"
+            "quotes_sha256": "d90d70a18b755748e4b78f9e9712719166c3c5ced36c041cbea6d4938d23fd61"
           }
         ]
       }
@@ -5667,9 +5667,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11; citation 2: found",
-            "quotes_sha256": "c3306eb048d06161e98fedc0ea26cd8dce5b454474950726c270fb1f5cac62da"
+            "quotes_sha256": "8e1be6876ca3df6ffae5f97efedc5bc5d4605457424cab951ba90d9acabed932"
           }
         ]
       }
@@ -5749,9 +5749,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11; citation 2: found",
-            "quotes_sha256": "582b10b356477f1e748da94c53a76b5cfefd9f5bbf535d8432645ebbebf02498"
+            "quotes_sha256": "c05c311a2e139ac2a349655ead5d4235afb723841b8f7b3ebe29828abfb076c7"
           }
         ]
       }
@@ -5820,9 +5820,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
+            "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
           }
         ]
       }
@@ -5891,9 +5891,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
+            "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
           }
         ]
       }
@@ -5962,9 +5962,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:08Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
+            "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
           }
         ]
       }
@@ -6033,9 +6033,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:29Z",
+            "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "c710b3c7fa826ad823b10f64fd28f23540c1e8b7feef70d116f8fa21041d7939"
+            "quotes_sha256": "68ce8f866c5f975170ccd99dbb2793a1d86efffc8f2df5f22026a956e40a823e"
           }
         ]
       }
@@ -6104,9 +6104,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:30Z",
+            "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
+            "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
           }
         ]
       }
@@ -6175,9 +6175,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:30Z",
+            "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
+            "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
           }
         ]
       }
@@ -6246,9 +6246,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:30Z",
+            "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
+            "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
           }
         ]
       }
@@ -6317,9 +6317,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:30Z",
+            "at": "2026-12-09T17:27:09Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "a06408a034088e7fc93a62076611cee04d21d7e16133554f52899e898dffb04a"
+            "quotes_sha256": "bb5592002acdf840f33daa69e3f704eb95c1e1050531556c0aff5372f21a4d7d"
           }
         ]
       }
@@ -6376,9 +6376,9 @@
             "result": "fail",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:30Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 3: found on page 11",
-            "quotes_sha256": "58ac354da52cb6f8580c2c58446f47269a67df37647c4a7e915e20645311f6b5"
+            "quotes_sha256": "7da46c2f73520909ae987f17aa3edca17ed5610da9d7537b2138a0e35e3e3652"
           }
         ]
       }
@@ -6447,9 +6447,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           }
         ]
       }
@@ -6518,9 +6518,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           }
         ]
       }
@@ -6589,9 +6589,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           }
         ]
       }
@@ -6660,9 +6660,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 11",
-            "quotes_sha256": "15e86ec27fa41d218e19b9c45600860a357157552a8588be4a17d6f6dc26e26e"
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           }
         ]
       }
@@ -6697,9 +6697,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
+            "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           }
         ]
       }
@@ -6768,9 +6768,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:10Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
+            "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           }
         ]
       }
@@ -6850,9 +6850,9 @@
             "result": "fail",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:31Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12; citation 2: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403",
-            "quotes_sha256": "d867298bf839f72a0b81d983603adec0081ea0a9ab05f42f28b2c31c08fdad6a"
+            "quotes_sha256": "2d2c37c9827f8d35f06583ce02aaa8020332b911e52449af7e9731809c0f82c9"
           }
         ]
       }
@@ -6898,9 +6898,9 @@
             "result": "fail",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
-            "quotes_sha256": "25ab3145088f56a4834d6b45206231614f593d038f9f07247d481753d785ed70"
+            "quotes_sha256": "ea5b79859da0e7e9e5c16e1a0d480d5fd02540d9474b59270fa74a0078f9904e"
           }
         ]
       }
@@ -6946,9 +6946,9 @@
             "result": "fail",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
-            "quotes_sha256": "c9f789e15c34c14e02e9fef93fbc39a2a46ba9b28b38fa9a08bb3088f5de3267"
+            "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
           }
         ]
       }
@@ -7017,9 +7017,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "c449eba90d8b0a77a6c89692f12e6142d3a528e56e9725527c053633f531c048"
+            "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           }
         ]
       }
@@ -7088,9 +7088,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "e1bff756496ecb14aed52655cb501b8404e608c8a5156ee4af78815440a062e8"
+            "quotes_sha256": "dace6f26c7d3005c796d7e3e970761f19b378485834b849558aefb6de4021614"
           }
         ]
       }
@@ -7159,9 +7159,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "e1bff756496ecb14aed52655cb501b8404e608c8a5156ee4af78815440a062e8"
+            "quotes_sha256": "dace6f26c7d3005c796d7e3e970761f19b378485834b849558aefb6de4021614"
           }
         ]
       }
@@ -7230,9 +7230,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:11Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
+            "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
           }
         ]
       }
@@ -7301,9 +7301,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:32Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
+            "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
           }
         ]
       }
@@ -7372,9 +7372,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:33Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "0b4c9a1e1b319e28c5569cf88db3a0a11c0884800fa804177e6cc78607d9201f"
+            "quotes_sha256": "d2de61693da1f5bdea7e366cf1992024323041c79ee608de09d5792ce8b0f219"
           }
         ]
       }
@@ -7421,9 +7421,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:33Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12; citation 2: found on page 12",
-            "quotes_sha256": "4d40ca1a41e0fe963699266b0c53aac1032eb7e8aa2126a8c3403c4ed44148c3"
+            "quotes_sha256": "efe7b720e87d3d828095b20d38cd470a986f920f3952fa5e72a7296d9a9afb6a"
           }
         ]
       }
@@ -7534,9 +7534,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:33Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
+            "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           }
         ]
       }
@@ -7583,9 +7583,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:33Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found; citation 2: found on page 12",
-            "quotes_sha256": "6f31d0fbfbf6714b33072524bb503f03c06c456ab0739a2079859420fb1e4de4"
+            "quotes_sha256": "cc2cd3e603c22d90912f8f99451b694478eb858cc0b799826d5d7e4612e9d396"
           }
         ]
       }
@@ -7654,9 +7654,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:12Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "491778c9d7869be9d5d2e2c0b2bb024f8aaa73f215d3f10dd6e5a883536d297b"
+            "quotes_sha256": "cce3cf4fe15619df81689e0da1bd9d2d127982607eabfd6a411c425ade912339"
           }
         ]
       }
@@ -7725,9 +7725,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1467ce63091e7a2353d3172e12c621a440dc2d62b18faee40b56447878f9a86e"
+            "quotes_sha256": "4516a8bb230731a11270732f9f06e9f8c4b3300ef0a1dc76db6467afa5261b18"
           }
         ]
       }
@@ -7796,9 +7796,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1467ce63091e7a2353d3172e12c621a440dc2d62b18faee40b56447878f9a86e"
+            "quotes_sha256": "4516a8bb230731a11270732f9f06e9f8c4b3300ef0a1dc76db6467afa5261b18"
           }
         ]
       }
@@ -7878,9 +7878,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found",
-            "quotes_sha256": "715eb1e275c269128c257be4e899484a3925ce65905a1c703784cd23bd31a016"
+            "quotes_sha256": "5b57dc55aa166343c0d7371a2747a5b3453f122fa4f97df5e69da37fd571db90"
           }
         ]
       }
@@ -7982,9 +7982,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found; citation 3: found; citation 4: found",
-            "quotes_sha256": "626baa93cb3bc54c1906db2f32c487d52e31490754e72bae2628a657c2afbe88"
+            "quotes_sha256": "66b1dbcf6cb763b34ed57b1e1f85e1169c942391cadcce9b792aa25f9d0c54ae"
           }
         ]
       }
@@ -8075,9 +8075,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:34Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found on page 12; citation 2: found; citation 3: found",
-            "quotes_sha256": "ac9427e1d77e4f2aba1756850561a16785a8404174fbc8263ef9fd68877f0640"
+            "quotes_sha256": "2963d6a6e84e8fbe1573e3496b08c4e2663668b795e1edc2b8e9bbbfc69a1bd9"
           }
         ]
       }
@@ -8124,9 +8124,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found; citation 2: found on page 12",
-            "quotes_sha256": "b4623dffda7185be2e649d9ee98c079d2630d492bb6f1b62a97d55e4ed8e7de5"
+            "quotes_sha256": "9079f3e58f0741657471024e49c2e34a1963044819ac28a4074c384b588fc335"
           }
         ]
       }
@@ -8173,9 +8173,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:13Z",
             "notes": "citation 1: found; citation 2: found on page 12",
-            "quotes_sha256": "2c95eef0e2cad1dfd5f617f07f61efb26df31b307bf60c7bc8f8eca8f7853c84"
+            "quotes_sha256": "064a6572be2ecac7564d7af0576b22b187795830976bc2d587f1268b5c7e65de"
           }
         ]
       }
@@ -8222,9 +8222,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found; citation 2: found on page 12",
-            "quotes_sha256": "859289481abd2ddd49ae8b7f8d25068379f4d084c85b8f170785e4a877b30104"
+            "quotes_sha256": "549d87bc963b1be738ee5a6b6d6475cebc6848ad6138e06d677eb1a0cab881e9"
           }
         ]
       }
@@ -8304,9 +8304,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12; citation 2: found",
-            "quotes_sha256": "113e54ae3e57a82b3fe369d445640473ae2fac59c0815370f2ea670ae432d510"
+            "quotes_sha256": "ea9ce31df45f58506bcff599dad35dbc1b41466da5b52dd2d173758909c57a70"
           }
         ]
       }
@@ -8386,9 +8386,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12; citation 2: found",
-            "quotes_sha256": "9cbba2adf5a60b179aea4c4d05b35548bf7caeedd09aaed5a1d62126882539d2"
+            "quotes_sha256": "f1db350901dbf76cf26145b175f24a876f56e2fea93ef1b86203b993b0370cf9"
           }
         ]
       }
@@ -8457,9 +8457,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:35Z",
+            "at": "2026-12-09T17:27:14Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "fe4b5cba7910270bd8720e3d54b81905845c02508fdd9fced4a7ab77428bcb7e"
+            "quotes_sha256": "e844a5c1ad446b801f2ae3615da465dedefd5ef7592d8a421e0e8c1b1f9ae654"
           }
         ]
       }
@@ -8528,9 +8528,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "fe4b5cba7910270bd8720e3d54b81905845c02508fdd9fced4a7ab77428bcb7e"
+            "quotes_sha256": "e844a5c1ad446b801f2ae3615da465dedefd5ef7592d8a421e0e8c1b1f9ae654"
           }
         ]
       }
@@ -8599,9 +8599,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
+            "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
           }
         ]
       }
@@ -8670,9 +8670,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
+            "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
           }
         ]
       }
@@ -8741,9 +8741,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "91eb2a0a6f0910708089866ca02a526332f975c310711b48db81191c9a370571"
+            "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
           }
         ]
       }
@@ -8812,9 +8812,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
+            "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           }
         ]
       }
@@ -8912,9 +8912,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:36Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
+            "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           }
         ]
       }
@@ -8983,9 +8983,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:15Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2207373352a66e293d37443b7f601d5a9870fe86f98927d8ebba73483f9bfc6c"
+            "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           }
         ]
       }
@@ -9054,9 +9054,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
+            "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
           }
         ]
       }
@@ -9125,9 +9125,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
+            "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
           }
         ]
       }
@@ -9196,9 +9196,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "f57d7d34ce51533eea79af4afd268fde3a4a2821d48501a0bc45506c4547cd41"
+            "quotes_sha256": "1533113ee5903085d2675be7e7597b11b49a15acc9ee6a76c4a5c1fef36ee2a3"
           }
         ]
       }
@@ -9267,9 +9267,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
+            "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
           }
         ]
       }
@@ -9338,9 +9338,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
+            "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
           }
         ]
       }
@@ -9409,9 +9409,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:16Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1833c24206ba7caa56f6ed431762714d44f55adead3901de93caaa2e11aba48c"
+            "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
           }
         ]
       }
@@ -9446,9 +9446,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:37Z",
+            "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "db1114ba3a6e6f6c60da705d38d2560ebfdcfcb45467896c048ce1ae82b3a695"
+            "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
           }
         ]
       }
@@ -9517,9 +9517,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "db1114ba3a6e6f6c60da705d38d2560ebfdcfcb45467896c048ce1ae82b3a695"
+            "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
           }
         ]
       }
@@ -9554,9 +9554,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2c02853aeddfebd689a8484eb37f28c703e4cdcb16d51b8acc54e85d63375a88"
+            "quotes_sha256": "56ca1e99a039a1e8196a7e747b41819374e95449e2b88db01cdc746b5992f1bf"
           }
         ]
       }
@@ -9625,9 +9625,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "2c02853aeddfebd689a8484eb37f28c703e4cdcb16d51b8acc54e85d63375a88"
+            "quotes_sha256": "56ca1e99a039a1e8196a7e747b41819374e95449e2b88db01cdc746b5992f1bf"
           }
         ]
       }
@@ -9696,9 +9696,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:17Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1c927830e01aa16687f69ceff606ba22310d2dffc28cf5c85d15d976f63db781"
+            "quotes_sha256": "a4f33ac756ce9ad544a2ad29c5c1295983c3d8562501050ecc7b5082c84f59f4"
           }
         ]
       }
@@ -9767,9 +9767,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 12",
-            "quotes_sha256": "1c927830e01aa16687f69ceff606ba22310d2dffc28cf5c85d15d976f63db781"
+            "quotes_sha256": "a4f33ac756ce9ad544a2ad29c5c1295983c3d8562501050ecc7b5082c84f59f4"
           }
         ]
       }
@@ -9849,9 +9849,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:38Z",
+            "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "29c49c3287c89ddff3b2ca6b8f2e638f1475debdbe82c3765c087eaf97a8f646"
+            "quotes_sha256": "64e9de324624d5699216a4d7db3833f4e8ffb018accfc8d3ca48f3617b51baf2"
           }
         ]
       }
@@ -9931,9 +9931,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "d885e2eddd5dd88950f0f1a5a1b1dfc0af1d1134070199db9aedc431ef27b976"
+            "quotes_sha256": "a17ccb74c69313abd3bf6a11e6211f73220d58c1e1dc38b8058e7df2fe0d4875"
           }
         ]
       }
@@ -9980,9 +9980,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:18Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "729dd980fd8f37f35512facbb13ccbf34dfc0ad7873ef205bb2b845a54360623"
+            "quotes_sha256": "6da2203451ea7185f319b74367c9f8d6d5ddd2f53f90f9f41e63f7ee97b28dd6"
           }
         ]
       }
@@ -10040,9 +10040,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
-            "quotes_sha256": "4f8c89fea12c588440096cbf970cf8322948958c3ac99c248c72089a4480cf23"
+            "quotes_sha256": "214a5191b50cbe7da9c21ed1eeae19226f1476eb43f512fddfe0421189d15e49"
           }
         ]
       }
@@ -10111,9 +10111,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "8b697612701f956b44f208e35e282552e38679d4bb4daebe781391ed6c66a781"
+            "quotes_sha256": "ee3b68dc341684bd001987b7ba16018536a658d033abe449b62feaa88298d413"
           }
         ]
       }
@@ -10193,9 +10193,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:19Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "52292d5cb6341341ccf85bb15a55cb2602909bdbccdc1d305e1fecfb98257578"
+            "quotes_sha256": "5e62e18f5be5864eab6e70d2f07cefc29ba95eab434e1888446b1653aabe9436"
           }
         ]
       }
@@ -10253,9 +10253,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
-            "quotes_sha256": "528de68dc9caeb6d51e581f21cef8b676707f76ed416e303df6b4b60dfbfcda9"
+            "quotes_sha256": "faa686295b6f75c814ee882e16bd70f2523cc095986ee6fb5a3477fabe41fdae"
           }
         ]
       }
@@ -10324,9 +10324,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:39Z",
+            "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "385ae7b8560d63bee21ae5a35502701f19a9d9161b470497490f34865a9036a3"
+            "quotes_sha256": "b15faa19a9dd9fcc79906fe320cddfb83aaac130ffa3103ef385b4b7fc8660a6"
           }
         ]
       }
@@ -10384,9 +10384,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
-            "quotes_sha256": "a962419f5aa639f6be711422ca0f4c82aae8b2ca38395aa4a82c23e3cc4fac48"
+            "quotes_sha256": "663d4b30703581e9095acc23d1b89bda4c853916617fa583d8b6cec6de6823b8"
           }
         ]
       }
@@ -10466,9 +10466,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:20Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "43ef9d6b2e3a0d69f61a202d1a37520b2a8a3c448ab1f5e9e9d205b4ba71ffcc"
+            "quotes_sha256": "7547b8adf11f1452edac5c9089ac266c79f6f68e6253e6639dfa4c4509d3bc00"
           }
         ]
       }
@@ -10515,9 +10515,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "d75a51ce4be277c862a1169d7e3045acb66a0ff80cf3899e9c95286b0c11c3fc"
+            "quotes_sha256": "5f9b4e9bed0fa028a97699109d201162e968a9fc5fb781b9ebc265cf98a0d52e"
           }
         ]
       }
@@ -10564,9 +10564,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "a0ec676d34cbb37fcc2b11fb9133d1a9ff607d540b94904137328db3b8b8efa4"
+            "quotes_sha256": "fde697195e1f38c69b388efd8ea2a1fc1d912a742fae0ffff14833494bfcb6e5"
           }
         ]
       }
@@ -10635,9 +10635,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "5897726e73788f406318e7ea3abc3233297930da89066b6932c1d714b4f2b3a7"
+            "quotes_sha256": "d8924ce9117816019d034e211e0f1c9d72451dcf6d6e1c5c51584c439ea19ee7"
           }
         ]
       }
@@ -10717,9 +10717,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "a746d29ab8afc8b2ac6dca431902ea6466ac16d0c03d188665c7707f5840b69c"
+            "quotes_sha256": "e30d9f6887ce0cd61e37e1373b799cae56c9a6bb18a6c22719658dcb11e09a77"
           }
         ]
       }
@@ -10754,9 +10754,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "2266a3f5f1d652b01318c239677ed8c014c00b870683487bbd885cdc41739bd0"
+            "quotes_sha256": "67c87188ad8fca44422bed043d53ccd61a3d3e1f5eba360906c1ffa435e157c2"
           }
         ]
       }
@@ -10791,9 +10791,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:40Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "2266a3f5f1d652b01318c239677ed8c014c00b870683487bbd885cdc41739bd0"
+            "quotes_sha256": "67c87188ad8fca44422bed043d53ccd61a3d3e1f5eba360906c1ffa435e157c2"
           }
         ]
       }
@@ -10873,9 +10873,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:21Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "48920f3810926f6fcd49b1a2da8041a2938c2330a2e34bfceaa5a55f5c542c8a"
+            "quotes_sha256": "9e89d265fb2d5e14ffe55bc24fe5943bd6f4d8ceb01c4cdd70f2e029b7957536"
           }
         ]
       }
@@ -10922,9 +10922,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "d60bad3fb8c62dcd71996abdf06e492609edeccef52ea3e2117087dd7f70859d"
+            "quotes_sha256": "ddf7c89abcbc1d3a8e6926a8cc538cda509041e9abcb55f204cbed82d857780c"
           }
         ]
       }
@@ -10993,9 +10993,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13",
-            "quotes_sha256": "23ec031a3cdcd0554abc16c0fb47fdbe6e4e7b2fa344fdd38e1f849b28ef2b4c"
+            "quotes_sha256": "0b5982dfe6eda4f8384c4a3cf8ae8eedfe0a74ca40a8c6b1ebf0881e230657e1"
           }
         ]
       }
@@ -11086,9 +11086,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
-            "quotes_sha256": "ffa33c243c4d4ce9e817eab4e056f5645f4c938ace56b59e5c45d2764bd5f6b3"
+            "quotes_sha256": "b13ca18c332ec4c04bda0197f13201503cc2172f490adeb5c1e1ef5616ef8c0b"
           }
         ]
       }
@@ -11146,9 +11146,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
-            "quotes_sha256": "7d9a423d17fd07bca0f893e6f774b82d6171a31171e59853462605f2006e6f60"
+            "quotes_sha256": "9f24c6e38ef435d94728189fed83ce8279c9c4ef6a135189b817f692d521caa4"
           }
         ]
       }
@@ -11195,9 +11195,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "60c34f15efef163bf6526c82f00dc70e00a3a7d8be3e4067aed75c2ec87292e4"
+            "quotes_sha256": "8d31f31c335e0ee4a33eaedd79289ff8c4118e814a67624b177ad95d2d2effca"
           }
         ]
       }
@@ -11244,9 +11244,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found; citation 2: found on page 13",
-            "quotes_sha256": "b94f35066cc1ae0f1b966cc82996bee490fa1b96273f34ea181c04aaaebfe538"
+            "quotes_sha256": "0ea71887bdeb0c74284af7472d061e43c37f02ec2ad848c087c97602e0f11958"
           }
         ]
       }
@@ -11337,9 +11337,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:41Z",
+            "at": "2026-12-09T17:27:22Z",
             "notes": "citation 1: found on page 13; citation 2: found; citation 3: found",
-            "quotes_sha256": "87b37a9d9f5f4f5d7dba3c88c35f2b4060fe2b77dabf411b81e4325d4e783fb3"
+            "quotes_sha256": "dd4edc3a6bb88f531a87c856547a08bc434d891d83db836bb49da8288d5a179e"
           }
         ]
       }
@@ -11419,9 +11419,9 @@
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T15:38:42Z",
+            "at": "2026-12-09T17:27:23Z",
             "notes": "citation 1: found on page 13; citation 2: found",
-            "quotes_sha256": "e884da9ff7b3881bf24aacd3dd0f80bd121b2262891b512df48ca884bf497515"
+            "quotes_sha256": "cb000b95ed7def4c65069a768f1e35135d8a910112a0bb3355a5686f7aa013a3"
           }
         ]
       }

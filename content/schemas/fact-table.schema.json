@@ -256,7 +256,7 @@
         },
         "quotes_sha256": {
           "$ref": "#/$defs/sha256",
-          "description": "On a quote-check: SHA-256 over every quote on the row with its address and location, as the check read them. A verified row's quote check must match the row's current quotes."
+          "description": "On a quote-check: SHA-256 over every quote on the row with its address, its location and its file's recorded SHA-256, as the check read them. A verified row's quote check must match the row's current quotes."
         }
       }
     }

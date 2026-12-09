@@ -389,7 +389,8 @@ The quote check for a fact table is its own tool, `pnpm content:fact-quote-check
 Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
 stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
 quote only has to be on the page. A near match fails. The record stores one hash over the row's
-quotes, addresses and locations, and a verified row's quote check must match the current ones.
+quotes, addresses, locations and recorded file hashes, and a verified row's quote check must
+match the current ones.
 Besides the item checker's hosts the tool may read only the hosts the lead has cleared for fact
 rows (`FACT_TABLE_HOSTS` in `scripts/verify/fact-quote-check.mjs`); the item quote checker never
 reads those.
