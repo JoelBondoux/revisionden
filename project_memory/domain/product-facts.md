@@ -247,6 +247,15 @@ Tags: #product #rules #limits #defaults
   ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
   without usage figures); a provider that reports more output than the limit stops the run.
   No paid run has been made.
+- Spending cap on the adversarial review (S4, lead ruling 2026-12-09): `pnpm content:model-check`
+  with `--review` refuses to run without `--budget <usd>`, `--max-output-tokens <n>`, `--prices
+<file>` and `--ledger <file>` (`scripts/verify/spend-cap.mjs`, reusing the fact-row pieces).
+  Every call in such a run carries the output limit and is held at its worst case before it is
+  sent; an item starts only if the worst case of all its review calls fits in what is left of the
+  budget (including spend already in the ledger); charges go to the ledger as held, settled or
+  unresolved; an unresolved charge, a refused call or a failed ledger write ends the run (writes are one at a time, to a temporary file then renamed; the budget counts the charges in memory), and a budget stop lists the
+  items not started. All input is priced at the full rate (cached input over-counted). Blind-answer
+  or fact-check runs without `--review` are not capped yet.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
