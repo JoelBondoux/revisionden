@@ -271,7 +271,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
-  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
   most.

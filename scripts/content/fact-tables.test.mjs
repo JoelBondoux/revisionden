@@ -410,6 +410,35 @@ test('a row on the dfe or official route is verified with a quote check and the 
   await refused([noApproval], /a verified row needs a passing human-approval check/);
 });
 
+const nhs = (role) =>
+  other(role, {
+    publisher: 'NHS',
+    title: 'Fixture page',
+    url: 'https://www.nhs.uk/conditions/fixture/',
+  });
+
+for (const role of ['states', 'partial']) {
+  test(`a row with an NHS citation with role "${role}" must be held`, async () => {
+    const base =
+      role === 'states'
+        ? row({ source_route: 'official', citations: [nhs('states'), dfe('scope')] })
+        : row({ citations: [dfe('scope'), nhs('partial')] });
+    await refused(
+      [base],
+      /a row that cites the NHS website must be held \(held: true\) until its terms are cleared/,
+    );
+    assert.deepEqual(await errorsFor([{ ...base, held: true }]), []);
+  });
+}
+
+test('the NHS hold covers any nhs.uk address, and only those', async () => {
+  const at = (url) => row({ citations: [dfe('scope'), other('partial', { url })] });
+  await refused([at('https://nhs.uk/x')], /must be held/);
+  await refused([at('https://digital.nhs.uk/x')], /must be held/);
+  assert.deepEqual(await errorsFor([at('https://www.genome.gov/x')]), []);
+  assert.deepEqual(await errorsFor([at('https://notnhs.uk/x')]), []);
+});
+
 test('a held row can never be verified, and is never among the rows a generator may use', async () => {
   await refused([verifiedRow({ held: true })], /a held row cannot be verified/);
   const usable = verifiedRow();

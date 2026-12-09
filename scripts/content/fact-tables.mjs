@@ -21,6 +21,24 @@ function* leavesOf(nodes) {
   }
 }
 
+const onNhs = (c) => {
+  try {
+    return /(^|\.)nhs\.uk$/.test(new URL(c.url).hostname);
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Lead ruling 2026-12-08: NHS pages may be read for drafting and checking only until the
+ * solicitor has looked at their terms, so a row that cites one in any role must be held.
+ */
+function holdErrors(row) {
+  return row.held !== true && row.citations.some(onNhs)
+    ? ['a row that cites the NHS website must be held (held: true) until its terms are cleared']
+    : [];
+}
+
 /** What the route itself needs, whatever the row's status. */
 function routeErrors(row) {
   const { citations, source_route: route } = row;
@@ -133,6 +151,7 @@ export function factTableErrors(content, { citationRuleErrors }) {
       }
       for (const c of row.citations) citationRuleErrors(c).forEach(fail);
       routeErrors(row).forEach(fail);
+      holdErrors(row).forEach(fail);
       if (row.verification.status === 'verified') verifiedErrors(row).forEach(fail);
     }
   }
