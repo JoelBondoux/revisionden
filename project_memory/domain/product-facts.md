@@ -155,6 +155,8 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+  Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
+  71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
