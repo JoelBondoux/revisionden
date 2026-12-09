@@ -175,8 +175,7 @@ Tags: #product #rules #limits #defaults
   price, so it is not used; lead ruling). 115 passed both checks at once; of the 8 that did not,
   rows 12 and 117 were re-cited to a better-fitting DfE line and then passed, rows 9, 64, 67, 121
   and 122 were dropped (no DfE line covers them; they stay listed with reasons and can come back
-  if a stating source is found), and row 138 is held for the owner (wording). So 117 rows have
-  passed both checks and 171 draft rows remain. A split verdict does not pass. Spend: US$0.88
+  if a stating source is found), and row 138 was reworded by the owner ("one antigen" in place of "one kind of pathogen") and then passed. So 118 rows have passed both checks and 171 draft rows remain. A split verdict does not pass. Spend: US$0.89
   of the US$5 cap. Record, prices with their sources, and ledger:
   `docs/drafts/biology-fact-rows-model-check.md`, `biology-fact-rows.prices.json`,
   `biology-fact-rows.spend.json`. Model checks only: no row is verified until the lead records the

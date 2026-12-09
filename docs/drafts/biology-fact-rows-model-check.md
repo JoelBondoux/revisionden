@@ -9,7 +9,8 @@ human-approved" only once the lead has recorded the owner's approval
 - Tool: `pnpm content:fact-rows --paid` at commit `e9adcc8` (the hard-cap fix, #710), unchanged.
 - Rows: all 123 curriculum-route rows in `biology-fact-rows.json`, in three runs on 2026-12-09
   from 13:22 UTC: 1 row (to confirm both providers accept the output limit), 19 rows, 103 rows.
-  A fourth run re-checked rows 12 and 117 after they were re-cited (see below).
+  A fourth run re-checked rows 12 and 117 after they were re-cited, and a fifth re-checked row
+  138 after the owner reworded it (see below).
 - Models, as each provider reported them: `gpt-5.4-2026-03-05` (OpenAI) and
   `gemini-3.1-pro-preview` (Google). `gemini-2.5-pro` was not used because it has no listed price
   (lead ruling, 2026-12-09).
@@ -29,13 +30,13 @@ Read by the lead on 2026-12-09 from the providers' own pages; the tool's copy is
 ## Spend
 
 Counted from the token use each provider reported; every charge is in
-`biology-fact-rows.spend.json` (250 charges, all settled, none held or unresolved).
+`biology-fact-rows.spend.json` (252 charges, all settled, none held or unresolved).
 
 |                             | US$        |
 | --------------------------- | ---------- |
-| OpenAI                      | 0.2121     |
-| Google                      | 0.6710     |
-| **Total, of the $5.00 cap** | **0.8831** |
+| OpenAI                      | 0.2137     |
+| Google                      | 0.6737     |
+| **Total, of the $5.00 cap** | **0.8874** |
 
 About $0.007 a row. The dearest single call was $0.0190.
 
@@ -63,19 +64,19 @@ First check of the 123 rows:
 For each, the DfE document itself (the cited PDF, same checksum) was read for a better-fitting
 line. A re-cited row is checked again from scratch, once.
 
-| Row | Outcome                                                                                                                                                                                                      |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 9   | **Dropped.** The only other DfE mention of the cell wall is as a plant defence, which does not cover the statement.                                                                                          |
-| 12  | **Re-cited and passed both checks.** New line: Appendix 4, list of apparatus and techniques, Biology item 7 (page 50), which names magnification and microscopes.                                            |
-| 64  | **Dropped.** The other candidate lines (diffusion into and out of cells; the key idea about adapted structures) are broader, not better fitting.                                                             |
-| 67  | **Dropped.** The other candidate lines (substances transported into organisms; the key idea about adapted structures) are broader, not better fitting.                                                       |
-| 117 | **Re-cited and passed both checks.** New line: "explain the role of the immune system of the human body in defence against disease" (page 12).                                                               |
-| 121 | **Dropped.** No DfE line covers how pathogens make a person ill.                                                                                                                                             |
-| 122 | **Dropped.** Same case as 121.                                                                                                                                                                               |
-| 138 | **Held, still draft, check failed.** One model said an antibody is specific to an antigen, not to a kind of pathogen. Rewording is the owner's decision; if reworded, the row is checked again from scratch. |
+| Row | Outcome                                                                                                                                                                                                                                                                                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 9   | **Dropped.** The only other DfE mention of the cell wall is as a plant defence, which does not cover the statement.                                                                                                                                                                            |
+| 12  | **Re-cited and passed both checks.** New line: Appendix 4, list of apparatus and techniques, Biology item 7 (page 50), which names magnification and microscopes.                                                                                                                              |
+| 64  | **Dropped.** The other candidate lines (diffusion into and out of cells; the key idea about adapted structures) are broader, not better fitting.                                                                                                                                               |
+| 67  | **Dropped.** The other candidate lines (substances transported into organisms; the key idea about adapted structures) are broader, not better fitting.                                                                                                                                         |
+| 117 | **Re-cited and passed both checks.** New line: "explain the role of the immune system of the human body in defence against disease" (page 12).                                                                                                                                                 |
+| 121 | **Dropped.** No DfE line covers how pathogens make a person ill.                                                                                                                                                                                                                               |
+| 122 | **Dropped.** Same case as 121.                                                                                                                                                                                                                                                                 |
+| 138 | **Reworded by the owner and passed both checks.** One model said an antibody is specific to an antigen, not to a kind of pathogen. The owner chose the new wording (decision relayed by the lead, 2026-12-09): "An antibody is specific: it works against one antigen and not against others." |
 
-Where things stand: of the 123 curriculum-route rows, **117 have passed both checks**, 5 are
-dropped and 1 (row 138) is held. Dropped rows sit under `dropped` in the data file with their
-reasons, so a stating source found later can bring one back under the official route. A re-cited
-row keeps its earlier citation and failed checks under `superseded`. The data file now holds 171
+Where things stand: of the 123 curriculum-route rows, **118 have passed both checks** and 5 are
+dropped. Dropped rows sit under `dropped` in the data file with their
+reasons, so a stating source found later can bring one back under the official route. A re-cited or reworded row keeps its earlier citation or wording, and its failed checks, under
+`superseded`. The data file now holds 171
 rows.

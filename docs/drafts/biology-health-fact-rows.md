@@ -1,7 +1,9 @@
 # DRAFT: Health and disease fact rows (unapproved, not content)
 
 > **2026-12-09:** rows 121 and 122 were dropped after the two-model check (no DfE line covers
-> them); see `biology-fact-rows-model-check.md`. Their wording is left below for the record.
+> them); see `biology-fact-rows-model-check.md`. Their wording is left below for the record. Row 138 was reworded by the owner the same
+> day to "An antibody is specific: it works against one antigen and not against others."; the
+> table below still shows the earlier wording.
 
 > **Unapproved. Not content.** The third batch of draft GCSE Biology fact rows for the owner to
 > read (S8, 2026-12-08), in the same format as the first two. Nothing here is in `content/`,
