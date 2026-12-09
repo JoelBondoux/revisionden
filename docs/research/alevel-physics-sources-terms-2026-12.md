@@ -167,3 +167,19 @@ Read from the documents, 2026-12-09:
    bullet as the scope citation and the owner's individual approval (decision 0008), as for the
    GCSE chemistry formulas. This is the lead's call.
 5. **AS or A-Level-only flags** come from bold type and need a person's check.
+
+## Rulings (lead, 2026-12-09)
+
+1. **Licence version:** attribute under the Open Government Licence v3.0; the file's v2.0 line
+   is recorded above.
+2. **Board options:** the tree is marked "DfE common core only". The lead asks the owner which
+   optional topic applies. No AQA document is read to find out.
+3. **Equations:** two routes. "The DfE states it" is the quote route. "The DfE names the topic,
+   the equation is ours" is the definition route, with the owner's approval of each line.
+4. **Constants:** BIPM for the exact ones. For G, the permittivity of free space, the particle
+   masses and the molar gas constant, questions state the value in the question text for now.
+   The lead allowed S9 to read NIST's own terms page (terms only); the session's network blocks
+   `www.nist.gov`, so it was not read and nothing from NIST is used. United States government
+   material used in the UK is already on the solicitor's list.
+5. **AS or A-Level-only flags:** provisional; listed for a person's check in
+   `docs/drafts/alevel-physics-equations-constants.md`, Part E.

@@ -148,8 +148,11 @@ Tags: #product #rules #limits #defaults
   equations that an A-Level bullet needs (awaiting the lead's ruling on the GCSE citation).
   Part C: 6 constants from the BIPM SI Brochure (c, h, e, k, standard gravity, 273.15 K), exact
   values with our proposed three-figure rounding. Part D: 45 equations the DfE names by topic
-  only, written by the build session and quoted from no source (definition route, if allowed).
-  No permitted source yet for G, the permittivity of free space or particle masses.
+  only, written by the build session and quoted from no source (definition route, confirmed by
+  the lead 2026-12-09; the owner approves each). Part E: the 57 A-Level-only flags for a
+  person's check. One numbering, 1 to 84, plus F1 to F57. No permitted source yet for G, the
+  permittivity of free space or particle masses: questions state those values in their text
+  (lead, 2026-12-09). Licence: attribute the DfE A-level document under OGL v3.0 (lead).
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
