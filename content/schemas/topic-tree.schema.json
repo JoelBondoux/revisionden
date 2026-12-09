@@ -23,6 +23,23 @@
       "enum": ["provisional", "checked"],
       "description": "Whether a person has checked the Higher-only flags of this tree against the source's page images. While provisional, no item in the tree can be verified."
     },
+    "level_flags": {
+      "type": "object",
+      "required": ["status", "source"],
+      "properties": {
+        "status": {
+          "enum": ["provisional", "checked"],
+          "description": "Whether a person has checked the A-Level-only flags of this tree against the source's pages. While provisional, no item in the tree can be verified."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the A-Level-only flags were read from, and how (for example bold text in the DfE subject content, read from the PDF's font data on a given date)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The A-Level-only flags of an A-Level tree: where they come from and whether a person has checked them. Required when any topic or learning point is a_level_only."
+    },
     "specification": {
       "$ref": "#/$defs/specification"
     },
@@ -77,6 +94,10 @@
           "type": "boolean",
           "description": "True when the whole topic is assessed only at Higher tier (bold in the DfE subject content type key)."
         },
+        "a_level_only": {
+          "type": "boolean",
+          "description": "True when the whole topic is assessed only in the full A-Level, not at AS (A-Level subjects only; see level_flags)."
+        },
         "separate_only": {
           "type": "boolean",
           "description": "True when the topic is in the separate science but not in Combined Science (it is in the DfE single-science subject content and not in the combined-science one)."
@@ -109,6 +130,10 @@
               "separate_only": {
                 "type": "boolean",
                 "description": "True when this point is not in Combined Science although its topic is."
+              },
+              "a_level_only": {
+                "type": "boolean",
+                "description": "True when this point is assessed only in the full A-Level, not at AS, although its topic is not."
               }
             },
             "additionalProperties": false

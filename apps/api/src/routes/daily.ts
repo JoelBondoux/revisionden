@@ -19,20 +19,13 @@ import {
   type Candidate,
   type DailySetResponse,
 } from '@revisionden/core';
-import {
-  attempts,
-  dailySets,
-  enrolments,
-  flashcards,
-  items,
-  mastery,
-  topics,
-} from '@revisionden/db';
+import { attempts, dailySets, flashcards, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { selectableItem, toLearnItem } from '../learning/items';
 import { dueLearningPoints, warmUps } from '../learning/mistakes';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
+import { studentCourse } from '../learning/course-view';
 
 export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
@@ -41,13 +34,11 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
 
   /** Picks today's item ids from the student's practised topics in their enrolled subjects. */
   async function pickSet(studentId: string, day: string, now: Date): Promise<string[]> {
-    const enrolled = await db
-      .select({ subjectId: enrolments.subjectId, kind: enrolments.kind })
-      .from(enrolments)
-      .where(eq(enrolments.studentId, studentId));
-    const subjectIds = enrolled.map((e) => e.subjectId);
+    // F40: the content subjects the pupil takes (a Combined pupil's sciences).
+    const course = await studentCourse(db, studentId);
+    const subjectIds = course.subjectIds;
     // F36: interest subjects only fill places study subjects cannot.
-    const interest = new Set(enrolled.filter((e) => e.kind === 'interest').map((e) => e.subjectId));
+    const interest = new Set(subjectIds.filter((s) => course.kindOf(s) === 'interest'));
     if (subjectIds.length === 0) return [];
     // Tier filter first (F30): a Foundation pupil's set never holds a Higher-only item.
     const pickable = await pickableFor(db, studentId, servable);
