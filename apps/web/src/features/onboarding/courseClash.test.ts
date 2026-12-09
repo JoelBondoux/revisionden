@@ -1,4 +1,4 @@
-import { clashLine, clashingChoices, studyClashes } from './courseClash';
+import { clashLine, clashingChoices } from './courseClash';
 
 const VIEWS = [
   {
@@ -26,13 +26,6 @@ describe('Combined Science clashes (W36)', () => {
   it('greys out nothing when nothing clashes, or the views are not known yet', () => {
     expect(clashingChoices(VIEWS, ['gcse-maths']).size).toBe(0);
     expect(clashingChoices([], ['gcse-combined-science']).size).toBe(0);
-  });
-
-  it('finds a pair a child already holds, naming the course and the subjects it covers', () => {
-    expect(studyClashes(VIEWS, ['gcse-maths', 'gcse-biology', 'gcse-combined-science'])).toEqual([
-      { course: 'gcse-combined-science', subjects: ['gcse-biology'] },
-    ]);
-    expect(studyClashes(VIEWS, ['gcse-biology', 'gcse-physics'])).toEqual([]);
   });
 
   it('says why in one plain line, built from the subjects it draws on', () => {

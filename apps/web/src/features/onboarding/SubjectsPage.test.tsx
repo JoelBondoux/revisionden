@@ -316,23 +316,6 @@ describe('SubjectsPage (parent)', () => {
       expect(within(gcse).getByRole('button', { name: 'Physics' })).toBeEnabled();
     });
 
-    it('asks the parent to pick one when a child already has both for study', async () => {
-      setup(
-        [
-          subject('gcse-combined-science', 'AQA', 'higher'),
-          subject('gcse-biology', 'AQA', 'higher'),
-        ],
-        [child],
-        VIEWS,
-      );
-      const notice = await screen.findByRole('region', { name: 'Pick one' });
-      expect(notice).toHaveTextContent(
-        'Comet_7 has Combined Science and Biology as study subjects.',
-      );
-      expect(notice).toHaveTextContent(LINE);
-      expect(notice).toHaveTextContent('Remove the one Comet_7 is not taking.');
-    });
-
     it('says why when the server refuses a clashing study subject', async () => {
       const { api, user } = setup([subject('gcse-maths', 'AQA', 'higher')]);
       api.addChildSubject = vi.fn(async () => {
@@ -346,19 +329,6 @@ describe('SubjectsPage (parent)', () => {
       );
       await user.click(screen.getByRole('button', { name: 'Add Combined Science' }));
       expect(await screen.findByRole('alert')).toHaveTextContent(LINE);
-    });
-
-    it('does not ask when the separate science is just for fun', async () => {
-      setup(
-        [
-          subject('gcse-combined-science', 'AQA', 'higher'),
-          subject('gcse-biology', 'AQA', 'higher', true, 'interest'),
-        ],
-        [child],
-        VIEWS,
-      );
-      await screen.findByRole('region', { name: 'Biology' });
-      expect(screen.queryByRole('region', { name: 'Pick one' })).toBeNull();
     });
   });
 });

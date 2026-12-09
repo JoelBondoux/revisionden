@@ -27,25 +27,10 @@ export function clashingChoices(
   return out;
 }
 
-/** Pairs a child already holds for study (made before the rule): the course and what it covers. */
-export function studyClashes(
-  views: readonly SubjectView[],
-  held: readonly string[],
-): { course: string; subjects: string[] }[] {
-  return courses(views)
-    .filter((c) => held.includes(c.subjectId))
-    .map((c) => ({ course: c.subjectId, subjects: c.drawsOn.filter((s) => held.includes(s)) }))
-    .filter((c) => c.subjects.length > 0);
-}
-
-/** A subject's name from the catalogue, or its id when unknown. */
-export const nameOf = (id: string) => findSubject(id)?.name ?? id;
+const nameOf = (id: string) => findSubject(id)?.name ?? id;
 
 const list = (names: string[]) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-
-/** "Biology and Chemistry" from subject ids. */
-export const listNames = (ids: readonly string[]) => list(ids.map(nameOf));
 
 /** "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick …" */
 export function clashLine(course: SubjectView): string {

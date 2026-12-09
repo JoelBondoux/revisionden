@@ -24,9 +24,6 @@ import {
   refusalLine,
   clashLine,
   clashingChoices,
-  listNames,
-  nameOf,
-  studyClashes,
   type SubjectView,
 } from './courseClash';
 import { useSubjectViews } from './useSubjectViews';
@@ -405,18 +402,6 @@ export function SubjectsPage() {
           {error}
         </p>
       )}
-      {child &&
-        studyClashes(views, studyIds).map((c) => (
-          <Card key={c.course} title="Pick one" className="subject-choice">
-            <p>
-              {child.student.nickname} has {nameOf(c.course)} and {listNames(c.subjects)} as study
-              subjects. {clashLine(views.find((v) => v.subjectId === c.course)!)}
-            </p>
-            <p className="secondary-text">
-              Remove the one {child.student.nickname} is not taking. Their progress is kept.
-            </p>
-          </Card>
-        ))}
       {child && (
         <>
           {subjects.map((s) => (
