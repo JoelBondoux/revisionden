@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-01",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-3-2-lp-moles-mass-substitute",
+    "expected_seconds": 60,
+    "prompt": "A sample of a substance has a mass of 12 g. The relative formula mass of the substance is 20. Calculate the amount of the substance in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "0.6", "unit": "mol" },
+    "verify": { "expression": "12 / 20" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 12 ÷ 20", "A1 for 0.6"],
+    "hint": "Use the equation amount in moles = mass ÷ relative formula mass.",
+    "explanation": "Amount in moles = mass ÷ relative formula mass = 12 ÷ 20 = 0.6 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-moles-mass"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-02",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-3-2-lp-moles-mass-substitute",
+    "expected_seconds": 60,
+    "prompt": "A sample of a substance has a mass of 301.6 g. The relative formula mass of the substance is 104. Calculate the amount of the substance in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "2.9", "unit": "mol" },
+    "verify": { "expression": "(1508/5) / 104" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 301.6 ÷ 104", "A1 for 2.9"],
+    "hint": "Use the equation amount in moles = mass ÷ relative formula mass.",
+    "explanation": "Amount in moles = mass ÷ relative formula mass = 301.6 ÷ 104 = 2.9 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-moles-mass"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-03",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-3-2-lp-moles-mass-substitute",
+    "expected_seconds": 60,
+    "prompt": "A sample of a substance has a mass of 150 g. The relative formula mass of the substance is 100. Calculate the amount of the substance in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "1.5", "unit": "mol" },
+    "verify": { "expression": "150 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 150 ÷ 100", "A1 for 1.5"],
+    "hint": "Use the equation amount in moles = mass ÷ relative formula mass.",
+    "explanation": "Amount in moles = mass ÷ relative formula mass = 150 ÷ 100 = 1.5 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-moles-mass"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-04",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-3-2-lp-moles-mass-substitute",
+    "expected_seconds": 60,
+    "prompt": "A sample of a substance has a mass of 4.8 g. The relative formula mass of the substance is 24. Calculate the amount of the substance in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "0.2", "unit": "mol" },
+    "verify": { "expression": "(24/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 4.8 ÷ 24", "A1 for 0.2"],
+    "hint": "Use the equation amount in moles = mass ÷ relative formula mass.",
+    "explanation": "Amount in moles = mass ÷ relative formula mass = 4.8 ÷ 24 = 0.2 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-moles-mass"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-05",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-3-2-lp-moles-mass-substitute",
+    "expected_seconds": 60,
+    "prompt": "A sample of a substance has a mass of 15.6 g. The relative formula mass of the substance is 78. Calculate the amount of the substance in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "0.2", "unit": "mol" },
+    "verify": { "expression": "(78/5) / 78" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 15.6 ÷ 78", "A1 for 0.2"],
+    "hint": "Use the equation amount in moles = mass ÷ relative formula mass.",
+    "explanation": "Amount in moles = mass ÷ relative formula mass = 15.6 ÷ 78 = 0.2 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-moles-mass"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

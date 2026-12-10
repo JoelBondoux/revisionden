@@ -1,4 +1,5 @@
-"""GCSE Chemistry calculation templates (S8): percentage yield.
+"""GCSE Chemistry calculation templates (S8): percentage yield, then three relations of the form
+y = a x b (concentration in g/dm³, moles from mass, gas volume at room temperature and pressure).
 
 Decision 0014 and the lead's rulings of 2026-12-08: built from the DfE subject content only; no
 AQA document is read or cited. The DfE states no chemistry formulas, so the formula is a
@@ -12,6 +13,12 @@ is exact to one decimal place. Values are exact fractions: nothing is rounded.
 The answer is checked twice: by the maths engine (the item's ``verify`` expression, written in
 fractions) and by ``recheck``, which reads the numbers back from the question and confirms, in
 whole tenths of a gram and by repeated addition only, that percentage × theoretical = 100 × actual.
+
+The second batch (2026-12-10) reuses the physics relation template unchanged, with a chemistry
+source: each item cites only its DfE leaf and relies on the owner-approved results named in
+``_RELATIONS``. No substance is ever named and no formula is shown: a compound's name or formula
+is a chemistry fact that needs its own source. A relative formula mass is given as a number and
+has no unit, and the molar gas volume is always 24 dm³, so neither is ever the unknown.
 """
 
 import re
@@ -21,6 +28,8 @@ from fractions import Fraction
 from app.templates.core import IntParam, Template
 from app.templates.gcse_physics import _DECIMAL, _fraction, _hundredths, _pattern, _show, _times
 from app.templates.gcse_physics import _REPO, json
+from app.templates.gcse_physics import Quantity, Relation, Source
+from app.templates.gcse_physics import _template as _relation_template
 
 _TREE = _REPO / "content/topic-trees/gcse-chemistry-aqa.json"
 _TOPIC = "gcse-chemistry-8-7-1"
@@ -152,4 +161,61 @@ def _template(ask: _Ask) -> Template:
     )
 
 
+_GRAMS = dict(unit="g", unit_words="grams (g)", kind="mass")
+_DM3 = dict(unit="dm³", unit_words="cubic decimetres (dm³)", kind="volume")
+_MOLES = dict(unit="mol", unit_words="moles (mol)", kind="amount")
+_TENTHS = dict(step=1, places=1)
+
+# Each relation, the unknowns it is asked for, and the results it relies on (all signed off).
+_RELATIONS = (
+    (Relation(
+        slug="concentration-mass", topic="gcse-chemistry-7-3-5",
+        result="gcse-chemistry-result-concentration-mass", quotient=True,
+        y=Quantity("mass of solute", **_GRAMS),
+        a=Quantity("concentration", "g/dm³", "grams per cubic decimetre (g/dm³)",
+                   "mass_concentration", 2, 80),
+        b=Quantity("volume of solution", low=1, high=29, **_DM3, **_TENTHS),
+        ask_y=("A solution has a concentration of {a} g/dm³. Calculate the mass of solute in "
+               "{b} dm³ of the solution."),
+        ask_a=("{y} g of a solute is dissolved to make {b} dm³ of solution. Calculate the "
+               "concentration of the solution."),
+        ask_b=("A solution has a concentration of {a} g/dm³ and contains {y} g of solute. "
+               "Calculate the volume of the solution."),
+    ), ("y", "a", "b"), ()),
+    (Relation(
+        slug="moles-mass", topic="gcse-chemistry-7-3-2",
+        result="gcse-chemistry-result-moles-mass", quotient=True,
+        y=Quantity("mass", **_GRAMS),
+        a=Quantity("amount in moles", low=1, high=29, **_MOLES, **_TENTHS),
+        b=Quantity("relative formula mass", "", "", "ratio", 18, 160, 2),
+        ask_y=("A sample contains {a} mol of a substance. The relative formula mass of the "
+               "substance is {b}. Calculate the mass of the sample."),
+        ask_a=("A sample of a substance has a mass of {y} g. The relative formula mass of the "
+               "substance is {b}. Calculate the amount of the substance in the sample."),
+        ask_b="",
+    ), ("y", "a"), ()),
+    (Relation(
+        slug="gas-volume", topic="gcse-chemistry-7-4-1",
+        result="gcse-chemistry-result-gas-volume",
+        y=Quantity("volume of gas", **_DM3),
+        a=Quantity("amount of gas", low=1, high=49, **_MOLES, **_TENTHS),
+        b=Quantity("molar gas volume", low=24, high=24, **_DM3),
+        ask_y=("The molar gas volume at room temperature and pressure is {b} dm³. Calculate "
+               "the volume of {a} mol of a gas at room temperature and pressure."),
+        ask_a=("The molar gas volume at room temperature and pressure is {b} dm³. A sample of "
+               "a gas has a volume of {y} dm³ at room temperature and pressure. Calculate the "
+               "amount of gas in the sample."),
+        ask_b="",
+    ), ("y", "a"), ("gcse-chemistry-result-molar-gas-volume",)),
+)
+
+
+def _source(rel: Relation, also: tuple) -> Source:
+    leaf = _leaf(rel.topic)
+    return Source("chemistry", leaf, ({**leaf["citations"][0], "supports": ["question"]},),
+                  (rel.result, *also))
+
+
 TEMPLATES = [_template(ask) for ask in _ASKS]
+TEMPLATES += [_relation_template(rel, unknown, _source(rel, also))
+              for rel, unknowns, also in _RELATIONS for unknown in unknowns]
