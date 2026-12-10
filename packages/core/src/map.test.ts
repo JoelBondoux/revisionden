@@ -223,6 +223,20 @@ describe('a subject with no questions yet (RD-MBXKTC)', () => {
       },
     ]);
   });
+
+  it('keeps the course of a science reached through Combined Science (F40), and adds none otherwise', () => {
+    const map = buildTopicMap({
+      ...base,
+      subjectId: 'gcse-physics',
+      topics: [],
+      subjects: [
+        { subjectId: 'gcse-physics', hasContent: true, course: 'gcse-combined-science' },
+        { subjectId: 'gcse-maths', hasContent: true },
+      ],
+    });
+    expect(map.subjects?.[0]?.course).toBe('gcse-combined-science');
+    expect(map.subjects?.[1]).not.toHaveProperty('course');
+  });
 });
 
 // J15c: optional route hints for the winding map. Left out, nothing changes.

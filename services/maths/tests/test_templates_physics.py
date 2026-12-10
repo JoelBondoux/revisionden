@@ -25,7 +25,8 @@ COURSE = build.COURSES["gcse-physics"]
 # Quantity names the units checker knows (QUANTITY_DIMS in scripts/verify/exact/units.mjs).
 QUANTITY_KINDS = {"force", "mass", "acceleration", "momentum", "velocity", "length", "speed",
                   "time", "frequency", "work", "charge", "current", "potential_difference",
-                  "resistance", "power", "energy", "density", "volume", "pressure", "area"}
+                  "resistance", "power", "energy", "density", "volume", "pressure", "area",
+                  "spring_constant"}
 
 
 def _leaves(nodes, higher=False):
@@ -38,6 +39,13 @@ def _leaves(nodes, higher=False):
 
 LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+# How a number is shown: digits, then at most two decimal places with no trailing zero.
+DECIMAL = r"\d+(\.\d|\.\d[1-9])?"
+DECIMALS = {"spring", "pd-decimal", "charge-decimal"}
+
+
+def _relation(template):
+    return next(r for r in RELATIONS if template.id.startswith(f"{r.topic}-{r.slug}-find-"))
 
 
 def test_the_relations_built_so_far():
@@ -45,7 +53,9 @@ def test_the_relations_built_so_far():
     assert [r.slug for r in RELATIONS] == [
         "newton2", "momentum", "speed", "wave",
         "work", "charge", "pd", "electrical-power", "energy-power-time",
-        "power", "acceleration", "density", "pressure"]
+        "power", "acceleration", "density", "pressure",
+        "energy-charge-pd",
+        "spring", "pd-decimal", "charge-decimal"]
 
 
 QUOTIENTS = {"power", "acceleration", "density", "pressure"}
@@ -67,7 +77,8 @@ def test_a_quotient_relation_is_written_the_way_the_dfe_writes_it(template):
         assert not rel.quotient and "÷" not in equation
         substitutes = template.id.endswith("find-" + rel.y.name.replace(" ", "-"))
     assert ("substitute" in template.tags) == substitutes
-    assert template.difficulty == (1 if substitutes else 2)
+    # A decimal relation is one step harder (see the decimals tests below).
+    assert template.difficulty == (1 if substitutes else 2) + (rel.slug in DECIMALS)
     assert (", so " in item["explanation"]) == (not substitutes)
 
 
@@ -96,7 +107,7 @@ def test_items_have_the_content_item_shape_and_name_the_equation_they_rely_on(te
     assert item["topic"] == template.topic and item["learning_point"] == template.learning_point
     assert item["relies_on"][0] in RESULTS
     assert set(item["answer"]) == {"value", "unit"}
-    assert re.fullmatch(r"\d+", item["answer"]["value"]), "answers are whole numbers"
+    assert re.fullmatch(DECIMAL, item["answer"]["value"]), "an exact decimal, no trailing zero"
     assert item["template"] == {"id": template.id, "version": template.version, "seed": 1}
     assert item["verification"]["status"] == "draft"
     assert "facts" not in item
@@ -142,7 +153,7 @@ def _broken(template, change):
 @ALL
 def test_a_wrong_answer_is_caught(template):
     def wrong(q):
-        return {**q, "answer": {**q["answer"], "value": str(int(q["answer"]["value"]) + 1)}}
+        return {**q, "answer": {**q["answer"], "value": str(Fraction(q["answer"]["value"]) + 1)}}
     with pytest.raises(GenerationError):
         make_item(_broken(template, wrong), 1, NOW)
 
@@ -192,13 +203,15 @@ def test_the_work_is_bounded_by_small_finite_parameter_ranges(template):
 
 
 @ALL
-def test_every_possible_draw_gives_a_whole_number_answer_within_school_sizes(template):
+def test_every_possible_draw_gives_an_exact_answer_within_school_sizes(template):
     a, b = template.params
     for x in a.values():
         for y in b.values():
             q = template.write({a.name: x, b.name: y})
-            numbers = [int(n) for n in re.findall(r"\d+", q["prompt"].split("Give your")[0])]
-            assert all(1 <= n <= 5000 for n in numbers + [int(q["answer"]["value"])]), q["prompt"]
+            shown = re.findall(r"\d+(?:\.\d+)?", q["prompt"].split("Give your")[0])
+            shown.append(q["answer"]["value"])
+            assert all(re.fullmatch(DECIMAL, n) for n in shown), q["prompt"]
+            assert all(Fraction(1, 10) <= Fraction(n) <= 5000 for n in shown), q["prompt"]
 
 
 def test_committed_physics_items_match_a_fresh_generation():
@@ -209,9 +222,62 @@ def test_the_owner_preview_writes_the_unit_after_the_number():
     text = build.preview(REPO / COURSE.out_dir, COURSE)
     answers = re.findall(r"^- \*\*Answer:\*\* (.+)$", text, flags=re.M)
     assert len(answers) == len(TEMPLATES) * COURSE.count
-    assert all(re.fullmatch(r"\d+ [^\d ].*", a) for a in answers), answers[:3]
+    assert all(re.fullmatch(DECIMAL + r" [^\d ].*", a) for a in answers), answers[:3]
 
 
 def test_the_owner_preview_still_writes_a_currency_sign_before_the_number():
     assert build._answer({"answer": {"value": "126", "unit": "£"}}) == "£126"
     assert build._answer({"answer": {"value": "126"}}) == "126"
+
+
+# Decimals (S8, lead ruling 2026-12-08): one-decimal-place values held as exact fractions; answers
+# exact and ending within two decimal places, never rounded; no floats anywhere.
+def test_the_template_code_uses_no_floats():
+    source = (REPO / "services/maths/app/templates/gcse_physics.py").read_text()
+    assert "float" not in source and "round(" not in source
+    assert not re.search(r"(?<![\w.])\d+\.\d+(?![\w.])", source), "no decimal literals in the code"
+
+
+@ALL
+def test_only_the_decimal_relations_show_decimals_and_they_are_one_step_harder(template):
+    rel = _relation(template)
+    decimal = rel.slug in DECIMALS
+    assert decimal == any(q.places for q in (rel.y, rel.a, rel.b))
+    seen = False
+    for seed in range(1, 6):
+        item = make_item(template, seed, NOW)
+        text = item["prompt"] + " " + item["answer"]["value"]
+        seen = seen or "." in re.sub(r"\. |\.$", " ", text)
+    assert seen == decimal
+    base = 1 if "substitute" in template.tags else 2
+    assert template.difficulty == base + (1 if decimal else 0)
+
+
+@ALL
+def test_a_decimal_value_is_never_a_whole_number_and_never_ends_in_zero(template):
+    rel = _relation(template)
+    a, b = template.params
+    for name, param in (("a", a), ("b", b)):
+        if getattr(rel, name).places:
+            assert all(v % 10 for v in param.values()), f"{template.id}: {name} could be whole"
+    for x in a.values():
+        for y in b.values():
+            q = template.write({"a": x, "b": y})
+            for n in re.findall(r"\d+\.\d+", q["prompt"] + " " + q["answer"]["value"]):
+                assert not n.endswith("0") and not n.startswith("."), q["prompt"]
+            assert not q["answer"]["value"].startswith("."), "a leading zero is written: 0.5"
+
+
+@ALL
+@pytest.mark.parametrize("bad", ["0.30", "1.250", ".5", "5.", "1e2", "0.333"])
+def test_an_answer_not_written_as_a_plain_exact_decimal_is_refused(template, bad):
+    def wrong(q):
+        return {**q, "answer": {**q["answer"], "value": bad}}
+    with pytest.raises(GenerationError):
+        make_item(_broken(template, wrong), 1, NOW)
+
+
+def test_the_engine_expression_is_written_in_fractions_not_decimals():
+    for template in TEMPLATES:
+        expression = make_item(template, 1, NOW)["verify"]["expression"]
+        assert "." not in expression, f"{template.id}: {expression}"

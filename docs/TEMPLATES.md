@@ -256,6 +256,87 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
+
+`app/templates/alevel_cs_scheduling.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.2.1 (d): first come first served (when a process finishes), shortest job first (the
+finishing order with every process waiting from time 0, and when a process finishes with staggered
+arrivals), shortest remaining time and round robin (when a process finishes).
+
+- The CS engine (`app/cs/scheduling.py`) works out each schedule for the answer. Each `recheck`
+  checks the question is the one its parameters draw, reads the processes back from the question
+  and works the schedule out by its own second method (a closed formula for first come first
+  served, event-to-event jumps for shortest remaining time, one time unit at a time round the
+  remaining processes for round robin), then checks the answer, every stretch of processor time
+  the explanation lists and its final clause. The cross-check caught a recheck bug while the
+  templates were written (round robin skipped the next process after one finished), so the engine
+  and the recheck do disagree when either is wrong.
+- Every question states what it depends on: no time to switch between processes; for shortest job
+  first, that a process runs to the end once it starts; for shortest remaining time, that a shorter
+  arrival interrupts; for round robin, the time quantum, that all processes arrive at time 0 in
+  the listed order, that a process that still needs time joins the back of the queue and that a
+  process gives up the processor as soon as it finishes. Parameters are drawn so that no tie ever
+  decides a schedule (distinct needs; `srt_has_tie` for shortest remaining time).
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items the way each statement rules out (a wrong answer or order, a wrong stretch, a
+  changed need in the question) and expect the recheck to fail.
+- Every item declares how its algorithm works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the need for and functions of
+  systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
+- No model checks yet (no live model calls in this change).
+
+## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
+
+`app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for
+1.3.2 (d): `and-count` (how many rows a SELECT with AND returns); `or-items`, `like-items` (a `%` wildcard)
+and `join-items` (an INNER JOIN), which list the items in table order; and `delete-count` (how
+many rows a DELETE leaves).
+
+- The query is in the item's `code` with `code_language` `sql` (lead ruling 2026-12-09; schema
+  #729), and the table is one sentence of the question. The tables hold stock items and towns,
+  never people. A list answer gives the items in the order their rows are listed, and the question
+  says so.
+- The CS engine's SQL runner (`app/cs/sql.py`) is Python's built-in sqlite3, in memory, on tables
+  built for the question: no file, network or extension; an authorizer allows only reading the
+  question's tables (and, for a DELETE, deleting from the one named table); one statement only;
+  rows come back in the first table's listed order. Each `recheck` checks the question and query
+  are the ones its parameters draw, reads the table and the query back and filters the rows with
+  its own Python, then checks the answer, every row the explanation names and its last clause.
+- Parameters are drawn so each condition matters (AND: each part alone picks more rows; OR: each
+  part picks its own rows) and a list has two or three items.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer or order, a wrong row named, a changed query) and expect the
+  recheck to fail.
+- Every item declares how SQL behaves in `facts` (decision 0009) and needs individual approval.
+  Citations: the leaf's OCR location and the DfE line on databases (paragraph 5, page 2), the line
+  the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
+- Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
+  `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
+
+## A-Level Computer Science, strand 6a: compression (S5, 2026-12-10)
+
+`app/templates/alevel_cs_compression.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.3.1 (b): `rle-encode` and `rle-decode` (run length encoding of a text in the letters A
+to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict-decode`
+(dictionary coding of a six-word text with a five-word dictionary).
+
+- Every question states its convention: a run is written as its length followed by its character,
+  so XXX becomes 3X (runs of 1 to 6, so a count is one digit); for sizes, one byte for each
+  character of the text and for each count and character of the encoded form; dictionary numbers
+  count from 1. Parameters are drawn so that neighbouring runs use different letters, encoding
+  saves at least one byte, and a text uses at least four of the dictionary's words.
+- The CS engine (`app/cs/compression.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the text, code or dictionary back from the question and works
+  the answer out by a second method (regular expressions for runs and pairs, a lookup built from
+  the dictionary sentence), then checks the answer, the working the explanation gives and its
+  final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong run, pair, size or dictionary number in the working,
+  a changed question) and expect the recheck to fail.
+- Every item declares how its coding method works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
+  content line or annex topic covers compression. No model checks yet (no live model calls).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -265,8 +346,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 13 relations, 39
-  templates, 195 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
+  templates, 255 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -285,16 +366,31 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   | density = mass ÷ volume | `gcse-physics-8-4-1` | both |
   | pressure = force ÷ area | `gcse-physics-2-3-1` | both; separate-only |
 
-  Batches 1 to 3, all 2026-12-08: four, five and four relations.
+  | energy transferred = charge flow × potential difference | `gcse-physics-6-6-1` | both |
+
+  | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
+  | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
+  | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  Batches 1 to 4 and the decimals batch, all 2026-12-08.
+
+- **One decimal place (decimals batch).** A `Quantity` with `places=1` takes its values in
+  tenths (never a whole number, so nothing is shown as 3.0). Values are exact fractions
+  everywhere: no floats, no rounding, and the engine expression is written in fractions
+  (`(7/10) * 20`). An answer must be exact and end within two decimal places, written with a
+  leading digit and no trailing zero (0.7, 62.9, 1.25); anything else is refused. The recheck
+  works in whole tenths and hundredths. Decimal relations are one difficulty step harder (2 for
+  substitute, 3 for rearrange).
 
 - **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
   is marked `quotient`: the numbers are still a, b and their product y, but the explanation
   starts from the DfE's line, finding a is the substitution, and y and b are the
   rearrangements.
 
-- **Whole numbers, SI units, no rounding.** Every parameter is a whole number of at least 1, and
-  y is their product, so every answer is an exact whole number and nothing divides by zero.
-  Unit conversions, decimals and rounding (the design below) are not built yet.
+- **Exact values, SI units, no rounding.** Every parameter is a whole number of at least 1 (of
+  units, or of tenths for a one-decimal quantity), and y is the product, so every answer is
+  exact and nothing divides by zero. Unit conversions and rounding (the design below) are not
+  built yet.
 - **Sources.** Each item cites its topic leaf's DfE bullet (supports the question) and the DfE
   Appendix 1 equation (supports the answer), both copied from the tree and from
   `content/standard-results/gcse-physics.json`, never typed in the template. It names that
@@ -305,6 +401,47 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   (`exact.quantity`, `pnpm content:exact-check`).
 - Every question says which unit to answer in, and a guard test fails if one does not.
 - `core.make_item` now copies a template's `relies_on` and `exact` onto the item.
+
+## GCSE Chemistry, percentage yield (S8, 2026-12-08)
+
+`app/templates/gcse_chemistry.py`, course `gcse-chemistry`
+(`python -m app.templates.build --course gcse-chemistry`, part of `pnpm content:templates`), into
+`content/items/gcse-chemistry/templated/`; preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+
+- percentage yield = actual yield ÷ theoretical yield × 100 (DfE-C8.7.1, a separate-science
+  leaf), asked three ways: 3 templates, 15 draft items.
+- The DfE states no chemistry formulas, so the formula is a **definition** standard result
+  (`gcse-chemistry-result-percentage-yield`), signed off by the owner on 2026-12-08. Each item
+  names it in `relies_on` and cites only its DfE leaf.
+- Parameters: a whole-number percentage from 10 to 95 in fives, and a theoretical yield from 4
+  to 200 g in fours, so the actual yield is exact to one decimal place and never above the
+  theoretical yield. Exact fractions, no rounding, as in physics.
+- The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
+- `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
+  tenths of a gram, by repeated addition.
+
+### Second batch (S8, 2026-12-10): concentration, moles and gas volume
+
+Seven more templates, 35 draft items, in the same file and folder. They reuse the physics relation
+template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
+exact decimals and the independent recheck are the ones physics already uses.
+
+| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+
+- No substance is named and no formula is shown: a compound's name, formula or equation is a
+  chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
+  The questions say "a substance", "a solute" and "a gas", and a relative formula mass is given
+  as a number.
+- A relative formula mass has no unit and the molar gas volume is the constant 24 dm³, so neither
+  is ever the unknown; that is why two of the relations are asked two ways, not three.
+- Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
+- The units checker gained `mass_concentration` (g/dm³; the dimension of density).
+- Not built yet: concentration in mol/dm³ (next), and relative formula mass from a formula and
+  atom economy (they wait for the owner to approve a list of formulas and equations).
 
 ## Later
 

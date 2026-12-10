@@ -26,10 +26,10 @@ export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..
 export const DEFAULT_CACHE_DIR =
   process.env.REVISIONDEN_SOURCE_CACHE ?? join(homedir(), '.cache', 'revisionden', 'sources');
 
-export function isAllowedSource(url) {
+export function isAllowedSource(url, hosts = ALLOWED_HOSTS) {
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' && ALLOWED_HOSTS.includes(u.hostname);
+    return u.protocol === 'https:' && hosts.includes(u.hostname);
   } catch {
     return false;
   }
@@ -44,13 +44,15 @@ function insideRepo(dir, repoRoot) {
 
 /**
  * A source store: get(url) => { url, bytes, contentType, sha256, retrievedAt, fromCache }.
- * fetch and now are injected for tests.
+ * fetch and now are injected for tests. allowedHosts is ALLOWED_HOSTS unless a caller with its own
+ * ruling passes a longer list (only the fact-table quote check does: fact-quote-check.mjs).
  */
 export function createSourceStore({
   cacheDir = DEFAULT_CACHE_DIR,
   fetch = globalThis.fetch,
   now = () => new Date(),
   repoRoot = REPO_ROOT,
+  allowedHosts = ALLOWED_HOSTS,
 } = {}) {
   if (insideRepo(cacheDir, repoRoot)) {
     throw new Error(`the source cache must be outside the repository (got ${cacheDir})`);
@@ -74,7 +76,7 @@ export function createSourceStore({
 
   async function download(url) {
     const res = await fetch(url, { redirect: 'follow' });
-    if (res.url && !isAllowedSource(res.url)) {
+    if (res.url && !isAllowedSource(res.url, allowedHosts)) {
       throw new Error(`${url} redirected to a host that is not allowed (${res.url})`);
     }
     if (!res.ok) throw new Error(`${url}: download failed: HTTP ${res.status}`);
@@ -94,7 +96,8 @@ export function createSourceStore({
 
   return {
     async get(url, { refresh = false } = {}) {
-      if (!isAllowedSource(url)) throw new Error(`${url} is not an allowed official source`);
+      if (!isAllowedSource(url, allowedHosts))
+        throw new Error(`${url} is not an allowed official source`);
       return (!refresh && (await fromCache(url))) || download(url);
     },
   };
