@@ -51,6 +51,14 @@ def catch_a_memory_error_and_answer() -> str:             # the failure is handl
     return "the allocation was allowed"
 
 
+def spike(megabytes: int) -> str:                          # takes memory, gives it back, answers
+    held = bytearray(megabytes * MB)
+    for at in range(0, len(held), 4096):
+        held[at] = 1
+    del held
+    return "an answer worked out with too much memory"
+
+
 def nap(seconds: float) -> str:
     time.sleep(seconds)
     return "rested"
@@ -71,7 +79,7 @@ def gone(pid: int) -> bool:
 @pytest.fixture
 def tasks(monkeypatch):
     """The test's own work, named like the engine's. A forked worker inherits the names."""
-    for name in ("spin", "hoard", "swallow_a_memory_error", "break_", "nap",
+    for name in ("spin", "hoard", "swallow_a_memory_error", "break_", "nap", "spike",
                  "catch_a_memory_error_and_answer"):
         monkeypatch.setitem(budget_module.TASKS, name, f"tests.test_budget:{name}")
 
@@ -338,3 +346,31 @@ def test_slow_but_legal_algebra_in_a_content_check_is_over_budget(small):
                                           "answer": "x"}])
     assert result["ok"] is False and result["outcome"] == "over_budget"
     assert time.monotonic() - start < 1.5
+
+
+def test_memory_taken_and_given_back_between_two_looks_still_counts(tasks, monkeypatch):
+    """Codex on #786: the worker's memory is looked at every 20 ms and once more with the answer,
+    so work that took too much and gave it back in between was accepted. The worker's own
+    high-water mark is read with the answer. Here the looks are switched off (one every 30 s),
+    so only the high-water mark can see it."""
+    monkeypatch.setattr(budget_module, "LOOK_EVERY", 30)
+    budget = Budget(seconds=5, memory=64 * MB)
+    budget.run("check", ORDINARY)
+    worker = budget.worker_pid
+    with pytest.raises(OverBudget) as stopped:
+        budget.run("spike", 200)
+    assert stopped.value.what == "memory" and gone(worker)
+    assert budget.run("spike", 8).startswith("an answer")  # within the allowance: accepted
+    budget.close()
+
+
+def test_a_worker_that_has_used_half_its_allowance_is_replaced_before_it_can_fail_the_next(tasks):
+    """The high-water mark never comes down, so a worker that has honestly used most of its
+    allowance would fail whatever came next. Its answer is kept and it is quietly replaced."""
+    budget = Budget(seconds=5, memory=64 * MB)
+    budget.run("check", ORDINARY)
+    worker = budget.worker_pid
+    assert budget.run("spike", 40).startswith("an answer")
+    assert gone(worker) and budget.stopped == 0            # replaced, and not counted as a stop
+    assert budget.run("spike", 40).startswith("an answer")
+    budget.close()

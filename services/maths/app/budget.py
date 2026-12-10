@@ -9,8 +9,9 @@ budget, and it is enforced by stopping the work, not by ceasing to wait for it:
   async timeout could only stop waiting: the SymPy call would keep a CPU busy until it ended.
 - Memory: the worker's resident memory is watched while it works and it is killed above its
   allowance; an address-space limit (RLIMIT_AS, set in the worker) is the backstop for growth
-  between two looks. A result is also thrown away if the worker's peak memory went over the
-  allowance, or if it met a MemoryError: SymPy may swallow one and carry on with a wrong answer.
+  between two looks. A result is also thrown away if the most memory the worker ever held (its
+  high-water mark, sent with every answer) is over the allowance, or if it met a MemoryError:
+  SymPy may swallow one and carry on with a wrong answer.
 - Either way the caller gets ``OverBudget``: a distinct outcome, never "right" and never "wrong".
 
 One worker serves one piece of work at a time and keeps SymPy's caches warm between them, so
@@ -63,6 +64,18 @@ def _resident(pid: int | str = "self") -> int | None:
         return None
 
 
+def _high_water() -> int | None:  # pragma: no cover (runs in the worker)
+    """The most resident memory this process has held, in bytes, or None where it cannot be read."""
+    try:
+        with open("/proc/self/status") as status:
+            for line in status:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
 def _function(name: str):
     module, _, attribute = TASKS[name].partition(":")
     return getattr(importlib.import_module(module), attribute)
@@ -81,6 +94,12 @@ def _serve(connection: Connection, memory: int) -> None:  # pragma: no cover (ru
     except (OSError, ValueError):
         pass                                              # no /proc: the watcher is the limit
     out_of_memory = _watch_for_memory_errors()
+    try:
+        with open("/proc/self/clear_refs", "w") as clear:  # the high-water mark starts from here,
+            clear.write("5")                               # not from what the parent once held
+    except OSError:
+        pass
+    begun = max(begun or 0, _high_water() or 0) or None
     connection.send(("ready", begun))
     while True:
         try:
@@ -95,7 +114,9 @@ def _serve(connection: Connection, memory: int) -> None:  # pragma: no cover (ru
             reply = ("crash", f"{type(err).__name__}: {err}")
         if out_of_memory:                                 # raised anywhere, caught or not
             reply = ("memory", None)
-        connection.send(reply)
+        # With the answer goes the most memory the worker has held: the caller looks only now
+        # and then, and work can take too much and give it back between two looks.
+        connection.send((*reply, _high_water()))
         if reply[0] == "memory":
             os._exit(1)
 
@@ -239,15 +260,23 @@ class Budget:
                     self._stop()
                     raise OverBudget("memory", megabytes)
             try:
-                kind, value = self._connection.recv()
+                kind, value, high_water = self._connection.recv()
             except EOFError:                              # died mid-reply: the backstop limit
                 self._stop()
                 raise OverBudget("memory", megabytes) from None
-            if kind == "memory" or self._over_memory():
+            peaked = (high_water is not None and self._begun is not None
+                      and high_water - self._begun > self.memory)
+            if kind == "memory" or peaked or self._over_memory():
                 self._stop()
                 raise OverBudget("memory", megabytes)
             if self._clock() >= deadline:                 # in hand, but after the time was up
                 raise OverBudget("time", f"its time budget of {self.seconds:g} seconds")
+            if high_water is not None and self._begun is not None and (
+                    high_water - self._begun > self.memory // 2):
+                # The mark never comes down: a worker that has honestly used half its allowance
+                # is replaced now, so that it cannot fail whatever is asked of it next.
+                self._stop()
+                self.stopped -= 1
             if kind == "crash":
                 raise WorkerCrashed(value)
             return value
