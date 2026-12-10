@@ -439,6 +439,23 @@ test('the NHS hold covers any nhs.uk address, and only those', async () => {
   assert.deepEqual(await errorsFor([at('https://notnhs.uk/x')]), []);
 });
 
+test('the NHS hold cannot be dodged by how the address is written', async () => {
+  const at = (url) => row({ citations: [dfe('scope'), other('partial', { url })] });
+  // A trailing dot is the same host; so is any mix of upper and lower case.
+  await refused([at('https://www.nhs.uk./conditions/x')], /must be held/);
+  await refused([at('https://nhs.uk./x')], /must be held/);
+  await refused([at('https://WWW.NHS.UK/conditions/x')], /must be held/);
+});
+
+test('a citation whose address cannot be read is treated as needing the hold', async () => {
+  const at = (url) => row({ citations: [dfe('scope'), other('partial', { url })] });
+  const errors = await errorsFor([at('https://[not-a-host/x')]);
+  assert.ok(
+    errors.some((m) => /address cannot be read, so the row must be held/.test(m)),
+    errors.join(' | '),
+  );
+});
+
 test('a held row can never be verified, and is never among the rows a generator may use', async () => {
   await refused([verifiedRow({ held: true })], /a held row cannot be verified/);
   const usable = verifiedRow();

@@ -388,6 +388,8 @@ old file is flagged for re-review and stays in use until it has been re-reviewed
 A row that cites the NHS website (any `nhs.uk` address) in any role, stating, partial or scope,
 must be `held: true`, and so stays draft and is never used, until the solicitor has looked at the
 NHS terms (lead ruling 2026-12-08). The content validator refuses such a row that is not held.
+The host is compared lower-cased and without a trailing dot, and a citation whose address cannot
+be read also forces the hold.
 
 The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
 Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its

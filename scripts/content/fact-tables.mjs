@@ -21,22 +21,34 @@ function* leavesOf(nodes) {
   }
 }
 
-const onNhs = (c) => {
+/** A citation's host, lower-cased and without a trailing dot; null if its address cannot be read. */
+const hostOf = (c) => {
   try {
-    return /(^|\.)nhs\.uk$/.test(new URL(c.url).hostname);
+    return new URL(c.url).hostname.toLowerCase().replace(/\.+$/, '');
   } catch {
-    return false;
+    return null;
   }
 };
+const isNhs = (host) => /(^|\.)nhs\.uk$/.test(host);
 
 /**
  * Lead ruling 2026-12-08: NHS pages may be read for drafting and checking only until the
- * solicitor has looked at their terms, so a row that cites one in any role must be held.
+ * solicitor has looked at their terms, so a row that cites one in any role must be held. The
+ * check fails closed: an address that cannot be read is treated as if it might be the NHS.
  */
 function holdErrors(row) {
-  return row.held !== true && row.citations.some(onNhs)
-    ? ['a row that cites the NHS website must be held (held: true) until its terms are cleared']
-    : [];
+  if (row.held === true) return [];
+  const hosts = row.citations.map(hostOf);
+  const errors = [];
+  if (hosts.some((h) => h !== null && isNhs(h))) {
+    errors.push(
+      'a row that cites the NHS website must be held (held: true) until its terms are cleared',
+    );
+  }
+  if (hosts.includes(null)) {
+    errors.push("a citation's address cannot be read, so the row must be held (held: true)");
+  }
+  return errors;
 }
 
 /** What the route itself needs, whatever the row's status. */
