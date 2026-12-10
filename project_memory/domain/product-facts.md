@@ -222,7 +222,8 @@ Tags: #product #rules #limits #defaults
   loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
   exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
   "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
-  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  child is not taking. The notice names the course as the clashing subject GET /v1/subjects says
+  draws on others (W38), so a one-to-one pair reads the same whichever order the server lists it. On the parent dashboard (and its PDF) a Combined pupil's Biology,
   Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
   (paired grade)" row shows the pair's grade, with its target from the paired scale. The
   map's Subject selection labels a science reached through Combined Science.
