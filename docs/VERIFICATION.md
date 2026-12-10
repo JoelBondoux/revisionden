@@ -469,7 +469,12 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 | `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                                                                   |
 | `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                                                              |
 
-`--write` only changes draft content: verified versions are immutable.
+`--write` only changes draft content: verified versions are immutable. For `quote-check` and
+`exact-check`, `--write` without `--only <id>` (the whole folder) needs `--all`; without it the
+command writes nothing and says how many files it would rewrite (lead ruling 2026-12-10), so use
+`--only <id>` for the items you changed. A rerun replaces each check where it stands in the
+record and keeps the rest of the file as it was; only the check's time (`at`) is new, because
+the failed-batch recheck (`recheckedSince`) reads it.
 
 **The spending cap on the review** (S4, lead ruling 2026-12-09, the same pieces as the fact-row
 cap in #710). A run with `--review` needs four arguments: `--budget <usd>` (the approved cap),

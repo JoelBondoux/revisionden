@@ -1286,6 +1286,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Recording checks (S4, lead ruling 2026-12-10): `content:quote-check` and `content:exact-check`
+  `--write` over the whole folder needs `--all` (otherwise it writes nothing and prints how many
+  files it would rewrite); `--only <id>` writes one entry. A rerun replaces a check in place and
+  gives it a fresh `at` (kept on purpose: the failed-batch recheck, `recheckedSince`, reads it),
+  so a second run changes nothing else. `docs/VERIFICATION.md` section 9.
 - Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
   source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
   by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,

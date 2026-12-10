@@ -29,3 +29,20 @@ export async function replaceInFile(root, file, data) {
     await prettier.format(JSON.stringify(next), { ...options, parser: 'json' }),
   );
 }
+
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * The guard on a whole-folder --write (lead, 2026-12-10): unless --only or --all is given, says how
+ * many files and records a write would touch and returns false, so nothing is rewritten by accident.
+ * writable: [{ file }] for each record the write would change; noun: [one, many], what they are called.
+ */
+export function wholeFolderWriteAllowed(values, writable, { err, noun }) {
+  if (!values.write || values.only || values.all) return true;
+  const files = new Set(writable.map((w) => w.file)).size;
+  err(
+    `--write without --only would rewrite ${plural(files, 'file')} (${plural(writable.length, ...noun)}). ` +
+      'Add --all to write them all, or --only <id> to write one.',
+  );
+  return false;
+}
