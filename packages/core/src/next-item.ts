@@ -50,9 +50,12 @@ export interface Candidate {
   due?: boolean;
   /** F42: its look-alike group (`lookAlikeGroup`); missing means it looks like nothing else. */
   group?: string;
+  /** F44: its look-alike family (`lookAlikeFamily`), for order only; missing means its group. */
+  family?: string;
 }
 
 const groupOf = (c: Candidate) => c.group ?? `item:${c.itemId}`;
+const familyOf = (c: Candidate) => c.family ?? groupOf(c);
 
 export interface SelectNextItemsInput {
   topics: readonly TopicState[];
@@ -160,10 +163,14 @@ function poolsByTopic(topics: readonly TopicState[], candidates: readonly Candid
   for (const [topicId, pool] of pools) {
     const cards = pool.filter((c) => c.kind === 'flashcard');
     const questions = pool.filter((c) => c.kind === 'question');
-    const spreadCards = spreadLookAlikes(cards, groupOf);
+    // F44: then families apart in the queue too, so twins on different learning points are not
+    // taken one after the other while another kind waits (order only: every item stays).
+    const spreadCards = arrangeApart(spreadLookAlikes(cards, groupOf), familyOf);
     pools.set(topicId, [
       ...spreadCards,
-      ...spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf)),
+      ...arrangeApart(spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf)), familyOf, {
+        lastGroup: spreadCards.map(familyOf).at(-1),
+      }),
     ]);
   }
   return pools;
@@ -252,7 +259,7 @@ function keepLookAlikesApart(picked: readonly Candidate[], startRun: Run): Candi
     return counts;
   };
   // The topic run rule wins: an item goes next only if the rest can still keep it.
-  return arrangeApart(picked, groupOf, {
+  return arrangeApart(picked, familyOf, {
     fits: (c, placed, rest) => {
       const run = runAfter(placed, c);
       return run.length <= MAX_IN_A_ROW && canArrange(topicCounts(rest), run);

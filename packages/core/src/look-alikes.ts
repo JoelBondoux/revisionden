@@ -116,3 +116,67 @@ export function arrangeApart<T>(
 export function lookAlikeGroup(item: { id: string; learningPoint?: string | null }): string {
   return item.learningPoint ?? `item:${item.id}`;
 }
+
+/**
+ * F44: a question's opening (its first six words) with numbers, binary and hexadecimal masked,
+ * so every seed of one stem gives the same text ("In this floating point format the …").
+ */
+export function stemOpening(prompt: string): string {
+  return prompt
+    .replace(/\b[01]{4,}\b/g, '#')
+    .replace(/\b(0x)?[0-9A-F]{2,}\b/g, '#')
+    .replace(/-?\d+(\.\d+)?/g, '#')
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .slice(0, 6)
+    .join(' ');
+}
+
+/**
+ * F44: an item's look-alike family, for ORDER only: content's `look_alike` when set, else its
+ * opening (`stemOpening`), else its learning point, else the item itself. Twins on different
+ * learning points (CPU scheduling, SQL on one table, "What does this program print?") share a
+ * family, so they are kept apart. Which items are picked still follows `lookAlikeGroup`.
+ */
+export function lookAlikeFamily(item: {
+  id: string;
+  learningPoint?: string | null;
+  lookAlike?: string | null;
+  prompt?: string | null;
+}): string {
+  if (item.lookAlike) return item.lookAlike;
+  if (item.prompt?.trim()) return `stem:${stemOpening(item.prompt)}`;
+  return lookAlikeGroup(item);
+}
+
+/**
+ * F44: warm-ups first, then the lesson, never two of a family side by side where another item
+ * can go between them (an item waits for a later place; nothing is dropped).
+ */
+export function warmUpsThenLesson<T>(
+  warmUps: readonly T[],
+  lesson: readonly T[],
+  familyOf: (item: T) => string,
+): T[] {
+  // Warm-ups always open the lesson (F5); only what follows them is reordered.
+  const warm = arrangeApart(warmUps, familyOf);
+  return [...warm, ...arrangeApart(lesson, familyOf, { lastGroup: warm.map(familyOf).at(-1) })];
+}
+
+/** A standard lesson's length: what `GET /v1/student/learn/lesson` serves by default. */
+export const LESSON_LENGTH = 10;
+
+/**
+ * Owner decision (2026-12-10): whether a standard lesson on these items would have to repeat a
+ * look-alike family (`lookAlikeFamily`), because there are fewer families than questions in it.
+ * For content checks (S4) to catch a topic marked complete that still repeats; the app itself
+ * allows the repeat until the topic is expanded.
+ */
+export function lessonNeedsRepeat(
+  items: readonly Parameters<typeof lookAlikeFamily>[0][],
+  size = LESSON_LENGTH,
+): boolean {
+  const families = new Set(items.map(lookAlikeFamily)).size;
+  return Math.min(size, items.length) > families;
+}

@@ -26,6 +26,10 @@ import {
   selectNextItems,
   lookAlikeGroup,
   spreadLookAlikes,
+  arrangeApart,
+  lookAlikeFamily,
+  warmUpsThenLesson,
+  LESSON_LENGTH,
   topicMastery,
   xpForAnswer,
   type Candidate,
@@ -62,6 +66,7 @@ import {
   type ItemRow,
 } from '../learning/items';
 import type { MathsEngine } from '../learning/maths-engine';
+import { familyOfItem } from '../learning/items';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
@@ -91,7 +96,7 @@ const LessonQuerySchema = z
   .object({
     subjectId: z.string().min(1).optional(),
     topicId: z.string().min(1).optional(),
-    count: z.coerce.number().int().min(1).max(20).default(10),
+    count: z.coerce.number().int().min(1).max(20).default(LESSON_LENGTH),
   })
   .refine((q) => q.subjectId || q.topicId, 'Give a subjectId or a topicId');
 
@@ -188,8 +193,15 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             kind: 'flashcard',
             due: (dueAt.get(item.id) ?? now) <= now,
             group: lookAlikeGroup(item),
+            family: familyOfItem(item),
           }
-        : { itemId: item.id, topicId: item.topicId, kind: 'question', group: lookAlikeGroup(item) },
+        : {
+            itemId: item.id,
+            topicId: item.topicId,
+            kind: 'question',
+            group: lookAlikeGroup(item),
+            family: familyOfItem(item),
+          },
     );
     const topicIds = [...new Set(rows.map((r) => r.item.topicId))];
     const picked = selectNextItems({
@@ -213,7 +225,18 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     const pickable = await pickableFor(db, studentId, selectable);
     const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
     const warmIds = new Set(warm.map((i) => i.id));
-    return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
+    // F44: warm-ups first, but never next to a lesson question of their family where another
+    // question can go between them.
+    return warmUpsThenLesson(
+      warm,
+      list.filter((i) => !warmIds.has(i.id)),
+      (i) =>
+        lookAlikeFamily({
+          id: i.id,
+          learningPoint: i.learningPoint ?? null,
+          prompt: 'prompt' in i ? i.prompt : 'front' in i ? i.front : null,
+        }),
+    );
   }
 
   app.get('/lesson', async (c) => {
@@ -223,9 +246,12 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
       // F42: look-alikes (one template or learning point) spread out, never back to back.
-      const loaded = spreadLookAlikes(
-        await loadItems(studentId, inArray(items.topicId, topicIds)),
-        (r) => lookAlikeGroup(r.item),
+      // F44: then look-alike families apart (twins on different learning points); order only.
+      const loaded = arrangeApart(
+        spreadLookAlikes(await loadItems(studentId, inArray(items.topicId, topicIds)), (r) =>
+          lookAlikeGroup(r.item),
+        ),
+        (r) => familyOfItem(r.item),
       );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
@@ -309,6 +335,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         difficulty: item.difficulty ?? 3,
         type: item.type as ItemType,
         group: lookAlikeGroup(item),
+        family: familyOfItem(item),
       })),
       { rng: createRng(now.getTime()) },
     );

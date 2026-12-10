@@ -96,6 +96,32 @@
     3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
     order before. To keep two look-alike cards apart, a question can go between them; otherwise
     due cards still come first.
+  - Look-alike families (F44, owner bug report 2026-12-10: two near-identical questions side by
+    side in the A-Level Computer Science starting test). Questions on different learning points
+    can still look the same ("What does this program print?", CPU scheduling of processes A to
+    D, SQL on one table). A family is content's `look_alike` when set, else the question's first
+    six words with numbers, binary and hexadecimal masked, else the learning point
+    (`lookAlikeFamily`). Every picker (starting test, topic, unit and subject lessons, warm-ups,
+    the 5-a-day, recall) keeps two of a family apart wherever another question can go between.
+    Families change only the order: which questions are picked still follows the learning point,
+    and nothing is dropped. Warm-ups still come first unless that would put a look-alike next to
+    them. A same-learning-point retry after a wrong answer (F5) is unchanged.
+  - Topics with too few kinds (owner decision, 2026-12-10): a topic that has fewer look-alike
+    families than a lesson needs (for example one template with seven seeds) **stays as it is
+    until the topic is expanded**: the lesson repeats a family when nothing else is left, with
+    no per-lesson cap and no top-up from other topics. Once a topic is complete, a content check
+    must show that a standard lesson (10 questions, `LESSON_LENGTH`) needs no repeat. The check
+    calls core's `lessonNeedsRepeat` (in `packages/core/src/look-alikes.ts`), which uses the
+    same family rule as the app.
+  - The target for a finished product (owner, 2026-12-10: "For the final product I would not
+    want kind twice at all on any subject"): no look-alike family twice within one lesson, in
+    every subject. Until a topic has enough kinds, lessons stay as above and the order keeps
+    look-alikes apart; the content check holds every topic declared complete to the strict rule.
+    The owner added (2026-12-10): "...Or even in a 6 question run...": the rule is for every
+    run, whatever its length (starting test, 5-a-day, warm-ups, recall, lessons). Where the
+    questions a run can draw on hold at least as many families as the run has questions, it must
+    pick different families, not only keep them apart (to be built in F45). Where they hold
+    fewer, the decision above applies.
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
