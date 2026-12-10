@@ -24,7 +24,8 @@ nothing is taken on trust. A claim is one of:
 - ``consistent(M, b)``: the equations M v = b have at least one solution (numbers only).
 - ``not`` in front of ``defined``, ``parallel`` or ``consistent`` claims the opposite.
 - ``... or ...`` between claims: proved when any part is proved, proved false only when every part
-  is proved false. A side of ``=`` that is not defined makes the claim false.
+  is false for every value of the letters (parts each false at a value of their own prove
+  nothing). A side of ``=`` that is not defined makes the claim false.
 
 Each claim is decided as proved, proved false, or not decided; equality is the engine's one exact
 rule (``is_zero``), and a difference is proved only by numbers that are clearly apart.
@@ -78,17 +79,19 @@ def _entries(value: Value) -> list:
     return list(value) if _is_matrix(value) else [value]
 
 
-def _proved_different(a: Value, b: Value) -> bool:
+def _proved_different(a: Value, b: Value, everywhere: bool = False) -> bool:
     """True when the two values are proved not to be the same: a matrix against a number, sizes
-    that differ, or an entry that is clearly different (for some values of any letters)."""
+    that differ, or an entry that is clearly different (for some values of any letters). With
+    ``everywhere``, only what makes them different for EVERY value of the letters counts: an entry
+    whose difference has no letters in it."""
     if _is_matrix(a) != _is_matrix(b):
         return True
     if _is_matrix(a) and a.shape != b.shape:
         return True
     differences = [x - y for x, y in zip(_entries(a), _entries(b))]
     letters = sorted(set().union(*(d.free_symbols for d in differences)), key=str)
-    if not letters:
-        return any(clearly_different(d, 0) for d in differences)
+    if not letters or everywhere:
+        return any(clearly_different(d, 0) for d in differences if not d.free_symbols)
     for sample in samples(len(letters)):
         values = dict(zip(letters, sample))
         for difference in differences:
@@ -106,7 +109,7 @@ def _value(text: str, names: Names, conditions: list | None = None) -> Value:
     return value
 
 
-def _compare(left: str, right: str, names: Names, different: bool) -> bool | None:
+def _compare(left: str, right: str, names: Names, different: bool, everywhere: bool = False) -> bool | None:
     """X = Y, or X != Y when ``different``. Something that does not exist is not equal to anything,
     so X = Y is false. X != Y is then not decided either way: it is no proof that an option is
     right, and no proof that it is wrong. Say that X does not exist with ``not defined(X)``."""
@@ -116,12 +119,12 @@ def _compare(left: str, right: str, names: Names, different: bool) -> bool | Non
         return None if different else False
     if same_value(a, b):
         return not different
-    if _proved_different(a, b):
+    if _proved_different(a, b, everywhere):
         return different
     return None
 
 
-def _defined(arguments: list[str], names: Names) -> bool | None:
+def _defined(arguments: list[str], names: Names, everywhere: bool = False) -> bool | None:
     if len(arguments) != 1:
         raise ValueError("defined(...) takes one expression")
     conditions: list = []
@@ -140,7 +143,7 @@ def _column(text: str, names: Names) -> ImmutableMatrix:
     return value
 
 
-def _parallel(arguments: list[str], names: Names) -> bool | None:
+def _parallel(arguments: list[str], names: Names, everywhere: bool = False) -> bool | None:
     if len(arguments) != 2:
         raise ValueError("parallel(u, v) takes two column vectors")
     u, v = (_column(a, names) for a in arguments)
@@ -150,10 +153,10 @@ def _parallel(arguments: list[str], names: Names) -> bool | None:
     minors = [ImmutableMatrix([[u[i] * v[j] - u[j] * v[i]]]) for i in range(u.rows) for j in range(i + 1, u.rows)]
     if all(is_zero(minor[0]) for minor in minors):
         return True
-    return False if any(_proved_different(minor, zero) for minor in minors) else None
+    return False if any(_proved_different(minor, zero, everywhere) for minor in minors) else None
 
 
-def _consistent(arguments: list[str], names: Names) -> bool | None:
+def _consistent(arguments: list[str], names: Names, everywhere: bool = False) -> bool | None:
     if len(arguments) != 2:
         raise ValueError("consistent(M, b) takes a matrix and a column vector")
     matrix, column = _value(arguments[0], names), _column(arguments[1], names)
@@ -164,7 +167,7 @@ def _consistent(arguments: list[str], names: Names) -> bool | None:
     return matrix.rank(iszerofunc=is_zero) == matrix.row_join(column).rank(iszerofunc=is_zero)
 
 
-PREDICATES: dict[str, Callable[[list[str], Names], bool | None]] = {
+PREDICATES: dict[str, Callable[[list[str], Names, bool], bool | None]] = {
     "defined": _defined, "parallel": _parallel, "consistent": _consistent}
 
 
@@ -175,32 +178,38 @@ def decide(claim: str, names: Names | None = None) -> bool | None:
     parts = re.split(r"\s+or\s+", f" {normalise(claim)} ")
     if len(parts) == 1:
         return _decide_one(claim, parts[0], names)
-    # Either/or: proved when any part is proved, proved false only when every part is.
+    # Either/or: proved when any part is proved. A claim with letters is a statement about every
+    # value of them, so it is proved false only by ONE value at which every part is false. Parts
+    # that are each false at a value of their own prove nothing; the engine looks for no shared
+    # value, so it counts only parts that are false for every value (sizes that differ, something
+    # that does not exist, entries that differ by a number).
     results = [_decide_one(claim, part, names) for part in parts]
     if True in results:
         return True
-    return False if all(result is False for result in results) else None
+    if not all(result is False for result in results):
+        return None
+    return False if all(_decide_one(claim, part, names, everywhere=True) is False for part in parts) else None
 
 
-def _decide_one(claim: str, text: str, names: Names) -> bool | None:
+def _decide_one(claim: str, text: str, names: Names, everywhere: bool = False) -> bool | None:
     text = text.strip()
     negated = re.match(r"^not\s+(.*)$", text, re.DOTALL)
     if negated:
         inner = PREDICATE.match(negated.group(1).strip())
         if not inner:
             raise ValueError(f"'not' goes in front of defined(...), parallel(...) or consistent(...): {claim!r}")
-        result = PREDICATES[inner.group(1)](_split_arguments(inner.group(2)), names)
+        result = PREDICATES[inner.group(1)](_split_arguments(inner.group(2)), names, everywhere)
         return None if result is None else not result
     predicate = PREDICATE.match(text)
     if predicate:
-        return PREDICATES[predicate.group(1)](_split_arguments(predicate.group(2)), names)
+        return PREDICATES[predicate.group(1)](_split_arguments(predicate.group(2)), names, everywhere)
     if text.count("=") != 1:
         raise ValueError(f"A claim is X = Y, X != Y, defined(X), parallel(u, v) or consistent(M, b): {claim!r}")
     different = "!=" in text
     left, right = text.split("!=" if different else "=")
     if not left.strip() or not right.strip():
         raise ValueError(f"A claim needs something on each side of the = sign: {claim!r}")
-    return _compare(left, right, names, different)
+    return _compare(left, right, names, different, everywhere)
 
 
 def _names(where) -> Names:

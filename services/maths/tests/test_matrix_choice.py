@@ -485,3 +485,32 @@ def test_a_named_matrix_may_not_hold_an_entry_that_depends_on_a_letter_being_non
     check = {"id": "x", "kind": "matrix_choice", "answer": 0, "where": {"M": "[[1/k, 0], [0, 1]]"},
              "options": [["defined(M)"], ["not defined(M)"]]}
     assert run_check(check)["ok"] is False
+
+
+def test_an_either_or_claim_with_letters_is_not_disproved_one_part_at_a_time():
+    # With t = abs(k) - 5/2 this says abs(t) = t or abs(t) = -t: true for every k. Each part alone
+    # is false for some k (the first at k = 2, the second at k = -3), which disproves neither the
+    # claim nor an option that states it.
+    whole = "[[abs(abs(k)-5/2)]] = [[abs(k)-5/2]] or [[abs(abs(k)-5/2)]] = [[5/2-abs(k)]]"
+    assert decide("[[abs(abs(k)-5/2)]] = [[abs(k)-5/2]]") is False
+    assert decide("[[abs(abs(k)-5/2)]] = [[5/2-abs(k)]]") is False
+    assert decide(whole) is None
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [["1 = 1"], [whole]]}
+    assert run_check(check)["ok"] is False
+    from app.matrix_choice import _names
+    named = _names({"M": "[[k, 0], [0, 1]]"})
+    assert decide("det(M) = 1 or det(M) = 2", named) is None
+    assert decide("parallel([[k], [1]], [[1], [1]]) or parallel([[k], [1]], [[2], [1]])") is None
+
+
+@pytest.mark.parametrize("claim", [
+    "[[k]] = [[k, 1]] or 1 = 2",                       # sizes differ whatever k is
+    "defined([[k, 1]] [[k, 1]]) or 1 = 2",             # sizes do not fit whatever k is
+    "[[k]] = [[k + 1]] or [[k]] = [[k + 2]]",          # each part is false for EVERY k
+])
+def test_an_either_or_claim_with_letters_is_still_disproved_when_every_part_is_false_for_every_value(claim):
+    assert decide(claim) is False
+
+
+def test_an_either_or_claim_with_letters_is_still_proved_by_one_part():
+    assert decide("[[k]] = [[k + 1]] or [[2 k]] = [[k + k]]") is True
