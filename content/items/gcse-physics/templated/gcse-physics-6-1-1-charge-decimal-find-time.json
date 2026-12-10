@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-6-1-1-t-charge-decimal-find-time-01",
+    "topic": "gcse-physics-6-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-1-1-lp-charge-decimal-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A current of 1.5 A flows in a circuit until the charge flow is 22.5 C. Calculate the time taken. Give your answer in seconds (s).",
+    "answer": { "value": "15", "unit": "s" },
+    "verify": { "expression": "(45/2) / (3/2)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 22.5 ÷ 1.5", "A1 for 15"],
+    "hint": "Use the equation charge flow = current × time, then rearrange it to make time the subject.",
+    "explanation": "Charge flow = current × time, so time = charge flow ÷ current = 22.5 ÷ 1.5 = 15 s.",
+    "exact": { "quantity": "time" },
+    "relies_on": ["gcse-physics-result-charge-flow"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "charge flow = current x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-1-charge-decimal-find-time", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-1-charge-decimal-find-time v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-1-charge-decimal-find-time (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:27Z",
+          "notes": "s is a unit of time"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:27Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-1-t-charge-decimal-find-time-02",
+    "topic": "gcse-physics-6-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-1-1-lp-charge-decimal-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A current of 0.1 A flows in a circuit until the charge flow is 8.5 C. Calculate the time taken. Give your answer in seconds (s).",
+    "answer": { "value": "85", "unit": "s" },
+    "verify": { "expression": "(17/2) / (1/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 8.5 ÷ 0.1", "A1 for 85"],
+    "hint": "Use the equation charge flow = current × time, then rearrange it to make time the subject.",
+    "explanation": "Charge flow = current × time, so time = charge flow ÷ current = 8.5 ÷ 0.1 = 85 s.",
+    "exact": { "quantity": "time" },
+    "relies_on": ["gcse-physics-result-charge-flow"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "charge flow = current x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-1-charge-decimal-find-time", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-1-charge-decimal-find-time v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-1-charge-decimal-find-time (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:28Z",
+          "notes": "s is a unit of time"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:28Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-1-t-charge-decimal-find-time-03",
+    "topic": "gcse-physics-6-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-1-1-lp-charge-decimal-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A current of 1.7 A flows in a circuit until the charge flow is 51 C. Calculate the time taken. Give your answer in seconds (s).",
+    "answer": { "value": "30", "unit": "s" },
+    "verify": { "expression": "51 / (17/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 51 ÷ 1.7", "A1 for 30"],
+    "hint": "Use the equation charge flow = current × time, then rearrange it to make time the subject.",
+    "explanation": "Charge flow = current × time, so time = charge flow ÷ current = 51 ÷ 1.7 = 30 s.",
+    "exact": { "quantity": "time" },
+    "relies_on": ["gcse-physics-result-charge-flow"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "charge flow = current x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-1-charge-decimal-find-time", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-1-charge-decimal-find-time v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-1-charge-decimal-find-time (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:29Z",
+          "notes": "s is a unit of time"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:29Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-1-t-charge-decimal-find-time-04",
+    "topic": "gcse-physics-6-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-1-1-lp-charge-decimal-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A current of 1.7 A flows in a circuit until the charge flow is 68 C. Calculate the time taken. Give your answer in seconds (s).",
+    "answer": { "value": "40", "unit": "s" },
+    "verify": { "expression": "68 / (17/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 68 ÷ 1.7", "A1 for 40"],
+    "hint": "Use the equation charge flow = current × time, then rearrange it to make time the subject.",
+    "explanation": "Charge flow = current × time, so time = charge flow ÷ current = 68 ÷ 1.7 = 40 s.",
+    "exact": { "quantity": "time" },
+    "relies_on": ["gcse-physics-result-charge-flow"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "charge flow = current x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-1-charge-decimal-find-time", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-1-charge-decimal-find-time v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-1-charge-decimal-find-time (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:30Z",
+          "notes": "s is a unit of time"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:30Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-1-t-charge-decimal-find-time-05",
+    "topic": "gcse-physics-6-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-1-1-lp-charge-decimal-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A current of 0.5 A flows in a circuit until the charge flow is 55 C. Calculate the time taken. Give your answer in seconds (s).",
+    "answer": { "value": "110", "unit": "s" },
+    "verify": { "expression": "55 / (1/2)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 55 ÷ 0.5", "A1 for 110"],
+    "hint": "Use the equation charge flow = current × time, then rearrange it to make time the subject.",
+    "explanation": "Charge flow = current × time, so time = charge flow ÷ current = 55 ÷ 0.5 = 110 s.",
+    "exact": { "quantity": "time" },
+    "relies_on": ["gcse-physics-result-charge-flow"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "charge flow = current x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-1-charge-decimal-find-time", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-1-charge-decimal-find-time v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-1-charge-decimal-find-time (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:31Z",
+          "notes": "s is a unit of time"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:31Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

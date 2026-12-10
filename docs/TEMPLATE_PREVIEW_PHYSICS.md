@@ -1648,7 +1648,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference = 50 × 14 = 700 J.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference.
 - **Marks (2):** M1 for 50 × 14; A1 for 700
-- Seed 1, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A charge of 12 C flows through a lamp. The potential difference across the lamp is 7 V. Calculate the energy transferred. Give your answer in joules (J).
 
@@ -1656,7 +1656,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference = 12 × 7 = 84 J.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference.
 - **Marks (2):** M1 for 12 × 7; A1 for 84
-- Seed 2, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A charge of 47 C flows through a lamp. The potential difference across the lamp is 2 V. Calculate the energy transferred. Give your answer in joules (J).
 
@@ -1664,7 +1664,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference = 47 × 2 = 94 J.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference.
 - **Marks (2):** M1 for 47 × 2; A1 for 94
-- Seed 3, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A charge of 33 C flows through a lamp. The potential difference across the lamp is 6 V. Calculate the energy transferred. Give your answer in joules (J).
 
@@ -1672,7 +1672,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference = 33 × 6 = 198 J.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference.
 - **Marks (2):** M1 for 33 × 6; A1 for 198
-- Seed 4, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A charge of 13 C flows through a lamp. The potential difference across the lamp is 13 V. Calculate the energy transferred. Give your answer in joules (J).
 
@@ -1680,7 +1680,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference = 13 × 13 = 169 J.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference.
 - **Marks (2):** M1 for 13 × 13; A1 for 169
-- Seed 5, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-6-6-1-energy-charge-pd-find-charge-flow (gcse-physics-6-6-1, 5 questions)
 
@@ -1690,7 +1690,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 1056 ÷ 24 = 44 C.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
 - **Marks (2):** M1 for 1056 ÷ 24; A1 for 44
-- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A lamp transfers 210 J of energy. The potential difference across the lamp is 21 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
 
@@ -1698,7 +1698,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 210 ÷ 21 = 10 C.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
 - **Marks (2):** M1 for 210 ÷ 21; A1 for 10
-- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A lamp transfers 85 J of energy. The potential difference across the lamp is 17 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
 
@@ -1706,7 +1706,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 85 ÷ 17 = 5 C.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
 - **Marks (2):** M1 for 85 ÷ 17; A1 for 5
-- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A lamp transfers 520 J of energy. The potential difference across the lamp is 13 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
 
@@ -1714,7 +1714,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 520 ÷ 13 = 40 C.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
 - **Marks (2):** M1 for 520 ÷ 13; A1 for 40
-- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A lamp transfers 80 J of energy. The potential difference across the lamp is 20 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
 
@@ -1722,7 +1722,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 80 ÷ 20 = 4 C.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
 - **Marks (2):** M1 for 80 ÷ 20; A1 for 4
-- Seed 6, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-6-6-1-energy-charge-pd-find-potential-difference (gcse-physics-6-6-1, 5 questions)
 
@@ -1732,7 +1732,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 14 ÷ 2 = 7 V.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
 - **Marks (2):** M1 for 14 ÷ 2; A1 for 7
-- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A lamp transfers 444 J of energy when a charge of 37 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
 
@@ -1740,7 +1740,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 444 ÷ 37 = 12 V.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
 - **Marks (2):** M1 for 444 ÷ 37; A1 for 12
-- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A lamp transfers 132 J of energy when a charge of 6 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
 
@@ -1748,7 +1748,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 132 ÷ 6 = 22 V.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
 - **Marks (2):** M1 for 132 ÷ 6; A1 for 22
-- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A lamp transfers 810 J of energy when a charge of 45 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
 
@@ -1756,7 +1756,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 810 ÷ 45 = 18 V.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
 - **Marks (2):** M1 for 810 ÷ 45; A1 for 18
-- Seed 4, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A lamp transfers 504 J of energy when a charge of 21 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
 
@@ -1764,4 +1764,382 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 504 ÷ 21 = 24 V.
 - **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
 - **Marks (2):** M1 for 504 ÷ 21; A1 for 24
-- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-5-spring-find-force (gcse-physics-2-1-5, 5 questions)
+
+### 1. A spring has a spring constant of 20 N/m. Its extension is 0.7 m. Calculate the force exerted by the spring. Give your answer in newtons (N).
+
+- **Answer:** 14 N
+- **Explanation:** Force = extension × spring constant = 0.7 × 20 = 14 N.
+- **Hint:** Use the equation force = extension × spring constant.
+- **Marks (2):** M1 for 0.7 × 20; A1 for 14
+- Seed 1, difficulty 2, `gcse-physics-2-1-5-t-spring-find-force-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A spring has a spring constant of 70 N/m. Its extension is 0.4 m. Calculate the force exerted by the spring. Give your answer in newtons (N).
+
+- **Answer:** 28 N
+- **Explanation:** Force = extension × spring constant = 0.4 × 70 = 28 N.
+- **Hint:** Use the equation force = extension × spring constant.
+- **Marks (2):** M1 for 0.4 × 70; A1 for 28
+- Seed 2, difficulty 2, `gcse-physics-2-1-5-t-spring-find-force-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A spring has a spring constant of 160 N/m. Its extension is 0.4 m. Calculate the force exerted by the spring. Give your answer in newtons (N).
+
+- **Answer:** 64 N
+- **Explanation:** Force = extension × spring constant = 0.4 × 160 = 64 N.
+- **Hint:** Use the equation force = extension × spring constant.
+- **Marks (2):** M1 for 0.4 × 160; A1 for 64
+- Seed 3, difficulty 2, `gcse-physics-2-1-5-t-spring-find-force-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A spring has a spring constant of 40 N/m. Its extension is 0.2 m. Calculate the force exerted by the spring. Give your answer in newtons (N).
+
+- **Answer:** 8 N
+- **Explanation:** Force = extension × spring constant = 0.2 × 40 = 8 N.
+- **Hint:** Use the equation force = extension × spring constant.
+- **Marks (2):** M1 for 0.2 × 40; A1 for 8
+- Seed 4, difficulty 2, `gcse-physics-2-1-5-t-spring-find-force-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A spring has a spring constant of 150 N/m. Its extension is 0.5 m. Calculate the force exerted by the spring. Give your answer in newtons (N).
+
+- **Answer:** 75 N
+- **Explanation:** Force = extension × spring constant = 0.5 × 150 = 75 N.
+- **Hint:** Use the equation force = extension × spring constant.
+- **Marks (2):** M1 for 0.5 × 150; A1 for 75
+- Seed 5, difficulty 2, `gcse-physics-2-1-5-t-spring-find-force-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-2-1-5-spring-find-extension (gcse-physics-2-1-5, 5 questions)
+
+### 1. A spring has a spring constant of 120 N/m. It exerts a force of 84 N. Calculate the extension of the spring. Give your answer in metres (m).
+
+- **Answer:** 0.7 m
+- **Explanation:** Force = extension × spring constant, so extension = force ÷ spring constant = 84 ÷ 120 = 0.7 m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make extension the subject.
+- **Marks (2):** M1 for 84 ÷ 120; A1 for 0.7
+- Seed 1, difficulty 3, `gcse-physics-2-1-5-t-spring-find-extension-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A spring has a spring constant of 80 N/m. It exerts a force of 16 N. Calculate the extension of the spring. Give your answer in metres (m).
+
+- **Answer:** 0.2 m
+- **Explanation:** Force = extension × spring constant, so extension = force ÷ spring constant = 16 ÷ 80 = 0.2 m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make extension the subject.
+- **Marks (2):** M1 for 16 ÷ 80; A1 for 0.2
+- Seed 2, difficulty 3, `gcse-physics-2-1-5-t-spring-find-extension-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A spring has a spring constant of 150 N/m. It exerts a force of 75 N. Calculate the extension of the spring. Give your answer in metres (m).
+
+- **Answer:** 0.5 m
+- **Explanation:** Force = extension × spring constant, so extension = force ÷ spring constant = 75 ÷ 150 = 0.5 m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make extension the subject.
+- **Marks (2):** M1 for 75 ÷ 150; A1 for 0.5
+- Seed 3, difficulty 3, `gcse-physics-2-1-5-t-spring-find-extension-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A spring has a spring constant of 70 N/m. It exerts a force of 35 N. Calculate the extension of the spring. Give your answer in metres (m).
+
+- **Answer:** 0.5 m
+- **Explanation:** Force = extension × spring constant, so extension = force ÷ spring constant = 35 ÷ 70 = 0.5 m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make extension the subject.
+- **Marks (2):** M1 for 35 ÷ 70; A1 for 0.5
+- Seed 4, difficulty 3, `gcse-physics-2-1-5-t-spring-find-extension-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A spring has a spring constant of 50 N/m. It exerts a force of 10 N. Calculate the extension of the spring. Give your answer in metres (m).
+
+- **Answer:** 0.2 m
+- **Explanation:** Force = extension × spring constant, so extension = force ÷ spring constant = 10 ÷ 50 = 0.2 m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make extension the subject.
+- **Marks (2):** M1 for 10 ÷ 50; A1 for 0.2
+- Seed 6, difficulty 3, `gcse-physics-2-1-5-t-spring-find-extension-06`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-2-1-5-spring-find-spring-constant (gcse-physics-2-1-5, 5 questions)
+
+### 1. A spring exerts a force of 96 N when its extension is 0.8 m. Calculate the spring constant of the spring. Give your answer in newtons per metre (N/m).
+
+- **Answer:** 120 N/m
+- **Explanation:** Force = extension × spring constant, so spring constant = force ÷ extension = 96 ÷ 0.8 = 120 N/m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make spring constant the subject.
+- **Marks (2):** M1 for 96 ÷ 0.8; A1 for 120
+- Seed 1, difficulty 3, `gcse-physics-2-1-5-t-spring-find-spring-constant-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A spring exerts a force of 8 N when its extension is 0.8 m. Calculate the spring constant of the spring. Give your answer in newtons per metre (N/m).
+
+- **Answer:** 10 N/m
+- **Explanation:** Force = extension × spring constant, so spring constant = force ÷ extension = 8 ÷ 0.8 = 10 N/m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make spring constant the subject.
+- **Marks (2):** M1 for 8 ÷ 0.8; A1 for 10
+- Seed 2, difficulty 3, `gcse-physics-2-1-5-t-spring-find-spring-constant-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A spring exerts a force of 32 N when its extension is 0.8 m. Calculate the spring constant of the spring. Give your answer in newtons per metre (N/m).
+
+- **Answer:** 40 N/m
+- **Explanation:** Force = extension × spring constant, so spring constant = force ÷ extension = 32 ÷ 0.8 = 40 N/m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make spring constant the subject.
+- **Marks (2):** M1 for 32 ÷ 0.8; A1 for 40
+- Seed 3, difficulty 3, `gcse-physics-2-1-5-t-spring-find-spring-constant-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A spring exerts a force of 75 N when its extension is 0.5 m. Calculate the spring constant of the spring. Give your answer in newtons per metre (N/m).
+
+- **Answer:** 150 N/m
+- **Explanation:** Force = extension × spring constant, so spring constant = force ÷ extension = 75 ÷ 0.5 = 150 N/m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make spring constant the subject.
+- **Marks (2):** M1 for 75 ÷ 0.5; A1 for 150
+- Seed 4, difficulty 3, `gcse-physics-2-1-5-t-spring-find-spring-constant-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A spring exerts a force of 20 N when its extension is 0.4 m. Calculate the spring constant of the spring. Give your answer in newtons per metre (N/m).
+
+- **Answer:** 50 N/m
+- **Explanation:** Force = extension × spring constant, so spring constant = force ÷ extension = 20 ÷ 0.4 = 50 N/m.
+- **Hint:** Use the equation force = extension × spring constant, then rearrange it to make spring constant the subject.
+- **Marks (2):** M1 for 20 ÷ 0.4; A1 for 50
+- Seed 5, difficulty 3, `gcse-physics-2-1-5-t-spring-find-spring-constant-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-2-pd-decimal-find-potential-difference (gcse-physics-6-1-2, 5 questions)
+
+### 1. A current of 1.7 A flows through a resistor of resistance 37 Ω. Calculate the potential difference across the resistor. Give your answer in volts (V).
+
+- **Answer:** 62.9 V
+- **Explanation:** Potential difference = current × resistance = 1.7 × 37 = 62.9 V.
+- **Hint:** Use the equation potential difference = current × resistance.
+- **Marks (2):** M1 for 1.7 × 37; A1 for 62.9
+- Seed 1, difficulty 2, `gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A current of 2.8 A flows through a resistor of resistance 33 Ω. Calculate the potential difference across the resistor. Give your answer in volts (V).
+
+- **Answer:** 92.4 V
+- **Explanation:** Potential difference = current × resistance = 2.8 × 33 = 92.4 V.
+- **Hint:** Use the equation potential difference = current × resistance.
+- **Marks (2):** M1 for 2.8 × 33; A1 for 92.4
+- Seed 2, difficulty 2, `gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A current of 2.2 A flows through a resistor of resistance 49 Ω. Calculate the potential difference across the resistor. Give your answer in volts (V).
+
+- **Answer:** 107.8 V
+- **Explanation:** Potential difference = current × resistance = 2.2 × 49 = 107.8 V.
+- **Hint:** Use the equation potential difference = current × resistance.
+- **Marks (2):** M1 for 2.2 × 49; A1 for 107.8
+- Seed 3, difficulty 2, `gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A current of 0.2 A flows through a resistor of resistance 14 Ω. Calculate the potential difference across the resistor. Give your answer in volts (V).
+
+- **Answer:** 2.8 V
+- **Explanation:** Potential difference = current × resistance = 0.2 × 14 = 2.8 V.
+- **Hint:** Use the equation potential difference = current × resistance.
+- **Marks (2):** M1 for 0.2 × 14; A1 for 2.8
+- Seed 4, difficulty 2, `gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A current of 0.7 A flows through a resistor of resistance 23 Ω. Calculate the potential difference across the resistor. Give your answer in volts (V).
+
+- **Answer:** 16.1 V
+- **Explanation:** Potential difference = current × resistance = 0.7 × 23 = 16.1 V.
+- **Hint:** Use the equation potential difference = current × resistance.
+- **Marks (2):** M1 for 0.7 × 23; A1 for 16.1
+- Seed 5, difficulty 2, `gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-2-pd-decimal-find-current (gcse-physics-6-1-2, 5 questions)
+
+### 1. The potential difference across a resistor of resistance 5 Ω is 14.5 V. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 2.9 A
+- **Explanation:** Potential difference = current × resistance, so current = potential difference ÷ resistance = 14.5 ÷ 5 = 2.9 A.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 14.5 ÷ 5; A1 for 2.9
+- Seed 1, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-current-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The potential difference across a resistor of resistance 17 Ω is 40.8 V. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 2.4 A
+- **Explanation:** Potential difference = current × resistance, so current = potential difference ÷ resistance = 40.8 ÷ 17 = 2.4 A.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 40.8 ÷ 17; A1 for 2.4
+- Seed 2, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-current-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The potential difference across a resistor of resistance 38 Ω is 72.2 V. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 1.9 A
+- **Explanation:** Potential difference = current × resistance, so current = potential difference ÷ resistance = 72.2 ÷ 38 = 1.9 A.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 72.2 ÷ 38; A1 for 1.9
+- Seed 3, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-current-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The potential difference across a resistor of resistance 3 Ω is 0.9 V. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 0.3 A
+- **Explanation:** Potential difference = current × resistance, so current = potential difference ÷ resistance = 0.9 ÷ 3 = 0.3 A.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 0.9 ÷ 3; A1 for 0.3
+- Seed 4, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-current-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The potential difference across a resistor of resistance 34 Ω is 51 V. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 1.5 A
+- **Explanation:** Potential difference = current × resistance, so current = potential difference ÷ resistance = 51 ÷ 34 = 1.5 A.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 51 ÷ 34; A1 for 1.5
+- Seed 5, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-current-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-2-pd-decimal-find-resistance (gcse-physics-6-1-2, 5 questions)
+
+### 1. A current of 2.1 A flows through a resistor. The potential difference across the resistor is 100.8 V. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 48 Ω
+- **Explanation:** Potential difference = current × resistance, so resistance = potential difference ÷ current = 100.8 ÷ 2.1 = 48 Ω.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 100.8 ÷ 2.1; A1 for 48
+- Seed 1, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-resistance-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A current of 1.6 A flows through a resistor. The potential difference across the resistor is 70.4 V. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 44 Ω
+- **Explanation:** Potential difference = current × resistance, so resistance = potential difference ÷ current = 70.4 ÷ 1.6 = 44 Ω.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 70.4 ÷ 1.6; A1 for 44
+- Seed 2, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-resistance-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A current of 2.6 A flows through a resistor. The potential difference across the resistor is 59.8 V. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 23 Ω
+- **Explanation:** Potential difference = current × resistance, so resistance = potential difference ÷ current = 59.8 ÷ 2.6 = 23 Ω.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 59.8 ÷ 2.6; A1 for 23
+- Seed 3, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-resistance-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A current of 0.1 A flows through a resistor. The potential difference across the resistor is 4.9 V. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 49 Ω
+- **Explanation:** Potential difference = current × resistance, so resistance = potential difference ÷ current = 4.9 ÷ 0.1 = 49 Ω.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 4.9 ÷ 0.1; A1 for 49
+- Seed 4, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-resistance-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A current of 1.9 A flows through a resistor. The potential difference across the resistor is 17.1 V. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 9 Ω
+- **Explanation:** Potential difference = current × resistance, so resistance = potential difference ÷ current = 17.1 ÷ 1.9 = 9 Ω.
+- **Hint:** Use the equation potential difference = current × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 17.1 ÷ 1.9; A1 for 9
+- Seed 5, difficulty 3, `gcse-physics-6-1-2-t-pd-decimal-find-resistance-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-1-charge-decimal-find-charge-flow (gcse-physics-6-1-1, 5 questions)
+
+### 1. A current of 2.6 A flows in a circuit for 65 s. Calculate the charge flow. Give your answer in coulombs (C).
+
+- **Answer:** 169 C
+- **Explanation:** Charge flow = current × time = 2.6 × 65 = 169 C.
+- **Hint:** Use the equation charge flow = current × time.
+- **Marks (2):** M1 for 2.6 × 65; A1 for 169
+- Seed 1, difficulty 2, `gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A current of 1.9 A flows in a circuit for 35 s. Calculate the charge flow. Give your answer in coulombs (C).
+
+- **Answer:** 66.5 C
+- **Explanation:** Charge flow = current × time = 1.9 × 35 = 66.5 C.
+- **Hint:** Use the equation charge flow = current × time.
+- **Marks (2):** M1 for 1.9 × 35; A1 for 66.5
+- Seed 2, difficulty 2, `gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A current of 1.1 A flows in a circuit for 10 s. Calculate the charge flow. Give your answer in coulombs (C).
+
+- **Answer:** 11 C
+- **Explanation:** Charge flow = current × time = 1.1 × 10 = 11 C.
+- **Hint:** Use the equation charge flow = current × time.
+- **Marks (2):** M1 for 1.1 × 10; A1 for 11
+- Seed 3, difficulty 2, `gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A current of 0.1 A flows in a circuit for 30 s. Calculate the charge flow. Give your answer in coulombs (C).
+
+- **Answer:** 3 C
+- **Explanation:** Charge flow = current × time = 0.1 × 30 = 3 C.
+- **Hint:** Use the equation charge flow = current × time.
+- **Marks (2):** M1 for 0.1 × 30; A1 for 3
+- Seed 4, difficulty 2, `gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A current of 2.8 A flows in a circuit for 20 s. Calculate the charge flow. Give your answer in coulombs (C).
+
+- **Answer:** 56 C
+- **Explanation:** Charge flow = current × time = 2.8 × 20 = 56 C.
+- **Hint:** Use the equation charge flow = current × time.
+- **Marks (2):** M1 for 2.8 × 20; A1 for 56
+- Seed 5, difficulty 2, `gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-1-charge-decimal-find-current (gcse-physics-6-1-1, 5 questions)
+
+### 1. A charge of 156 C flows in a circuit in 120 s. Calculate the current. Give your answer in amperes (A).
+
+- **Answer:** 1.3 A
+- **Explanation:** Charge flow = current × time, so current = charge flow ÷ time = 156 ÷ 120 = 1.3 A.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 156 ÷ 120; A1 for 1.3
+- Seed 1, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-current-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A charge of 66.5 C flows in a circuit in 95 s. Calculate the current. Give your answer in amperes (A).
+
+- **Answer:** 0.7 A
+- **Explanation:** Charge flow = current × time, so current = charge flow ÷ time = 66.5 ÷ 95 = 0.7 A.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 66.5 ÷ 95; A1 for 0.7
+- Seed 2, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-current-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A charge of 63 C flows in a circuit in 45 s. Calculate the current. Give your answer in amperes (A).
+
+- **Answer:** 1.4 A
+- **Explanation:** Charge flow = current × time, so current = charge flow ÷ time = 63 ÷ 45 = 1.4 A.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 63 ÷ 45; A1 for 1.4
+- Seed 3, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-current-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A charge of 10.5 C flows in a circuit in 5 s. Calculate the current. Give your answer in amperes (A).
+
+- **Answer:** 2.1 A
+- **Explanation:** Charge flow = current × time, so current = charge flow ÷ time = 10.5 ÷ 5 = 2.1 A.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 10.5 ÷ 5; A1 for 2.1
+- Seed 4, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-current-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A charge of 24 C flows in a circuit in 10 s. Calculate the current. Give your answer in amperes (A).
+
+- **Answer:** 2.4 A
+- **Explanation:** Charge flow = current × time, so current = charge flow ÷ time = 24 ÷ 10 = 2.4 A.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 24 ÷ 10; A1 for 2.4
+- Seed 5, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-current-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-1-1-charge-decimal-find-time (gcse-physics-6-1-1, 5 questions)
+
+### 1. A current of 1.5 A flows in a circuit until the charge flow is 22.5 C. Calculate the time taken. Give your answer in seconds (s).
+
+- **Answer:** 15 s
+- **Explanation:** Charge flow = current × time, so time = charge flow ÷ current = 22.5 ÷ 1.5 = 15 s.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
+- **Marks (2):** M1 for 22.5 ÷ 1.5; A1 for 15
+- Seed 1, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A current of 0.1 A flows in a circuit until the charge flow is 8.5 C. Calculate the time taken. Give your answer in seconds (s).
+
+- **Answer:** 85 s
+- **Explanation:** Charge flow = current × time, so time = charge flow ÷ current = 8.5 ÷ 0.1 = 85 s.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
+- **Marks (2):** M1 for 8.5 ÷ 0.1; A1 for 85
+- Seed 2, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A current of 1.7 A flows in a circuit until the charge flow is 51 C. Calculate the time taken. Give your answer in seconds (s).
+
+- **Answer:** 30 s
+- **Explanation:** Charge flow = current × time, so time = charge flow ÷ current = 51 ÷ 1.7 = 30 s.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
+- **Marks (2):** M1 for 51 ÷ 1.7; A1 for 30
+- Seed 3, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A current of 1.7 A flows in a circuit until the charge flow is 68 C. Calculate the time taken. Give your answer in seconds (s).
+
+- **Answer:** 40 s
+- **Explanation:** Charge flow = current × time, so time = charge flow ÷ current = 68 ÷ 1.7 = 40 s.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
+- **Marks (2):** M1 for 68 ÷ 1.7; A1 for 40
+- Seed 4, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A current of 0.5 A flows in a circuit until the charge flow is 55 C. Calculate the time taken. Give your answer in seconds (s).
+
+- **Answer:** 110 s
+- **Explanation:** Charge flow = current × time, so time = charge flow ÷ current = 55 ÷ 0.5 = 110 s.
+- **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
+- **Marks (2):** M1 for 55 ÷ 0.5; A1 for 110
+- Seed 5, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-05`. Checks: grounded-writing pass, maths-engine pass.
