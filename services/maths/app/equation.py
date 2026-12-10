@@ -18,7 +18,9 @@ The same relation means two things, both exact:
 
 from math import comb, prod
 
-from sympy import Expr, Function, Poly, cancel, expand, factor_list, preorder_traversal
+from sympy import (
+    Expr, Function, Poly, Symbol, cancel, expand, factor_list, preorder_traversal,
+)
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import written_degree
@@ -63,15 +65,12 @@ def _restrictions(tree: Expr) -> frozenset:
     return frozenset(found)
 
 
-def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
-    if not isinstance(text, str) or text.count("=") != 1:
-        raise ValueError("an equation needs exactly one = sign")
-    left, _, right = text.partition("=")
-    written = parse(left, evaluate=False, euler=euler), parse(right, evaluate=False, euler=euler)
-    # What bounds the work, checked FIRST and on the sides as written: comparing multiplies both
-    # sides out, and collecting the restrictions expands what is inside every function, root and
-    # denominator. The terms all of that would give are counted from the written trees (nothing
-    # is expanded, factored or simplified to count them) and capped before any other step.
+def refuse_too_large(written) -> None:
+    """What bounds the work, checked FIRST and on the sides as written: comparing multiplies both
+    sides out, and collecting the restrictions expands what is inside every function, root and
+    denominator. The terms all of that would give are counted from the written trees (nothing
+    is expanded, factored or simplified to count them) and capped before any other step. The one
+    rule for this: anything that multiplies an equation out (app/coordinate.py too) asks here."""
     if max(_terms(side) for side in written) > MAX_TERMS:
         raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
                          "when multiplied out")
@@ -80,6 +79,14 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
     if max(written_degree(side) for side in written) > MAX_DEGREE:
         raise ValueError(f"the equation is too large to compare: degree above {MAX_DEGREE} "
                          "when multiplied out")
+
+
+def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
+    if not isinstance(text, str) or text.count("=") != 1:
+        raise ValueError("an equation needs exactly one = sign")
+    left, _, right = text.partition("=")
+    written = parse(left, evaluate=False, euler=euler), parse(right, evaluate=False, euler=euler)
+    refuse_too_large(written)
     restrictions = _restrictions(written[0]) | _restrictions(written[1])
     sides = parse(left, euler=euler), parse(right, euler=euler)
     difference = sides[0] - sides[1]
@@ -110,11 +117,11 @@ def _terms(expr: Expr) -> int:
     return max(inside)
 
 
-def equation(check: dict) -> str | None:
-    euler = check.get("euler", False)
-    expected, expected_limits = _relation(check["expected"], euler)
-    given, given_limits = _relation(check["given"], euler)
-    different = f"{check['given']} is not the same equation as {check['expected']}"
+def _compare(expected: tuple[Expr, frozenset], given: tuple[Expr, frozenset],
+             different: str, restricted: str) -> str | None:
+    """The one rule for "the same equation": a constant, non-zero multiple of each other, with
+    the same restrictions as written."""
+    (expected, expected_limits), (given, given_limits) = expected, given
     if is_zero(expected) or is_zero(given):                # 0 = 0 says nothing
         return different
     multiple = cancel(given / expected)
@@ -123,9 +130,28 @@ def equation(check: dict) -> str | None:
     if not is_zero(given - multiple * expected):
         return different
     if expected_limits != given_limits:
-        return (f"{check['given']} and {check['expected']} are not defined for the same values "
-                "as written")
+        return restricted
     return None
+
+
+def equation(check: dict) -> str | None:
+    euler = check.get("euler", False)
+    return _compare(
+        _relation(check["expected"], euler), _relation(check["given"], euler),
+        f"{check['given']} is not the same equation as {check['expected']}",
+        f"{check['given']} and {check['expected']} are not defined for the same values as written")
+
+
+def same_curve(curve: Expr, given: str, euler: bool = False) -> bool:
+    """True when the typed equation is ``curve = 0`` in some form, by the same one rule.
+
+    For a curve the engine built itself (a line, a circle: a polynomial, defined everywhere).
+    It is compared as the expression it is and never printed and read back: SymPy prints arctan
+    as atan and Euler's number as E, which the reader does not read. An answer that cannot be
+    read, is not a number or is too large to compare is an error, as for any equation."""
+    as_read = curve.xreplace({name: Symbol(name.name) for name in curve.free_symbols})
+    return _compare((as_read, frozenset()), _relation(given, euler), "different",
+                    "restricted") is None
 
 
 def same_equation(expected: str, given: str, euler: bool = False) -> bool:
