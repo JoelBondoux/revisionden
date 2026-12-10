@@ -7,6 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 1; AB = 01: 0 1 1 0; AB = 11: 0 0 0 0; AB = 10: 0 1 1 0. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 1 },
     "options": [
       "(A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬B ∧ ¬D)",
@@ -113,6 +114,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 1 1 1; AB = 01: 0 1 1 0; AB = 11: 0 0 0 0; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 0 },
     "options": [
       "(¬A ∧ D) ∨ (A ∧ ¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C)",
@@ -219,6 +221,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 1 0 1; AB = 01: 1 1 1 1; AB = 11: 0 1 0 0; AB = 10: 1 1 0 1. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 2 },
     "options": [
       "(¬A ∧ B) ∨ (¬B ∧ ¬D)",
@@ -325,6 +328,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 0; AB = 01: 1 0 0 1; AB = 11: 1 1 0 1; AB = 10: 1 1 0 0. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 0 },
     "options": [
       "(A ∧ ¬C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D)",
@@ -431,6 +435,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 0 1; AB = 01: 1 1 1 1; AB = 11: 1 1 0 0; AB = 10: 0 0 0 0. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 1 },
     "options": [
       "(B ∧ ¬C) ∨ (¬A ∧ B) ∨ (A ∧ C ∧ ¬D)",
@@ -537,6 +542,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 1; AB = 01: 0 0 0 0; AB = 11: 1 0 0 1; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 2 },
     "options": ["¬D ∨ (¬B ∧ ¬D)", "A ∨ (¬B ∧ ¬D)", "(A ∧ ¬D) ∨ (¬B ∧ ¬D)", "(A ∧ ¬D) ∨ ¬D"],
     "marks": 2,
@@ -638,6 +644,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-four-letters",
     "expected_seconds": 240,
     "prompt": "This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 1 1; AB = 01: 0 0 0 0; AB = 11: 1 1 1 1; AB = 10: 0 0 1 0. Which expression gives Q as its simplest sum of products?",
+    "look_alike": "cs-karnaugh",
     "answer": { "option": 3 },
     "options": [
       "(¬A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C)",

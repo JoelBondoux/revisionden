@@ -1384,6 +1384,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
   `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
   flashcards route use (F41), and read aloud (W37).
+- Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
+  to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
+  characters). Items in one family read alike although they sit on different learning points, so
+  the app should spread them as if they were one learning point (reader: F44). Templates set it
+  and their items carry it; a change to it keeps the item's review record (`SERVING_KEYS` in
+  `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
+  templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
+  `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
+  `alevel_cs.LOOK_ALIKE`; a test fails
+  if two templates on different learning points open with the same six words without sharing one.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

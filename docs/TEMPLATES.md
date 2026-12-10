@@ -343,6 +343,23 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+## Look-alike families (S5, 2026-12-10)
+
+A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
+item as `look_alike` (item schema: optional kebab-case string, at most 40 characters). Templates
+whose questions read alike although they sit on different learning points share a family, so the
+app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
+
+- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+  `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
+  `cs-lmc`, `cs-rle` and `cs-dict-coding`.
+  `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
+  templates on different learning points open with the same six words without sharing a family;
+  it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
+  numbers) and lower-cases.
+- The family only steers serving, so a rebuild that adds or changes it keeps each item's review
+  record and version (`build.SERVING_KEYS`).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,

@@ -247,6 +247,22 @@ def test_the_build_starts_a_new_version_when_an_item_changes(tmp_path):
     assert again[0]["verification"]["status"] == "draft"
 
 
+def test_a_new_look_alike_family_keeps_the_review_record(tmp_path):
+    # The family only tells the app how to spread items (lead request 2026-12-10); the question,
+    # answer and working are unchanged, so pipeline results and the version are kept.
+    template = TEMPLATES[0]
+    path = build.build_file(template, tmp_path, NOW, count=1)
+    items = json.loads(path.read_text())
+    items[0]["verification"]["checks"].append(
+        {"name": "blind-answer", "result": "pass", "tool": "t", "tool_version": "1", "at": NOW})
+    path.write_text(json.dumps(items))
+    grouped = replace(template, look_alike="maths-family")
+    again = json.loads(build.build_file(grouped, tmp_path, "2026-12-01T00:00:00Z", count=1)
+                       .read_text())
+    assert again[0]["look_alike"] == "maths-family"
+    assert again[0]["verification"] == items[0]["verification"]
+
+
 def test_check_reports_a_missing_or_edited_file(tmp_path):
     assert any("missing" in p for p in build.check(tmp_path))
     for template in TEMPLATES:
@@ -257,6 +273,18 @@ def test_check_reports_a_missing_or_edited_file(tmp_path):
     items[0]["prompt"] = "edited by hand"
     path.write_text(json.dumps(items))
     assert any("differs" in p for p in build.check(tmp_path))
+
+
+def test_check_reports_a_stale_look_alike_family(tmp_path):
+    # Codex on #798: a rebuild keeps review records when only the family changes, but the
+    # freshness check must still see a committed file whose family is stale or missing.
+    template = replace(TEMPLATES[0], look_alike="maths-family")
+    path = build.build_file(template, tmp_path, NOW, count=1)
+    items = json.loads(path.read_text())
+    del items[0]["look_alike"]
+    path.write_text(json.dumps(items))
+    course = replace(build.DEFAULT, templates=[template])
+    assert any("differs" in p for p in build.check(tmp_path, count=1, course=course))
 
 
 def test_the_command_line_builds_or_checks(tmp_path, capsys):
