@@ -192,7 +192,9 @@ and an option the engine cannot decide fails.
 | `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
 | `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
 
-A side of `=` that is not defined makes the claim false; a side of `!=` that is not defined leaves
+`defined(X)` is undecided when X exists for some values of a letter and not for others: an inverse or a
+divisor with letters, also a divisor written inside a matrix entry (`[[1/k]]`, even `[[k/k]]`), a power of a
+letter that is not a whole number, or `log`/`tan` of a letter. A side of `=` that is not defined makes the claim false; a side of `!=` that is not defined leaves
 the claim undecided, so it can be neither the key nor a wrong option. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
 fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
 defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
