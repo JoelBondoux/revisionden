@@ -23,6 +23,7 @@ import type { AppEnv } from '../context';
 import { ApiError } from '../errors';
 import { requireFamilyStudent } from '../families';
 import { readJson } from '../http';
+import { loadSubjectAwards } from '../learning/course-view';
 import type { StatsAdapters } from './adapters';
 
 const subjectName = (subjectId: string) => findSubject(subjectId)?.name ?? subjectId;
@@ -44,9 +45,11 @@ export async function targetGrades(db: Database, studentId: string): Promise<Tar
     .from(enrolments)
     .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'study')))
     .orderBy(asc(enrolments.subjectId));
+  // F40: a double-award subject (from content) takes the paired scale.
+  const awards = await loadSubjectAwards(db);
   return {
     subjects: rows.map((e) => {
-      const scale = gradeScaleFor(e);
+      const scale = gradeScaleFor(e, awards.get(e.subjectId));
       return {
         subjectId: e.subjectId,
         name: subjectName(e.subjectId),
@@ -66,8 +69,9 @@ export function targetGradeAdapters({ db }: { db: Database }): Pick<StatsAdapter
         .select()
         .from(enrolments)
         .where(and(eq(enrolments.studentId, studentId), eq(enrolments.subjectId, subjectId)));
+      const award = (await loadSubjectAwards(db)).get(subjectId);
       const target =
-        row?.kind === 'study' ? onScale(row.parentTargetGrade, gradeScaleFor(row)) : null;
+        row?.kind === 'study' ? onScale(row.parentTargetGrade, gradeScaleFor(row, award)) : null;
       return { predictedGrade: null, targetGrade: target };
     },
   };
@@ -89,7 +93,7 @@ async function saveTarget(
   if (!row) throw new ApiError(404, 'not_found', 'That subject is not one of the child’s');
   if (row.kind === 'interest') throw interestSubject();
   if (targetGrade !== null) {
-    const scale = gradeScaleFor(row);
+    const scale = gradeScaleFor(row, (await loadSubjectAwards(db)).get(subjectId));
     if (!scale) {
       throw new ApiError(
         422,

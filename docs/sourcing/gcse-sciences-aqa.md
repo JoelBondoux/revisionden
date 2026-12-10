@@ -107,7 +107,9 @@ How each tree is made (the same for all three sciences):
 
 ### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
 
-- 7 topics, 33 groups, 143 leaves (DfE pages 10 to 19).
+- 7 topics, 33 groups, 144 leaves: 143 from the single-science document (DfE pages 10 to 19) and
+  one Combined-only leaf from the combined-science document (DfE-B6.6.7, percentiles under
+  Ecosystems, page 15; added 2026-12-09).
 - 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
 - 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
   matched word for word.
@@ -119,8 +121,8 @@ How each tree is made (the same for all three sciences):
 - Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
   text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
   topics).
-- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-08: pass; all 143
-  quotes exact on their stated page.
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-09: pass; all 144
+  quotes exact on their stated page (143 in the single-science document, 1 in the combined one).
 - Draft. Tier flags provisional.
 
 The Combined Science subject (how it draws on the three
@@ -148,25 +150,29 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   potential energy passed only one run of two while its statement still began "In a gravity
   field," (words the short quote does not contain); the lead ruled to drop them, and the
   earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
-- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Signed off by the owner on 2026-12-08; the lead recorded a `human-approval` check on each
+  (#671), so all 28 are verified.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 195 draft template items from 39 templates (13 equations, each asked three ways). Batch 1:
+- 255 draft template items from 51 templates (17 relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
   difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
   power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
-  pressure = force ÷ area (separate-only). `docs/TEMPLATES.md`, preview
+  pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
+  potential difference. Decimals batch: force = extension × spring constant, and potential
+  difference and charge flow again with a current to one decimal place. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
-  exact on all 195. Engine check, recheck and units check pass on all 195.
-- Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
-- Still to do before any can be released: the standard results' sign-off, the tier flags'
-  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+  exact on all 255. Engine check, recheck and units check pass on all 255.
+- Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
+  AQA document, no AQA wording, no constants.
+- Still to do before any can be released: the tier flags' sign-off (the
+  equations' sign-off is done), the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
 
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
@@ -196,9 +202,12 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE and gov.uk documents.
 - Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
   from iupac.org is used.
-- Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
-  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
-  exist yet.
+- Still to do: CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier.
+- First chemistry items (2026-12-08): 15 draft percentage-yield items from 3 templates in
+  `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
+  percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
+  units check and quote check pass on all 15.
 
 ## Open
 
@@ -218,7 +227,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher (195 done, draft; the equations with
+   engine-checked template items, Foundation and Higher (255 done, draft; the equations with
    squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.

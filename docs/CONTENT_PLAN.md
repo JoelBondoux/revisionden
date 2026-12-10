@@ -187,8 +187,9 @@ Shared definitions live in `content/schemas/common.schema.json`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
-  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
-  the block's caption. Only template items may carry it, the two fields always come together, and
+  `code_language` is `pseudocode` (OCR reference pseudocode), `lmc` (Little Man Computer) or `sql`
+  (an SQL query, lead ruling 2026-12-09; the table it runs on is one prompt sentence) and is the
+  block's caption. Only template items may carry it, the two fields always come together, and
   the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
   it. An explanation that refers to the program names its line numbers (counted from 1).
 
@@ -242,15 +243,16 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 195 draft physics calculation items (39
+`content/items/gcse-physics/templated/` holds the first 255 draft physics calculation items (51
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
-"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
-chemistry items yet.
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
+`content/items/gcse-chemistry/templated/` holds the first 15 draft chemistry items (percentage
+yield).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -278,6 +280,11 @@ draft. They cite OCR by location only and quote the DfE subject content for comp
 Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
+
+Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
+They cite OCR by location and quote the DfE line "the need for and functions of systems
+software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
+is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

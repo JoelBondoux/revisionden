@@ -13,7 +13,7 @@ back).
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from pathlib import Path
 
@@ -26,7 +26,11 @@ _RESULTS = _REPO / "content/standard-results/gcse-physics.json"
 
 @dataclass(frozen=True)
 class Quantity:
-    """One quantity in a relation: its name, unit and the whole numbers a question may use."""
+    """One quantity in a relation: its name, unit and the numbers a question may use.
+
+    ``places`` is 0 (whole numbers) or 1 (one decimal place). With one place, ``low``, ``high``
+    and ``step`` count tenths, and whole numbers are left out so a value is never shown as 3.0.
+    Values are exact fractions throughout."""
 
     name: str
     unit: str
@@ -35,6 +39,7 @@ class Quantity:
     low: int = 1
     high: int = 1
     step: int = 1
+    places: int = 0
 
 
 @dataclass(frozen=True)
@@ -75,8 +80,39 @@ def _pattern(sentence: str) -> re.Pattern:
     """The sentence as a pattern that reads its numbers back."""
     escaped = re.escape(sentence)
     for key in ("y", "a", "b"):
-        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>\d+)")
+        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_DECIMAL})")
     return re.compile(escaped)
+
+
+# How a number is written: digits, then at most two decimal places with no trailing zero.
+_DECIMAL = r"\d+(?:\.\d|\.\d[1-9])?"
+
+
+def _show(value: Fraction) -> str:
+    """An exact decimal with at most two places, no trailing zero and a leading digit."""
+    hundredths = value * 100
+    if hundredths.denominator != 1 or hundredths <= 0:
+        raise ValueError(f"{value} does not end within two decimal places")
+    whole, rest = divmod(hundredths.numerator, 100)
+    return f"{whole}.{rest:02d}".rstrip("0").rstrip(".") if rest else str(whole)
+
+
+def _fraction(value: Fraction) -> str:
+    """The value for the engine, as a whole number or a fraction (never a decimal)."""
+    return str(value.numerator) if value.denominator == 1 else f"({value.numerator}/{value.denominator})"
+
+
+def _hundredths(value: Fraction, places: int) -> int:
+    """The value as a whole number of tenths (places=1) or hundredths (places=2)."""
+    scaled = value * 10 ** places
+    if scaled.denominator != 1:
+        raise ValueError(f"{value} has more than {places} decimal places")
+    return scaled.numerator
+
+
+def _param(q: Quantity) -> IntParam:
+    exclude = tuple(v for v in range(q.low, q.high + 1, q.step) if v % 10 == 0) if q.places else ()
+    return IntParam("x", q.low, q.high, exclude=exclude, step=q.step)
 
 
 def _times(count: int, value: int) -> int:
@@ -101,16 +137,21 @@ def _template(rel: Relation, unknown: str) -> Template:
     substitutes = unknown == stated
 
     def values(p: dict) -> dict:
-        return {"a": p["a"], "b": p["b"], "y": p["a"] * p["b"]}
+        a = Fraction(p["a"], 10 ** rel.a.places)
+        b = Fraction(p["b"], 10 ** rel.b.places)
+        return {"a": a, "b": b, "y": a * b}
 
     def write(p: dict) -> dict:
         v = values(p)
-        answer = v[unknown]
+        shown = {key: _show(value) for key, value in v.items()}
+        answer = shown[unknown]
         if unknown == "y":
-            expression, sum_ = f"{v['a']} * {v['b']}", f"{v['a']} × {v['b']}"
+            expression = f"{_fraction(v['a'])} * {_fraction(v['b'])}"
+            sum_ = f"{shown['a']} × {shown['b']}"
         else:
-            divisor = v["b"] if unknown == "a" else v["a"]
-            expression, sum_ = f"{v['y']} / {divisor}", f"{v['y']} ÷ {divisor}"
+            divisor = "b" if unknown == "a" else "a"
+            expression = f"{_fraction(v['y'])} / {_fraction(v[divisor])}"
+            sum_ = f"{shown['y']} ÷ {shown[divisor]}"
         if substitutes:
             working = f"{equation} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}."
@@ -118,8 +159,8 @@ def _template(rel: Relation, unknown: str) -> Template:
             working = f"{equation}, so {forms[unknown]} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
         return {
-            "prompt": sentence.format(**v) + ending,
-            "answer": {"value": str(answer), "unit": target.unit},
+            "prompt": sentence.format(**shown) + ending,
+            "answer": {"value": answer, "unit": target.unit},
             "verify": {"expression": expression},
             "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
             "hint": hint,
@@ -134,20 +175,23 @@ def _template(rel: Relation, unknown: str) -> Template:
         match = pattern.fullmatch(item["prompt"])
         if not match:
             return ["the question is not in the expected words"]
-        given = {key: int(text) for key, text in match.groupdict().items()}
+        given = {key: Fraction(text) for key, text in match.groupdict().items()}
         expected = values(p)
         errors = []
         if given != {key: expected[key] for key in given}:
             errors.append("the question's numbers are not the parameters")
+        # Work in whole tenths and hundredths, so the second method uses no fractions at all.
         if unknown == "y":
-            answer = Fraction(_times(given["a"], given["b"]))
+            product = _times(_hundredths(given["a"], 1), _hundredths(given["b"], 1))
+            answer = Fraction(product, 100)
         else:
             divisor = given["b"] if unknown == "a" else given["a"]
-            answer = Fraction(given["y"], divisor)
-            if _times(divisor, answer.numerator) != given["y"] * answer.denominator:
+            answer = given["y"] / divisor
+            back = _times(_hundredths(divisor, 1), _hundredths(answer, 1))
+            if back != _hundredths(given["y"], 2):
                 errors.append("dividing and multiplying back do not agree")
         value = item["answer"]["value"]
-        if not re.fullmatch(r"\d+", value) or Fraction(value) != answer:
+        if not re.fullmatch(_DECIMAL, value) or Fraction(value) != answer:
             errors.append(f"answer {value!r} is not {answer}")
         if item["answer"].get("unit") != target.unit:
             errors.append(f"the answer's unit is not {target.unit}")
@@ -156,19 +200,19 @@ def _template(rel: Relation, unknown: str) -> Template:
     leaf = _leaf(rel.topic)
     result = _result(rel.result)
     kind = "substitute" if substitutes else "rearrange"
+    decimal = 1 if any(q.places for q in (rel.y, rel.a, rel.b)) else 0  # one step harder
     return Template(
         id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
         version=1,
         topic=rel.topic,
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
-        difficulty=1 if substitutes else 2,
+        difficulty=(1 if substitutes else 2) + decimal,
         expected_seconds=60 if substitutes else 90,
         marks=2,
         source_ref=f"DfE GCSE physics subject content {leaf['spec_ref'][0]}",
         citations=({**leaf["citations"][0], "supports": ["question"]}, result["citations"][0]),
-        params=(IntParam("a", rel.a.low, rel.a.high, step=rel.a.step),
-                IntParam("b", rel.b.low, rel.b.high, step=rel.b.step)),
+        params=(replace(_param(rel.a), name="a"), replace(_param(rel.b), name="b")),
         rules=(),
         write=write,
         recheck=recheck,
@@ -349,6 +393,41 @@ RELATIONS = (
         ask_b=("A force of {y} N acts at right angles to a surface. The pressure on the "
                "surface is {a} Pa. Calculate the area of the surface."),
     ),
+    Relation(
+        slug="energy-charge-pd", topic="gcse-physics-6-6-1",
+        result="gcse-physics-result-energy-transferred",
+        y=Quantity("energy transferred", "J", "joules (J)", "energy"),
+        a=Quantity("charge flow", "C", "coulombs (C)", "charge", 2, 50),
+        b=Quantity("potential difference", low=2, high=24, **_VOLTS),
+        ask_y=("A charge of {a} C flows through a lamp. The potential difference across the "
+               "lamp is {b} V. Calculate the energy transferred."),
+        ask_a=("A lamp transfers {y} J of energy. The potential difference across the lamp "
+               "is {b} V. Calculate the charge flow through the lamp."),
+        ask_b=("A lamp transfers {y} J of energy when a charge of {a} C flows through it. "
+               "Calculate the potential difference across the lamp."),
+    ),
+)
+
+# One-decimal-place variants (2026-12-08): the same sentences with a small current, and springs.
+_BY_SLUG = {rel.slug: rel for rel in RELATIONS}
+_SMALL_CURRENT = Quantity("current", "A", "amperes (A)", "current", 1, 29, 1, places=1)
+RELATIONS += (
+    Relation(
+        slug="spring", topic="gcse-physics-2-1-5",
+        result="gcse-physics-result-spring-force",
+        y=Quantity("force", "N", "newtons (N)", "force"),
+        a=Quantity("extension", "m", "metres (m)", "length", 1, 9, 1, places=1),
+        b=Quantity("spring constant", "N/m", "newtons per metre (N/m)", "spring_constant",
+                   10, 200, 10),
+        ask_y=("A spring has a spring constant of {b} N/m. Its extension is {a} m. "
+               "Calculate the force exerted by the spring."),
+        ask_a=("A spring has a spring constant of {b} N/m. It exerts a force of {y} N. "
+               "Calculate the extension of the spring."),
+        ask_b=("A spring exerts a force of {y} N when its extension is {a} m. "
+               "Calculate the spring constant of the spring."),
+    ),
+    replace(_BY_SLUG["pd"], slug="pd-decimal", a=_SMALL_CURRENT),
+    replace(_BY_SLUG["charge"], slug="charge-decimal", a=_SMALL_CURRENT),
 )
 
 TEMPLATES = [_template(rel, unknown) for rel in RELATIONS for unknown in ("y", "a", "b")]
