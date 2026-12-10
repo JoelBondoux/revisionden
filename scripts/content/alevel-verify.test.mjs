@@ -404,6 +404,423 @@ test('an inverse can declare the domain the function is one to one on', () => {
   );
 });
 
+// Coordinate geometry (services/maths/app/coordinate.py): the engine builds the line, circle,
+// tangent or Cartesian curve from the question.
+test('a line item sends how the line is given, never the line itself', () => {
+  const item = worked(
+    { method: 'line', through: ['2', '5'], perpendicular_to: 'y = 2x - 7', layout: 'explicit' },
+    { expression: 'y = -x/2 + 6' },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'line',
+      through: ['2', '5'],
+      perpendicular_to: 'y = 2x - 7',
+      layout: 'explicit',
+      answer: 'y = -x/2 + 6',
+    },
+  ]);
+  for (const verify of [
+    { method: 'line', through: ['1', '3'], gradient: '2' },
+    { method: 'line', through: ['1', '3'], second_point: ['2', '5'] },
+    { method: 'line', through: ['1', '3'], parallel_to: '3x + 4y = 12', layout: 'integer' },
+    {
+      method: 'line',
+      bisects: [
+        ['1', '2'],
+        ['5', '4'],
+      ],
+    },
+  ]) {
+    assert.ok(schemaOk(worked(verify, { expression: 'y = 2x + 1' })), JSON.stringify(verify));
+  }
+  const gradient = numeric(
+    { method: 'line', equation: '3x + 4y = 12', find: 'gradient' },
+    { value: '-3/4', form: 'fraction' },
+  );
+  assert.ok(schemaOk(gradient), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(gradient), [
+    {
+      id: 'n-1',
+      kind: 'line',
+      equation: '3x + 4y = 12',
+      find: 'gradient',
+      answer: '-3/4',
+      form: 'fraction',
+    },
+  ]);
+  // A worked line gives an equation and a numeric line names the number it wants.
+  const wrong = [
+    worked({ method: 'line', equation: 'y = x', find: 'gradient' }, { expression: '1' }),
+    numeric({ method: 'line', equation: 'y = x' }, { value: '1' }),
+    numeric({ method: 'line', equation: 'y = x', find: 'slope' }, { value: '1' }),
+    worked({ method: 'line', through: ['1'], gradient: '2' }, { expression: 'y = 2x' }),
+    worked({ method: 'line', through: ['1', '3'], slope: '2' }, { expression: 'y = 2x' }),
+    worked(
+      { method: 'line', through: ['1', '3'], gradient: '2', layout: 'neat' },
+      { expression: 'y = 2x' },
+    ),
+  ];
+  for (const item of wrong) assert.equal(schemaOk(item), false, JSON.stringify(item.verify));
+});
+
+test('a circle item sends the centre and radius, or the equation to complete the square on', () => {
+  const equation = worked(
+    {
+      method: 'circle',
+      diameter: [
+        ['0', '0'],
+        ['6', '8'],
+      ],
+    },
+    { expression: '(x - 3)^2 + (y - 4)^2 = 25' },
+  );
+  assert.ok(schemaOk(equation), JSON.stringify(validators.item.errors));
+  assert.equal(check(equation)[0].kind, 'circle');
+  for (const verify of [
+    { method: 'circle', centre: ['2', '-3'], radius: '5' },
+    { method: 'circle', centre: ['1', '1'], through: ['4', '5'] },
+    {
+      method: 'circle',
+      points: [
+        ['0', '0'],
+        ['6', '0'],
+        ['0', '8'],
+      ],
+    },
+  ]) {
+    assert.ok(schemaOk(worked(verify, { expression: 'x^2 + y^2 = 1' })), JSON.stringify(verify));
+  }
+  const radius = numeric(
+    { method: 'circle', equation: 'x^2 + y^2 - 4x + 6y - 12 = 0', find: 'radius' },
+    { value: '5' },
+  );
+  assert.ok(schemaOk(radius), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(radius), [
+    {
+      id: 'n-1',
+      kind: 'circle',
+      equation: 'x^2 + y^2 - 4x + 6y - 12 = 0',
+      find: 'radius',
+      answer: '5',
+    },
+  ]);
+  assert.equal(
+    schemaOk(
+      numeric({ method: 'circle', equation: 'x^2 + y^2 = 1', find: 'area' }, { value: '1' }),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked(
+        {
+          method: 'circle',
+          points: [
+            ['0', '0'],
+            ['6', '0'],
+          ],
+        },
+        { expression: 'x' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('a tangent to a circle sends the circle and the point', () => {
+  const tangent = worked(
+    { method: 'circle_tangent', centre: ['0', '0'], radius: '5', at: ['3', '4'] },
+    { expression: '3x + 4y = 25' },
+  );
+  assert.ok(schemaOk(tangent), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(tangent), [
+    {
+      id: 'w-1',
+      kind: 'circle_tangent',
+      centre: ['0', '0'],
+      radius: '5',
+      at: ['3', '4'],
+      answer: '3x + 4y = 25',
+    },
+  ]);
+  const gradient = numeric(
+    { method: 'circle_tangent', equation: 'x^2 + y^2 = 25', at: ['3', '4'], find: 'gradient' },
+    { value: '-0.75' },
+  );
+  assert.ok(schemaOk(gradient), JSON.stringify(validators.item.errors));
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'circle_tangent', centre: ['0', '0'], radius: '5' },
+        { expression: 'x = 5' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('an intersection item sends both curves and its answer is the list of coordinates', () => {
+  const item = worked(
+    { method: 'intersection', equations: ['y = x + 1', 'x^2 + y^2 = 25'], find: 'x' },
+    { solutions: ['3', '-4'] },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'intersection',
+      equations: ['y = x + 1', 'x^2 + y^2 = 25'],
+      find: 'x',
+      solutions: ['3', '-4'],
+    },
+  ]);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'intersection', equations: ['y = x'], find: 'x' }, { solutions: ['1'] }),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked({ method: 'intersection', equations: ['y = x', 'y = 1'] }, { solutions: ['1'] }),
+    ),
+    false,
+  );
+});
+
+test('a Cartesian equation item sends the parametric equations and any restriction', () => {
+  const item = worked(
+    { method: 'cartesian', x: 't^2', y: 't^4', x_range: [['0', null]] },
+    { expression: 'y = x^2' },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'cartesian',
+      x: 't^2',
+      y: 't^4',
+      x_range: [['0', null]],
+      answer: 'y = x^2',
+    },
+  ]);
+  const ranged = worked(
+    {
+      method: 'cartesian',
+      x: '2p',
+      y: 'p^2',
+      parameter: 'p',
+      parameter_range: ['0', '3'],
+      y_range: [['0', '9']],
+    },
+    { expression: 'x^2 = 4y' },
+  );
+  assert.ok(schemaOk(ranged), JSON.stringify(validators.item.errors));
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'cartesian', x: 't', y: 't', x_range: ['0', null] },
+        { expression: 'y = x' },
+      ),
+    ),
+    false,
+  );
+  assert.equal(schemaOk(worked({ method: 'cartesian', x: 't' }, { expression: 'y = x' })), false);
+});
+
+test('coordinate geometry items take no line-by-line steps', () => {
+  for (const [verify, answer] of [
+    [{ method: 'line', through: ['1', '3'], gradient: '2' }, { expression: 'y = 2x + 1' }],
+    [{ method: 'circle', centre: ['0', '0'], radius: '1' }, { expression: 'x^2 + y^2 = 1' }],
+    [{ method: 'cartesian', x: 't', y: 't^2' }, { expression: 'y = x^2' }],
+    [{ method: 'intersection', equations: ['y = x', 'y = 1'], find: 'x' }, { solutions: ['1'] }],
+  ]) {
+    assert.ok(schemaOk(worked(verify, answer)), JSON.stringify(validators.item.errors));
+    assert.equal(schemaOk(worked(verify, answer, { steps: ['x', 'x'] })), false);
+  }
+});
+
+test('a fact can be proved by a coordinate geometry check', () => {
+  const item = worked(
+    { method: 'line', through: ['1', '3'], gradient: '2' },
+    { expression: 'y = 2x + 1' },
+    {
+      facts: [
+        {
+          statement: 'A line at right angles to a line of gradient 2 has gradient -1/2.',
+          ask: 'What is the gradient of a line at right angles to a line of gradient 2?',
+          engine: {
+            kind: 'line',
+            through: ['0', '0'],
+            perpendicular_to: 'y = 2x',
+            find: 'gradient',
+            answer: '-1/2',
+          },
+        },
+      ],
+    },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+});
+
+// Sequences and series (services/maths/app/sequences.py): the engine expands, adds up and steps
+// through the sequence itself.
+test('a binomial item sends the expression to expand, never the expansion', () => {
+  const expansion = worked(
+    { method: 'binomial', expression: '(1 + 2x)^8', terms: 3 },
+    { expression: '1 + 16x + 112x^2' },
+  );
+  assert.ok(schemaOk(expansion), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(expansion), [
+    {
+      id: 'w-1',
+      kind: 'binomial',
+      expression: '(1 + 2x)^8',
+      terms: 3,
+      answer: '1 + 16x + 112x^2',
+    },
+  ]);
+  const coefficient = numeric(
+    { method: 'binomial', expression: '(2 + 3x)^5', find: 'coefficient', power: 2 },
+    { value: '720' },
+  );
+  assert.ok(schemaOk(coefficient), JSON.stringify(validators.item.errors));
+  assert.equal(check(coefficient)[0].kind, 'binomial');
+  const approximation = numeric(
+    {
+      method: 'binomial',
+      expression: '(1 + 2x)^(1/2)',
+      find: 'approximation',
+      terms: 3,
+      at: '0.01',
+    },
+    { value: '1.010', decimal_places: 3 },
+  );
+  assert.ok(schemaOk(approximation), JSON.stringify(validators.item.errors));
+  assert.ok(
+    schemaOk(
+      numeric(
+        { method: 'binomial', expression: '(4 - 3x)^(-1)', find: 'valid_below' },
+        { value: '4/3' },
+      ),
+    ),
+  );
+  // A numeric binomial names what it wants; a worked one is the expansion.
+  assert.equal(
+    schemaOk(numeric({ method: 'binomial', expression: '(1 + x)^3' }, { value: '1' })),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'binomial', expression: '(1 + x)^3', find: 'coefficient', power: 1 },
+        { expression: '3' },
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      numeric({ method: 'binomial', expression: '(1 + x)^3', find: 'middle' }, { value: '1' }),
+    ),
+    false,
+  );
+  assert.ok(schemaOk(numeric({ method: 'choose', n: 7, r: 3 }, { value: '35' })));
+  assert.ok(schemaOk(numeric({ method: 'choose', n: 5 }, { value: '120' })));
+  assert.equal(schemaOk(numeric({ method: 'choose', n: '7', r: 3 }, { value: '35' })), false);
+});
+
+test('sequence and series items send the rule, the limits and what to find', () => {
+  const cases = [
+    [{ method: 'sequence', nth_term: '3n + 2', find: 'term', n: 10 }, '32'],
+    [{ method: 'sequence', first: '2', next: '3x - 1', find: 'term', n: 4 }, '41'],
+    [{ method: 'sequence', first: '2', next: '1/(1 - x)', find: 'period' }, '3'],
+    [{ method: 'series_sum', term: '2r + 1', lower: 1, upper: 10 }, '120'],
+    [{ method: 'series_sum', term: '(1/2)^k', index: 'k', lower: 1, upper: 'infinity' }, '1'],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'sum', n: 20 }, '670'],
+    [{ method: 'arithmetic', terms: { 3: '11', 7: '27' }, find: 'difference' }, '4'],
+    [
+      { method: 'arithmetic', first: '5', difference: '3', find: 'number_of_terms', last: '62' },
+      '20',
+    ],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'least_n', sum_above: '100' }, '8'],
+    [{ method: 'geometric', first: '8', ratio: '1/2', find: 'sum_to_infinity' }, '16'],
+    [
+      { method: 'geometric', terms: { 1: '3', 3: '12' }, ratio_sign: 'negative', find: 'ratio' },
+      '-2',
+    ],
+    [{ method: 'geometric', first: '3', ratio: '2', find: 'least_n', term_above: '1000' }, '10'],
+  ];
+  for (const [verify, value] of cases) {
+    const item = numeric(verify, { value });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    const { method, ...fields } = verify;
+    assert.deepEqual(check(item), [{ id: 'n-1', kind: method, ...fields, answer: value }]);
+  }
+  const wrong = [
+    { method: 'sequence', nth_term: '3n', find: 'term', n: 2.5 },
+    { method: 'sequence', nth_term: '3n', find: 'sum', n: 2 },
+    { method: 'sequence', nth_term: '3n', behaviour: 'increasing' },
+    { method: 'series_sum', term: 'r', lower: 1 },
+    { method: 'series_sum', term: 'r', lower: 1, upper: 'lots' },
+    { method: 'arithmetic', first: '5', difference: '3' },
+    { method: 'arithmetic', first: '5', difference: '3', find: 'sum_to_infinity' },
+    { method: 'geometric', first: '5', ratio: '3', find: 'difference' },
+    { method: 'geometric', terms: { 1: '3', 3: '12' }, ratio_sign: 'up', find: 'ratio' },
+  ];
+  for (const verify of wrong) {
+    assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
+  }
+});
+
+test('an nth-term formula is a worked answer, and these methods take no steps', () => {
+  const formulas = [
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'nth_term' }, '3n + 2'],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'sum_formula' }, 'n(3n + 7)/2'],
+    [{ method: 'geometric', first: '3', ratio: '2', find: 'nth_term' }, '3*2^(n - 1)'],
+    [{ method: 'binomial', expression: '(2 + 3x)^3' }, '8 + 36x + 54x^2 + 27x^3'],
+  ];
+  for (const [verify, expression] of formulas) {
+    const item = worked(verify, { expression });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    assert.equal(check(item)[0].answer, expression);
+    assert.equal(schemaOk(worked(verify, { expression }, { steps: ['x', 'x'] })), false);
+  }
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'arithmetic', first: '5', difference: '3', find: 'sum', n: 3 },
+        { expression: '24' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('a fact can be proved by a sequence check, including how a sequence behaves', () => {
+  const item = numeric(
+    { method: 'sequence', nth_term: '3n + 2', find: 'term', n: 10 },
+    { value: '32' },
+  );
+  item.facts = [
+    {
+      statement: 'The sequence with nth term 3n + 2 is increasing.',
+      ask: 'Is the sequence with nth term 3n + 2 increasing, decreasing or neither?',
+      engine: { kind: 'sequence', nth_term: '3n + 2', behaviour: 'increasing' },
+    },
+  ];
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+});
+
 // Codex review of the train with #493: content checking and live marking must agree.
 test('the answer form is sent with every computed method, and the model answer is put through live marking', () => {
   const item = worked(
