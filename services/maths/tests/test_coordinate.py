@@ -722,3 +722,44 @@ def test_an_equation_too_large_to_multiply_out_is_refused_before_it_is_expanded(
     and refused first."""
     message = error(kind, **check)
     assert message.startswith("could not check") and "too large" in message, message
+
+
+# --- a part that is not real, wherever it is written (Codex on #518, 2026-12-10) --------------
+
+NOT_REAL = [
+    ("circle", {"equation": "(x - sqrt(-1))^2 + y^2 = 1", "find": "radius", "answer": "1"}),
+    # The parts that are not real cancel, or multiply to a real number: still not real as written.
+    ("circle", {"equation": "x^2 + y^2 + sqrt(-1) = 1 + sqrt(-1)", "find": "radius",
+                "answer": "1"}),
+    ("circle", {"equation": "x^2 + y^2 = sqrt(-1)*sqrt(-1) + 2", "find": "radius", "answer": "1"}),
+    ("circle", {"equation": "x^2 + y^2 = ln(-1)^2 + 20", "find": "centre_x", "answer": "0"}),
+    ("circle", {"equation": "x^2 + y^2 = 1", "find": "radius", "answer": "sqrt(-1)*sqrt(-1) + 2"}),
+    ("line", {"equation": "y = x + sqrt(-1)^2", "find": "gradient", "answer": "1"}),
+    ("line", {"equation": "y = x", "find": "gradient", "answer": "sqrt(-1)^2 + 2"}),
+    ("line", {"through": [0, 0], "parallel_to": "y = x + sqrt(-4)*sqrt(-4)", "answer": "y = x"}),
+    ("intersection", {"equations": ["y = x + sqrt(-1)^2", "y = 0"], "find": "x",
+                      "solutions": ["1"]}),
+    ("intersection", {"equations": ["y = x", "y = 0"], "find": "x",
+                      "solutions": ["sqrt(-1)^2 + 1"]}),
+    ("cartesian", {"x": "t + sqrt(-1)^2", "y": "t", "answer": "y = x + 1"}),
+    ("cartesian", {"x": "t", "y": "t + ln(-1) - ln(-1)", "answer": "y = x"}),
+]
+
+
+@pytest.mark.parametrize(("kind", "check"), NOT_REAL)
+def test_a_written_part_that_is_not_real_is_an_error_even_when_it_cancels(kind, check):
+    """(x - sqrt(-1))^2 + y^2 = 1 completed the square to an imaginary centre and radius 1, and
+    passed. Coordinate geometry is in real x and y: every constant part must be real as written,
+    in every expression this module reads, as a number field already had to be."""
+    message = error(kind, **check)
+    assert message.startswith("could not check") and "real numbers" in message, message
+
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("circle", {"equation": "(x - sqrt(2))^2 + y^2 = pi^2", "find": "radius", "answer": "pi"}),
+    ("circle", {"equation": "x^2 + y^2 = e^2 + ln(2) - ln(2)", "find": "radius", "answer": "e"}),
+    ("line", {"equation": "y = sin(1)*x + 2^(1/3)", "find": "gradient", "answer": "sin(1)"}),
+    ("line", {"equation": "2y = -x + 1", "find": "gradient", "answer": "-1/2"}),
+])
+def test_real_constants_however_written_are_still_read(kind, check):
+    assert run_check({"id": "c", "kind": kind, **check}) == {"id": "c", "ok": True}

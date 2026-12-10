@@ -70,22 +70,34 @@ def _number(value, name: str) -> Expr:
     """A real number from JSON (a number, or text such as "1/2" or "sqrt(7)")."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"{name} must be a number")
-    number = _read(str(value))
+    # Real in every part, as written (_read's rule): sqrt(-4)*sqrt(-4) is not accepted as -4.
+    try:
+        number = _read(str(value))
+    except ValueError as err:
+        if "real numbers" not in str(err):
+            raise
+        raise ValueError(f"{name} must be a real number") from err
     if number.free_symbols:
         raise ValueError(f"{name} must be a real number")
-    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
     try:
-        real_here(read(str(value), evaluate=False), what=name)
         return real_here(number, what=name)
     except ValueError as err:
         raise ValueError(f"{name} must be a real number") from err
 
 
 def _read(text: str) -> Expr:
-    """Read an expression to work with. What bounds the work: its size as written is checked
+    """Read an expression to work with, real in every written part. What bounds the work: its size as written is checked
     first (app/equation.py's one rule), since everything here multiplies out, cancels or solves
     what it reads, and a power of a power is short to write and never finishes expanding."""
-    refuse_too_large((read(text, evaluate=False),))
+    written = read(text, evaluate=False)
+    refuse_too_large((written,))
+    # Coordinate geometry is in real x and y. Every constant part is real as written, here as in
+    # a number field: (x - sqrt(-1))^2 + y^2 = 1 completes the square to an imaginary centre and
+    # radius 1, and sqrt(-1) - sqrt(-1) is zero only because two parts that are not real cancel.
+    try:
+        real_here(written)
+    except ValueError as err:
+        raise ValueError(f"{text.strip()} is not defined in the real numbers as written") from err
     return read(text)
 
 

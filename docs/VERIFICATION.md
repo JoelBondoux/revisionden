@@ -171,7 +171,9 @@ methods the letter e is Euler's number.
 y, a point is `["3", "4"]`). The writer gives how the line, circle or curve is defined in the
 question and never the equation the answer is checked against, so the perpendicular gradient,
 the completed square, the tangent to a circle and the elimination of a parameter are all the
-engine's own work. Anything the engine cannot decide is an error, never a pass. The meeting
+engine's own work. Anything the engine cannot decide is an error, never a pass. Every constant
+part of everything it reads (equations, parametric x and y, answers, solutions) is real as written:
+(x - sqrt(-1))^2 + y^2 = 1 is an error, and so is a part that is not real but cancels. The meeting
 points of two curves are never taken on the solver's word: eliminating one letter gives a
 polynomial whose real roots hold every place the curves can meet, and each root is either a point
 found or is shown to have no real point on both curves; anything else is an error. A value that
