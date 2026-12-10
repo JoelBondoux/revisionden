@@ -416,49 +416,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 - **Answer:** 93
 - **Explanation:** 24 is 36 and 6F is 111 in denary; 36 + 111 = 147, which is 93 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Add the hexadecimal numbers A7 and 3A. Give the answer in hexadecimal.
 
 - **Answer:** E1
 - **Explanation:** A7 is 167 and 3A is 58 in denary; 167 + 58 = 225, which is E1 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Add the hexadecimal numbers 8B and 5F. Give the answer in hexadecimal.
 
 - **Answer:** EA
 - **Explanation:** 8B is 139 and 5F is 95 in denary; 139 + 95 = 234, which is EA in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Add the hexadecimal numbers 4F and 56. Give the answer in hexadecimal.
 
 - **Answer:** A5
 - **Explanation:** 4F is 79 and 56 is 86 in denary; 79 + 86 = 165, which is A5 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Add the hexadecimal numbers 5E and 82. Give the answer in hexadecimal.
 
 - **Answer:** E0
 - **Explanation:** 5E is 94 and 82 is 130 in denary; 94 + 130 = 224, which is E0 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Add the hexadecimal numbers 4A and 4B. Give the answer in hexadecimal.
 
 - **Answer:** 95
 - **Explanation:** 4A is 74 and 4B is 75 in denary; 74 + 75 = 149, which is 95 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Add the hexadecimal numbers 1C and 64. Give the answer in hexadecimal.
 
 - **Answer:** 80
 - **Explanation:** 1C is 28 and 64 is 100 in denary; 28 + 100 = 128, which is 80 in hexadecimal.
-- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (alevel-cs-ocr-1-4-1-e, 7 questions)
@@ -467,49 +467,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 - **Answer:** 1C
 - **Explanation:** 67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. 37 plus which hexadecimal number makes A3? Give the answer in hexadecimal.
 
 - **Answer:** 6C
 - **Explanation:** A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. CA plus which hexadecimal number makes E4? Give the answer in hexadecimal.
 
 - **Answer:** 1A
 - **Explanation:** E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. 7C plus which hexadecimal number makes B0? Give the answer in hexadecimal.
 
 - **Answer:** 34
 - **Explanation:** B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. 59 plus which hexadecimal number makes C6? Give the answer in hexadecimal.
 
 - **Answer:** 6D
 - **Explanation:** C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. 9B plus which hexadecimal number makes DA? Give the answer in hexadecimal.
 
 - **Answer:** 3F
 - **Explanation:** DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. 27 plus which hexadecimal number makes C1? Give the answer in hexadecimal.
 
 - **Answer:** 9A
 - **Explanation:** C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.
-- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
@@ -1538,49 +1538,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 - **Answer:** 1
 - **Explanation:** With A = 1 and B = 0 the AND gate gives 1 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0, so Q = 0; with C = 1 the XOR gate gives 0 XOR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an OR gate. The output of the OR gate and input C go into an XOR gate, whose output is Q.
 
 - **Answer:** 0
 - **Explanation:** With A = 1 and B = 0 the OR gate gives 1 OR 0 = 1; with C = 0 the XOR gate gives 1 XOR 0 = 1, so Q = 1; with C = 1 the XOR gate gives 1 XOR 1 = 0, so Q = 0. So Q is 1 only when C = 0.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. For which value of C is Q equal to 1, when A = 1 and B = 1? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
 
 - **Answer:** 0
 - **Explanation:** With A = 1 and B = 1 the XOR gate gives 1 XOR 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q.
 
 - **Answer:** 0
 - **Explanation:** With A = 0 and B = 0 the AND gate gives 0 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the XOR gate gives 0 XOR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
 
 - **Answer:** 0
 - **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
 
 - **Answer:** 0
 - **Explanation:** With A = 0 and B = 0 the XOR gate gives 0 XOR 0 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output is Q.
 
 - **Answer:** 1
 - **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0, so Q = 0; with C = 1 the OR gate gives 0 OR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
-- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
 - Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)

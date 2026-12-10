@@ -10,7 +10,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["1C", "01C", "0x1C"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.",
     "facts": [
       {
@@ -120,7 +120,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -128,7 +128,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -145,7 +145,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["6C", "06C", "0x6C"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.",
     "facts": [
       {
@@ -255,7 +255,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -263,7 +263,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -280,7 +280,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["1A", "01A", "0x1A"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.",
     "facts": [
       {
@@ -390,7 +390,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -398,7 +398,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -415,7 +415,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["34", "034", "0x34"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.",
     "facts": [
       {
@@ -525,7 +525,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -533,7 +533,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -550,7 +550,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["6D", "06D", "0x6D"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.",
     "facts": [
       {
@@ -660,7 +660,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -668,7 +668,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -685,7 +685,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["3F", "03F", "0x3F"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.",
     "facts": [
       {
@@ -795,7 +795,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -803,7 +803,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -820,7 +820,7 @@
     "look_alike": "cs-hex-missing-addend",
     "answer": { "accepted": ["9A", "09A", "0x9A"] },
     "marks": 1,
-    "hint": "Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.",
+    "hint": "Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.",
     "explanation": "C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.",
     "facts": [
       {
@@ -930,7 +930,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend v1",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -938,7 +938,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T20:15:12Z",
+          "at": "2026-12-10T20:37:18Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]

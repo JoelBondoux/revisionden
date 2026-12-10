@@ -341,8 +341,8 @@ def _write_hex_add(p):
     return _short(
         f"Add the hexadecimal numbers {ha} and {hb}. Give the answer in hexadecimal.",
         _hex_forms(ht),
-        "Add the right-hand digits first; a column worth 16 or more carries 1 into the next "
-        "column. Or change both numbers to denary, add, and change back.",
+        "Add the right-hand digits first; a column worth sixteen or more carries one into the "
+        "next column. Or change both numbers to denary, add, and change back.",
         f"{ha} is {a} and {hb} is {b} in denary; {a} + {b} = {total}, which is {ht} in "
         "hexadecimal.") | _facts(ALL_LETTERS)
 
@@ -387,8 +387,8 @@ def _write_hex_missing(p):
     return _short(
         f"{ha} plus which hexadecimal number makes {ht}? Give the answer in hexadecimal.",
         _hex_forms(hb),
-        "Subtract: take the smaller number from the larger, borrowing 16 from the next column "
-        "when a digit is too small. Or work in denary and change back.",
+        "Subtract: take the smaller number from the larger, borrowing sixteen from the next "
+        "column when a digit is too small. Or work in denary and change back.",
         f"{ht} is {total} and {ha} is {a} in denary; {total} - {a} = {b}, which is {hb} in "
         "hexadecimal.") | _facts(ALL_LETTERS)
 

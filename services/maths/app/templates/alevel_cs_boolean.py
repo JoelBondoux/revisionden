@@ -771,7 +771,8 @@ def _write_find_input(p):
         "prompt": f"For which value of C is Q equal to 1, when A = {p['a']} and B = {p['b']}? "
                   f"{_circuit(g1, g2, notq)}",
         "answer": {"accepted": [str(c)]},
-        "hint": "Work out the first gate's output, then try C = 0 and C = 1 in the next gate.",
+        "hint": "Work out the first gate's output, then try each possible value of C in the next "
+                "gate.",
         "explanation": f"{working}. So Q is 1 only when C = {c}.",
     }
 
