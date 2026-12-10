@@ -1425,6 +1425,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+  Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
+  (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
+  `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
+  first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
+  `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
+  as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
+  `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
