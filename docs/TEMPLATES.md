@@ -284,6 +284,7 @@ arrivals), shortest remaining time and round robin (when a process finishes).
   approval. Citations: the leaf's OCR location and the DfE line "the need for and functions of
   systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
 - No model checks yet (no live model calls in this change).
+
 ## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
 
 `app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for

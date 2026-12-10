@@ -274,6 +274,7 @@ committed (public repository); the quote checker caches it outside the repo.
   the next process. Conventions the specification leaves open are stated in every question (no
   switching time; round robin's queue order, that every process arrives at time 0 and that a
   finished process gives up the processor at once). All 35 need individual approval.
+
 ## Items, strand 5b (SQL)
 
 - 35 template items (5 templates) for 1.3.2 (d): SELECT with AND, OR and LIKE, an INNER JOIN and
