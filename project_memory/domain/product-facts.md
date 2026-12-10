@@ -959,7 +959,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   same seed always remakes the same item; every instance is cross-checked (content checks plus
   an independent recheck of the question text) and the build fails on any disagreement. Built
   with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
-  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  hand; pytest checks they match a fresh generation; a clean `pnpm content:templates` leaves no diff, because the build writes compact JSON that prettier lays out as the content tools do, and test:scripts checks every template file is in that layout and pytest that the GCSE maths preview is current, from 2026-12-10). A rebuild keeps unchanged items' review
   records. They are ordinary `draft` items in the same pipeline and review queue. Template
   citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
   A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.

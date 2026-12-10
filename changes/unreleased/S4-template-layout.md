@@ -1,0 +1,3 @@
+### Fixed
+
+- S4 (tooling, lead 2026-12-10): a clean `pnpm content:templates` run no longer rewrites about 110 template item files with a different JSON layout. The generator wrote indented JSON, which prettier keeps expanded, while the content tools write prettier over compact JSON, so the two kept rewriting each other's files. The build now writes compact JSON. `pnpm test:scripts` checks that every template file is in the standard layout and names any file that isn't; pytest checks that the build writes compact JSON and that the GCSE maths preview is current. Four GCSE maths template files were reformatted once, and all 111 parse to identical data before and after. The GCSE maths preview was refreshed.
