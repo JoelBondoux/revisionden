@@ -902,6 +902,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
   line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
   until the app shows `code` as a code block (W29).
+- A-Level Computer Science items, strand 5a (S5, 2026-12-09): 35 draft template items on
+  scheduling algorithms (1.2.1 (d)), from `app/templates/alevel_cs_scheduling.py` with the CS
+  engine's scheduler `app/cs/scheduling.py`: first come first served, shortest job first (order,
+  and finish time with staggered arrivals), shortest remaining time and round robin, all with
+  whole-number answers. Every question states no switching time and its algorithm's conventions
+  (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
+  the back of the queue, a finished process gives up the processor at once); no tie ever decides a
+  schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
+  software". All 35 list `facts` and need individual human approval. SQL (1.3.2 (d), strand 5b)
+  is not built yet: its query goes in `code` as `sql` and its table is one prompt sentence (lead
+  ruling 2026-12-09).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

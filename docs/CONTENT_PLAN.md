@@ -265,6 +265,11 @@ Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template 
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
+Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
+They cite OCR by location and quote the DfE line "the need for and functions of systems
+software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
+is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
