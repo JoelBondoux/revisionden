@@ -25,6 +25,7 @@ from app.templates import alevel_cs_programs
 from app.templates import alevel_cs_scheduling
 from app.templates import alevel_cs_sql
 from app.templates import alevel_cs_compression
+from app.templates import alevel_cs_structures
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -1096,6 +1097,8 @@ TEMPLATES += alevel_cs_scheduling.TEMPLATES
 TEMPLATES += alevel_cs_sql.TEMPLATES
 # Strand 6a: run length encoding and dictionary coding (1.3.1 (b)), in alevel_cs_compression.
 TEMPLATES += alevel_cs_compression.TEMPLATES
+# Strand 6b: linked lists and hash tables (1.4.2 (c)), in alevel_cs_structures.
+TEMPLATES += alevel_cs_structures.TEMPLATES
 
 # Look-alike families (lead request 2026-12-10, owner bug: near-identical questions back to back).
 # These templates sit on different learning points but their questions read alike (the same stem,
@@ -1116,6 +1119,8 @@ LOOK_ALIKE = {
     "cs-rle": ("rle-encode", "rle-decode", "rle-saving"),
     "cs-dict-coding": ("dict-encode", "dict-decode"),
     "cs-scope-final-value": ("global-final-value",),
+    "cs-linked-list": ("list-traverse", "list-insert", "list-delete"),
+    "cs-hash-table": ("hash-place", "hash-search"),
     # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
     "cs-hex-largest": ("hexadecimal-largest",),

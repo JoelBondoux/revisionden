@@ -303,6 +303,21 @@ committed (public repository); the quote checker caches it outside the repo.
   or count, dictionary numbers from 1) are stated in every question. All 35 need individual
   approval.
 
+## Items, strand 6b (linked lists and hash tables)
+
+- 35 template items (5 templates) for 1.4.2 (c): linked-list traversal, insertion in order and
+  deletion, and hash table placement and search with linear probing. Answers come from the CS
+  engine's structures module (`app/cs/structures.py`), each rechecked by the template's own Python
+  (see `docs/TEMPLATES.md`).
+- Citations: each item cites its leaf by location and quotes the DfE subject content line "the
+  concept of data type, including primitive data types and complex data structures" (paragraph 4,
+  PDF page 1), the line the topic tree's 1.4.2 (b) leaf quotes; the 1.4.2 (c) leaf itself has a
+  location only. No OCR text is quoted. Quote check, 2026-12-10: 35 of 35 pass (exact).
+- Unsupported by any quoted source (listed in `facts`): how a linked list's pointers order, insert
+  and delete nodes, and how linear probing places and finds keys. The conventions (null ends the
+  list, alphabetical order, lowest-numbered free place, key MOD size, wrapping) are stated in every
+  question. All 35 need individual approval.
+
 ## Still open
 
 - Nothing open for the topic tree.

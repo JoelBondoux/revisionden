@@ -214,6 +214,8 @@ RULE_TEMPLATES = {
     "and-count", "or-items", "like-items", "join-items", "delete-count",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
+    # Strand 6b (linked lists and hash tables): each item declares how its structure works.
+    "list-traverse", "list-insert", "list-delete", "hash-place", "hash-search",
 }
 SOMETIMES = set()
 
@@ -424,6 +426,8 @@ LOOK_ALIKE = {
     "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
     "cs-dict-coding": {"dict-encode", "dict-decode"},
     "cs-scope-final-value": {"global-final-value"},
+    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
+    "cs-hash-table": {"hash-place", "hash-search"},
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
     "cs-hex-largest": {"hexadecimal-largest"},
     "cs-hex-digit-value": {"hexadecimal-digit-value"},

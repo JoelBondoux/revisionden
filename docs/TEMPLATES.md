@@ -352,7 +352,7 @@ app can spread them as if they were one learning point (lead request 2026-12-10;
 
 - A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
   `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
-  `cs-lmc`, `cs-rle` and `cs-dict-coding`.
+  `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
   `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
   templates on different learning points open with the same six words without sharing a family;
   it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
@@ -416,6 +416,36 @@ ceiling 6). Each asks a different thing and has its own family:
   explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
+
+`app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.4.2 (c): `list-traverse` (the items in list order), `list-insert` (a pointer after an
+item is added in order), `list-delete` (a pointer after an item is removed), `hash-place` (where a
+key ends up) and `hash-search` (how many places a search examines).
+
+- Every question states its conventions. A linked list is a table of 8 places; the question lists
+  each used place's data and pointer in place order, gives the start pointer and says null ends
+  the list; insert and delete questions say the items are kept in alphabetical order, and insert
+  questions say a new item goes in the lowest-numbered free place. A hash table has 7 or 11 places,
+  each key goes in place key MOD size, and a key whose place is taken goes in the next free place,
+  wrapping from the last place to place 0. Words are short animal names; keys are 10 to 99.
+- Parameters are drawn so that a traversal order is neither alphabetical nor place order, an
+  inserted item goes between two others, a deleted item is never the first, and a hash question's
+  key meets at least one taken place.
+- The CS engine (`app/cs/structures.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the table back from the question and works the answer out by
+  a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each
+  key), then checks the answer, the working the explanation gives and its final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong number in the working, a changed pointer, start or
+  key) and expect the recheck to fail.
+- Every item declares how its structure works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the concept of data type,
+  including primitive data types and complex data structures" (paragraph 4, PDF page 1), the line
+  the topic tree quotes for 1.4.2 (b). No model checks yet (no live model calls).
+- Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
+  hash questions (`cs-hash-table`).
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
