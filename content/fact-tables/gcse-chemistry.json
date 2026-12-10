@@ -22,9 +22,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -55,6 +58,15 @@
             "at": "2026-12-10T18:20:48Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 1 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "517028458929f867da7a63ba16b68e2a3286fe54d7f3aacc7d3fa11bccf006e1"
           }
         ]
       }
@@ -80,9 +92,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -113,6 +128,15 @@
             "at": "2026-12-10T18:20:48Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 2 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "84d23d0c3c4d8ee9a26f53cd742460a69268817e0ca14b05563e5705582ce106"
           }
         ]
       }
@@ -138,9 +162,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -171,6 +198,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 3 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "89d762341a610dfc06f0cfd37e6aa125dd76c906a08c2b8c6ad92bf28d95a5ce"
           }
         ]
       }
@@ -196,9 +232,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -229,6 +268,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 4 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "1e6470b42f019719417b0a2737b1dad9c55276fb2fb52467f668e75cbeb5b050"
           }
         ]
       }
@@ -254,9 +302,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -287,6 +338,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 5 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "d0412de14782b9b093b5bba33cf194206aa75d98d7de07823d738a8d277e6639"
           }
         ]
       }
@@ -312,9 +372,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -345,6 +408,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 6 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "14563593b6b8f961963c8b316f6cef75416083a2d17fb0b61586d65096a1bd23"
           }
         ]
       }
@@ -370,9 +442,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -403,6 +478,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 7 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "cef871519134efc50d1d855481aef2b3d0387c48124c64fb0af2b8e15427cb66"
           }
         ]
       }
@@ -428,9 +512,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -461,6 +548,15 @@
             "at": "2026-12-10T18:20:49Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 8 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "b3051205c82f52aaf9016bf5761209c12038b5fe73182779d59a965880f05b6d"
           }
         ]
       }
@@ -486,9 +582,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -519,6 +618,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 9 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "35b41ac9c042b554b866dd0aa7798851754861df17adeec85e406e40393d4204"
           }
         ]
       }
@@ -544,9 +652,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -577,6 +688,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 10 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "697015321edd588774dbddd6fa2fc926c3e78099317fe7dc6f67332110def2cb"
           }
         ]
       }
@@ -602,9 +722,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -635,6 +758,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 11 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "87571cdbb9f1cfc3c4118e251f829d4b4e4a2743c5af3bb7f4c43d4715602bad"
           }
         ]
       }
@@ -660,9 +792,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -693,6 +828,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 12 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "f16b876530d88ed07006317558f896584abd4ced817c08c91fdcd0ea81395cb7"
           }
         ]
       }
@@ -718,9 +862,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -751,6 +898,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 13 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "8c73c84453b7982996d681b462fb9c801b83a3c447f0483732f42fb0a7d84425"
           }
         ]
       }
@@ -776,9 +932,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -809,6 +968,15 @@
             "at": "2026-12-10T18:20:50Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 14 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "c32c335bba2b41a82ce011363fd6015aff8402463e112d19063e7b7313e4a1e2"
           }
         ]
       }
@@ -834,9 +1002,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -867,6 +1038,15 @@
             "at": "2026-12-10T18:20:51Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 15 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "feb45bac360e743a35bdcd7e5048476f2aecc413c70ea39064640d6055ea7cfb"
           }
         ]
       }
@@ -892,9 +1072,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -925,6 +1108,15 @@
             "at": "2026-12-10T18:20:51Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 16 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "4f79aafe31f1c5cd3e123fc319b463e2edc92edae67857320698da130f7b1d2a"
           }
         ]
       }
@@ -950,9 +1142,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -983,6 +1178,15 @@
             "at": "2026-12-10T18:20:51Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 17 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "9494340fd622645533723fea0be7b5d8a03004ea505ef922c8f02eedaaca2bcd"
           }
         ]
       }
@@ -1008,9 +1212,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1041,6 +1248,15 @@
             "at": "2026-12-10T18:20:51Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 18 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "fa2bd1accd3a8fc082f4bb2614cee3d5140b3632e88e2b346c67893c408e3730"
           }
         ]
       }
@@ -1066,9 +1282,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1099,6 +1318,15 @@
             "at": "2026-12-10T18:20:51Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 19 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "cd6f3da56255397dc069e06c7b8e4d2b83d865959942db375d7e8e408a93d62c"
           }
         ]
       }
@@ -1124,9 +1352,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1157,6 +1388,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 20 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "965e0e7b34431bf8f84e1b774f4a73eec74503be6181743560e886fb50d74541"
           }
         ]
       }
@@ -1182,9 +1422,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1215,6 +1458,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 21 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "ebc0967b83da2efe79b89767c8da7a1b69e9805174868637068b44e2d60e7103"
           }
         ]
       }
@@ -1240,9 +1492,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1273,6 +1528,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 23 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "fab4eba778026857c54c65ab51c9b11cc7a8dee687d539f07a1f7a289c7a8207"
           }
         ]
       }
@@ -1298,9 +1562,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1331,6 +1598,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 24 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "e7b411484137b02400aa9c73e619586558d93ef8ded22d252f1343b0461300f2"
           }
         ]
       }
@@ -1356,9 +1632,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1389,6 +1668,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 25 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "17673df48e0ca837a7aa873417722e13cf1db32261815e01a07b619fb0b3125f"
           }
         ]
       }
@@ -1414,9 +1702,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1447,6 +1738,15 @@
             "at": "2026-12-10T18:20:52Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 26 is word for word the statement shown. Recorded by the lead. The owner noted for this row that the reversible arrow is the preferred form because the Haber process is an equilibrium reaction; the statement already uses it and is unchanged.",
+            "statement_sha256": "ebe771e404391f4e1cad01f17be435d195af8f16aaa433de1af5f8afb1fe0f5f"
           }
         ]
       }
@@ -1472,9 +1772,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1505,6 +1808,15 @@
             "at": "2026-12-10T18:20:53Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 27 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "6e175601fddca8b7cbc221f9ae52f495aec91c9cd6807c5b2187064599307080"
           }
         ]
       }
@@ -1530,9 +1842,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1563,6 +1878,15 @@
             "at": "2026-12-10T18:20:53Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 28 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "6ffc69c144290bf5d79ee50281900a79b4bb6cb233603bd58b3c35e79bc64c76"
           }
         ]
       }
@@ -1588,9 +1912,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1621,6 +1948,15 @@
             "at": "2026-12-10T18:20:53Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 29 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "53636f6445b0db0b852546289d943ff2e622670cf7026733d8472c392dd2e09d"
           }
         ]
       }
@@ -1646,9 +1982,12 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1679,6 +2018,15 @@
             "at": "2026-12-10T18:20:53Z",
             "notes": "citation 1: found on page 23",
             "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 30 is word for word the statement shown. Recorded by the lead. The owner noted for this row that ethanol may be written as C2H5OH or C2H6O and that both are chemically equivalent; the statement keeps C2H5OH and is unchanged, and marking treats C2H6O as the same formula.",
+            "statement_sha256": "6a4fe0a3cf8c2e7c1cab045aa57cffcd424d323834e8c914b9f6d2f64520d21e"
           }
         ]
       }
