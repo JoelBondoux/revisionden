@@ -47,8 +47,9 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
-    if template.topic == "alevel-cs-ocr-1-2-4-c":
-        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+    if template.topic in ("alevel-cs-ocr-1-2-4-c", "alevel-cs-ocr-1-3-1-b"):
+        # No DfE line covers Little Man Computer (#499) or compression (strand 6a): location
+        # only, approved individually.
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
@@ -206,6 +207,8 @@ RULE_TEMPLATES = {
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    # Strand 6a (compression): each item declares how its coding method works.
+    "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
 }
 SOMETIMES = set()
 

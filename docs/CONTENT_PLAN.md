@@ -270,6 +270,11 @@ They cite OCR by location and quote the DfE line "the need for and functions of 
 software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
 is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
 
+Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all draft: run length
+encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
+stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
+list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of

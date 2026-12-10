@@ -276,6 +276,20 @@ committed (public repository); the quote checker caches it outside the repo.
   finished process gives up the processor at once). All 35 need individual approval.
 - Model checks: not run yet.
 
+## Items, strand 6a (compression)
+
+- 35 template items (5 templates) for 1.3.1 (b): run length encoding (encode, decode, bytes saved)
+  and dictionary coding (encode, decode). Answers come from the CS engine's compression module
+  (`app/cs/compression.py`), each rechecked by the template's own Python (see `docs/TEMPLATES.md`).
+- Citations: each item cites its leaf by location only. The DfE subject content (DFE-00359-2014)
+  was read in full on 2026-12-10: no line of its knowledge and understanding paragraphs, and no
+  annex topic, covers compression, so no quote is used (as for Little Man Computer). No OCR text is
+  quoted.
+- Unsupported by any quoted source (listed in `facts`): what run length encoding and dictionary
+  coding store. The conventions (count before character, one digit a count, one byte a character
+  or count, dictionary numbers from 1) are stated in every question. All 35 need individual
+  approval.
+
 ## Still open
 
 - Nothing open for the topic tree.

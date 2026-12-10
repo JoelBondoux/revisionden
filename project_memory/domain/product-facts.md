@@ -913,6 +913,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   software". All 35 list `facts` and need individual human approval. SQL (1.3.2 (d), strand 5b)
   is not built yet: its query goes in `code` as `sql` and its table is one prompt sentence (lead
   ruling 2026-12-09).
+- A-Level Computer Science items, strand 6a (S5, 2026-12-10): 35 draft template items on
+  compression (1.3.1 (b)), from `app/templates/alevel_cs_compression.py` with the CS engine's
+  `app/cs/compression.py`: run length encoding (encode, decode, bytes saved) and dictionary coding
+  (encode, decode). Every question states its convention (a run is its length then its character,
+  so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
+  location only: no DfE subject content line or annex topic covers compression. All 35 list
+  `facts` and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
