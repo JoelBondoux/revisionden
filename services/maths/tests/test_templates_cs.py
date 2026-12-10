@@ -47,8 +47,9 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
-    if template.topic == "alevel-cs-ocr-1-2-4-c":
-        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+    if template.topic in ("alevel-cs-ocr-1-2-4-c", "alevel-cs-ocr-1-3-1-b"):
+        # No DfE line covers Little Man Computer (#499) or compression (strand 6a): location
+        # only, approved individually.
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
@@ -210,6 +211,8 @@ RULE_TEMPLATES = {
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     # Strand 5b (SQL): each item declares how SQL behaves.
     "and-count", "or-items", "like-items", "join-items", "delete-count",
+    # Strand 6a (compression): each item declares how its coding method works.
+    "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
 }
 SOMETIMES = set()
 
@@ -415,6 +418,8 @@ LOOK_ALIKE = {
     "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
     "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
+    "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
+    "cs-dict-coding": {"dict-encode", "dict-decode"},
     "cs-scope-final-value": {"global-final-value"},
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
     "cs-boolean-which-row": {"boolean-which-row"},
@@ -440,8 +445,14 @@ def test_each_template_names_its_look_alike_family_and_its_items_carry_it(templa
 
 
 def _opening(template):
+    """The first six words with values masked, as F's stemOpening does (packages/core
+    look-alikes, F44): binary of 4+ digits, uppercase hex of 2+ characters, then numbers;
+    lower-cased."""
     prompt = make_item(template, 1, NOW)["prompt"]
-    return " ".join(re.sub(r"\d+", "#", prompt).split()[:6])
+    masked = re.sub(r"\b[01]{4,}\b", "#", prompt)
+    masked = re.sub(r"\b[0-9A-F]{2,}\b", "#", masked)
+    masked = re.sub(r"\d+", "#", masked).lower()
+    return " ".join(masked.split()[:6])
 
 
 def test_questions_that_open_alike_on_different_learning_points_share_a_family():

@@ -8,9 +8,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 when exactly one of C and A is 1. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "options": [
       "A = 0, B = 0, C = 1",
       "A = 0, B = 1, C = 0",
@@ -52,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -66,7 +60,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -74,7 +68,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -89,9 +83,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 0 and C is 1. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "options": [
       "A = 0, B = 0, C = 0",
       "A = 1, B = 0, C = 1",
@@ -133,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -147,7 +135,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -155,7 +143,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -170,9 +158,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and B is 0. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "options": [
       "A = 0, B = 0, C = 0",
       "A = 0, B = 1, C = 0",
@@ -214,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -228,7 +210,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -236,7 +218,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -251,9 +233,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 1 and A is 0. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "options": [
       "A = 1, B = 0, C = 1",
       "A = 1, B = 1, C = 0",
@@ -295,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -309,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -317,7 +293,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -332,9 +308,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "options": [
       "A = 0, B = 0, C = 1",
       "A = 0, B = 1, C = 0",
@@ -376,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -390,7 +360,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -398,7 +368,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -413,9 +383,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and A is 0. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "options": [
       "A = 0, B = 0, C = 0",
       "A = 0, B = 0, C = 1",
@@ -457,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -471,7 +435,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -479,7 +443,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]
@@ -494,9 +458,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these rows of inputs makes Q equal to 1? Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0.",
     "look_alike": "cs-boolean-which-row",
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "options": [
       "A = 0, B = 1, C = 0",
       "A = 0, B = 1, C = 1",
@@ -538,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row",
-      "version": 2,
-      "seed": 8
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-boolean-which-row", "version": 2, "seed": 8 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -552,7 +510,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-a-boolean-which-row v2",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-a-boolean-which-row (version 2, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -560,7 +518,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, the sentence's own rule, applied to each option's row; the two agreed. The recheck established that the marked row, and no other option, makes Q 1 by the sentence's rule."
         }
       ]

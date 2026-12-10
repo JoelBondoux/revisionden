@@ -10,9 +10,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(9)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["7"]
-    },
+    "answer": { "accepted": ["7"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 21 - 14 = 7.",
@@ -52,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -66,7 +60,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -74,7 +68,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -91,9 +85,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(9)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 16 - 14 = 2.",
@@ -133,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -147,7 +135,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -155,7 +143,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -172,9 +160,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(7)\nscale(total)\naddOn(9)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 7 and then 9, 16 in all, while scale changes only its own parameter, so start = 20 - 16 = 4.",
@@ -214,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -228,7 +210,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -236,7 +218,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -253,9 +235,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(2)\nscale(total)\naddOn(6)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 2 and then 6, 8 in all, while scale changes only its own parameter, so start = 10 - 8 = 2.",
@@ -295,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -309,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -317,7 +293,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -334,9 +310,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(4)\nscale(total)\naddOn(5)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["6"]
-    },
+    "answer": { "accepted": ["6"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 4 and then 5, 9 in all, while scale changes only its own parameter, so start = 15 - 9 = 6.",
@@ -376,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -390,7 +360,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -398,7 +368,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -415,9 +385,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(2)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 2 and then 3, 5 in all, while scale changes only its own parameter, so start = 8 - 5 = 3.",
@@ -457,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -471,7 +435,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -479,7 +443,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]
@@ -496,9 +460,7 @@
     "look_alike": "cs-scope-start-value",
     "code": "global total = start\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(4)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Work backwards: which calls change the global total, and by how much?",
     "explanation": "Only addOn changes the global total: it adds 4 and then 3, 7 in all, while scale changes only its own parameter, so start = 11 - 7 = 4.",
@@ -538,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-scope-start-value",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-start-value", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -552,7 +510,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-scope-start-value v1",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-start-value (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -560,7 +518,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:54:01Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that start makes the global total end at the question's value, and the additions and subtraction the explanation gives are right."
         }
       ]

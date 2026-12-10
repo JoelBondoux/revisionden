@@ -3520,3 +3520,258 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** The rows where Stock < 30 are Tape and Paint, so they are deleted and 3 rows are left.
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EEAAAAAEEBBBBBCCC using run length encoding.
+
+- **Answer:** 2E5A2E5B3C
+- **Explanation:** The runs are EE, AAAAA, EE, BBBBB and CCC, so the encoded form is 2E5A2E5B3C.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDDDDDBBBBBBDDDD using run length encoding.
+
+- **Answer:** 6D6B4D
+- **Explanation:** The runs are DDDDDD, BBBBBB and DDDD, so the encoded form is 6D6B4D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDCCCADDD using run length encoding.
+
+- **Answer:** 2D3C1A3D
+- **Explanation:** The runs are DD, CCC, A and DDD, so the encoded form is 2D3C1A3D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DCCCAAAC using run length encoding.
+
+- **Answer:** 1D3C3A1C
+- **Explanation:** The runs are D, CCC, AAA and C, so the encoded form is 1D3C3A1C.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EBDDD using run length encoding.
+
+- **Answer:** 1E1B3D
+- **Explanation:** The runs are E, B and DDD, so the encoded form is 1E1B3D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBBBBBEEBBBCCCCD using run length encoding.
+
+- **Answer:** 6B2E3B4C1D
+- **Explanation:** The runs are BBBBBB, EE, BBB, CCCC and D, so the encoded form is 6B2E3B4C1D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBDDDBBBB using run length encoding.
+
+- **Answer:** 2B3D4B
+- **Explanation:** The runs are BB, DDD and BBBB, so the encoded form is 2B3D4B.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-decode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 3C3B6E, which was written using run length encoding.
+
+- **Answer:** CCCBBBEEEEEE
+- **Explanation:** 3C is CCC, 3B is BBB and 6E is EEEEEE, so the text is CCCBBBEEEEEE.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 2A6D1A2B4A, which was written using run length encoding.
+
+- **Answer:** AADDDDDDABBAAAA
+- **Explanation:** 2A is AA, 6D is DDDDDD, 1A is A, 2B is BB and 4A is AAAA, so the text is AADDDDDDABBAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 3E1A1B, which was written using run length encoding.
+
+- **Answer:** EEEAB
+- **Explanation:** 3E is EEE, 1A is A and 1B is B, so the text is EEEAB.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 6B4E5A, which was written using run length encoding.
+
+- **Answer:** BBBBBBEEEEAAAAA
+- **Explanation:** 6B is BBBBBB, 4E is EEEE and 5A is AAAAA, so the text is BBBBBBEEEEAAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 4C5B3A, which was written using run length encoding.
+
+- **Answer:** CCCCBBBBBAAA
+- **Explanation:** 4C is CCCC, 5B is BBBBB and 3A is AAA, so the text is CCCCBBBBBAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 4C1A3B4E4A, which was written using run length encoding.
+
+- **Answer:** CCCCABBBEEEEAAAA
+- **Explanation:** 4C is CCCC, 1A is A, 3B is BBB, 4E is EEEE and 4A is AAAA, so the text is CCCCABBBEEEEAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 2D3A2C, which was written using run length encoding.
+
+- **Answer:** DDAAACC
+- **Explanation:** 2D is DD, 3A is AAA and 2C is CC, so the text is DDAAACC.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-saving (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCCBCAAAADD using run length encoding?
+
+- **Answer:** 4
+- **Explanation:** Stored as it is, the text takes 14 bytes. It has 5 runs (CCCCCC, B, C, AAAA and DD), each 2 bytes when encoded, which is 10 bytes, so 4 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding AAAAADDDC using run length encoding?
+
+- **Answer:** 3
+- **Explanation:** Stored as it is, the text takes 9 bytes. It has 3 runs (AAAAA, DDD and C), each 2 bytes when encoded, which is 6 bytes, so 3 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCBBBBBBEEEE using run length encoding?
+
+- **Answer:** 6
+- **Explanation:** Stored as it is, the text takes 12 bytes. It has 3 runs (CC, BBBBBB and EEEE), each 2 bytes when encoded, which is 6 bytes, so 6 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding BBBBCCCBBBB using run length encoding?
+
+- **Answer:** 5
+- **Explanation:** Stored as it is, the text takes 11 bytes. It has 3 runs (BBBB, CCC and BBBB), each 2 bytes when encoded, which is 6 bytes, so 5 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCAAAACCCCCC using run length encoding?
+
+- **Answer:** 7
+- **Explanation:** Stored as it is, the text takes 13 bytes. It has 3 runs (CCC, AAAA and CCCCCC), each 2 bytes when encoded, which is 6 bytes, so 7 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCDDDDEEEBBE using run length encoding?
+
+- **Answer:** 2
+- **Explanation:** Stored as it is, the text takes 12 bytes. It has 5 runs (CC, DDDD, EEE, BB and E), each 2 bytes when encoded, which is 10 bytes, so 2 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCEEEEAAEEEEE using run length encoding?
+
+- **Answer:** 8
+- **Explanation:** Stored as it is, the text takes 16 bytes. It has 4 runs (CCCCC, EEEE, AA and EEEEE), each 2 bytes when encoded, which is 8 bytes, so 8 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 red, 3 the, 4 in and 5 cup. Encode the text "green cup the cup the red" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 5 3 5 3 2
+- **Explanation:** In the dictionary, green is 1, cup is 5, the is 3 and red is 2, so the encoded text is 1 5 3 5 3 2.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 the, 2 under, 3 green, 4 in and 5 blue. Encode the text "under green green under the in" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 3 3 2 1 4
+- **Explanation:** In the dictionary, under is 2, green is 3, the is 1 and in is 4, so the encoded text is 2 3 3 2 1 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 blue, 3 in, 4 cup and 5 the. Encode the text "the blue cup green the the" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 5 2 4 1 5 5
+- **Explanation:** In the dictionary, the is 5, blue is 2, cup is 4 and green is 1, so the encoded text is 5 2 4 1 5 5.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 under, 3 on, 4 cup and 5 blue. Encode the text "small blue small small under cup" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 5 1 1 2 4
+- **Explanation:** In the dictionary, small is 1, blue is 5, under is 2 and cup is 4, so the encoded text is 1 5 1 1 2 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 box, 3 on, 4 under and 5 the. Encode the text "box on under small small under" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 3 4 1 1 4
+- **Explanation:** In the dictionary, box is 2, on is 3, under is 4 and small is 1, so the encoded text is 2 3 4 1 1 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 under, 2 blue, 3 on, 4 box and 5 green. Encode the text "on under under on blue box" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 3 1 1 3 2 4
+- **Explanation:** In the dictionary, on is 3, under is 1, blue is 2 and box is 4, so the encoded text is 3 1 1 3 2 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 the, 3 on, 4 bag and 5 cup. Encode the text "the green on on bag cup" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 1 3 3 4 5
+- **Explanation:** In the dictionary, the is 2, green is 1, on is 3, bag is 4 and cup is 5, so the encoded text is 2 1 3 3 4 5.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-decode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 in, 3 cup, 4 the and 5 bag. Decode "4 1 3 1 5 1", which was written using the dictionary.
+
+- **Answer:** the box cup box bag box
+- **Explanation:** 4 is the, 1 is box, 3 is cup and 5 is bag, so the text is the box cup box bag box.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 small, 3 red, 4 in and 5 cup. Decode "2 1 2 3 5 4", which was written using the dictionary.
+
+- **Answer:** small green small red cup in
+- **Explanation:** 2 is small, 1 is green, 3 is red, 5 is cup and 4 is in, so the text is small green small red cup in.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 cup, 2 under, 3 in, 4 bag and 5 green. Decode "1 5 1 1 4 2", which was written using the dictionary.
+
+- **Answer:** cup green cup cup bag under
+- **Explanation:** 1 is cup, 5 is green, 4 is bag and 2 is under, so the text is cup green cup cup bag under.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 in, 2 bag, 3 green, 4 the and 5 small. Decode "1 5 4 4 1 2", which was written using the dictionary.
+
+- **Answer:** in small the the in bag
+- **Explanation:** 1 is in, 5 is small, 4 is the and 2 is bag, so the text is in small the the in bag.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 under, 3 big, 4 red and 5 the. Decode "3 2 1 1 5 5", which was written using the dictionary.
+
+- **Answer:** big under box box the the
+- **Explanation:** 3 is big, 2 is under, 1 is box and 5 is the, so the text is big under box box the the.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 red, 3 cup, 4 small and 5 in. Decode "1 5 3 4 2 2", which was written using the dictionary.
+
+- **Answer:** box in cup small red red
+- **Explanation:** 1 is box, 5 is in, 3 is cup, 4 is small and 2 is red, so the text is box in cup small red red.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 on, 2 green, 3 blue, 4 big and 5 red. Decode "5 3 4 5 2 1", which was written using the dictionary.
+
+- **Answer:** red blue big red green on
+- **Explanation:** 5 is red, 3 is blue, 4 is big, 2 is green and 1 is on, so the text is red blue big red green on.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.

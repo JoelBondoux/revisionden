@@ -10,9 +10,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 290;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'office' and Price > 290 are Eraser and Pen, so the query returns 2 rows.",
@@ -52,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -91,9 +85,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 210;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'office' and Price > 210 are Card and Eraser, so the query returns 2 rows.",
@@ -133,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -172,9 +160,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 110;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'stationery' and Price > 110 are Marker and Pencil, so the query returns 2 rows.",
@@ -214,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -253,9 +235,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'craft' AND Price > 360;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'craft' and Price > 360 is Card, so the query returns 1 row.",
@@ -295,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -334,9 +310,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 180;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'stationery' and Price > 180 are Pencil and Paint, so the query returns 2 rows.",
@@ -376,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -415,9 +385,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 240;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["2"]
-    },
+    "answer": { "accepted": ["2"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'stationery' and Price > 240 are Card and Folder, so the query returns 2 rows.",
@@ -457,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -496,9 +460,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 170;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
     "explanation": "The rows where Category = 'office' and Price > 170 is Ruler, so the query returns 1 row.",
@@ -538,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-and-count",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-and-count", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,

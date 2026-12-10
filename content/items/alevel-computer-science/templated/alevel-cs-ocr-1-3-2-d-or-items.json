@@ -10,9 +10,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 300;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Paint, Glue", "Paint,Glue"]
-    },
+    "answer": { "accepted": ["Paint, Glue", "Paint,Glue"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 30 holds for Glue, and Price > 300 holds for Paint, so the query returns Paint, Glue.",
@@ -52,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -91,9 +85,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 350;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Stapler, Marker", "Stapler,Marker"]
-    },
+    "answer": { "accepted": ["Stapler, Marker", "Stapler,Marker"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 30 holds for Stapler, and Price > 350 holds for Marker, so the query returns Stapler, Marker.",
@@ -133,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -172,9 +160,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 15 OR Price > 370;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Ruler, Paint, Pencil", "Ruler,Paint,Pencil"]
-    },
+    "answer": { "accepted": ["Ruler, Paint, Pencil", "Ruler,Paint,Pencil"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 15 holds for Ruler and Pencil, and Price > 370 holds for Paint, so the query returns Ruler, Paint, Pencil.",
@@ -214,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -253,9 +235,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 25 OR Price > 370;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Folder, Paint, Tape", "Folder,Paint,Tape"]
-    },
+    "answer": { "accepted": ["Folder, Paint, Tape", "Folder,Paint,Tape"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 25 holds for Paint, and Price > 370 holds for Folder and Tape, so the query returns Folder, Paint, Tape.",
@@ -295,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -334,9 +310,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 15 OR Price > 230;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Pencil, Ink, Pen", "Pencil,Ink,Pen"]
-    },
+    "answer": { "accepted": ["Pencil, Ink, Pen", "Pencil,Ink,Pen"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 15 holds for Pen, and Price > 230 holds for Pencil and Ink, so the query returns Pencil, Ink, Pen.",
@@ -376,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -415,9 +385,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 400;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Marker, Pen, Paint", "Marker,Pen,Paint"]
-    },
+    "answer": { "accepted": ["Marker, Pen, Paint", "Marker,Pen,Paint"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 30 holds for Pen and Paint, and Price > 400 holds for Marker, so the query returns Marker, Pen, Paint.",
@@ -457,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -496,9 +460,7 @@
     "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 340;",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Ruler, Glue", "Ruler,Glue"]
-    },
+    "answer": { "accepted": ["Ruler, Glue", "Ruler,Glue"] },
     "marks": 1,
     "hint": "Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.",
     "explanation": "Stock < 30 holds for Ruler, and Price > 340 holds for Glue, so the query returns Ruler, Glue.",
@@ -538,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-or-items",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-or-items", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,

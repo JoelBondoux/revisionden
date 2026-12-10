@@ -8,9 +8,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 10011111 and exponent 0000, and B has mantissa 10110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["01101010 1111", "01101010, 1111"]
-    },
+    "answer": { "accepted": ["01101010 1111", "01101010, 1111"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is -0.7578125 and B is -1.171875. A - B is 0.4140625. Normalised, that is mantissa 01101010 and exponent 1111.",
@@ -64,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -72,7 +70,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -87,9 +85,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 10100011 and exponent 0010, and B has mantissa 10111101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["10001001 0001", "10001001, 0001"]
-    },
+    "answer": { "accepted": ["10001001 0001", "10001001, 0001"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is -2.90625 and B is -1.046875. A - B is -1.859375. Normalised, that is mantissa 10001001 and exponent 0001.",
@@ -143,7 +139,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -151,7 +147,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -166,9 +162,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 10110100 and exponent 0001, and B has mantissa 10010011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["01011010 0011", "01011010, 0011"]
-    },
+    "answer": { "accepted": ["01011010 0011", "01011010, 0011"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is -1.1875 and B is -6.8125. A - B is 5.625. Normalised, that is mantissa 01011010 and exponent 0011.",
@@ -222,7 +216,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -230,7 +224,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -245,9 +239,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 01101000 and exponent 1111, and B has mantissa 01001011 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["10100100 1110", "10100100, 1110"]
-    },
+    "answer": { "accepted": ["10100100 1110", "10100100, 1110"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is 0.40625 and B is 0.5859375. A - B is -0.1796875. Normalised, that is mantissa 10100100 and exponent 1110.",
@@ -301,7 +293,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -309,7 +301,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -324,9 +316,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 01110001 and exponent 0010, and B has mantissa 01110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["01101101 0001", "01101101, 0001"]
-    },
+    "answer": { "accepted": ["01101101 0001", "01101101, 0001"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is 3.53125 and B is 1.828125. A - B is 1.703125. Normalised, that is mantissa 01101101 and exponent 0001.",
@@ -380,7 +370,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -388,7 +378,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -403,9 +393,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 10101110 and exponent 0001, and B has mantissa 10010100 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["10010000 1111", "10010000, 1111"]
-    },
+    "answer": { "accepted": ["10010000 1111", "10010000, 1111"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is -1.28125 and B is -0.84375. A - B is -0.4375. Normalised, that is mantissa 10010000 and exponent 1111.",
@@ -459,7 +447,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -467,7 +455,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]
@@ -482,9 +470,7 @@
     "expected_seconds": 300,
     "prompt": "Work out A - B, where A has mantissa 10100101 and exponent 0100, and B has mantissa 10101000 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.",
     "look_alike": "cs-floating-point",
-    "answer": {
-      "accepted": ["10111011 0100", "10111011, 0100"]
-    },
+    "answer": { "accepted": ["10111011 0100", "10111011, 0100"] },
     "marks": 3,
     "hint": "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
     "explanation": "A is -11.375 and B is -2.75. A - B is -8.625. Normalised, that is mantissa 10111011 and exponent 0100.",
@@ -538,7 +524,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-h-floating-point-subtraction v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-h-floating-point-subtraction (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -546,7 +532,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is normalised and worth A - B, and the two values and their difference that the explanation states are right."
         }
       ]

@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 24 and 6F. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["93", "093", "0x93"]
-    },
+    "answer": { "accepted": ["93", "093", "0x93"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "24 is 36 and 6F is 111 in denary; 36 + 111 = 147, which is 93 in hexadecimal.",
@@ -107,11 +105,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -121,7 +115,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -129,7 +123,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -143,9 +137,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers A7 and 3A. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["E1", "0E1", "0xE1"]
-    },
+    "answer": { "accepted": ["E1", "0E1", "0xE1"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "A7 is 167 and 3A is 58 in denary; 167 + 58 = 225, which is E1 in hexadecimal.",
@@ -243,11 +235,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -257,7 +245,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -265,7 +253,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -279,9 +267,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 8B and 5F. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["EA", "0EA", "0xEA"]
-    },
+    "answer": { "accepted": ["EA", "0EA", "0xEA"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "8B is 139 and 5F is 95 in denary; 139 + 95 = 234, which is EA in hexadecimal.",
@@ -379,11 +365,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -393,7 +375,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -401,7 +383,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -415,9 +397,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 4F and 56. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["A5", "0A5", "0xA5"]
-    },
+    "answer": { "accepted": ["A5", "0A5", "0xA5"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "4F is 79 and 56 is 86 in denary; 79 + 86 = 165, which is A5 in hexadecimal.",
@@ -515,11 +495,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -529,7 +505,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -537,7 +513,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -551,9 +527,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 5E and 82. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["E0", "0E0", "0xE0"]
-    },
+    "answer": { "accepted": ["E0", "0E0", "0xE0"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "5E is 94 and 82 is 130 in denary; 94 + 130 = 224, which is E0 in hexadecimal.",
@@ -651,11 +625,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -665,7 +635,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -673,7 +643,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -687,9 +657,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 4A and 4B. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["95", "095", "0x95"]
-    },
+    "answer": { "accepted": ["95", "095", "0x95"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "4A is 74 and 4B is 75 in denary; 74 + 75 = 149, which is 95 in hexadecimal.",
@@ -787,11 +755,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -801,7 +765,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -809,7 +773,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -823,9 +787,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-addition",
     "expected_seconds": 120,
     "prompt": "Add the hexadecimal numbers 1C and 64. Give the answer in hexadecimal.",
-    "answer": {
-      "accepted": ["80", "080", "0x80"]
-    },
+    "answer": { "accepted": ["80", "080", "0x80"] },
     "marks": 1,
     "hint": "Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.",
     "explanation": "1C is 28 and 64 is 100 in denary; 28 + 100 = 128, which is 80 in hexadecimal.",
@@ -923,11 +885,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -937,7 +895,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-addition v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-addition (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -945,7 +903,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]

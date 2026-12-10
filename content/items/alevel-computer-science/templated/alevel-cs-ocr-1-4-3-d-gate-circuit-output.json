@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 0 and C = 0?",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0; the NOT gate gives NOT 0 = 1, so Q = 1.",
@@ -45,11 +43,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -59,7 +53,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -67,7 +61,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -81,9 +75,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 0 and C = 0?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.",
@@ -119,11 +111,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -133,7 +121,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -141,7 +129,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -155,9 +143,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q. What is Q when A = 1, B = 0 and C = 1?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 1 AND 0 = 0; the OR gate gives 0 OR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.",
@@ -193,11 +179,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -207,7 +189,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -215,7 +197,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -229,9 +211,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an AND gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The XOR gate gives 0 XOR 1 = 1; the AND gate gives 1 AND 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.",
@@ -267,11 +247,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -281,7 +257,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -289,7 +265,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -303,9 +279,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.",
@@ -341,11 +315,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -355,7 +325,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -363,7 +333,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -377,9 +347,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 1 and C = 0?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.",
@@ -415,11 +383,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -429,7 +393,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -437,7 +401,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]
@@ -451,9 +415,7 @@
     "learning_point": "alevel-cs-ocr-1-4-3-d-lp-gate-circuit-output",
     "expected_seconds": 90,
     "prompt": "A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 1, B = 0 and C = 1?",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.",
     "explanation": "The AND gate gives 1 AND 0 = 0; the XOR gate gives 0 XOR 1 = 1, so Q = 1.",
@@ -489,11 +451,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output",
-      "version": 2,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-gate-circuit-output", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -503,7 +461,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-d-gate-circuit-output v2",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-d-gate-circuit-output (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -511,7 +469,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, working each gate out in turn with Python's own bit operators; the two agreed. The recheck established that the answer is the circuit's output for those inputs, and each gate's output the explanation gives is right."
         }
       ]

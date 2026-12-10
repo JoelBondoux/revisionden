@@ -10,9 +10,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 6\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(8)\nscale(total)\naddOn(4)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["18"]
-    },
+    "answer": { "accepted": ["18"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(8) changes the global total to 6 + 8 = 14; scale works on its own parameter total, so the global total stays 14; addOn(4) changes it to 14 + 4 = 18, so the global total ends as 18.",
@@ -52,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -66,7 +60,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -74,7 +68,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -91,9 +85,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 9\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(5)\nscale(total)\naddOn(6)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["20"]
-    },
+    "answer": { "accepted": ["20"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(5) changes the global total to 9 + 5 = 14; scale works on its own parameter total, so the global total stays 14; addOn(6) changes it to 14 + 6 = 20, so the global total ends as 20.",
@@ -133,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -147,7 +135,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -155,7 +143,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -172,9 +160,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 4\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(7)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["16"]
-    },
+    "answer": { "accepted": ["16"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(5) changes the global total to 4 + 5 = 9; scale works on its own parameter total, so the global total stays 9; addOn(7) changes it to 9 + 7 = 16, so the global total ends as 16.",
@@ -214,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -228,7 +210,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -236,7 +218,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -253,9 +235,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 3\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["11"]
-    },
+    "answer": { "accepted": ["11"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(5) changes the global total to 3 + 5 = 8; scale works on its own parameter total, so the global total stays 8; addOn(3) changes it to 8 + 3 = 11, so the global total ends as 11.",
@@ -295,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -309,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -317,7 +293,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -334,9 +310,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 8\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(9)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["20"]
-    },
+    "answer": { "accepted": ["20"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(9) changes the global total to 8 + 9 = 17; scale works on its own parameter total, so the global total stays 17; addOn(3) changes it to 17 + 3 = 20, so the global total ends as 20.",
@@ -376,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -390,7 +360,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -398,7 +368,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -415,9 +385,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(6)\nscale(total)\naddOn(2)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["15"]
-    },
+    "answer": { "accepted": ["15"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(2) changes it to 13 + 2 = 15, so the global total ends as 15.",
@@ -457,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -471,7 +435,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -479,7 +443,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
@@ -496,9 +460,7 @@
     "look_alike": "cs-scope-final-value",
     "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(6)\nscale(total)\naddOn(4)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["17"]
-    },
+    "answer": { "accepted": ["17"] },
     "marks": 1,
     "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
     "explanation": "addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.",
@@ -538,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-global-final-value",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -552,7 +510,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -560,7 +518,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T18:33:33Z",
+          "at": "2026-12-10T20:15:12Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
         }
       ]
