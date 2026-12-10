@@ -24,6 +24,23 @@ first line that does not follow from the line before (`null` when every step is 
 
 Exactly one of the three is given.
 
+## The budget: every check is stopped if it runs too long
+
+No rule on what is typed can say how long SymPy will take: a short number with nested roots can
+run for minutes. So all work runs in a separate worker process with a hard budget
+(`app/budget.py`), and going over stops the work itself (the worker is killed and replaced), not
+just the wait for it.
+
+| Where                                     | Time | Memory (above the loaded engine) | Over budget                                              |
+| ----------------------------------------- | ---- | -------------------------------- | -------------------------------------------------------- |
+| The service (each request)                | 5 s  | 256 MB                           | `413` with `{"too_large": true, "detail": "too large…"}` |
+| `python -m app.content_check` (per check) | 20 s | 256 MB                           | `{"ok": false, "outcome": "over_budget", "error": "…"}`  |
+
+The budget starts when the work is asked for, so time spent waiting for the worker counts: a request still waiting when its 5 s are up is answered `503` with `{"busy": true}` and never starts. The service starts its worker as it starts, so loading the engine is not charged to the first request; replacing a killed worker (10 to 50 ms) is charged to the next one. Over budget or busy is neither right nor wrong. Live, the API treats it as not marked; in content
+verification the item fails and the checks after it still run. `MATHS_BUDGET_SECONDS` and
+`MATHS_BUDGET_MEMORY_MB` change the numbers without a code change. An ordinary check pays under
+a millisecond for this.
+
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
 are content-checked with both, so live marking must send both for them
@@ -201,6 +218,39 @@ defined in any claim. Whether an inverse (or a division) that depends on letters
 decided either way: it exists for some values of the letters and not for others. An equation with
 such an inverse is a statement wherever the inverse exists, and `where` may not name one. The zero
 vector counts as parallel to every vector.
+
+## Roots of polynomial equations (opt-in)
+
+`app/polynomial_roots.py`. An item opts in with `verify.mode: "roots"`; the check kinds are
+`roots_value` (numeric items) and `roots_expression` (worked maths with `method: "expression"`).
+Roots mode is the ordinary reader with a few names added, and values are compared by the one exact
+rule. **The engine never solves the equation**: it uses the relations between the roots and the
+coefficients, which is what the topic is.
+
+- `roots(p, x, expression)`: the value of `expression` for the roots of the quadratic, cubic or
+  quartic `p` in `x` (which may be written as an equation). The roots are named `alpha`, `beta`,
+  `gamma`, `delta`, as many as the degree. The expression must be a function of the whole set of
+  roots: one that changes when the roots are renamed (`alpha - beta`) is refused, as is one that
+  leaves a root's name out of a symmetric pattern. Other letters in the coefficients stay letters,
+  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`. With letters the answer is for
+  the general case: the letters stand for values where the equation keeps its degree and the
+  answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
+  is refused. An expression of degree more than 16 in the roots is refused before any work is
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere. So is a polynomial, an expression or a change of roots that could
+  multiply out to more than 2000 terms (`(x + a + b + c)^50`). A quotient is taken in lowest terms, so
+  `(alpha^3 - beta^3)/(alpha - beta)` is a function of the roots; its bottom as written must still not be 0.
+- `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
+  `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
+  for `m` (not 0) and `c`.
+- `verify.expression` is read in roots mode. **The answer is read by the ordinary parser**, so it
+  cannot repeat what it was asked for.
+- The question decides what kind of answer is right. `verify.expression` written as an expression
+  asks for the same expression. Written as an equation (`transformed(...) = 0`) it asks for an
+  equation: that one multiplied through by any number other than 0 and arranged in any way. An
+  expression is never right for an equation, or the other way round, and `0 = 0` is never right.
+- Lines of working (`check_working`, `POST /check-working` with `mode: "roots"`): an expression
+  follows from an expression with the same value, an equation from the same equation multiplied
+  through; an expression never follows from an equation. No `form`, no `solutions`.
 
 ## Content checks
 

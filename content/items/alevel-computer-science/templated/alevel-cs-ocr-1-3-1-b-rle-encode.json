@@ -1,0 +1,436 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-01",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EEAAAAAEEBBBBBCCC using run length encoding.",
+    "answer": {
+      "accepted": ["2E5A2E5B3C", "2E 5A 2E 5B 3C", "2E, 5A, 2E, 5B, 3C"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are EE, AAAAA, EE, BBBBB and CCC, so the encoded form is 2E5A2E5B3C.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-02",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDDDDDBBBBBBDDDD using run length encoding.",
+    "answer": {
+      "accepted": ["6D6B4D", "6D 6B 4D", "6D, 6B, 4D"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are DDDDDD, BBBBBB and DDDD, so the encoded form is 6D6B4D.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-03",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDCCCADDD using run length encoding.",
+    "answer": {
+      "accepted": ["2D3C1A3D", "2D 3C 1A 3D", "2D, 3C, 1A, 3D"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are DD, CCC, A and DDD, so the encoded form is 2D3C1A3D.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-04",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DCCCAAAC using run length encoding.",
+    "answer": {
+      "accepted": ["1D3C3A1C", "1D 3C 3A 1C", "1D, 3C, 3A, 1C"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are D, CCC, AAA and C, so the encoded form is 1D3C3A1C.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-05",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EBDDD using run length encoding.",
+    "answer": {
+      "accepted": ["1E1B3D", "1E 1B 3D", "1E, 1B, 3D"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are E, B and DDD, so the encoded form is 1E1B3D.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-06",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBBBBBEEBBBCCCCD using run length encoding.",
+    "answer": {
+      "accepted": ["6B2E3B4C1D", "6B 2E 3B 4C 1D", "6B, 2E, 3B, 4C, 1D"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are BBBBBB, EE, BBB, CCCC and D, so the encoded form is 6B2E3B4C1D.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-encode-07",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-encode",
+    "expected_seconds": 90,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBDDDBBBB using run length encoding.",
+    "answer": {
+      "accepted": ["2B3D4B", "2B 3D 4B", "2B, 3D, 4B"]
+    },
+    "marks": 1,
+    "hint": "Split the text wherever the character changes, then count the characters in each piece.",
+    "explanation": "The runs are BB, DDD and BBBB, so the encoded form is 2B3D4B.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-1-b-rle-encode",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-encode v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-encode (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the encoded form is right, and the runs the explanation lists are the text's runs in order."
+        }
+      ]
+    }
+  }
+]
