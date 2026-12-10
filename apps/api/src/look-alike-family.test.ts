@@ -65,6 +65,7 @@ const tree: ContentTopicTree = {
         leaf('f44-recursion', ['f44-lp-rec']),
         leaf('f44-sched', ['f44-lp-fcfs', 'f44-lp-sjf', 'f44-lp-define', 'f44-lp-decompose']),
         ...others.map((t) => leaf(`f44-${t}`, [`f44-lp-${t}`])),
+        leaf('f44-la', ['f44-lp-la1', 'f44-lp-la2', 'f44-lp-la3', 'f44-lp-la4']),
       ],
     },
   ],
@@ -91,6 +92,11 @@ beforeAll(async () => {
         `${WORDS[others.indexOf(o)]} question about something else`,
       ),
     ),
+    // Content says la1 and la2 read alike (look_alike), though their openings differ.
+    { ...q('f44-la-z1', 'f44-la', 'f44-lp-la1', 'Kilo first opening here'), look_alike: 'cs-x' },
+    { ...q('f44-la-a2', 'f44-la', 'f44-lp-la2', 'Lima second opening here'), look_alike: 'cs-x' },
+    q('f44-la-b3', 'f44-la', 'f44-lp-la3', 'Mike third opening here'),
+    q('f44-la-c4', 'f44-la', 'f44-lp-la4', 'November fourth opening here'),
   ];
   await syncContent(t.db, { topicTrees: [tree], items: content });
   const rows = await t.db.select().from(items);
@@ -152,6 +158,30 @@ describe('look-alike families are kept apart (F44)', () => {
     expect(body).toMatchObject({ lookAlike: 'cs-trace-print' });
     expect(familyOfItem({ id: 'x', learningPoint: 'f44-lp-loop', body })).toBe('cs-trace-print');
     expect(itemBody({ ...item, look_alike: undefined })).not.toHaveProperty('lookAlike');
+  });
+
+  it('keeps a warm-up apart from a lesson question content marks as its look-alike (review of #799, P1)', async () => {
+    const kid = await pupil('f44_warm_la');
+    const [la1] = await t.db.select().from(items).where(eq(items.contentId, 'f44-la-z1'));
+    const [la2] = await t.db.select().from(items).where(eq(items.contentId, 'f44-la-a2'));
+    const wrong = await t.app.request(
+      '/v1/student/learn/attempts',
+      jsonRequest(
+        'POST',
+        { itemId: la1!.id, answer: 'wrong', timeMs: 1000, mode: 'learn' },
+        kid.headers,
+      ),
+    );
+    expect(wrong.status).toBe(200);
+    t.clock.advance(26 * 3_600_000);
+    // A new day: sign in again (the session from yesterday has expired).
+    const headers = await t.signInStudent(kid.studentId);
+    const res = await t.app.request('/v1/student/learn/lesson?topicId=f44-la&count=4', {
+      headers,
+    });
+    const list = ((await res.json()) as { items: { id: string; warmUp?: boolean }[] }).items;
+    expect(list[0]).toMatchObject({ id: la1!.id, warmUp: true });
+    expect(list[1]!.id).not.toBe(la2!.id);
   });
 });
 
