@@ -611,7 +611,12 @@ kinds are let through there (`unsupported_claim`, and a `computation` that names
 factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
 reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
 without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
-answer-path". Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+answer-path". A wrong option is not a claim the item makes (lead, 2026-12-09, after S4's pilot 3b
+on #745): in this mode the prompt says not to report `unsupported_claim` for one, and a sourcing
+flag whose part names a numbered option other than the answer is not counted ("not counted:
+unsupported_claim on a wrong option (option 1): …"). A wrong option that is also correct
+(`second_correct_option`) or false (`factual_error`) still counts, and the correct option still needs
+a quote. Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
 second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
 under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
 
