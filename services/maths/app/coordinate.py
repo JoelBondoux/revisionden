@@ -48,12 +48,14 @@ import re
 
 from sympy import (
     Expr, FiniteSet, Integer, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
-    expand_trig, factor_list, fraction, oo, resultant, simplify, sin, solve, sqrt, tan, together,
+    expand_trig, factor_list, fraction, oo, pi, resultant, simplify, sin, solve, sqrt, tan,
+    together,
 )
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
+from app.equation import MAX_DEGREE
 from app.equation import equation, refuse_too_large
 from app.equivalence import is_zero, restricted_parts
 
@@ -297,12 +299,17 @@ def _circle_of(check: dict) -> Circle:
         (x0, y0), (x1, y1) = points
         a, b = (x0 + x1) / 2, (y0 + y1) / 2
         return a, b, _positive(simplify((x1 - x0)**2 + (y1 - y0)**2) / 4, "radius squared")
-    d, e, f = Symbol("d"), Symbol("e"), Symbol("f")
-    found = solve([px**2 + py**2 + d * px + e * py + f for px, py in points], [d, e, f], dict=True)
-    if len(found) != 1 or set(found[0]) != {d, e, f}:
+    # What bounds the work: the centre is written down directly (the standard formula for the
+    # circle through three points), never left to a general solver, which did not finish when
+    # each coordinate held a different surd.
+    (x1, y1), (x2, y2), (x3, y3) = points
+    twice_area = x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)
+    if _zero(twice_area):
         raise ValueError("points lie on one straight line: no circle passes through them")
-    a, b = -found[0][d] / 2, -found[0][e] / 2
-    return a, b, _positive(simplify(a**2 + b**2 - found[0][f]), "radius squared")
+    s1, s2, s3 = x1**2 + y1**2, x2**2 + y2**2, x3**2 + y3**2
+    a = simplify((s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / (2 * twice_area))
+    b = simplify((s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / (2 * twice_area))
+    return a, b, _positive(simplify((x1 - a)**2 + (y1 - b)**2), "radius squared")
 
 
 def circle_value(check: dict) -> Expr:
@@ -417,6 +424,36 @@ def _parameter(check: dict) -> Symbol:
     return letter(name)
 
 
+NOT_THE_PARAMETER = "only sin, cos and tan of the parameter itself can be eliminated"
+
+
+def _angle_degree(expr: Expr, t: Symbol) -> int:
+    """What bounds the work of expanding the trigonometry: an upper bound on the degree in
+    tan(t/2) that the expansion gives, read from the expression before anything is expanded.
+    cos(kt) and sin(kt) are degree 2|k|, tan(kt) twice that; products add, powers multiply, sums
+    take the larger. cos(1000000t) is 13 characters and its expansion does not finish.
+
+    An angle must be kt for a whole number k, plus at most a rational multiple of pi: anything
+    else cannot be eliminated, and is refused here, unexpanded (a function of a function or a
+    sum of many terms did not finish expanding either)."""
+    if expr == t:
+        return 1
+    if not expr.args:
+        return 0
+    if expr.func in (sin, cos, tan):
+        constant, rest = expr.args[0].as_independent(t, as_Add=True)
+        multiple, angle = rest.as_coeff_Mul()
+        if angle != t or not multiple.is_Integer or not (constant / pi).is_Rational:
+            raise ValueError(NOT_THE_PARAMETER)
+        return (4 if expr.func == tan else 2) * abs(int(multiple))
+    inside = [_angle_degree(argument, t) for argument in expr.args]
+    if expr.is_Mul:
+        return sum(inside)
+    if expr.is_Pow and expr.exp.is_Integer:
+        return inside[0] * abs(int(expr.exp))
+    return max(inside)
+
+
 def _rational(expr: Expr, t: Symbol, u: Symbol, trig: bool) -> Expr:
     """The expression as a fraction of polynomials in u: u is t, or tan(t/2) when ``trig``.
 
@@ -427,7 +464,7 @@ def _rational(expr: Expr, t: Symbol, u: Symbol, trig: bool) -> Expr:
         expr = expand_trig(expr.replace(tan, lambda angle: sin(angle) / cos(angle)))
         expr = expr.subs({cos(t): (1 - u**2) / (1 + u**2), sin(t): 2 * u / (1 + u**2)})
         if expr.has(sin, cos) or t in expr.free_symbols:
-            raise ValueError("only sin, cos and tan of the parameter itself can be eliminated")
+            raise ValueError(NOT_THE_PARAMETER)
     else:
         expr = expr.subs(t, u)
     expr = cancel(together(expr))
@@ -557,6 +594,9 @@ def cartesian(check: dict) -> str | None:
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
     trig = px.has(sin, cos, tan) or py.has(sin, cos, tan)
+    if trig and max(_angle_degree(px, t), _angle_degree(py, t)) > MAX_DEGREE:
+        raise ValueError("the curve is too large to eliminate the parameter from: its "
+                         f"trigonometry expands to a degree above {MAX_DEGREE}")
     rx, ry = _rational(px, t, u, trig), _rational(py, t, u, trig)
     # What bounds the work: eliminating the parameter grows with these degrees.
     if max(_size(rx, u), _size(ry, u)) > MAX_PARAMETRIC_DEGREE:

@@ -173,7 +173,9 @@ question and never the equation the answer is checked against, so the perpendicu
 the completed square, the tangent to a circle and the elimination of a parameter are all the
 engine's own work. Anything the engine cannot decide is an error, never a pass. Every constant
 part of everything it reads (equations, parametric x and y, answers, solutions) is real as written:
-(x - sqrt(-1))^2 + y^2 = 1 is an error, and so is a part that is not real but cancels. The meeting
+(x - sqrt(-1))^2 + y^2 = 1 is an error, and so is a part that is not real but cancels. For a parametric curve, an angle is
+kt for a whole number k (plus at most a rational multiple of pi) and the degree its trigonometry
+expands to is read from what is written and capped at 50 before anything is expanded. The meeting
 points of two curves are never taken on the solver's word: eliminating one letter gives a
 polynomial whose real roots hold every place the curves can meet, and each root is either a point
 found or is shown to have no real point on both curves; anything else is an error. A value that

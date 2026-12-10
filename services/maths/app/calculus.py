@@ -499,6 +499,13 @@ def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
     return found, unproved
 
 
+def worked_out(part: Expr) -> Expr:
+    """A part read as written (evaluate=False), worked out from the inside."""
+    if not part.args:
+        return part
+    return part.func(*[worked_out(argument) for argument in part.args])
+
+
 def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
     """The expression's value, accepted only when every part of it is real and finite there.
 
@@ -511,6 +518,10 @@ def real_here(expr: Expr, values: dict | None = None, what: str = "the expressio
         value = part.subs(values)
         if value.free_symbols:
             continue
+        # Only a worked-out value is asked whether it is real. Asked of a part still as written,
+        # SymPy raises instead of answering for an unevaluated -1*0 (the 0 in y - 0), and only
+        # under some hash seeds, so the same check passed or failed from run to run.
+        value = worked_out(value)
         if value.has(zoo, nan, oo, -oo) or value.is_real is not True:
             where = ", ".join(f"{letter} = {number}" for letter, number in values.items())
             raise ValueError(f"{what} is not defined in the real numbers at {where}")

@@ -763,3 +763,103 @@ def test_a_written_part_that_is_not_real_is_an_error_even_when_it_cancels(kind, 
 ])
 def test_real_constants_however_written_are_still_read(kind, check):
     assert run_check({"id": "c", "kind": kind, **check}) == {"id": "c", "ok": True}
+
+
+# --- the same answer whatever the hash seed (a failure seen once locally and once in CI) ------
+
+SEED_CHECKS = [
+    {"kind": "cartesian", "x": "5 + 6cos(t)", "y": "0 + 6sin(t)",
+     "answer": "36(x - 5)^2 + 36(y - 0)^2 = 1296"},
+    {"kind": "circle", "centre": ["1 - 0", "2 - 0*3"], "radius": "3 - 0", "find": "radius",
+     "answer": "3 - 0"},
+    {"kind": "line", "equation": "y - 0 = 2(x - 0) + 1 - 0", "find": "gradient", "answer": "2"},
+]
+
+
+@pytest.mark.parametrize("seed", [10, 13, 24, 39, 62, 76])
+def test_a_written_minus_zero_is_real_under_every_hash_seed(seed):
+    """SymPy cannot be asked whether an unevaluated -1*0 is real: for some orders of its own
+    bookkeeping (they follow the hash seed) it raises instead of answering, and y - 0 was then
+    "not defined in the real numbers" about one run in twenty. Only worked-out values are asked.
+    The seeds are ones that failed; each runs in its own process, since a seed is fixed at start."""
+    import json
+    import os
+    import subprocess
+    import sys
+
+    code = ("import json, sys; from app.content_check import run_check; "
+            "print(json.dumps([run_check({'id': 'c', **c}) for c in json.loads(sys.argv[1])]))")
+    done = subprocess.run([sys.executable, "-c", code, json.dumps(SEED_CHECKS)],
+                          capture_output=True, text=True, timeout=120, check=True,
+                          env={**os.environ, "PYTHONHASHSEED": str(seed)})
+    assert json.loads(done.stdout) == [{"id": "c", "ok": True}] * len(SEED_CHECKS)
+
+
+# --- what bounds the work: multiples of the angle (Codex on #518, 2026-12-10) -----------------
+
+@pytest.mark.parametrize(("x", "y"), [
+    ("cos(1000000t)", "sin(t)"),          # Codex: the multiple-angle formula was expanded first
+    ("tan(1000000t)", "tan(t)"), ("sin(t)", "cos(-1000000t)"), ("cos(1000000t + pi)", "sin(t)"),
+    ("cos(4t)^50", "sin(t)"), ("cos(5t)^5*sin(5t)^5", "sin(t)"), ("cos(26t)", "sin(t)"),
+    ("sin(t)", "1/(cos(13t)^2 + 1)^2"),
+])
+def test_a_large_multiple_of_the_angle_is_refused_before_it_is_expanded(x, y):
+    """cos(1000000t) is 13 characters and its multiple-angle formula never finished expanding.
+    The degree the expansion would give is read from what is written (cos(kt) is degree 2k in
+    tan(t/2); products add, powers multiply) and refused before anything is expanded."""
+    import time
+    start = time.monotonic()
+    message = error("cartesian", x=x, y=y, answer="y = x")
+    assert message.startswith("could not check") and "too large" in message, message
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize(("x", "y"), [
+    ("cos(sin(1000000t))", "sin(t)"), ("cos(1000000t^2)", "sin(t)"), ("cos(t^2)", "sin(t)"),
+    ("cos(t + 1 + sqrt(2) + sqrt(3) + sqrt(5) + sqrt(6) + sqrt(7) + sqrt(10) + sqrt(11) + sqrt(13)"
+     " + sqrt(14) + sqrt(15) + sqrt(17) + sqrt(19) + sqrt(21) + sqrt(22) + sqrt(23))", "sin(t)"),
+    ("cos(1000000/t)", "sin(t)"), ("sin(cos(t))", "cos(t)"), ("cos(sqrt(2)t)", "sin(t)"),
+    ("cos(t/2)", "sin(t)"), ("cos(t + 1)", "sin(t)"),
+])
+def test_an_angle_that_is_not_a_whole_multiple_of_the_parameter_is_refused_unexpanded(x, y):
+    """Only sin, cos and tan of kt (+ a multiple of pi/2) can be eliminated. Anything else was
+    an error already, but only after SymPy had expanded it, which for a function of a function
+    or a sum of many terms did not finish."""
+    import time
+    start = time.monotonic()
+    message = error("cartesian", x=x, y=y, answer="y = x")
+    assert "only sin, cos and tan" in message, message
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize("check", [
+    {"x": "cos(t + pi)", "y": "sin(pi/2 - t)", "answer": "y = -x", "x_range": [["-1", "1"]]},
+    {"x": "3cos(t)", "y": "2sin(t)", "answer": "4x^2 + 9y^2 = 36"},
+    {"x": "cos(2t)", "y": "cos(t)", "answer": "x = 2y^2 - 1", "y_range": [["-1", "1"]]},
+    {"x": "2 + 3cos(-t)", "y": "1 + 3sin(t + 2pi)", "answer": "(x - 2)^2 + (y - 1)^2 = 9"},
+])
+def test_ordinary_trigonometric_curves_are_still_eliminated(check):
+    assert run_check({"id": "c", "kind": "cartesian", **check}) == {"id": "c", "ok": True}
+
+
+# --- what bounds the work: the circle through three points (S6's own sweep, 2026-12-10) -------
+
+@pytest.mark.parametrize(("points", "find", "answer"), [
+    ([["sqrt(2)", "sqrt(7)"], ["sqrt(3)", "sqrt(6)"], ["sqrt(5)", "2"]], "radius", "3"),
+    ([["sqrt(2)", "sqrt(7)"], ["sqrt(3)", "sqrt(6)"], ["sqrt(5)", "2"]], "centre_x", "0"),
+    ([["sqrt(2)", "sqrt(3)"], ["sqrt(5)", "sqrt(7)"], ["sqrt(11)", "sqrt(13)"]], "radius", None),
+    ([["1 + sqrt(2)", "2 + sqrt(7)"], ["1 + sqrt(3)", "2 + sqrt(6)"], ["1 - sqrt(5)", "4"]],
+     "centre_y", "2"),
+])
+def test_a_circle_through_three_points_with_surds_is_found_at_once(points, find, answer):
+    """Three points with a different surd in each coordinate: the general solver did not finish
+    on the three equations. The centre is now written down directly (the standard formula), so
+    the only work left is deciding the answer."""
+    import time
+    start = time.monotonic()
+    result = run_check({"id": "c", "kind": "circle", "points": points, "find": find,
+                        "answer": answer or "1"})
+    # Six different surds (the case that did not finish): decided, and 1 is not its radius.
+    assert result == ({"id": "c", "ok": True} if answer else
+                      {"id": "c", "ok": False, "error": "1 is not the radius of the circle"})
+    assert time.monotonic() - start < 5
