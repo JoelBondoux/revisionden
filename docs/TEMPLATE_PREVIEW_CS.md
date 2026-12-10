@@ -3775,3 +3775,258 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** 5 is red, 3 is blue, 4 is big, 2 is green and 1 is on, so the text is red blue big red green on.
 - **Hint:** Look up each number in turn and write down its word.
 - Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-traverse (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cod with pointer 4, place 1 holds Ram with pointer 7, place 4 holds Dog with pointer 1 and place 7 holds Cat with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Cod, Dog, Ram, Cat
+- **Explanation:** From the start pointer, the list visits place 0 (Cod), place 4 (Dog), place 1 (Ram) and place 7 (Cat), whose pointer is null, so the order is Cod, Dog, Ram, Cat.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer null, place 2 holds Gnu with pointer 1, place 3 holds Ant with pointer 2 and place 7 holds Bat with pointer 3; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bat, Ant, Gnu, Bee
+- **Explanation:** From the start pointer, the list visits place 7 (Bat), place 3 (Ant), place 2 (Gnu) and place 1 (Bee), whose pointer is null, so the order is Bat, Ant, Gnu, Bee.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Hen with pointer 5, place 5 holds Elk with pointer null, place 6 holds Dog with pointer 7 and place 7 holds Fox with pointer 0; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Dog, Fox, Hen, Elk
+- **Explanation:** From the start pointer, the list visits place 6 (Dog), place 7 (Fox), place 0 (Hen) and place 5 (Elk), whose pointer is null, so the order is Dog, Fox, Hen, Elk.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 3 holds Hen with pointer null, place 4 holds Pig with pointer 3, place 6 holds Elk with pointer 4 and place 7 holds Ram with pointer 6; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Ram, Elk, Pig, Hen
+- **Explanation:** From the start pointer, the list visits place 7 (Ram), place 6 (Elk), place 4 (Pig) and place 3 (Hen), whose pointer is null, so the order is Ram, Elk, Pig, Hen.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer 6, place 4 holds Bat with pointer 7, place 6 holds Gnu with pointer null and place 7 holds Elk with pointer 0; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bat, Elk, Yak, Gnu
+- **Explanation:** From the start pointer, the list visits place 4 (Bat), place 7 (Elk), place 0 (Yak) and place 6 (Gnu), whose pointer is null, so the order is Bat, Elk, Yak, Gnu.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Yak with pointer 6, place 2 holds Dog with pointer null, place 5 holds Bee with pointer 1 and place 6 holds Pig with pointer 2; the other places are free. The start pointer is 5. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bee, Yak, Pig, Dog
+- **Explanation:** From the start pointer, the list visits place 5 (Bee), place 1 (Yak), place 6 (Pig) and place 2 (Dog), whose pointer is null, so the order is Bee, Yak, Pig, Dog.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer 3, place 3 holds Ant with pointer 5, place 5 holds Bat with pointer null and place 6 holds Elk with pointer 1; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Elk, Bee, Ant, Bat
+- **Explanation:** From the start pointer, the list visits place 6 (Elk), place 1 (Bee), place 3 (Ant) and place 5 (Bat), whose pointer is null, so the order is Elk, Bee, Ant, Bat.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-insert (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Hen with pointer 2, place 2 holds Yak with pointer null, place 3 holds Cod with pointer 6 and place 6 holds Fox with pointer 1; the other places are free. The start pointer is 3. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Gnu is added to the list. What is the pointer in the place holding Fox afterwards?
+
+- **Answer:** 0
+- **Explanation:** Gnu comes after Fox and before Hen, and the lowest-numbered free place is 0; Gnu goes there with pointer 1, and Fox's pointer changes from 1 to 0, so the pointer in the place holding Fox is 0.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cat with pointer 3, place 3 holds Hen with pointer 5, place 5 holds Pig with pointer null and place 7 holds Ant with pointer 0; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Bee is added to the list. What is the pointer in the place holding Ant afterwards?
+
+- **Answer:** 1
+- **Explanation:** Bee comes after Ant and before Cat, and the lowest-numbered free place is 1; Bee goes there with pointer 0, and Ant's pointer changes from 0 to 1, so the pointer in the place holding Ant is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Ant with pointer 3, place 1 holds Ram with pointer null, place 3 holds Owl with pointer 7 and place 7 holds Pig with pointer 1; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Eel is added to the list. What is the pointer in the place holding Ant afterwards?
+
+- **Answer:** 2
+- **Explanation:** Eel comes after Ant and before Owl, and the lowest-numbered free place is 2; Eel goes there with pointer 3, and Ant's pointer changes from 3 to 2, so the pointer in the place holding Ant is 2.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bee with pointer 3, place 3 holds Fox with pointer 6, place 4 holds Ram with pointer null and place 6 holds Gnu with pointer 4; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Cod is added to the list. What is the pointer in the place holding Bee afterwards?
+
+- **Answer:** 1
+- **Explanation:** Cod comes after Bee and before Fox, and the lowest-numbered free place is 1; Cod goes there with pointer 3, and Bee's pointer changes from 3 to 1, so the pointer in the place holding Bee is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Elk with pointer 3, place 3 holds Fox with pointer 4, place 4 holds Ram with pointer null and place 7 holds Cat with pointer 0; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Eel is added to the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 1
+- **Explanation:** Eel comes after Cat and before Elk, and the lowest-numbered free place is 1; Eel goes there with pointer 0, and Cat's pointer changes from 0 to 1, so the pointer in the place holding Cat is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Gnu with pointer null, place 1 holds Bat with pointer 4, place 4 holds Cat with pointer 7 and place 7 holds Eel with pointer 0; the other places are free. The start pointer is 1. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Cod is added to the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 2
+- **Explanation:** Cod comes after Cat and before Eel, and the lowest-numbered free place is 2; Cod goes there with pointer 7, and Cat's pointer changes from 7 to 2, so the pointer in the place holding Cat is 2.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bat with pointer 5, place 3 holds Hen with pointer 7, place 5 holds Eel with pointer 3 and place 7 holds Pig with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Owl is added to the list. What is the pointer in the place holding Hen afterwards?
+
+- **Answer:** 1
+- **Explanation:** Owl comes after Hen and before Pig, and the lowest-numbered free place is 1; Owl goes there with pointer 7, and Hen's pointer changes from 7 to 1, so the pointer in the place holding Hen is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-delete (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 2 holds Eel with pointer 6, place 4 holds Ant with pointer 7, place 6 holds Hen with pointer null and place 7 holds Bee with pointer 2; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Hen is deleted from the list. What is the pointer in the place holding Eel afterwards?
+
+- **Answer:** null
+- **Explanation:** Hen comes after Eel, and Hen's pointer is null, so Eel's pointer changes from 6 to null, so the pointer in the place holding Eel is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Owl with pointer null, place 3 holds Bat with pointer 6, place 4 holds Ant with pointer 3 and place 6 holds Fox with pointer 1; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Bat afterwards?
+
+- **Answer:** 1
+- **Explanation:** Fox comes after Bat, and Fox's pointer is 1, so Bat's pointer changes from 6 to 1, so the pointer in the place holding Bat is 1.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer null, place 3 holds Pig with pointer 0, place 4 holds Elk with pointer 5 and place 5 holds Fox with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Fox afterwards?
+
+- **Answer:** 0
+- **Explanation:** Pig comes after Fox, and Pig's pointer is 0, so Fox's pointer changes from 3 to 0, so the pointer in the place holding Fox is 0.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Dog with pointer 2, place 2 holds Fox with pointer 5, place 4 holds Owl with pointer null and place 5 holds Gnu with pointer 4; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Dog afterwards?
+
+- **Answer:** 5
+- **Explanation:** Fox comes after Dog, and Fox's pointer is 5, so Dog's pointer changes from 2 to 5, so the pointer in the place holding Dog is 5.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Pig with pointer null, place 3 holds Gnu with pointer 0, place 4 holds Bat with pointer 6 and place 6 holds Cat with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Gnu afterwards?
+
+- **Answer:** null
+- **Explanation:** Pig comes after Gnu, and Pig's pointer is null, so Gnu's pointer changes from 0 to null, so the pointer in the place holding Gnu is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Ram with pointer 7, place 2 holds Cat with pointer 1, place 4 holds Bee with pointer 2 and place 7 holds Yak with pointer null; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Ram is deleted from the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 7
+- **Explanation:** Ram comes after Cat, and Ram's pointer is 7, so Cat's pointer changes from 1 to 7, so the pointer in the place holding Cat is 7.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Eel with pointer 5, place 4 holds Cod with pointer 0, place 5 holds Pig with pointer null and place 6 holds Bat with pointer 4; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Eel afterwards?
+
+- **Answer:** null
+- **Explanation:** Pig comes after Eel, and Pig's pointer is null, so Eel's pointer changes from 5 to null, so the pointer in the place holding Eel is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-place (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. The keys 78, 76, 66, 29 and 90 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 29 stored?
+
+- **Answer:** 2
+- **Explanation:** 29 MOD 7 is 1; when 29 is inserted, place 1 holds 78, so 29 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The keys 13, 39, 96, 21 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 46 stored?
+
+- **Answer:** 1
+- **Explanation:** 46 MOD 7 is 4; when 46 is inserted, place 4 holds 39, place 5 holds 96, place 6 holds 13 and place 0 holds 21, so 46 is stored in place 1.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The keys 73, 98, 28, 25 and 92 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?
+
+- **Answer:** 1
+- **Explanation:** 28 MOD 7 is 0; when 28 is inserted, place 0 holds 98, so 28 is stored in place 1.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The keys 45, 63, 28, 91 and 99 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 99 stored?
+
+- **Answer:** 4
+- **Explanation:** 99 MOD 7 is 1; when 99 is inserted, place 1 holds 28, place 2 holds 91 and place 3 holds 45, so 99 is stored in place 4.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The keys 85, 84, 40, 28 and 41 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?
+
+- **Answer:** 2
+- **Explanation:** 28 MOD 7 is 0; when 28 is inserted, place 0 holds 84 and place 1 holds 85, so 28 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The keys 56, 95, 11, 44 and 35 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. In which place is 44 stored?
+
+- **Answer:** 2
+- **Explanation:** 44 MOD 11 is 0; when 44 is inserted, place 0 holds 11 and place 1 holds 56, so 44 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The keys 73, 41, 86, 97 and 30 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 97 stored?
+
+- **Answer:** 0
+- **Explanation:** 97 MOD 7 is 6; when 97 is inserted, place 6 holds 41, so 97 is stored in place 0.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-search (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. The keys 65, 36, 96, 30 and 97 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 30 starts at place 30 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 30 MOD 7 is 2, and the search examines places 2 and 3, finding 30 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The keys 27, 58, 36, 71 and 83 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 71 starts at place 71 MOD 11 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 71 MOD 11 is 5, and the search examines places 5 and 6, finding 71 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The keys 92, 60, 68, 49 and 74 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 74 starts at place 74 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 3
+- **Explanation:** 74 MOD 7 is 4, and the search examines places 4, 5 and 6, finding 74 in the last of them, so it examines 3 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The keys 26, 37, 92, 72 and 90 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 72 starts at place 72 MOD 11 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 72 MOD 11 is 6, and the search examines places 6 and 7, finding 72 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The keys 13, 29, 84, 92 and 91 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 91 starts at place 91 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 4
+- **Explanation:** 91 MOD 7 is 0, and the search examines places 0, 1, 2 and 3, finding 91 in the last of them, so it examines 4 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The keys 70, 12, 61, 32 and 77 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 61 starts at place 61 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 61 MOD 7 is 5, and the search examines places 5 and 6, finding 61 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The keys 12, 89, 52, 84 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 89 starts at place 89 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 89 MOD 7 is 5, and the search examines places 5 and 6, finding 89 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-07`. Checks: grounded-writing pass, maths-engine pass.
