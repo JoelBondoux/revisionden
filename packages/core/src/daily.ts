@@ -14,7 +14,7 @@
 import { z } from 'zod';
 import { LearnItemSchema } from './learning-schemas';
 import { MASTERY_HALF_LIFE_DAYS } from './mastery';
-import { arrangeApart, spreadLookAlikes } from './look-alikes';
+import { arrangeApart, arrangeApartInRounds, spreadLookAlikes } from './look-alikes';
 import { selectNextItems, type Candidate, type TopicState } from './next-item';
 import type { Rng } from './rng';
 import { DAY_MS } from './spaced-repetition';
@@ -90,7 +90,9 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
   const inSet = new Set([...(input.usedFamilies ?? []), ...picked.map(familyOf)]);
   const fresh: Candidate[] = [];
   const again: Candidate[] = [];
-  for (const c of topUp) {
+  // Unused families first, in rounds of learning points (review of #799), then repeats.
+  const inRounds = arrangeApartInRounds(topUp, groupOf, familyOf, { seen: recent });
+  for (const c of inRounds) {
     if (inSet.has(familyOf(c))) again.push(c);
     else {
       fresh.push(c);

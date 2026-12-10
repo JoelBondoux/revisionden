@@ -8,7 +8,7 @@ import {
   stemOpening,
   warmUpsThenLesson,
 } from './look-alikes';
-import { selectNextItems, type Candidate } from './next-item';
+import { MAX_IN_A_ROW, selectNextItems, withinTopicRun, type Candidate } from './next-item';
 
 /**
  * F44 (owner bug report via the lead, 2026-12-10): the A-Level Computer Science starting test put
@@ -93,6 +93,45 @@ describe('every picker orders by family, picks by learning point (F44)', () => {
       });
       expect(picked.map((p) => p.family)).toEqual(['cs-scheduling', 'cs-define', 'cs-scheduling']);
     }
+  });
+
+  it('picks one per learning point before a repeat, even when a learning point has two families (review of #799)', () => {
+    const c = (itemId: string, group: string, family: string): Candidate => ({
+      itemId,
+      topicId: 't',
+      kind: 'question',
+      group,
+      family,
+    });
+    for (let seed = 1; seed <= 50; seed++) {
+      const picked = selectNextItems({
+        topics: [{ topicId: 't', subjectId: 's', mastery: 20 }],
+        candidates: [c('a1', 'A', 'X'), c('a2', 'A', 'Y'), c('b', 'B', 'X'), c('c', 'C', 'X')],
+        count: 3,
+        rng: createRng(seed),
+      });
+      expect(new Set(picked.map((p) => p.group))).toEqual(new Set(['A', 'B', 'C']));
+    }
+  });
+
+  it('keeps the topic run rule when warm-ups are added, even with no warm-ups (review of #799)', () => {
+    const x = (id: string, topic: string, family: string) => ({ id, topic, family });
+    const lesson = [
+      x('1', 'A', 'Y'),
+      x('2', 'A', 'X'),
+      x('3', 'A', 'Y'),
+      x('4', 'B', 'Y'),
+      x('5', 'A', 'X'),
+    ];
+    const out = warmUpsThenLesson(
+      [],
+      lesson,
+      (i) => i.family,
+      withinTopicRun((i) => i.topic),
+    );
+    const topics = out.map((i) => i.topic).join('');
+    expect(topics).not.toContain('A'.repeat(MAX_IN_A_ROW + 1));
+    expect(out).toHaveLength(5);
   });
 
   it('warm-ups come first, but never next to a lesson item of their family when another can go between', () => {

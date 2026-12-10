@@ -112,6 +112,34 @@ export function arrangeApart<T>(
   return result;
 }
 
+/**
+ * F44 (review of #799): `arrangeApart` by family inside each round of learning points (round one
+ * is each group's first item, round two each group's second, and so on), so the family order
+ * never brings a group's second item before another group's first. `seen` are groups already
+ * served just before, counted as used once. Order only: every item stays.
+ */
+export function arrangeApartInRounds<T>(
+  items: readonly T[],
+  groupOf: (item: T) => string,
+  familyOf: (item: T) => string,
+  { lastGroup, seen = [] }: { lastGroup?: string; seen?: readonly string[] } = {},
+): T[] {
+  const uses = new Map<string, number>();
+  for (const g of seen) uses.set(g, (uses.get(g) ?? 0) + 1);
+  const rounds: T[][] = [];
+  for (const item of items) {
+    const n = uses.get(groupOf(item)) ?? 0;
+    uses.set(groupOf(item), n + 1);
+    (rounds[n] ??= []).push(item);
+  }
+  const result: T[] = [];
+  for (const round of rounds.filter(Boolean)) {
+    const last = result.length > 0 ? familyOf(result.at(-1)!) : lastGroup;
+    result.push(...arrangeApart(round, familyOf, { lastGroup: last }));
+  }
+  return result;
+}
+
 /** The look-alike group of an item: its template's learning point, else the item itself. */
 export function lookAlikeGroup(item: { id: string; learningPoint?: string | null }): string {
   return item.learningPoint ?? `item:${item.id}`;
@@ -162,10 +190,15 @@ export function warmUpsThenLesson<T>(
   warmUps: readonly T[],
   lesson: readonly T[],
   familyOf: (item: T) => string,
+  fits?: (item: T, placed: readonly T[], rest: readonly T[]) => boolean,
 ): T[] {
-  // Warm-ups always open the lesson (F5); only what follows them is reordered.
+  // Warm-ups always open the lesson (F5); only what follows them is reordered, and a caller's
+  // rule (`fits`, the topic run rule in a subject lesson) always wins.
   const warm = arrangeApart(warmUps, familyOf);
-  return [...warm, ...arrangeApart(lesson, familyOf, { lastGroup: warm.map(familyOf).at(-1) })];
+  return [
+    ...warm,
+    ...arrangeApart(lesson, familyOf, { lastGroup: warm.map(familyOf).at(-1), fits }),
+  ];
 }
 
 /** A standard lesson's length: what `GET /v1/student/learn/lesson` serves by default. */

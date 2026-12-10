@@ -480,7 +480,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Look-alike families (F44): content `look_alike` ?? the question's opening (first six words,
   numbers/binary/hex masked) ?? learning point (`lookAlikeFamily`). Every picker, the starting
   test and warm-ups included, keeps two of a family apart where another question fits; order
-  only, never which items are picked. Content `look_alike` tags are S5's (being added); content
+  only, never which items are picked; it works inside each round of learning points, and a
+  subject lesson's three-in-a-row topic rule wins over it. Warm-ups always come first. Content `look_alike` tags are S5's (being added); content
   sync copies them into the item body as `lookAlike`.
 - Owner decision (2026-12-10): a topic with fewer look-alike families than a lesson needs stays
   as it is until expanded (repeats allowed when nothing else is left; no per-lesson cap, no
