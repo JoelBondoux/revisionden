@@ -611,3 +611,56 @@ def test_an_nth_term_answer_must_be_defined_at_every_term():
     assert "not defined" in wrong("geometric", **powers, answer="2*3^(n - 1)*(n - 2)/(n - 2)")
     assert "not defined" in wrong("arithmetic", first="3", difference="4", find="sum_formula",
                                   answer="n(2n + 1)*(n - 3)/(n - 3)")
+
+
+def test_a_formula_is_judged_at_the_whole_numbers_where_it_is_used_and_nowhere_else():
+    """Codex on #529. A sequence lives at n = 1, 2, 3, ...: a formula that fails between two
+    terms (at n = 1.5) is still the formula, and a negative ratio to a whole power is defined
+    although (-3)^x is not for real x. These correct answers were marked wrong."""
+    line = {"first": "3", "difference": "4", "find": "nth_term"}
+    assert ok("arithmetic", **line, answer="(4n - 1)*(2n - 3)/(2n - 3)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0/(n - pi)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0*ln(n - 1/2)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0*tan(n*pi/3)")
+    assert ok("geometric", first="2", ratio="-3", find="nth_term", answer="2*(-3)^(n - 1)")
+    assert ok("geometric", first="2", ratio="3", find="nth_term",
+              answer="2*3^(n - 1)*(2n - 3)/(2n - 3)")
+    assert ok("arithmetic", first="3", difference="4", find="sum_formula",
+              answer="n(2n + 1)*(2n - 5)/(2n - 5)")
+    # Still wrong: not defined at a term, however far along.
+    for answer in ("4n - 1 + 0/(n - 200)", "4n - 1 + 0*tan(n*pi/2)", "4n - 1 + 0*sqrt(10 - n)",
+                   "4n - 1 + 0*(-3)^(n/2)", "4n - 1 + 0/(n^2 - 5n + 6)"):
+        assert "not defined" in wrong("arithmetic", **line, answer=answer), answer
+    assert _run("sequence", nth_term="n*(2n - 3)/(2n - 3)", behaviour="increasing")["ok"]
+    assert "not defined" in _refused("sequence", nth_term="n + 0/(n - 500)",
+                                     behaviour="increasing")
+
+
+def test_a_period_is_only_claimed_for_a_formula_defined_at_every_term():
+    """Codex on #529: (-1)^n + 0/(n - 200) repeats in every term looked at and its simplified
+    form repeats for every n, but it has no 200th term. The written formula must be defined at
+    every n before "it repeats for ever" is claimed."""
+    holed = "(-1)^n + 0/(n - 200)"
+    assert "not defined at every term" in _refused("sequence", nth_term=holed, find="period",
+                                                   answer="2")
+    assert not _run("sequence", nth_term=holed, behaviour="periodic")["ok"]
+    assert "not defined at every term" in _refused(
+        "sequence", nth_term="sin(n*pi/2) + 0*tan(n*pi/400)", find="period", answer="4")
+    assert ok("sequence", nth_term="(-1)^n", find="period", answer="2")
+    assert ok("sequence", nth_term="(-1)^n*(2n - 3)/(2n - 3)", find="period", answer="2")
+    assert ok("sequence", nth_term="sin(n*pi/2)", find="period", answer="4")
+    assert ok("sequence", nth_term="tan(n*pi/3)", find="period", answer="3")
+    assert _run("sequence", nth_term="(-1)^n", behaviour="periodic")["ok"]
+
+
+def test_a_sum_to_infinity_needs_every_term_to_exist():
+    """Codex on #529: the ratio of (1/2)^r (r - 3)/(r - 3) simplifies to 1/2 and its first term
+    exists, so the sum to infinity was given as 1. Its third term does not exist."""
+    holed = "(1/2)^r*(r - 3)/(r - 3)"
+    assert "not defined at every term" in _refused("series_sum", term=holed, lower=1,
+                                                   upper="infinity", answer="1")
+    assert ok("series_sum", term=holed, lower=4, upper="infinity", answer="1/8")
+    assert ok("series_sum", term="(1/2)^r*(2r - 3)/(2r - 3)", lower=1, upper="infinity",
+              answer="1")
+    assert ok("series_sum", term="(-1/2)^r", lower=0, upper="infinity", answer="2/3")
+    assert ok("series_sum", term="3*(1/2)^r", lower=1, upper="infinity", answer="3")

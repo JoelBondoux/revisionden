@@ -36,13 +36,14 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 """
 
 from sympy import (
-    Abs, Expr, Integer, Interval, Poly, Pow, S, Symbol, binomial as choose_number, cos,
-    count_ops, expand, factorial, oo, real_root, sign, simplify, sin, solve, solveset, tan,
+    Abs, Complement, Expr, FiniteSet, ImageSet, Integer, Interval, Poly, Pow, S, Symbol, Union,
+    binomial as choose_number, cos, count_ops, expand, factorial, oo, real_root, sign, simplify,
+    sin, solve, solveset, tan,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    defined_wherever, letter, read, real_here, same, value_at, written_domain, written_here,
+    defined_wherever, letter, parts_domain, read, real_here, same, value_at, written_here,
 )
 from app.equivalence import is_zero, restricted_parts
 
@@ -116,10 +117,54 @@ def _compare(check: dict, value: Expr, what: str) -> str | None:
     return f"{check['answer']} is not {what}"
 
 
+def _holds_a_whole_number(points, lower: int) -> bool | None:
+    """Whether a set of real numbers holds a whole number from ``lower`` up. None: undecided."""
+    if points is S.EmptySet:
+        return False
+    if isinstance(points, Union):
+        found = [_holds_a_whole_number(piece, lower) for piece in points.args]
+        return True if True in found else None if None in found else False
+    if isinstance(points, (Interval, FiniteSet)):
+        empty = points.intersect(Interval(lower, oo)).intersect(S.Integers).is_empty
+        return None if empty is None else not empty
+    if isinstance(points, ImageSet) and points.base_sets == (S.Integers,):
+        # Evenly spaced points going on for ever both ways (the poles of tan): if one of them
+        # is a whole number, so is one beyond any starting point.
+        step = points.lamda.expr.diff(*points.lamda.variables)
+        whole = points.intersect(S.Integers)
+        if whole is S.EmptySet:
+            return False
+        if step.is_Rational and step != 0 and isinstance(whole, ImageSet):
+            return True
+    return None
+
+
+def _defined_at_whole(typed: str, index: Symbol, lower: int) -> bool:
+    """The formula AS TYPED has a value at every whole number from ``lower`` up: the positions
+    of a sequence or the terms of a sum. Not at every real number: (4n - 1)(2n - 3)/(2n - 3)
+    fails only at n = 1.5, which is not a term. Undecided is an error, never a pass."""
+    position = Symbol("k", integer=True)
+    parts = [
+        part for part in restricted_parts(read(typed, evaluate=False))
+        # A number other than 0 to a whole power is defined, whatever its sign: (-3)^(n - 1).
+        if not (part.is_Pow and part.base.is_number and part.base.is_zero is False
+                and part.exp.subs(index, position).is_integer)
+    ]
+    domain = parts_domain(parts, index, S.Reals, typed)
+    if isinstance(domain, Complement) and domain.args[0] is S.Reals:
+        missing = domain.args[1]
+    else:
+        missing = Complement(S.Reals, domain)
+    found = _holds_a_whole_number(missing, lower)
+    if found is None:
+        raise ValueError(f"could not decide whether {typed} is defined at every term")
+    return not found
+
+
 def _defined_at_every_term(check: dict) -> str | None:
-    """A formula in n, as written, must be defined at every term: n = 1, 2, 3, ... It is asked
-    for every n from 1 up, so (4n - 1)(n - 2)/(n - 2) fails and 4n^2/n - 1 passes."""
-    if defined_wherever(check["answer"], N, lambda window: Interval(1, oo).intersect(window)):
+    """A formula in n, as written, must be defined at every term: n = 1, 2, 3, ... So
+    (4n - 1)(n - 2)/(n - 2) fails; 4n^2/n - 1 and (4n - 1)(2n - 3)/(2n - 3) pass."""
+    if _defined_at_whole(check["answer"], N, 1):
         return None
     return f"{check['answer']} is not defined at every term"
 
@@ -266,6 +311,8 @@ def _period(check: dict) -> int:
         if p == 1:
             raise ValueError("the sequence is constant, not periodic")
         if formula is not None:
+            if not _defined_at_whole(check["nth_term"], N, 1):
+                raise ValueError("the nth term is not defined at every term")
             position = Symbol("n", integer=True, positive=True)
             shifted = formula.subs(N, position + p) - formula.subs(N, position)
             if not is_zero(shifted):
@@ -316,7 +363,7 @@ def _behaves(check: dict) -> str | None:
         raise ValueError("increasing and decreasing are only proved for an nth-term formula")
     start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
     onwards = Interval(start, oo)
-    if not onwards.is_subset(written_domain(check["nth_term"], N, onwards)):
+    if not _defined_at_whole(check["nth_term"], N, start):
         raise ValueError("the nth term is not defined for every n")
     # A pair of terms the wrong way round settles it at once; these can only refuse.
     for k in range(start, start + 200):
@@ -366,6 +413,8 @@ def series_sum_value(check: dict) -> Expr:
             raise ValueError("a sum to infinity is only worked out for a geometric term")
         if (Abs(ratio) < 1) != True:  # noqa: E712
             raise ValueError(f"the sum does not converge: its ratio {ratio} is not between -1 and 1")
+        if not _defined_at_whole(check["term"], index, lower):
+            raise ValueError("the term is not defined at every term of the sum")
         return _at_whole(term, index, lower, "the first term", check["term"]) / (1 - ratio)
     upper = _whole(check.get("upper"), "upper", lower, lower + MAX_SUM - 1)
     total = S.Zero
