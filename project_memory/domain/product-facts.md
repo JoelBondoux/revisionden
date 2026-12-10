@@ -1347,8 +1347,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
   (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
   `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
-  subtraction joins `cs-floating-point`; `global-final-value` and `local-and-global` form
-  `cs-variable-scope`. Existing stems are not reworded. Reversed forms, each its own family
+  subtraction joins `cs-floating-point` (same set-up and answer, so it feels the same: lead
+  2026-12-10); `global-final-value` has its own, `cs-scope-final-value`. Existing stems are not reworded. Reversed forms, each its own family
   (owner 2026-12-10: no identically feeling question twice): `hexadecimal-missing-addend`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)

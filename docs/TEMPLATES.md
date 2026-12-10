@@ -349,7 +349,8 @@ stems are not reworded (that would restart their review records); only new templ
   with Python's bit operators and checks every gate output the explanation gives.
 - 2.2.1 (c) `global-final-value` (`alevel_cs_programs.py`): "After this program runs, what value
   does the global variable total hold?" A procedure adds to the global, another has a parameter
-  named total; no print. Family `cs-variable-scope`, shared with `local-and-global`.
+  named total; no print. Its own family, `cs-scope-final-value` (lead 2026-12-10: the final value
+  is a different thing asked from `local-and-global`'s output, so they do not feel identical).
 
 Reversed forms (owner 2026-12-10: no identically feeling question twice; a kind may recur in a
 different form). Each is a new template with its own look-alike family and recheck:

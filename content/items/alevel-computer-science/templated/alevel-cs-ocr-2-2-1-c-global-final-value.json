@@ -7,7 +7,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 6\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(8)\nscale(total)\naddOn(4)",
     "code_language": "pseudocode",
     "answer": {
@@ -88,7 +88,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 9\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(5)\nscale(total)\naddOn(6)",
     "code_language": "pseudocode",
     "answer": {
@@ -169,7 +169,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 4\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(7)",
     "code_language": "pseudocode",
     "answer": {
@@ -250,7 +250,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 3\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
     "answer": {
@@ -331,7 +331,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 8\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(9)\nscale(total)\naddOn(3)",
     "code_language": "pseudocode",
     "answer": {
@@ -412,7 +412,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(6)\nscale(total)\naddOn(2)",
     "code_language": "pseudocode",
     "answer": {
@@ -493,7 +493,7 @@
     "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
     "expected_seconds": 120,
     "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
-    "look_alike": "cs-variable-scope",
+    "look_alike": "cs-scope-final-value",
     "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(6)\nscale(total)\naddOn(4)",
     "code_language": "pseudocode",
     "answer": {

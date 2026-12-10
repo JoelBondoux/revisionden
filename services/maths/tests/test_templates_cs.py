@@ -415,7 +415,7 @@ LOOK_ALIKE = {
     "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
     "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
-    "cs-variable-scope": {"local-and-global", "global-final-value"},
+    "cs-scope-final-value": {"global-final-value"},
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
