@@ -93,16 +93,13 @@ def test_a_written_part_that_is_not_a_number_makes_the_whole_expression_not_one(
 
 
 def test_a_huge_power_is_refused_before_it_is_worked_out():
-    import time
-
     from app.equivalence import parse
-    start = time.monotonic()
     for typed in ("9^(9^9)", "2^(10^6)", "(1/0)^(9^9)"):
         try:
             parse(typed)
         except ValueError as err:
             assert "Exponents larger" in str(err) or "inside exponents" in str(err)
-    assert time.monotonic() - start < 2
+        assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 def test_ordinary_expressions_are_still_read():
@@ -174,14 +171,11 @@ def test_a_power_of_a_power_counts_as_one_exponent(typed):
     being read, and ((((x+1)^50)^50)^50)^50 ran whatever multiplied it out out of memory. The
     exponents of a power of a power multiply, so the limit is on that product, read from what is
     written before anything is worked out."""
-    import time
-
     from app.equivalence import parse
-    start = time.monotonic()
     for evaluate in (True, False):
         with pytest.raises(ValueError, match="Exponents larger than 50"):
             parse(typed, evaluate=evaluate)
-    assert time.monotonic() - start < 1
+    assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 @pytest.mark.parametrize("depth", [20, 40])
@@ -190,19 +184,16 @@ def test_checking_a_deeply_nested_power_does_not_visit_each_part_twice(wrap, dep
     """Codex on #724: the check looked at the base of every power twice, so each extra layer of
     brackets doubled the work. x wrapped as (...)^1 forty times is 161 characters, within every
     limit, and took about 2^40 steps. The work must grow with the length of what is written."""
-    import time
-
     from app.equivalence import parse
     typed = "x"
     while len(wrap.format(typed)) <= 200 and typed.count("^") < depth:
         typed = wrap.format(typed)
-    start = time.monotonic()
     for evaluate in (True, False):
         try:
             parse(typed, evaluate=evaluate)
         except ValueError:
             pass                      # refused or read: either way, promptly
-    assert time.monotonic() - start < 1, typed
+    assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 @pytest.mark.parametrize("layer", [
@@ -318,14 +309,11 @@ def test_an_exponent_whose_letters_cancel_counts_as_the_number_it_works_out_to(t
     """The exponents of a power of a power multiply whether each is written as a number or only
     works out to one. The rule is applied where each exponent is worked out, before the power
     itself is, so nothing larger than the limit is ever built."""
-    import time
-
     from app.equivalence import parse
-    start = time.monotonic()
     for evaluate in (True, False):
         with pytest.raises(ValueError, match="Exponents larger than 50"):
             parse(typed, evaluate=evaluate)
-    assert time.monotonic() - start < 1
+    assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 @pytest.mark.parametrize(("typed", "same"), [
@@ -344,16 +332,13 @@ def test_a_letter_in_an_exponent_is_still_read_within_the_limit(typed, same):
 def test_a_tower_whose_exponents_keep_their_letter_is_read_or_refused_at_once(typed):
     """An exponent that does not work out to a number (x + 50) builds nothing large: the tower
     stays a short expression in x. Read or refused, it takes no time."""
-    import time
-
     from app.equivalence import parse
-    start = time.monotonic()
     for evaluate in (True, False):
         try:
             parse(typed, evaluate=evaluate)
         except ValueError:
             pass
-    assert time.monotonic() - start < 1, typed
+    assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 # --- no huge number is ever built while reading (Codex on #724, third shape, 2026-12-10) ------
@@ -391,15 +376,24 @@ def test_nothing_that_would_build_a_huge_number_is_worked_out(typed):
     """The invariant: no number of more than 4300 digits is built while an expression is read.
     A power, a product, a sum and e^(...) are sized from their parts before they are built;
     whatever any other function returns is measured before anything is built on top of it."""
-    import time
-
     from app.equivalence import parse
     assert len(typed) <= 200, len(typed)
-    start = time.monotonic()
+    for evaluate in (True, False):
+        with pytest.raises(ValueError, match="Exponents larger than 50|too large to read|nested more"):
+            parse(typed, evaluate=evaluate)
+    assert _steps_to_read(typed) < MAX_STEPS, typed
+
+
+@pytest.mark.parametrize("typed", sorted(set(BUILDS_A_HUGE_NUMBER)))
+def test_the_size_rules_refuse_a_huge_number_without_the_help_of_the_nesting_limit(typed, monkeypatch):
+    """Two rules, each on its own: with the nesting limit lifted, e^(50 ln(e^(50 ln 9))) is
+    still refused for the size of what it would build."""
+    from app import equivalence
+    monkeypatch.setattr(equivalence, "MAX_NESTED", 99)
     for evaluate in (True, False):
         with pytest.raises(ValueError, match="Exponents larger than 50|too large to read"):
-            parse(typed, evaluate=evaluate)
-    assert time.monotonic() - start < 1
+            equivalence.parse(typed, evaluate=evaluate)
+    assert _steps_to_read(typed) < MAX_STEPS, typed
 
 
 ADVERSARIAL = sorted(set(BUILDS_A_HUGE_NUMBER)) + [
@@ -469,18 +463,102 @@ def test_no_number_of_more_than_the_limit_is_ever_built_while_reading(monkeypatc
     assert 0 < refused < 2 * len(inputs)                   # some are read, some refused
 
 
-@pytest.mark.parametrize("typed", sorted({twin for typed in ADVERSARIAL for twin in _twins(typed)}))
-def test_an_adversarial_input_with_its_signs_flipped_is_read_or_refused_at_once(typed):
-    import time
+def _steps_to_read(typed: str) -> int:
+    """How much work reading takes, counted in steps (Python calls) and not in seconds, from
+    cold: nothing SymPy remembers from an earlier test is allowed to hide the work."""
+    import sys
+
+    from sympy.core.cache import clear_cache
 
     from app.equivalence import parse
-    start = time.monotonic()
+    steps = 0
+
+    def count(_frame, event, _arg):
+        nonlocal steps
+        if event == "call":
+            steps += 1
+
+    clear_cache()
+    before = sys.getprofile()
+    sys.setprofile(count)
+    try:
+        for evaluate in (True, False):
+            try:
+                parse(typed, evaluate=evaluate)
+            except ValueError:
+                pass
+    finally:
+        sys.setprofile(before)
+    return steps
+
+
+# Measured: the costliest string in the question bank takes about 22,000 steps and the costliest
+# input in this file about 73,000, the same to within 1% whatever the hash seed. The inputs this
+# guards against took millions (17 million for the one that failed the train) or never finished.
+MAX_STEPS = 400_000
+
+
+@pytest.mark.parametrize("typed", sorted({twin for typed in ADVERSARIAL for twin in _twins(typed)}))
+def test_an_adversarial_input_with_its_signs_flipped_is_read_or_refused_at_once(typed):
+    """Counted, not timed, and from cold. This was a one-second stopwatch, and it passed only
+    because an earlier test had already read the same inputs and SymPy remembered the answers:
+    alone, cosh(50 arcosh(...(-9))) took two seconds, and on a slow runner its 1/9 twin took
+    1.2 s and failed the train for #724."""
+    assert _steps_to_read(typed) < MAX_STEPS, typed
+
+
+NESTED_TOO_DEEP = [
+    # The two the stopwatch let through, and the shortest slow ones found by trying every pair
+    # and triple of functions over a few numbers.
+    _wrap("(1/9)", "cosh(50*arcosh({}))", 5), _wrap("(-9)", "cosh(50*arcosh({}))", 5),
+    _wrap("(-9)", "cosh(50*arcosh({}))", 2), "arcsin(50*cosh(50*arcosh(50*(-9))))",
+    _wrap("9", "sin(arcsin({}))", 12), _wrap("(pi/7)", "arctan(50*tan({}))", 9),
+    _wrap("7", "ln(cos({}))", 20), "sin(cos(tan(1)))", "abs(abs(abs(2)))", "exp(exp(exp(1)))",
+    # The letters cancel or are multiplied by nothing, so it is still a number.
+    "sin(cos(tan(1 + x - x)))", "sin(cos(tan(1) + 0*x))", "x + sin(cos(tan(1)))",
+    "sin(cos(x/x*tan(1)))", "sin(cos(tan(1)))^2", "sin(2*cos(3 + tan(1)))",
+]
+
+
+@pytest.mark.parametrize("typed", NESTED_TOO_DEEP)
+def test_a_number_written_as_functions_more_than_two_deep_is_refused_before_it_is_worked_out(typed):
+    """SymPy decides what a function of a number is by working the number out to more and more
+    places, and each function wrapped round another roughly trebles that: five deep took 0.2 s,
+    eight deep 6 to 18 s, all within 200 characters. Two deep is the most the reader works out;
+    the question bank never goes past one."""
+    from app.equivalence import parse
     for evaluate in (True, False):
-        try:
+        with pytest.raises(ValueError, match="nested more than 2 deep"):
             parse(typed, evaluate=evaluate)
-        except ValueError:
-            pass
-    assert time.monotonic() - start < 1, typed
+    assert _steps_to_read(typed) < MAX_STEPS, typed
+
+
+@pytest.mark.parametrize("typed", [
+    "sin(arccos(3/5))", "ln(sin(pi/6))", "exp(ln(3)/2)", "tan(arcsin(1/3))^2 + cos(arctan(2))",
+    "sqrt(sin(arccos(sqrt(3)/2)))", "abs(ln(1/2))*sin(cos(1))",
+    # With a letter in it nothing is worked out to decimal places, so depth is no work.
+    "sin(cos(tan(x)))", "ln(sin(arcsin(cos(x))))", "cosh(arcosh(cosh(arcosh(x))))",
+    "exp(sin(ln(x + 1)))", "sin(cos(tan(1)*x))",
+])
+def test_functions_two_deep_and_any_depth_round_a_letter_are_still_read(typed):
+    from app.equivalence import parse
+    for evaluate in (True, False):
+        parse(typed, evaluate=evaluate)
+    assert _steps_to_read(typed) < MAX_STEPS, typed
+
+
+def test_every_pair_of_functions_round_a_number_is_read_in_few_steps():
+    """What is left after the limit: every one function inside another, over numbers chosen to
+    be awkward (negative, below one, a multiple of pi, large). A sample: it can show a slow
+    one, it cannot prove there is none, and the engine's budget is what stops the rest."""
+    from app.equivalence import FUNCTIONS
+    names = sorted(name for name in FUNCTIONS if name not in ("pi", "sqrt"))
+    worst = max(
+        (_steps_to_read(f"{outer}({scale}{inner}({number}))"), outer, inner, scale, number)
+        for outer in names for inner in names
+        for scale in ("", "50*") for number in ("9", "(1/9)", "(-9)", "(pi/7)")
+    )
+    assert worst[0] < MAX_STEPS, worst
 
 
 BOUNDED_BY = {

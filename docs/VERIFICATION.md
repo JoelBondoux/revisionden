@@ -264,7 +264,7 @@ Two rules hold for every one of these methods:
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
   (the reader), and the exponents of a power of a power multiply towards that 50, so (x^10)^10
-  is refused as x^100 is (an exponent counts as the number it works out to, so x - x + 50 is 50; a root counts as 1; a written 0, 1 or -1 to any power is no work), and no number of more than 4300 digits is built while reading, however it is written (e^(50 ln 9) is 9^50); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  is refused as x^100 is (an exponent counts as the number it works out to, so x - x + 50 is 50; a root counts as 1; a written 0, 1 or -1 to any power is no work), and no number of more than 4300 digits is built while reading, however it is written (e^(50 ln 9) is 9^50); a number written as functions inside functions is read to two deep and no deeper (sin(arccos(3/5)) is read, sin(cos(tan(1))) is refused; round a letter depth is not limited); a derivative's `order` is at most 10; a composite names at most 6 functions,
   and its powers multiplied together stay within 50 and its size within 200 operations; a
   definite integral of anything but a polynomial is refused above the 12th power (it would be
   integrated by parts once per power); a numeric scan is always 3600 steps.

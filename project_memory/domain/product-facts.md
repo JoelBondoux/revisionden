@@ -1047,7 +1047,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
   is built while reading, as a whole number or as the top or bottom of a fraction (a power, product, sum and e^(...) are sized from their parts before
   they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
-  and exp(10^9) are refused as "too large to read".
+  and exp(10^9) are refused as "too large to read". And a number written as functions inside
+  functions is refused past two deep (`MAX_NESTED = 2`: sin(arccos(3/5)) is read, sin(cos(tan(1)))
+  is not), before the outer one is worked out: each layer roughly trebles SymPy's work, and
+  eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
+  (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
+  growth, it is not a bound on time: the engine's budget is.
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
   Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which

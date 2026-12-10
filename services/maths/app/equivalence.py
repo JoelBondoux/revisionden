@@ -63,6 +63,8 @@ MAX_LENGTH = 200
 MAX_EXPONENT = 50
 # No number longer than this is built while reading. Python itself will not print one longer.
 MAX_DIGITS = 4300
+# A number may be written as one function inside another, and no deeper (sin(arccos(3/5))).
+MAX_NESTED = 2
 
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|\s]+$")
 SCIENTIFIC_LITERAL = re.compile(r"\d\.?[eE][+-]?\d")
@@ -232,23 +234,36 @@ def _hidden_non_number(tree: Expr) -> bool:
     term of degree 2500. An exponent counts as the number it works out to, so x - x + 50 is 50.
     A root counts as 1, so sqrt(x)^4 is 4. A written 0, 1 or -1 to any power is no work, so
     ((1^50)^50)^50 is still read (typed working relies on it); that is decided from the written
-    literal, never from a base that only works out to 1."""
+    literal, never from a base that only works out to 1.
+
+    And a number written as functions inside functions is refused past two deep, before the
+    outer one is worked out. SymPy decides what a function of a number is (which branch, whether
+    it is real, whether it is a whole multiple of pi) by working the number out to more and more
+    places, and each layer roughly trebles that: cosh(50 arcosh(cosh(50 arcosh(...)))) eight
+    deep took 6 to 18 seconds in under 200 characters. Round a letter nothing is worked out
+    like that, so depth there is not limited."""
     found = False
     too_long = ValueError("The expression is too large to read: it works out to a number of more "
                           f"than {MAX_DIGITS} digits")
 
-    def value_of(part: Expr) -> tuple[Expr, Rational, bool, int]:
+    def value_of(part: Expr) -> tuple[Expr, Rational, bool, int, int]:
         """The part's value, the largest product of exponents in it, whether it is a written
-        0, 1 or -1 to some power, and an upper bound on the digits of the numbers in it."""
+        0, 1 or -1 to some power, an upper bound on the digits of the numbers in it, and how
+        deep the functions in it are nested."""
         nonlocal found
         if not part.args:
-            return part, Rational(1), part in (0, 1, -1), _digits(part)
+            return part, Rational(1), part in (0, 1, -1), _digits(part), 0
         below = [value_of(argument) for argument in part.args]
-        inside = [value for value, _, _, _ in below]
-        size = max(size for _, size, _, _ in below)
+        inside = [value for value, _, _, _, _ in below]
+        size = max(size for _, size, _, _, _ in below)
         # Sized from the parts before it is built: a product or a sum is no longer than its
         # parts together, and nor is a power whose exponent keeps a letter.
-        digits = sum(digits for _, _, _, digits in below)
+        digits = sum(digits for _, _, _, digits, _ in below)
+        is_function = _is_e_to_the(part) or not (part.is_Add or part.is_Mul or part.is_Pow)
+        nested = max(nested for _, _, _, _, nested in below) + is_function
+        if is_function and nested > MAX_NESTED and not any(v.free_symbols for v in inside):
+            raise ValueError(f"A number written as functions nested more than {MAX_NESTED} deep "
+                             "is not supported")
         no_work = False
         if part.is_Pow and inside[1].is_number and not inside[1].has(zoo, oo, -oo, nan):
             if not abs(inside[1]) <= MAX_EXPONENT:
@@ -265,7 +280,7 @@ def _hidden_non_number(tree: Expr) -> bool:
         if digits > MAX_DIGITS:
             raise too_long
         value = part.func(*inside)
-        if _is_e_to_the(part) or not (part.is_Add or part.is_Mul or part.is_Pow):
+        if is_function:
             # A function can hand back a power or a number its parts did not show: e^(50 ln 9)
             # is 9^50, sinh(ln 9) is 40/9. What came back is measured before anything is built
             # on it, and a power it worked out to is held to the exponent limit.
@@ -276,7 +291,7 @@ def _hidden_non_number(tree: Expr) -> bool:
             if digits > MAX_DIGITS:
                 raise too_long
         found = found or value.has(zoo, oo, -oo, nan)
-        return value, size, no_work, digits
+        return value, size, no_work, digits, nested
 
     value_of(tree)
     return found
