@@ -32,9 +32,14 @@ Check kinds:
   for an equation, or the other way round.
 """
 
+from itertools import permutations
+from math import comb, prod
 from typing import Callable
 
-from sympy import Add, Expr, Mul, N, Poly, Pow, Symbol, cancel, expand, fraction, nan, oo, together, zoo
+from sympy import (
+    Add, Expr, Integer, Mul, N, Poly, Pow, Symbol, cancel, expand, factor_list, fraction, nan, oo,
+    preorder_traversal, together, zoo,
+)
 from sympy.core.function import AppliedUndef
 from sympy.polys.polyerrors import PolynomialError
 from sympy.polys.polyfuncs import symmetrize
@@ -46,6 +51,11 @@ MAX_LINES = 50
 # The work is bounded before it is done: the degree of an expression in the roots, read off the
 # expression as it stands (a power sum of degree 30 in four roots takes seconds to work out).
 MAX_ROOT_DEGREE = 16
+# Nothing is multiplied out before its size is bounded: the number of terms it could have, read
+# off the expression as it stands. (x + a + b + c + d + f + g + h)^50 fits in a line of working
+# and has hundreds of millions of terms.
+MAX_TERMS = 2000
+UNDEFINED = "The expression is not defined for these roots"
 
 
 def _finite(value: Expr, what: str) -> Expr:
@@ -70,12 +80,33 @@ def _degree_bound(expression: Expr, names: list[Symbol]) -> int:
 
 
 
+def _terms(expression: Expr) -> int:
+    """An upper bound for the number of terms the expression has once it is multiplied out, found
+    without multiplying anything out. A sum adds, a product multiplies, and the nth power of t
+    terms has at most as many terms as there are products of n of them."""
+    if isinstance(expression, Add):
+        return sum(_terms(term) for term in expression.args)
+    if isinstance(expression, Mul):
+        return prod(_terms(factor) for factor in expression.args)
+    if isinstance(expression, Pow) and expression.exp.is_Integer:
+        inside, power = _terms(expression.base), abs(int(expression.exp))
+        return 1 if inside == 1 else comb(inside + power - 1, power)
+    return max([1, *(_terms(argument) for argument in expression.args)])
+
+
+def _small(expression: Expr, what: str) -> Expr:
+    if _terms(expression) > MAX_TERMS:
+        raise ValueError(f"{what} is too large to multiply out: write it more simply")
+    return expression
+
+
 def _polynomial(polynomial: Expr, variable, name: str) -> Poly:
     if not isinstance(variable, Symbol) or variable in ROOT_SYMBOLS:
         raise ValueError(f"{name} needs a single letter for the unknown")
     if polynomial.free_symbols & set(ROOT_SYMBOLS):
         raise ValueError("alpha, beta, gamma and delta name the roots; they cannot be coefficients")
     _finite(polynomial, "A coefficient of the polynomial")
+    _small(polynomial, "The polynomial")
     try:
         result = Poly(expand(polynomial), variable)
     except PolynomialError as err:
@@ -99,21 +130,63 @@ def _roots(*arguments) -> Expr:
     _finite(expression, "The expression")
     if _degree_bound(expression, names) > MAX_ROOT_DEGREE:
         raise ValueError(f"An expression of degree more than {MAX_ROOT_DEGREE} in the roots is not supported")
-    coefficients = poly.all_coeffs()
-    # The relations: the sum of the products of the roots taken k at a time is (-1)^k a_(n-k)/a_n.
-    elementary = [(-1) ** k * coefficients[k] / coefficients[0] for k in range(1, degree + 1)]
-    numerator, denominator = fraction(together(expression))
-    parts = []
-    for part in (numerator, denominator):
-        if not part.is_polynomial(*names):
-            raise ValueError("roots(p, x, expression) needs an expression built from the roots by + - * / and powers")
-        in_elementary, remainder, definitions = symmetrize(expand(part), names, formal=True)
-        if remainder != 0:
-            raise ValueError("The expression must not change when the roots are renamed (alpha - beta does)")
-        parts.append(in_elementary.subs({symbol: elementary[k] for k, (symbol, _) in enumerate(definitions)}))
+    _small(expression, "The expression")
+    elementary = _relations(poly)
+    # In lowest terms: (alpha^3 - beta^3)/(alpha - beta) is a function of the roots although its
+    # top and bottom each change sign when the roots are renamed. Whether a bottom AS WRITTEN can
+    # be 0 is a separate question, answered from the line as written (_written_roots).
+    numerator, denominator = fraction(cancel(together(expression)))
+    parts = [_for_the_roots(part, names, elementary) for part in (numerator, denominator)]
     if is_zero(parts[1]):
-        raise ValueError("The expression is not defined for these roots")
+        raise ValueError(UNDEFINED)
     return cancel(parts[0] / parts[1])
+
+
+def _relations(poly: Poly) -> list[Expr]:
+    """The sum of the products of the roots taken k at a time is (-1)^k a_(n-k)/a_n."""
+    coefficients = poly.all_coeffs()
+    return [(-1) ** k * coefficients[k] / coefficients[0] for k in range(1, poly.degree() + 1)]
+
+
+def _for_the_roots(part: Expr, names: list[Symbol], elementary: list[Expr]) -> Expr:
+    """The value of a polynomial in the roots that does not change when the roots are renamed."""
+    if not part.is_polynomial(*names):
+        raise ValueError("roots(p, x, expression) needs an expression built from the roots by + - * / and powers")
+    in_elementary, remainder, definitions = symmetrize(expand(part), names, formal=True)
+    if remainder != 0:
+        raise ValueError("The expression must not change when the roots are renamed (alpha - beta does)")
+    return in_elementary.subs({symbol: elementary[k] for k, (symbol, _) in enumerate(definitions)})
+
+
+def _written_roots(*arguments) -> Expr:
+    """roots(p, x, expression) read AS WRITTEN, before anything cancels: every denominator written
+    in the expression must be non-zero for the roots, whichever root each name stands for.
+    ``(1/alpha)(alpha)`` reads as 1 once it is cancelled, and has no value when a root is 0."""
+    if len(arguments) != 3:
+        return Integer(1)  # the evaluated reading has already refused it
+    polynomial, variable, expression = arguments
+    poly = _polynomial(polynomial.doit(), variable, "roots(p, x, expression)")
+    names = ROOT_SYMBOLS[:poly.degree()]
+    elementary = _relations(poly)
+    for part in preorder_traversal(expression):
+        if not isinstance(part, Pow) or not (exponent := part.exp.doit()).is_number or not exponent.is_negative:
+            continue
+        bottom = fraction(together(part.base.doit()))[0]
+        if is_zero(bottom):
+            raise ValueError(UNDEFINED)
+        # A product is 0 only when a factor is 0, so each different factor is looked at once.
+        for factor, _ in factor_list(bottom)[1]:
+            if not factor.free_symbols & set(names):
+                continue  # a letter of the polynomial: it stands for values where this is not 0
+            # The factor for every way of naming the roots: none of them may be 0, so their
+            # product, which does not change when the roots are renamed, must not be 0.
+            every_naming = {factor.subs(dict(zip(names, order)), simultaneous=True) for order in permutations(names)}
+            if sum(_degree_bound(one, names) for one in every_naming) > MAX_ROOT_DEGREE:
+                raise ValueError(
+                    f"A denominator of degree more than {MAX_ROOT_DEGREE} over all the roots is not supported")
+            if is_zero(_for_the_roots(Mul(*every_naming), names, elementary)):
+                raise ValueError(UNDEFINED)
+    return Integer(1)
 
 
 def _transformed(*arguments) -> Expr:
@@ -124,6 +197,7 @@ def _transformed(*arguments) -> Expr:
     if not isinstance(new, Symbol) or new == variable or new in ROOT_SYMBOLS or new in poly.free_symbols:
         raise ValueError("transformed(p, x, m x + c, w) needs a new single letter for w")
     _finite(change, "The change of roots")
+    _small(change, "The change of roots")
     try:
         line = Poly(change, variable)
     except PolynomialError as err:
@@ -135,6 +209,8 @@ def _transformed(*arguments) -> Expr:
 
 
 ROOT_NAMES = {**{str(symbol): symbol for symbol in ROOT_SYMBOLS}, "roots": _roots, "transformed": _transformed}
+# The same names for the reading that keeps what was written: only the denominators are looked at.
+WRITTEN_NAMES = {**ROOT_NAMES, "roots": _written_roots, "transformed": lambda *arguments: Integer(1)}
 
 
 def _read(text: str) -> Expr:
@@ -144,6 +220,7 @@ def _read(text: str) -> Expr:
         raise ValueError(f"Could not read expression: {text!r}") from err
     if result.has(AppliedUndef):
         raise ValueError(f"Could not read expression: {text!r}")
+    parse(text, evaluate=False, names=WRITTEN_NAMES, characters=",")
     return result
 
 

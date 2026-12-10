@@ -36,14 +36,15 @@ export const ProgramSchema = z.string().superRefine((code, ctx) => {
   }
 });
 
-/** Which language a program is in (S5's content field `code_language`). */
-export const ProgramLanguageSchema = z.enum(['pseudocode', 'lmc']);
+/** Which language a program is in (S5's content field `code_language`; `sql` from S5 #729). */
+export const ProgramLanguageSchema = z.enum(['pseudocode', 'lmc', 'sql']);
 export type ProgramLanguage = z.infer<typeof ProgramLanguageSchema>;
 
 /** What the program is called on screen and when read aloud. */
 export function programTitle(language?: ProgramLanguage): string {
   if (language === 'pseudocode') return 'Program (OCR pseudocode)';
   if (language === 'lmc') return 'Little Man Computer program';
+  if (language === 'sql') return 'SQL query';
   return 'Program';
 }
 

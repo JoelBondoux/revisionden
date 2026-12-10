@@ -1,0 +1,3225 @@
+{
+  "id": "gcse-biology-aqa",
+  "subject": "gcse-biology",
+  "board": "aqa",
+  "tier_flags": "provisional",
+  "specification": {
+    "code": "DfE GCSE single science subject content",
+    "title": "Biology, Chemistry and Physics: GCSE subject content (Department for Education)",
+    "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+    "version": "June 2015 (file updated May 2019)"
+  },
+  "combined_specification": {
+    "code": "DfE GCSE combined science subject content",
+    "title": "Combined science: GCSE subject content (Department for Education)",
+    "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+    "version": "June 2015 (file updated May 2019)"
+  },
+  "notes": "Target board AQA (8461). Built from the DfE subject content only (Open Government Licence v3.0), decision 0014: no AQA document was read, quoted or cited, and board_spec_ref stays empty until a person supplies AQA's section numbers. One leaf per DfE bullet, in document order; spec_ref is RevisionDen's own numbering of that order (DfE-B<topic>.<group>.<bullet>), not a board number. Titles are RevisionDen's own wording. higher_only and tier \"higher\" follow the DfE's underlining, read from the page images and provisional until a person has checked them (docs/SCIENCE_TIER_SIGNOFF.md). separate_only marks content that is not in the DfE combined-science document. One tree serves Foundation and Higher.",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "notes": "pnpm content:validate: schema, ids and links valid",
+        "at": "2026-12-08T06:05:00Z"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-09T14:37:43Z",
+        "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 5: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 6: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 7: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 8: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 9: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 10: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 11: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 12: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 13: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 14: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 15: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 16: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 17: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 18: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 19: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 20: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 21: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 22: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 23: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 24: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 25: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 26: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 27: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 28: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 29: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 30: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 31: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 32: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 33: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 34: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 35: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 36: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 37: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 38: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 39: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 40: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 41: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 42: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 43: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 44: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 45: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 46: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 47: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 48: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 49: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 50: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 51: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 52: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 53: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 54: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 55: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 56: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 57: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 58: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 59: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 60: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 61: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 62: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 63: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 64: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 65: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 66: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 67: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 68: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 69: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 70: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 71: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 72: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 73: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 74: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 75: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 76: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 77: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 78: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 79: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 80: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 81: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 82: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 83: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 84: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 85: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 86: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 87: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 88: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 89: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 90: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 91: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 92: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 93: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 94: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 95: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 96: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 97: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 98: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 99: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 100: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 101: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 102: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 103: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 104: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 105: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 106: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 107: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 108: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 109: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 110: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 111: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 112: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 113: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 114: found on page 15 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c); citation 115: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 116: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 117: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 118: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 119: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 120: found on page 17 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 121: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 122: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 123: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 124: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 125: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 126: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 127: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 128: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 129: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 130: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 131: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 132: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 133: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 134: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 135: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 136: found on page 18 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 137: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 138: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 139: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 140: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 141: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 142: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 143: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 144: found on page 19 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-biology-1",
+      "title": "Cell biology",
+      "children": [
+        {
+          "id": "gcse-biology-1-1",
+          "title": "Prokaryotic and eukaryotic cells",
+          "children": [
+            {
+              "id": "gcse-biology-1-1-1",
+              "title": "Sub-cellular structures and their functions",
+              "spec_ref": ["DfE-B1.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-1-2",
+              "title": "What electron microscopy has shown us",
+              "spec_ref": ["DfE-B1.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-1-3",
+              "title": "Aseptic techniques for culturing organisms",
+              "spec_ref": ["DfE-B1.1.3"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain the aseptic techniques used in culturing organisms.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-1-2",
+          "title": "Growth and development of cells",
+          "children": [
+            {
+              "id": "gcse-biology-1-2-1",
+              "title": "Mitosis and the cell cycle",
+              "spec_ref": ["DfE-B1.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "describe the process of mitosis in growth, including the cell cycle",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-2-2",
+              "title": "Why cell differentiation matters",
+              "spec_ref": ["DfE-B1.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain the importance of cell differentiation",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-2-3",
+              "title": "Cancer as uncontrolled cell growth and division",
+              "spec_ref": ["DfE-B1.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "describe cancer as the result of changes in cells that lead to uncontrolled growth and division",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-2-4",
+              "title": "Stem cells in animals and meristems in plants",
+              "spec_ref": ["DfE-B1.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "describe the function of stem cells in embryonic and adult animals and meristems in plants",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-2-5",
+              "title": "Benefits and risks of stem cells in medicine",
+              "spec_ref": ["DfE-B1.2.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "discuss potential benefits and risks associated with the use of stem cells in medicine",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-2-6",
+              "title": "Meiosis halves the chromosome number",
+              "spec_ref": ["DfE-B1.2.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain the role of meiotic cell division in halving the chromosome number to form gametes.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-1-3",
+          "title": "Cell metabolism",
+          "children": [
+            {
+              "id": "gcse-biology-1-3-1",
+              "title": "How enzymes work and what affects their rate",
+              "spec_ref": ["DfE-B1.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain the mechanism of enzyme action including the active site, enzyme specificity and factors affecting the rate of enzymatic reaction",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-3-2",
+              "title": "Cellular respiration as an exothermic reaction",
+              "spec_ref": ["DfE-B1.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "describe cellular respiration as an exothermic reaction which is continuously occurring in all living cells",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-3-3",
+              "title": "Aerobic and anaerobic respiration compared",
+              "spec_ref": ["DfE-B1.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "compare the processes of aerobic and anaerobic respiration",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-3-4",
+              "title": "Building and breaking down carbohydrates, lipids and proteins",
+              "spec_ref": ["DfE-B1.3.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 10)",
+                  "quote": "explain the importance of sugars, amino acids, fatty acids and glycerol in the synthesis and breakdown of carbohydrates, lipids and proteins.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-1-4",
+          "title": "Maths for cell biology",
+          "children": [
+            {
+              "id": "gcse-biology-1-4-1",
+              "title": "Number, size, scale and units",
+              "spec_ref": ["DfE-B1.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 11)",
+                  "quote": "demonstrate an understanding of number, size and scale and the quantitative relationship between units (2a and 2h)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-4-2",
+              "title": "Using estimates",
+              "spec_ref": ["DfE-B1.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 11)",
+                  "quote": "use estimations and explain when they should be used (1d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-4-3",
+              "title": "Rate calculations for chemical reactions",
+              "spec_ref": ["DfE-B1.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 11)",
+                  "quote": "carry out rate calculations for chemical reactions (1a and 1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-4-4",
+              "title": "Calculating with standard form",
+              "spec_ref": ["DfE-B1.4.4"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 11)",
+                  "quote": "calculate with numbers written in standard form (1b)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-1-4-5",
+              "title": "Areas of bacterial cultures and clear zones",
+              "spec_ref": ["DfE-B1.4.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Cell biology (page 11)",
+                  "quote": "sectional areas of bacterial cultures and clear agar jelly using",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-2",
+      "title": "Transport systems",
+      "children": [
+        {
+          "id": "gcse-biology-2-1",
+          "title": "Transport in cells",
+          "children": [
+            {
+              "id": "gcse-biology-2-1-1",
+              "title": "Diffusion, osmosis and active transport",
+              "spec_ref": ["DfE-B2.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "explain how substances are transported into and out of cells through diffusion, osmosis and active transport.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-2-2",
+          "title": "Transport in multicellular organisms",
+          "children": [
+            {
+              "id": "gcse-biology-2-2-1",
+              "title": "Exchange surfaces and surface area to volume ratio",
+              "spec_ref": ["DfE-B2.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-2-2",
+              "title": "Substances moved into and out of organisms",
+              "spec_ref": ["DfE-B2.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "describe some of the substances transported into and out of a range of organisms in terms of the requirements of those organisms, to include oxygen, carbon dioxide, water, dissolved food molecules, mineral ions and urea.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-2-3",
+          "title": "The human circulatory system",
+          "children": [
+            {
+              "id": "gcse-biology-2-3-1",
+              "title": "The circulatory system, heart and blood vessels",
+              "spec_ref": ["DfE-B2.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "describe the human circulatory system, including the relationship with the gaseous exchange system, and explain how the structure of the heart and the blood vessels are adapted to their functions",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-3-2",
+              "title": "Blood: red cells, white cells, platelets and plasma",
+              "spec_ref": ["DfE-B2.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "explain how red blood cells, white blood cells, platelets and plasma are adapted to their functions in the blood.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-2-4",
+          "title": "Transport in plants",
+          "children": [
+            {
+              "id": "gcse-biology-2-4-1",
+              "title": "Xylem and phloem",
+              "spec_ref": ["DfE-B2.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "explain how the structure of xylem and phloem are adapted to their functions in the plant",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-4-2",
+              "title": "Uptake of water and mineral ions by root hair cells",
+              "spec_ref": ["DfE-B2.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "explain how water and mineral ions are taken up by plants, relating the structure of the root hair cells to their function",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-4-3",
+              "title": "Transpiration, translocation and stomata",
+              "spec_ref": ["DfE-B2.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 11)",
+                  "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-4-4",
+              "title": "Environmental factors and the rate of water uptake",
+              "spec_ref": ["DfE-B2.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-2-5",
+          "title": "Maths for transport",
+          "children": [
+            {
+              "id": "gcse-biology-2-5-1",
+              "title": "Surface area to volume ratio calculations",
+              "spec_ref": ["DfE-B2.5.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "calculate surface area:volume ratios (1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-5-2",
+              "title": "Simple compound measures such as rate",
+              "spec_ref": ["DfE-B2.5.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "use simple compound measures such as rate (1a, 1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-5-3",
+              "title": "Rate calculations",
+              "spec_ref": ["DfE-B2.5.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "carry out rate calculations (1a and 1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-5-4",
+              "title": "Plotting and reading graphs",
+              "spec_ref": ["DfE-B2.5.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "plot, draw and interpret appropriate graphs (4a, 4b, 4c and 4d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-2-5-5",
+              "title": "Percentiles and percentage change in mass",
+              "spec_ref": ["DfE-B2.5.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Transport systems (page 12)",
+                  "quote": "use percentiles and calculate percentage gain and loss of mass (1c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-3",
+      "title": "Health, disease and the development of medicines",
+      "children": [
+        {
+          "id": "gcse-biology-3-1",
+          "title": "Health and disease",
+          "children": [
+            {
+              "id": "gcse-biology-3-1-1",
+              "title": "How health and disease are related",
+              "spec_ref": ["DfE-B3.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe the relationship between health and disease",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-1-2",
+              "title": "Communicable and non-communicable diseases",
+              "spec_ref": ["DfE-B3.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe different types of diseases (including communicable and non-communicable diseases)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-1-3",
+              "title": "How different diseases interact",
+              "spec_ref": ["DfE-B3.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe the interactions between different types of disease.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-3-2",
+          "title": "Communicable diseases",
+          "children": [
+            {
+              "id": "gcse-biology-3-2-1",
+              "title": "How communicable diseases spread",
+              "spec_ref": ["DfE-B3.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "explain how communicable diseases (caused by viruses, bacteria, protists and fungi) are spread in animals and plants",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-2",
+              "title": "Examples of human infections, a plant disease and STIs",
+              "spec_ref": ["DfE-B3.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe a minimum of one common human infection, one plant disease and sexually transmitted infections in humans including HIV/AIDS",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-3",
+              "title": "The body's non-specific defences",
+              "spec_ref": ["DfE-B3.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe the non-specific defence systems of the human body against pathogens",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-4",
+              "title": "The immune system",
+              "spec_ref": ["DfE-B3.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "explain the role of the immune system of the human body in defence against disease",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-5",
+              "title": "How monoclonal antibodies are made",
+              "spec_ref": ["DfE-B3.2.5"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe how monoclonal antibodies are produced",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-6",
+              "title": "Uses of monoclonal antibodies",
+              "spec_ref": ["DfE-B3.2.6"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe some of the ways in which monoclonal antibodies can be used",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-7",
+              "title": "Physical defences of plants",
+              "spec_ref": ["DfE-B3.2.7"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-8",
+              "title": "Chemical defences of plants",
+              "spec_ref": ["DfE-B3.2.8"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe chemical plant defence responses (including antimicrobial substances)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-2-9",
+              "title": "Detecting and identifying plant diseases",
+              "spec_ref": ["DfE-B3.2.9"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 12)",
+                  "quote": "describe different ways plant diseases can be detected and identified, in the lab and in the field.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-3-3",
+          "title": "Treating, curing and preventing disease",
+          "children": [
+            {
+              "id": "gcse-biology-3-3-1",
+              "title": "Vaccines and medicines",
+              "spec_ref": ["DfE-B3.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "explain the use of vaccines and medicines in the prevention and treatment of disease",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-3-2",
+              "title": "Discovering and testing new medicines",
+              "spec_ref": ["DfE-B3.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "describe the process of discovery and development of potential new medicines, including preclinical and clinical testing",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-3-3",
+              "title": "Reducing the spread of communicable diseases",
+              "spec_ref": ["DfE-B3.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "explain how the spread of communicable diseases may be reduced or prevented in animals and plants, to include a minimum of one common human infection, one plant disease and sexually transmitted infections in humans including HIV/AIDS.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-3-4",
+          "title": "Non-communicable diseases in humans",
+          "children": [
+            {
+              "id": "gcse-biology-3-4-1",
+              "title": "Non-communicable diseases have many interacting causes",
+              "spec_ref": ["DfE-B3.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "recall that many non-communicable human diseases are caused by the interaction of a number of factors. To include cardiovascular diseases, many forms of cancer, some lung and liver diseases and diseases influenced by nutrition, including type 2 diabetes",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-4-2",
+              "title": "Lifestyle factors and non-communicable disease",
+              "spec_ref": ["DfE-B3.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "explain the effect of lifestyle factors, including exercise, diet, alcohol and smoking, on the incidence of non-communicable diseases at local, national and global levels",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-4-3",
+              "title": "Treatments for cardiovascular disease",
+              "spec_ref": ["DfE-B3.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "evaluate some different treatments for cardiovascular disease.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-3-5",
+          "title": "Maths for health and disease",
+          "children": [
+            {
+              "id": "gcse-biology-3-5-1",
+              "title": "Moving between graphs and numbers",
+              "spec_ref": ["DfE-B3.5.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "translate information between graphical and numerical forms (4a)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-5-2",
+              "title": "Frequency tables, bar charts and histograms",
+              "spec_ref": ["DfE-B3.5.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "construct and interpret frequency tables and diagrams, bar charts and histograms (2c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-5-3",
+              "title": "Sampling scientific data",
+              "spec_ref": ["DfE-B3.5.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "understand the principles of sampling as applied to scientific data (2d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-5-4",
+              "title": "Scatter diagrams and correlation",
+              "spec_ref": ["DfE-B3.5.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "use a scatter diagram to identify a correlation between two variables (2g)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-3-5-5",
+              "title": "Areas of bacterial cultures and clear zones (health)",
+              "spec_ref": ["DfE-B3.5.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Health, disease and the development of medicines (page 13)",
+                  "quote": "sectional areas of bacterial cultures and clear agar jelly using",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-4",
+      "title": "Coordination and control",
+      "children": [
+        {
+          "id": "gcse-biology-4-1",
+          "title": "The human nervous system",
+          "children": [
+            {
+              "id": "gcse-biology-4-1-1",
+              "title": "Structure and function of the nervous system",
+              "spec_ref": ["DfE-B4.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 13)",
+                  "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-2",
+              "title": "The reflex arc",
+              "spec_ref": ["DfE-B4.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 13)",
+                  "quote": "explain how the structure of a reflex arc is related to its function",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-3",
+              "title": "Structures of the eye",
+              "spec_ref": ["DfE-B4.1.3"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 13)",
+                  "quote": "explain how the main structures of the eye are related to their functions",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-4",
+              "title": "Eye defects and how they are corrected",
+              "spec_ref": ["DfE-B4.1.4"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe common defects of the eye and explain how some of these problems may be overcome",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-5",
+              "title": "Structure and function of the brain",
+              "spec_ref": ["DfE-B4.1.5"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe the structure and function of the brain",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-6",
+              "title": "Why brain function is hard to investigate",
+              "spec_ref": ["DfE-B4.1.6"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain some of the difficulties of investigating brain function",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-1-7",
+              "title": "Limits in treating brain and nervous system damage",
+              "spec_ref": ["DfE-B4.1.7"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain some of the limitations in treating damage and disease in the brain and other parts of the nervous system.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-4-2",
+          "title": "Human hormones",
+          "children": [
+            {
+              "id": "gcse-biology-4-2-1",
+              "title": "The endocrine system",
+              "spec_ref": ["DfE-B4.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe the principles of hormonal coordination and control by the human endocrine system",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-2-2",
+              "title": "Thyroxine, adrenaline and negative feedback",
+              "spec_ref": ["DfE-B4.2.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-2-3",
+              "title": "Hormones in human reproduction and the menstrual cycle",
+              "spec_ref": ["DfE-B4.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe the roles of hormones in human reproduction, including the menstrual cycle",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-2-4",
+              "title": "FSH, LH, oestrogen and progesterone in the menstrual cycle",
+              "spec_ref": ["DfE-B4.2.4"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain the interactions of FSH, LH, oestrogen and progesterone in the control of the menstrual cycle",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-2-5",
+              "title": "Hormonal and non-hormonal contraception",
+              "spec_ref": ["DfE-B4.2.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain the use of hormones in contraception and evaluate hormonal and non-hormonal methods of contraception",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-2-6",
+              "title": "Hormones in treating infertility",
+              "spec_ref": ["DfE-B4.2.6"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain the use of hormones in modern reproductive technologies to treat infertility.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-4-3",
+          "title": "Plant hormones",
+          "children": [
+            {
+              "id": "gcse-biology-4-3-1",
+              "title": "Auxins, phototropism and gravitropism",
+              "spec_ref": ["DfE-B4.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain how plant hormones are important in the control and coordination of plant growth and development, with reference to the role of auxins in phototropisms and gravitropisms",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-3-2",
+              "title": "Effects of auxins, gibberellins and ethene",
+              "spec_ref": ["DfE-B4.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "learning_points": [
+                { "id": "gcse-biology-4-3-2-lp-core" },
+                { "id": "gcse-biology-4-3-2-lp-higher", "tier": "higher" }
+              ],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe some of the effects of plant hormones, relating to auxins, gibberellins and ethene",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-3-3",
+              "title": "How people use plant hormones",
+              "spec_ref": ["DfE-B4.3.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "describe some of the different ways in which people use plant hormones to control plant growth.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-4-4",
+          "title": "Homeostasis in humans",
+          "children": [
+            {
+              "id": "gcse-biology-4-4-1",
+              "title": "Why a constant internal environment matters",
+              "spec_ref": ["DfE-B4.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-2",
+              "title": "Insulin and blood sugar",
+              "spec_ref": ["DfE-B4.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 14)",
+                  "quote": "explain how insulin controls blood sugar levels in the body",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-3",
+              "title": "Glucagon and insulin working together",
+              "spec_ref": ["DfE-B4.4.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-4",
+              "title": "Type 1 and type 2 diabetes",
+              "spec_ref": ["DfE-B4.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-5",
+              "title": "Skin and body temperature control",
+              "spec_ref": ["DfE-B4.4.5"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "describe the function of the skin in the control of body temperature",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-6",
+              "title": "Osmotic changes in body fluids and cells",
+              "spec_ref": ["DfE-B4.4.6"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "explain the effect on cells of osmotic changes in body fluids",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-7",
+              "title": "Kidneys and water balance",
+              "spec_ref": ["DfE-B4.4.7"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "describe the function of the kidneys in maintaining the water balance of the body",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-8",
+              "title": "ADH and the kidney tubules",
+              "spec_ref": ["DfE-B4.4.8"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "describe the effect of ADH on the permeability of the kidney tubules",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-4-9",
+              "title": "Responding to temperature and osmotic challenges",
+              "spec_ref": ["DfE-B4.4.9"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "explain the response of the body to different temperature and osmotic challenges.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-4-5",
+          "title": "Maths for coordination and control",
+          "children": [
+            {
+              "id": "gcse-biology-4-5-1",
+              "title": "Reading data from graphs, charts and tables",
+              "spec_ref": ["DfE-B4.5.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "extract and interpret data from graphs, charts and tables (2c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-4-5-2",
+              "title": "Moving between numbers and graphs",
+              "spec_ref": ["DfE-B4.5.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Coordination and control (page 15)",
+                  "quote": "translate information between numerical and graphical forms (4a).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-5",
+      "title": "Photosynthesis",
+      "children": [
+        {
+          "id": "gcse-biology-5-1",
+          "title": "Importance of photosynthesis",
+          "children": [
+            {
+              "id": "gcse-biology-5-1-1",
+              "title": "Photosynthesis as an endothermic reaction",
+              "spec_ref": ["DfE-B5.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-1-2",
+              "title": "Photosynthetic organisms as producers of biomass",
+              "spec_ref": ["DfE-B5.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-1-3",
+              "title": "Temperature, light and carbon dioxide and the rate of photosynthesis",
+              "spec_ref": ["DfE-B5.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-1-4",
+              "title": "Limiting factors working together",
+              "spec_ref": ["DfE-B5.1.4"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "explain the interaction of these factors in limiting the rate of photosynthesis.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-5-2",
+          "title": "Maths for photosynthesis",
+          "children": [
+            {
+              "id": "gcse-biology-5-2-1",
+              "title": "Rate of reaction as a compound measure",
+              "spec_ref": ["DfE-B5.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "understand and use simple compound measures such as the rate of a reaction (1a and 1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-2-2",
+              "title": "Moving between graphs and numbers (photosynthesis)",
+              "spec_ref": ["DfE-B5.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "translate information between graphical and numerical form (4a)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-2-3",
+              "title": "Plotting graphs and choosing scales",
+              "spec_ref": ["DfE-B5.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "plot and draw appropriate graphs, selecting appropriate scales for axes (4a and 4c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-2-4",
+              "title": "Reading graphs, charts and tables (photosynthesis)",
+              "spec_ref": ["DfE-B5.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 15)",
+                  "quote": "extract and interpret information from graphs, charts and tables (2c and 4a)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-5-2-5",
+              "title": "Inverse square law and light intensity",
+              "spec_ref": ["DfE-B5.2.5"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Photosynthesis (page 16)",
+                  "quote": "understand and use inverse proportion – the inverse square law and light intensity in the context of factors affecting photosynthesis.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-6",
+      "title": "Ecosystems",
+      "children": [
+        {
+          "id": "gcse-biology-6-1",
+          "title": "Levels of organisation in an ecosystem",
+          "children": [
+            {
+              "id": "gcse-biology-6-1-1",
+              "title": "From individual organisms to the whole ecosystem",
+              "spec_ref": ["DfE-B6.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe different levels of organisation in an ecosystem from individual organisms to the whole ecosystem",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-1-2",
+              "title": "Abiotic and biotic factors and communities",
+              "spec_ref": ["DfE-B6.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "explain how some abiotic and biotic factors affect communities",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-1-3",
+              "title": "Interdependence and competition",
+              "spec_ref": ["DfE-B6.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe the importance of interdependence and competition in a community.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-6-2",
+          "title": "Material cycling",
+          "children": [
+            {
+              "id": "gcse-biology-6-2-1",
+              "title": "Materials cycle through an ecosystem",
+              "spec_ref": ["DfE-B6.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "recall that many different materials cycle through the abiotic and biotic components of an ecosystem",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-2-2",
+              "title": "The carbon cycle and the water cycle",
+              "spec_ref": ["DfE-B6.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "explain the importance of the carbon cycle and the water cycle to living organisms",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-2-3",
+              "title": "Microorganisms in material cycling",
+              "spec_ref": ["DfE-B6.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "explain the role of microorganisms in the cycling of materials through an ecosystem",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-2-4",
+              "title": "Temperature, water and the rate of decomposition",
+              "spec_ref": ["DfE-B6.2.4"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "explain the effects of factors such as temperature and water content on rate of decomposition in aerobic and anaerobic environments",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-2-5",
+              "title": "Environmental change and where organisms live",
+              "spec_ref": ["DfE-B6.2.5"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "evaluate the evidence for the impact of environmental changes on the distribution of organisms, with reference to water and atmospheric gases.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-6-3",
+          "title": "Pyramids of biomass and trophic levels",
+          "children": [
+            {
+              "id": "gcse-biology-6-3-1",
+              "title": "Trophic levels",
+              "spec_ref": ["DfE-B6.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe the differences between the trophic levels of organisms within an ecosystem",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-3-2",
+              "title": "Pyramids of biomass and biomass loss",
+              "spec_ref": ["DfE-B6.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe pyramids of biomass and explain, with examples, how biomass is lost between the different trophic levels",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-3-3",
+              "title": "Efficiency of biomass transfer",
+              "spec_ref": ["DfE-B6.3.3"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "calculate the efficiency of biomass transfers between trophic levels and explain how this affects the number of organisms at each trophic level.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-6-4",
+          "title": "Biodiversity",
+          "children": [
+            {
+              "id": "gcse-biology-6-4-1",
+              "title": "Field investigations of distribution and abundance",
+              "spec_ref": ["DfE-B6.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe how to carry out a field investigation into the distribution and abundance of organisms in an ecosystem and explain how to determine their numbers in a given area",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-4-2",
+              "title": "Human impacts on biodiversity",
+              "spec_ref": ["DfE-B6.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "describe both positive and negative human interactions within ecosystems and explain their impact on biodiversity",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-4-3",
+              "title": "Benefits and challenges of maintaining biodiversity",
+              "spec_ref": ["DfE-B6.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 16)",
+                  "quote": "explain some of the benefits and challenges of maintaining local and global",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-6-5",
+          "title": "Food security",
+          "children": [
+            {
+              "id": "gcse-biology-6-5-1",
+              "title": "Biological factors affecting food security",
+              "spec_ref": ["DfE-B6.5.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "describe some of the biological factors affecting levels of food security including increasing human population, changing diets in wealthier populations, new pests and pathogens, environmental change, sustainability and cost of agricultural inputs",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-5-2",
+              "title": "Biotechnology and farming solutions for a growing population",
+              "spec_ref": ["DfE-B6.5.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "describe and explain some possible biotechnological and agricultural solutions, including genetic modification, to the demands of the growing human population.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-6-6",
+          "title": "Maths for ecosystems",
+          "children": [
+            {
+              "id": "gcse-biology-6-6-1",
+              "title": "Rate of decay calculations",
+              "spec_ref": ["DfE-B6.6.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Calculate rate changes in the decay of biological material (1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-2",
+              "title": "Percentage of mass",
+              "spec_ref": ["DfE-B6.6.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Calculate the percentage of mass (1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-3",
+              "title": "Arithmetic means",
+              "spec_ref": ["DfE-B6.6.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Calculate arithmetic means (2b)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-4",
+              "title": "Fractions and percentages",
+              "spec_ref": ["DfE-B6.6.4"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Use fractions and percentages (1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-5",
+              "title": "Plotting graphs and choosing scales (ecosystems)",
+              "spec_ref": ["DfE-B6.6.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Plot and draw appropriate graphs selecting appropriate scales for the axes 4a and (4c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-6",
+              "title": "Reading charts, graphs and tables (ecosystems)",
+              "spec_ref": ["DfE-B6.6.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 17)",
+                  "quote": "Extract and interpret information from charts, graphs and tables (2c and 4a).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-6-6-7",
+              "title": "Percentiles (ecosystems, Combined Science)",
+              "spec_ref": ["DfE-B6.6.7"],
+              "board_spec_ref": [],
+              "combined_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Combined science: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+                  "location": "Biology: Ecosystems (page 15)",
+                  "quote": "understand and use percentiles (1c)",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-biology-7",
+      "title": "Inheritance, variation and evolution",
+      "children": [
+        {
+          "id": "gcse-biology-7-1",
+          "title": "Reproduction",
+          "children": [
+            {
+              "id": "gcse-biology-7-1-1",
+              "title": "Asexual and sexual reproduction: advantages and disadvantages",
+              "spec_ref": ["DfE-B7.1.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "explain some of the advantages and disadvantages of asexual and sexual reproduction in a range of organisms.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-7-2",
+          "title": "The genome and gene expression",
+          "children": [
+            {
+              "id": "gcse-biology-7-2-1",
+              "title": "DNA as a double helix polymer",
+              "spec_ref": ["DfE-B7.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "describe DNA as a polymer made up of two strands forming a double helix",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-2",
+              "title": "The genome",
+              "spec_ref": ["DfE-B7.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "describe the genome as the entire genetic material of an organism",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-3",
+              "title": "Key genetics terms",
+              "spec_ref": ["DfE-B7.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "explain the following terms: gamete, chromosome, gene, allele/ variant, dominant, recessive, homozygous, heterozygous, genotype and phenotype",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-4",
+              "title": "Genome, environment and phenotype",
+              "spec_ref": ["DfE-B7.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "describe simply how the genome, and its interaction with the environment, influence the development of the phenotype of an organism",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-5",
+              "title": "The human genome and medicine",
+              "spec_ref": ["DfE-B7.2.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 17)",
+                  "quote": "discuss the potential importance for medicine of our increasing understanding of the human genome",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-6",
+              "title": "Nucleotides: sugar, phosphate and four bases",
+              "spec_ref": ["DfE-B7.2.6"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe DNA as a polymer made from four different nucleotides; each nucleotide consisting of a common sugar and phosphate group with one of four different bases attached to the sugar",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-7",
+              "title": "Protein synthesis in outline",
+              "spec_ref": ["DfE-B7.2.7"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "recall a simple description of protein synthesis",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-8",
+              "title": "How DNA structure affects the proteins made",
+              "spec_ref": ["DfE-B7.2.8"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "explain simply how the structure of DNA affects the proteins made in protein synthesis",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-9",
+              "title": "Variants in coding DNA and protein activity",
+              "spec_ref": ["DfE-B7.2.9"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe how genetic variants may influence phenotype; in coding DNA by altering the activity of a protein",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-2-10",
+              "title": "Variants in non-coding DNA and gene expression",
+              "spec_ref": ["DfE-B7.2.10"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe how genetic variants may influence phenotype in non-coding DNA by altering how genes are expressed.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-7-3",
+          "title": "Inheritance",
+          "children": [
+            {
+              "id": "gcse-biology-7-3-1",
+              "title": "Single gene inheritance",
+              "spec_ref": ["DfE-B7.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "explain single gene inheritance",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-3-2",
+              "title": "Predicting single gene crosses",
+              "spec_ref": ["DfE-B7.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "predict the results of single gene crosses",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-3-3",
+              "title": "Most features come from many genes",
+              "spec_ref": ["DfE-B7.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "recall that most phenotypic features are the result of multiple genes rather than single gene inheritance",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-3-4",
+              "title": "Sex determination in humans",
+              "spec_ref": ["DfE-B7.3.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe sex determination in humans",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-3-5",
+              "title": "Mendel and the development of genetics",
+              "spec_ref": ["DfE-B7.3.5"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe the development of our understanding of genetics including the work of Mendel.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-7-4",
+          "title": "Variation and evolution",
+          "children": [
+            {
+              "id": "gcse-biology-7-4-1",
+              "title": "Genetic variation within a population",
+              "spec_ref": ["DfE-B7.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "state that there is usually extensive genetic variation within a population of a species",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-2",
+              "title": "Mutations and their effect on phenotype",
+              "spec_ref": ["DfE-B7.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "recall that all variants arise from mutations, and that most have no effect on the phenotype, some influence phenotype and a very few determine phenotype",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-3",
+              "title": "Evolution by natural selection",
+              "spec_ref": ["DfE-B7.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe evolution as a change in the inherited characteristics of a population over time through a process of natural selection which may result in the formation of new species",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-4",
+              "title": "How natural selection works",
+              "spec_ref": ["DfE-B7.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "explain how evolution occurs through natural selection of variants that give rise to phenotypes best suited to their environment",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-5",
+              "title": "Evidence for evolution",
+              "spec_ref": ["DfE-B7.4.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe the evidence for evolution, including fossils and antibiotic resistance in bacteria",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-6",
+              "title": "How new biology changed classification",
+              "spec_ref": ["DfE-B7.4.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 18)",
+                  "quote": "describe the impact of developments in biology on classification systems",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-4-7",
+              "title": "Darwin, Wallace and the theory of evolution",
+              "spec_ref": ["DfE-B7.4.7"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "describe the work of Darwin and Wallace in the development of the theory of evolution by natural selection and explain the impact of these ideas on modern biology.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-7-5",
+          "title": "Selective breeding and gene technology",
+          "children": [
+            {
+              "id": "gcse-biology-7-5-1",
+              "title": "Selective breeding",
+              "spec_ref": ["DfE-B7.5.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "explain the impact of the selective breeding of food plants and domesticated animals",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-5-2",
+              "title": "What genetic engineering is",
+              "spec_ref": ["DfE-B7.5.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "describe genetic engineering as a process which involves modifying the genome of an organism to introduce desirable characteristics",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-5-3",
+              "title": "Main steps in genetic engineering",
+              "spec_ref": ["DfE-B7.5.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "describe the main steps in the process of genetic engineering",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-5-4",
+              "title": "Benefits and risks of gene technology",
+              "spec_ref": ["DfE-B7.5.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "explain some of the possible benefits and risks, including practical and ethical considerations, of using gene technology in modern agriculture and medicine.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-biology-7-6",
+          "title": "Maths for inheritance",
+          "children": [
+            {
+              "id": "gcse-biology-7-6-1",
+              "title": "Proportion and ratio in genetic crosses",
+              "spec_ref": ["DfE-B7.6.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "Understand and use direct proportions and simple ratios in genetic crosses (1c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-6-2",
+              "title": "Probability in genetic crosses",
+              "spec_ref": ["DfE-B7.6.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "Understand and use the concept of probability in predicting the outcome of genetic crosses (2e)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-biology-7-6-3",
+              "title": "Reading charts, graphs and tables (inheritance)",
+              "spec_ref": ["DfE-B7.6.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Biology: Inheritance, variation and evolution (page 19)",
+                  "quote": "Extract and interpret information from charts, graphs and tables (2c and 4a).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

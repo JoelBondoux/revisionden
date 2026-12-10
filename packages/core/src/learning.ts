@@ -29,6 +29,7 @@ import {
   type Rounding,
 } from './answer-format';
 import { sameAnswer } from './answer-normalise';
+import { spreadLookAlikes } from './look-alikes';
 
 // ---------------------------------------------------------------------------------------------
 // Content gate
@@ -191,6 +192,8 @@ export interface StartingTestCandidate {
   topicId: string;
   difficulty: number;
   type: ItemType;
+  /** F42: its look-alike group (`lookAlikeGroup`); missing means it looks like nothing else. */
+  group?: string;
 }
 
 function shuffle<T>(values: readonly T[], rng: Rng): T[] {
@@ -216,9 +219,13 @@ export function pickStartingTest(
     byTopic.set(c.topicId, [...(byTopic.get(c.topicId) ?? []), c]);
   }
   const queues = shuffle([...byTopic.keys()], rng).map((topicId) =>
-    shuffle(byTopic.get(topicId)!, rng).sort(
-      (a, b) =>
-        Math.abs(a.difficulty - MIDDLE_DIFFICULTY) - Math.abs(b.difficulty - MIDDLE_DIFFICULTY),
+    // F42: one of each kind (closest to middle difficulty) before a look-alike.
+    spreadLookAlikes(
+      shuffle(byTopic.get(topicId)!, rng).sort(
+        (a, b) =>
+          Math.abs(a.difficulty - MIDDLE_DIFFICULTY) - Math.abs(b.difficulty - MIDDLE_DIFFICULTY),
+      ),
+      (c) => c.group ?? `item:${c.itemId}`,
     ),
   );
   const picked: string[] = [];

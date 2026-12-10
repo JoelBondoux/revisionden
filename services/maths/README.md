@@ -19,6 +19,27 @@ first line that does not follow from the line before (`null` when every step is 
   joined by `or` or commas) with exactly these values.
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
+- `{"equation": "y = 2x + 1"}` for an answer that is itself an equation, right in any form
+  (`2y = 4x + 2`): only the last line is marked, as the same relation (`app/equation.py`).
+
+Exactly one of the three is given.
+
+## The budget: every check is stopped if it runs too long
+
+No rule on what is typed can say how long SymPy will take: a short number with nested roots can
+run for minutes. So all work runs in a separate worker process with a hard budget
+(`app/budget.py`), and going over stops the work itself (the worker is killed and replaced), not
+just the wait for it.
+
+| Where                                     | Time | Memory (above the loaded engine) | Over budget                                              |
+| ----------------------------------------- | ---- | -------------------------------- | -------------------------------------------------------- |
+| The service (each request)                | 5 s  | 256 MB                           | `413` with `{"too_large": true, "detail": "too large…"}` |
+| `python -m app.content_check` (per check) | 20 s | 256 MB                           | `{"ok": false, "outcome": "over_budget", "error": "…"}`  |
+
+The budget starts when the work is asked for, so time spent waiting for the worker counts: a request still waiting when its 5 s are up is answered `503` with `{"busy": true}` and never starts. The service starts its worker as it starts, so loading the engine is not charged to the first request; replacing a killed worker (10 to 50 ms) is charged to the next one. Over budget or busy is neither right nor wrong. Live, the API treats it as not marked; in content
+verification the item fails and the checks after it still run. `MATHS_BUDGET_SECONDS` and
+`MATHS_BUDGET_MEMORY_MB` change the numbers without a code change. An ordinary check pays under
+a millisecond for this.
 
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
@@ -114,8 +135,10 @@ separate piece of work.
 
 ## sec, cosec and cot
 
-`sec(x)`, `cosec(x)` and `cot(x)` are read under those names only (`csc`, `sech`, `arcsec` and so
-on are refused), and always with brackets. They are not functions of their own: before anything
+`sec(x)`, `cosec(x)` and `cot(x)`, and the hyperbolic `sech(x)`, `cosech(x)` and `coth(x)`, are
+read under those names only (`csc`, `csch`, `arcsec`, `arsech` and so on are refused), and always
+with brackets. The hyperbolic three are rewritten in the same way, to `(1/cosh(x))`, `(1/sinh(x))`
+and `(cosh(x)/sinh(x))`; one table holds all six. They are not functions of their own: before anything
 is read the text is rewritten to the reciprocal, `(1/cos(x))`, `(1/sin(x))` and
 `(cos(x)/sin(x))`. So no check can treat `sec(x)` and `1/cos(x)` differently, evaluated or as
 written; where the reciprocal is not defined (`sec(pi/2)`) the name is not a number either; and a
@@ -128,7 +151,8 @@ error message quotes what was typed, never the rewritten text.
 ## Hyperbolic and inverse functions
 
 `sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
-only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
+only (`asinh`, `atan`, `csch` and so on are refused; `sech`, `cosech` and `coth` are read as
+reciprocals, see above). Exact values (`arcsin(1/2)` is `pi/6`) and
 the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
 recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on every path: one
 function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
@@ -143,6 +167,8 @@ worked maths with `method: "expression"`).
 
 - A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
   ordinary expressions, read by the ordinary parser.
+- A leading `+` or `-` sign is read. An entry may use every character the ordinary reader takes
+  (so `|x|` is allowed inside an entry); bars outside an entry are refused: write `det(A)`.
 - `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
   side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
   `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).
@@ -184,9 +210,12 @@ and an option the engine cannot decide fails.
 | `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
 | `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
 | `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
-| `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
+| `... or ...`       | Any part is proved (proved false only when every part is false for every value of letters) |
 
-A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+`defined(X)` is undecided when X exists for some values of a letter and not for others: an inverse or a
+divisor with letters, also a divisor written inside a matrix entry (`[[1/k]]`, even `[[k/k]]`), a power of a
+letter that is not a whole number, or `log`/`tan` of a letter. A side of `=` that is not defined makes the claim false; a side of `!=` that is not defined leaves
+the claim undecided, so it can be neither the key nor a wrong option. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
 fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
 defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
 decided either way: it exists for some values of the letters and not for others. An equation with
@@ -210,7 +239,9 @@ coefficients, which is what the topic is.
   the general case: the letters stand for values where the equation keeps its degree and the
   answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
   is refused. An expression of degree more than 16 in the roots is refused before any work is
-  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere.
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere. So is a polynomial, an expression or a change of roots that could
+  multiply out to more than 2000 terms (`(x + a + b + c)^50`). A quotient is taken in lowest terms, so
+  `(alpha^3 - beta^3)/(alpha - beta)` is a function of the roots; its bottom as written must still not be 0.
 - `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
   `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
   for `m` (not 0) and `c`.
@@ -231,10 +262,21 @@ coefficients, which is what the topic is.
 
 A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
 `integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`differential_equation`,
 `compose`, `inverse` and `partial_fractions`. The engine works the
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
+Coordinate geometry kinds (`app/coordinate.py`): `line`, `circle`, `circle_tangent`,
+`intersection` and `cartesian`. The engine builds the line, circle, tangent or Cartesian curve
+from how the question gives it, and an answer passes only when it is that same curve. A
+parametrisation that traces only part of its curve must state the part (`x_range` or `y_range`),
+which the engine checks; what it cannot decide is an error.
+
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
 
 ## Question templates
 

@@ -19,6 +19,11 @@ Each check has an ``id`` and a ``kind``:
   ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- A-Level coordinate geometry (``app/coordinate.py``): ``line``, ``circle``, ``circle_tangent``,
+  ``intersection`` and ``cartesian``. The engine builds the line, circle or curve from the
+  question; a number asked of one (``find``) takes rounding as ``value`` does.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
@@ -44,8 +49,10 @@ from typing import Callable, TextIO
 from sympy import N, Rational, sstr
 
 from app import (
-    calculus, complex_numbers, facts, functions, matrices, matrix_choice, partial_fractions, polynomial_roots,
+    calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
+    partial_fractions, polynomial_roots,
 )
+from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
 from app.equivalence import (
     are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
@@ -138,6 +145,14 @@ def _marked_like_a_learner(expected: dict, reading: dict) -> str | None:
     An answer held to a written form is only checked against the near miss: another way of
     writing it would not be in that form.
     """
+    if "equation" in expected:
+        # The same relation written another way (doubled) passes; one side moved by 1 fails.
+        left, _, right = expected["equation"].partition("=")
+        if not check_working([f"2({left}) = 2({right})"], expected).final_answer_correct:
+            return "live marking refuses the equation written another way (both sides doubled)"
+        if check_working([f"{left} = ({right}) + 1"], expected).final_answer_correct:
+            return f"live marking accepts a wrong equation: {left} = ({right}) + 1"
+        return None
     if "expression" not in expected:
         return None
     def accepted(text: str) -> bool:
@@ -216,6 +231,7 @@ COMPUTED_VALUES = {
     "inverse": functions.inverse_value,
     "implicit_derivative": calculus.implicit_value,
     "parametric_derivative": calculus.parametric_value,
+    **coordinate.VALUES,
 }
 
 
@@ -245,7 +261,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 
 # Every A-Level method: a rounded or toleranced answer is compared as a number, and every answer
 # is held to the form the item asks for.
-_METHODS = {**calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS}
+_METHODS = {**calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS}
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}
 
@@ -259,6 +275,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **facts.KINDS,
     **cs_facts.KINDS,
     **A_LEVEL,
+    **equation.KINDS,
     **complex_numbers.KINDS,
     **matrices.KINDS,
     **matrix_choice.KINDS,
@@ -272,6 +289,11 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
+    except calculus.CompletenessNotProved as err:
+        # A distinct outcome, never a pass: each root given was verified and no other was seen,
+        # but the engine has no proof that these are all of them. It needs a person's approval.
+        return {"id": check.get("id"), "ok": False, "error": str(err),
+                "outcome": "completeness_not_proved"}
     except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
@@ -282,13 +304,38 @@ def run_checks(checks: list[dict]) -> list[dict]:
     return [run_check(check) for check in checks]
 
 
-def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
+# The budget for one content check (app/budget.py). The slowest check in the content today takes
+# 0.09 s and the slowest A-Level check in the engine's own tests about 2 s, so 20 s is ten times
+# the slowest honest check; 256 MB is five times what the engine holds once loaded.
+CHECK_SECONDS = 20
+CHECK_MEGABYTES = 256
+
+
+def run_checks_within(budget: Budget, checks: list[dict]) -> list[dict]:
+    """Every check, each in the budget's worker. A check stopped for going over is a distinct
+    outcome and never a pass: the item fails loudly and the checks after it still run."""
+    results = []
+    for check in checks:
+        try:
+            results.append(budget.run("check", check))
+        except OverBudget as err:
+            results.append({"id": check.get("id") if isinstance(check, dict) else None,
+                            "ok": False, "error": str(err), "outcome": "over_budget"})
+    return results
+
+
+def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout,
+         budget: Budget | None = None) -> int:
     try:
         checks = json.load(stdin)["checks"]
     except (json.JSONDecodeError, KeyError, TypeError) as err:
         json.dump({"error": f"expected {{\"checks\": [...]}} on stdin: {err}"}, stdout)
         return 2
-    json.dump({"results": run_checks(checks)}, stdout)
+    budget = budget or budget_from_environment(CHECK_SECONDS, CHECK_MEGABYTES, start="fork")
+    try:
+        json.dump({"results": run_checks_within(budget, checks)}, stdout)
+    finally:
+        budget.close()
     return 0
 
 

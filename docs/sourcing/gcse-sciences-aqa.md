@@ -1,0 +1,240 @@
+# Sourcing record: GCSE Biology, Chemistry, Physics and Combined Science (AQA)
+
+> Live record (workstream S8, started 2026-12-08). What was read, what each source may back and
+> what is still open.
+
+## Board and course
+
+- Target board: **AQA** for GCSE Biology, Chemistry, Physics and Combined Science
+  (`project_memory/domain/product-facts.md`). All four are tiered (Foundation and Higher).
+- **Combined and separate (owner, 2026-12-08, recorded by the lead):** "Offer combined and
+  separate." RevisionDen offers GCSE Combined Science and the three separate sciences. Proposal
+  for how: `docs/design/combined-science.md` (not built). The build serves both: the separate-science
+  trees are the full set, and each learning point is flagged as in Combined, separate-only, and
+  Higher-only where that applies.
+
+## Sources read (2026-12-08)
+
+| Document                                                                   | Version                                       | URL                                                                                                                | SHA-256 (as fetched 2026-12-08)                                    |
+| -------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| DfE, "Biology, Chemistry and Physics: GCSE subject content" (52 PDF pages) | © Crown copyright 2015; file updated May 2019 | https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf   | `511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62` |
+| DfE, "Combined science: GCSE subject content" (43 PDF pages)               | © Crown copyright 2015; file updated May 2019 | https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf | `3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c` |
+
+Landing pages: https://www.gov.uk/government/publications/gcse-single-science and
+https://www.gov.uk/government/publications/gcse-combined-science. The files are not committed
+(public repository); the quote checker caches them outside the repo.
+
+Both documents state on their last page that they may be reused "under the terms of the Open
+Government Licence v3.0", and both landing pages carry the same licence. They are the **only
+quoted sources** for S8.
+
+What the DfE documents give us:
+
+- Subject content for each science, with Higher-only content shown **only by underlining**. Text
+  extraction loses underlining, so Higher-only flags must be read from the page image and
+  checked by a person before they are trusted.
+- **Appendix 1, the physics equations** (single sciences: contents page 46; combined: page 37).
+  It is headed "Equations required for higher tier only are underlined". The body text
+  separates equations students must recall from those they select from a list.
+- Appendix 2 (units) and the "use of mathematics" and "working scientifically" sections.
+- Comparing the two documents line by line gives the Combined versus separate-only split
+  without opening a board document.
+
+## AQA documents: none read
+
+- AQA's terms were checked first (`docs/research/aqa-terms-2026-12.md`). AQA has an explicit AI
+  clause, permits no reproduction without written permission, and its website terms limit
+  downloading to personal non-commercial or school use.
+- So far S8 has **not** downloaded, read, quoted or stored any AQA specification, paper or mark
+  scheme.
+- Rule for S8 (decision 0014): no AQA document is read, quoted, stored or machine-processed, and
+  no AQA section number is recorded until a person supplies it.
+
+## Ruling (lead, 2026-12-08; decision 0014)
+
+DfE-first. No session reads any AQA document. Trees are built from the DfE documents, AQA
+section numbers stay empty (`board_spec_ref: []`) until a person supplies them, and Higher-only
+flags are provisional until a person has checked `docs/SCIENCE_TIER_SIGNOFF.md`.
+
+## Topic trees
+
+How each tree is made (the same for all three sciences):
+
+- One leaf per bullet under "GCSE <subject> specifications should require students to" in the
+  DfE single-science document, in document order: topic heading > bold sub-heading > bullet. The
+  six "key ideas" bullets in each subject's introduction are not learning points and are left
+  out. "Uses of mathematics" bullets are kept as leaves.
+- `spec_ref` is our own numbering of that order (`DfE-P3.2.2` = Physics, topic 3, group 2,
+  bullet 2). It is not a board number.
+- Titles are our own wording. The citation quotes the DfE bullet (a bullet over 50 words or 400
+  characters, or one that runs over a page, is quoted from its start up to a clause break).
+- **Combined or separate:** each bullet is compared with the DfE combined-science document after
+  stripping punctuation and case. A bullet with no match (below 95% similar) is `separate_only`.
+- **Higher only:** the DfE underlines Higher-only content with thin drawn lines. A script reads
+  those lines from the PDF page and marks a wholly underlined bullet `higher_only`; a partly
+  underlined bullet gets two learning points, one for both tiers and one with `tier: "higher"`.
+  The two DfE documents agree on every Higher flag for the bullets they share.
+
+### Physics (`content/topic-trees/gcse-physics-aqa.json`, 2026-12-08)
+
+- 10 topics, 43 groups, 123 leaves (DfE pages 34 to 45).
+- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3).
+- 36 leaves are separate-only. All 87 physics bullets of the combined document are matched: 83
+  word for word, 3 with small differences (a maths reference, and two typing slips in the single
+  document, "expain" and "and and", which our quotes keep as printed), and 1 that is the first
+  half of DfE-P3.3.3 (so that leaf is in Combined, and only its Higher learning point is
+  separate-only).
+- Quote check (`pnpm content:quote-check --only gcse-physics-aqa`), 2026-12-08: pass; all 123
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+### Chemistry (`content/topic-trees/gcse-chemistry-aqa.json`, 2026-12-08)
+
+- 9 topics, 45 groups, 161 leaves (DfE pages 21 to 32).
+- 23 leaves are Higher only. 19 are wholly underlined; 4 are underlined except for a superscript
+  or the maths reference in brackets and are treated as wholly Higher (DfE-C7.4.1, C7.5.1,
+  C7.7.2, C7.7.5). 3 are part Higher (DfE-C3.1.3 and C3.1.4: half equations and ionic equations;
+  C5.3.3: only the maths reference "4e" is underlined, read as the tangent part of the skill).
+- 43 leaves are separate-only. All 118 chemistry bullets of the combined document are matched;
+  one is a shorter version of DfE-C2.5.4 (Combined stops at atoms), so that leaf is in Combined
+  and has a separate-only learning point for nanoparticles.
+- Three quotes are a clean part of the bullet, because subscripts and superscripts do not
+  survive text extraction (DfE-C7.4.1, C7.5.1, C8.2.2). DfE-C7.5.2 ends with a comma in the DfE
+  document; DfE-C6.3.4 has the DfE's slip "arew".
+- Quote check (`pnpm content:quote-check --only gcse-chemistry-aqa`), 2026-12-08: pass; all 161
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
+
+- 7 topics, 33 groups, 144 leaves: 143 from the single-science document (DfE pages 10 to 19) and
+  one Combined-only leaf from the combined-science document (DfE-B6.6.7, percentiles under
+  Ecosystems, page 15; added 2026-12-09).
+- 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
+- 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
+  matched word for word.
+- **One Combined bullet has no twin.** Under Ecosystems, "Use of mathematics", the combined
+  document says "understand and use percentiles (1c)" where the single-science document says
+  "Use fractions and percentages (1c)" (DfE-B6.6.4, so marked separate-only). No leaf was added
+  for it: percentiles are already covered for both courses by DfE-B2.5.5. So the single-science
+  tree is a superset of Combined in content, though not bullet for bullet.
+- Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
+  text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
+  topics).
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-09: pass; all 144
+  quotes exact on their stated page (143 in the single-science document, 1 in the combined one).
+- Draft. Tier flags provisional.
+
+The Combined Science subject (how it draws on the three
+trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
+
+## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
+
+- The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
+  quote route: list (a), which students recall (19, page 46), and list (b), which they select
+  from a list (9, page 47). Each statement restates the DfE line in words and adds nothing (no
+  symbols, units or names the DfE line does not give), because the "quote states the result"
+  check fails a statement that says more than its quote.
+- Quote check, 2026-12-08: all 28 exact. Squared terms keep the extracted spacing, "(speed) 2".
+- Higher only (underlined): momentum, force on a conductor, transformer turns ratio, pressure
+  due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
+- Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
+  transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
+- "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
+  runs (56 calls, 16,038 input and 3,467 output tokens, about $0.09 at the list prices used in
+  `docs/VERIFICATION.md`). Each run is recorded on its result; none was re-run.
+- Owner's wording (relayed by the lead, 2026-12-08): three statements now say "gravitational
+  field strength (g)": "Weight equals mass multiplied by ..." (gravity force), "Gravitational
+  potential energy equals ..." and the pressure due to a column of liquid. The DfE quotes are
+  unchanged. Each was checked again against its quote and passed both runs. On the way,
+  potential energy passed only one run of two while its statement still began "In a gravity
+  field," (words the short quote does not contain); the lead ruled to drop them, and the
+  earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
+- Signed off by the owner on 2026-12-08; the lead recorded a `human-approval` check on each
+  (#671), so all 28 are verified.
+- Not yet declared: symbols and SI units. These will be
+  definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
+
+## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
+
+- 255 draft template items from 51 templates (17 relations, each asked three ways). Batch 1:
+  force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
+  speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
+  charge flow = current × time, potential difference = current × resistance, power = potential
+  difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
+  power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
+  pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
+  potential difference. Decimals batch: force = extension × spring constant, and potential
+  difference and charge flow again with a current to one decimal place. `docs/TEMPLATES.md`, preview
+  `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
+- Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
+  exact on all 255. Engine check, recheck and units check pass on all 255.
+- Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
+  AQA document, no AQA wording, no constants.
+- Still to do before any can be released: the tier flags' sign-off (the
+  equations' sign-off is done), the blind-answer and adversarial review model checks (paid, lead's say-so), the
+  owner's template approval.
+
+## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
+
+The DfE document states **no chemistry formulas** (physics has Appendix 1; chemistry has
+nothing like it), so each formula is a definition that rests on the DfE bullet naming it and
+needs the owner's individual approval (decision 0008). 22 results, all draft:
+
+- **Nine formula and unit definitions:** percentage yield, atom economy, concentration in
+  g/dm³, gas volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass,
+  concentration in mol/dm³, and the Avogadro constant's value.
+- **One quote:** the molar gas volume at room temperature and pressure, "assumed to be 24dm 3"
+  in the DfE bullet DfE-C7.4.1 (quote check exact; the two-run "quote states the result" check
+  passed both runs, 2026-12-08, under a cent).
+- **Twelve "taken as" relative atomic masses** (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27,
+  S 32, Cl 35.5, K 39, Ca 40, Cu 63.5). Each cites CIAAW's "Abridged Standard Atomic Weights
+  2024" by page and row only; the table is not copied and nothing fetches it automatically.
+  The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
+  Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 would be rounding half
+  up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
+  (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
+  owner signed off all 22 chemistry results the same day.
+- **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
+  Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
+  DfE and gov.uk documents.
+- Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
+  from iupac.org is used.
+- Still to do: CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier.
+- First chemistry items (2026-12-08): 15 draft percentage-yield items from 3 templates in
+  `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
+  percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
+  units check and quote check pass on all 15.
+- Second batch (2026-12-10): 35 more draft items from 7 templates (concentration in g/dm³,
+  DfE-C7.3.5; moles from mass, DfE-C7.3.2; gas volume at room temperature and pressure,
+  DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
+  equations are facts awaiting a source and the owner's approval, so relative formula mass from
+  a formula and atom economy wait.
+- Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
+  DfE-C7.5.1). Same checks pass on all 15.
+
+## Open
+
+1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
+   for Combined are settled from two Ofqual documents on gov.uk (Open Government Licence, read
+   2026-12-08; quotes and citations in `docs/design/combined-science.md`): one tier for the whole
+   qualification, paired grades from 9-9 to 1-1. The AQA course is "Combined Science: Trilogy",
+   specification code 8464, supplied by the owner by hand on 2026-12-08 (no AQA document read).
+2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
+3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
+4. The app does not read `separate_only` yet.
+
+Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA citation and
+`aqa.org.uk` is no longer among the quote checker's hosts.
+
+## Planned order
+
+1. Topic trees: Physics, Chemistry and Biology (done, draft).
+2. Physics calculations from the DfE equation list: standard results (done, draft), then
+   engine-checked template items, Foundation and Higher (255 done, draft; the equations with
+   squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
+3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
+   lead.

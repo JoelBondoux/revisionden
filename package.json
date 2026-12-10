@@ -1,6 +1,7 @@
 {
   "name": "revisionden",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "RevisionDen: a family revision tutor for GCSE and A-Level.",
   "packageManager": "pnpm@10.28.0",
@@ -17,7 +18,7 @@
     "test:scripts": "node --test scripts/*.test.mjs 'scripts/verify/**/*.test.mjs' 'evals/*.test.mjs'",
     "content:validate": "node scripts/content/cli.mjs",
     "content:check-links": "node scripts/content/check-links.mjs",
-    "content:templates": "cd services/maths && ${MATHS_PYTHON:-python3} -m app.templates.build && ${MATHS_PYTHON:-python3} -m app.templates.build --preview ../../docs/TEMPLATE_PREVIEW.md && ${MATHS_PYTHON:-python3} -m app.templates.build --course alevel-cs && ${MATHS_PYTHON:-python3} -m app.templates.build --course alevel-cs --preview ../../docs/TEMPLATE_PREVIEW_CS.md && cd ../.. && prettier --write content/items/gcse-maths-higher/templated docs/TEMPLATE_PREVIEW.md content/items/alevel-computer-science/templated docs/TEMPLATE_PREVIEW_CS.md",
+    "content:templates": "cd services/maths && ${MATHS_PYTHON:-python3} -m app.templates.build && ${MATHS_PYTHON:-python3} -m app.templates.build --preview ../../docs/TEMPLATE_PREVIEW.md && ${MATHS_PYTHON:-python3} -m app.templates.build --course alevel-cs && ${MATHS_PYTHON:-python3} -m app.templates.build --course alevel-cs --preview ../../docs/TEMPLATE_PREVIEW_CS.md && ${MATHS_PYTHON:-python3} -m app.templates.build --course gcse-physics && ${MATHS_PYTHON:-python3} -m app.templates.build --course gcse-physics --preview ../../docs/TEMPLATE_PREVIEW_PHYSICS.md && ${MATHS_PYTHON:-python3} -m app.templates.build --course gcse-chemistry && ${MATHS_PYTHON:-python3} -m app.templates.build --course gcse-chemistry --preview ../../docs/TEMPLATE_PREVIEW_CHEMISTRY.md && cd ../.. && prettier --write content/items/gcse-maths-higher/templated docs/TEMPLATE_PREVIEW.md content/items/alevel-computer-science/templated docs/TEMPLATE_PREVIEW_CS.md content/items/gcse-physics/templated docs/TEMPLATE_PREVIEW_PHYSICS.md content/items/gcse-chemistry/templated docs/TEMPLATE_PREVIEW_CHEMISTRY.md",
     "changelog:assemble": "node scripts/changelog.mjs assemble",
     "changelog:check": "node scripts/changelog.mjs assemble --check",
     "workstreams:build": "node scripts/workstream-rows.mjs build",
@@ -30,6 +31,8 @@
     "content:exact-check": "node scripts/verify/exact/exact-check.mjs",
     "content:audit": "node scripts/verify/audit.mjs",
     "content:results": "node scripts/verify/results-cli.mjs",
+    "content:fact-rows": "node scripts/verify/fact-rows-cli.mjs",
+    "content:fact-quote-check": "node scripts/verify/fact-quote-check-cli.mjs",
     "evals": "node evals/run.mjs"
   },
   "devDependencies": {

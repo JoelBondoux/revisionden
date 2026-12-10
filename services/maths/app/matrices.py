@@ -37,7 +37,8 @@ import re
 from typing import Callable
 
 from sympy import (
-    Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, count_ops, diag, expand, eye, pi, simplify, sin, zeros,
+    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, cosh, count_ops, diag, exp, expand, eye,
+    nan, oo, pi, preorder_traversal, simplify, sin, sinh, zeros, zoo,
 )
 
 from app.equivalence import is_zero, parse
@@ -52,7 +53,9 @@ MAX_OPS = 3000          # the size of a matrix value: operations in all its entr
 MAX_WORK = 200_000      # the size of one multiplication, estimated before it is done
 MAX_LETTER_SIZE = 4     # a determinant or inverse of a matrix with letters: at most 4 by 4
 TOO_LARGE = "That is too large to work out: use smaller powers or fewer letters"
-ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().,\[\]\s]+$")
+# The characters of the ordinary reader (an entry is read by it, so |x| is allowed there), plus the
+# brackets and commas of a matrix.
+ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|,\[\]\s]+$")
 FUNCTIONS = (
     "det", "inv", "entry", "row", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
     "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
@@ -71,7 +74,51 @@ def _is_matrix(value) -> bool:
     return isinstance(value, ImmutableMatrix)
 
 
-def _literal(text: str) -> ImmutableMatrix:
+def _exists(value: Value) -> Value:
+    """The value, when every number in it is a number. 1/0, 0^-1, 0/0 and log(0) are read without
+    complaint by the ordinary reader and are not values: a matrix holding one is not a matrix, and
+    no later step (rank, an inverse, a product with 0, an entry picked from elsewhere) may swallow
+    it. Every value the reader produces passes through here, so the rule holds at every step."""
+    entries = value if _is_matrix(value) else [value]
+    if any(entry.has(zoo, oo, nan) for entry in entries):
+        raise NotDefined("That has no value: it divides by zero or is otherwise not a number")
+    return value
+
+
+# Functions that have a value for every value of what is inside them. Any other function of a
+# letter (log, tan, ...) may have none somewhere, so it leaves a condition.
+ENTIRE = (sin, cos, exp, sinh, cosh, Abs)
+
+
+def _restrictions(written: Expr) -> list[Expr]:
+    """What an entry AS WRITTEN needs for it to exist and that depends on letters: a divisor (also
+    one that later cancels, as in k/k), a power that is not a whole number, or a function that has
+    no value somewhere. Read before the ordinary reader simplifies anything."""
+    found: list[Expr] = []
+    for part in preorder_traversal(written):
+        if part.is_Pow:
+            base, exponent = part.base.doit(), part.exp.doit()
+            if exponent.free_symbols and (base.free_symbols or exponent.free_symbols):
+                found.append(part.doit())  # 2^(1/k), k^k: not proved to exist everywhere
+            elif base.free_symbols and not (exponent.is_integer and exponent.is_nonnegative):
+                found.append(base)
+        elif part.is_Function and part.free_symbols and not isinstance(part, ENTIRE):
+            found.append(part.doit())
+    return found
+
+
+def _entry(text: str, conditions: list[Expr]) -> Expr:
+    """One entry of a matrix, read by the ordinary reader. Whether it is a number is decided from
+    the entry AS WRITTEN: the reader simplifies (1/0)^-1 to 0, so every part of what was written is
+    checked before anything is cancelled. What it needs of its letters goes to ``conditions``."""
+    written = parse(text, evaluate=False, exact=True)
+    for part in preorder_traversal(written):
+        _exists(part.doit())
+    conditions.extend(_restrictions(written))
+    return _exists(parse(text, exact=True))
+
+
+def _literal(text: str, conditions: list[Expr]) -> ImmutableMatrix:
     """``[[a, b], [c, d]]`` as a matrix; every entry goes through the ordinary safe parser."""
     inner = text.strip()[1:-1].strip()
     rows_text = re.findall(r"\[([^\[\]]*)\]", inner)
@@ -83,7 +130,7 @@ def _literal(text: str) -> ImmutableMatrix:
         cells = [cell.strip() for cell in row.split(",")]
         if any(not cell for cell in cells):
             raise ValueError(f"A matrix entry is missing in {text!r}")
-        rows.append([parse(cell, exact=True) for cell in cells])
+        rows.append([_entry(cell, conditions) for cell in cells])
     if len({len(row) for row in rows}) != 1:
         raise ValueError(f"Every row of a matrix needs the same number of entries: {text!r}")
     if len(rows) > MAX_SIZE or len(rows[0]) > MAX_SIZE:
@@ -91,7 +138,7 @@ def _literal(text: str) -> ImmutableMatrix:
     return ImmutableMatrix(rows)
 
 
-def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
+def _lift_literals(text: str, conditions: list[Expr]) -> tuple[str, list[ImmutableMatrix]]:
     """Replace each matrix literal with a placeholder ``@n`` and return the matrices."""
     matrices: list[ImmutableMatrix] = []
     out, i = "", 0
@@ -112,7 +159,7 @@ def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
             j += 1
         if depth != 0:
             raise ValueError(f"Unmatched [ in {text!r}")
-        matrices.append(_literal(text[i:j + 1]))
+        matrices.append(_literal(text[i:j + 1], conditions))
         out += f" @{len(matrices) - 1} "
         i = j + 1
     return out, matrices
@@ -199,10 +246,18 @@ class _Reader:
         if self.peek() == "-":
             self.take()
             return -self.signed()
+        if self.peek() == "+":
+            self.take()
+            return self.signed()
         return self.power()
 
     def power(self) -> Value:
-        base = self.atom()
+        # Every value passes through here on its way into the expression: a literal, a name, a
+        # bracket, a function, a power. Sums and products of values that exist also exist.
+        return _exists(self.raised())
+
+    def raised(self) -> Value:
+        base = _exists(self.atom())
         if self.peek() != "^":
             return base
         self.take("^")
@@ -409,7 +464,8 @@ def evaluate(text: str, names: dict[str, Value] | None = None, conditions: list[
     """The value of an expression with matrices: a matrix, or a number or expression. ``names``
     gives the matrices a question has named (single letters). ``conditions``, when given, receives
     everything that had to be non-zero for the value to exist and depends on letters (the
-    determinant of an inverse, a divisor): the value exists only where none of them is 0."""
+    determinant of an inverse, a divisor, also one written inside a matrix entry): the value is
+    proved to exist only when there are none."""
     if any(len(name) != 1 or not name.isalpha() for name in names or {}):
         raise ValueError("A matrix is named with a single letter")
     text = normalise(text)
@@ -419,11 +475,14 @@ def evaluate(text: str, names: dict[str, Value] | None = None, conditions: list[
         raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
     if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
-    lifted, matrices = _lift_literals(text)
+    written: list[Expr] = []
+    lifted, matrices = _lift_literals(text, written)
+    if "|" in lifted:
+        raise ValueError("Bars are read only inside a matrix entry: write det(A) for a determinant")
     reader = _Reader(lifted, matrices, names)
     value = reader.read()
     if conditions is not None:
-        conditions.extend(reader.conditions)
+        conditions.extend(written + reader.conditions)
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
 

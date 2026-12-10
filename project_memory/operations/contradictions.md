@@ -5,6 +5,30 @@
 
 ## Open
 
+- [ ] **NHS website quotes and how they are credited (for the owner's solicitor).** The NHS
+      website's terms (clause 3.6, read 2026-12-08) ask for the credit "Information from the NHS
+      website" on unchanged, dated copies, but say adapted content must not name the NHS as its
+      source. A biology fact row would hold a short word-for-word NHS quote as its citation while
+      the row's own sentence is ours. The lead accepted that reading for draft and checking work
+      (2026-12-08) and ruled that **no NHS-cited row ships to families until the owner's
+      solicitor has looked at clause 3.6**. Also for the solicitor (lead, same day): three US
+      government sites are permitted text sources and call their text "public domain" under US
+      law; whether anything more is needed to use it in the UK. Also for the solicitor (lead, same day):
+      if a short line is quoted, or quoted in our own translation, from a source under a
+      share-alike licence (CC BY-SA 4.0), what that obliges: S8's reading is that only the quoted
+      or translated line must carry the same licence, not the row, the question or the bank,
+      provided the row was written independently and the quote sits beside it as a citation.
+      Not settled: legal questions. Paths:
+      `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- [ ] **Rights notice (L18): solicitor review.** The root `LICENSE`
+      and terms of use 1.1 section 8 (all rights reserved; no copying, AI training or text and
+      data mining without permission; gov.uk, open-source and exam board carve-outs) are drafts.
+      A solicitor should review the wording and whether the text and data mining reservation is
+      effective (written in plain words, no section numbers). The rights holder's
+      name is settled: the owner confirmed the trading name JoelBondoux.net in the lead session
+      (2026-12-08) and the lead wrote it into `LICENSE`; `docs/LEGAL.md` "No personal details"
+      now records it as the one approved name.
+
 - [ ] **Lead's triage (L14) sends feedback text to an AI session, but privacy notice 9.3 says
       feedback is never sent automatically to any other service.** `docs/legal/privacy-notice.md`
       9.3 (and the processors list) against `apps/api/src/feedback/triage.ts`. Not settled: the
@@ -87,12 +111,33 @@
       contact details. The wording in `docs/legal/privacy-notice.md` ("ico.org.uk/make-a-complaint,
       or by phone on 0303 123 1113") could not be re-checked: ico.org.uk is blocked from the build
       sessions. Not settled: the product owner will check ico.org.uk personally (decision 0006).
+- [ ] **CIAAW atomic weights and a paid tier.** The chemistry "taken as" relative atomic masses
+      (`content/standard-results/gcse-chemistry.json`) cite CIAAW, whose terms allow free use
+      "for educational purposes" with an acknowledgement and say "For commercial use of this
+      content please contact CIAAW Secretariat" (https://www.ciaaw.org/impressum.htm, read
+      2026-12-08). `docs/PRICING.md` plans an optional paid tier. Not settled: the owner asks
+      CIAAW before any paid tier launches; the lead has told the owner. Also needed: CIAAW's
+      acknowledgement on the credits page (workstreams L and W).
 - [ ] **Combined Science and the build rule.** `docs/CONTENT_PLAN.md` "Initial subject set" leaves
       out GCSE Combined Science, which `project_memory/domain/product-facts.md` and
       `packages/core/src/onboarding.ts` offer; it also says content is built "only for the board and
       tier combinations actually selected", while the owner now wants the most-used board first
       (`docs/research/board-shares-2026-11.md`). Not settled: a content-plan decision for the
       product owner, not a research change.
+      Update 2026-12-08 (S8): the owner asked for GCSE sciences on AQA, so the board half is
+      answered for sciences. Still open: whether the family takes Combined Science (Trilogy) or
+      the three separate sciences (the lead is asking the owner); until then S8 builds for both,
+      with Combined and separate-only flags (`docs/sourcing/gcse-sciences-aqa.md`).
+      `docs/CONTENT_PLAN.md` now lists Combined Science (fixed with the physics tree).
+      Update 2026-12-08 (S8, owner decision recorded by the lead): "Offer combined and separate."
+      Both are offered, so the Combined-or-separate half is settled
+      (`project_memory/decisions/0014-sciences-dfe-first.md`, `docs/design/combined-science.md`).
+      Still open, so the box stays unticked: `docs/CONTENT_PLAN.md` still says content is built only
+      for the combinations a family has selected, and Combined's specification code is not known
+      (grading and the tier rule are now settled from Ofqual's documents, in the design note).
+      Update 2026-12-08 (S8, from the owner via the lead): the specification code is now known,
+      8464, "Combined Science: Trilogy", supplied by the owner by hand with no AQA document read.
+      Still open, so the box stays unticked: the `docs/CONTENT_PLAN.md` wording above.
 - [ ] **Hidden tracks with no data yet (R7b).** Fact Checker (`factChecks`: `item_reports` has a
       family id but no student id, workstream V), Planner (`plannedWeeks`: no planned sessions,
       workstream P), Pace Setter (`pacedPapers`: no timed papers, workstream X) and Perfectionist
@@ -131,6 +176,16 @@
       owner's decision 0013 (2026-11-27, `decisions/0013-pearson-location-citations.md`): Pearson
       is cited by location only and the quoted source is the DfE subject content (Open Government
       Licence); every 1MA1 citation was re-cited. Still open: the AQA question above.
+      Update 2026-12-08 (S8, `docs/research/aqa-terms-2026-12.md`): AQA's pages were read again.
+      The AI clause is unchanged and is also in the "Policy on the use of AQA material" (version
+      4.0, February 2024). The website terms (last updated 16 September 2026, clauses 3.1 and
+      3.2) also limit downloading AQA material to personal non-commercial or school use. GCSE
+      sciences start from the DfE subject content only; S8 has read no AQA specification. Still
+      open: whether a build session may read the AQA specification to get section numbers, and
+      whether citing numbers alone counts as use of AQA material (legal answer or AQA
+      permission). Lead ruling the same day (decision 0014): no session reads any AQA document;
+      science trees are built from the DfE content and AQA numbers stay empty until a person
+      supplies them. That lets sciences go ahead, but the legal question itself is still open.
 - [x] **Pearson grade-scale quotes in `packages/core/src/target-grades.ts`.** Decision 0013 says
       no Pearson text is quoted or stored, but `GRADE_SCALES` holds three verbatim quotes from the
       1MA1 specification (Awarding and reporting, page 31) with the PDF's SHA-256. Not settled in

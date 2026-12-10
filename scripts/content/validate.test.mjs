@@ -412,6 +412,24 @@ test('an OCR citation that quotes OCR text fails (lead ruling 2026-12-01)', asyn
   assert.match(messages(errors), /Pearson and OCR sources are cited by location only/);
 });
 
+test('an AQA citation that quotes AQA text fails (lead ruling 2026-12-08)', async () => {
+  for (const c of [
+    quotedCitation({ publisher: 'AQA', url: 'https://www.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'Exam board', url: 'https://filestore.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'AQA', url: 'https://example.org/copy.pdf' }),
+  ]) {
+    const errors = await check([{ ...numericItem, citations: [c] }]);
+    assert.match(messages(errors), /AQA sources are cited by location only/, c.url);
+  }
+});
+
+test('the word AQA inside another name does not make a citation AQA-owned', async () => {
+  const errors = await check([
+    { ...numericItem, citations: [quotedCitation({ publisher: 'Department for Education' })] },
+  ]);
+  assert.doesNotMatch(messages(errors), /AQA sources/);
+});
+
 test('a location citation may not carry a quote', async () => {
   const bad = citation({
     source_type: 'location',
@@ -1265,6 +1283,29 @@ test('a template item may show its program in code, with its language', async ()
   );
 });
 
+test('an SQL query may be shown in code with code_language sql (lead ruling 2026-12-09)', async () => {
+  assert.equal(
+    await codeErrors({
+      code_language: 'sql',
+      code: "SELECT Name\nFROM Pupil\nWHERE Year = 10 AND Name LIKE 'A%';",
+    }),
+    '',
+  );
+});
+
+// Lead request 2026-12-10 (owner bug: near-identical questions back to back): an item may name its
+// look-alike family, so the app spreads items that read alike across learning points (F44).
+test('an item may name its look-alike family in kebab case', async () => {
+  assert.equal(await codeErrors({ look_alike: 'cs-trace-print' }), '');
+  assert.equal(await codeErrors({ look_alike: 'cs-sql-product' }), '');
+});
+
+test('a look-alike family that is not short kebab case is rejected', async () => {
+  for (const bad of ['', 'CS-Trace', 'cs_trace', 'cs--trace', '-cs', 'cs-', 'a'.repeat(41), 7]) {
+    assert.match(await codeErrors({ look_alike: bad }), /look_alike/, String(bad));
+  }
+});
+
 test('code must stay within 30 lines of 60 characters, with spaces and no trailing newline', async () => {
   const lines = (n) => Array.from({ length: n }, (_, i) => `x = ${i}`).join('\n');
   assert.equal(await codeErrors({ code: lines(30) }), '');
@@ -1313,4 +1354,64 @@ test('an item that still gives the engine mode in verify.domain is told where it
   );
   // Said once, not twice.
   assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
+});
+
+// GCSE sciences (S8, lead ruling 2026-12-08): the trees are built from the DfE subject content.
+// A leaf may be separate-only (not in Combined Science) and keeps an empty list for the board's
+// own section numbers; the tree says whether its Higher-only flags have been checked by a person.
+const scienceTree = (extra = {}, leafExtra = {}) => {
+  const t = structuredClone(tree);
+  Object.assign(t, extra);
+  Object.assign(t.topics[0].children[0], leafExtra);
+  return at('topic-trees/tree.json', t);
+};
+const verifiedItem = {
+  ...numericItem,
+  citations: [quotedCitation()],
+  verification: verified({ maths: true }),
+};
+
+test('a tree may mark a leaf separate-only, keep an empty board reference list and call its tier flags provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [
+        scienceTree({ tier_flags: 'provisional' }, { separate_only: true, board_spec_ref: [] }),
+      ],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('tier flags are only "provisional" or "checked"', async () => {
+  const errors = await validateContent(
+    content({ topicTrees: [scienceTree({ tier_flags: 'probably' })] }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.ok(errors.length > 0);
+});
+
+test('an item cannot be verified while the tier flags of its tree are provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'provisional' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /tier flags of gcse-maths-edexcel-higher are provisional, so its items stay draft/,
+  );
+});
+
+test('an item can be verified once the tier flags of its tree are checked', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'checked' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
 });

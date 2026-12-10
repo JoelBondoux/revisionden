@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useApi } from '../api/ApiContext';
 import { LoadingOrError } from '../api/LoadingOrError';
-import type { MapSubject } from '@revisionden/core';
+import { findSubject, type MapSubject } from '@revisionden/core';
 import { useApiResource } from '../api/useApiResource';
 import { FlameIcon } from '../components/icons';
 import { Pill } from '../components/Pill';
@@ -11,7 +11,7 @@ import { Toast } from '../components/Toast';
 import { TextLink } from '../components/links';
 import { PipFigure, setPipSubject } from '../features/juice/pip';
 import { lookFor, outfitFor } from '../features/juice/pip/outfits';
-import { SubjectsNudge } from '../features/onboarding/checksUi';
+import { SubjectsNudge, useInterestSubjectIds } from '../features/onboarding/checksUi';
 import { WigglyMap } from '../map/WigglyMap';
 import '../map/map.css';
 import { useStudent } from '../session/StudentContext';
@@ -95,6 +95,7 @@ function SubjectPicker({
   const look = lookFor(today());
   // UX-1: the current subject first, then the others with questions, then one folded line.
   const { now, later } = pickerOrder(subjects, current);
+  const interest = useInterestSubjectIds();
   const choice = (s: MapSubject) => (
     <button
       key={s.subjectId}
@@ -106,6 +107,19 @@ function SubjectPicker({
       {/* W20: the visible words are the name (WCAG 2.5.3), so speech users can say them. */}
       <PipFigure outfit={outfitFor(s.subjectId)} look={look} />
       <span>{s.subject}</span>
+      {/* W36: a science reached through Combined Science says so (F40's `course`). */}
+      {s.course && (
+        <>
+          {' '}
+          <small>{findSubject(s.course)?.name ?? s.course}</small>
+        </>
+      )}
+      {interest.has(s.subjectId) && (
+        <>
+          {' '}
+          <Pill tone="primary">Interest</Pill>
+        </>
+      )}
       {!s.hasContent && (
         <>
           {' '}
@@ -132,6 +146,11 @@ function SubjectPicker({
       {/* UX-1 (lead): a family's subjects are a parent's choice, so pupils ask one. */}
       <p className="map-subjects-ask">
         Want a different subject? <TextLink to="/ask-a-parent">Ask a parent</TextLink>
+      </p>
+      {/* F36: a pupil may add any subject just for fun, themselves. */}
+      <p className="map-subjects-ask">
+        Curious about another subject? Try one just for fun.{' '}
+        <TextLink to="/settings#my-subjects">Add one in My subjects</TextLink>
       </p>
     </section>
   );
@@ -241,7 +260,11 @@ export function MapPage() {
               onChoose={setSubjectId}
             />
           )}
-          {!picking && <WigglyMap key={map.data.subjectId} map={map.data} onLocked={setToast} />}
+          {/* W35 (lead ruling): a coming-soon subject may already have its topic tree, every topic
+              locked. Show the notice only, never a map of locked topics. */}
+          {!picking && map.data.status !== 'coming_soon' && (
+            <WigglyMap key={map.data.subjectId} map={map.data} onLocked={setToast} />
+          )}
         </>
       )}
       {toast && <Toast message={toast} onDismiss={dismissToast} />}

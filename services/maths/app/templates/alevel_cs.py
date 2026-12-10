@@ -12,6 +12,7 @@ complement, the floating point format), so no item relies on a choice the specif
 open.
 """
 
+import dataclasses
 import re
 from decimal import Decimal
 from fractions import Fraction
@@ -20,6 +21,9 @@ from app.cs import bases, floating
 from app.templates import alevel_cs_boolean
 from app.templates import alevel_cs_tracing
 from app.templates import alevel_cs_programs
+from app.templates import alevel_cs_scheduling
+from app.templates import alevel_cs_sql
+from app.templates import alevel_cs_compression
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -330,6 +334,92 @@ def _check_den_hex(p, item):
     return _answer_errors(item, _by_division(n, 16))
 
 
+def _write_hex_add(p):
+    a, b = p["a"], p["b"]
+    ha, hb, total = bases.to_hex(a), bases.to_hex(b), a + b
+    ht = bases.to_hex(total)
+    return _short(
+        f"Add the hexadecimal numbers {ha} and {hb}. Give the answer in hexadecimal.",
+        _hex_forms(ht),
+        "Add the right-hand digits first; a column worth sixteen or more carries one into the "
+        "next column. Or change both numbers to denary, add, and change back.",
+        f"{ha} is {a} and {hb} is {b} in denary; {a} + {b} = {total}, which is {ht} in "
+        "hexadecimal.") | _facts(ALL_LETTERS)
+
+
+def _hex_value(text: str) -> int:
+    value = 0
+    for digit in text:
+        value = value * 16 + _HEX.index(digit)
+    return value
+
+
+def _hex_column_sum(a: str, b: str) -> str:
+    """The sum written out column by column, carrying 1 whenever a column reaches 16."""
+    digits, carry = "", 0
+    for x, y in zip(reversed(a.rjust(2, "0")), reversed(b.rjust(2, "0"))):
+        column = _HEX.index(x) + _HEX.index(y) + carry
+        digits = _HEX[column % 16] + digits
+        carry = column // 16
+    return ("1" if carry else "") + digits.lstrip("0") or "0"
+
+
+def _check_hex_add(p, item):
+    a, b = _match(r"Add the hexadecimal numbers ([0-9A-F]{2}) and ([0-9A-F]{2})\. Give the answer "
+                  r"in hexadecimal\.", item["prompt"]).groups()
+    va, vb, total = _hex_value(a), _hex_value(b), _hex_column_sum(a, b)
+    errors = _answer_errors(item, total)
+    said = _explained(item, r"^([0-9A-F]{2}) is (\d+) and ([0-9A-F]{2}) is (\d+) in denary; (\d+) "
+                            r"\+ (\d+) = (\d+), which is ([0-9A-F]+) in hexadecimal\.$")
+    if not said:
+        return errors + ["the explanation does not give both values, their sum and its hex"]
+    g = said.groups()
+    if (g[0], g[2], g[7]) != (a, b, total) or [int(x) for x in (g[1], g[3], g[4], g[5], g[6])] != [
+            va, vb, va, vb, va + vb]:
+        errors.append("the explanation's denary values or sum are wrong")
+    return errors
+
+
+def _write_hex_missing(p):
+    a, b = p["a"], p["b"]
+    ha, hb, total = bases.to_hex(a), bases.to_hex(b), a + b
+    ht = bases.to_hex(total)
+    return _short(
+        f"{ha} plus which hexadecimal number makes {ht}? Give the answer in hexadecimal.",
+        _hex_forms(hb),
+        "Subtract: take the smaller number from the larger, borrowing sixteen from the next "
+        "column when a digit is too small. Or work in denary and change back.",
+        f"{ht} is {total} and {ha} is {a} in denary; {total} - {a} = {b}, which is {hb} in "
+        "hexadecimal.") | _facts(ALL_LETTERS)
+
+
+def _hex_column_difference(big: str, small: str) -> str:
+    """big - small written out column by column, borrowing 16 when a digit is too small."""
+    digits, borrow = "", 0
+    for x, y in zip(reversed(big), reversed(small)):
+        column = _HEX.index(x) - _HEX.index(y) - borrow
+        borrow = 1 if column < 0 else 0
+        digits = _HEX[column + 16 * borrow] + digits
+    return digits.lstrip("0") or "0"
+
+
+def _check_hex_missing(p, item):
+    a, total = _match(r"([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\? Give "
+                      r"the answer in hexadecimal\.", item["prompt"]).groups()
+    b = _hex_column_difference(total, a)
+    errors = _answer_errors(item, b)
+    said = _explained(item, r"^([0-9A-F]{2}) is (\d+) and ([0-9A-F]{2}) is (\d+) in denary; (\d+) "
+                            r"- (\d+) = (\d+), which is ([0-9A-F]+) in hexadecimal\.$")
+    if not said:
+        return errors + ["the explanation does not give both values, the difference and its hex"]
+    g = said.groups()
+    vt, va = _hex_value(total), _hex_value(a)
+    if (g[0], g[2], g[7]) != (total, a, b) or [int(x) for x in (g[1], g[3], g[4], g[5], g[6])] != [
+            vt, va, vt, va, vt - va]:
+        errors.append("the explanation's denary values or difference are wrong")
+    return errors
+
+
 def _write_hex_bin(p):
     n = p["n"]
     text = bases.to_hex(n)
@@ -569,6 +659,37 @@ def _check_fp_add(p, item):
     return errors
 
 
+FP_SUB = (r"Work out A - B, where A has mantissa ([01]{8}) and exponent ([01]{4}), and B has "
+          r"mantissa ([01]{8}) and exponent ([01]{4})\. ")
+
+
+def _write_fp_sub(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = _value_of(p), _value_of(p, "m2", "e2")
+    mantissa, exponent = floating.subtract(a, b, 8, 4)
+    return _short(
+        f"Work out A - B, where A has mantissa {a[0]} and exponent {a[1]}, and B has mantissa "
+        f"{b[0]} and exponent {b[1]}. {FP_FORMAT} Give the normalised answer: the mantissa, then "
+        "a space, then the exponent.",
+        [f"{mantissa} {exponent}", f"{mantissa}, {exponent}"],
+        "Change both numbers to denary (or line up their exponents), subtract, then normalise.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}. A - B is {_decimal(va - vb)}. Normalised, "
+        f"that is mantissa {mantissa} and exponent {exponent}.")
+
+
+def _check_fp_sub(p, item):
+    m = _match(FP_SUB + re.escape(FP_FORMAT) + r" Give the normalised answer: the mantissa, then "
+               r"a space, then the exponent\.", item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    errors = _fp_answer_errors(item, va - vb)
+    said = _explained(item, r"^A is (-?[\d.]+) and B is (-?[\d.]+)\. A - B is (-?[\d.]+)\.")
+    if not said:
+        return errors + ["the explanation does not state A, B and A - B"]
+    if (_num(said.group(1)), _num(said.group(2)), _num(said.group(3))) != (va, vb, va - vb):
+        errors.append(f"the explanation's values are not {va}, {vb} and {va - vb}")
+    return errors
+
+
 def _encodable(value: Fraction) -> bool:
     try:
         floating.encode(value, 8, 4)
@@ -703,6 +824,8 @@ FP_ESTABLISHED = {
                                 "value the explanation states are right.",
     "floating-point-addition": "the answer is normalised and worth the sum, and the two values and "
                                "their sum that the explanation states are right.",
+    "floating-point-subtraction": "the answer is normalised and worth A - B, and the two values "
+                                  "and their difference that the explanation states are right.",
 }
 
 
@@ -752,6 +875,22 @@ TEMPLATES = [
        [Rule("the answer uses a letter", lambda p: any(c in "ABCDEF" for c in format(p["n"],
                                                                                      "X")))],
        difficulty=2, seconds=90),
+    _t("hexadecimal-addition", "e", _write_hex_add, _check_hex_add,
+       [IntParam("a", 16, 239), IntParam("b", 16, 239)],
+       [Rule("the sum fits in two hexadecimal digits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("the right-hand column carries", lambda p: p["a"] % 16 + p["b"] % 16 >= 16),
+        Rule("a letter appears in the question or the answer",
+             lambda p: any(c in "ABCDEF" for c in format(p["a"], "X") + format(p["b"], "X")
+                           + format(p["a"] + p["b"], "X")))],
+       difficulty=2, seconds=120, facts=ALL_LETTERS),
+    _t("hexadecimal-missing-addend", "e", _write_hex_missing, _check_hex_missing,
+       [IntParam("a", 16, 239), IntParam("b", 16, 239)],
+       [Rule("the total fits in two hexadecimal digits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("the right-hand column borrows", lambda p: (p["a"] + p["b"]) % 16 < p["a"] % 16),
+        Rule("a letter appears in the question or the answer",
+             lambda p: any(c in "ABCDEF" for c in format(p["a"], "X") + format(p["b"], "X")
+                           + format(p["a"] + p["b"], "X")))],
+       difficulty=3, seconds=120, facts=ALL_LETTERS),
     _t("hexadecimal-to-binary", "f", _write_hex_bin, _check_hex_bin, [IntParam("n", 16, 255)]),
     _t("binary-to-hexadecimal", "f", _write_bin_hex, _check_bin_hex, [IntParam("n", 16, 255)]),
     _t("hexadecimal-to-denary", "f", _write_hex_den, _check_hex_den, [IntParam("n", 16, 4095)],
@@ -778,6 +917,15 @@ TEMPLATES = [
         Rule("the numbers are worth different amounts",
              lambda p: _value_of(p) != _value_of(p, "m2", "e2"))],
        difficulty=5, seconds=300, marks=3, facts=(MANTISSA_PLACES, NORMALISED)),
+    _t("floating-point-subtraction", "h", _write_fp_sub, _check_fp_sub,
+       [_MANTISSA, IntParam("e", -1, 4), IntParam("m2", -128, 127), IntParam("e2", -1, 4)],
+       [_NORMALISED, Rule("the second mantissa is normalised",
+                          lambda p: _normalised_int(p["m2"])),
+        Rule("the difference can be held exactly and is not zero",
+             lambda p: _encodable(_value_of(p) - _value_of(p, "m2", "e2"))),
+        Rule("the exponents differ, so lining them up is part of the work",
+             lambda p: p["e"] != p["e2"])],
+       difficulty=5, seconds=300, marks=3, facts=(MANTISSA_PLACES, NORMALISED)),
     _t("shifts", "i", _write_shift, _check_shift,
        [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("kind", 1, 3)],
        [Rule("the shift changes the number", lambda p: bases.shift(
@@ -799,3 +947,37 @@ TEMPLATES += alevel_cs_boolean.TEMPLATES
 TEMPLATES += alevel_cs_tracing.TEMPLATES
 # Strand 4: program tracing (2.2.1 (a) to (d), 1.2.4 (c)), in alevel_cs_programs.
 TEMPLATES += alevel_cs_programs.TEMPLATES
+TEMPLATES += alevel_cs_scheduling.TEMPLATES
+TEMPLATES += alevel_cs_sql.TEMPLATES
+# Strand 6a: run length encoding and dictionary coding (1.3.1 (b)), in alevel_cs_compression.
+TEMPLATES += alevel_cs_compression.TEMPLATES
+
+# Look-alike families (lead request 2026-12-10, owner bug: near-identical questions back to back).
+# These templates sit on different learning points but their questions read alike (the same stem,
+# a different task), so each family is spread by the app as if it were one learning point.
+LOOK_ALIKE = {
+    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"),
+    "cs-scheduling": ("fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
+                      "round-robin-finish"),
+    "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
+                          "normalise-floating-point", "floating-point-addition",
+                          "floating-point-subtraction"),
+    "cs-sql-product": ("and-count", "or-items", "like-items", "join-items", "delete-count"),
+    "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
+    "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
+    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
+    "cs-rle": ("rle-encode", "rle-decode", "rle-saving"),
+    "cs-dict-coding": ("dict-encode", "dict-decode"),
+    "cs-scope-final-value": ("global-final-value",),
+    # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
+    "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
+    "cs-boolean-which-row": ("boolean-which-row",),
+    "cs-gate-find-input": ("gate-find-input",),
+    "cs-scope-start-value": ("scope-start-value",),
+}
+_FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
+TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t
+             for t in TEMPLATES]
+assert set(_FAMILY) <= {t.slug for t in TEMPLATES}, "a look-alike slug names no template"

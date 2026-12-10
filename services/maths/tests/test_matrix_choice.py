@@ -187,7 +187,6 @@ def claim(text, **where):
     ("not parallel(row(M, 1)^T, row(M, 3)^T)", {"M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]"}),
     ("1 = 2 or 2 = 2", {}),                      # either part proved is enough
     ("det(M) = 0 or det(M) = -2", {"M": "[[1, 2], [3, 4]]"}),
-    ("zero(2, 3) * zero(2, 3) != zero(2)", {}),  # something that is not defined equals nothing
 ])
 def test_a_true_claim_is_proved(text, where):
     assert claim(text, **where) is True
@@ -403,7 +402,7 @@ def test_a_value_that_is_not_a_number_is_not_defined_in_any_claim(text):
     assert decide(f"defined({text})") is False
     assert decide(f"not defined({text})") is True
     assert decide(f"{text} = {text}") is False
-    assert decide(f"{text} != {text}") is True
+    assert decide(f"{text} != {text}") is None
     for claim in [f"consistent({text}, [[1]])", f"parallel({text}, [[1]])", f"parallel([[1]], {text})"]:
         with pytest.raises(ValueError):
             decide(claim)
@@ -417,3 +416,101 @@ def test_the_zero_vector_counts_as_parallel_to_every_vector():
     assert decide("parallel([[0], [0]], [[1], [2]])") is True
     assert decide("parallel([[1, 1], [1, 1]] [[1], [-1]], [[1], [-1]])") is True
     assert decide("parallel([[1], [2]], [[2], [5]])") is False
+
+
+def test_two_values_that_differ_only_through_the_first_and_ninth_letters_are_proved_different():
+    # Each letter is tried with its own value. When the values were reused after eight letters, a and
+    # i were always given the same number and a difference that is a multiple of (a - i) vanished.
+    from app.matrix_choice import _proved_different
+
+    left = evaluate("[[a b, a c, a d, a e], [a f, a g, a h, 0]]")
+    right = evaluate("[[i b, i c, i d, i e], [i f, i g, i h, 0]]")
+    assert _proved_different(left, right)
+    assert _proved_different(evaluate("[[a, b, c], [d, e, f], [g, h, i]]"), evaluate("[[i, b, c], [d, e, f], [g, h, a]]"))
+    assert not _proved_different(left, left)
+
+
+@pytest.mark.parametrize("count", [1, 8, 9, 16, 17, 26, 52])
+def test_every_letter_is_tried_with_a_value_of_its_own_however_many_letters_there_are(count):
+    from app.matrix_choice import samples
+
+    tried = list(samples(count))
+    assert len(tried) >= 3
+    for values in tried:
+        assert len(values) == count
+        assert len(set(values)) == count
+        assert all(value != 0 and value.is_rational for value in values)
+
+
+@pytest.mark.parametrize("claim", [
+    "inv([[1, 2], [2, 4]]) != [[1]]", "[[1]] != inv([[1, 2], [2, 4]])", "[[1/0]] != [[1]]",
+    "[[1, 2]] [[1, 2]] != [[1]]", "[[a - a]]^-1 != [[1]]", "det([[1, 2]]) != 3", "inv([[0]]) != inv([[0]])",
+    "zero(2, 3) * zero(2, 3) != zero(2)",
+])
+def test_not_equal_is_not_decided_when_a_side_does_not_exist(claim):
+    # "X is not Y" about an X that does not exist proves nothing: it cannot make the keyed option
+    # right, and it cannot make another option wrong. Say it with: not defined(X).
+    assert decide(claim) is None
+    keyed = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [[claim], ["1 = 2"]]}
+    other = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [["1 = 1"], [claim]]}
+    assert run_check(keyed)["ok"] is False and run_check(other)["ok"] is False
+
+
+@pytest.mark.parametrize("claim", ["inv([[1, 2], [2, 4]]) = [[1]]", "inv([[0]]) = inv([[0]])", "[[1/0]] = [[1/0]]"])
+def test_equal_is_false_when_a_side_does_not_exist(claim):
+    assert decide(claim) is False
+
+
+@pytest.mark.parametrize("entry", [
+    "1/k", "k/k", "1/(k-1)", "k^-1", "k^(-1/2)", "2/(3*k)", "1/(k^2-1)", "log(k)", "tan(k)", "2^(1/k)",
+])
+def test_an_entry_that_may_not_exist_for_some_value_of_a_letter_is_not_proved_defined(entry):
+    # Inside an entry the ordinary reader does the dividing, so the matrix reader never saw the
+    # divisor: defined([[1/k]]) was proved while defined([[1]]/k) was, rightly, left undecided.
+    claim = f"defined([[{entry}, 1], [0, 1]])"
+    assert decide(claim, {}) is None
+    assert decide(f"not {claim}", {}) is None
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [[claim], [f"not {claim}"]]}
+    assert run_check(check)["ok"] is False
+    assert decide(f"defined(det([[{entry}, 1], [0, 1]]))", {}) is None
+    assert decide(f"defined(0 * [[{entry}]])", {}) is None
+
+
+@pytest.mark.parametrize("entry", ["k", "k^2 + 1", "(k+1)/2", "1/(k-k+2)", "sin(k)", "2^3 * k", "sqrt(2)*k"])
+def test_an_entry_that_exists_whatever_the_letters_stand_for_is_still_proved_defined(entry):
+    assert decide(f"defined([[{entry}, 1], [0, 1]])", {}) is True
+
+
+def test_a_named_matrix_may_not_hold_an_entry_that_depends_on_a_letter_being_non_zero():
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "where": {"M": "[[1/k, 0], [0, 1]]"},
+             "options": [["defined(M)"], ["not defined(M)"]]}
+    assert run_check(check)["ok"] is False
+
+
+def test_an_either_or_claim_with_letters_is_not_disproved_one_part_at_a_time():
+    # With t = abs(k) - 5/2 this says abs(t) = t or abs(t) = -t: true for every k. Each part alone
+    # is false for some k (the first at k = 2, the second at k = -3), which disproves neither the
+    # claim nor an option that states it.
+    whole = "[[abs(abs(k)-5/2)]] = [[abs(k)-5/2]] or [[abs(abs(k)-5/2)]] = [[5/2-abs(k)]]"
+    assert decide("[[abs(abs(k)-5/2)]] = [[abs(k)-5/2]]") is False
+    assert decide("[[abs(abs(k)-5/2)]] = [[5/2-abs(k)]]") is False
+    assert decide(whole) is None
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [["1 = 1"], [whole]]}
+    assert run_check(check)["ok"] is False
+    from app.matrix_choice import _names
+    named = _names({"M": "[[k, 0], [0, 1]]"})
+    assert decide("det(M) = 1 or det(M) = 2", named) is None
+    assert decide("parallel([[k], [1]], [[1], [1]]) or parallel([[k], [1]], [[2], [1]])") is None
+
+
+@pytest.mark.parametrize("claim", [
+    "[[k]] = [[k, 1]] or 1 = 2",                       # sizes differ whatever k is
+    "defined([[k, 1]] [[k, 1]]) or 1 = 2",             # sizes do not fit whatever k is
+    "[[k]] = [[k + 1]] or [[k]] = [[k + 2]]",          # each part is false for EVERY k
+])
+def test_an_either_or_claim_with_letters_is_still_disproved_when_every_part_is_false_for_every_value(claim):
+    assert decide(claim) is False
+
+
+def test_an_either_or_claim_with_letters_is_still_proved_by_one_part():
+    assert decide("[[k]] = [[k + 1]] or [[2 k]] = [[k + k]]") is True

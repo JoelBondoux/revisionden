@@ -115,6 +115,319 @@ Tags: #product #rules #limits #defaults
   from the DfE subject content (Open Government Licence) where it covers the point. The content
   validator rejects a quoted OCR citation and the quote checker never fetches from
   `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
+- AQA terms (S8, read 2026-12-08): AQA's AI clause is unchanged (no AQA material in connection
+  with AI training, nor in or on a third-party work any part of which is AI-generated); it is on
+  the copyright page and in the "Policy on the use of AQA material" (version 4.0, February 2024).
+  AQA material may be reproduced only with written permission and never on third-party websites;
+  linking is allowed. The website terms (last updated 16 September 2026, clauses 3.1 and 3.2)
+  allow downloading only for personal non-commercial or school use. No text and data mining
+  wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
+  yet. `docs/research/aqa-terms-2026-12.md`.
+- A-Level Physics sourcing (S9, 2026-12-09; groundwork, nothing shipped): the primary quoted
+  source is the DfE "GCE AS and A level subject content for biology, chemistry, physics and
+  psychology" (April 2014; physics is Appendix 3, practical skills Appendix 5, maths skills
+  Appendix 6c). The file names the Open Government Licence v2.0 and its GOV.UK page v3.0. It
+  covers about 60 per cent of a specification, names no optional topics, has no equation list
+  and no constants list; AS content is normal type and A-Level-only content bold. BIPM (SI
+  Brochure and "SI defining constants" page, Creative Commons Attribution 4.0) is cited for
+  units, prefixes and the seven defining constants. No AQA, Pearson or OCR document is read.
+  Open questions (licence version, board options, constants BIPM does not state) and the
+  wording: `docs/research/alevel-physics-sources-terms-2026-12.md`.
+- A-Level Physics topic map (S9, 2026-12-09, draft): `content/subjects/alevel-physics.json` (AQA
+  7408, a label; no tiers) and `content/topic-trees/alevel-physics-aqa.json`: 11 topics, 135
+  leaves, one per DfE bullet (68 physics content from Appendix 3, 32 practical skills from
+  Appendix 5a, 5b and 5c, 35 maths skills from Appendix 6c). This is the DfE common core only;
+  the board's additions, optional topics and required practicals are not in it (open question).
+  `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
+  A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
+  in `docs/design/alevel-physics-topic-map.md`. The tree sets `a_level_only: true` on the 55 and
+  `level_flags` `status: provisional` (lead, 2026-12-09; schema fields from S5, #754), so nothing
+  in it can be verified until a person checks the flags; the 2 part-flagged leaves are unflagged
+  until they have learning points.
+  Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
+- A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
+  `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
+  once, 1 to 79. Part A (1 to 16): relationships the DfE A-level document writes out, quote
+  route. Part B (17 to 33): signed-off GCSE equations an A-Level bullet needs; the DfE GCSE
+  equation list is the stating citation and the A-level document's "build on" paragraph the
+  scope citation (lead, 2026-12-09). Part C (34 to 39): constants from the BIPM SI Brochure
+  (c, h, e, k, standard gravity, 273.15 K): the exact value is kept and questions state a
+  three-figure value in their text; the owner approves both. Part D (40 to 79): equations the
+  DfE names by topic only, written by the build session, definition route, the owner approves
+  each. Part E (F1 to F57): A-Level-only flags for a person's check. Five equations not clearly
+  named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
+  masses and the molar gas constant have no permitted source: questions state the value in
+  their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+  Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
+  71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
+- A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
+  `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
+  y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
+  acceleration; three factors (mcΔθ); squares (circular motion, simple harmonic motion);
+  standard form with constants (pV = NkT, E = mc²); exponentials and cosine. From the standard
+  form batch on, a rounding and marking-tolerance rule is needed first. Nothing starts before
+  the equation list is signed off and standard results exist.
+- GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
+  content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
+  (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
+  shown only by underlining, which text extraction loses, so Higher-only flags need a person's
+  check. Combined or separate sciences: the owner said "Offer combined and separate"
+  (2026-12-08, recorded by the lead), so RevisionDen offers GCSE Combined Science and the three
+  separate sciences. Foundations built in F39 (see the Combined Science entry below); the proposal is `docs/design/combined-science.md` (the Combined
+  view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
+  no copied items). Combined Science grading and
+  separate sciences. The content subject exists (S8, 2026-12-09):
+  separate sciences. The app's foundations were built in F39 (see the Combined Science entry
+  below). The content subject exists (S8, 2026-12-09):
+  `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
+  draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
+  view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
+  one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
+  copied items (`docs/design/combined-science.md`,
+  `docs/design/combined-science-schema.md`). Combined Science grading and
+  tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
+  paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
+  9-9 (4-3 allowed as a near miss). Quotes and citations in `docs/design/combined-science.md`.
+  The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
+  by hand on 2026-12-08; no AQA document was read.
+  `docs/sourcing/gcse-sciences-aqa.md`.
+- Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
+  2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
+  - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
+    and `combined_only` marks, inherited from the topics above and, for separate only, from the
+    item's learning point.
+  - A Combined pupil uses the drawn-on subjects' topics, never a separate-only item. A
+    separate-science pupil never gets a combined-only item. A pupil holding both gets what
+    either shows (`courseRoutes`, `itemShownInCourse` in core; `courseAllowedItem` in the API).
+  - Owner (2026-12-09): a Combined pupil's progress shows three rows (Biology, Chemistry,
+    Physics), with the paired Combined Science grade shown once alongside them.
+  - Lead: one tier, from the Combined enrolment, for all three sciences. Only new study adds of
+    Combined with a separate science are refused; an existing pair keeps working and the parent
+    is asked to pick one. The rule is for study subjects only; interest subjects are unaffected.
+  - F40: every reader (map, lessons, starting test, recall, Today's plan, deck, stats) uses
+    `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
+    an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. `GET /v1/subjects`
+    (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
+    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once.
+  - Target grades for a content subject with `award: "double"` (synced to `subject_views.award`)
+    use the double-award scale on any board: 9-9 to 1-1 (17 grades) and U; foundation 5-5 to
+    1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
+    qualification-level conditions, double award section, and Combined Science subject-level
+    conditions, read on gov.uk 2026-12-09). Web screens to follow.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
+  child is not taking. The notice names the course as the clashing subject GET /v1/subjects says
+  draws on others (W38), so a one-to-one pair reads the same whichever order the server lists it. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
+  (paired grade)" row shows the pair's grade, with its target from the paired scale. The
+  map's Subject selection labels a science reached through Combined Science.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see "Combined Science in the app" above).
+- A-Level-only flags (S5, lead 2026-12-09, for S9's A-Level Physics tree): a topic leaf or a
+  learning point may set `a_level_only: true` (assessed only in the full A-Level, not at AS), only in
+  a tree whose subject is A-Level; every learning point of an A-Level-only leaf is A-Level only too
+  (as with `higher_only`). A tree with any such flag carries `level_flags` (`status`: `provisional`
+  or `checked`, and `source`: where and how the flags were read); while provisional, no item in the
+  tree can be verified. Items carry no flag (they inherit their leaf's). Checked by
+  `scripts/content/validate.mjs`; the app does not read it yet (no AS enrolment exists).
+- GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
+  stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
+  leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
+  numbering of the DfE order (`DfE-P3.2.2`), and `board_spec_ref` (AQA's section numbers) stays
+  empty until a person supplies it. `separate_only` (leaf or learning point) marks content not
+  in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
+  are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
+  `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
+  in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
+  `content/fact-tables/gcse-biology.json`: 171 rows (12 on the dfe route, 41 official,
+  118 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
+  14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
+  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
+  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
+  The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
+  1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
+  in the owner's own wording; each approval is tied to the row's present wording, which was
+  compared word for word with what the owner read). 139 rows are verified; 32 stay draft: the 28
+  held NHS rows and the four USGS rows. Each
+  row keeps its number from the draft list as `draft_row`. The model-check spend record
+  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
+  row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
+  `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
+  citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`
+  needs any citation that states it; `curriculum` needs the DfE line it falls under (role
+  `scope`, with quote and file hash) and is refused if a stating citation is attached; a
+  `partial` quote never counts as stating. A verified row needs a passing quote-check and
+  human-approval; on the curriculum route also passing model checks from two different
+  providers, neither the drafting provider. Approvals and model checks store the SHA-256 of the
+  statement they were run on (model checks also of the DfE quote), so a reworded or re-cited row
+  cannot be verified on stale checks. The quote check for fact tables is `pnpm
+content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`, S8,
+  2026-12-09; free, no model): every quote on a row, whatever its role, must be found word for
+  word (a PDF quote on its stated page; a web page is cited whole). Its record stores a hash of
+  the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
+  current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
+  (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
+  rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
+  version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
+  most.
+- Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
+<file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
+  rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
+  provider that drafted the rows) whether each statement is correct at GCSE level and falls under
+  its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
+  check per provider on the row; anything other than "correct" and "in scope" from either sends
+  the row back to the owner. Spend is counted from the tokens each provider reports, against
+  prices given in a file. The US$5 cap (the owner's cap for biology; `--budget` can only lower
+  it) is a hard stop: every call carries an output limit (6,000 tokens, answer plus hidden
+  reasoning); a row starts only if the worst case of both its calls (the whole output limit, and
+  one input token per byte sent plus a margin) fits in what is left; each call is written to the
+  ledger as a charge before it is sent ("held" at its worst case) and again when it returns
+  ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
+  without usage figures); a provider that reports more output than the limit stops the run.
+  No paid run has been made.
+- Spending cap on the adversarial review (S4, lead ruling 2026-12-09): `pnpm content:model-check`
+  with `--review` refuses to run without `--budget <usd>`, `--max-output-tokens <n>`, `--prices
+<file>` and `--ledger <file>` (`scripts/verify/spend-cap.mjs`, reusing the fact-row pieces).
+  Every call in such a run carries the output limit and is held at its worst case before it is
+  sent; an item starts only if the worst case of all its review calls fits in what is left of the
+  budget (including spend already in the ledger); charges go to the ledger as held, settled or
+  unresolved; an unresolved charge, a refused call or a failed ledger write ends the run (writes are one at a time, to a temporary file then renamed; the budget counts the charges in memory), and a budget stop lists the
+  items not started. All input is priced at the full rate (cached input over-counted). Blind-answer
+  or fact-check runs without `--review` are not capped yet.
+- Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
+  Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
+  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
+  only, CC BY 4.0), and four more US federal sites, text only with credit: nhlbi.nih.gov,
+  training.seer.cancer.gov (under the National Cancer Institute's reuse policy), usgs.gov and
+  niddk.nih.gov. Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
+  official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
+  translations must agree and a doubtful row stays draft. Details and terms read:
+  `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and
+  2", then "Yes to both. But use 'curriculum-cited, human-approved'"): approved. Such a row cites
+  the DfE subject content for scope, with the owner's recorded approval and two model checks
+  (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
+  human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
+  biology fact-table rows only; model-check spend capped at US$5 for biology. In force:
+  `docs/VERIFICATION.md` sections 2 and 3 and `decisions/0015-curriculum-cited-fact-rows.md`. Rule:
+  `docs/design/biology-curriculum-cited-rows.md`.
+- GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
+  `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
+  Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
+  all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
+  Science subject is not built.
+- GCSE Chemistry tree (S8, 2026-12-08): `content/topic-trees/gcse-chemistry-aqa.json`, subject
+  `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
+  Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
+  Draft; tier flags provisional.
+- Units checker (`scripts/verify/exact/units.mjs`, S8 2026-12-08): it also knows the quantities
+  `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
+  energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
+  refused.
+- Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
+  chemistry formulas, so each is a definition-route standard result for the owner's individual
+  approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
+  and unit definitions (percentage yield, atom economy, concentration in g/dm³ and mol/dm³, gas
+  volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
+  constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
+  twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  by page only (free for educational use with acknowledgement; commercial use needs CIAAW
+  contacted first), its table never copied or fetched automatically; nothing from iupac.org is
+  used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used; parked by the owner on 2026-12-10 ("leave
+  PubChem parked for now"), not rejected, and no compound page was opened. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
+- GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
+  `content/items/gcse-chemistry/templated/` from 3 templates
+  (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
+  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition (signed off
+  by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
+  their own checks are complete. Exact values, no rounding; a yield is
+  never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+  Second batch (2026-12-10): 35 more draft items from 7 templates, 50 chemistry items in all:
+  concentration in g/dm³ (DfE-C7.3.5, three ways), moles from mass and a stated relative formula
+  mass (DfE-C7.3.2, two ways) and gas volume at room temperature and pressure with the molar gas
+  volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
+  signed-off results. No substance is named and no formula is shown: a compound's name, formula
+  or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
+  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
+  `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
+  row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
+  `human-approval` check on each); nothing uses them yet. Ethanol is written C2H5OH;
+  marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
+  fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
+- GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
+  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
+  Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
+  provisional. The DfE combined document has one biology maths bullet (percentiles, under
+  Ecosystems) with no twin under Ecosystems in the single-science document. Since 2026-12-09 it
+  is leaf `gcse-biology-6-6-7`, marked `combined_only` and quoted from the combined document
+  (page 15), which the tree names as `combined_specification`; the separate Biology view does
+  not show it.
+  Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+- GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
+  28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
+  list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
+  Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
+  pressure due to a column of liquid); five are not in the combined-science appendix (moment,
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
+  asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
+  gravitational potential energy, liquid column pressure); each was re-checked against its
+  unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
+  by the lead as a `human-approval` check on each); all 28 are verified.
+- Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
+  stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
+  2026-12-08; not built yet).
+- GCSE Physics calculation items (S8, 2026-12-08): 255 draft template items in
+  `content/items/gcse-physics/templated/` from 51 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
+  a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
+  flow, potential difference, electrical power, energy transferred, power from work done,
+  acceleration, density, pressure (separate-only), energy from charge flow, spring force, and potential difference and charge flow again with
+  a current to one decimal place), each asked three ways (substitute, and
+  rearrange for either factor). Exact values in SI units: whole numbers, or one decimal place held as exact fractions (no floats, no rounding; answers end within two decimal places, written with a leading digit and no trailing zero; decimal relations are one difficulty step harder). Each
+  item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
+  standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
+  independent recheck, units check and quote check pass on all 255. Template items can now carry
+  `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
+- AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
+  forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
+  by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
+  AQA citation (by publisher or `aqa.org.uk` address) and `aqa.org.uk` is not among the quote
+  checker's hosts. No content cited AQA when the rule was added.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -144,6 +457,28 @@ Tags: #product #rules #limits #defaults
   Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
   Year 9 two years later.
 
+- Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
+  "Interest subjects"; core, API and migration 0038 built; web built in W34):
+  - Each enrolment is `study` (the default) or `interest`.
+  - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
+    never study ones; today only parents add subjects. Parents are told of a pupil's change
+    (activity log and the "new since last visit" notice). Study to interest clears both targets,
+    after the parent confirms.
+  - Boards and tiers still apply. A tiered GCSE on Not sure is treated as Foundation (F30).
+  - An interest subject never counts in any grading. It has no target grades and no predicted
+    grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
+    separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
+    minutes, accuracy, study time, answered) count the subjects taken for study now (a subject no longer taken counts nowhere), and interest practice is
+    shown under For fun. Healthy habits (wellbeing) count all practice.
+  - It earns XP, streaks, rewards and unlocks as normal.
+  - It may be any subject on the onboarding list, whatever the school year.
+  - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+  - Web (W34): the pupil adds one from the "Add a subject for fun" card in Settings > My
+    subjects (any subject at either level) and removes it there; the tag reads "Interest" (My
+    subjects, the parent Subjects page, the map's Subject selection). The parent's Add a subject
+    form has a Study or Interest choice (Study by default), and each subject a Study or interest
+    control. The stats group is titled "For fun".
+
 ## Learning rules
 
 - Feedback levels 1–4 (every question, every 5, end of topic, full paper), per topic.
@@ -154,6 +489,11 @@ Tags: #product #rules #limits #defaults
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
+  of each kind before a repeat and never two back to back while another kind is left; repeats
+  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
@@ -233,7 +573,9 @@ Tags: #product #rules #limits #defaults
 - Worked maths answers are checked by the maths engine (`MATHS_ENGINE_URL`); long answers are not
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
-  change, and the lesson says it was skipped.
+  change, and the lesson says it was skipped. The same happens when the engine is set up but
+  too slow (F43: 8-second cap on every call, `MATHS_ENGINE_TIMEOUT_MS`), unreachable, or replies
+  with an error or an unreadable reply.
 - A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
@@ -346,7 +688,8 @@ Tags: #product #rules #limits #defaults
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
-  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher,
+  and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
   then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
@@ -490,6 +833,8 @@ Tags: #product #rules #limits #defaults
 - Content is JSON in `content/`, checked by `pnpm content:validate` (schemas in
   `content/schemas/`). Every item has `source_ref` and `checked_by`; every topic-tree leaf has a
   specification reference; trees are at most 3 levels deep. Detail: `docs/CONTENT_PLAN.md`.
+- CI's content-validation job also runs `pnpm content:exact-check` on the whole bank (units,
+  chemical equations, equation sheets), so an item whose exact check fails cannot reach `dev` (G16).
 - No content string may hold a control character (U+0000 to U+001F except tab and newline):
   `pnpm content:validate` refuses them with the field path, because Postgres refuses `\u0000` in
   jsonb (22P05) and the content sync fails. Check records written by the pipeline
@@ -591,6 +936,30 @@ Tags: #product #rules #limits #defaults
   parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
   line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
   until the app shows `code` as a code block (W29).
+- A-Level Computer Science items, strand 5a (S5, 2026-12-09): 35 draft template items on
+  scheduling algorithms (1.2.1 (d)), from `app/templates/alevel_cs_scheduling.py` with the CS
+  engine's scheduler `app/cs/scheduling.py`: first come first served, shortest job first (order,
+  and finish time with staggered arrivals), shortest remaining time and round robin, all with
+  whole-number answers. Every question states no switching time and its algorithm's conventions
+  (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
+  the back of the queue, a finished process gives up the processor at once); no tie ever decides a
+  schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
+  software". All 35 list `facts` and need individual human approval.
+- A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
+  (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
+  `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
+  only reading, or deleting from the one named table). The query is in `code` as `sql` and the
+  table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
+  people; list answers are in the order the rows are listed. They cite OCR by location and quote
+  the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
+  query captioned "SQL query" (F41, W37).
+- A-Level Computer Science items, strand 6a (S5, 2026-12-10): 35 draft template items on
+  compression (1.3.1 (b)), from `app/templates/alevel_cs_compression.py` with the CS engine's
+  `app/cs/compression.py`: run length encoding (encode, decode, bytes saved) and dictionary coding
+  (encode, decode). Every question states its convention (a run is its length then its character,
+  so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
+  location only: no DfE subject content line or annex topic covers compression. All 35 list
+  `facts` and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -656,8 +1025,10 @@ Tags: #product #rules #limits #defaults
   against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
   a constant, with a constant of integration required; definite as a value), `compose`,
   `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
-  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
-  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
+  `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
+  point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
+  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -669,13 +1040,38 @@ Tags: #product #rules #limits #defaults
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Details: `docs/VERIFICATION.md`.
+  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  "these are all the roots" (`derivative_roots`) only where that is proved (polynomials, a
+  polynomial in one wave, and what identities reduce to those); otherwise it returns the outcome
+  `completeness_not_proved`, never a pass. Such items are not supported yet: they fail content
+  validation, and no approval route exists (if one is ever needed it will be a named check in
+  the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
+  `docs/VERIFICATION.md`.
+- A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
+  a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
+  `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
+  square on), `circle_tangent`, `intersection` (where two curves meet) and `cartesian` (the
+  engine eliminates the parameter). An answer is an equation in any form and passes only when it
+  is the same line or curve; a zero multiple or an extra factor fails. A parametrisation that
+  traces only part of its curve (x = t², y = t⁴ is y = x² for x ≥ 0 only) must state the part,
+  and the engine checks it; where it cannot decide (half a circle, a circle traced twice) the
+  check is an error, never a pass. Three limits (review, 2026-12-09): a bare parameter beside
+  trigonometry (x = t, y = sin t) is an error; an equation with a letter in a denominator, root
+  or function as written (y = x²/x) is an error for `intersection`, `line` and `circle`; and a
+  `cartesian` answer that as written is defined for only part of the curve (y = sqrt(x)^4 for
+  y = x²) fails. Every constant part of anything it reads is real as written (review,
+  2026-12-10): (x - sqrt(-1))² + y² = 1 is an error, not a circle of radius 1. In a
+  `cartesian` check an angle must be kt for a whole number k (plus at most a rational multiple
+  of pi), and trigonometry that would expand to a degree above 50 (cos(26t), cos(4t)^50) is
+  refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
+  when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
+  error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
   an independent recheck of the question text) and the build fails on any disagreement. Built
   with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
-  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  hand; pytest checks they match a fresh generation; a clean `pnpm content:templates` leaves no diff, because the build writes compact JSON that prettier lays out as the content tools do, and test:scripts checks every template file is in that layout and pytest that the GCSE maths preview is current, from 2026-12-10). A rebuild keeps unchanged items' review
   records. They are ordinary `draft` items in the same pipeline and review queue. Template
   citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
   A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.
@@ -685,6 +1081,53 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
+  30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
+  run the engine locally (`createPythonChecker`).
+- Not a number anywhere (S6, 2026-12-09): the engine's one reader looks at every written part
+  of an expression, so one that divides by zero inside ((1/0)^-1, x/(1/0), 1/log(0), which
+  SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
+  not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
+- Powers of powers (S6, 2026-12-10): the reader's limit of 50 on an exponent applies to the
+  product of the exponents of a power of a power: (x^10)^10 is refused as x^100 is, and
+  ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish being read). An exponent
+  counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
+  worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
+  One pass over the written tree, in `services/maths/app/equivalence.py`
+  (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
+  is built while reading, as a whole number or as the top or bottom of a fraction (a power, product, sum and e^(...) are sized from their parts before
+  they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
+  and exp(10^9) are refused as "too large to read". And a number written as functions inside
+  functions is refused past two deep (`MAX_NESTED = 2`: sin(arccos(3/5)) is read, sin(cos(tan(1)))
+  is not), before the outer one is worked out: each layer roughly trebles SymPy's work, and
+  eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
+  (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
+  growth, it is not a bound on time: the engine's budget is.
+- The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
+  worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
+  Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
+  the API treats as not marked (never right, never wrong). Content checks
+  (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
+  `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  override the numbers. One worker per service instance (one CPU, 512 MB).
+- `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
+  kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
+  optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
+  circle), right in any form. With `equation`, **only the final line is marked** and the lines
+  before it are not judged: `first_wrong_line` is always null and `final_answer_correct` says
+  whether the last line is the same relation (a non-zero constant multiple, with the same
+  restrictions as written: y = 1/x is not xy = 1). An unreadable line is still reported. Two
+  options say how the item reads what is typed, both false by default: `euler` (e is Euler's
+  number; applies to all three kinds) and `real` (letters are real numbers; not used by
+  `equation`). The same rule is the engine's `equation` check kind for content. An equation of
+  more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
+  before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
+  equation".
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
@@ -732,7 +1175,9 @@ Tags: #product #rules #limits #defaults
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
-  reciprocal written out and are undefined where it is. `services/maths/README.md`.
+  reciprocal written out and are undefined where it is. `sech(x)`, `cosech(x)` and `coth(x)` are
+  read the same way (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`), from the same table (S7,
+  2026-12-01, for Further Maths strand H). `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -814,12 +1259,14 @@ Tags: #product #rules #limits #defaults
 - Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
   program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
   of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
-  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
-  `code_language`, required with code). The app shows it under the prompt as a numbered
-  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
-  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  the content schema is S5's), with `codeLanguage` `pseudocode`, `lmc` or `sql` (content
+  `code_language`, required with code; `sql` added in F41 for S5's SQL questions, #729; content
+  sync drops any other language). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)",
+  "Little Man Computer program" or "SQL query" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
   tokens); read aloud says the caption and line count, then reads it line by line in words (no
-  indentation for Little Man Computer, whose label column is padding).
+  indentation for Little Man Computer, whose label column is padding, or for SQL, whose clause
+  layout is only formatting; in SQL `*` is read "star" and `%` "wildcard", W37).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -936,6 +1383,13 @@ Tags: #product #rules #limits #defaults
   `dev`, `staging` and `main`; `e2e.yml` runs the full Playwright + axe suite (phone, tablet,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
+- Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
+  test job 30 (usually 13-17), the maths engine (Python) tests 20 (usually 5-7, #800), the
+  Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
+  5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
+  `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
+  any job id (capitals, underscores) and trailing comments, and fails if a workflow has no jobs
+  block it can read (G22).
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
@@ -966,6 +1420,11 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Recording checks (S4, lead ruling 2026-12-10): `content:quote-check` and `content:exact-check`
+  `--write` over the whole folder needs `--all` (otherwise it writes nothing and prints how many
+  files it would rewrite); `--only <id>` writes one entry. A rerun replaces a check in place and
+  gives it a fresh `at` (kept on purpose: the failed-batch recheck, `recheckedSince`, reads it),
+  so a second run changes nothing else. `docs/VERIFICATION.md` section 9.
 - Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
   source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
   by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
@@ -975,9 +1434,32 @@ Tags: #product #rules #limits #defaults
   and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
   engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
-  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
+  table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
+  `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
+  flashcards route use (F41), and read aloud (W37).
+- Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
+  to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
+  characters). Items in one family read alike although they sit on different learning points, so
+  the app should spread them as if they were one learning point (reader: F44). Templates set it
+  and their items carry it; a change to it keeps the item's review record (`SERVING_KEYS` in
+  `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
+  templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
+  `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
+  `alevel_cs.LOOK_ALIKE`; a test fails
+  if two templates on different learning points open with the same six words without sharing one.
+- A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
+  question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
+  (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
+  `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
+  subtraction joins `cs-floating-point` (same set-up and answer, so it feels the same: lead
+  2026-12-10); `global-final-value` has its own, `cs-scope-final-value`. Existing stems are not reworded. Reversed forms, each its own family
+  (owner 2026-12-10: no identically feeling question twice): `hexadecimal-missing-addend`,
+  `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
+  facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
+  and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1026,7 +1508,11 @@ Tags: #product #rules #limits #defaults
   verified relied-on result after the item's own declared facts ("N. <statement> (standard result
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
-  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
+  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition; the owner signed off all five on 2026-12-01 (`human-approval`, tool `human:owner`), so all five are verified; quote-check runs on result quotes. More are added by strand.
+  Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
+  review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
+  definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -1039,7 +1525,20 @@ Tags: #product #rules #limits #defaults
   definition, a passing engine record, or a quoted, not location-only, source by number) is not
   counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
   substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
-  definition or convention; standard rules are declared as facts on the item. A review
+  definition or convention; standard rules are declared as facts on the item. Lead ruling
+  2026-12-08 (#625): an `unsupported_claim` also gives `content` (`fact`, `computation` or
+  `strategy`) and `fact`; a bare computation (content `computation`, empty rule) is never counted,
+  a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
+  a resolving backing (normally a relied-on standard result); a missing or unknown content counts
+  as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
+  possible in the hint or explanation. A backing resolves only when the reviewer's
+  `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
+  strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
+  limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
+  (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted; a
+  wrong option is not a claim the item makes, so a sourcing flag on one is not counted in that mode
+  (lead, 2026-12-09, #745), though a wrong option that is right or false still counts. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
@@ -1047,7 +1546,11 @@ Tags: #product #rules #limits #defaults
   two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
   `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
   `--single-run` is exploration only and is never recorded. Single-run passes from before stay
-  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  valid on drafts but are checked again under the two-run rule before an item is verified. The
+  two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
+  about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
+  the next unbacked claim, so more results alone do not shorten the queue. A third pilot under `--claim-scope answer-path` and the US$0.50 cap (2026-12-09) stopped after 28 items (the output limit's worst case no longer fitted): 25 pass, 2 fail, 1 unstable on those 28 (pilot 2: 9, 11, 8), $0.334 on the ledger; one failure is a reviewer false alarm (rhombus symmetry), the others are question-part sourcing gaps. The lead ran 10 of the remaining 12 (pilot 3b, $0.20 cap, 1,000-token limit, stopped by the cap): 8 pass, 1 fail, 1 unstable. All 38 run: 33 pass, 3 fail, 2 unstable (pilot 2 on the same 38: 14, 15, 9), $0.458 in total. A wrong option (distractor) flagged as an unsupported claim is a false alarm. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
@@ -1431,6 +1934,16 @@ Tags: #product #rules #limits #defaults
 - Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
   a link to another website, such as an exam board's, that website's own cookies and privacy rules
   apply. Not a material change: no new data, purpose or processor, so no re-prompt.
+- All rights reserved (L18, owner request 2026-12-08): root `LICENSE` ("© 2026 JoelBondoux.net.
+  All rights reserved."; viewing only, no copying, AI training or text and data mining without
+  written permission; gov.uk quotations stay under the Open Government Licence, open-source
+  packages keep their licences, exam board specifications not reproduced; contact
+  help@revisionden.com), terms of use 1.1 section 8, and `"license": "UNLICENSED"` in every
+  `package.json`. Any terms version change shows parents the "We've updated" notice, so families
+  see this line; it is not a material change (no new data, purpose or processor). The rights
+  holder is the trading name JoelBondoux.net and nothing more: the owner confirmed it in the lead
+  session on 2026-12-08 ("You can say RevisionDen is made and owned by JoelBondoux.net"). Draft for solicitor
+  review.
 
 ## Bug Hunter and secret achievements (planned)
 

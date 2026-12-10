@@ -390,3 +390,76 @@ def test_an_equation_is_right_only_as_a_number_times_the_expected_one(answer):
         assert check_working([answer], {"mode": "roots", "expression": equation}).final_answer_correct is False
     except ValueError:
         assert "/0" in answer      # a line that is not a number is an error, never a pass
+
+
+@pytest.mark.parametrize("text", [
+    # x^2 - x has the roots 0 and 1: dividing by a root is not defined, however it cancels.
+    "roots(x^2 - x, x, (1/alpha)(alpha))",
+    "roots(x^2 - x, x, alpha/alpha + beta/beta)",
+    "roots(x^2 - x, x, alpha^-1 beta^-1 alpha beta)",
+    "roots(x^2 - x, x, (alpha beta)/(alpha beta))",
+    "roots(x^2 - x, x, (alpha + beta)/(alpha beta) - (alpha + beta)/(alpha beta))",
+    "roots(x^2 - x, x, 0/(alpha beta))",
+    "roots(x^3 - x, x, alpha beta gamma/(alpha beta gamma))",
+    # x^2 - 3x + 2 has alpha + beta = 3.
+    "roots(x^2 - 3x + 2, x, (alpha + beta - 3)/(alpha + beta - 3))",
+    "roots(x^2 - 3x + 2, x, 1/(alpha + beta - 3) - 1/(alpha + beta - 3))",
+    "roots(x^2 - 3x + 2, x, (alpha - 1)(beta - 1)/((alpha - 1)(beta - 1)))",
+    "2 + roots(x^2 - x, x, (1/alpha)(alpha))",
+])
+def test_an_expression_that_divides_by_zero_at_the_roots_has_no_value_even_when_it_cancels(text):
+    # Whether the expression is defined is decided from it AS WRITTEN: every written denominator
+    # must be non-zero for the roots, whichever root each name stands for.
+    with pytest.raises(ValueError, match="not defined for these roots"):
+        parse_roots(text)
+
+
+@pytest.mark.parametrize("text,value", [
+    ("roots(x^2 - 3x + 2, x, (1/alpha)(alpha))", "1"),
+    ("roots(x^2 - 3x + 2, x, 1/alpha + 1/beta)", "3/2"),
+    ("roots(x^2 - 3x + 2, x, alpha/beta + beta/alpha)", "5/2"),
+    ("roots(x^2 - 3x + 2, x, (alpha + beta)/(alpha beta))", "3/2"),
+    ("roots(x^2 - 3x + 2, x, 1/(alpha + beta))", "1/3"),
+    ("roots(x^3 - 6x^2 + 11x - 6, x, 1/alpha + 1/beta + 1/gamma)", "11/6"),
+    ("roots(a x^2 + b x + c, x, 1/alpha + 1/beta)", "-b/c"),
+    ("roots(x^2 - 3x + 2, x, (alpha + beta)/2)", "3/2"),
+])
+def test_a_quotient_that_is_defined_at_the_roots_is_still_worked_out(text, value):
+    assert roots_equal(text, value)
+
+
+@pytest.mark.parametrize("text", [
+    "roots((x+a+b+c+d+f+g+h)^50, x, alpha+beta)",                 # the polynomial itself
+    "roots((a+b+c+d+f+g+h+k)^30 x^2 + x + 1, x, alpha+beta)",     # a coefficient
+    "roots(x^2+x+1, x, (alpha+beta+a+b+c+d+f+g)^16)",             # letters beside the roots
+    "roots(x^2+x+1, x, 1/((alpha+a+b+c+d+f+g+h)^12 + (beta+a+b+c+d+f+g+h)^12))",
+    "transformed((x+a+b+c+d+f+g+h)^50, x, 2x+1, w)",
+    "transformed(x^2+x+1, x, (x+a+b+c+d+f+g+h)^40, w)",
+])
+def test_what_would_take_too_long_to_multiply_out_is_refused_before_any_work(text):
+    # Each fits in the length allowed and would multiply out to millions of terms. The size is
+    # bounded from the expression as it stands, before anything is multiplied out.
+    import time
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="too large"):
+        parse_roots(text)
+    assert time.monotonic() - started < 2
+
+
+@pytest.mark.parametrize("text, value", [
+    ("roots(x^2-3x+2, x, (alpha^3-beta^3)/(alpha-beta))", 7),          # alpha^2 + alpha beta + beta^2
+    ("roots(x^2-3x+2, x, (alpha^2-beta^2)/(alpha-beta))", 3),
+    ("roots(x^2-3x+2, x, (alpha-beta)/(alpha^3-beta^3))", Rational(1, 7)),
+    ("roots(x^2-3x+2, x, (alpha-beta)^3/(alpha-beta))", 1),
+])
+def test_a_quotient_whose_top_and_bottom_change_sign_together_is_a_function_of_the_roots(text, value):
+    assert parse_roots(text) == value
+
+
+@pytest.mark.parametrize("text", [
+    "roots(x^2-2x+1, x, (alpha^3-beta^3)/(alpha-beta))",   # equal roots: 0/0 as written
+    "roots(x^2-3x+2, x, (alpha^3-beta^3)/(alpha+beta))",   # changes sign when the roots are renamed
+])
+def test_such_a_quotient_still_needs_its_written_bottom_not_to_be_zero_and_the_whole_not_to_change(text):
+    with pytest.raises(ValueError):
+        parse_roots(text)

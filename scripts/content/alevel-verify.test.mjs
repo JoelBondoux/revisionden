@@ -219,7 +219,7 @@ test('model solution steps are refused where line-by-line checking does not appl
     id: 'w-1#steps',
     kind: 'working',
     lines: ['3x^2 - 12 = 0', 'x^2 = 4', 'x = 2 or x = -2'],
-    expected: { solutions: ['2', '-2'] },
+    expected: { solutions: ['2', '-2'], euler: true, real: true },
   });
 });
 
@@ -331,6 +331,37 @@ test('tangent, implicit and parametric items send the curve as the question give
   assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
 });
 
+test('a differential equation item sends the equation and the point', () => {
+  const particular = worked(
+    { method: 'differential_equation', rhs: '2y', through: ['0', '3'] },
+    { expression: '3e^(2x)', subject: 'y' },
+  );
+  assert.ok(schemaOk(particular), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(particular), [
+    {
+      id: 'w-1',
+      kind: 'differential_equation',
+      rhs: '2y',
+      through: ['0', '3'],
+      answer: '3e^(2x)',
+      subject: 'y',
+    },
+  ]);
+  const general = worked(
+    { method: 'differential_equation', rhs: '-2(T - 20)', variable: 't', dependent: 'T' },
+    { expression: '20 + A e^(-2t)', subject: 'T' },
+  );
+  assert.ok(schemaOk(general), JSON.stringify(validators.item.errors));
+  assert.equal(schemaOk(worked({ method: 'differential_equation' }, { expression: 'x' })), false);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'differential_equation', rhs: '2y', through: ['0'] }, { expression: 'x' }),
+    ),
+    false,
+  );
+  assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
+});
+
 test('derivative roots can declare the interval the roots must lie in', () => {
   const item = worked(
     { method: 'derivative_roots', function: 'sin(x)', interval: ['0', '2pi'] },
@@ -371,6 +402,268 @@ test('an inverse can declare the domain the function is one to one on', () => {
     ),
     false,
   );
+});
+
+// Coordinate geometry (services/maths/app/coordinate.py): the engine builds the line, circle,
+// tangent or Cartesian curve from the question.
+test('a line item sends how the line is given, never the line itself', () => {
+  const item = worked(
+    { method: 'line', through: ['2', '5'], perpendicular_to: 'y = 2x - 7', layout: 'explicit' },
+    { expression: 'y = -x/2 + 6' },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'line',
+      through: ['2', '5'],
+      perpendicular_to: 'y = 2x - 7',
+      layout: 'explicit',
+      answer: 'y = -x/2 + 6',
+    },
+  ]);
+  for (const verify of [
+    { method: 'line', through: ['1', '3'], gradient: '2' },
+    { method: 'line', through: ['1', '3'], second_point: ['2', '5'] },
+    { method: 'line', through: ['1', '3'], parallel_to: '3x + 4y = 12', layout: 'integer' },
+    {
+      method: 'line',
+      bisects: [
+        ['1', '2'],
+        ['5', '4'],
+      ],
+    },
+  ]) {
+    assert.ok(schemaOk(worked(verify, { expression: 'y = 2x + 1' })), JSON.stringify(verify));
+  }
+  const gradient = numeric(
+    { method: 'line', equation: '3x + 4y = 12', find: 'gradient' },
+    { value: '-3/4', form: 'fraction' },
+  );
+  assert.ok(schemaOk(gradient), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(gradient), [
+    {
+      id: 'n-1',
+      kind: 'line',
+      equation: '3x + 4y = 12',
+      find: 'gradient',
+      answer: '-3/4',
+      form: 'fraction',
+    },
+  ]);
+  // A worked line gives an equation and a numeric line names the number it wants.
+  const wrong = [
+    worked({ method: 'line', equation: 'y = x', find: 'gradient' }, { expression: '1' }),
+    numeric({ method: 'line', equation: 'y = x' }, { value: '1' }),
+    numeric({ method: 'line', equation: 'y = x', find: 'slope' }, { value: '1' }),
+    worked({ method: 'line', through: ['1'], gradient: '2' }, { expression: 'y = 2x' }),
+    worked({ method: 'line', through: ['1', '3'], slope: '2' }, { expression: 'y = 2x' }),
+    worked(
+      { method: 'line', through: ['1', '3'], gradient: '2', layout: 'neat' },
+      { expression: 'y = 2x' },
+    ),
+  ];
+  for (const item of wrong) assert.equal(schemaOk(item), false, JSON.stringify(item.verify));
+});
+
+test('a circle item sends the centre and radius, or the equation to complete the square on', () => {
+  const equation = worked(
+    {
+      method: 'circle',
+      diameter: [
+        ['0', '0'],
+        ['6', '8'],
+      ],
+    },
+    { expression: '(x - 3)^2 + (y - 4)^2 = 25' },
+  );
+  assert.ok(schemaOk(equation), JSON.stringify(validators.item.errors));
+  assert.equal(check(equation)[0].kind, 'circle');
+  for (const verify of [
+    { method: 'circle', centre: ['2', '-3'], radius: '5' },
+    { method: 'circle', centre: ['1', '1'], through: ['4', '5'] },
+    {
+      method: 'circle',
+      points: [
+        ['0', '0'],
+        ['6', '0'],
+        ['0', '8'],
+      ],
+    },
+  ]) {
+    assert.ok(schemaOk(worked(verify, { expression: 'x^2 + y^2 = 1' })), JSON.stringify(verify));
+  }
+  const radius = numeric(
+    { method: 'circle', equation: 'x^2 + y^2 - 4x + 6y - 12 = 0', find: 'radius' },
+    { value: '5' },
+  );
+  assert.ok(schemaOk(radius), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(radius), [
+    {
+      id: 'n-1',
+      kind: 'circle',
+      equation: 'x^2 + y^2 - 4x + 6y - 12 = 0',
+      find: 'radius',
+      answer: '5',
+    },
+  ]);
+  assert.equal(
+    schemaOk(
+      numeric({ method: 'circle', equation: 'x^2 + y^2 = 1', find: 'area' }, { value: '1' }),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked(
+        {
+          method: 'circle',
+          points: [
+            ['0', '0'],
+            ['6', '0'],
+          ],
+        },
+        { expression: 'x' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('a tangent to a circle sends the circle and the point', () => {
+  const tangent = worked(
+    { method: 'circle_tangent', centre: ['0', '0'], radius: '5', at: ['3', '4'] },
+    { expression: '3x + 4y = 25' },
+  );
+  assert.ok(schemaOk(tangent), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(tangent), [
+    {
+      id: 'w-1',
+      kind: 'circle_tangent',
+      centre: ['0', '0'],
+      radius: '5',
+      at: ['3', '4'],
+      answer: '3x + 4y = 25',
+    },
+  ]);
+  const gradient = numeric(
+    { method: 'circle_tangent', equation: 'x^2 + y^2 = 25', at: ['3', '4'], find: 'gradient' },
+    { value: '-0.75' },
+  );
+  assert.ok(schemaOk(gradient), JSON.stringify(validators.item.errors));
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'circle_tangent', centre: ['0', '0'], radius: '5' },
+        { expression: 'x = 5' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('an intersection item sends both curves and its answer is the list of coordinates', () => {
+  const item = worked(
+    { method: 'intersection', equations: ['y = x + 1', 'x^2 + y^2 = 25'], find: 'x' },
+    { solutions: ['3', '-4'] },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'intersection',
+      equations: ['y = x + 1', 'x^2 + y^2 = 25'],
+      find: 'x',
+      solutions: ['3', '-4'],
+    },
+  ]);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'intersection', equations: ['y = x'], find: 'x' }, { solutions: ['1'] }),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked({ method: 'intersection', equations: ['y = x', 'y = 1'] }, { solutions: ['1'] }),
+    ),
+    false,
+  );
+});
+
+test('a Cartesian equation item sends the parametric equations and any restriction', () => {
+  const item = worked(
+    { method: 'cartesian', x: 't^2', y: 't^4', x_range: [['0', null]] },
+    { expression: 'y = x^2' },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'cartesian',
+      x: 't^2',
+      y: 't^4',
+      x_range: [['0', null]],
+      answer: 'y = x^2',
+    },
+  ]);
+  const ranged = worked(
+    {
+      method: 'cartesian',
+      x: '2p',
+      y: 'p^2',
+      parameter: 'p',
+      parameter_range: ['0', '3'],
+      y_range: [['0', '9']],
+    },
+    { expression: 'x^2 = 4y' },
+  );
+  assert.ok(schemaOk(ranged), JSON.stringify(validators.item.errors));
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'cartesian', x: 't', y: 't', x_range: ['0', null] },
+        { expression: 'y = x' },
+      ),
+    ),
+    false,
+  );
+  assert.equal(schemaOk(worked({ method: 'cartesian', x: 't' }, { expression: 'y = x' })), false);
+});
+
+test('coordinate geometry items take no line-by-line steps', () => {
+  for (const [verify, answer] of [
+    [{ method: 'line', through: ['1', '3'], gradient: '2' }, { expression: 'y = 2x + 1' }],
+    [{ method: 'circle', centre: ['0', '0'], radius: '1' }, { expression: 'x^2 + y^2 = 1' }],
+    [{ method: 'cartesian', x: 't', y: 't^2' }, { expression: 'y = x^2' }],
+    [{ method: 'intersection', equations: ['y = x', 'y = 1'], find: 'x' }, { solutions: ['1'] }],
+  ]) {
+    assert.ok(schemaOk(worked(verify, answer)), JSON.stringify(validators.item.errors));
+    assert.equal(schemaOk(worked(verify, answer, { steps: ['x', 'x'] })), false);
+  }
+});
+
+test('a fact can be proved by a coordinate geometry check', () => {
+  const item = worked(
+    { method: 'line', through: ['1', '3'], gradient: '2' },
+    { expression: 'y = 2x + 1' },
+    {
+      facts: [
+        {
+          statement: 'A line at right angles to a line of gradient 2 has gradient -1/2.',
+          ask: 'What is the gradient of a line at right angles to a line of gradient 2?',
+          engine: {
+            kind: 'line',
+            through: ['0', '0'],
+            perpendicular_to: 'y = 2x',
+            find: 'gradient',
+            answer: '-1/2',
+          },
+        },
+      ],
+    },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
 });
 
 // Codex review of the train with #493: content checking and live marking must agree.
@@ -420,6 +713,20 @@ test('the answer form is sent with every computed method, and the model answer i
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
   // A GCSE item is read the plain way: no options are sent.
   assert.deepEqual(live.live, {});
+  // An answer that is itself an equation is put through live marking as an equation.
+  const line = worked(
+    { method: 'tangent', function: 'x^2', at: '1' },
+    { expression: 'y = 2x - 1' },
+  );
+  assert.deepEqual(liveAnswerChecks([line]), [
+    {
+      id: 'w-1#live',
+      kind: 'working',
+      lines: ['y = 2x - 1'],
+      live: { euler: true, real: true },
+      expected: { equation: 'y = 2x - 1', euler: true },
+    },
+  ]);
 });
 
 test('an indefinite integral can state the domain it is meant on, open at either end', () => {
@@ -464,4 +771,30 @@ test('a worked item in complex mode gets the live check in complex mode, with it
     expression: '3 - 4i',
     mode: 'complex',
   });
+});
+
+test('model-solution steps are read the way the answer was: e as Euler’s number where the item says so', () => {
+  const solve = {
+    ...worked({ method: 'solve', equation: 'x = ln(e)', euler: true }, { solutions: ['1'] }),
+    steps: ['x = ln(e)', 'x = 1'],
+  };
+  assert.ok(schemaOk(solve), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(solve)[1], {
+    id: 'w-1#steps',
+    kind: 'working',
+    lines: ['x = ln(e)', 'x = 1'],
+    expected: { solutions: ['1'], euler: true },
+  });
+  // Stationary points are an A-Level method: its steps are read with e and real letters.
+  const roots = {
+    ...worked({ method: 'derivative_roots', function: 'e^x - x' }, { solutions: ['0'] }),
+    steps: ['e^x - 1 = 0', 'x = 0'],
+  };
+  assert.deepEqual(check(roots)[1].expected, { solutions: ['0'], euler: true, real: true });
+  // Without the option nothing is added.
+  const plain = {
+    ...worked({ method: 'solve', equation: '2x = 4' }, { solutions: ['2'] }),
+    steps: ['2x = 4', 'x = 2'],
+  };
+  assert.deepEqual(check(plain)[1].expected, { solutions: ['2'] });
 });
