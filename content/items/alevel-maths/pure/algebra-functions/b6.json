@@ -1,0 +1,1324 @@
+[
+  {
+    "id": "alevel-maths-b6-0101",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
+    "expected_seconds": 120,
+    "prompt": "Expand and simplify (x + 2)(x - 3)(x + 1).",
+    "answer": { "expression": "x^3 - 7x - 6" },
+    "verify": { "method": "expression", "expression": "(x + 2)(x - 3)(x + 1)", "form": "expanded" },
+    "steps": [
+      "(x + 2)(x - 3)(x + 1)",
+      "(x^2 - x - 6)(x + 1)",
+      "x^3 + x^2 - x^2 - x - 6x - 6",
+      "x^3 - 7x - 6"
+    ],
+    "marks": 2,
+    "hint": "Multiply two of the brackets first and simplify. Then multiply the result by the third bracket, one term at a time.",
+    "explanation": "First (x + 2)(x - 3) = x^2 - x - 6. Multiplying by (x + 1) gives x^3 + x^2 - x^2 - x - 6x - 6, which simplifies to x^3 - 7x - 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:08Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"x^3 - 7x - 6\"; expected \"x^3 - 7x - 6\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:27Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific algebraic equalities such as '(x + 2)(x - 3) = x^2 - x - 6' and 'which simplifies to x^3 - 7x - 6'. The only quoted source is a specification statement about manipulating polynomials, not a source that explicitly backs these factual claims, so under the stated rules these claims are unsupported by the quoted sources.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0102",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
+    "expected_seconds": 130,
+    "prompt": "Expand and simplify (2x - 1)(x + 4)(x - 2).",
+    "answer": { "expression": "2x^3 + 3x^2 - 18x + 8" },
+    "verify": {
+      "method": "expression",
+      "expression": "(2x - 1)(x + 4)(x - 2)",
+      "form": "expanded"
+    },
+    "steps": [
+      "(2x - 1)(x + 4)(x - 2)",
+      "(2x^2 + 7x - 4)(x - 2)",
+      "2x^3 - 4x^2 + 7x^2 - 14x - 4x + 8",
+      "2x^3 + 3x^2 - 18x + 8"
+    ],
+    "marks": 2,
+    "hint": "Multiply two of the brackets first and simplify. Then multiply the result by the third bracket, one term at a time.",
+    "explanation": "First (2x - 1)(x + 4) = 2x^2 + 7x - 4. Multiplying by (x - 2) gives 2x^3 - 4x^2 + 7x^2 - 14x - 4x + 8, which simplifies to 2x^3 + 3x^2 - 18x + 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:09Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:44Z",
+          "notes": "model answered \"2x^3 + 3x^2 - 18x + 8\"; expected \"2x^3 + 3x^2 - 18x + 8\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:29Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0103",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
+    "expected_seconds": 130,
+    "prompt": "Expand and simplify (x + 3)^2 (x - 1).",
+    "answer": { "expression": "x^3 + 5x^2 + 3x - 9" },
+    "verify": { "method": "expression", "expression": "(x + 3)^2 (x - 1)", "form": "expanded" },
+    "steps": [
+      "(x + 3)^2 (x - 1)",
+      "(x^2 + 6x + 9)(x - 1)",
+      "x^3 - x^2 + 6x^2 - 6x + 9x - 9",
+      "x^3 + 5x^2 + 3x - 9"
+    ],
+    "marks": 2,
+    "hint": "Write the squared bracket as two brackets and multiply them first. Then multiply the result by the last bracket, one term at a time.",
+    "explanation": "First (x + 3)^2 = x^2 + 6x + 9. Multiplying by (x - 1) gives x^3 - x^2 + 6x^2 - 6x + 9x - 9, which simplifies to x^3 + 5x^2 + 3x - 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:10Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:51Z",
+          "notes": "model answered \"x^3 + 5x^2 + 3x - 9\"; expected \"x^3 + 5x^2 + 3x - 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0104",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-factor-theorem",
+    "expected_seconds": 110,
+    "prompt": "f(x) = x^3 + ax^2 - 4x + 4. Given that (x - 2) is a factor of f(x), find the value of a.",
+    "answer": { "solutions": ["-1"] },
+    "verify": { "method": "solve", "equation": "2^3 + a*2^2 - 4*2 + 4 = 0", "variable": "a" },
+    "steps": ["2^3 + a*2^2 - 4*2 + 4 = 0", "4a + 4 = 0", "4a = -4", "a = -1"],
+    "marks": 2,
+    "hint": "By the factor theorem, a factor (x - k) means f(k) = 0. Put that value of x into f(x) and set the result equal to zero.",
+    "explanation": "Since (x - 2) is a factor, f(2) = 0. f(2) = 8 + 4a - 8 + 4 = 4a + 4. So 4a + 4 = 0 and a = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The factor theorem: (x - k) is a factor of the polynomial f(x) exactly when f(k) = 0.",
+        "ask": "What does the factor theorem say about a polynomial f(x) and a linear factor (x - k)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:11Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:54Z",
+          "notes": "model answered \"-2\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0105",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-factor-theorem",
+    "expected_seconds": 110,
+    "prompt": "f(x) = 2x^3 - x^2 + ax + 6. Given that (x + 1) is a factor of f(x), find the value of a.",
+    "answer": { "solutions": ["3"] },
+    "verify": {
+      "method": "solve",
+      "equation": "2*(-1)^3 - (-1)^2 + a*(-1) + 6 = 0",
+      "variable": "a"
+    },
+    "steps": ["2*(-1)^3 - (-1)^2 + a*(-1) + 6 = 0", "3 - a = 0", "a = 3"],
+    "marks": 2,
+    "hint": "By the factor theorem, a factor (x - k) means f(k) = 0. Take care with the sign of k for the factor (x + 1).",
+    "explanation": "Since (x + 1) is a factor, f(-1) = 0. f(-1) = -2 - 1 - a + 6 = 3 - a. So 3 - a = 0 and a = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The factor theorem: (x - k) is a factor of the polynomial f(x) exactly when f(k) = 0.",
+        "ask": "What does the factor theorem say about a polynomial f(x) and a linear factor (x - k)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:12Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:58Z",
+          "notes": "model answered \"-9\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0106",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-factor-theorem",
+    "expected_seconds": 110,
+    "prompt": "f(x) = x^3 + 3x^2 + ax - 10. Given that (x - 2) is a factor of f(x), find the value of a.",
+    "answer": { "solutions": ["-5"] },
+    "verify": { "method": "solve", "equation": "2^3 + 3*2^2 + a*2 - 10 = 0", "variable": "a" },
+    "steps": ["2^3 + 3*2^2 + a*2 - 10 = 0", "2a + 10 = 0", "2a = -10", "a = -5"],
+    "marks": 2,
+    "hint": "By the factor theorem, a factor (x - k) means f(k) = 0. Put that value of x into f(x) and set the result equal to zero.",
+    "explanation": "Since (x - 2) is a factor, f(2) = 0. f(2) = 8 + 12 + 2a - 10 = 2a + 10. So 2a + 10 = 0 and a = -5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The factor theorem: (x - k) is a factor of the polynomial f(x) exactly when f(k) = 0.",
+        "ask": "What does the factor theorem say about a polynomial f(x) and a linear factor (x - k)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:13Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:01Z",
+          "notes": "model answered \"-7\"; expected \"-5\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:31Z",
+          "notes": "no problems found; relied on declared fact 1 (The factor theorem: (x - k) is a factor of the polynomial f(x) exactly when f(k) = 0.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0107",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-factorising-cubics",
+    "expected_seconds": 150,
+    "prompt": "(x - 1) is a factor of x^3 - 6x^2 + 11x - 6. Factorise x^3 - 6x^2 + 11x - 6 completely.",
+    "answer": { "expression": "(x - 1)(x - 2)(x - 3)" },
+    "verify": {
+      "method": "expression",
+      "expression": "x^3 - 6x^2 + 11x - 6",
+      "form": "factorised"
+    },
+    "steps": ["x^3 - 6x^2 + 11x - 6", "(x - 1)(x^2 - 5x + 6)", "(x - 1)(x - 2)(x - 3)"],
+    "marks": 3,
+    "hint": "Divide the cubic by the factor you are given to get a quadratic. Then factorise the quadratic.",
+    "explanation": "Dividing by (x - 1) gives x^2 - 5x + 6, because (x - 1)(x^2 - 5x + 6) = x^3 - 6x^2 + 11x - 6. The quadratic factorises to (x - 2)(x - 3).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in factorised form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:14Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:07Z",
+          "notes": "model answered \"(x - 1)(x - 2)(x - 3)\"; expected \"(x - 1)(x - 2)(x - 3)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0108",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-factorising-cubics",
+    "expected_seconds": 150,
+    "prompt": "(x + 2) is a factor of x^3 + 2x^2 - 9x - 18. Factorise x^3 + 2x^2 - 9x - 18 completely.",
+    "answer": { "expression": "(x + 2)(x - 3)(x + 3)" },
+    "verify": {
+      "method": "expression",
+      "expression": "x^3 + 2x^2 - 9x - 18",
+      "form": "factorised"
+    },
+    "steps": ["x^3 + 2x^2 - 9x - 18", "(x + 2)(x^2 - 9)", "(x + 2)(x - 3)(x + 3)"],
+    "marks": 3,
+    "hint": "Divide the cubic by the factor you are given to get a quadratic. Then look for a difference of two squares.",
+    "explanation": "Dividing by (x + 2) gives x^2 - 9, because (x + 2)(x^2 - 9) = x^3 + 2x^2 - 9x - 18. x^2 - 9 is a difference of two squares: (x - 3)(x + 3).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in factorised form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:14Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:09Z",
+          "notes": "model answered \"(x + 2)(x - 3)(x + 3)\"; expected \"(x + 2)(x - 3)(x + 3)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:11Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0109",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b6-lp-factorising-cubics",
+    "expected_seconds": 160,
+    "prompt": "(x - 2) is a factor of 2x^3 - 3x^2 - 3x + 2. Factorise 2x^3 - 3x^2 - 3x + 2 completely.",
+    "answer": { "expression": "(x - 2)(2x - 1)(x + 1)" },
+    "verify": {
+      "method": "expression",
+      "expression": "2x^3 - 3x^2 - 3x + 2",
+      "form": "factorised"
+    },
+    "steps": ["2x^3 - 3x^2 - 3x + 2", "(x - 2)(2x^2 + x - 1)", "(x - 2)(2x - 1)(x + 1)"],
+    "marks": 3,
+    "hint": "Divide the cubic by the factor you are given to get a quadratic. Then factorise the quadratic.",
+    "explanation": "Dividing by (x - 2) gives 2x^2 + x - 1, because (x - 2)(2x^2 + x - 1) = 2x^3 - 3x^2 - 3x + 2. The quadratic factorises to (2x - 1)(x + 1).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in factorised form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:15Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:38Z",
+          "notes": "model answered \"(x - 2)(x + 1)(2x - 1)\"; expected \"(x - 2)(2x - 1)(x + 1)\"; maths engine: same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0110",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-algebraic-division",
+    "expected_seconds": 140,
+    "prompt": "Divide x^3 + 2x^2 - 5x - 6 by (x - 2).",
+    "answer": { "expression": "x^2 + 4x + 3" },
+    "verify": { "method": "expression", "expression": "(x^3 + 2x^2 - 5x - 6)/(x - 2)" },
+    "marks": 2,
+    "hint": "Use long division, or write the cubic as (x - 2)(x^2 + bx + c) and compare terms. Start with the x^3 term.",
+    "explanation": "x^3 + 2x^2 - 5x - 6 = (x - 2)(x^2 + 4x + 3). Check: x^3 + 4x^2 + 3x - 2x^2 - 8x - 6 = x^3 + 2x^2 - 5x - 6. So the quotient is x^2 + 4x + 3, with no remainder.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:16Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:18Z",
+          "notes": "model answered \"x^2 + 4x + 3\"; expected \"x^2 + 4x + 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:19Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0111",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-algebraic-division",
+    "expected_seconds": 140,
+    "prompt": "Divide 2x^3 + 5x^2 - 4x - 3 by (x + 3).",
+    "answer": { "expression": "2x^2 - x - 1" },
+    "verify": { "method": "expression", "expression": "(2x^3 + 5x^2 - 4x - 3)/(x + 3)" },
+    "marks": 2,
+    "hint": "Use long division, or write the cubic as (x + 3)(2x^2 + bx + c) and compare terms. Start with the x^3 term.",
+    "explanation": "2x^3 + 5x^2 - 4x - 3 = (x + 3)(2x^2 - x - 1). Check: 2x^3 - x^2 - x + 6x^2 - 3x - 3 = 2x^3 + 5x^2 - 4x - 3. So the quotient is 2x^2 - x - 1, with no remainder.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:17Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:21Z",
+          "notes": "model answered \"2x^2 - x - 1\"; expected \"2x^2 - x - 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0112",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-algebraic-division",
+    "expected_seconds": 140,
+    "prompt": "Divide x^3 - 7x + 6 by (x - 1).",
+    "answer": { "expression": "x^2 + x - 6" },
+    "verify": { "method": "expression", "expression": "(x^3 - 7x + 6)/(x - 1)" },
+    "marks": 2,
+    "hint": "There is no x^2 term, so treat it as 0x^2 when you divide. Start with the x^3 term.",
+    "explanation": "x^3 - 7x + 6 = (x - 1)(x^2 + x - 6). Check: x^3 + x^2 - 6x - x^2 - x + 6 = x^3 - 7x + 6. So the quotient is x^2 + x - 6, with no remainder.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+        "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:18Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:24Z",
+          "notes": "model answered \"x^2 + x - 6\"; expected \"x^2 + x - 6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0113",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
+    "expected_seconds": 100,
+    "prompt": "Simplify (x^2 - 9)/(x^2 + x - 6).",
+    "answer": { "expression": "(x - 3)/(x - 2)" },
+    "verify": { "method": "expression", "expression": "(x^2 - 9)/(x^2 + x - 6)" },
+    "marks": 2,
+    "hint": "Factorise the top and the bottom. Then cancel a bracket that appears in both.",
+    "explanation": "The top is (x - 3)(x + 3) and the bottom is (x + 3)(x - 2). Cancelling (x + 3) leaves (x - 3)/(x - 2).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 7)",
+        "quote": "Simplify rational expressions including by factorising and cancelling, and algebraic division (by linear expressions only)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:27Z",
+          "notes": "model answered \"(x-3)/(x-2)\"; expected \"(x - 3)/(x - 2)\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:14Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0114",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
+    "expected_seconds": 100,
+    "prompt": "Simplify (2x^2 + 5x - 3)/(x^2 + 3x).",
+    "answer": { "expression": "(2x - 1)/x" },
+    "verify": { "method": "expression", "expression": "(2x^2 + 5x - 3)/(x^2 + 3x)" },
+    "marks": 2,
+    "hint": "Factorise the top and the bottom. Then cancel a bracket that appears in both.",
+    "explanation": "The top is (2x - 1)(x + 3) and the bottom is x(x + 3). Cancelling (x + 3) leaves (2x - 1)/x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 7)",
+        "quote": "Simplify rational expressions including by factorising and cancelling, and algebraic division (by linear expressions only)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:15Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:34Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific factorisations: 'The top is (2x - 1)(x + 3) and the bottom is x(x + 3).' These are factual mathematical claims not backed by a quoted source, and the explanation has not been independently sourced.; unsupported_claim (explanation): The explanation states 'Cancelling (x + 3) leaves (2x - 1)/x.' This is a factual mathematical step not backed by a quoted source."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:40Z",
+          "notes": "model answered \"(2x-1)/x\"; expected \"(2x - 1)/x\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b6-0115",
+    "topic": "alevel-maths-b6",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
+    "expected_seconds": 100,
+    "prompt": "Simplify (x^2 - 4x)/(x^2 - 16).",
+    "answer": { "expression": "x/(x + 4)" },
+    "verify": { "method": "expression", "expression": "(x^2 - 4x)/(x^2 - 16)" },
+    "marks": 2,
+    "hint": "Factorise the top and the bottom. The bottom is a difference of two squares.",
+    "explanation": "The top is x(x - 4) and the bottom is (x - 4)(x + 4). Cancelling (x - 4) leaves x/(x + 4).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 7)",
+        "quote": "Simplify rational expressions including by factorising and cancelling, and algebraic division (by linear expressions only)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:35Z",
+          "notes": "model answered \"x/(x+4)\"; expected \"x/(x + 4)\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:16Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]

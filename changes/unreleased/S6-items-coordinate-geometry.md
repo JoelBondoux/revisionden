@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths coordinate geometry items (draft): 67 for Pure, coordinate geometry (DfE content references C1 to C4) in `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with 3 or 4 items each, every item with a hint, an explanation and a DfE citation. Quote check 67 of 67 exact. The maths engine passes all 67 and works 55 of them out from how the question gives the line, circle or curve (line, circle, circle_tangent, intersection, cartesian). Blind answer and adversarial review failures are listed in `docs/sourcing/alevel-maths-edexcel-9ma0.md`; the fact-check stage was not run (capped). No Pearson document was read or quoted.

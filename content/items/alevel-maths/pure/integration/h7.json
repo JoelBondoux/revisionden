@@ -1,0 +1,534 @@
+[
+  {
+    "id": "alevel-maths-h7-0101",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-particular-solutions",
+    "expected_seconds": 180,
+    "prompt": "Solve the differential equation dy/dx = 2y, given that y = 3 when x = 0. Give y in terms of x.",
+    "answer": { "expression": "3e^(2x)", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "2y", "through": ["0", "3"] },
+    "marks": 4,
+    "hint": "Separate the variables: put everything in y with dy on one side and everything in x with dx on the other. Integrate both sides, then use the given values to find the constant.",
+    "explanation": "Separating: (1/y) dy = 2 dx. Integrating: ln|y| = 2x + c, so y = Ae^(2x) for some constant A. When x = 0, y = 3, so A = 3. So y = 3e^(2x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:26Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:33Z",
+          "notes": "model answered \"y = 3e^(2x)\"; expected \"3e^(2x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h7-0102",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-particular-solutions",
+    "expected_seconds": 180,
+    "prompt": "Solve the differential equation dy/dx = x/y, where y > 0, given that y = 2 when x = 0. Give y in terms of x.",
+    "answer": { "expression": "sqrt(x^2 + 4)", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "x/y", "through": ["0", "2"] },
+    "marks": 4,
+    "hint": "Separate the variables: put everything in y with dy on one side and everything in x with dx on the other. Integrate both sides, then use the given values to find the constant.",
+    "explanation": "Separating: y dy = x dx. Integrating: y^2/2 = x^2/2 + c, so y^2 = x^2 + k. When x = 0, y = 2, so k = 4. Since y > 0, take the positive root: y = √(x^2 + 4).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:27Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:45Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:35Z",
+          "notes": "model answered \"sqrt(x^2+4)\"; expected \"sqrt(x^2 + 4)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h7-0103",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-particular-solutions",
+    "expected_seconds": 180,
+    "prompt": "Solve the differential equation dy/dx = y^2, given that y = 1 when x = 0. Give y in terms of x.",
+    "answer": { "expression": "1/(1 - x)", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "y^2", "through": ["0", "1"] },
+    "marks": 4,
+    "hint": "Separate the variables: put everything in y with dy on one side and everything in x with dx on the other. Integrate both sides, then use the given values to find the constant.",
+    "explanation": "Separating: (1/y^2) dy = dx. Integrating: -1/y = x + c. When x = 0, y = 1, so c = -1. Then -1/y = x - 1, so 1/y = 1 - x and y = 1/(1 - x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:28Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:38Z",
+          "notes": "model answered \"y = 1/(1 - x)\"; expected \"1/(1 - x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h7-0104",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-general-solutions",
+    "expected_seconds": 160,
+    "prompt": "Find the general solution of the differential equation dy/dx = 3y. Give y in terms of x, using A for the arbitrary constant.",
+    "answer": { "expression": "A e^(3x)", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "3y" },
+    "marks": 3,
+    "hint": "Separate the variables and integrate both sides, with a constant of integration on one side. Then rearrange to make y the subject.",
+    "explanation": "Separating: (1/y) dy = 3 dx. Integrating: ln|y| = 3x + c, so |y| = e^c × e^(3x). So y = Ae^(3x), where the constant A can be positive or negative (and A = 0 gives the solution y = 0).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:29Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:30Z",
+          "notes": "unsupported_claim (explanation): The step \"ln|y| = 3x + c\" uses the integral of 1/y as ln|y|, but the only declared fact provided is that 1/x integrates to ln x + c for x > 0. No quoted source or declared fact here supports the absolute-value form needed for all nonzero y.; unsupported_claim (explanation): The claim \"so |y| = e^c × e^(3x)\" is not backed by the quoted source or declared facts. It relies on exponentiating both sides and properties of exponentials/logarithms that are not cited or declared.; unsupported_claim (explanation): The claim \"So y = Ae^(3x), where the constant A can be positive or negative\" is not explicitly supported by the quoted source or declared facts. It depends on absorbing the sign and the factor e^c into a single arbitrary constant.; unsupported_claim (explanation): The claim \"(and A = 0 gives the solution y = 0)\" is mathematically true, but it is an additional factual claim not backed by the quoted source or declared facts.; relied on declared fact 1 (1/x integrates to ln x + c, for x > 0.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:40Z",
+          "notes": "model answered \"y = A*e^(3*x)\"; expected \"A e^(3x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h7-0105",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-general-solutions",
+    "expected_seconds": 170,
+    "prompt": "Find the general solution of the differential equation dy/dx = -2(y - 5). Give y in terms of x, using A for the arbitrary constant.",
+    "answer": { "expression": "5 + A e^(-2x)", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "-2(y - 5)" },
+    "marks": 3,
+    "hint": "Separate the variables and integrate both sides, with a constant of integration on one side. Then rearrange to make y the subject.",
+    "explanation": "Separating: 1/(y - 5) dy = -2 dx. Integrating: ln|y - 5| = -2x + c, so |y - 5| = e^c × e^(-2x). So y - 5 = Ae^(-2x), where the constant A can be positive or negative, and y = 5 + Ae^(-2x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:30Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:29Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:43Z",
+          "notes": "model answered \"y = 5 + A*e^(-2*x)\"; expected \"5 + A e^(-2x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h7-0106",
+    "topic": "alevel-maths-h7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h7-lp-general-solutions",
+    "expected_seconds": 160,
+    "prompt": "Find the general solution of the differential equation dy/dx = y/x, where x > 0 and y > 0. Give y in terms of x, using A for the arbitrary constant.",
+    "answer": { "expression": "A x", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "y/x" },
+    "marks": 3,
+    "hint": "Separate the variables and integrate both sides, with a constant of integration on one side. Then rearrange to make y the subject.",
+    "explanation": "Separating: (1/y) dy = (1/x) dx. Integrating: ln y = ln x + c. Taking exponentials, y = e^c × x. Writing A for the constant e^c gives y = Ax.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+        "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H7); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:30Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:01Z",
+          "notes": "model answered \"y = Ax\"; expected \"A x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  }
+]

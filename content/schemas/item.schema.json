@@ -220,6 +220,11 @@
                   "complex_expression",
                   "complex_solve",
                   "differential_equation",
+                  "line",
+                  "circle",
+                  "circle_tangent",
+                  "intersection",
+                  "cartesian",
                   "equation",
                   "matrix_value"
                 ]
@@ -722,6 +727,134 @@
               },
               "additionalProperties": false,
               "description": "x and y are given in a parameter (default t); answer.value is dy/dx at that parameter value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "line"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "bisects": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "description": "Two points: the line is their perpendicular bisector."
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "gradient": {
+                  "$ref": "#/$defs/maths"
+                },
+                "second_point": {
+                  "$ref": "#/$defs/point"
+                },
+                "parallel_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "perpendicular_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["gradient", "y_intercept", "x_intercept"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The line is given one way: equation; bisects; or through with exactly one of gradient, second_point, parallel_to or perpendicular_to. The engine builds the line; answer.value is the number named by find."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "circle"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "find": {
+                  "enum": ["radius", "centre_x", "centre_y"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). The engine completes the square; answer.value is the number named by find."
+            },
+            {
+              "type": "object",
+              "required": ["method", "at", "find"],
+              "properties": {
+                "method": {
+                  "const": "circle_tangent"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "at": {
+                  "$ref": "#/$defs/point"
+                },
+                "find": {
+                  "enum": ["gradient", "y_intercept", "x_intercept"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.value is the number named by find for the tangent there."
             }
           ]
         },
@@ -1147,6 +1280,190 @@
               },
               "additionalProperties": false,
               "description": "answer.expression gives y in terms of x and solves dy/dx = rhs: the particular solution through the point, or without one the general solution with exactly one arbitrary constant."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "line"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "bisects": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "description": "Two points: the line is their perpendicular bisector."
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "gradient": {
+                  "$ref": "#/$defs/maths"
+                },
+                "second_point": {
+                  "$ref": "#/$defs/point"
+                },
+                "parallel_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "perpendicular_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "layout": {
+                  "enum": ["explicit", "integer"],
+                  "description": "explicit: y = ...; integer: ... = 0 with whole-number coefficients."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The line is given one way: equation; bisects; or through with exactly one of gradient, second_point, parallel_to or perpendicular_to. answer.expression is the line's equation in any form (or in the layout asked for)."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "circle"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). answer.expression is the circle's equation in any form."
+            },
+            {
+              "type": "object",
+              "required": ["method", "at"],
+              "properties": {
+                "method": {
+                  "const": "circle_tangent"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "at": {
+                  "$ref": "#/$defs/point"
+                },
+                "layout": {
+                  "enum": ["explicit", "integer"],
+                  "description": "explicit: y = ...; integer: ... = 0 with whole-number coefficients."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.expression is the equation of the tangent there."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equations", "find"],
+              "properties": {
+                "method": {
+                  "const": "intersection"
+                },
+                "equations": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "find": {
+                  "enum": ["x", "y"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions are exactly the real x (or y) coordinates where the two curves meet."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y"],
+              "properties": {
+                "method": {
+                  "const": "cartesian"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "parameter_range": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "x_range": {
+                  "$ref": "#/$defs/ranges"
+                },
+                "y_range": {
+                  "$ref": "#/$defs/ranges"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine eliminates the parameter; answer.expression is the Cartesian equation. Where the parametric equations trace only part of that curve, x_range (or y_range) must state the part, and the engine checks it."
             }
           ]
         },
@@ -1181,7 +1498,12 @@
                       "tangent",
                       "implicit_derivative",
                       "parametric_derivative",
-                      "differential_equation"
+                      "differential_equation",
+                      "line",
+                      "circle",
+                      "circle_tangent",
+                      "intersection",
+                      "cartesian"
                     ]
                   }
                 }
@@ -1320,6 +1642,36 @@
           "description": "Set on the last tile step of the lesson: after it is checked the student is asked the one-tap \"Did this help?\" (no text)."
         }
       }
+    },
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/maths"
+      },
+      "description": "A point as its two coordinates, x first: [\"3\", \"4\"]."
+    },
+    "ranges": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/maths"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     },
     "maths_mode": {
       "enum": ["complex", "matrix"],
