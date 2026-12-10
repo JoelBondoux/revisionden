@@ -2,7 +2,8 @@
 
 > Research document (S8, read 2026-12-10, after the owner allowed the two hosts). Question from
 > the lead: may RevisionDen cite or quote PubChem for a compound's formula? It is not legal
-> advice. Ruling (lead, 2026-12-10): PubChem is held; nothing is used until the owner decides.
+> advice. Owner's decision (2026-12-10, relayed by the lead): "leave PubChem parked for now".
+> Parked, not rejected. No compound page was opened and no further requests are to be made.
 
 ## Summary
 
@@ -66,7 +67,8 @@ of the text as rendered and will change whenever the pages do.
 
 ## If PubChem is ever used
 
-Recommendation sent to the lead on 2026-12-10, not acted on:
+Recommendation sent to the lead on 2026-12-10. The owner parked PubChem the same day, so none
+of this has been acted on:
 
 - Take only the molecular formula, from PUG-REST, for a numbered compound record. That is
   PubChem's own computed value, with no third-party text.
