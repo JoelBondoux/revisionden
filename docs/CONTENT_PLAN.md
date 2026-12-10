@@ -287,6 +287,11 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
+draft: linked-list traversal, insertion and deletion, and hash table placement and search with
+linear probing, each question stating its conventions. They cite OCR by location and quote the
+DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of

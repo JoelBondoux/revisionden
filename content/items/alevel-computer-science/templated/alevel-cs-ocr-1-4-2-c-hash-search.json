@@ -1,0 +1,548 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-01",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 65, 36, 96, 30 and 97 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 30 starts at place 30 MOD 7 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "30 MOD 7 is 2, and the search examines places 2 and 3, finding 30 in the last of them, so it examines 2 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-02",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 27, 58, 36, 71 and 83 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 71 starts at place 71 MOD 11 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "71 MOD 11 is 5, and the search examines places 5 and 6, finding 71 in the last of them, so it examines 2 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-03",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 92, 60, 68, 49 and 74 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 74 starts at place 74 MOD 7 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["3"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "74 MOD 7 is 4, and the search examines places 4, 5 and 6, finding 74 in the last of them, so it examines 3 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-04",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 26, 37, 92, 72 and 90 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 72 starts at place 72 MOD 11 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "72 MOD 11 is 6, and the search examines places 6 and 7, finding 72 in the last of them, so it examines 2 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-05",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 13, 29, 84, 92 and 91 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 91 starts at place 91 MOD 7 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["4"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "91 MOD 7 is 0, and the search examines places 0, 1, 2 and 3, finding 91 in the last of them, so it examines 4 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-06",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 70, 12, 61, 32 and 77 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 61 starts at place 61 MOD 7 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "61 MOD 7 is 5, and the search examines places 5 and 6, finding 61 in the last of them, so it examines 2 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-search-07",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-search",
+    "expected_seconds": 120,
+    "prompt": "The keys 12, 89, 52, 84 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 89 starts at place 89 MOD 7 and examines places in turn until it finds the key. How many places does it examine?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Build the whole table first, then follow the search from the key's hashed place.",
+    "explanation": "89 MOD 7 is 5, and the search examines places 5 and 6, finding 89 in the last of them, so it examines 2 places.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      },
+      {
+        "statement": "Searching a hash table that uses linear probing starts at the key's hashed place and examines places in turn until it finds the key.",
+        "ask": "How does a search find a key in a hash table that uses linear probing?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-search",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-search v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-search (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the search examines that many places, and the places the explanation lists are the ones it examines, in order."
+        }
+      ]
+    }
+  }
+]

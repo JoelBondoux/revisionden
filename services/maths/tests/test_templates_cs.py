@@ -211,6 +211,8 @@ RULE_TEMPLATES = {
     "and-count", "or-items", "like-items", "join-items", "delete-count",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
+    # Strand 6b (linked lists and hash tables): each item declares how its structure works.
+    "list-traverse", "list-insert", "list-delete", "hash-place", "hash-search",
 }
 SOMETIMES = set()
 

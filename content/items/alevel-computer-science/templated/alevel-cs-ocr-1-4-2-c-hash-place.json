@@ -1,0 +1,520 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-01",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 78, 76, 66, 29 and 90 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 29 stored?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "29 MOD 7 is 1; when 29 is inserted, place 1 holds 78, so 29 is stored in place 2.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-02",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 13, 39, 96, 21 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 46 stored?",
+    "answer": {
+      "accepted": ["1"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "46 MOD 7 is 4; when 46 is inserted, place 4 holds 39, place 5 holds 96, place 6 holds 13 and place 0 holds 21, so 46 is stored in place 1.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-03",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 73, 98, 28, 25 and 92 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?",
+    "answer": {
+      "accepted": ["1"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "28 MOD 7 is 0; when 28 is inserted, place 0 holds 98, so 28 is stored in place 1.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-04",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 45, 63, 28, 91 and 99 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 99 stored?",
+    "answer": {
+      "accepted": ["4"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "99 MOD 7 is 1; when 99 is inserted, place 1 holds 28, place 2 holds 91 and place 3 holds 45, so 99 is stored in place 4.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-05",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 85, 84, 40, 28 and 41 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "28 MOD 7 is 0; when 28 is inserted, place 0 holds 84 and place 1 holds 85, so 28 is stored in place 2.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-06",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 56, 95, 11, 44 and 35 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. In which place is 44 stored?",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "44 MOD 11 is 0; when 44 is inserted, place 0 holds 11 and place 1 holds 56, so 44 is stored in place 2.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-hash-place-07",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-hash-place",
+    "expected_seconds": 120,
+    "prompt": "The keys 73, 41, 86, 97 and 30 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 97 stored?",
+    "answer": {
+      "accepted": ["0"]
+    },
+    "marks": 1,
+    "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+    "explanation": "97 MOD 7 is 6; when 97 is inserted, place 6 holds 41, so 97 is stored in place 0.",
+    "facts": [
+      {
+        "statement": "A hash table stores each key in the place its hash function gives; with linear probing, a key whose place is taken goes in the next free place.",
+        "ask": "Where does linear probing put a key whose place in a hash table is taken?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-hash-place",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-hash-place v1",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-hash-place (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:27Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the key is in that place, and every place the explanation says it tried and found taken is right."
+        }
+      ]
+    }
+  }
+]

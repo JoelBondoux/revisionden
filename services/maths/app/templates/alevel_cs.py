@@ -23,6 +23,7 @@ from app.templates import alevel_cs_programs
 from app.templates import alevel_cs_scheduling
 from app.templates import alevel_cs_sql
 from app.templates import alevel_cs_compression
+from app.templates import alevel_cs_structures
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -806,3 +807,5 @@ TEMPLATES += alevel_cs_scheduling.TEMPLATES
 TEMPLATES += alevel_cs_sql.TEMPLATES
 # Strand 6a: run length encoding and dictionary coding (1.3.1 (b)), in alevel_cs_compression.
 TEMPLATES += alevel_cs_compression.TEMPLATES
+# Strand 6b: linked lists and hash tables (1.4.2 (c)), in alevel_cs_structures.
+TEMPLATES += alevel_cs_structures.TEMPLATES

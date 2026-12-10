@@ -1,0 +1,520 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-01",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cod with pointer 4, place 1 holds Ram with pointer 7, place 4 holds Dog with pointer 1 and place 7 holds Cat with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Cod, Dog, Ram, Cat", "Cod,Dog,Ram,Cat"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 0 (Cod), place 4 (Dog), place 1 (Ram) and place 7 (Cat), whose pointer is null, so the order is Cod, Dog, Ram, Cat.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-02",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer null, place 2 holds Gnu with pointer 1, place 3 holds Ant with pointer 2 and place 7 holds Bat with pointer 3; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Bat, Ant, Gnu, Bee", "Bat,Ant,Gnu,Bee"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 7 (Bat), place 3 (Ant), place 2 (Gnu) and place 1 (Bee), whose pointer is null, so the order is Bat, Ant, Gnu, Bee.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-03",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Hen with pointer 5, place 5 holds Elk with pointer null, place 6 holds Dog with pointer 7 and place 7 holds Fox with pointer 0; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Dog, Fox, Hen, Elk", "Dog,Fox,Hen,Elk"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 6 (Dog), place 7 (Fox), place 0 (Hen) and place 5 (Elk), whose pointer is null, so the order is Dog, Fox, Hen, Elk.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-04",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 3 holds Hen with pointer null, place 4 holds Pig with pointer 3, place 6 holds Elk with pointer 4 and place 7 holds Ram with pointer 6; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Ram, Elk, Pig, Hen", "Ram,Elk,Pig,Hen"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 7 (Ram), place 6 (Elk), place 4 (Pig) and place 3 (Hen), whose pointer is null, so the order is Ram, Elk, Pig, Hen.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-05",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer 6, place 4 holds Bat with pointer 7, place 6 holds Gnu with pointer null and place 7 holds Elk with pointer 0; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Bat, Elk, Yak, Gnu", "Bat,Elk,Yak,Gnu"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 4 (Bat), place 7 (Elk), place 0 (Yak) and place 6 (Gnu), whose pointer is null, so the order is Bat, Elk, Yak, Gnu.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-06",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Yak with pointer 6, place 2 holds Dog with pointer null, place 5 holds Bee with pointer 1 and place 6 holds Pig with pointer 2; the other places are free. The start pointer is 5. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Bee, Yak, Pig, Dog", "Bee,Yak,Pig,Dog"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 5 (Bee), place 1 (Yak), place 6 (Pig) and place 2 (Dog), whose pointer is null, so the order is Bee, Yak, Pig, Dog.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-2-c-t-list-traverse-07",
+    "topic": "alevel-cs-ocr-1-4-2-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-traverse",
+    "expected_seconds": 90,
+    "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer 3, place 3 holds Ant with pointer 5, place 5 holds Bat with pointer null and place 6 holds Elk with pointer 1; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.",
+    "answer": {
+      "accepted": ["Elk, Bee, Ant, Bat", "Elk,Bee,Ant,Bat"]
+    },
+    "marks": 1,
+    "hint": "Start at the place the start pointer gives and follow each pointer in turn.",
+    "explanation": "From the start pointer, the list visits place 6 (Elk), place 1 (Bee), place 3 (Ant) and place 5 (Bat), whose pointer is null, so the order is Elk, Bee, Ant, Bat.",
+    "facts": [
+      {
+        "statement": "In a linked list, each node holds its data and a pointer to the next node, and following the pointers from the start pointer visits the nodes in list order.",
+        "ask": "How do you visit the nodes of a linked list in order?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.2(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "the concept of data type, including primitive data types and complex data structures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-2-c-list-traverse",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-2-c-list-traverse v1",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-traverse (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:49:02Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the items are in list order, and the places the explanation follows are the ones the pointers give."
+        }
+      ]
+    }
+  }
+]
