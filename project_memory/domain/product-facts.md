@@ -548,7 +548,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Worked maths answers are checked by the maths engine (`MATHS_ENGINE_URL`); long answers are not
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
-  change, and the lesson says it was skipped.
+  change, and the lesson says it was skipped. The same happens when the engine is set up but
+  too slow (F43: 8-second cap on every call, `MATHS_ENGINE_TIMEOUT_MS`), unreachable, or replies
+  with an error or an unreadable reply.
 - A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
