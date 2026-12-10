@@ -1,0 +1,836 @@
+[
+  {
+    "id": "alevel-maths-g2-0101",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 60,
+    "prompt": "y = 3x^4 - 5x^2 + 7. Find dy/dx.",
+    "answer": { "expression": "12x^3 - 10x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "3x^4 - 5x^2 + 7" },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. For each power of x, multiply by the power and then take one off the power. A constant on its own differentiates to zero.",
+    "explanation": "3x^4 differentiates to 12x^3, -5x^2 differentiates to -10x, and the constant 7 differentiates to 0. So dy/dx = 12x^3 - 10x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
+        "ask": "What is the derivative of x^n with respect to x?",
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:52Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:00:37Z",
+          "notes": "model answered \"12x^3 - 10x\"; expected \"12x^3 - 10x\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:47Z",
+          "notes": "no problems found; relied on declared fact 1 (x^n differentiates to n x^(n - 1), for any rational n.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0102",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 90,
+    "prompt": "y = 6√x + 4/x. Find dy/dx.",
+    "answer": { "expression": "3x^(-1/2) - 4x^(-2)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "6sqrt(x) + 4/x" },
+    "marks": 2,
+    "hint": "Write each term as a power of x first: a square root is the power 1/2 and 1/x is the power -1. Then multiply by the power and take one off the power.",
+    "explanation": "y = 6x^(1/2) + 4x^(-1). 6x^(1/2) differentiates to 3x^(-1/2) and 4x^(-1) differentiates to -4x^(-2). So dy/dx = 3x^(-1/2) - 4x^(-2), which can also be written 3/√x - 4/x^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
+        "ask": "What is the derivative of x^n with respect to x?",
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:53Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:00:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:09Z",
+          "notes": "model answered \"dy/dx = 3/sqrt(x) - 4/x^2\"; expected \"3x^(-1/2) - 4x^(-2)\"; maths engine: same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0103",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 80,
+    "prompt": "y = x^2(2x - 3). Find dy/dx.",
+    "answer": { "expression": "6x^2 - 6x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "x^2(2x - 3)" },
+    "marks": 2,
+    "hint": "Multiply out the bracket first so that y is a sum of powers of x. Then differentiate one term at a time.",
+    "explanation": "Expanding, y = 2x^3 - 3x^2. 2x^3 differentiates to 6x^2 and -3x^2 differentiates to -6x. So dy/dx = 6x^2 - 6x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
+        "ask": "What is the derivative of x^n with respect to x?",
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:54Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:00:46Z",
+          "notes": "model answered \"dy/dx = 6x^2 - 6x\"; expected \"6x^2 - 6x\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:48Z",
+          "notes": "no problems found; relied on declared fact 1 (x^n differentiates to n x^(n - 1), for any rational n.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0104",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 60,
+    "prompt": "y = 4e^(3x). Find dy/dx.",
+    "answer": { "expression": "12e^(3x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "4e^(3x)" },
+    "marks": 2,
+    "hint": "e^(kx) differentiates to k times e^(kx). The number in front stays as a multiplier.",
+    "explanation": "e^(3x) differentiates to 3e^(3x). Multiplying by 4 gives dy/dx = 12e^(3x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:55Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:00:51Z",
+          "notes": "model answered \"12e^(3x)\"; expected \"12e^(3x)\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:50Z",
+          "notes": "no problems found; relied on declared fact 1 (e^(kx) differentiates to k e^(kx).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0105",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 70,
+    "prompt": "y = e^(2x) - 5 ln x, where x > 0. Find dy/dx.",
+    "answer": { "expression": "2e^(2x) - 5/x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "e^(2x) - 5ln(x)" },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. e^(kx) differentiates to k times e^(kx), and ln x differentiates to 1/x.",
+    "explanation": "e^(2x) differentiates to 2e^(2x). ln x differentiates to 1/x, so -5 ln x differentiates to -5/x. So dy/dx = 2e^(2x) - 5/x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      },
+      {
+        "statement": "ln x differentiates to 1/x.",
+        "ask": "What is the derivative of ln x with respect to x?",
+        "engine": { "kind": "derivative", "function": "ln(x)", "answer": "1/x" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "Understand and use the derivative of ln x",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:56Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:00:55Z",
+          "notes": "model answered \"dy/dx = 2e^(2x) - 5/x\"; expected \"2e^(2x) - 5/x\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:54Z",
+          "notes": "unsupported_claim (explanation): The statement \"e^(2x) differentiates to 2e^(2x)\" is not supported by the quoted official sources. It matches declared standard fact 1, but that fact is not backed by the provided source, which only supports use of the derivative of ln x.; unsupported_claim (explanation): The statement \"ln x differentiates to 1/x\" is not supported by the quoted official sources. Although it matches declared standard fact 2, the only quoted source is a specification statement and does not itself state this derivative rule.; unsupported_claim (explanation): The conclusion \"-5 ln x differentiates to -5/x\" is not directly supported by the quoted official sources, because it additionally uses the constant multiple rule, which is not cited or declared as a standard fact.; relied on declared fact 1 (e^(kx) differentiates to k e^(kx).); relied on declared fact 2 (ln x differentiates to 1/x.); confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0106",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 70,
+    "prompt": "y = 3 ln x + e^(-x), where x > 0. Find dy/dx.",
+    "answer": { "expression": "3/x - e^(-x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "3ln(x) + e^(-x)" },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. ln x differentiates to 1/x, and e^(kx) differentiates to k times e^(kx). Here k is negative.",
+    "explanation": "ln x differentiates to 1/x, so 3 ln x differentiates to 3/x. e^(-x) differentiates to -e^(-x). So dy/dx = 3/x - e^(-x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x differentiates to 1/x.",
+        "ask": "What is the derivative of ln x with respect to x?",
+        "engine": { "kind": "derivative", "function": "ln(x)", "answer": "1/x" }
+      },
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "Understand and use the derivative of ln x",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:57Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:58Z",
+          "notes": "unsupported_claim (explanation): The statement \"e^(-x) differentiates to -e^(-x)\" relies on the general rule for differentiating e^(kx), but that rule is not in the quoted official source. It is only a declared standard fact, not a quoted source, so this factual claim in the explanation is unsupported by the cited source.; relied on declared fact 2 (e^(kx) differentiates to k e^(kx).)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:12Z",
+          "notes": "model answered \"dy/dx = 3/x - e^(-x)\"; expected \"3/x - e^(-x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0107",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 60,
+    "prompt": "y = sin 3x, where x is in radians. Find dy/dx.",
+    "answer": { "expression": "3cos(3x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "sin(3x)" },
+    "marks": 2,
+    "hint": "sin kx differentiates to k cos kx.",
+    "explanation": "sin kx differentiates to k cos kx. Here k = 3, so dy/dx = 3 cos 3x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin kx differentiates to k cos kx, with x in radians.",
+        "ask": "What is the derivative of sin(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "derivative", "function": "sin(k x)", "answer": "k cos(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:59:58Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:00Z",
+          "notes": "no problems found; relied on declared fact 1 (sin kx differentiates to k cos kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:14Z",
+          "notes": "model answered \"3*cos(3*x)\"; expected \"3cos(3x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0108",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 60,
+    "prompt": "y = 4 cos 2x, where x is in radians. Find dy/dx.",
+    "answer": { "expression": "-8sin(2x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "4cos(2x)" },
+    "marks": 2,
+    "hint": "cos kx differentiates to -k sin kx. Do not lose the minus sign.",
+    "explanation": "cos 2x differentiates to -2 sin 2x. Multiplying by 4 gives dy/dx = -8 sin 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos kx differentiates to -k sin kx, with x in radians.",
+        "ask": "What is the derivative of cos(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "derivative", "function": "cos(k x)", "answer": "-k sin(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:01Z",
+          "notes": "no problems found; relied on declared fact 1 (cos kx differentiates to -k sin kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:16Z",
+          "notes": "model answered \"dy/dx = -8sin(2x)\"; expected \"-8sin(2x)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0109",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 80,
+    "prompt": "y = 2 sin 5x - cos x, where x is in radians. Find dy/dx.",
+    "answer": { "expression": "10cos(5x) + sin(x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "2sin(5x) - cos(x)" },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. sin kx differentiates to k cos kx, and cos x differentiates to -sin x.",
+    "explanation": "2 sin 5x differentiates to 10 cos 5x. cos x differentiates to -sin x, so -cos x differentiates to +sin x. So dy/dx = 10 cos 5x + sin x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin kx differentiates to k cos kx, with x in radians.",
+        "ask": "What is the derivative of sin(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "derivative", "function": "sin(k x)", "answer": "k cos(k x)" }
+      },
+      {
+        "statement": "cos kx differentiates to -k sin kx, with x in radians.",
+        "ask": "What is the derivative of cos(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "derivative", "function": "cos(k x)", "answer": "-k sin(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:00:01Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
+          "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:06Z",
+          "notes": "unsupported_claim (explanation): The claim '2 sin 5x differentiates to 10 cos 5x' uses both the derivative of sin(5x) and the constant multiple rule. Only the derivative fact for sin kx is declared; the constant-multiple step is not declared and the cited source is only given as a location, not a quoted claim supporting this exact step.; unsupported_claim (explanation): The claim '-cos x differentiates to +sin x' uses the derivative of cos x together with the effect of a leading negative sign (constant multiple by -1). The derivative of cos kx is declared, but the constant-multiple step is not declared and is not supported by a quoted claim.; unsupported_claim (explanation): The final step 'So dy/dx = 10 cos 5x + sin x' depends on differentiating the sum/difference term by term. Although the source location is given, no quoted claim from the official source is provided to support this step, so under the stated rules this is unsupported.; relied on declared fact 1 (sin kx differentiates to k cos kx, with x in radians.); relied on declared fact 2 (cos kx differentiates to -k sin kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:19Z",
+          "notes": "model answered \"dy/dx = 10cos(5x) + sin(x)\"; expected \"10cos(5x) + sin(x)\""
+        }
+      ]
+    }
+  }
+]
