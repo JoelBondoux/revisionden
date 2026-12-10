@@ -219,7 +219,9 @@ coefficients, which is what the topic is.
   the general case: the letters stand for values where the equation keeps its degree and the
   answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
   is refused. An expression of degree more than 16 in the roots is refused before any work is
-  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere.
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere. So is a polynomial, an expression or a change of roots that could
+  multiply out to more than 2000 terms (`(x + a + b + c)^50`). A quotient is taken in lowest terms, so
+  `(alpha^3 - beta^3)/(alpha - beta)` is a function of the roots; its bottom as written must still not be 0.
 - `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
   `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
   for `m` (not 0) and `c`.
