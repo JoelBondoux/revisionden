@@ -1,0 +1,191 @@
+"""Every piece of engine work runs within a hard budget of time and memory (app/budget.py)."""
+
+import io
+import json
+import os
+import time
+
+import pytest
+
+from app import budget as budget_module
+from app.budget import Budget, OverBudget, WorkerCrashed
+from app.content_check import main, run_check, run_checks_within
+
+MB = 2**20
+ORDINARY = {"id": "q", "kind": "solve", "equation": "x^2 - 5x + 6 = 0", "solutions": ["2", "3"]}
+# Short, readable, and SymPy does not finish it: a quartic whose coefficients are nested roots,
+# pi and e. No rule on what is written says how long this takes.
+NEVER_FINISHES = {
+    "id": "slow", "kind": "solve", "solutions": ["1"],
+    "equation": ("x^4 - sqrt(2+sqrt(3+sqrt(5+sqrt(7+sqrt(11+sqrt(13))))))x^3 + pi*x^2"
+                 " - sqrt(17+sqrt(19+sqrt(23+sqrt(29))))x + e = 0"),
+}
+
+
+def spin() -> None:                                       # work that never ends
+    while True:
+        pass
+
+
+def hoard(megabytes: int) -> int:                         # work that takes memory and keeps it
+    held = bytearray(megabytes * MB)
+    for at in range(0, len(held), 4096):
+        held[at] = 1
+    time.sleep(0.2)
+    return len(held)
+
+
+def swallow_a_memory_error() -> str:                      # as a library might: carry on, wrongly
+    try:
+        raise MemoryError
+    except MemoryError:
+        pass
+    raise MemoryError
+
+
+def break_() -> None:
+    raise AttributeError("a bug in the engine")
+
+
+def gone(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    return False
+
+
+@pytest.fixture
+def tasks(monkeypatch):
+    """The test's own work, named like the engine's. A forked worker inherits the names."""
+    for name in ("spin", "hoard", "swallow_a_memory_error", "break_"):
+        monkeypatch.setitem(budget_module.TASKS, name, f"tests.test_budget:{name}")
+
+
+@pytest.fixture
+def small():
+    budget = Budget(seconds=1, memory=64 * MB)
+    yield budget
+    budget.close()
+
+
+def test_ordinary_work_gives_the_same_result_as_doing_it_here(small):
+    assert small.run("check", ORDINARY) == run_check(ORDINARY) == {"id": "q", "ok": True}
+
+
+def test_work_over_its_time_is_killed_not_abandoned(small, tasks):
+    small.run("check", ORDINARY)
+    worker = small.worker_pid
+    start = time.monotonic()
+    with pytest.raises(OverBudget, match="too large to check.*time budget of 1 second") as stopped:
+        small.run("spin")
+    assert stopped.value.what == "time"
+    assert 1 <= time.monotonic() - start < 1.5            # inside the budget, give or take a look
+    assert gone(worker)                                   # the work itself has stopped
+    assert small.run("check", ORDINARY) == {"id": "q", "ok": True}   # and the next is served
+    assert small.worker_pid != worker
+
+
+def test_a_check_sympy_does_not_finish_is_stopped_within_the_budget(small):
+    """A real one, not a stand-in: with coefficients like these SymPy's solver runs for minutes."""
+    start = time.monotonic()
+    with pytest.raises(OverBudget):
+        small.run("check", NEVER_FINISHES)
+    assert time.monotonic() - start < 1.5
+    assert small.stopped == 1
+
+
+def test_work_over_its_memory_is_killed(small, tasks):
+    small.run("check", ORDINARY)
+    worker = small.worker_pid
+    with pytest.raises(OverBudget, match="memory allowance of 64 MB") as stopped:
+        small.run("hoard", 200)
+    assert stopped.value.what == "memory"
+    assert gone(worker)
+    assert small.run("hoard", 8) == 8 * MB                # within the allowance: not stopped
+
+
+def test_a_memory_error_inside_the_work_is_over_budget_never_a_result(small, tasks):
+    with pytest.raises(OverBudget):
+        small.run("swallow_a_memory_error")
+    assert small.run("check", ORDINARY)["ok"] is True
+
+
+def test_a_bug_in_the_work_is_reported_not_hidden_and_the_worker_lives_on(small, tasks):
+    small.run("check", ORDINARY)
+    worker = small.worker_pid
+    with pytest.raises(WorkerCrashed, match="AttributeError: a bug in the engine"):
+        small.run("break_")
+    assert small.worker_pid == worker and small.stopped == 0
+
+
+def test_work_is_asked_for_by_name_and_nothing_else_will_run(small):
+    with pytest.raises(KeyError):
+        small.run("os:system", "true")
+
+
+def test_closing_the_budget_leaves_no_worker_behind(tasks):
+    budget = Budget(seconds=1, memory=64 * MB)
+    budget.run("check", ORDINARY)
+    worker = budget.worker_pid
+    budget.close()
+    assert gone(worker) and budget.worker_pid is None
+
+
+def test_the_cost_of_the_budget_on_an_ordinary_check_is_a_few_milliseconds(small):
+    """Measured, not assumed: about 0.1 to 0.7 ms a check on the build machine. Pinned loosely."""
+    small.run("check", ORDINARY)
+    run_check(ORDINARY)
+    rounds = 100
+    start = time.perf_counter()
+    for _ in range(rounds):
+        run_check(ORDINARY)
+    here = time.perf_counter() - start
+    start = time.perf_counter()
+    for _ in range(rounds):
+        small.run("check", ORDINARY)
+    there = time.perf_counter() - start
+    assert (there - here) / rounds < 0.01
+
+
+# --- content verification: python -m app.content_check ---------------------------------------
+
+def test_a_batch_marks_the_check_that_went_over_and_still_checks_the_rest(small):
+    results = run_checks_within(small, [ORDINARY, NEVER_FINISHES, {**ORDINARY, "id": "after"}])
+    assert results[0] == {"id": "q", "ok": True} and results[2] == {"id": "after", "ok": True}
+    assert results[1] == {"id": "slow", "ok": False, "outcome": "over_budget",
+                          "error": "too large to check: stopped after going over its time "
+                                   "budget of 1 seconds"}
+
+
+def test_the_content_check_command_runs_every_check_within_a_budget(small):
+    stdout = io.StringIO()
+    code = main(io.StringIO(json.dumps({"checks": [NEVER_FINISHES, ORDINARY]})), stdout, small)
+    assert code == 0
+    slow, ordinary = json.loads(stdout.getvalue())["results"]
+    assert slow["ok"] is False and slow["outcome"] == "over_budget"
+    assert ordinary == {"id": "q", "ok": True}
+    assert small.worker_pid is None                       # the command leaves no worker behind
+
+
+def test_the_content_check_command_has_a_budget_when_none_is_given(monkeypatch):
+    monkeypatch.setenv("MATHS_BUDGET_SECONDS", "1")
+    stdout = io.StringIO()
+    start = time.monotonic()
+    assert main(io.StringIO(json.dumps({"checks": [NEVER_FINISHES]})), stdout) == 0
+    assert json.loads(stdout.getvalue())["results"][0]["outcome"] == "over_budget"
+    assert time.monotonic() - start < 3
+
+
+# --- the live service's work, as data (app/tasks.py) ------------------------------------------
+
+def test_the_services_work_gives_plain_data_for_an_answer_a_refusal_and_an_unreadable_line():
+    from app import tasks
+    assert tasks.equivalent("2(x + 3)", "2x + 6") == {"equivalent": True}
+    assert "refused" in tasks.equivalent("__import__('os')", "1")
+    assert tasks.solutions("x^2 = 4", ["2", "-2"], "x") == {"correct": True}
+    assert "refused" in tasks.solutions("__import__('os')", ["2"], "x")
+    assert tasks.working(["2x = 4", "x = 2"], {"solutions": ["2"]}) == {
+        "first_wrong_line": None, "final_answer_correct": True, "final_answer_form_ok": None}
+    assert tasks.working(["2x = 4", "x = 2 @"], None)["unreadable_line"] == 1
+    assert "refused" in tasks.working(["2x = 4", "x = 2"], {"solutions": ["__import__('os')"]})

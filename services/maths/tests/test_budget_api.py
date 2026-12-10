@@ -1,0 +1,58 @@
+"""The live service does all of its work within the budget (app/budget.py, app/main.py)."""
+
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main
+from app.budget import budget_from_environment
+from tests.test_budget import gone
+
+client = TestClient(main.app)
+# What a learner could type: a quartic with nested roots, pi and e. SymPy runs on it for minutes.
+QUARTIC = ("x^4 - sqrt(2+sqrt(3+sqrt(5+sqrt(7+sqrt(11+sqrt(13))))))x^3 + pi*x^2"
+           " - sqrt(17+sqrt(19+sqrt(23+sqrt(29))))x + e")
+
+
+@pytest.fixture
+def one_second(monkeypatch):
+    """The service as deployed (a worker made by the forkserver), with a budget of one second."""
+    monkeypatch.setenv("MATHS_BUDGET_SECONDS", "1")
+    budget = budget_from_environment(main.REQUEST_SECONDS, main.REQUEST_MEGABYTES, "forkserver")
+    monkeypatch.setattr(main, "_budget", budget)
+    yield budget
+    budget.close()
+
+
+def test_the_service_gives_each_request_five_seconds_and_256_megabytes(monkeypatch):
+    monkeypatch.delenv("MATHS_BUDGET_SECONDS", raising=False)
+    monkeypatch.delenv("MATHS_BUDGET_MEMORY_MB", raising=False)
+    monkeypatch.setattr(main, "_budget", None)
+    try:
+        assert (main.budget().seconds, main.budget().memory) == (5, 256 * 2**20)
+        assert main.budget() is main.budget()
+    finally:
+        main.budget().close()
+
+
+def test_a_request_sympy_does_not_finish_is_stopped_and_answered_too_large(one_second):
+    assert client.post("/equivalent", json={"a": "x + x", "b": "2x"}).json() == {"equivalent": True}
+    worker = one_second.worker_pid
+    start = time.monotonic()
+    res = client.post("/solutions", json={"expression": QUARTIC, "answers": ["1"]})
+    assert time.monotonic() - start < 2
+    assert res.status_code == 413                       # not 200 (a mark) and not 400 (a refusal)
+    assert res.json() == {"too_large": True, "detail": "too large to check: stopped after going "
+                                                       "over its time budget of 1 seconds"}
+    assert gone(worker)                                 # the work was stopped, not left running
+    after = client.post("/check-working", json={"lines": ["2x = 4", "x = 2"],
+                                                "expected": {"solutions": ["2"]}})
+    assert after.json() == {"first_wrong_line": None, "final_answer_correct": True}
+
+
+def test_refusals_and_unreadable_lines_are_answered_as_before(one_second):
+    refused = client.post("/equivalent", json={"a": "__import__('os')", "b": "1"})
+    assert refused.status_code == 400 and "detail" in refused.json()
+    unreadable = client.post("/check-working", json={"lines": ["2x = 4", "x = 2 @"]})
+    assert unreadable.status_code == 400 and unreadable.json()["unreadable_line"] == 1

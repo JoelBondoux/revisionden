@@ -213,6 +213,11 @@ Two rules hold for every one of these methods:
 - **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
   input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
   domain or interval. Infinity and nan cannot be typed at all.
+- **The budget.** Size rules cannot bound SymPy (a short number with nested roots can take
+  minutes to simplify), so every check also runs within a hard budget, enforced by killing the
+  work (`services/maths/app/budget.py`): 20 seconds and 256 MB for a content check, 5 seconds and
+  256 MB for a live request. A check stopped this way has the outcome `over_budget` ("too large to
+  check"): never a pass, the item fails, and the rest of the batch still runs.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
   (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,

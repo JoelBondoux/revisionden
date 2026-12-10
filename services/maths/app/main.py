@@ -2,14 +2,48 @@
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, model_validator
 
-from app.equivalence import are_equivalent, solutions_match
-from app.working import MAX_LINES, UnreadableLine, check_working
+from app.budget import Budget, OverBudget, budget_from_environment
+from app.working import MAX_LINES
 
 app = FastAPI(title="RevisionDen maths engine")
+
+# The budget for one request (app/budget.py): the work runs in a worker process that is killed
+# when it goes over. 5 s is over five times the slowest honest request measured (a 50-line piece
+# of working, 0.86 s) and inside the 8 s after which the API stops waiting. 256 MB, with the
+# 50 MB each of this process, the worker and the process that makes workers, fits the 512 MB the
+# service is deployed with. One worker: the service has one CPU, and two could not both use
+# their allowance in that memory.
+REQUEST_SECONDS = 5
+REQUEST_MEGABYTES = 256
+_budget: Budget | None = None
+
+
+def budget() -> Budget:
+    global _budget
+    if _budget is None:
+        _budget = budget_from_environment(REQUEST_SECONDS, REQUEST_MEGABYTES, start="forkserver")
+    return _budget
+
+
+def _within_budget(task: str, *arguments):
+    """The task's reply, as an HTTP reply. Stopped for going over its budget: 413 with
+    ``too_large``, which is neither right nor wrong (the API treats any reply that is not 200 or
+    an unreadable line as "not marked"). Refused by the engine: 400, as before."""
+    try:
+        reply = budget().run(task, *arguments)
+    except OverBudget as err:
+        return JSONResponse(status_code=413, content={"detail": str(err), "too_large": True})
+    if "refused" in reply:
+        content = {"detail": reply["refused"]}
+        if "unreadable_line" in reply:
+            # F27: which line to fix, so the student is asked to retype it (never marked wrong).
+            content["unreadable_line"] = reply["unreadable_line"]
+        return JSONResponse(status_code=400, content=content)
+    return reply
 
 
 class EquivalenceRequest(BaseModel):
@@ -79,40 +113,22 @@ def health():
 
 @app.post("/equivalent")
 def equivalent(req: EquivalenceRequest):
-    try:
-        return {"equivalent": are_equivalent(req.a, req.b)}
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
+    return _within_budget("equivalent", req.a, req.b)
 
 
 @app.post("/solutions")
 def solutions(req: SolutionsRequest):
-    try:
-        return {"correct": solutions_match(req.expression, req.answers, req.variable)}
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
+    return _within_budget("solutions", req.expression, req.answers, req.variable)
 
 
 @app.post("/check-working")
 def working(req: WorkingRequest):
     """Index (0-based) of the first line not equivalent to the one before, and final answer."""
     expected = req.expected.model_dump(exclude_none=True) if req.expected else None
-    try:
-        result = check_working(req.lines, expected)
-    except UnreadableLine as err:
-        # F27: which line to fix, so the student is asked to retype it (never marked wrong).
-        return JSONResponse(
-            status_code=400, content={"detail": str(err), "unreadable_line": err.line}
-        )
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
-    reply = {
-        "first_wrong_line": result.first_wrong_line,
-        "final_answer_correct": result.final_answer_correct,
-    }
+    reply = _within_budget("working", req.lines, expected)
     # Complex mode with a form asked: False means "right value, wrong form" (the answer is still
     # marked not correct); True means value and form are both right. Left out otherwise, so
     # replies for real working are exactly as before.
-    if result.final_answer_form_ok is not None:
-        reply["final_answer_form_ok"] = result.final_answer_form_ok
+    if isinstance(reply, dict) and reply.get("final_answer_form_ok") is None:
+        reply.pop("final_answer_form_ok", None)
     return reply

@@ -24,6 +24,23 @@ first line that does not follow from the line before (`null` when every step is 
 
 Exactly one of the three is given.
 
+## The budget: every check is stopped if it runs too long
+
+No rule on what is typed can say how long SymPy will take: a short number with nested roots can
+run for minutes. So all work runs in a separate worker process with a hard budget
+(`app/budget.py`), and going over stops the work itself (the worker is killed and replaced), not
+just the wait for it.
+
+| Where                                     | Time | Memory (above the loaded engine) | Over budget                                              |
+| ----------------------------------------- | ---- | -------------------------------- | -------------------------------------------------------- |
+| The service (each request)                | 5 s  | 256 MB                           | `413` with `{"too_large": true, "detail": "too large…"}` |
+| `python -m app.content_check` (per check) | 20 s | 256 MB                           | `{"ok": false, "outcome": "over_budget", "error": "…"}`  |
+
+Over budget is neither right nor wrong. Live, the API treats it as not marked; in content
+verification the item fails and the checks after it still run. `MATHS_BUDGET_SECONDS` and
+`MATHS_BUDGET_MEMORY_MB` change the numbers without a code change. An ordinary check pays under
+a millisecond for this.
+
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
 are content-checked with both, so live marking must send both for them
