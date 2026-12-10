@@ -190,7 +190,7 @@ and an option the engine cannot decide fails.
 | `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
 | `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
 | `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
-| `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
+| `... or ...`       | Any part is proved (proved false only when every part is false for every value of letters) |
 
 `defined(X)` is undecided when X exists for some values of a letter and not for others: an inverse or a
 divisor with letters, also a divisor written inside a matrix entry (`[[1/k]]`, even `[[k/k]]`), a power of a
