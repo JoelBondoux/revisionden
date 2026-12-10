@@ -212,12 +212,14 @@ def _check_powers_of_powers(tree: Expr) -> None:
             base.is_Pow and base.args[1].is_number and no_work(base.args[0]))
 
     def largest(part: Expr) -> Rational:
-        inside = max((largest(argument) for argument in part.args), default=Rational(1))
+        # Each part is looked at once: looking at a base a second time doubles the work with
+        # every layer of brackets.
+        sizes = [largest(argument) for argument in part.args]
         if not (part.is_Pow and part.args[1].is_number and part.args[1].is_real):
-            return inside
+            return max(sizes, default=Rational(1))
         if no_work(part.args[0]):
             return Rational(1)
-        size = max(abs(part.args[1]), 1) * largest(part.args[0])
+        size = max(abs(part.args[1]), 1) * sizes[0]
         if not size <= MAX_EXPONENT:
             raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
                              "(the exponents of a power of a power multiply)")

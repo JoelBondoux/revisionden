@@ -184,6 +184,27 @@ def test_a_power_of_a_power_counts_as_one_exponent(typed):
     assert time.monotonic() - start < 1
 
 
+@pytest.mark.parametrize("depth", [20, 40])
+@pytest.mark.parametrize("wrap", ["({})^1", "({})^(1/2)", "1^({})", "sin(({})^1)"])
+def test_checking_a_deeply_nested_power_does_not_visit_each_part_twice(wrap, depth):
+    """Codex on #724: the check looked at the base of every power twice, so each extra layer of
+    brackets doubled the work. x wrapped as (...)^1 forty times is 161 characters, within every
+    limit, and took about 2^40 steps. The work must grow with the length of what is written."""
+    import time
+
+    from app.equivalence import parse
+    typed = "x"
+    while len(wrap.format(typed)) <= 200 and typed.count("^") < depth:
+        typed = wrap.format(typed)
+    start = time.monotonic()
+    for evaluate in (True, False):
+        try:
+            parse(typed, evaluate=evaluate)
+        except ValueError:
+            pass                      # refused or read: either way, promptly
+    assert time.monotonic() - start < 1, typed
+
+
 @pytest.mark.parametrize(("typed", "same"), [
     ("(x^2)^3", "x^6"), ("sqrt(x^2 + 1)^4", "(x^2 + 1)^2"), ("(x^5)^10", "x^50"),
     ("((x+1)^2)^2*((x+1)^5)^5", "(x+1)^29"), ("(2^5)^10", "2^50"), ("1/(x^25)^2", "x^(-50)"),
