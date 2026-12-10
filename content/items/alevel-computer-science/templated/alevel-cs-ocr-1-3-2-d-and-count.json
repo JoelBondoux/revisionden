@@ -1,0 +1,562 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-01",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, office, 260, 50), (2, Ink, craft, 380, 40), (3, Eraser, office, 460, 25), (4, Pencil, craft, 310, 35) and (5, Pen, office, 320, 10). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 290;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'office' and Price > 290 are Eraser and Pen, so the query returns 2 rows.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-02",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, stationery, 80, 30), (2, Card, office, 480, 50), (3, Eraser, office, 280, 5), (4, Ruler, office, 120, 10) and (5, Stapler, stationery, 340, 60). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 210;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'office' and Price > 210 are Card and Eraser, so the query returns 2 rows.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-03",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 110, 45), (2, Pen, craft, 470, 5), (3, Eraser, office, 350, 15), (4, Marker, stationery, 410, 35) and (5, Pencil, stationery, 270, 50). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 110;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'stationery' and Price > 110 are Marker and Pencil, so the query returns 2 rows.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-04",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, stationery, 420, 45), (2, Stapler, stationery, 270, 30), (3, Tape, stationery, 60, 10), (4, Card, craft, 480, 55) and (5, Eraser, craft, 220, 20). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'craft' AND Price > 360;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["1"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'craft' and Price > 360 is Card, so the query returns 1 row.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-05",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 260, 20), (2, Tape, office, 410, 35), (3, Ink, stationery, 170, 40), (4, Paint, stationery, 450, 20) and (5, Marker, office, 350, 15). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 180;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'stationery' and Price > 180 are Pencil and Paint, so the query returns 2 rows.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-06",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, stationery, 220, 25), (2, Card, stationery, 400, 5), (3, Folder, stationery, 400, 50), (4, Stapler, craft, 290, 20) and (5, Marker, office, 80, 15). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'stationery' AND Price > 240;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["2"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'stationery' and Price > 240 are Card and Folder, so the query returns 2 rows.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-and-count-07",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-and-count",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 410, 15), (2, Pen, office, 140, 45), (3, Folder, stationery, 440, 0), (4, Marker, stationery, 450, 35) and (5, Pencil, stationery, 330, 15). Price is in pence. How many rows does this query return?",
+    "code": "SELECT Item\nFROM Product\nWHERE Category = 'office' AND Price > 170;",
+    "code_language": "sql",
+    "answer": {
+      "accepted": ["1"]
+    },
+    "marks": 1,
+    "hint": "Check each row against both parts of the condition; a row is returned only if it passes both.",
+    "explanation": "The rows where Category = 'office' and Price > 170 is Ruler, so the query returns 1 row.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In an SQL condition, AND is true only when both conditions are true.",
+        "ask": "In an SQL WHERE condition, when is A AND B true?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-3-2-d-and-count",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-and-count v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-and-count (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns that many rows, and the rows the explanation names are the ones that meet both conditions."
+        }
+      ]
+    }
+  }
+]
