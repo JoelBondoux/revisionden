@@ -371,6 +371,13 @@ BUILDS_A_HUGE_NUMBER = [
     _wrap("9", "exp(log({})*50)", 6), _wrap("9", "exp(50ln(abs({})))", 6),
     _wrap("3", "exp(49ln({}))*3", 6),
     "exp(50ln(" + "9^50*" * 20 + "9^50))", "exp(10000)*exp(-10000) + exp(99999999999)",
+    # Codex again: a huge negative exponent is a tiny number with a huge denominator.
+    "2^(exp(-1000000000000*ln(9^1)))", "exp(-1000000000000*ln(9))", "exp(-(10^12)ln(9))",
+    "abs(exp(-99999999ln(9)))", "sqrt(exp(-99999999ln(9)))", "exp(99999999ln(1/9))",
+    "1/exp(99999999ln(9))",
+    # And beside a letter: SymPy takes the number out of e^(x - 10^12 ln 9) and works it out.
+    "exp(x - 1000000000000ln(9))", "exp(x + 1000000000000ln(9))", "exp(99999ln(9) + x)*exp(-x)",
+    "exp(1000000000000(ln(9) - x))", "exp(x)*exp(y - 99999999ln(9))",
     # The same through a letter: the power is worked out to (x + 1)^2500.
     _wrap("x + 1", "exp(50ln({}))", 2), _wrap("x", "exp(50ln({}))", 3),
     "exp(50ln(x^50))", "exp(51ln(x))", "exp(2ln(x^26))",

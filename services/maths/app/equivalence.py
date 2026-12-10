@@ -48,6 +48,7 @@ from sympy import (
     tanh,
     zoo,
 )
+from sympy import re as real_part
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication,
@@ -294,11 +295,16 @@ def _is_e_to_the(part: Expr) -> bool:
 
 def _check_e_to_the(exponent: Expr, too_long: ValueError) -> None:
     """e^(...) is sized before it is worked out: e^(50 ln N) is N^50, however it is written.
-    If the exponent is a number, e to it has about exponent / ln 10 digits."""
-    if not exponent.is_number or exponent.has(zoo, oo, -oo, nan):
+
+    e to a number v has about |v| / ln 10 digits: above the decimal point when v is positive,
+    in the denominator when it is negative (e^(-50 ln 9) is 1/9^50). Beside a letter, SymPy
+    takes the number out and works it out all the same (e^(x + 50 ln 9) is 9^50 e^x), so it is
+    the part of the exponent without a letter that is sized."""
+    number = exponent.as_independent(*exponent.free_symbols, as_Add=True)[0]
+    if number.has(zoo, oo, -oo, nan):
         return
-    size = exponent.evalf(15)
-    if size.is_real and size > MAX_DIGITS * 2.302585:
+    size = real_part(number.evalf(15))
+    if not abs(size) <= MAX_DIGITS * 2.302585:
         raise too_long
 
 
