@@ -140,7 +140,10 @@ Tags: #product #rules #limits #defaults
   the board's additions, optional topics and required practicals are not in it (open question).
   `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
-  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  in `docs/design/alevel-physics-topic-map.md`. The tree sets `a_level_only: true` on the 55 and
+  `level_flags` `status: provisional` (lead, 2026-12-09; schema fields from S5, #754), so nothing
+  in it can be verified until a person checks the flags; the 2 part-flagged leaves are unflagged
+  until they have learning points.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
   `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
@@ -454,6 +457,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
+  of each kind before a repeat and never two back to back while another kind is left; repeats
+  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
