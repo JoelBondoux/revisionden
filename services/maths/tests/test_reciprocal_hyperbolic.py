@@ -77,6 +77,17 @@ def test_where_the_reciprocal_is_not_defined_neither_is_the_name(name):
         assert not are_equivalent(f"{name}(0)", value)
 
 
+@pytest.mark.parametrize("text, reciprocal", [
+    ("1/coth(0)", "1/(cosh(0)/sinh(0))"), ("1/cosech(0)", "1/(1/sinh(0))"), ("0*coth(0)", "0*(cosh(0)/sinh(0))"),
+])
+def test_dividing_by_a_name_that_has_no_value_has_no_value_either(text, reciprocal):
+    # 1/(1/0) is not 0: the reader no longer cancels a division by zero away, and the names get
+    # exactly what their reciprocals get.
+    for value in ["0", "1", text, reciprocal]:
+        assert not are_equivalent(text, value)
+        assert not are_equivalent(reciprocal, value)
+
+
 def test_equations_with_the_names_are_solved_like_their_reciprocals():
     assert solutions_match("sech(x) = 4/5", ["ln(2)", "-ln(2)"]) == solutions_match(
         "1/cosh(x) = 4/5", ["ln(2)", "-ln(2)"])
