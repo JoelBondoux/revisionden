@@ -1043,7 +1043,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   steps of a recurrence, 10,000 terms of a sum. As written (self-review, 2026-12-09): a binomial
   expression must have the form (a + bx)^n as written, a binomial answer must be defined
   wherever the expansion is used (8x^4/x is not 8x^3), and a formula answer in n must be defined
-  at every term. In `services/maths/app/sequences.py`.
+  at every term. "Every term" means every whole number the formula is used at, not every real
+  number (review, 2026-12-10): (4n - 1)(2n - 3)/(2n - 3) and 2(-3)^(n - 1) are accepted, and a
+  formula with no value at some term (0/(n - 200)) is refused for an nth-term or sum-formula
+  answer, for a period or a periodic, increasing or decreasing claim, and for the term of a sum
+  to infinity. Undecided is an error. In `services/maths/app/sequences.py`.
 - A-Level trigonometry methods, part A (S6, 2026-12-01): `triangle` (three of the sides and
   angles, at least one side: the engine picks the sine rule, the cosine rule or (1/2)ab sin C;
   impossible triangles are errors and the ambiguous case must say acute or obtuse), `sector`
