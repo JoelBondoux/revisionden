@@ -328,6 +328,29 @@ app can spread them as if they were one learning point (lead request 2026-12-10;
 - The family only steers serving, so a rebuild that adds or changes it keeps each item's review
   record and version (`build.SERVING_KEYS`).
 
+## A-Level Computer Science: a second kind of question on one-kind topics (S5, 2026-12-10)
+
+Lead plan 2026-12-10 (owner bug: alike questions back to back). Five topics had only one kind of
+question; each gains a second that changes the task and the opening, not only the numbers. Existing
+stems are not reworded (that would restart their review records); only new templates vary.
+
+- 1.4.1 (e) `hexadecimal-addition` (`alevel_cs.py`): "Add the hexadecimal numbers 24 and 6F." Two
+  two-digit numbers whose right-hand column carries, sum at most FF. The recheck adds column by
+  column with its own carry and checks both denary values and the sum the explanation gives.
+- 1.4.1 (h) `floating-point-subtraction` (`alevel_cs.py`): "Work out A - B, where A has mantissa
+  …", the format sentence after the task; the exponents differ. Family `cs-floating-point`. Engine
+  record and broken-intermediate tests as for addition.
+- 1.4.3 (a) `define-a-problem-count` (`alevel_cs_boolean.py`): the problem sentence first, then
+  "For how many of the 8 combinations of A, B and C is Q equal to 1?" (3 to 6). The recheck finds
+  the sentence's own rule and checks the count, the rows listed and the expression stated.
+- 1.4.3 (d) `gate-circuit-output` (`alevel_cs_boolean.py`): a circuit in one unambiguous sentence
+  ("A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose
+  output is Q", sometimes through a NOT gate), then Q for given inputs. The recheck works each gate
+  with Python's bit operators and checks every gate output the explanation gives.
+- 2.2.1 (c) `global-final-value` (`alevel_cs_programs.py`): "After this program runs, what value
+  does the global variable total hold?" A procedure adds to the global, another has a parameter
+  named total; no print. Family `cs-variable-scope`, shared with `local-and-global`.
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,

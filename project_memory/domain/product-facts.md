@@ -1343,6 +1343,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
   `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), in `alevel_cs.LOOK_ALIKE`; a test fails
   if two templates on different learning points open with the same six words without sharing one.
+- A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
+  question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
+  (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
+  `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
+  subtraction joins `cs-floating-point`; `global-final-value` and `local-and-global` form
+  `cs-variable-scope`. Existing stems are not reworded. All declare facts and need individual
+  approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

@@ -410,6 +410,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-e-hexadecimal-addition (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Add the hexadecimal numbers 24 and 6F. Give the answer in hexadecimal.
+
+- **Answer:** 93
+- **Explanation:** 24 is 36 and 6F is 111 in denary; 36 + 111 = 147, which is 93 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Add the hexadecimal numbers A7 and 3A. Give the answer in hexadecimal.
+
+- **Answer:** E1
+- **Explanation:** A7 is 167 and 3A is 58 in denary; 167 + 58 = 225, which is E1 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Add the hexadecimal numbers 8B and 5F. Give the answer in hexadecimal.
+
+- **Answer:** EA
+- **Explanation:** 8B is 139 and 5F is 95 in denary; 139 + 95 = 234, which is EA in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Add the hexadecimal numbers 4F and 56. Give the answer in hexadecimal.
+
+- **Answer:** A5
+- **Explanation:** 4F is 79 and 56 is 86 in denary; 79 + 86 = 165, which is A5 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Add the hexadecimal numbers 5E and 82. Give the answer in hexadecimal.
+
+- **Answer:** E0
+- **Explanation:** 5E is 94 and 82 is 130 in denary; 94 + 130 = 224, which is E0 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Add the hexadecimal numbers 4A and 4B. Give the answer in hexadecimal.
+
+- **Answer:** 95
+- **Explanation:** 4A is 74 and 4B is 75 in denary; 74 + 75 = 149, which is 95 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Add the hexadecimal numbers 1C and 64. Give the answer in hexadecimal.
+
+- **Answer:** 80
+- **Explanation:** 1C is 28 and 64 is 100 in denary; 28 + 100 = 128, which is 80 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
 
 ### 1. Write the hexadecimal number BA as an 8-bit binary number.
@@ -767,6 +818,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
 - Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-h-floating-point-subtraction (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Work out A - B, where A has mantissa 10011111 and exponent 0000, and B has mantissa 10110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101010 1111
+- **Explanation:** A is -0.7578125 and B is -1.171875. A - B is 0.4140625. Normalised, that is mantissa 01101010 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Work out A - B, where A has mantissa 10100011 and exponent 0010, and B has mantissa 10111101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10001001 0001
+- **Explanation:** A is -2.90625 and B is -1.046875. A - B is -1.859375. Normalised, that is mantissa 10001001 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Work out A - B, where A has mantissa 10110100 and exponent 0001, and B has mantissa 10010011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01011010 0011
+- **Explanation:** A is -1.1875 and B is -6.8125. A - B is 5.625. Normalised, that is mantissa 01011010 and exponent 0011.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Work out A - B, where A has mantissa 01101000 and exponent 1111, and B has mantissa 01001011 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10100100 1110
+- **Explanation:** A is 0.40625 and B is 0.5859375. A - B is -0.1796875. Normalised, that is mantissa 10100100 and exponent 1110.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Work out A - B, where A has mantissa 01110001 and exponent 0010, and B has mantissa 01110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101101 0001
+- **Explanation:** A is 3.53125 and B is 1.828125. A - B is 1.703125. Normalised, that is mantissa 01101101 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Work out A - B, where A has mantissa 10101110 and exponent 0001, and B has mantissa 10010100 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10010000 1111
+- **Explanation:** A is -1.28125 and B is -0.84375. A - B is -0.4375. Normalised, that is mantissa 10010000 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Work out A - B, where A has mantissa 10100101 and exponent 0100, and B has mantissa 10101000 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111011 0100
+- **Explanation:** A is -11.375 and B is -2.75. A - B is -8.625. Normalised, that is mantissa 10111011 and exponent 0100.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
@@ -919,6 +1021,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** ¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+## alevel-cs-ocr-1-4-3-a-define-a-problem-count (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Q is 1 when exactly one of B and A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = B ⊕ A, which is 1 for ABC = 010, 011, 100 and 101, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Q is 1 only when B is 1 and at least one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 3
+- **Explanation:** Q = (A ∨ C) ∧ B, which is 1 for ABC = 011, 110 and 111, so Q is 1 for 3 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ ¬B) ∨ A, which is 1 for ABC = 001, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ B) ∨ A, which is 1 for ABC = 011, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Q is 1 when exactly one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = A ⊕ C, which is 1 for ABC = 001, 011, 100 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Q is 1 when B is 1, when A is 1, or when both are 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 6
+- **Explanation:** Q = B ∨ A, which is 1 for ABC = 010, 011, 100, 101, 110 and 111, so Q is 1 for 6 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Q is 1 when exactly one of C and B is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = C ⊕ B, which is 1 for ABC = 001, 010, 101 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -1225,6 +1378,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-circuit-output (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0; the NOT gate gives NOT 0 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the OR gate gives 0 OR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an AND gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The XOR gate gives 0 XOR 1 = 1; the AND gate gives 1 AND 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 1 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the XOR gate gives 0 XOR 1 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -2296,6 +2500,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Inside bump the parameter count is 4 + 8 = 12; the global count stays 6, so the program prints 12, then 6.
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-c-global-final-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 18
+- **Explanation:** addOn(8) changes the global total to 6 + 8 = 14; scale works on its own parameter total, so the global total stays 14; addOn(4) changes it to 14 + 4 = 18, so the global total ends as 18.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(5) changes the global total to 9 + 5 = 14; scale works on its own parameter total, so the global total stays 14; addOn(6) changes it to 14 + 6 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 16
+- **Explanation:** addOn(5) changes the global total to 4 + 5 = 9; scale works on its own parameter total, so the global total stays 9; addOn(7) changes it to 9 + 7 = 16, so the global total ends as 16.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 11
+- **Explanation:** addOn(5) changes the global total to 3 + 5 = 8; scale works on its own parameter total, so the global total stays 8; addOn(3) changes it to 8 + 3 = 11, so the global total ends as 11.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(9) changes the global total to 8 + 9 = 17; scale works on its own parameter total, so the global total stays 17; addOn(3) changes it to 17 + 3 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 15
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(2) changes it to 13 + 2 = 15, so the global total ends as 15.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 17
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 

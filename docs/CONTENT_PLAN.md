@@ -276,6 +276,12 @@ Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template 
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
+Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
+topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
+counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
+a global variable's final value (2.2.1 (c)). Each cites as its topic's other items do. All list
+`facts` and need individual human approval.
+
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
 software". All 35 list `facts` and need individual human approval.

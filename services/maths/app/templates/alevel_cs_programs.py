@@ -124,6 +124,10 @@ SCOPE_FACT = _fact(
     "A parameter is local to its subroutine: changing it does not change a global variable with "
     "the same name.",
     "Does changing a subroutine's parameter change a global variable with the same name?")
+GLOBAL_FACT = _fact(
+    "A subroutine that changes a global variable, and has no local variable or parameter of the "
+    "same name, changes the global variable itself.",
+    "Does a subroutine that assigns to a global variable (with no local of that name) change it?")
 BYREF_FACT = _fact(
     "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
     "byVal parameter is a copy, so changing it does not.",
@@ -449,6 +453,41 @@ def _check_shadow(p, item):
     return errors
 
 
+def _global_working(g, k, a1, a2):
+    first, final = g + a1, g + a1 + a2
+    return (f"addOn({a1}) changes the global total to {g} + {a1} = {first}; scale works on its "
+            f"own parameter total, so the global total stays {first}; addOn({a2}) changes it to "
+            f"{first} + {a2} = {final}, so the global total ends as {final}."), final
+
+
+def _write_global(p):
+    g, k, a1, a2 = p["g"], p["k"], p["a1"], p["a2"]
+    program = (f"global total = {g}\nprocedure addOn(n)\n    total = total + n\nendprocedure\n"
+               f"procedure scale(total)\n    total = total * {k}\nendprocedure\naddOn({a1})\n"
+               f"scale(total)\naddOn({a2})")
+    final = pseudocode.run(program).variables["total"]
+    explanation, _ = _global_working(g, k, a1, a2)
+    return _short(
+        "After this program runs, what value does the global variable total hold? The parameter "
+        "total of scale is local to scale.\n\n" + program,
+        str(final),
+        "Follow each call in order, and ask whether it changes the global total or only a local "
+        "copy.",
+        explanation)
+
+
+def _check_global(p, item):
+    src = _program(item)
+    g = int(_find(r"^global total = (-?\d+)$", src).group(1))
+    k = int(_find(r"^    total = total \* (-?\d+)$", src).group(1))
+    a1, a2 = (int(x) for x in re.findall(r"^addOn\((-?\d+)\)$", src, re.M))
+    explanation, final = _global_working(g, k, a1, a2)
+    errors = _same(item, str(final))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's values after each call are wrong")
+    return errors
+
+
 # ---- 2.2.1 (d) modularity and parameter passing ----
 
 def _write_by_ref(p):
@@ -618,6 +657,8 @@ ESTABLISHED = {
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
                         "global's values the explanation states are right.",
+    "global-final-value": "the global total ends with that value, and the values the explanation "
+                          "gives after each call are right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -715,6 +756,10 @@ TEMPLATES = [
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
        facts=(SCOPE_FACT,)),
+    _t("global-final-value", "c", "2-2-1", _write_global, _check_global,
+       [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
+       [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT)),
     _t("by-ref-and-by-val", "d", "2-2-1", _write_by_ref, _check_by_ref,
        [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4)], facts=(BYREF_FACT,)),
     _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
