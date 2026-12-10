@@ -735,6 +735,14 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   right now, so this one's skipped. No XP lost." and Continue moves on.
 - Implemented in `selectableItem` and `markItem` (`apps/api/src/learning/items.ts`),
   `UnmarkedAttemptResponseSchema` in core and `LessonPlayer.tsx`.
+- **Time cap (F43).** Every call to the maths engine is cut off after 8 seconds, reply included
+  (`MATHS_ENGINE_TIMEOUT_MS`, an abort signal in `createMathsEngineClient`). An engine that is too
+  slow, cannot be reached, replies with an error or sends a reply that cannot be read takes the
+  same path as no engine: the answer is unmarked (`{ unmarked: true, itemId }`), nothing is
+  saved (no attempt, XP, streak, combo, mastery or flashcard change) and it is never counted as
+  wrong. The lesson shows the same line ("We can't mark typed working right now, so this one's
+  skipped. No XP lost.") and Continue moves on. Before F43 an unreachable engine gave the pupil
+  a "Something went wrong" error. A line the engine cannot read (F27) is unchanged.
 
 ## A line of typed working the engine cannot read (F27, owner ruling 2026-12-01)
 

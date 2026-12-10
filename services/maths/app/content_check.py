@@ -25,7 +25,8 @@ Each check has an ``id`` and a ``kind``:
   the A-Level kinds always read it that way.
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
   ``complex_solve``. Only these read ``i`` as the imaginary unit.
-- Matrices (``app/matrices.py``, opt-in): ``matrix_value``. Only this reads square brackets.
+- Matrices (``app/matrices.py``, opt-in): ``matrix_value``, and ``matrix_choice`` for multiple
+  choice (``app/matrix_choice.py``). Only these read square brackets.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -43,7 +44,7 @@ from typing import Callable, TextIO
 from sympy import N, Rational, sstr
 
 from app import (
-    calculus, complex_numbers, equation, facts, functions, matrices, partial_fractions,
+    calculus, complex_numbers, equation, facts, functions, matrices, matrix_choice, partial_fractions,
 )
 from app.cs import facts as cs_facts
 from app.equivalence import (
@@ -269,6 +270,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **equation.KINDS,
     **complex_numbers.KINDS,
     **matrices.KINDS,
+    **matrix_choice.KINDS,
 }
 
 

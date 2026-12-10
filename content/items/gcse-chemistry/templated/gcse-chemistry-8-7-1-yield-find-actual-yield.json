@@ -1,0 +1,367 @@
+[
+  {
+    "id": "gcse-chemistry-8-7-1-t-yield-find-actual-yield-01",
+    "topic": "gcse-chemistry-8-7-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-1-lp-yield-rearrange",
+    "expected_seconds": 100,
+    "prompt": "The theoretical yield of a product is 64 g. The percentage yield is 25%. Calculate the actual yield. Give your answer in grams (g).",
+    "answer": { "value": "16", "unit": "g" },
+    "verify": { "expression": "25 * 64 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 25 × 64 ÷ 100", "A1 for 16"],
+    "hint": "Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make actual yield the subject.",
+    "explanation": "Percentage yield = actual yield ÷ theoretical yield × 100, so actual yield = percentage yield × theoretical yield ÷ 100 = 25 × 64 ÷ 100 = 16 g.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-chemistry-result-percentage-yield"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-1-yield-find-actual-yield", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-1-yield-find-actual-yield v1",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Generated from template gcse-chemistry-8-7-1-yield-find-actual-yield (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:34Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:34Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-1-t-yield-find-actual-yield-02",
+    "topic": "gcse-chemistry-8-7-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-1-lp-yield-rearrange",
+    "expected_seconds": 100,
+    "prompt": "The theoretical yield of a product is 36 g. The percentage yield is 10%. Calculate the actual yield. Give your answer in grams (g).",
+    "answer": { "value": "3.6", "unit": "g" },
+    "verify": { "expression": "10 * 36 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 10 × 36 ÷ 100", "A1 for 3.6"],
+    "hint": "Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make actual yield the subject.",
+    "explanation": "Percentage yield = actual yield ÷ theoretical yield × 100, so actual yield = percentage yield × theoretical yield ÷ 100 = 10 × 36 ÷ 100 = 3.6 g.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-chemistry-result-percentage-yield"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-1-yield-find-actual-yield", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-1-yield-find-actual-yield v1",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Generated from template gcse-chemistry-8-7-1-yield-find-actual-yield (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:35Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:35Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-1-t-yield-find-actual-yield-03",
+    "topic": "gcse-chemistry-8-7-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-1-lp-yield-rearrange",
+    "expected_seconds": 100,
+    "prompt": "The theoretical yield of a product is 84 g. The percentage yield is 10%. Calculate the actual yield. Give your answer in grams (g).",
+    "answer": { "value": "8.4", "unit": "g" },
+    "verify": { "expression": "10 * 84 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 10 × 84 ÷ 100", "A1 for 8.4"],
+    "hint": "Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make actual yield the subject.",
+    "explanation": "Percentage yield = actual yield ÷ theoretical yield × 100, so actual yield = percentage yield × theoretical yield ÷ 100 = 10 × 84 ÷ 100 = 8.4 g.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-chemistry-result-percentage-yield"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-1-yield-find-actual-yield", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-1-yield-find-actual-yield v1",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Generated from template gcse-chemistry-8-7-1-yield-find-actual-yield (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:35Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:36Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-1-t-yield-find-actual-yield-04",
+    "topic": "gcse-chemistry-8-7-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-1-lp-yield-rearrange",
+    "expected_seconds": 100,
+    "prompt": "The theoretical yield of a product is 68 g. The percentage yield is 20%. Calculate the actual yield. Give your answer in grams (g).",
+    "answer": { "value": "13.6", "unit": "g" },
+    "verify": { "expression": "20 * 68 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 20 × 68 ÷ 100", "A1 for 13.6"],
+    "hint": "Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make actual yield the subject.",
+    "explanation": "Percentage yield = actual yield ÷ theoretical yield × 100, so actual yield = percentage yield × theoretical yield ÷ 100 = 20 × 68 ÷ 100 = 13.6 g.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-chemistry-result-percentage-yield"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-1-yield-find-actual-yield", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-1-yield-find-actual-yield v1",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Generated from template gcse-chemistry-8-7-1-yield-find-actual-yield (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:36Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:37Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-1-t-yield-find-actual-yield-05",
+    "topic": "gcse-chemistry-8-7-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-1-lp-yield-rearrange",
+    "expected_seconds": 100,
+    "prompt": "The theoretical yield of a product is 104 g. The percentage yield is 95%. Calculate the actual yield. Give your answer in grams (g).",
+    "answer": { "value": "98.8", "unit": "g" },
+    "verify": { "expression": "95 * 104 / 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 95 × 104 ÷ 100", "A1 for 98.8"],
+    "hint": "Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make actual yield the subject.",
+    "explanation": "Percentage yield = actual yield ÷ theoretical yield × 100, so actual yield = percentage yield × theoretical yield ÷ 100 = 95 × 104 ÷ 100 = 98.8 g.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-chemistry-result-percentage-yield"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-1-yield-find-actual-yield", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-1-yield-find-actual-yield v1",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Generated from template gcse-chemistry-8-7-1-yield-find-actual-yield (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T12:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:37Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T08:10:38Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
