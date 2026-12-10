@@ -60,6 +60,8 @@ from app.notation import normalise
 
 MAX_LENGTH = 200
 MAX_EXPONENT = 50
+# No number longer than this is built while reading. Python itself will not print one longer.
+MAX_DIGITS = 4300
 
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|\s]+$")
 SCIENTIFIC_LITERAL = re.compile(r"\d\.?[eE][+-]?\d")
@@ -90,6 +92,19 @@ TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_x
 # same thing to every check, evaluated or as written, and the division is there to be seen.
 RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
 MAX_REWRITTEN = 2000
+
+
+def _as_written(function):
+    # SymPy's parser passes evaluate=False itself, but only to the names it knows: not to abs
+    # or to the A-Level names (arcsin, arsinh), which then work out everything inside them.
+    if function is sqrt:
+        return lambda inside, evaluate=False: Pow(inside, Rational(1, 2), evaluate=False)
+    return lambda *inside, evaluate=False: function(*inside, evaluate=False)
+
+
+# The reader's functions, building what was written and working nothing out.
+_AS_WRITTEN = {name: _as_written(function) for name, function in FUNCTIONS.items()
+               if name != "pi"}
 
 
 def is_name(word: str, extra=()) -> bool:
@@ -218,16 +233,21 @@ def _hidden_non_number(tree: Expr) -> bool:
     ((1^50)^50)^50 is still read (typed working relies on it); that is decided from the written
     literal, never from a base that only works out to 1."""
     found = False
+    too_long = ValueError("The expression is too large to read: it works out to a number of more "
+                          f"than {MAX_DIGITS} digits")
 
-    def value_of(part: Expr) -> tuple[Expr, Rational, bool]:
-        """The part's value, the largest product of exponents in it, and whether it is a
-        written 0, 1 or -1 to some power."""
+    def value_of(part: Expr) -> tuple[Expr, Rational, bool, int]:
+        """The part's value, the largest product of exponents in it, whether it is a written
+        0, 1 or -1 to some power, and an upper bound on the digits of the numbers in it."""
         nonlocal found
         if not part.args:
-            return part, Rational(1), part in (0, 1, -1)
+            return part, Rational(1), part in (0, 1, -1), _digits(part)
         below = [value_of(argument) for argument in part.args]
-        inside = [value for value, _, _ in below]
-        size = max(size for _, size, _ in below)
+        inside = [value for value, _, _, _ in below]
+        size = max(size for _, size, _, _ in below)
+        # Sized from the parts before it is built: a product or a sum is no longer than its
+        # parts together, and nor is a power whose exponent keeps a letter.
+        digits = sum(digits for _, _, _, digits in below)
         no_work = False
         if part.is_Pow and inside[1].is_number and not inside[1].has(zoo, oo, -oo, nan):
             if not abs(inside[1]) <= MAX_EXPONENT:
@@ -237,12 +257,49 @@ def _hidden_non_number(tree: Expr) -> bool:
             if not size <= MAX_EXPONENT:
                 raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
                                  "(the exponents of a power of a power multiply)")
+            if not no_work:                               # 1 to any power is still 1
+                digits = below[1][3] + below[0][3] * (int(abs(inside[1])) + 1)
+        if _is_e_to_the(part):
+            _check_e_to_the(inside[-1], too_long)
+        if digits > MAX_DIGITS:
+            raise too_long
         value = part.func(*inside)
+        if _is_e_to_the(part) or not (part.is_Add or part.is_Mul or part.is_Pow):
+            # A function can hand back a power or a number its parts did not show: e^(50 ln 9)
+            # is 9^50, sinh(ln 9) is 40/9. What came back is measured before anything is built
+            # on it, and a power it worked out to is held to the exponent limit.
+            if any(power.exp.is_number and not abs(power.exp) <= MAX_EXPONENT
+                   for power in value.atoms(Pow)):
+                raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
+            digits = max(digits, sum(_digits(number) for number in value.atoms(Rational)))
+            if digits > MAX_DIGITS:
+                raise too_long
         found = found or value.has(zoo, oo, -oo, nan)
-        return value, size, no_work
+        return value, size, no_work, digits
 
     value_of(tree)
     return found
+
+
+def _digits(number: Expr) -> int:
+    """How many digits a written number has (top and bottom of a fraction together)."""
+    if not number.is_Rational:
+        return 0
+    return sum(abs(int(side)).bit_length() * 30103 // 100000 + 1 for side in (number.p, number.q))
+
+
+def _is_e_to_the(part: Expr) -> bool:
+    return part.func == exp or (part.is_Pow and part.args[0] == E)
+
+
+def _check_e_to_the(exponent: Expr, too_long: ValueError) -> None:
+    """e^(...) is sized before it is worked out: e^(50 ln N) is N^50, however it is written.
+    If the exponent is a number, e to it has about exponent / ln 10 digits."""
+    if not exponent.is_number or exponent.has(zoo, oo, -oo, nan):
+        return
+    size = exponent.evalf(15)
+    if size.is_real and size > MAX_DIGITS * 2.302585:
+        raise too_long
 
 
 def parse(
@@ -274,16 +331,25 @@ def parse(
     euler_name = {"e": E} if euler else {}
     names = {**_names(), **(functions or {}), **euler_name, **(names or {})}
     try:
-        unevaluated = parse_expr(
-            text,
-            local_dict=names,
-            global_dict={"__builtins__": {}, **_sympy_core()},
-            transformations=transformations,
-            evaluate=False,
+        # Read twice with nothing multiplied out. ``written`` works nothing out at all, so the
+        # walk below meets every part before SymPy has built it. ``unevaluated`` is SymPy's own
+        # evaluate=False, which still works out each function call as it reads (abs(exp(50 ln 9))
+        # is already 9^50 in its tree), so it is only read once the walk has passed.
+        written, unevaluated = (
+            lambda known=known: parse_expr(
+                text,
+                local_dict=known,
+                global_dict={"__builtins__": {}, **_sympy_core()},
+                transformations=transformations,
+                evaluate=False,
+            )
+            for known in ({**names, **_AS_WRITTEN}, names)
         )
-        if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
+        written = written()
+        if not isinstance(written, Expr):  # a bare function name such as "abs"
             raise ValueError(f"Could not read expression: {typed!r}")
-        not_a_number = _hidden_non_number(unevaluated)
+        not_a_number = _hidden_non_number(written)
+        unevaluated = unevaluated()
         if not not_a_number:
             _check_powers(unevaluated)
         if not evaluate:

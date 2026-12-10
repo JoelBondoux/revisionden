@@ -354,3 +354,104 @@ def test_a_tower_whose_exponents_keep_their_letter_is_read_or_refused_at_once(ty
         except ValueError:
             pass
     assert time.monotonic() - start < 1, typed
+
+
+# --- no huge number is ever built while reading (Codex on #724, third shape, 2026-12-10) ------
+
+def _wrap(inner: str, layer: str, layers: int) -> str:
+    for _ in range(layers):
+        inner = layer.format(inner)
+    return inner
+
+
+BUILDS_A_HUGE_NUMBER = [
+    # Codex: exp(50*log(s)) is s^50, built by SymPy when exp is rebuilt, never met as a power.
+    "2^(" + _wrap("9^1", "exp(50*log({}))", 6) + ")", _wrap("9", "exp(50*log({}))", 6),
+    _wrap("9", "exp(50ln({}))", 6), "sqrt(" + _wrap("9", "exp(50*log({}))", 5) + ")",
+    _wrap("9", "exp(log({})*50)", 6), _wrap("9", "exp(50ln(abs({})))", 6),
+    _wrap("3", "exp(49ln({}))*3", 6),
+    "exp(50ln(" + "9^50*" * 20 + "9^50))", "exp(10000)*exp(-10000) + exp(99999999999)",
+    # The same through a letter: the power is worked out to (x + 1)^2500.
+    _wrap("x + 1", "exp(50ln({}))", 2), _wrap("x", "exp(50ln({}))", 3),
+    "exp(50ln(x^50))", "exp(51ln(x))", "exp(2ln(x^26))",
+    # Products and sums of numbers that are each within the limit.
+    "*".join(["99999999999999999999^50"] * 5), "x + " + "*".join(["(1/99999999999999999999)^50"] * 5),
+]
+
+
+@pytest.mark.parametrize("typed", sorted(set(BUILDS_A_HUGE_NUMBER)))
+def test_nothing_that_would_build_a_huge_number_is_worked_out(typed):
+    """The invariant: no number of more than 4300 digits is built while an expression is read.
+    A power, a product, a sum and e^(...) are sized from their parts before they are built;
+    whatever any other function returns is measured before anything is built on top of it."""
+    import time
+
+    from app.equivalence import parse
+    assert len(typed) <= 200, len(typed)
+    start = time.monotonic()
+    for evaluate in (True, False):
+        with pytest.raises(ValueError, match="Exponents larger than 50|too large to read"):
+            parse(typed, evaluate=evaluate)
+    assert time.monotonic() - start < 1
+
+
+ADVERSARIAL = sorted(set(BUILDS_A_HUGE_NUMBER)) + [
+    "9^50*" * 30 + "9^50", _wrap("9^50", "({0})*({0})", 4), "(99999999999999999999^5)^10",
+    _wrap("9", "cosh(50*arcosh({}))", 5), _wrap("9", "sinh(ln({}))^7", 3),
+    _wrap("3", "exp({})", 6), "tanh(ln(99999999999999999999^50))^50", "exp(50)^50",
+    "abs(" * 20 + "9^50" + ")" * 20, "cosh(ln(9^50))*sinh(ln(9^50))*tanh(ln(9^50))",
+    "(1/3 + 1/7)^50*(2/9 - 5/11)^50", "sqrt(9^50)^50", "exp(50ln(9))^(1/50)",
+]
+
+
+def test_no_number_of_more_than_the_limit_is_ever_built_while_reading(monkeypatch):
+    """Counted, not timed: every whole number SymPy makes while these are read is measured as
+    it is made. Read or refused, none is longer than the limit."""
+    from sympy import Integer
+
+    from app import equivalence
+
+    longest = 0
+    made = Integer.__new__.__wrapped__ if hasattr(Integer.__new__, "__wrapped__") else None
+    assert made is not None                    # SymPy caches Integer(...); measure underneath
+
+    def measured(cls, i):
+        nonlocal longest
+        number = made(cls, i)
+        longest = max(longest, abs(int(number)).bit_length())
+        return number
+
+    monkeypatch.setattr(Integer, "__new__", measured)
+    for typed in ADVERSARIAL:
+        for evaluate in (True, False):
+            try:
+                equivalence.parse(typed, evaluate=evaluate)
+            except ValueError:
+                pass
+    assert 0 < longest * 30103 // 100000 + 1 <= equivalence.MAX_DIGITS
+
+
+BOUNDED_BY = {
+    # Every name the reader accepts, and what bounds the size of what it gives back.
+    "sqrt": "a power (exponent 1/2): the power rules; a root is never longer than what it is of",
+    "exp": "sized before it is worked out: refused if e^(...) would have more digits than the "
+           "limit, and refused if it works out to a power above the exponent limit",
+    "log": "shorter than what it is of", "ln": "shorter than what it is of",
+    "sin": "stays as written or an exact value", "cos": "stays as written or an exact value",
+    "tan": "stays as written or an exact value",
+    "pi": "a constant", "abs": "the same size as what it is of",
+    "sinh": "of a logarithm it is a fraction about twice as long; measured after",
+    "cosh": "of a logarithm it is a fraction about twice as long; measured after",
+    "tanh": "of a logarithm it is a fraction about twice as long; measured after",
+    "arsinh": "stays as written or a logarithm", "arcosh": "stays as written or a logarithm",
+    "artanh": "stays as written or a logarithm", "arcsin": "stays as written or an exact value",
+    "arccos": "stays as written or an exact value", "arctan": "stays as written or an exact value",
+}
+
+
+def test_every_name_the_reader_accepts_has_a_stated_bound_on_what_it_builds():
+    """A new name (a factorial, a binomial) could build a huge number in one step. Adding one to
+    the reader fails here until its bound is thought about and written down."""
+    from app.equivalence import FUNCTIONS, RECIPROCALS
+    assert set(BOUNDED_BY) == set(FUNCTIONS)
+    assert set(RECIPROCALS) == {"sec", "cosec", "cot"}     # rewritten to 1/cos, 1/sin, cos/sin

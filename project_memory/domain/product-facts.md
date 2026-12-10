@@ -812,7 +812,10 @@ Tags: #product #rules #limits #defaults
   counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
   worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
   One pass over the written tree, in `services/maths/app/equivalence.py`
-  (`_hidden_non_number`).
+  (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
+  is built while reading (a power, product, sum and e^(...) are sized from their parts before
+  they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
+  and exp(10^9) are refused as "too large to read".
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
