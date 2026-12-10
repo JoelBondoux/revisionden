@@ -50,15 +50,25 @@ export function refusalLine(views: readonly SubjectView[]): string {
 
 /**
  * An existing pair the server reports (`clashesWith` on GET /v1/students/:id/subjects, F40): the
- * course first (the subject with the most clashes), then the subjects it clashes with. Null when
- * nothing clashes. The rule itself lives on the server.
+ * course first, then the subjects it clashes with. Null when nothing clashes. The course is the
+ * clashing subject that GET /v1/subjects says draws on others (`drawsOn`), never a subject id.
+ * Before that list loads, the subject with the most clashes stands in. Ties go to the lower id, so
+ * the server's order never changes the answer. The rule itself lives on the server.
  */
 export function reportedClash(
   subjects: readonly { subjectId: string; clashesWith?: readonly string[] }[],
+  views: readonly SubjectView[],
 ): { course: string; subjects: readonly string[] } | null {
-  const course = [...subjects]
-    .filter((s) => (s.clashesWith ?? []).length > 0)
-    .sort((a, b) => (b.clashesWith?.length ?? 0) - (a.clashesWith?.length ?? 0))[0];
+  const isCourse = (id: string) => courses(views).some((c) => c.subjectId === id);
+  const clashes = (s: { clashesWith?: readonly string[] }) => s.clashesWith?.length ?? 0;
+  const course = subjects
+    .filter((s) => clashes(s) > 0)
+    .sort(
+      (a, b) =>
+        Number(isCourse(b.subjectId)) - Number(isCourse(a.subjectId)) ||
+        clashes(b) - clashes(a) ||
+        a.subjectId.localeCompare(b.subjectId),
+    )[0];
   return course ? { course: course.subjectId, subjects: course.clashesWith ?? [] } : null;
 }
 

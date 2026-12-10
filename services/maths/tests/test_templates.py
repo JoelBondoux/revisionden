@@ -275,6 +275,18 @@ def test_check_reports_a_missing_or_edited_file(tmp_path):
     assert any("differs" in p for p in build.check(tmp_path))
 
 
+def test_check_reports_a_stale_look_alike_family(tmp_path):
+    # Codex on #798: a rebuild keeps review records when only the family changes, but the
+    # freshness check must still see a committed file whose family is stale or missing.
+    template = replace(TEMPLATES[0], look_alike="maths-family")
+    path = build.build_file(template, tmp_path, NOW, count=1)
+    items = json.loads(path.read_text())
+    del items[0]["look_alike"]
+    path.write_text(json.dumps(items))
+    course = replace(build.DEFAULT, templates=[template])
+    assert any("differs" in p for p in build.check(tmp_path, count=1, course=course))
+
+
 def test_the_command_line_builds_or_checks(tmp_path, capsys):
     assert build.main(["--out", str(tmp_path), "--now", NOW]) == 0
     assert build.main(["--out", str(tmp_path), "--check"]) == 0

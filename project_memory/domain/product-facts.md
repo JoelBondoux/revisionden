@@ -222,7 +222,8 @@ Tags: #product #rules #limits #defaults
   loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
   exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
   "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
-  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  child is not taking. The notice names the course as the clashing subject GET /v1/subjects says
+  draws on others (W38), so a one-to-one pair reads the same whichever order the server lists it. On the parent dashboard (and its PDF) a Combined pupil's Biology,
   Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
   (paired grade)" row shows the pair's grade, with its target from the paired scale. The
   map's Subject selection labels a science reached through Combined Science.
@@ -356,6 +357,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used; parked by the owner on 2026-12-10 ("leave
+  PubChem parked for now"), not rejected, and no compound page was opened. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
@@ -371,6 +377,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
   ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
   The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
+  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
+  `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
+  row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
+  `human-approval` check on each); nothing uses them yet. Ethanol is written C2H5OH;
+  marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
+  fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
@@ -1311,9 +1328,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
 - Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
-  test job 30 (usually 13-17), the Playwright shards and tier 1 contrast 15, tier 2 contrast 45,
-  deploys 15 (maths 30), small jobs 5-10. Jobs that call a reusable workflow inherit the called
-  jobs' limits. `scripts/workflow-timeouts.test.mjs` fails if a job has none.
+  test job 30 (usually 13-17), the maths engine (Python) tests 20 (usually 5-7, #800), the
+  Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
+  5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
+  `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
+  any job id (capitals, underscores) and trailing comments, and fails if a workflow has no jobs
+  block it can read (G22).
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
@@ -1344,6 +1364,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Recording checks (S4, lead ruling 2026-12-10): `content:quote-check` and `content:exact-check`
+  `--write` over the whole folder needs `--all` (otherwise it writes nothing and prints how many
+  files it would rewrite); `--only <id>` writes one entry. A rerun replaces a check in place and
+  gives it a fresh `at` (kept on purpose: the failed-batch recheck, `recheckedSince`, reads it),
+  so a second run changes nothing else. `docs/VERIFICATION.md` section 9.
 - Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
   source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
   by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
