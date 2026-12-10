@@ -51,8 +51,19 @@ OUT_DIR = DEFAULT.out_dir
 COUNT = DEFAULT.count
 
 
+# Fields that only steer how the app serves an item, not what it asks or accepts: a change to one
+# keeps the item's review record (the look-alike family, lead request 2026-12-10).
+SERVING_KEYS = ("look_alike",)
+
+
 def _content(item: dict) -> dict:
+    """What a committed file must match a fresh generation on (the family included)."""
     return {k: v for k, v in item.items() if k not in REVIEW_KEYS}
+
+
+def _reviewed(item: dict) -> dict:
+    """What the review record vouches for: a change outside it keeps the record."""
+    return {k: v for k, v in item.items() if k not in REVIEW_KEYS + SERVING_KEYS}
 
 
 def _load(path: Path) -> list[dict]:
@@ -80,7 +91,7 @@ def build_file(template, out_dir: Path, now: str, count: int = COUNT) -> Path:
         before = old.get(item["id"])
         if before is None:
             continue
-        if _content(before) == _content(item):
+        if _reviewed(before) == _reviewed(item):
             for key in REVIEW_KEYS:
                 item[key] = before[key]
         else:
