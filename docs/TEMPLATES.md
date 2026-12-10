@@ -71,7 +71,8 @@ gemini --only <id> --write`, `pnpm content:validate`, then the owner's review qu
   prettier step lays it out exactly as the content tools write JSON when they record a check
   (`scripts/verify/content-files.mjs`, prettier over `JSON.stringify`), so neither side rewrites
   the other's layout. `pnpm test:scripts` fails, naming the file, if a template file drifts from
-  that layout; pytest fails if `docs/TEMPLATE_PREVIEW.md` is out of date with the items.
+  that layout; pytest fails if any course's preview (`docs/TEMPLATE_PREVIEW*.md`) is out of date
+  with its items.
 - A rebuild keeps the review record (`verification`, `checked_by`) of every item whose content
   is unchanged, so pipeline results survive. A changed item gets a new draft version and must go
   through the pipeline again.
