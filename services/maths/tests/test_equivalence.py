@@ -205,6 +205,50 @@ def test_checking_a_deeply_nested_power_does_not_visit_each_part_twice(wrap, dep
     assert time.monotonic() - start < 1, typed
 
 
+@pytest.mark.parametrize("layer", [
+    lambda inner: ("pow", inner, 1), lambda inner: ("pow", inner, -1),
+    lambda inner: ("pow", 1, inner), lambda inner: ("pow", 2, inner),
+    lambda inner: ("sin", ("pow", inner, 1)), lambda inner: ("add", ("pow", inner, 1), 1),
+])
+@pytest.mark.parametrize("start", ["x", "1", "2"])
+def test_the_power_of_a_power_check_looks_at_each_written_part_exactly_once(layer, start):
+    """Counted, not timed: 150 layers, far deeper than 200 characters allow, and the number of
+    parts looked at equals the number of parts in the tree, whether it is read or refused."""
+    import sys
+
+    from sympy import Add, Integer, Pow, Symbol, preorder_traversal, sin
+
+    from app import equivalence
+
+    def build(shape):
+        if not isinstance(shape, tuple):
+            return shape if not isinstance(shape, int) else Integer(shape)
+        kind, *parts = shape
+        parts = [build(part) for part in parts]
+        return {"pow": Pow, "add": Add, "sin": sin}[kind](*parts, evaluate=False)
+
+    tree = Symbol("x") if start == "x" else Integer(int(start))
+    for _ in range(150):
+        tree = build(layer(tree))
+    parts = sum(1 for _ in preorder_traversal(tree))
+    visits = 0
+
+    def count(frame, event, _arg):
+        nonlocal visits
+        if (event == "call" and frame.f_code.co_name == "visit"
+                and frame.f_code.co_filename == equivalence.__file__):
+            visits += 1
+
+    sys.setprofile(count)
+    try:
+        equivalence._check_powers_of_powers(tree)
+    except ValueError:
+        pass
+    finally:
+        sys.setprofile(None)
+    assert 0 < visits <= parts, (visits, parts)
+
+
 @pytest.mark.parametrize(("typed", "same"), [
     ("(x^2)^3", "x^6"), ("sqrt(x^2 + 1)^4", "(x^2 + 1)^2"), ("(x^5)^10", "x^50"),
     ("((x+1)^2)^2*((x+1)^5)^5", "(x+1)^29"), ("(2^5)^10", "2^50"), ("1/(x^25)^2", "x^(-50)"),

@@ -207,25 +207,24 @@ def _check_powers_of_powers(tree: Expr) -> None:
     from the tree as written, before anything is worked out. A root counts as 1, so
     sqrt(x)^4 is 4; and 0, 1 and -1 to any power are no work, so ((1^50)^50)^50 is still read
     (typed working relies on it)."""
-    def no_work(base: Expr) -> bool:
-        return base in (0, 1, -1) or (
-            base.is_Pow and base.args[1].is_number and no_work(base.args[0]))
-
-    def largest(part: Expr) -> Rational:
-        # Each part is looked at once: looking at a base a second time doubles the work with
-        # every layer of brackets.
-        sizes = [largest(argument) for argument in part.args]
-        if not (part.is_Pow and part.args[1].is_number and part.args[1].is_real):
-            return max(sizes, default=Rational(1))
-        if no_work(part.args[0]):
-            return Rational(1)
-        size = max(abs(part.args[1]), 1) * sizes[0]
+    def visit(part: Expr) -> tuple[Rational, bool]:
+        """One pass, each written part looked at once (a second look at a base doubles the work
+        with every layer of brackets). Gives the largest product of exponents in the part, and
+        whether the part is 0, 1 or -1 to some power."""
+        below = [visit(argument) for argument in part.args]
+        numeric_power = part.is_Pow and part.args[1].is_number
+        no_work = part in (0, 1, -1) or bool(numeric_power and below[0][1])
+        if not (numeric_power and part.args[1].is_real):
+            return max((size for size, _ in below), default=Rational(1)), no_work
+        if no_work:
+            return Rational(1), True
+        size = max(abs(part.args[1]), 1) * below[0][0]
         if not size <= MAX_EXPONENT:
             raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
                              "(the exponents of a power of a power multiply)")
-        return size
+        return size, False
 
-    largest(tree)
+    visit(tree)
 
 
 def _hidden_non_number(tree: Expr) -> bool:
