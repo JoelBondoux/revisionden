@@ -19,7 +19,7 @@
  *    while another kind is left (`spreadLookAlikes`). Rule 5 always wins over this, and to keep
  *    two look-alike cards apart a question may go between them (otherwise rule 6 holds).
  */
-import { arrangeApart, spreadLookAlikes } from './look-alikes';
+import { arrangeApart, arrangeApartInRounds, spreadLookAlikes } from './look-alikes';
 import { isWeakSpot } from './mastery';
 import { weightedPick, type Rng } from './rng';
 
@@ -27,6 +27,19 @@ export type Nudge = 'light' | 'medium' | 'strong';
 
 export const FOCUS_POINTS: Record<Nudge, number> = { light: 10, medium: 22, strong: 38 };
 export const MAX_IN_A_ROW = 3;
+
+/**
+ * F44 (review of #799): the topic run rule as an `arrangeApart` `fits`, so reordering a picked
+ * lesson by family never puts more than MAX_IN_A_ROW from one topic in a row.
+ */
+export function withinTopicRun<T>(topicOf: (item: T) => string) {
+  return (item: T, placed: readonly T[]): boolean => {
+    const topic = topicOf(item);
+    let run = 1;
+    for (let i = placed.length - 1; i >= 0 && topicOf(placed[i]!) === topic; i--) run++;
+    return run <= MAX_IN_A_ROW;
+  };
+}
 const MIN_TOPIC_WEIGHT = 5;
 
 export interface TopicState {
@@ -164,13 +177,17 @@ function poolsByTopic(topics: readonly TopicState[], candidates: readonly Candid
     const cards = pool.filter((c) => c.kind === 'flashcard');
     const questions = pool.filter((c) => c.kind === 'question');
     // F44: then families apart in the queue too, so twins on different learning points are not
-    // taken one after the other while another kind waits (order only: every item stays).
-    const spreadCards = arrangeApart(spreadLookAlikes(cards, groupOf), familyOf);
+    // taken one after the other while another kind waits; inside each round of learning points,
+    // so a learning point never repeats while another is left (review of #799). Order only.
+    const spreadCards = arrangeApartInRounds(spreadLookAlikes(cards, groupOf), groupOf, familyOf);
     pools.set(topicId, [
       ...spreadCards,
-      ...arrangeApart(spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf)), familyOf, {
-        lastGroup: spreadCards.map(familyOf).at(-1),
-      }),
+      ...arrangeApartInRounds(
+        spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf)),
+        groupOf,
+        familyOf,
+        { lastGroup: spreadCards.map(familyOf).at(-1), seen: spreadCards.map(groupOf) },
+      ),
     ]);
   }
   return pools;

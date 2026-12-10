@@ -14,7 +14,7 @@
 import { z } from 'zod';
 import { LearnItemSchema } from './learning-schemas';
 import { MASTERY_HALF_LIFE_DAYS } from './mastery';
-import { arrangeApart, spreadLookAlikes } from './look-alikes';
+import { arrangeApartInRounds, spreadLookAlikes } from './look-alikes';
 import { selectNextItems, type Candidate, type TopicState } from './next-item';
 import type { Rng } from './rng';
 import { DAY_MS } from './spaced-repetition';
@@ -83,7 +83,11 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
   ];
   // F44: families apart too, carrying on from the last one picked (order only).
   const familyOf = (c: Candidate) => c.family ?? groupOf(c);
-  const apart = arrangeApart(topUp, familyOf, { lastGroup: picked.map(familyOf).at(-1) });
+  // Inside each round of learning points, so none repeats while another is left (review of #799).
+  const apart = arrangeApartInRounds(topUp, groupOf, familyOf, {
+    lastGroup: picked.map(familyOf).at(-1),
+    seen: recent,
+  });
   return [...picked, ...apart.slice(0, count - picked.length)];
 }
 

@@ -26,7 +26,8 @@ import {
   selectNextItems,
   lookAlikeGroup,
   spreadLookAlikes,
-  arrangeApart,
+  arrangeApartInRounds,
+  withinTopicRun,
   warmUpsThenLesson,
   LESSON_LENGTH,
   topicMastery,
@@ -217,18 +218,30 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return picked.map((c) => byId.get(c.itemId)!).map((r) => toLearnItem(r.item, r.topicTitle));
   }
 
-  /** F44: each item's look-alike family, from the stored item (content look_alike included). */
-  async function familiesOf(ids: readonly string[]): Promise<Map<string, string>> {
+  /** F44: each item's look-alike family and topic, from the stored item (look_alike included). */
+  async function familiesOf(
+    ids: readonly string[],
+  ): Promise<Map<string, { family: string; topicId: string }>> {
     if (ids.length === 0) return new Map();
     const rows = await db
-      .select({ id: items.id, learningPoint: items.learningPoint, body: items.body })
+      .select({
+        id: items.id,
+        topicId: items.topicId,
+        learningPoint: items.learningPoint,
+        body: items.body,
+      })
       .from(items)
       .where(inArray(items.id, [...ids]));
-    return new Map(rows.map((r) => [r.id, familyOfItem(r)]));
+    return new Map(rows.map((r) => [r.id, { family: familyOfItem(r), topicId: r.topicId }]));
   }
 
   /** The lesson with up to 2 warm-ups first: due learning points from the same subject (F5). */
-  async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
+  async function withWarmUps(
+    studentId: string,
+    subjectId: string | undefined,
+    list: LearnItem[],
+    { topicRuns = false }: { topicRuns?: boolean } = {},
+  ) {
     if (!subjectId) return list;
     // A warm-up already in the lesson moves to the front instead of showing twice.
     const pickable = await pickableFor(db, studentId, selectable);
@@ -237,8 +250,12 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     const rest = list.filter((i) => !warmIds.has(i.id));
     // F44: warm-ups first, but never next to a lesson question of their family where another
     // question can go between them. One family definition: the stored item's (review of #799).
-    const family = await familiesOf([...warm, ...rest].map((i) => i.id));
-    return warmUpsThenLesson(warm, rest, (i) => family.get(i.id) ?? `item:${i.id}`);
+    const stored = await familiesOf([...warm, ...rest].map((i) => i.id));
+    // A subject lesson keeps its topic run rule while families are kept apart (review of #799).
+    const fits = topicRuns
+      ? withinTopicRun<LearnItem>((i) => stored.get(i.id)?.topicId ?? i.id)
+      : undefined;
+    return warmUpsThenLesson(warm, rest, (i) => stored.get(i.id)?.family ?? `item:${i.id}`, fits);
   }
 
   app.get('/lesson', async (c) => {
@@ -248,11 +265,13 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
       // F42: look-alikes (one template or learning point) spread out, never back to back.
-      // F44: then look-alike families apart (twins on different learning points); order only.
-      const loaded = arrangeApart(
+      // F44: then look-alike families apart (twins on different learning points), inside each
+      // round of learning points so none repeats while another is left (review of #799).
+      const loaded = arrangeApartInRounds(
         spreadLookAlikes(await loadItems(studentId, inArray(items.topicId, topicIds)), (r) =>
           lookAlikeGroup(r.item),
         ),
+        (r) => lookAlikeGroup(r.item),
         (r) => familyOfItem(r.item),
       );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
@@ -267,7 +286,9 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       return c.json(lessonResponse(await withWarmUps(studentId, rows[0]?.subjectId, list)));
     }
     const list = await subjectLesson(studentId, query.subjectId!, query.count);
-    return c.json(lessonResponse(await withWarmUps(studentId, query.subjectId, list)));
+    return c.json(
+      lessonResponse(await withWarmUps(studentId, query.subjectId, list, { topicRuns: true })),
+    );
   });
 
   app.get('/command-words', async (c) => {

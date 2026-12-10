@@ -104,8 +104,13 @@
     (`lookAlikeFamily`). Every picker (starting test, topic, unit and subject lessons, warm-ups,
     the 5-a-day, recall) keeps two of a family apart wherever another question can go between.
     Families change only the order: which questions are picked still follows the learning point,
-    and nothing is dropped. Warm-ups still come first unless that would put a look-alike next to
-    them. A same-learning-point retry after a wrong answer (F5) is unchanged.
+    and nothing is dropped. The family order works inside each round of learning points (every
+    learning point once before any repeats), so it never brings a learning point back while
+    another is left. In a subject lesson the topic run rule (no more than 3 from one topic in a
+    row) wins over keeping families apart (Codex review of #799). Warm-ups always come first
+    (F5); the lesson after them is ordered so its first question is not of the last warm-up's
+    family where another can go there. A same-learning-point retry after a wrong answer (F5) is
+    unchanged.
   - Topics with too few kinds (owner decision, 2026-12-10): a topic that has fewer look-alike
     families than a lesson needs (for example one template with seven seeds) **stays as it is
     until the topic is expanded**: the lesson repeats a family when nothing else is left, with
