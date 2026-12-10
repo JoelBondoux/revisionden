@@ -23,6 +23,7 @@ jobs:
   build:
     name: Build the web app once
     runs-on: ubuntu-latest
+    timeout-minutes: 10 # usually about a minute
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -150,6 +151,7 @@ jobs:
     needs: [build, e2e, contrast]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5 # only reads the shard results
     steps:
       - name: Every shard and the contrast sweep passed
         run: |

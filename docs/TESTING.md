@@ -124,6 +124,10 @@ stopped attempt's leftover root `apt-get` (it survives the stop and holds the dp
 `dpkg --configure -a`, and moves apt (its sources and `/etc/apt/apt-mirrors.txt`) to another
 Ubuntu mirror, so the retry does not wait on the same slow host. The mirror step also replaces the
 regional EC2 mirror that AWS-hosted runners list (24 kB/s on #691) with the Azure mirror up front (G18).
+Every job in every workflow has a `timeout-minutes` of about twice its usual run, so a hung step
+fails in minutes rather than holding a runner for GitHub's 6-hour default; the TypeScript test job
+stops at 30 minutes (usually 13-17) and `scripts/workflow-timeouts.test.mjs` checks that no job
+lacks a limit (G19).
 Every axe check goes through `axeWhenSettled(page)` (`e2e/tests/support/axe.ts`): it waits for
 finite animations to finish first, because axe measures colours as drawn and a button still fading
 in reads as low contrast. The rules stay WCAG 2.2 A/AA (or what the check passes in `configure`).

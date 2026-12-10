@@ -133,5 +133,6 @@ jobs:
     name: Contrast tier 2 passed
     needs: tier2
     runs-on: ubuntu-latest
+    timeout-minutes: 5 # only reads the shard results
     steps:
       - run: echo "Painted contrast sweep passed."
