@@ -1348,8 +1348,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
   `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
   subtraction joins `cs-floating-point`; `global-final-value` and `local-and-global` form
-  `cs-variable-scope`. Existing stems are not reworded. All declare facts and need individual
-  approval.
+  `cs-variable-scope`. Existing stems are not reworded. Reversed forms, each its own family
+  (owner 2026-12-10: no identically feeling question twice): `hexadecimal-missing-addend`,
+  `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
+  facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
+  and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

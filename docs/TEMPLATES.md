@@ -351,6 +351,20 @@ stems are not reworded (that would restart their review records); only new templ
   does the global variable total hold?" A procedure adds to the global, another has a parameter
   named total; no print. Family `cs-variable-scope`, shared with `local-and-global`.
 
+Reversed forms (owner 2026-12-10: no identically feeling question twice; a kind may recur in a
+different form). Each is a new template with its own look-alike family and recheck:
+
+- `hexadecimal-missing-addend` (`cs-hex-missing-addend`): "4B plus which hexadecimal number makes
+  67?" The right-hand column borrows; the recheck subtracts column by column with its own borrow.
+- `boolean-which-row` (`cs-boolean-which-row`): "Which of these rows of inputs makes Q equal to
+  1?" then the problem sentence; four rows, exactly one makes Q 1 by the sentence's own rule.
+- `gate-find-input` (`cs-gate-find-input`): "For which value of C is Q equal to 1, when A = 1 and
+  B = 0?" then the circuit sentence; drawn only when exactly one value of C works.
+- `scope-start-value` (`cs-scope-start-value`): the program starts `global total = start` and the
+  question gives the final total; the engine finds the start by running the program for each
+  candidate (it must be unique) and the recheck works it out by subtracting the additions.
+- No reversed form for floating point subtraction (it does not reverse cleanly).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,

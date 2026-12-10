@@ -279,7 +279,9 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
 topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
 counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
-a global variable's final value (2.2.1 (c)). Each cites as its topic's other items do. All list
+a global variable's final value (2.2.1 (c)), plus four reversed forms (28 more items: a missing
+hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a global's start
+value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.

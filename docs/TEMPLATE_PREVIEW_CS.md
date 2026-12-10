@@ -461,6 +461,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Add the right-hand digits first; a column worth 16 or more carries 1 into the next column. Or change both numbers to denary, add, and change back.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. 4B plus which hexadecimal number makes 67? Give the answer in hexadecimal.
+
+- **Answer:** 1C
+- **Explanation:** 67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 37 plus which hexadecimal number makes A3? Give the answer in hexadecimal.
+
+- **Answer:** 6C
+- **Explanation:** A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. CA plus which hexadecimal number makes E4? Give the answer in hexadecimal.
+
+- **Answer:** 1A
+- **Explanation:** E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 7C plus which hexadecimal number makes B0? Give the answer in hexadecimal.
+
+- **Answer:** 34
+- **Explanation:** B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 59 plus which hexadecimal number makes C6? Give the answer in hexadecimal.
+
+- **Answer:** 6D
+- **Explanation:** C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 9B plus which hexadecimal number makes DA? Give the answer in hexadecimal.
+
+- **Answer:** 3F
+- **Explanation:** DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 27 plus which hexadecimal number makes C1? Give the answer in hexadecimal.
+
+- **Answer:** 9A
+- **Explanation:** C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing 16 from the next column when a digit is too small. Or work in denary and change back.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
 
 ### 1. Write the hexadecimal number BA as an 8-bit binary number.
@@ -1073,6 +1124,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-3-a-boolean-which-row (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Which of these rows of inputs makes Q equal to 1? Q is 1 when exactly one of C and A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 1 | A = 1, B = 1, C = 1
+- **Explanation:** Q = C ⊕ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 0 and C is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 1, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1
+- **Explanation:** Q = ¬B ∧ C. With A = 1, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and B is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | A = 0, B = 1, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 1
+- **Explanation:** Q = C ∧ ¬B. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 1, B = 0, C = 1 | A = 1, B = 1, C = 0 | **A = 0, B = 1, C = 1** | A = 1, B = 1, C = 1
+- **Explanation:** Q = B ∧ ¬A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these rows of inputs makes Q equal to 1? Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 1 | A = 0, B = 1, C = 0 | A = 0, B = 0, C = 0 | **A = 0, B = 1, C = 1**
+- **Explanation:** Q = (C ∧ B) ∨ A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 0
+- **Explanation:** Q = C ∧ ¬A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these rows of inputs makes Q equal to 1? Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1 | A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1**
+- **Explanation:** Q = (C ∧ ¬B) ∨ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-08`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
 
 ### 1. Which of these is equivalent to (A ∧ ¬B) ∨ (¬A ∧ ¬B) ∨ (¬A ∧ ¬C)?
@@ -1429,6 +1531,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** The AND gate gives 1 AND 0 = 0; the XOR gate gives 0 XOR 1 = 1, so Q = 1.
 - **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-find-input (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 1 and B = 0 the AND gate gives 1 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0, so Q = 0; with C = 1 the XOR gate gives 0 XOR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an OR gate. The output of the OR gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 0 the OR gate gives 1 OR 0 = 1; with C = 0 the XOR gate gives 1 XOR 0 = 1, so Q = 1; with C = 1 the XOR gate gives 1 XOR 1 = 0, so Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. For which value of C is Q equal to 1, when A = 1 and B = 1? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 1 the XOR gate gives 1 XOR 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the AND gate gives 0 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the XOR gate gives 0 XOR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the XOR gate gives 0 XOR 0 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0, so Q = 0; with C = 1 the OR gate gives 0 OR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try C = 0 and C = 1 in the next gate.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -2551,6 +2704,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.
 - **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-start-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program ends with the global variable total equal to 21. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 7
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 21 - 14 = 7.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program ends with the global variable total equal to 16. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 16 - 14 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program ends with the global variable total equal to 20. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 7 and then 9, 16 in all, while scale changes only its own parameter, so start = 20 - 16 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program ends with the global variable total equal to 10. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 6, 8 in all, while scale changes only its own parameter, so start = 10 - 8 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program ends with the global variable total equal to 15. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 6
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 5, 9 in all, while scale changes only its own parameter, so start = 15 - 9 = 6.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program ends with the global variable total equal to 8. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 3
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 3, 5 in all, while scale changes only its own parameter, so start = 8 - 5 = 3.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program ends with the global variable total equal to 11. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 3, 7 in all, while scale changes only its own parameter, so start = 11 - 7 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 

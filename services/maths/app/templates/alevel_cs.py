@@ -379,6 +379,46 @@ def _check_hex_add(p, item):
     return errors
 
 
+def _write_hex_missing(p):
+    a, b = p["a"], p["b"]
+    ha, hb, total = bases.to_hex(a), bases.to_hex(b), a + b
+    ht = bases.to_hex(total)
+    return _short(
+        f"{ha} plus which hexadecimal number makes {ht}? Give the answer in hexadecimal.",
+        _hex_forms(hb),
+        "Subtract: take the smaller number from the larger, borrowing 16 from the next column "
+        "when a digit is too small. Or work in denary and change back.",
+        f"{ht} is {total} and {ha} is {a} in denary; {total} - {a} = {b}, which is {hb} in "
+        "hexadecimal.") | _facts(ALL_LETTERS)
+
+
+def _hex_column_difference(big: str, small: str) -> str:
+    """big - small written out column by column, borrowing 16 when a digit is too small."""
+    digits, borrow = "", 0
+    for x, y in zip(reversed(big), reversed(small)):
+        column = _HEX.index(x) - _HEX.index(y) - borrow
+        borrow = 1 if column < 0 else 0
+        digits = _HEX[column + 16 * borrow] + digits
+    return digits.lstrip("0") or "0"
+
+
+def _check_hex_missing(p, item):
+    a, total = _match(r"([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\? Give "
+                      r"the answer in hexadecimal\.", item["prompt"]).groups()
+    b = _hex_column_difference(total, a)
+    errors = _answer_errors(item, b)
+    said = _explained(item, r"^([0-9A-F]{2}) is (\d+) and ([0-9A-F]{2}) is (\d+) in denary; (\d+) "
+                            r"- (\d+) = (\d+), which is ([0-9A-F]+) in hexadecimal\.$")
+    if not said:
+        return errors + ["the explanation does not give both values, the difference and its hex"]
+    g = said.groups()
+    vt, va = _hex_value(total), _hex_value(a)
+    if (g[0], g[2], g[7]) != (total, a, b) or [int(x) for x in (g[1], g[3], g[4], g[5], g[6])] != [
+            vt, va, vt, va, vt - va]:
+        errors.append("the explanation's denary values or difference are wrong")
+    return errors
+
+
 def _write_hex_bin(p):
     n = p["n"]
     text = bases.to_hex(n)
@@ -842,6 +882,14 @@ TEMPLATES = [
              lambda p: any(c in "ABCDEF" for c in format(p["a"], "X") + format(p["b"], "X")
                            + format(p["a"] + p["b"], "X")))],
        difficulty=2, seconds=120, facts=ALL_LETTERS),
+    _t("hexadecimal-missing-addend", "e", _write_hex_missing, _check_hex_missing,
+       [IntParam("a", 16, 239), IntParam("b", 16, 239)],
+       [Rule("the total fits in two hexadecimal digits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("the right-hand column borrows", lambda p: (p["a"] + p["b"]) % 16 < p["a"] % 16),
+        Rule("a letter appears in the question or the answer",
+             lambda p: any(c in "ABCDEF" for c in format(p["a"], "X") + format(p["b"], "X")
+                           + format(p["a"] + p["b"], "X")))],
+       difficulty=3, seconds=120, facts=ALL_LETTERS),
     _t("hexadecimal-to-binary", "f", _write_hex_bin, _check_hex_bin, [IntParam("n", 16, 255)]),
     _t("binary-to-hexadecimal", "f", _write_bin_hex, _check_bin_hex, [IntParam("n", 16, 255)]),
     _t("hexadecimal-to-denary", "f", _write_hex_den, _check_hex_den, [IntParam("n", 16, 4095)],
@@ -918,6 +966,11 @@ LOOK_ALIKE = {
     "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
     "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
     "cs-variable-scope": ("local-and-global", "global-final-value"),
+    # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
+    "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
+    "cs-boolean-which-row": ("boolean-which-row",),
+    "cs-gate-find-input": ("gate-find-input",),
+    "cs-scope-start-value": ("scope-start-value",),
 }
 _FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
 TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t

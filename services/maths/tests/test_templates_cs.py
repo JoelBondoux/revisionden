@@ -191,11 +191,12 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
-    "hexadecimal-addition", "shifts", "masks",
+    "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
     "hexadecimal-to-denary",
-    "define-a-problem", "define-a-problem-count", "gate-circuit-output", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
+    "define-a-problem", "define-a-problem-count", "boolean-which-row", "gate-circuit-output",
+    "gate-find-input", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
     "name-the-rule", "full-adder", "d-type-flip-flop",
     "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
@@ -203,7 +204,7 @@ RULE_TEMPLATES = {
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
-    "local-and-global", "global-final-value", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "local-and-global", "global-final-value", "scope-start-value", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
@@ -262,7 +263,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
                   "floating-point-to-denary"}
-HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition"}
+HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
+               "hexadecimal-missing-addend"}
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -414,6 +416,10 @@ LOOK_ALIKE = {
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
     "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
     "cs-variable-scope": {"local-and-global", "global-final-value"},
+    "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
+    "cs-boolean-which-row": {"boolean-which-row"},
+    "cs-gate-find-input": {"gate-find-input"},
+    "cs-scope-start-value": {"scope-start-value"},
 }
 
 
@@ -574,3 +580,63 @@ def _bump_first_number(field):
 def test_a_wrong_global_value_or_changed_program_is_caught(field):
     for seed in range(1, 6):
         assert _recheck_with("global-final-value", seed, _bump_first_number(field)), seed
+
+
+# Lead 2026-12-10 (owner: no identically feeling question twice): reversed forms, each its own
+# family and recheck.
+REVERSED = {"hexadecimal-missing-addend": "cs-hex-missing-addend",
+            "boolean-which-row": "cs-boolean-which-row",
+            "gate-find-input": "cs-gate-find-input",
+            "scope-start-value": "cs-scope-start-value"}
+
+
+@pytest.mark.parametrize("slug", list(REVERSED))
+def test_a_reversed_form_has_its_own_family_and_a_wrong_answer_is_caught(slug):
+    template = _template(slug)
+    assert template.look_alike == REVERSED[slug]
+    for seed in range(1, 6):
+        item = make_item(template, seed, NOW)
+        wrong = dict(item)
+        if "option" in item["answer"]:
+            wrong["answer"] = {"option": (item["answer"]["option"] + 1) % len(item["options"])}
+        else:
+            first = item["answer"]["accepted"][0]
+            wrong["answer"] = {"accepted": [first[:-1] + ("1" if first[-1] != "1" else "2")]}
+        assert _recheck_with(slug, seed, lambda _: wrong), seed
+
+
+def test_the_missing_addend_makes_the_total_and_needs_a_borrow():
+    for item in generate(_template("hexadecimal-missing-addend"), 7, NOW):
+        a, total = re.search(r"^([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\?",
+                             item["prompt"]).groups()
+        b = item["answer"]["accepted"][0]
+        assert int(a, 16) + int(b, 16) == int(total, 16) and len(b) == 2
+        assert int(total[1], 16) < int(a[1], 16)
+
+
+def test_which_row_has_exactly_one_row_that_makes_q_one():
+    template = _template("boolean-which-row")
+    for item in generate(template, 7, NOW):
+        assert item["prompt"].startswith("Which of these rows of inputs makes Q equal to 1?")
+        assert len(item["options"]) == 4 and len(set(item["options"])) == 4
+
+
+def test_find_input_asks_only_when_exactly_one_value_of_c_works():
+    for item in generate(_template("gate-find-input"), 7, NOW):
+        assert re.match(r"For which value of C is Q equal to 1, when A = [01] and B = [01]\?",
+                        item["prompt"])
+        assert re.search(r"with C = 0 .+ Q = ([01]); with C = 1 .+ Q = ([01])",
+                         item["explanation"])
+        q0, q1 = re.search(r"with C = 0 .+ Q = ([01]); with C = 1 .+ Q = ([01])",
+                           item["explanation"]).groups()
+        assert {q0, q1} == {"0", "1"}
+
+
+def test_the_start_value_is_the_one_that_makes_total_end_where_the_question_says():
+    from app.cs import pseudocode
+    for item in generate(_template("scope-start-value"), 7, NOW):
+        final = int(re.search(r"equal to (\d+)\.", item["prompt"]).group(1))
+        start = item["answer"]["accepted"][0]
+        code = item["code"].replace("global total = start", f"global total = {start}")
+        assert pseudocode.run(code).variables["total"] == final
+        assert item["code"].startswith("global total = start\n")

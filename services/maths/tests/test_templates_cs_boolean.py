@@ -17,10 +17,10 @@ from app.templates.core import generate, make_item
 NOW = "2026-11-27T00:00:00Z"
 BOOLEAN = [t for t in TEMPLATES if t.topic.startswith("alevel-cs-ocr-1-4-3-")]
 SLUGS = {
-    "a": {"define-a-problem", "define-a-problem-count"},
+    "a": {"define-a-problem", "define-a-problem-count", "boolean-which-row"},
     "b": {"simplify-expression", "karnaugh-map-three-letters", "karnaugh-map-four-letters"},
     "c": {"de-morgan", "name-the-rule"},
-    "d": {"truth-table", "gate-circuit-output"},
+    "d": {"truth-table", "gate-circuit-output", "gate-find-input"},
     "e": {"full-adder", "d-type-flip-flop"},
 }
 _OPS = {ast.BitAnd: lambda a, b: a & b, ast.BitOr: lambda a, b: a | b,
@@ -223,6 +223,9 @@ ESTABLISHED = {
                               "right.",
     "gate-circuit-output": "the answer is the circuit's output for those inputs, and each gate's "
                            "output the explanation gives is right.",
+    "boolean-which-row": "the marked row, and no other option, makes Q 1 by the sentence's rule.",
+    "gate-find-input": "Q is 1 for the answer's value of C and 0 for the other, and each gate "
+                       "output the explanation gives is right.",
 }
 
 

@@ -488,6 +488,46 @@ def _check_global(p, item):
     return errors
 
 
+def _start_program(k, a1, a2, start="start"):
+    return (f"global total = {start}\nprocedure addOn(n)\n    total = total + n\nendprocedure\n"
+            f"procedure scale(total)\n    total = total * {k}\nendprocedure\naddOn({a1})\n"
+            f"scale(total)\naddOn({a2})")
+
+
+def _write_start(p):
+    s, k, a1, a2 = p["g"], p["k"], p["a1"], p["a2"]
+    target = pseudocode.run(_start_program(k, a1, a2, s)).variables["total"]
+    # The engine finds the start by running the program for each candidate start value.
+    starts = [c for c in range(0, 100)
+              if pseudocode.run(_start_program(k, a1, a2, c)).variables["total"] == target]
+    if starts != [s]:
+        raise ValueError(f"the start is not unique: {starts}")
+    return _short(
+        f"This program ends with the global variable total equal to {target}. What whole number "
+        "is start? The parameter total of scale is local to scale.\n\n"
+        + _start_program(k, a1, a2),
+        str(s),
+        "Work backwards: which calls change the global total, and by how much?",
+        f"Only addOn changes the global total: it adds {a1} and then {a2}, {a1 + a2} in all, "
+        f"while scale changes only its own parameter, so start = {target} - {a1 + a2} = {s}.")
+
+
+def _check_start(p, item):
+    src = _program(item)
+    if not src.startswith("global total = start\n"):
+        return ["the program does not start total at start"]
+    a1, a2 = (int(x) for x in re.findall(r"^addOn\((-?\d+)\)$", src, re.M))
+    target = int(re.search(r"equal to (-?\d+)\.", item["prompt"]).group(1))
+    s = target - a1 - a2
+    errors = _same(item, str(s))
+    expected = (f"Only addOn changes the global total: it adds {a1} and then {a2}, {a1 + a2} in "
+                f"all, while scale changes only its own parameter, so start = {target} - "
+                f"{a1 + a2} = {s}.")
+    if item.get("explanation") != expected:
+        errors.append("the explanation's additions or subtraction are wrong")
+    return errors
+
+
 # ---- 2.2.1 (d) modularity and parameter passing ----
 
 def _write_by_ref(p):
@@ -659,6 +699,8 @@ ESTABLISHED = {
                         "global's values the explanation states are right.",
     "global-final-value": "the global total ends with that value, and the values the explanation "
                           "gives after each call are right.",
+    "scope-start-value": "that start makes the global total end at the question's value, and the "
+                         "additions and subtraction the explanation gives are right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -757,6 +799,10 @@ TEMPLATES = [
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
        facts=(SCOPE_FACT,)),
     _t("global-final-value", "c", "2-2-1", _write_global, _check_global,
+       [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
+       [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT)),
+    _t("scope-start-value", "c", "2-2-1", _write_start, _check_start,
        [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
        [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
        facts=(SCOPE_FACT, GLOBAL_FACT)),
