@@ -397,6 +397,42 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (1): gcse-maths-h-g13-0109
 
+## gcse-maths-result-co-interior-angles
+
+- Statement: Co-interior angles on parallel lines add up to 180°.
+- Route: engine
+- Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
+- Quote: "understand and use alternate and corresponding angles on parallel lines"
+- Proof: maths engine, identity proved: a + (180 - a) = 180
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
+- Ready for sign-off: yes
+- Items relying on it (1): gcse-maths-h-g3-0105
+
+## gcse-maths-result-exterior-angle-sum
+
+- Statement: The exterior angles of any convex polygon add up to 360°.
+- Route: engine
+- Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
+- Quote: "derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)"
+- Proof: maths engine, identity proved: n*180 - (n - 2)*180 = 360
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
+- Ready for sign-off: yes
+- Items relying on it (1): gcse-maths-h-g3-0112
+
+## gcse-maths-result-triangle-exterior-angle
+
+- Statement: An exterior angle of a triangle equals the sum of the two interior angles opposite it.
+- Route: engine
+- Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
+- Quote: "derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)"
+- Proof: maths engine, identity proved: 180 - (180 - a - b) = a + b
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
+- Ready for sign-off: yes
+- Items relying on it (1): gcse-maths-h-g6-0107
+
 ## gcse-physics-result-force-mass-acceleration
 
 - Statement: Force equals mass multiplied by acceleration.
@@ -406,7 +442,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-3-2-2-t-newton2-find-acceleration-01, gcse-physics-3-2-2-t-newton2-find-acceleration-02, gcse-physics-3-2-2-t-newton2-find-acceleration-03, gcse-physics-3-2-2-t-newton2-find-acceleration-04, gcse-physics-3-2-2-t-newton2-find-acceleration-05, gcse-physics-3-2-2-t-newton2-find-force-01, gcse-physics-3-2-2-t-newton2-find-force-02, gcse-physics-3-2-2-t-newton2-find-force-03, gcse-physics-3-2-2-t-newton2-find-force-04, gcse-physics-3-2-2-t-newton2-find-force-05, gcse-physics-3-2-2-t-newton2-find-mass-01, gcse-physics-3-2-2-t-newton2-find-mass-02, gcse-physics-3-2-2-t-newton2-find-mass-03, gcse-physics-3-2-2-t-newton2-find-mass-04, gcse-physics-3-2-2-t-newton2-find-mass-05
 
 ## gcse-physics-result-kinetic-energy
 
@@ -428,7 +464,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-3-2-5-t-momentum-find-mass-01, gcse-physics-3-2-5-t-momentum-find-mass-02, gcse-physics-3-2-5-t-momentum-find-mass-03, gcse-physics-3-2-5-t-momentum-find-mass-04, gcse-physics-3-2-5-t-momentum-find-mass-05, gcse-physics-3-2-5-t-momentum-find-momentum-01, gcse-physics-3-2-5-t-momentum-find-momentum-02, gcse-physics-3-2-5-t-momentum-find-momentum-03, gcse-physics-3-2-5-t-momentum-find-momentum-04, gcse-physics-3-2-5-t-momentum-find-momentum-05, gcse-physics-3-2-5-t-momentum-find-velocity-01, gcse-physics-3-2-5-t-momentum-find-velocity-02, gcse-physics-3-2-5-t-momentum-find-velocity-03, gcse-physics-3-2-5-t-momentum-find-velocity-04, gcse-physics-3-2-5-t-momentum-find-velocity-05
 
 ## gcse-physics-result-work-done
 
@@ -439,7 +475,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-2-2-1-t-work-find-distance-01, gcse-physics-2-2-1-t-work-find-distance-02, gcse-physics-2-2-1-t-work-find-distance-03, gcse-physics-2-2-1-t-work-find-distance-04, gcse-physics-2-2-1-t-work-find-distance-05, gcse-physics-2-2-1-t-work-find-force-01, gcse-physics-2-2-1-t-work-find-force-02, gcse-physics-2-2-1-t-work-find-force-03, gcse-physics-2-2-1-t-work-find-force-04, gcse-physics-2-2-1-t-work-find-force-05, gcse-physics-2-2-1-t-work-find-work-done-01, gcse-physics-2-2-1-t-work-find-work-done-02, gcse-physics-2-2-1-t-work-find-work-done-03, gcse-physics-2-2-1-t-work-find-work-done-04, gcse-physics-2-2-1-t-work-find-work-done-05
 
 ## gcse-physics-result-power-work-time
 
@@ -450,7 +486,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-1-1-3-t-power-find-power-01, gcse-physics-1-1-3-t-power-find-power-02, gcse-physics-1-1-3-t-power-find-power-03, gcse-physics-1-1-3-t-power-find-power-04, gcse-physics-1-1-3-t-power-find-power-05, gcse-physics-1-1-3-t-power-find-time-01, gcse-physics-1-1-3-t-power-find-time-02, gcse-physics-1-1-3-t-power-find-time-03, gcse-physics-1-1-3-t-power-find-time-04, gcse-physics-1-1-3-t-power-find-time-05, gcse-physics-1-1-3-t-power-find-work-done-01, gcse-physics-1-1-3-t-power-find-work-done-02, gcse-physics-1-1-3-t-power-find-work-done-03, gcse-physics-1-1-3-t-power-find-work-done-04, gcse-physics-1-1-3-t-power-find-work-done-05
 
 ## gcse-physics-result-efficiency
 
@@ -516,7 +552,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-3-4-4-t-speed-find-distance-travelled-01, gcse-physics-3-4-4-t-speed-find-distance-travelled-02, gcse-physics-3-4-4-t-speed-find-distance-travelled-03, gcse-physics-3-4-4-t-speed-find-distance-travelled-04, gcse-physics-3-4-4-t-speed-find-distance-travelled-05, gcse-physics-3-4-4-t-speed-find-speed-01, gcse-physics-3-4-4-t-speed-find-speed-02, gcse-physics-3-4-4-t-speed-find-speed-03, gcse-physics-3-4-4-t-speed-find-speed-04, gcse-physics-3-4-4-t-speed-find-speed-05, gcse-physics-3-4-4-t-speed-find-time-01, gcse-physics-3-4-4-t-speed-find-time-02, gcse-physics-3-4-4-t-speed-find-time-03, gcse-physics-3-4-4-t-speed-find-time-04, gcse-physics-3-4-4-t-speed-find-time-05
 
 ## gcse-physics-result-acceleration
 
@@ -527,7 +563,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-3-4-4-t-acceleration-find-acceleration-01, gcse-physics-3-4-4-t-acceleration-find-acceleration-02, gcse-physics-3-4-4-t-acceleration-find-acceleration-03, gcse-physics-3-4-4-t-acceleration-find-acceleration-04, gcse-physics-3-4-4-t-acceleration-find-acceleration-05, gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-01, gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-02, gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-03, gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-04, gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-05, gcse-physics-3-4-4-t-acceleration-find-time-01, gcse-physics-3-4-4-t-acceleration-find-time-02, gcse-physics-3-4-4-t-acceleration-find-time-03, gcse-physics-3-4-4-t-acceleration-find-time-04, gcse-physics-3-4-4-t-acceleration-find-time-05
 
 ## gcse-physics-result-wave-speed
 
@@ -538,7 +574,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-4-3-1-t-wave-find-frequency-01, gcse-physics-4-3-1-t-wave-find-frequency-02, gcse-physics-4-3-1-t-wave-find-frequency-03, gcse-physics-4-3-1-t-wave-find-frequency-04, gcse-physics-4-3-1-t-wave-find-frequency-05, gcse-physics-4-3-1-t-wave-find-wave-speed-01, gcse-physics-4-3-1-t-wave-find-wave-speed-02, gcse-physics-4-3-1-t-wave-find-wave-speed-03, gcse-physics-4-3-1-t-wave-find-wave-speed-04, gcse-physics-4-3-1-t-wave-find-wave-speed-05, gcse-physics-4-3-1-t-wave-find-wavelength-01, gcse-physics-4-3-1-t-wave-find-wavelength-02, gcse-physics-4-3-1-t-wave-find-wavelength-03, gcse-physics-4-3-1-t-wave-find-wavelength-04, gcse-physics-4-3-1-t-wave-find-wavelength-05
 
 ## gcse-physics-result-charge-flow
 
@@ -549,7 +585,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-6-1-1-t-charge-find-charge-flow-01, gcse-physics-6-1-1-t-charge-find-charge-flow-02, gcse-physics-6-1-1-t-charge-find-charge-flow-03, gcse-physics-6-1-1-t-charge-find-charge-flow-04, gcse-physics-6-1-1-t-charge-find-charge-flow-05, gcse-physics-6-1-1-t-charge-find-current-01, gcse-physics-6-1-1-t-charge-find-current-02, gcse-physics-6-1-1-t-charge-find-current-03, gcse-physics-6-1-1-t-charge-find-current-04, gcse-physics-6-1-1-t-charge-find-current-05, gcse-physics-6-1-1-t-charge-find-time-01, gcse-physics-6-1-1-t-charge-find-time-02, gcse-physics-6-1-1-t-charge-find-time-03, gcse-physics-6-1-1-t-charge-find-time-04, gcse-physics-6-1-1-t-charge-find-time-05
 
 ## gcse-physics-result-potential-difference
 
@@ -560,7 +596,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-6-1-2-t-pd-find-current-01, gcse-physics-6-1-2-t-pd-find-current-02, gcse-physics-6-1-2-t-pd-find-current-04, gcse-physics-6-1-2-t-pd-find-current-05, gcse-physics-6-1-2-t-pd-find-current-06, gcse-physics-6-1-2-t-pd-find-potential-difference-01, gcse-physics-6-1-2-t-pd-find-potential-difference-02, gcse-physics-6-1-2-t-pd-find-potential-difference-03, gcse-physics-6-1-2-t-pd-find-potential-difference-04, gcse-physics-6-1-2-t-pd-find-potential-difference-05, gcse-physics-6-1-2-t-pd-find-resistance-01, gcse-physics-6-1-2-t-pd-find-resistance-02, gcse-physics-6-1-2-t-pd-find-resistance-03, gcse-physics-6-1-2-t-pd-find-resistance-04, gcse-physics-6-1-2-t-pd-find-resistance-05
 
 ## gcse-physics-result-electrical-power
 
@@ -571,7 +607,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-6-4-1-t-electrical-power-find-current-01, gcse-physics-6-4-1-t-electrical-power-find-current-02, gcse-physics-6-4-1-t-electrical-power-find-current-03, gcse-physics-6-4-1-t-electrical-power-find-current-04, gcse-physics-6-4-1-t-electrical-power-find-current-05, gcse-physics-6-4-1-t-electrical-power-find-potential-difference-01, gcse-physics-6-4-1-t-electrical-power-find-potential-difference-02, gcse-physics-6-4-1-t-electrical-power-find-potential-difference-03, gcse-physics-6-4-1-t-electrical-power-find-potential-difference-04, gcse-physics-6-4-1-t-electrical-power-find-potential-difference-05, gcse-physics-6-4-1-t-electrical-power-find-power-01, gcse-physics-6-4-1-t-electrical-power-find-power-02, gcse-physics-6-4-1-t-electrical-power-find-power-03, gcse-physics-6-4-1-t-electrical-power-find-power-04, gcse-physics-6-4-1-t-electrical-power-find-power-05
 
 ## gcse-physics-result-energy-transferred
 
@@ -582,7 +618,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (30): gcse-physics-6-4-1-t-energy-power-time-find-energy-transferred-01, gcse-physics-6-4-1-t-energy-power-time-find-energy-transferred-02, gcse-physics-6-4-1-t-energy-power-time-find-energy-transferred-03, gcse-physics-6-4-1-t-energy-power-time-find-energy-transferred-04, gcse-physics-6-4-1-t-energy-power-time-find-energy-transferred-05, gcse-physics-6-4-1-t-energy-power-time-find-power-01, gcse-physics-6-4-1-t-energy-power-time-find-power-02, gcse-physics-6-4-1-t-energy-power-time-find-power-03, gcse-physics-6-4-1-t-energy-power-time-find-power-04, gcse-physics-6-4-1-t-energy-power-time-find-power-05, gcse-physics-6-4-1-t-energy-power-time-find-time-01, gcse-physics-6-4-1-t-energy-power-time-find-time-02, gcse-physics-6-4-1-t-energy-power-time-find-time-03, gcse-physics-6-4-1-t-energy-power-time-find-time-04, gcse-physics-6-4-1-t-energy-power-time-find-time-05, gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-01, gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-02, gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-03, gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-05, gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-06, gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-01, gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-02, gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-03, gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-04, gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-05, gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-01, gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-02, gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-03, gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-04, gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-05
 
 ## gcse-physics-result-density
 
@@ -593,7 +629,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-8-4-1-t-density-find-density-01, gcse-physics-8-4-1-t-density-find-density-02, gcse-physics-8-4-1-t-density-find-density-03, gcse-physics-8-4-1-t-density-find-density-04, gcse-physics-8-4-1-t-density-find-density-05, gcse-physics-8-4-1-t-density-find-mass-01, gcse-physics-8-4-1-t-density-find-mass-02, gcse-physics-8-4-1-t-density-find-mass-03, gcse-physics-8-4-1-t-density-find-mass-04, gcse-physics-8-4-1-t-density-find-mass-05, gcse-physics-8-4-1-t-density-find-volume-01, gcse-physics-8-4-1-t-density-find-volume-02, gcse-physics-8-4-1-t-density-find-volume-03, gcse-physics-8-4-1-t-density-find-volume-04, gcse-physics-8-4-1-t-density-find-volume-05
 
 ## gcse-physics-result-pressure
 
@@ -604,7 +640,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-2-3-1-t-pressure-find-area-01, gcse-physics-2-3-1-t-pressure-find-area-02, gcse-physics-2-3-1-t-pressure-find-area-03, gcse-physics-2-3-1-t-pressure-find-area-04, gcse-physics-2-3-1-t-pressure-find-area-05, gcse-physics-2-3-1-t-pressure-find-force-01, gcse-physics-2-3-1-t-pressure-find-force-02, gcse-physics-2-3-1-t-pressure-find-force-03, gcse-physics-2-3-1-t-pressure-find-force-04, gcse-physics-2-3-1-t-pressure-find-force-05, gcse-physics-2-3-1-t-pressure-find-pressure-01, gcse-physics-2-3-1-t-pressure-find-pressure-02, gcse-physics-2-3-1-t-pressure-find-pressure-03, gcse-physics-2-3-1-t-pressure-find-pressure-04, gcse-physics-2-3-1-t-pressure-find-pressure-05
 
 ## gcse-physics-result-uniform-acceleration
 

@@ -204,6 +204,10 @@ RULE_TEMPLATES = {
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
     "local-and-global", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
+    # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
+    "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    # Strand 5b (SQL): each item declares how SQL behaves.
+    "and-count", "or-items", "like-items", "join-items", "delete-count",
 }
 SOMETIMES = set()
 

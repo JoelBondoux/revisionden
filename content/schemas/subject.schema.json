@@ -5,9 +5,29 @@
   "type": "object",
   "required": ["id", "name", "level", "boards"],
   "properties": {
-    "id": { "$ref": "#/$defs/id" },
-    "name": { "type": "string", "minLength": 1 },
-    "level": { "enum": ["GCSE", "A-Level"] },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "enum": ["GCSE", "A-Level"]
+    },
+    "award": {
+      "enum": ["single", "double"],
+      "description": "Which grade scale applies: \"double\" for a double award such as Combined Science (paired grades). Without it, single. Code reads this field, never the subject id."
+    },
+    "draws_on": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Subjects whose topic trees make up this subject's view, in display order. A subject with draws_on has no topic tree of its own (docs/design/combined-science-schema.md)."
+    },
     "boards": {
       "type": "array",
       "minItems": 1,
@@ -15,12 +35,19 @@
         "type": "object",
         "required": ["board", "spec_code"],
         "properties": {
-          "board": { "$ref": "#/$defs/id" },
-          "spec_code": { "type": "string", "minLength": 1 },
+          "board": {
+            "$ref": "#/$defs/id"
+          },
+          "spec_code": {
+            "type": "string",
+            "minLength": 1
+          },
           "tiers": {
             "type": "array",
             "uniqueItems": true,
-            "items": { "enum": ["foundation", "higher"] }
+            "items": {
+              "enum": ["foundation", "higher"]
+            }
           }
         },
         "additionalProperties": false
@@ -29,6 +56,9 @@
   },
   "additionalProperties": false,
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    }
   }
 }
