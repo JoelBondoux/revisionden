@@ -411,31 +411,76 @@ ADVERSARIAL = sorted(set(BUILDS_A_HUGE_NUMBER)) + [
 ]
 
 
+def _twins(typed: str) -> list[str]:
+    """The same input with its signs flipped: every way a big number can hide underneath."""
+    flipped = [
+        f"1/({typed})", f"({typed})^-1", f"({typed})^(-1/2)", f"-({typed})", f"exp(-ln({typed}))",
+        typed.replace("50", "-50"), typed.replace("exp(", "exp(-"), typed.replace("^", "^-"),
+        typed.replace("ln(", "ln(1/").replace("log(", "log(1/"), typed.replace("*", "/"),
+        typed.replace("9", "(1/9)"), typed.replace("9", "(-9)"), typed.replace("+", "-"),
+    ]
+    return [twin for twin in flipped if twin != typed and len(twin) <= 200]
+
+
 def test_no_number_of_more_than_the_limit_is_ever_built_while_reading(monkeypatch):
-    """Counted, not timed: every whole number SymPy makes while these are read is measured as
-    it is made. Read or refused, none is longer than the limit."""
-    from sympy import Integer
+    """Counted, not timed. Every whole number and every fraction SymPy makes while these are read
+    is measured as it is made: the top and the bottom, as they are handed over (before any
+    cancelling) and as they come out. Read or refused, none is longer than the limit. Each input
+    is tried as written and with its signs flipped, since a huge denominator is as much work
+    as a huge numerator."""
+    from sympy import Integer, Rational
 
     from app import equivalence
 
     longest = 0
-    made = Integer.__new__.__wrapped__ if hasattr(Integer.__new__, "__wrapped__") else None
-    assert made is not None                    # SymPy caches Integer(...); measure underneath
 
-    def measured(cls, i):
+    def measure(*numbers) -> None:
         nonlocal longest
-        number = made(cls, i)
-        longest = max(longest, abs(int(number)).bit_length())
+        for number in numbers:
+            if isinstance(number, int):
+                longest = max(longest, abs(number).bit_length())
+
+    whole, fraction = Integer.__new__.__wrapped__, Rational.__new__.__wrapped__
+
+    def measured_whole(cls, i):
+        measure(i)
+        number = whole(cls, i)
+        measure(number.p)
         return number
 
-    monkeypatch.setattr(Integer, "__new__", measured)
-    for typed in ADVERSARIAL:
+    def measured_fraction(cls, p, q=None, gcd=None):
+        measure(p, q)
+        number = fraction(cls, p, q, gcd)
+        measure(getattr(number, "p", None), getattr(number, "q", None))
+        return number
+
+    monkeypatch.setattr(Integer, "__new__", measured_whole)
+    monkeypatch.setattr(Rational, "__new__", measured_fraction)
+    inputs = [twin for typed in ADVERSARIAL for twin in [typed, *_twins(typed)]]
+    assert len(inputs) > 300
+    refused = 0
+    for typed in inputs:
         for evaluate in (True, False):
             try:
                 equivalence.parse(typed, evaluate=evaluate)
             except ValueError:
-                pass
-    assert 0 < longest * 30103 // 100000 + 1 <= equivalence.MAX_DIGITS
+                refused += 1
+    assert 0 < longest * 30103 // 100000 + 1 <= equivalence.MAX_DIGITS, longest
+    assert 0 < refused < 2 * len(inputs)                   # some are read, some refused
+
+
+@pytest.mark.parametrize("typed", sorted({twin for typed in ADVERSARIAL for twin in _twins(typed)}))
+def test_an_adversarial_input_with_its_signs_flipped_is_read_or_refused_at_once(typed):
+    import time
+
+    from app.equivalence import parse
+    start = time.monotonic()
+    for evaluate in (True, False):
+        try:
+            parse(typed, evaluate=evaluate)
+        except ValueError:
+            pass
+    assert time.monotonic() - start < 1, typed
 
 
 BOUNDED_BY = {
