@@ -69,10 +69,12 @@ jobs:
           echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
           echo 'Acquire::http::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/81-timeout
           echo 'DPkg::Lock::Timeout "120";' | sudo tee /etc/apt/apt.conf.d/82-lock-wait
-      - name: Drop the unsigned Microsoft apt source
-        run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
+      - name: Check the apt sources
+        # Drops the Microsoft source (G12) and adds the Azure Ubuntu mirror if the runner has no
+        # Ubuntu source at all, as on trains #769 and #772 (G20).
+        run: bash scripts/apt-sources.sh
       - name: Install Chromium for Playwright
-        run: bash scripts/retry.sh 3 20 --timeout 240 --before-retry 'bash scripts/apt-unstick.sh' pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
+        run: bash scripts/retry.sh 3 20 --timeout 240 --before-retry 'bash scripts/apt-unstick.sh; bash scripts/apt-sources.sh' pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
       - name: Build the web app
         env:
           VITE_ENVIRONMENT: staging
