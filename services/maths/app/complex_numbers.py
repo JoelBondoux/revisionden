@@ -377,15 +377,18 @@ def _final(line, expected: dict) -> tuple[bool, bool | None]:
             return False, None
         values, written, letters = [], [], set()
         for index, (lhs, rhs) in enumerate(equations):
-            # Each equation must state a value: <letter> = <number>, either way round.
-            if isinstance(lhs, Symbol) and not rhs.free_symbols:
+            # Each equation must state a value: <letter> = <number>, either way round. Which side is
+            # the letter is decided from the line AS WRITTEN: "z^2/z = 0" reads as z = 0 only after
+            # cancelling, and is not defined at 0, so it states no root.
+            left, right = (parse_complex(sides_text[2 * index + k], evaluate=False) for k in (0, 1))
+            if isinstance(left, Symbol) and not right.free_symbols:
                 values.append(rhs)
                 written.append(sides_text[2 * index + 1])
-                letters.add(lhs)
-            elif isinstance(rhs, Symbol) and not lhs.free_symbols:
+                letters.add(left)
+            elif isinstance(right, Symbol) and not left.free_symbols:
                 values.append(lhs)
                 written.append(sides_text[2 * index])
-                letters.add(rhs)
+                letters.add(right)
             else:
                 return False, None
         if len(letters) != 1:

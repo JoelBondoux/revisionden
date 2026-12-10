@@ -84,3 +84,98 @@ test('reads a bracketed denominator', () => {
   assert.deepEqual(parseUnit('J/(kg K)').dims, parseUnit('J kg^-1 K^-1').dims);
   assert.throws(() => parseUnit('J/(kg K'), /unknown unit/);
 });
+
+// S8 (lead ruling 2026-12-08): GCSE Physics asks for the moment of a force and a spring constant.
+test('knows the moment of a force (N m) and a spring constant (N/m)', () => {
+  assert.deepEqual(checkUnit('N m', 'moment'), { ok: true });
+  assert.deepEqual(checkUnit('N cm', 'moment'), { ok: true });
+  assert.deepEqual(checkUnit('N/m', 'spring_constant'), { ok: true });
+  assert.deepEqual(checkUnit('N/cm', 'spring_constant'), { ok: true });
+  assert.deepEqual(parseUnit('N/m').dims, parseUnit('kg s^-2').dims);
+  // "per" between units is read as a division (S4, 2026-12-08), so the words work too.
+  assert.deepEqual(checkUnit('N per m', 'spring_constant'), { ok: true });
+});
+
+test('still fails closed for the new quantities', () => {
+  assert.equal(checkUnit('N', 'moment').ok, false);
+  assert.equal(checkUnit('N m', 'spring_constant').ok, false);
+  assert.equal(checkUnit('N/m', 'moment').ok, false);
+  assert.equal(checkUnit('N furlongs', 'spring_constant').ok, false, 'an unknown unit is refused');
+  assert.equal(checkUnit('N m', 'torque').ok, false, 'an unknown quantity is refused');
+});
+
+test('a unit of energy is still called an energy unit when it does not fit', () => {
+  // A moment has the same dimension as energy; the message keeps the first, more usual name.
+  assert.match(checkUnit('N m', 'force').error, /is a energy unit, not force/);
+  assert.match(checkUnit('N/m', 'force').error, /is a spring_constant unit, not force/);
+});
+
+// S4 for the lead, 2026-12-08: the app writes some units out in words (packages/core
+// unitSpellings, e.g. gcse-maths-h-n13-0003's "minutes"). Each listed word means one symbol;
+// any other word is still refused, never guessed.
+test('reads the unit words the app uses, as the symbol they stand for', () => {
+  const same = [
+    ['minutes', 'min'],
+    ['minute', 'min'],
+    ['mins', 'min'],
+    ['hours', 'h'],
+    ['hour', 'h'],
+    ['hrs', 'h'],
+    ['seconds', 's'],
+    ['secs', 's'],
+    ['days', 'h'],
+    ['metres', 'm'],
+    ['meters', 'm'],
+    ['centimetres', 'cm'],
+    ['millimetres', 'mm'],
+    ['kilometres', 'km'],
+    ['grams', 'g'],
+    ['kilograms', 'kg'],
+    ['milligrams', 'mg'],
+    ['litres', 'l'],
+    ['liters', 'l'],
+    ['millilitres', 'ml'],
+    ['degrees', '°'],
+    ['percent', '%'],
+    ['pounds', '£'],
+    ['pence', 'p'],
+  ];
+  for (const [word, symbol] of same) {
+    assert.deepEqual(parseUnit(word).dims, parseUnit(symbol).dims, word);
+  }
+  assert.equal(convert(2, 'hours', 'minutes'), 120);
+  assert.equal(convert(1, 'days', 'hours'), 24);
+  assert.equal(convert(90, 'seconds', 'minutes'), 1.5);
+  assert.equal(convert(3, 'litres', 'millilitres'), 3000);
+  assert.ok(Math.abs(convert(1.5, 'kilometres', 'metres') - 1500) < 1e-9);
+});
+
+test('the unit of gcse-maths-h-n13-0003 is a unit of time', () => {
+  assert.deepEqual(checkUnit('minutes', 'time'), { ok: true });
+  assert.equal(checkUnit('minutes', 'length').ok, false);
+});
+
+test('reads "per" between units as a division', () => {
+  assert.equal(convert(1, 'litres per minute', 'l/min'), 1);
+  assert.deepEqual(parseUnit('km per hour').dims, dimensionOf('speed'));
+  assert.deepEqual(parseUnit('metres per second').dims, dimensionOf('speed'));
+});
+
+test('unit words are not prefixed, and other words are still refused', () => {
+  for (const word of ['kminutes', 'milliminutes', 'furlongs', 'minutess', 'per', 'per minute']) {
+    assert.throws(() => parseUnit(word), /unknown unit|empty unit/, word);
+  }
+});
+
+// S8 (2026-12-10): GCSE Chemistry gives a concentration as a mass in each cubic decimetre.
+test('knows a concentration by mass (g/dm³) and the chemistry units around it', () => {
+  assert.deepEqual(checkUnit('g/dm³', 'mass_concentration'), { ok: true });
+  assert.deepEqual(checkUnit('g/dm^3', 'mass_concentration'), { ok: true });
+  assert.deepEqual(checkUnit('dm³', 'volume'), { ok: true });
+  assert.deepEqual(checkUnit('mol', 'amount'), { ok: true });
+  assert.equal(checkUnit('mol/dm³', 'mass_concentration').ok, false);
+  assert.equal(checkUnit('g/dm³', 'concentration').ok, false, 'moles per volume is another thing');
+  assert.equal(checkUnit('g', 'mass_concentration').ok, false);
+  // It has the dimension of density; a wrong unit is still named by the first, usual name.
+  assert.match(checkUnit('g/dm³', 'mass').error, /is a density unit, not mass/);
+});

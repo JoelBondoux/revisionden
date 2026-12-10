@@ -71,6 +71,7 @@
   },
   {
     "id": "gcse-maths-h-a4-area-0002",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "area_model",
@@ -111,6 +112,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      },
       "version": 1,
       "checks": [
         {
@@ -131,17 +135,18 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:12Z",
-          "notes": "unsupported_claim (explanation): The explanation states the specific factorisation x^2 + 6x + 8 = (x + 2)(x + 4). This is a factual mathematical claim, but the only quoted source given is the general specification phrase 'factorising quadratic expressions of the form', which does not support this specific claim. No engine check is available, so this needs quoted support or should not be presented as a sourced factual claim under the stated policy."
+          "at": "2026-12-08T06:30:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0klqT3XImEeivsRUz260uasCDO): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1) | run 2 (chatcmpl-Esj0lRihOFb7qlJ2liHkxWkku6F1Y): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-a4-area-0003",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "area_model",

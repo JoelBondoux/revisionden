@@ -6,6 +6,7 @@ import { asc, eq, isNotNull, and } from 'drizzle-orm';
 import type { ActivityEvent, DayXp, StatsAnswer } from '@revisionden/core';
 import { attempts, dailyXp, flashcards, items, topics, type Database } from '@revisionden/db';
 import { getProgress } from '../learning/progress';
+import { studentCourse } from '../learning/course-view';
 import { loadReminderSettings } from '../notifications/runner';
 import { limitOn, loadLimitContext } from '../daily-limit/state';
 import type { ReminderSettings } from '../notifications/schedule';
@@ -19,6 +20,14 @@ export interface StudentStatsData {
   settings: ReminderSettings;
   /** The student's daily limit in minutes on a local date (workstream K7). */
   limitOn?: (day: string) => number;
+  /** F36: subjects taken just for interest, kept out of grades and study effort figures. */
+  interestSubjects?: ReadonlySet<string>;
+  /** F36: subjects taken for study now; only these count in grades and study effort figures. */
+  studySubjects?: ReadonlySet<string>;
+  /** F40: the combined subject a science is reached through only (see `StudentCourse`). */
+  courseOf?: (subjectId: string) => string | undefined;
+  /** F40: the study combined subjects, whose grade the dashboard shows once. */
+  pairedCourses?: { subjectId: string; drawsOn: string[] }[];
 }
 
 export async function loadStatsData(
@@ -83,9 +92,21 @@ export async function loadStatsData(
     })),
   ];
 
+  // F40: answers carry their content subject (a Combined pupil's sciences), so the course's
+  // content subjects decide study or interest: no answer is dropped, and each science is a row.
+  const course = await studentCourse(db, studentId);
+  const ofKind = (kind: 'study' | 'interest') =>
+    new Set(course.subjectIds.filter((s) => course.kindOf(s) === kind));
+
   return {
     answers,
     activity,
+    interestSubjects: ofKind('interest'),
+    studySubjects: ofKind('study'),
+    courseOf: (s) => course.courseOf(s),
+    pairedCourses: course.combined
+      .filter((c) => c.kind === 'study')
+      .map(({ subjectId, drawsOn }) => ({ subjectId, drawsOn })),
     days,
     streak: { current: streak.current, best: streak.best },
     topicTitles,

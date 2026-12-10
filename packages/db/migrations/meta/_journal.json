@@ -267,6 +267,27 @@
       "when": 1796133756937,
       "tag": "0037_item_reports_per_family",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796696762987,
+      "tag": "0038_enrolment_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796823067470,
+      "tag": "0039_course_marks",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796828708361,
+      "tag": "0040_subject_award",
+      "breakpoints": true
     }
   ]
 }

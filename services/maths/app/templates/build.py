@@ -14,11 +14,12 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app.templates import alevel_cs, gcse_maths_higher
+from app.templates import alevel_cs, gcse_chemistry, gcse_maths_higher, gcse_physics
 from app.templates.core import GenerationError, generate
 
 REPO = Path(__file__).resolve().parents[4]
 REVIEW_KEYS = ("verification", "checked_by")
+CURRENCY = ("£", "$", "€")
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,12 @@ COURSES = {
     "alevel-cs": Course("alevel-cs", tuple(alevel_cs.TEMPLATES),
                         Path("content/items/alevel-computer-science/templated"), 7,
                         "A-Level Computer Science (OCR H446)"),
+    "gcse-physics": Course("gcse-physics", tuple(gcse_physics.TEMPLATES),
+                           Path("content/items/gcse-physics/templated"), 5,
+                           "GCSE Physics"),
+    "gcse-chemistry": Course("gcse-chemistry", tuple(gcse_chemistry.TEMPLATES),
+                             Path("content/items/gcse-chemistry/templated"), 5,
+                             "GCSE Chemistry"),
 }
 DEFAULT = COURSES["gcse-maths-higher"]
 TEMPLATES = DEFAULT.templates
@@ -44,8 +51,19 @@ OUT_DIR = DEFAULT.out_dir
 COUNT = DEFAULT.count
 
 
+# Fields that only steer how the app serves an item, not what it asks or accepts: a change to one
+# keeps the item's review record (the look-alike family, lead request 2026-12-10).
+SERVING_KEYS = ("look_alike",)
+
+
 def _content(item: dict) -> dict:
+    """What a committed file must match a fresh generation on (the family included)."""
     return {k: v for k, v in item.items() if k not in REVIEW_KEYS}
+
+
+def _reviewed(item: dict) -> dict:
+    """What the review record vouches for: a change outside it keeps the record."""
+    return {k: v for k, v in item.items() if k not in REVIEW_KEYS + SERVING_KEYS}
 
 
 def _load(path: Path) -> list[dict]:
@@ -73,13 +91,16 @@ def build_file(template, out_dir: Path, now: str, count: int = COUNT) -> Path:
         before = old.get(item["id"])
         if before is None:
             continue
-        if _content(before) == _content(item):
+        if _reviewed(before) == _reviewed(item):
             for key in REVIEW_KEYS:
                 item[key] = before[key]
         else:
             item["verification"]["version"] = before["verification"]["version"] + 1
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
+    # Compact, so the prettier step in `pnpm content:templates` lays it out exactly as the content
+    # tools write JSON (prettier over JSON.stringify); an indented file would keep every object
+    # expanded and fight the files those tools write back (lead, 2026-12-10).
+    path.write_text(json.dumps(items, ensure_ascii=False) + "\n")
     return path
 
 
@@ -114,7 +135,11 @@ def _answer(item: dict) -> str:
                           for i, o in enumerate(item["options"]))
     if "accepted" in answer:
         return answer["accepted"][0]
-    return f"{answer.get('unit', '')}{answer['value']}"
+    unit = answer.get("unit", "")
+    # A currency sign goes before the number (£126); any other unit after it (128 N, 90%).
+    if unit in CURRENCY:
+        return f"{unit}{answer['value']}"
+    return f"{answer['value']}%" if unit == "%" else f"{answer['value']} {unit}".strip()
 
 
 def preview(out_dir: Path, course: Course = DEFAULT) -> str:

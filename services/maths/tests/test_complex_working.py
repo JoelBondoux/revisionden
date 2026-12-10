@@ -254,3 +254,42 @@ def test_the_old_spelling_of_the_opt_in_is_refused_not_read_as_real_working():
             check_working(["2i - 1"], expected)
         assert client.post("/check-working", json={"lines": ["2i - 1"], "expected": expected}).status_code == 422
         assert run_check({"id": "w", "kind": "working", "lines": ["2i - 1"], "expected": expected})["ok"] is False
+
+
+@pytest.mark.parametrize("model,expression", [
+    ("conj(1 + i)", "conj(1 + i)"), ("1 - i", "conj(1 + i)"), ("sqrt(-1)", "i"), ("i", "sqrt(-1)"),
+    ("re(3 + 4i) + im(3 + 4i) i", "3 + 4i"), ("|3 + 4i|", "5"), ("e^(i pi)", "-1"), ("2i - 1", "-1 + 2i"),
+    ("arg(i)", "pi/2"),
+])
+def test_the_live_answer_check_reads_a_complex_model_answer_in_complex_mode(model, expression):
+    """Content checking and live marking must agree (Codex on #502): the model answer is marked as
+    a learner's would be, in complex mode, whatever complex names it uses; a near miss is refused."""
+    assert check_working([model], {"mode": "complex", "expression": expression}).final_answer_correct
+    live = {"id": "c#live", "kind": "working", "lines": [model], "live": {"mode": "complex"},
+            "expected": {"expression": model, "mode": "complex"}}
+    assert run_check(live) == {"id": "c#live", "ok": True}
+    wrong = {**live, "lines": [f"({model}) + 1"]}
+    assert run_check(wrong)["ok"] is False
+
+
+def test_the_live_answer_check_in_complex_mode_still_refuses_a_wrong_model_answer_and_keeps_the_form():
+    formed = {"id": "f#live", "kind": "working", "lines": ["-1 + 2i"], "live": {"mode": "complex"},
+              "expected": {"expression": "-1 + 2i", "mode": "complex", "form": "cartesian"}}
+    assert run_check(formed) == {"id": "f#live", "ok": True}
+    assert run_check({**formed, "lines": ["(-5 + 10i)/5"]})["ok"] is False        # right value, wrong form
+    assert run_check({**formed, "lines": ["-1 - 2i"]})["ok"] is False
+
+
+@pytest.mark.parametrize("line", [
+    "z^2/z = 0", "0 = z^2/z", "z*z/z = 0", "z + z - z = 0", "1*z = 0", "z = 0*z", "z = z - z", "z = 0 + (z - z)",
+])
+def test_a_final_root_is_read_from_the_line_as_written_not_after_it_is_simplified(line):
+    # Each of these reads as "z = 0" only once something is cancelled; z^2/z = 0 has no root at all.
+    # The unknown side must be the bare letter as written, and the value side must name no letter.
+    result = check_working([line], {"mode": "complex", "solutions": ["0"]})
+    assert result.final_answer_correct is False
+
+
+@pytest.mark.parametrize("line", ["z = 0", "0 = z", "(z) = 0", "z = 2 - 2", "z = 0i"])
+def test_a_final_root_written_as_a_letter_and_a_value_is_still_accepted(line):
+    assert check_working([line], {"mode": "complex", "solutions": ["0"]}).final_answer_correct is True

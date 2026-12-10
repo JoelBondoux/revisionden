@@ -4,10 +4,10 @@
 
 ## Initial subject set
 
-| Level   | Subjects                                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| GCSE    | English Language, English Literature, Maths, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
-| A-Level | Maths, Further Maths, Computer Science, Physics                                                                |
+| Level   | Subjects                                                                                                                         |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
+| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                  |
 
 Exam boards and tiers are chosen in the app. Content is built only for the board and tier
 combinations actually selected, starting with the subjects that need most help.
@@ -115,9 +115,11 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 
 - A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
-  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  `parametric_derivative`, `differential_equation`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
-  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
+  `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
+  given in the question, never its equation. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -132,6 +134,13 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 `[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
+
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
 
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
@@ -180,8 +189,9 @@ Shared definitions live in `content/schemas/common.schema.json`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
-  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
-  the block's caption. Only template items may carry it, the two fields always come together, and
+  `code_language` is `pseudocode` (OCR reference pseudocode), `lmc` (Little Man Computer) or `sql`
+  (an SQL query, lead ruling 2026-12-09; the table it runs on is one prompt sentence) and is the
+  block's caption. Only template items may carry it, the two fields always come together, and
   the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
   it. An explanation that refers to the program names its line numbers (counted from 1).
 
@@ -220,6 +230,32 @@ GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel
 and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
 All pilot content is still `draft` until it passes the rest of the pipeline.
 
+## GCSE sciences (AQA; built from the DfE subject content)
+
+Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves),
+`content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) and
+`content/topic-trees/gcse-biology-aqa.json` (143 leaves) have one leaf per bullet of the
+DfE "Biology, Chemistry and Physics: GCSE subject content" (Open Government Licence v3.0): our
+own titles, the DfE bullet quoted, `separate_only` for content
+that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
+are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
+and until then no item in the tree can be released. AQA's own section numbers are left empty.
+The owner wants both Combined Science and the separate sciences offered (2026-12-08). The
+Combined Science subject is not built yet; the proposal is
+[`design/combined-science.md`](design/combined-science.md).
+`content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
+`content/items/gcse-physics/templated/` holds the first 255 draft physics calculation items (51
+templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
+units checker. Record:
+[`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
+`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
+
 ## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
@@ -246,6 +282,27 @@ draft. They cite OCR by location only and quote the DfE subject content for comp
 Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
+
+Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
+topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
+counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
+a global variable's final value (2.2.1 (c)), plus four reversed forms (28 more items: a missing
+hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a global's start
+value). Each cites as its topic's other items do. All list
+`facts` and need individual human approval.
+
+Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
+They cite OCR by location and quote the DfE line "the need for and functions of systems
+software". All 35 list `facts` and need individual human approval.
+Items, strand 5b (SQL, 1.3.2 (d)): 35 template items (5 templates), all draft, with the query in
+`code` as `sql` and the table as one prompt sentence (lead ruling 2026-12-09). They cite OCR by
+location and quote the DfE line on databases. All 35 list `facts` and need individual human
+approval. The app shows the query as an "SQL query" code block (F41, W37).
+
+Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all draft: run length
+encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
+stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
+list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
