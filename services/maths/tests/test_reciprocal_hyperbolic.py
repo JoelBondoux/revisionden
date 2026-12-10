@@ -105,3 +105,24 @@ def test_an_error_names_what_was_typed_not_the_reciprocal(text):
     with pytest.raises(ValueError) as error:
         parse(text)
     assert "cosh" not in str(error.value) and "sinh" not in str(error.value)
+
+
+def test_the_hyperbolic_names_are_bounded_by_the_names_they_are_written_with():
+    """A name here is text for its reciprocal, so it can build nothing its reciprocal cannot: the
+    reciprocal uses only names with a stated bound, and one inside another over awkward numbers
+    is read within the same count of steps as every other pair of functions."""
+    import re
+
+    from tests.test_equivalence import BOUNDED_BY, MAX_STEPS, _steps_to_read
+
+    for name in ("sech", "cosech", "coth"):
+        assert set(re.findall(r"[a-z]+", RECIPROCALS[name])) <= set(BOUNDED_BY)
+    names = ["sech", "cosech", "coth"]
+    others = ["cosh", "sinh", "arsinh", "ln", "exp"]
+    worst = max(
+        (_steps_to_read(f"{outer}({scale}{inner}({number}))"), outer, inner, scale, number)
+        for outer in names + others for inner in names + others
+        if outer in names or inner in names
+        for scale in ("", "50*") for number in ("9", "(1/9)", "(-9)", "(pi/7)")
+    )
+    assert worst[0] < MAX_STEPS, worst
