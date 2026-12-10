@@ -459,3 +459,29 @@ def test_not_equal_is_not_decided_when_a_side_does_not_exist(claim):
 @pytest.mark.parametrize("claim", ["inv([[1, 2], [2, 4]]) = [[1]]", "inv([[0]]) = inv([[0]])", "[[1/0]] = [[1/0]]"])
 def test_equal_is_false_when_a_side_does_not_exist(claim):
     assert decide(claim) is False
+
+
+@pytest.mark.parametrize("entry", [
+    "1/k", "k/k", "1/(k-1)", "k^-1", "k^(-1/2)", "2/(3*k)", "1/(k^2-1)", "log(k)", "tan(k)", "2^(1/k)",
+])
+def test_an_entry_that_may_not_exist_for_some_value_of_a_letter_is_not_proved_defined(entry):
+    # Inside an entry the ordinary reader does the dividing, so the matrix reader never saw the
+    # divisor: defined([[1/k]]) was proved while defined([[1]]/k) was, rightly, left undecided.
+    claim = f"defined([[{entry}, 1], [0, 1]])"
+    assert decide(claim, {}) is None
+    assert decide(f"not {claim}", {}) is None
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [[claim], [f"not {claim}"]]}
+    assert run_check(check)["ok"] is False
+    assert decide(f"defined(det([[{entry}, 1], [0, 1]]))", {}) is None
+    assert decide(f"defined(0 * [[{entry}]])", {}) is None
+
+
+@pytest.mark.parametrize("entry", ["k", "k^2 + 1", "(k+1)/2", "1/(k-k+2)", "sin(k)", "2^3 * k", "sqrt(2)*k"])
+def test_an_entry_that_exists_whatever_the_letters_stand_for_is_still_proved_defined(entry):
+    assert decide(f"defined([[{entry}, 1], [0, 1]])", {}) is True
+
+
+def test_a_named_matrix_may_not_hold_an_entry_that_depends_on_a_letter_being_non_zero():
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "where": {"M": "[[1/k, 0], [0, 1]]"},
+             "options": [["defined(M)"], ["not defined(M)"]]}
+    assert run_check(check)["ok"] is False
