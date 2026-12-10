@@ -18,7 +18,9 @@ The same relation means two things, both exact:
 
 from math import comb, prod
 
-from sympy import Expr, Function, Poly, cancel, expand, factor_list, preorder_traversal
+from sympy import (
+    Expr, Function, Poly, Symbol, cancel, expand, factor_list, preorder_traversal,
+)
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import written_degree
@@ -115,11 +117,11 @@ def _terms(expr: Expr) -> int:
     return max(inside)
 
 
-def equation(check: dict) -> str | None:
-    euler = check.get("euler", False)
-    expected, expected_limits = _relation(check["expected"], euler)
-    given, given_limits = _relation(check["given"], euler)
-    different = f"{check['given']} is not the same equation as {check['expected']}"
+def _compare(expected: tuple[Expr, frozenset], given: tuple[Expr, frozenset],
+             different: str, restricted: str) -> str | None:
+    """The one rule for "the same equation": a constant, non-zero multiple of each other, with
+    the same restrictions as written."""
+    (expected, expected_limits), (given, given_limits) = expected, given
     if is_zero(expected) or is_zero(given):                # 0 = 0 says nothing
         return different
     multiple = cancel(given / expected)
@@ -128,9 +130,28 @@ def equation(check: dict) -> str | None:
     if not is_zero(given - multiple * expected):
         return different
     if expected_limits != given_limits:
-        return (f"{check['given']} and {check['expected']} are not defined for the same values "
-                "as written")
+        return restricted
     return None
+
+
+def equation(check: dict) -> str | None:
+    euler = check.get("euler", False)
+    return _compare(
+        _relation(check["expected"], euler), _relation(check["given"], euler),
+        f"{check['given']} is not the same equation as {check['expected']}",
+        f"{check['given']} and {check['expected']} are not defined for the same values as written")
+
+
+def same_curve(curve: Expr, given: str, euler: bool = False) -> bool:
+    """True when the typed equation is ``curve = 0`` in some form, by the same one rule.
+
+    For a curve the engine built itself (a line, a circle: a polynomial, defined everywhere).
+    It is compared as the expression it is and never printed and read back: SymPy prints arctan
+    as atan and Euler's number as E, which the reader does not read. An answer that cannot be
+    read, is not a number or is too large to compare is an error, as for any equation."""
+    as_read = curve.xreplace({name: Symbol(name.name) for name in curve.free_symbols})
+    return _compare((as_read, frozenset()), _relation(given, euler), "different",
+                    "restricted") is None
 
 
 def same_equation(expected: str, given: str, euler: bool = False) -> bool:

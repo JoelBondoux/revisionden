@@ -44,7 +44,6 @@ is Euler's number.
   turn of a circle or ellipse). Anything else is an error: the check says it cannot decide.
 """
 
-import re
 
 from sympy import (
     Expr, FiniteSet, Integer, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
@@ -55,8 +54,7 @@ from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
-from app.equation import MAX_DEGREE
-from app.equation import equation, refuse_too_large
+from app.equation import MAX_DEGREE, refuse_too_large, same_curve
 from app.equivalence import is_zero, restricted_parts
 
 X, Y = letter("x"), letter("y")      # the reader's own real variables
@@ -140,12 +138,12 @@ def _polynomial(text: str, name: str) -> Poly:
 
 def _same_as(curve: Expr, answer) -> bool:
     """The answer is the equation curve = 0 in some form (app/equation.py decides)."""
-    typed = re.sub(r"\bE\b", "e", str(curve).replace("**", "^"))
     if not isinstance(answer, str) or answer.count("=") != 1:
         return False
-    # The equation check itself, so an answer that is not a number, or is too large to compare,
-    # is an error here and never just "wrong".
-    return equation({"expected": f"{typed} = 0", "given": answer, "euler": True}) is None
+    # The equation check's own rule, so an answer that is not a number, or is too large to
+    # compare, is an error here and never just "wrong". The curve goes as it is: nothing the
+    # engine built is printed and read back.
+    return same_curve(curve, answer, euler=True)
 
 
 def _only(check: dict, names: tuple[str, ...], what: str) -> str:

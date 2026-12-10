@@ -582,8 +582,8 @@ def test_line_and_circle_answers_are_compared_by_the_one_same_equation_rule():
     from pathlib import Path
 
     source = (Path(__file__).resolve().parents[1] / "app" / "coordinate.py").read_text()
-    # The equation check itself (not its true/false wrapper), so its errors stay errors.
-    assert "from app.equation import equation" in source and "equation({" in source
+    # The equation check's own rule (same_curve raises its errors), so its errors stay errors.
+    assert "from app.equation import" in source and "same_curve(curve, answer" in source
     assert "p * b - q * a" not in source and "answer.as_expr() - k *" not in source
     # The rule's own behaviour shows through: a restricted form is not the same line.
     assert not ok("line", through=[1, 3], gradient=2, answer="(y - 3)/(x - 1) = 2")
@@ -863,3 +863,38 @@ def test_a_circle_through_three_points_with_surds_is_found_at_once(points, find,
     assert result == ({"id": "c", "ok": True} if answer else
                       {"id": "c", "ok": False, "error": "1 is not the radius of the circle"})
     assert time.monotonic() - start < 5
+
+
+# --- an answer is compared with the curve itself, never with its printed form (Codex on #518) --
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("line", {"through": ["0", "0"], "gradient": "arctan(2)", "answer": "y = arctan(2)*x"}),
+    ("line", {"through": ["0", "0"], "gradient": "arsinh(2)", "answer": "y = arsinh(2)x"}),
+    ("line", {"through": ["0", "arccos(1/3)"], "gradient": "2", "answer": "y = 2x + arccos(1/3)"}),
+    ("line", {"through": ["0", "artanh(1/2)"], "gradient": "arcosh(2)",
+              "answer": "y - artanh(1/2) = arcosh(2)x"}),
+    ("circle", {"centre": ["arcsin(1/3)", "0"], "radius": "2",
+                "answer": "(x - arcsin(1/3))^2 + y^2 = 4"}),
+    ("circle_tangent", {"centre": ["0", "0"], "radius": "arctan(1)", "at": ["arctan(1)", "0"],
+                        "answer": "x = arctan(1)"}),
+    # Still right, and still compared as before.
+    ("line", {"through": ["0", "0"], "gradient": "e", "answer": "y = e*x"}),
+    ("line", {"through": ["0", "abs(-3)"], "gradient": "sinh(1)", "answer": "y = sinh(1)x + 3"}),
+])
+def test_a_curve_with_an_inverse_function_in_it_is_compared_without_printing_it(kind, check):
+    """The engine's own line or circle used to be printed and read back to compare it with the
+    answer. SymPy prints arctan as atan, which the reader does not know, so y = arctan(2)x could
+    never be right. The curve is now compared as it is, and nothing is read back."""
+    assert run_check({"id": "c", "kind": kind, **check}) == {"id": "c", "ok": True}
+
+
+def test_the_wrong_line_is_still_wrong_when_it_holds_an_inverse_function():
+    assert "is not the line" in error("line", through=["0", "0"], gradient="arctan(2)",
+                                      answer="y = arctan(3)*x")
+
+
+def test_no_curve_is_printed_and_read_back():
+    import inspect
+
+    from app import coordinate
+    assert "str(curve)" not in inspect.getsource(coordinate)
