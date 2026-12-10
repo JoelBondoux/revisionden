@@ -140,7 +140,10 @@ Tags: #product #rules #limits #defaults
   the board's additions, optional topics and required practicals are not in it (open question).
   `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
-  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  in `docs/design/alevel-physics-topic-map.md`. The tree sets `a_level_only: true` on the 55 and
+  `level_flags` `status: provisional` (lead, 2026-12-09; schema fields from S5, #754), so nothing
+  in it can be verified until a person checks the flags; the 2 part-flagged leaves are unflagged
+  until they have learning points.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
   `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
@@ -282,7 +285,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
-  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
   most.
@@ -453,6 +457,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
+  of each kind before a repeat and never two back to back while another kind is left; repeats
+  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
@@ -1209,6 +1218,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `dev`, `staging` and `main`; `e2e.yml` runs the full Playwright + axe suite (phone, tablet,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
+- Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
+  test job 30 (usually 13-17), the Playwright shards and tier 1 contrast 15, tier 2 contrast 45,
+  deploys 15 (maths 30), small jobs 5-10. Jobs that call a reusable workflow inherit the called
+  jobs' limits. `scripts/workflow-timeouts.test.mjs` fails if a job has none.
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web

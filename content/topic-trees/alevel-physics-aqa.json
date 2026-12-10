@@ -8,7 +8,11 @@
     "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
     "version": "April 2014 (DFE-00356-2014)"
   },
-  "notes": "Target board AQA (7408), used as a label only (owner, 2026-11-27). No AQA document was read, quoted or cited, and board_spec_ref stays empty until a person supplies AQA's section numbers. Built from the DfE AS and A level science subject content only (Open Government Licence): this is the common core that every board's specification must cover, about 60 per cent of a specification (DfE paragraph 4). Board-specific content and optional topics are not in the DfE document and are not in this tree. One leaf per DfE bullet, in document order: Appendix 3 (physics, paragraphs 37 to 45), Appendix 5a, 5b and 5c (practical skills) and Appendix 6c (mathematical skills). spec_ref is RevisionDen's own numbering of that order (DfE-A3.<paragraph>.<group>.<bullet>, DfE-A5a.<bullet>, DfE-A6c.C.<n>.<n>), not a board number. Titles are RevisionDen's own wording. AS or A-Level-only: the DfE prints A-Level-only content in bold; the flags were read from the PDF's font data, are provisional until a person has checked them, and are listed in docs/design/alevel-physics-topic-map.md (the tree schema has no field for them yet).",
+  "level_flags": {
+    "status": "provisional",
+    "source": "A-Level-only content is in bold type in the DfE AS and A level science subject content (Appendix 3 paragraph 35 and Appendix 6); practical lists 5b and 5c are A-Level only by paragraph 4. Bold was read from the PDF's font data on 2026-12-09 and has not been checked by a person against the pages. Two maths skills that are bold only in part (C.0.5, C.3.12) are not flagged."
+  },
+  "notes": "Target board AQA (7408), used as a label only (owner, 2026-11-27). No AQA document was read, quoted or cited, and board_spec_ref stays empty until a person supplies AQA's section numbers. Built from the DfE AS and A level science subject content only (Open Government Licence): this is the common core that every board's specification must cover, about 60 per cent of a specification (DfE paragraph 4). Board-specific content and optional topics are not in the DfE document and are not in this tree. One leaf per DfE bullet, in document order: Appendix 3 (physics, paragraphs 37 to 45), Appendix 5a, 5b and 5c (practical skills) and Appendix 6c (mathematical skills). spec_ref is RevisionDen's own numbering of that order (DfE-A3.<paragraph>.<group>.<bullet>, DfE-A5a.<bullet>, DfE-A6c.C.<n>.<n>), not a board number. Titles are RevisionDen's own wording. AS or A-Level-only: the DfE prints A-Level-only content in bold; the flags were read from the PDF's font data, are provisional until a person has checked them, and are listed in docs/design/alevel-physics-topic-map.md (55 leaves carry a_level_only; the 2 part-flagged leaves do not, as the tree has no learning points).",
   "verification": {
     "status": "draft",
     "version": 1,
@@ -473,6 +477,7 @@
               "title": "Radians and angular velocity",
               "spec_ref": ["DfE-A3.39.5.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -493,6 +498,7 @@
               "title": "Force and acceleration in circular motion",
               "spec_ref": ["DfE-A3.39.5.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -519,6 +525,7 @@
               "title": "Describing simple harmonic motion",
               "spec_ref": ["DfE-A3.39.6.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -539,6 +546,7 @@
               "title": "Simple harmonic motion equations",
               "spec_ref": ["DfE-A3.39.6.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -841,6 +849,7 @@
               "title": "Defining capacitance",
               "spec_ref": ["DfE-A3.41.5.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -861,6 +870,7 @@
               "title": "Energy stored by a capacitor",
               "spec_ref": ["DfE-A3.41.5.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -881,6 +891,7 @@
               "title": "Capacitor charge and discharge curves",
               "spec_ref": ["DfE-A3.41.5.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -979,6 +990,7 @@
               "title": "Ideal gases and pV = NkT",
               "spec_ref": ["DfE-A3.43.1.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -999,6 +1011,7 @@
               "title": "Absolute zero of temperature",
               "spec_ref": ["DfE-A3.43.1.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1019,6 +1032,7 @@
               "title": "Temperature and average molecular kinetic energy",
               "spec_ref": ["DfE-A3.43.1.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1045,6 +1059,7 @@
               "title": "What internal energy is",
               "spec_ref": ["DfE-A3.43.2.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1065,6 +1080,7 @@
               "title": "Energy needed for a temperature change",
               "spec_ref": ["DfE-A3.43.2.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1163,6 +1179,7 @@
               "title": "Nature, penetration and range of radioactive emissions",
               "spec_ref": ["DfE-A3.44.2.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1183,6 +1200,7 @@
               "title": "Evidence for the nucleus",
               "spec_ref": ["DfE-A3.44.2.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1203,6 +1221,7 @@
               "title": "Activity and half-life",
               "spec_ref": ["DfE-A3.44.2.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1223,6 +1242,7 @@
               "title": "Exponential decay from a constant decay probability",
               "spec_ref": ["DfE-A3.44.2.4"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1243,6 +1263,7 @@
               "title": "Nuclear changes in radioactive decay",
               "spec_ref": ["DfE-A3.44.2.5"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1269,6 +1290,7 @@
               "title": "Fission and fusion",
               "spec_ref": ["DfE-A3.44.3.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1289,6 +1311,7 @@
               "title": "E = mc² in nuclear processes",
               "spec_ref": ["DfE-A3.44.3.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1309,6 +1332,7 @@
               "title": "Mass difference and energy change calculations",
               "spec_ref": ["DfE-A3.44.3.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1341,6 +1365,7 @@
               "title": "What a force field is",
               "spec_ref": ["DfE-A3.45.1.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1361,6 +1386,7 @@
               "title": "Gravitational force and inverse square fields",
               "spec_ref": ["DfE-A3.45.1.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1381,6 +1407,7 @@
               "title": "Electric force and field of point charges",
               "spec_ref": ["DfE-A3.45.1.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1401,6 +1428,7 @@
               "title": "Potential and potential energy in fields",
               "spec_ref": ["DfE-A3.45.1.4"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1421,6 +1449,7 @@
               "title": "Uniform electric fields",
               "spec_ref": ["DfE-A3.45.1.5"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1441,6 +1470,7 @@
               "title": "Comparing electric and gravitational fields",
               "spec_ref": ["DfE-A3.45.1.6"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1467,6 +1497,7 @@
               "title": "Force on a wire and on a moving charge in a magnetic field",
               "spec_ref": ["DfE-A3.45.2.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1493,6 +1524,7 @@
               "title": "Flux and electromagnetic induction: the ideas",
               "spec_ref": ["DfE-A3.45.3.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1513,6 +1545,7 @@
               "title": "The laws of Faraday and Lenz",
               "spec_ref": ["DfE-A3.45.3.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1533,6 +1566,7 @@
               "title": "Induced emf and rate of change of flux linkage",
               "spec_ref": ["DfE-A3.45.3.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1771,6 +1805,7 @@
               "title": "Investigative approaches in practical work",
               "spec_ref": ["DfE-A5b.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1791,6 +1826,7 @@
               "title": "Using equipment safely and correctly",
               "spec_ref": ["DfE-A5b.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1811,6 +1847,7 @@
               "title": "Following written instructions",
               "spec_ref": ["DfE-A5b.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1831,6 +1868,7 @@
               "title": "Making and recording observations",
               "spec_ref": ["DfE-A5b.4"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1851,6 +1889,7 @@
               "title": "Keeping records of experiments",
               "spec_ref": ["DfE-A5b.5"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1871,6 +1910,7 @@
               "title": "Presenting information scientifically",
               "spec_ref": ["DfE-A5b.6"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1891,6 +1931,7 @@
               "title": "Software and tools for data, research and reports",
               "spec_ref": ["DfE-A5b.7"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1911,6 +1952,7 @@
               "title": "Research skills, online and offline",
               "spec_ref": ["DfE-A5b.8"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1931,6 +1973,7 @@
               "title": "Citing sources",
               "spec_ref": ["DfE-A5b.9"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1951,6 +1994,7 @@
               "title": "Using a wide range of instruments and techniques",
               "spec_ref": ["DfE-A5b.10"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1977,6 +2021,7 @@
               "title": "Analogue apparatus and reading between scale markings",
               "spec_ref": ["DfE-A5c.1"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -1997,6 +2042,7 @@
               "title": "Digital instruments, including multimeters",
               "spec_ref": ["DfE-A5c.2"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2017,6 +2063,7 @@
               "title": "Methods that make measurements more accurate",
               "spec_ref": ["DfE-A5c.3"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2037,6 +2084,7 @@
               "title": "Timing with a stopwatch or light gates",
               "spec_ref": ["DfE-A5c.4"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2057,6 +2105,7 @@
               "title": "Calipers and micrometers for small distances",
               "spec_ref": ["DfE-A5c.5"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2077,6 +2126,7 @@
               "title": "Building circuits from circuit diagrams",
               "spec_ref": ["DfE-A5c.6"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2097,6 +2147,7 @@
               "title": "Designing, building and checking circuits",
               "spec_ref": ["DfE-A5c.7"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2117,6 +2168,7 @@
               "title": "Signal generator and oscilloscope",
               "spec_ref": ["DfE-A5c.8"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2137,6 +2189,7 @@
               "title": "Generating and measuring waves",
               "spec_ref": ["DfE-A5c.9"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2157,6 +2210,7 @@
               "title": "Investigating light with a laser or light source",
               "spec_ref": ["DfE-A5c.10"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2177,6 +2231,7 @@
               "title": "Computer modelling, data loggers and data software",
               "spec_ref": ["DfE-A5c.11"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2197,6 +2252,7 @@
               "title": "Ionising radiation and detectors",
               "spec_ref": ["DfE-A5c.12"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2541,6 +2597,7 @@
               "title": "Logarithms for quantities over many orders of magnitude",
               "spec_ref": ["DfE-A6c.C.2.5"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2747,6 +2804,7 @@
               "title": "Reading logarithmic plots",
               "spec_ref": ["DfE-A6c.C.3.10"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
@@ -2767,6 +2825,7 @@
               "title": "Testing exponential and power laws with log plots",
               "spec_ref": ["DfE-A6c.C.3.11"],
               "board_spec_ref": [],
+              "a_level_only": true,
               "citations": [
                 {
                   "source_type": "dfe_subject_content",
