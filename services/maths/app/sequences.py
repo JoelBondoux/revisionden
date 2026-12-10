@@ -6,7 +6,7 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 
 - ``binomial``: ``expression`` of the form (a + bx)^n. For a positive whole n the ``answer`` is the
   full expansion, or with ``terms`` the first terms in ascending powers of x; it must be exactly
-  that (an extra or missing term fails). For any other rational n only the first ``terms`` can be
+  that (an extra or missing term fails) and written expanded, by the rule live marking uses. For any other rational n only the first ``terms`` can be
   asked for. ``find``: ``coefficient`` (of x to the ``power``); ``valid_below`` (the k in
   |x| < k, for a power that is not a positive whole number); ``approximation`` (the first
   ``terms`` at x = ``at``, an error when the expansion is not valid there). The expression must
@@ -29,8 +29,8 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   ``last`` or ``total``; it must come to a positive whole number) or ``least_n`` (with exactly one
   of ``term_above``, ``term_below``, ``sum_above``, ``sum_below``: found by stepping through).
 - ``geometric``: ``first`` and ``ratio``, or ``terms`` (two, with ``ratio_sign`` ``positive`` or
-  ``negative`` when both are possible). A formula answer in n (``nth_term``, ``sum_formula``)
-  must, as written, be defined at every term. ``find``: ``term``, ``sum``, ``first``, ``ratio``,
+  ``negative`` when both are possible). A formula answer in n (``nth_term``; there is no
+  ``sum_formula`` for a geometric sequence) must, as written, be defined at every term. ``find``: ``term``, ``sum``, ``first``, ``ratio``,
   ``nth_term``, ``least_n`` as above, and ``sum_to_infinity``, which is an error unless the ratio
   is between -1 and 1.
 """
@@ -47,6 +47,7 @@ from app.calculus import (
     written_here,
 )
 from app.equivalence import is_zero, restricted_parts
+from app.working import check_working
 
 X, N = letter("x"), letter("n")      # the reader's own real variables
 MAX_TERMS = 20          # of an expansion
@@ -80,12 +81,17 @@ def _whole(value, name: str, low: int, high: int) -> int:
     return value
 
 
+def _letters(text: str) -> set:
+    """The letters in an expression AS WRITTEN: x/x and 0/x each hold one, whatever they read as."""
+    return read(text, evaluate=False).free_symbols
+
+
 def _real(text, name: str) -> Expr:
     if isinstance(text, bool) or not isinstance(text, (int, float, str)):
         raise ValueError(f"{name} must be a number")
     number = read(str(text))
-    if number.free_symbols:
-        raise ValueError(f"{name} must be a real number")
+    if _letters(str(text)):               # as written: x/x is not the number 1
+        raise ValueError(f"{name} must be a real number, with no letter in it")
     # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
     try:
         written_here(str(text), {}, name)
@@ -113,7 +119,10 @@ def _find(check: dict, allowed: tuple[str, ...]) -> str:
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
-    # Real in every part, as written, like the givens: 120 + sqrt(-1) - sqrt(-1) is not 120.
+    # A number as written, like the givens: no letter in it (35x/x is not 35), and real in
+    # every part (120 + sqrt(-1) - sqrt(-1) is not 120).
+    if _letters(check["answer"]):
+        raise ValueError(f"{check['answer']} must be a number, with no letter in it")
     written_here(check["answer"], {}, check["answer"])
     if same(value, read(check["answer"])):
         return None
@@ -158,6 +167,16 @@ def _defined_at_whole(typed: str, index: Symbol, lower: int) -> bool:
         missing = domain.args[1]
     else:
         missing = Complement(S.Reals, domain)
+    # Two things the term-by-term rule (``real_here``) refuses and a domain does not show:
+    # 0 to a power that is not positive, and a fractional power of a negative number
+    # ((3 - n)^(1/3) has no value here at n = 4).
+    for part in parts:
+        if not (part.is_Pow and index in part.free_symbols):
+            continue
+        if part.base.is_zero:
+            missing = Union(missing, solveset(part.exp <= 0, index, S.Reals))
+        elif part.exp.is_number and not part.exp.is_integer:
+            missing = Union(missing, solveset(part.base < 0, index, S.Reals))
     found = _holds_a_whole_number(missing, lower)
     if found is None:
         raise ValueError(f"could not decide whether {typed} is defined at every term")
@@ -186,21 +205,26 @@ def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     if written.is_Mul:      # 1/(1 + x) is written as 1 times a power
         rest = [factor for factor in written.args if factor != 1]
         written = rest[0] if len(rest) == 1 else written
-    if not written.is_Pow or any(
-            part.free_symbols for part in restricted_parts(written.base)):
-        raise ValueError("expression must have the form (a + bx)^n as written")
+    form = ValueError("expression must have the form (a + bx)^n as written")
+    if not written.is_Pow:
+        raise form
+    # A power of a power is still a power of the bracket: 1/(1 - 3x)^2, 1/sqrt(1 + x).
+    nested = written.base.is_Pow
+    bracket, inner = written.base.args if nested else (written.base, S.One)
+    powers = (inner, written.exp)
+    if any(power.free_symbols for power in powers) or any(
+            part.free_symbols for part in restricted_parts(bracket)):
+        raise form
     # Real in every part as written: a constant that is not real (sqrt(-1) - sqrt(-1)) does not
     # cancel away. The one rule for constant parts, in ``parts_domain``.
     try:
-        parts_domain(restricted_parts(written.base), X, S.Reals, check["expression"])
-        parts_domain(restricted_parts(written.exp), X, S.Reals, check["expression"])
+        for part in (bracket, *powers):
+            parts_domain(restricted_parts(part), X, S.Reals, check["expression"])
     except ValueError as err:
         raise ValueError("every number in the expression must be real as written") from err
-    base, n = worked_out(written.base), worked_out(written.exp)
-    if base.is_Pow and base.exp.is_Integer and base.exp > 0:     # 1/(1 - 3x)^2
-        base, n = base.base, base.exp * n
-    if n.free_symbols:
-        raise ValueError("expression must have the form (a + bx)^n as written")
+    base = worked_out(bracket)
+    inner, outer = (worked_out(power) for power in powers)
+    n = inner * outer
     if n.is_rational is not True or n == 0:
         raise ValueError("the power must be a rational number that is not zero")
     try:
@@ -212,6 +236,12 @@ def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     a, b = poly.coeff_monomial(1), poly.coeff_monomial(X)
     if a == 0 or a.is_real is not True or b.is_real is not True:
         raise ValueError("expression must have the form (a + bx)^n with a not zero")
+    # Exponents multiply exactly when both are whole and the inner one positive. Otherwise only
+    # where the bracket is positive: a > 0 and a power that is not whole, whose expansion is
+    # only used near 0. sqrt((x - 1)^2) is |x - 1|, and sqrt(1 + x)^2 is not 1 + x below -1.
+    exact = bool(inner.is_Integer and inner > 0 and outer.is_Integer)
+    if nested and not exact and not (a > 0 and not n.is_integer):
+        raise form
     whole = bool(n.is_integer and n > 0)
     if whole and n > 100:
         raise ValueError("the power must be 100 or less")
@@ -256,13 +286,17 @@ def binomial(check: dict) -> str | None:
     else:
         raise ValueError("this expansion never ends: say how many terms are wanted")
     answer = read(check["answer"])
-    if not (answer.free_symbols <= {X} and expand(answer - wanted) == 0):
+    if not (_letters(check["answer"]) <= {X} and expand(answer - wanted) == 0):
         return f"{check['answer']} is not the expansion of {check['expression']}"
     # The answer as written is defined wherever the expansion is used: everywhere for a positive
     # whole power, otherwise where it is valid, |x| < |a/b|. 8x^4/x is not 8x^3.
     valid = S.Reals if whole else Interval.open(-Abs(a / b), Abs(a / b))
     if not defined_wherever(check["answer"], X, lambda window: valid.intersect(window)):
         return f"{check['answer']} is not defined everywhere the expansion is"
+    # The question is "expand": by the rule live marking uses for the form "expanded".
+    expanded = check_working([check["answer"]], {"expression": check["answer"], "form": "expanded"})
+    if not expanded.final_answer_correct:
+        return f"{check['answer']} is not expanded"
     return None
 
 
@@ -336,15 +370,15 @@ def _period(check: dict) -> int:
     raise ValueError(f"the sequence is not periodic within {MAX_PERIOD} terms")
 
 
-def _neither(term) -> str | None:
+def _neither(term, start: int = 1) -> str | None:
     """Neither increasing nor decreasing, shown by two pairs of terms the engine finds itself.
 
     One pair that does not rise rules out increasing; one that does not fall rules out
     decreasing. It is never passed for want of a proof: no such pairs is an error or a fail.
     """
     no_rise = no_fall = None
-    before = term(1)
-    for k in range(1, 201):
+    before = term(start)
+    for k in range(start, start + 200):
         after = term(k + 1)
         step = after - before
         if no_rise is None and (step <= 0) == True:  # noqa: E712
@@ -364,6 +398,7 @@ def _neither(term) -> str | None:
 def _behaves(check: dict) -> str | None:
     behaviour = check["behaviour"]
     if behaviour == "periodic":
+        _rule(check)                 # a badly written rule is an error, not "not periodic"
         try:
             _period(check)
         except ValueError as err:
@@ -372,11 +407,11 @@ def _behaves(check: dict) -> str | None:
     if behaviour not in ("increasing", "decreasing", "neither"):
         raise ValueError("behaviour must be increasing, decreasing, periodic or neither")
     formula, term = _rule(check)
+    start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
     if behaviour == "neither":
-        return _neither(term)
+        return _neither(term, start)
     if formula is None:
         raise ValueError("increasing and decreasing are only proved for an nth-term formula")
-    start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
     onwards = Interval(start, oo)
     if not _defined_at_whole(check["nth_term"], N, start):
         raise ValueError("the nth term is not defined for every n")
@@ -450,6 +485,7 @@ def _two_terms(check: dict) -> tuple[int, Expr, int, Expr]:
         raise ValueError("terms must be two terms by position, for example {\"3\": \"11\", \"7\": \"27\"}")
     places = []
     for place, value in terms.items():
+        place = str(place)
         if not place.isdigit() or int(place) < 1:
             raise ValueError("each position in terms must be a whole number from 1")
         places.append((int(place), _real(value, "a term")))
@@ -534,7 +570,9 @@ def arithmetic(check: dict) -> str | None:
         a, d = _arithmetic(check)
         formula = a + (N - 1) * d if check["find"] == "nth_term" else N * (2 * a + (N - 1) * d) / 2
         answer = read(check["answer"])
-        if answer.free_symbols <= {N} and same(formula, answer):
+        position = Symbol("n", integer=True, positive=True)
+        # Compared at the terms, n = 1, 2, 3, ..., as a geometric formula is.
+        if _letters(check["answer"]) <= {N} and is_zero((formula - answer).subs(N, position)):
             return _defined_at_every_term(check)
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')}"
     return _compare(check, arithmetic_value(check), f"the {check['find'].replace('_', ' ')}")
@@ -597,7 +635,8 @@ def geometric(check: dict) -> str | None:
         a, r = _geometric(check)
         position = Symbol("n", integer=True, positive=True)
         answer = read(check["answer"])
-        if answer.free_symbols <= {N} and is_zero((a * r ** (N - 1) - answer).subs(N, position)):
+        if _letters(check["answer"]) <= {N} and is_zero(
+                (a * r ** (N - 1) - answer).subs(N, position)):
             return _defined_at_every_term(check)
         return f"{check['answer']} is not the nth term"
     return _compare(check, geometric_value(check), f"the {check['find'].replace('_', ' ')}")
