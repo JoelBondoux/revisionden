@@ -235,13 +235,13 @@ def test_the_power_of_a_power_check_looks_at_each_written_part_exactly_once(laye
 
     def count(frame, event, _arg):
         nonlocal visits
-        if (event == "call" and frame.f_code.co_name == "visit"
+        if (event == "call" and frame.f_code.co_name == "value_of"
                 and frame.f_code.co_filename == equivalence.__file__):
             visits += 1
 
     sys.setprofile(count)
     try:
-        equivalence._check_powers_of_powers(tree)
+        equivalence._hidden_non_number(tree)
     except ValueError:
         pass
     finally:
@@ -292,3 +292,43 @@ def test_a_sign_written_on_the_literal_is_part_of_the_literal():
     from app.equivalence import parse
     assert parse("((--1)^50)^50*x") == parse("x")
     assert parse("((-(1))^50)^50*x") == parse("x")
+
+
+# --- an exponent that only becomes a number when its letters cancel (Codex on #724) -----------
+
+def _tower(base: str, exponent: str, layers: int) -> str:
+    typed = base
+    for _ in range(layers):
+        typed = f"({typed})^({exponent})"
+    return typed
+
+
+@pytest.mark.parametrize("typed", [
+    # Codex: x-x+50 holds a letter as written, so a check of written numbers alone passed it by;
+    # then each x-x cancelled and the tower was worked out. 71 characters.
+    f"2^({_tower('9', 'x-x+50', 6)})", _tower("9", "x-x+50", 6), _tower("9", "50x/x", 4),
+    _tower("x+1", "x-x+50", 4),                         # read as (x + 1)^6250000
+    "(9^(x-x+50))^(y-y+50)", "((x+1)^(x-x+50))^50", "((x+1)^50)^(x-x+50)", "(x^10)^(10x/x)",
+    "((x-x+1)^50)^(x-x+50) + ((x-x+2)^50)^(x-x+50)", "9^(x-x+51)", "((x+1)^(50+x-x))^2",
+])
+def test_an_exponent_whose_letters_cancel_counts_as_the_number_it_works_out_to(typed):
+    """The exponents of a power of a power multiply whether each is written as a number or only
+    works out to one. The rule is applied where each exponent is worked out, before the power
+    itself is, so nothing larger than the limit is ever built."""
+    import time
+
+    from app.equivalence import parse
+    start = time.monotonic()
+    for evaluate in (True, False):
+        with pytest.raises(ValueError, match="Exponents larger than 50"):
+            parse(typed, evaluate=evaluate)
+    assert time.monotonic() - start < 1
+
+
+@pytest.mark.parametrize(("typed", "same"), [
+    ("(9^(x-x+5))^(y-y+5)", "9^25"), ("(x^(x-x+2))^3", "x^6"), ("(e^x)^2", "e^(2x)"),
+    ("(2^x)^x*x", "x*(2^x)^x"), ("((x+1)^(2x/x))^(5x/x)", "(x+1)^10"),
+])
+def test_a_letter_in_an_exponent_is_still_read_within_the_limit(typed, same):
+    from app.equivalence import are_equivalent
+    assert are_equivalent(typed, same) is True

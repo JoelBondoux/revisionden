@@ -807,10 +807,12 @@ Tags: #product #rules #limits #defaults
   SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
   not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
 - Powers of powers (S6, 2026-12-10): the reader's limit of 50 on an exponent applies to the
-  product of the exponents of a power of a power, read from what is written: (x^10)^10 is
-  refused as x^100 is, and ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish
-  being read). A root counts as 1 (sqrt(x)^4 is 4); 0, 1 and -1 to any power are exempt. In
-  `services/maths/app/equivalence.py` (`_check_powers_of_powers`).
+  product of the exponents of a power of a power: (x^10)^10 is refused as x^100 is, and
+  ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish being read). An exponent
+  counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
+  worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
+  One pass over the written tree, in `services/maths/app/equivalence.py`
+  (`_hidden_non_number`).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a

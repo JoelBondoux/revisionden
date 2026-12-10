@@ -200,54 +200,46 @@ def _check_powers(expr: Expr) -> None:
             raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
 
 
-def _check_powers_of_powers(tree: Expr) -> None:
-    """What bounds the work: the exponents of a power of a power multiply, so the limit is on
-    their product. ((((3^50)^50)^50)^50)^50 keeps every written exponent within the limit and
-    does not finish being worked out; ((x + 1)^50)^50 is one short term of degree 2500. Read
-    from the tree as written, before anything is worked out. A root counts as 1, so
-    sqrt(x)^4 is 4; and 0, 1 and -1 to any power are no work, so ((1^50)^50)^50 is still read
-    (typed working relies on it)."""
-    def visit(part: Expr) -> tuple[Rational, bool]:
-        """One pass, each written part looked at once (a second look at a base doubles the work
-        with every layer of brackets). Gives the largest product of exponents in the part, and
-        whether the part is 0, 1 or -1 to some power."""
-        below = [visit(argument) for argument in part.args]
-        numeric_power = part.is_Pow and part.args[1].is_number
-        no_work = part in (0, 1, -1) or bool(numeric_power and below[0][1])
-        if not (numeric_power and part.args[1].is_real):
-            return max((size for size, _ in below), default=Rational(1)), no_work
-        if no_work:
-            return Rational(1), True
-        size = max(abs(part.args[1]), 1) * below[0][0]
-        if not size <= MAX_EXPONENT:
-            raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
-                             "(the exponents of a power of a power multiply)")
-        return size, False
-
-    visit(tree)
-
-
 def _hidden_non_number(tree: Expr) -> bool:
     """A written part is not a number (1/0, 0/0, log(0)), wherever it sits in the expression.
 
     SymPy turns 1/(1/0) into 0 while it reads, so the finished value alone cannot show that the
     expression divided by zero: (1/0)^-1, x/(1/0) and 1/log(0) would all read as 0 and could be
     marked right. So the expression is walked as written, from the inside out, and each part's
-    value is looked at. Also what bounds that work: a huge power (9^(9^9)) is refused before it
-    is worked out."""
+    value is looked at.
+
+    Also what bounds that work, in the same single pass (each written part is looked at once):
+    an exponent is checked when it has been worked out and before its power is, so nothing
+    beyond the limit is ever built. A huge power (9^(9^9)) is refused, and so is a power of a
+    power, whose exponents multiply: ((((3^50)^50)^50)^50)^50 keeps every written exponent
+    within the limit and does not finish being worked out, and ((x + 1)^50)^50 is one short
+    term of degree 2500. An exponent counts as the number it works out to, so x - x + 50 is 50.
+    A root counts as 1, so sqrt(x)^4 is 4. A written 0, 1 or -1 to any power is no work, so
+    ((1^50)^50)^50 is still read (typed working relies on it); that is decided from the written
+    literal, never from a base that only works out to 1."""
     found = False
 
-    def value_of(part: Expr) -> Expr:
+    def value_of(part: Expr) -> tuple[Expr, Rational, bool]:
+        """The part's value, the largest product of exponents in it, and whether it is a
+        written 0, 1 or -1 to some power."""
         nonlocal found
         if not part.args:
-            return part
-        inside = [value_of(argument) for argument in part.args]
-        if part.is_Pow and inside[1].is_number and not abs(inside[1]) <= MAX_EXPONENT:
-            if not inside[1].has(zoo, oo, -oo, nan):
+            return part, Rational(1), part in (0, 1, -1)
+        below = [value_of(argument) for argument in part.args]
+        inside = [value for value, _, _ in below]
+        size = max(size for _, size, _ in below)
+        no_work = False
+        if part.is_Pow and inside[1].is_number and not inside[1].has(zoo, oo, -oo, nan):
+            if not abs(inside[1]) <= MAX_EXPONENT:
                 raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
+            no_work = below[0][2]
+            size = Rational(1) if no_work else max(abs(inside[1]), 1) * below[0][1]
+            if not size <= MAX_EXPONENT:
+                raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
+                                 "(the exponents of a power of a power multiply)")
         value = part.func(*inside)
         found = found or value.has(zoo, oo, -oo, nan)
-        return value
+        return value, size, no_work
 
     value_of(tree)
     return found
@@ -291,7 +283,6 @@ def parse(
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
             raise ValueError(f"Could not read expression: {typed!r}")
-        _check_powers_of_powers(unevaluated)
         not_a_number = _hidden_non_number(unevaluated)
         if not not_a_number:
             _check_powers(unevaluated)
