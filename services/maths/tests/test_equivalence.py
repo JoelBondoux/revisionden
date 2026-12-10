@@ -310,6 +310,9 @@ def _tower(base: str, exponent: str, layers: int) -> str:
     _tower("x+1", "x-x+50", 4),                         # read as (x + 1)^6250000
     "(9^(x-x+50))^(y-y+50)", "((x+1)^(x-x+50))^50", "((x+1)^50)^(x-x+50)", "(x^10)^(10x/x)",
     "((x-x+1)^50)^(x-x+50) + ((x-x+2)^50)^(x-x+50)", "9^(x-x+51)", "((x+1)^(50+x-x))^2",
+    # The same number written other ways, inside the 2^(...) of the review's example and bare.
+    f"2^({_tower('9', 'x/x*50', 6)})", f"2^({_tower('9', '0*x+50', 6)})",
+    f"2^({_tower('9', '(x+50)-x', 6)})", _tower("9", "0*x+50", 6), _tower("x", "(x+50)-x", 3),
 ])
 def test_an_exponent_whose_letters_cancel_counts_as_the_number_it_works_out_to(typed):
     """The exponents of a power of a power multiply whether each is written as a number or only
@@ -332,3 +335,22 @@ def test_an_exponent_whose_letters_cancel_counts_as_the_number_it_works_out_to(t
 def test_a_letter_in_an_exponent_is_still_read_within_the_limit(typed, same):
     from app.equivalence import are_equivalent
     assert are_equivalent(typed, same) is True
+
+
+@pytest.mark.parametrize("typed", [
+    _tower("9", "x+50", 6), f"2^({_tower('9', 'x+50', 6)})", _tower("x+1", "x+50", 5),
+    _tower("2", "x", 12), f"e^({_tower('x', 'x', 5)})",
+])
+def test_a_tower_whose_exponents_keep_their_letter_is_read_or_refused_at_once(typed):
+    """An exponent that does not work out to a number (x + 50) builds nothing large: the tower
+    stays a short expression in x. Read or refused, it takes no time."""
+    import time
+
+    from app.equivalence import parse
+    start = time.monotonic()
+    for evaluate in (True, False):
+        try:
+            parse(typed, evaluate=evaluate)
+        except ValueError:
+            pass
+    assert time.monotonic() - start < 1, typed
