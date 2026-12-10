@@ -253,10 +253,18 @@ Two rules hold for every one of these methods:
   when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
 - **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
   input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
-  domain or interval. Infinity and nan cannot be typed at all.
+  domain or interval. Infinity and nan cannot be typed at all. This holds wherever the part
+  sits: the reader looks at every written part, so (1/0)^-1, x/(1/0) and 1/log(0), which would
+  otherwise read as 0, are not numbers either, and nothing equals them.
+- **The budget.** Size rules cannot bound SymPy (a short number with nested roots can take
+  minutes to simplify), so every check also runs within a hard budget, enforced by killing the
+  work (`services/maths/app/budget.py`): 20 seconds and 256 MB for a content check, 5 seconds and
+  256 MB for a live request. A check stopped this way has the outcome `over_budget` ("too large to
+  check"): never a pass, the item fails, and the rest of the batch still runs.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
-  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  (the reader), and the exponents of a power of a power multiply towards that 50, so (x^10)^10
+  is refused as x^100 is (an exponent counts as the number it works out to, so x - x + 50 is 50; a root counts as 1; a written 0, 1 or -1 to any power is no work), and no number of more than 4300 digits is built while reading, however it is written (e^(50 ln 9) is 9^50); a number written as functions inside functions is read to two deep and no deeper (sin(arccos(3/5)) is read, sin(cos(tan(1))) is refused; round a letter depth is not limited); a derivative's `order` is at most 10; a composite names at most 6 functions,
   and its powers multiplied together stay within 50 and its size within 200 operations; a
   definite integral of anything but a polynomial is refused above the 12th power (it would be
   integrated by parts once per power); a numeric scan is always 3600 steps.
@@ -509,7 +517,12 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 | `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                                                                   |
 | `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                                                              |
 
-`--write` only changes draft content: verified versions are immutable.
+`--write` only changes draft content: verified versions are immutable. For `quote-check` and
+`exact-check`, `--write` without `--only <id>` (the whole folder) needs `--all`; without it the
+command writes nothing and says how many files it would rewrite (lead ruling 2026-12-10), so use
+`--only <id>` for the items you changed. A rerun replaces each check where it stands in the
+record and keeps the rest of the file as it was; only the check's time (`at`) is new, because
+the failed-batch recheck (`recheckedSince`) reads it.
 
 **The spending cap on the review** (S4, lead ruling 2026-12-09, the same pieces as the fact-row
 cap in #710). A run with `--review` needs four arguments: `--budget <usd>` (the approved cap),

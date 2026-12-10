@@ -67,6 +67,12 @@ pnpm content:templates   # writes content/items/gcse-maths-higher/templated/*.js
 content:quote-check --only <id> --write`, `pnpm content:model-check --blind gemini --review
 gemini --only <id> --write`, `pnpm content:validate`, then the owner's review queue
   (`docs/REVIEW_GUIDE.md`).
+- A clean rebuild leaves no diff (S4, lead 2026-12-10). The build writes compact JSON and the
+  prettier step lays it out exactly as the content tools write JSON when they record a check
+  (`scripts/verify/content-files.mjs`, prettier over `JSON.stringify`), so neither side rewrites
+  the other's layout. `pnpm test:scripts` fails, naming the file, if a template file drifts from
+  that layout; pytest fails if any course's preview (`docs/TEMPLATE_PREVIEW*.md`) is out of date
+  with its items.
 - A rebuild keeps the review record (`verification`, `checked_by`) of every item whose content
   is unchanged, so pipeline results survive. A changed item gets a new draft version and must go
   through the pipeline again.
@@ -337,6 +343,23 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+## Look-alike families (S5, 2026-12-10)
+
+A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
+item as `look_alike` (item schema: optional kebab-case string, at most 40 characters). Templates
+whose questions read alike although they sit on different learning points share a family, so the
+app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
+
+- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+  `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
+  `cs-lmc`, `cs-rle` and `cs-dict-coding`.
+  `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
+  templates on different learning points open with the same six words without sharing a family;
+  it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
+  numbers) and lower-cases.
+- The family only steers serving, so a rebuild that adds or changes it keeps each item's review
+  record and version (`build.SERVING_KEYS`).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -440,8 +463,12 @@ exact decimals and the independent recheck are the ones physics already uses.
   is ever the unknown; that is why two of the relations are asked two ways, not three.
 - Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
 - The units checker gained `mass_concentration` (g/dm³; the dimension of density).
-- Not built yet: concentration in mol/dm³ (next), and relative formula mass from a formula and
-  atom economy (they wait for the owner to approve a list of formulas and equations).
+- Third batch (2026-12-10): concentration = amount of solute ÷ volume of solution in mol/dm³
+  (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
+  on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
+  (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
+- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
+  to approve a list of formulas and equations).
 
 ## Later
 

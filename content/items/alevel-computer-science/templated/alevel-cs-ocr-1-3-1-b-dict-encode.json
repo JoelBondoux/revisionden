@@ -7,9 +7,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 red, 3 the, 4 in and 5 cup. Encode the text \"green cup the cup the red\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["1 5 3 5 3 2", "1, 5, 3, 5, 3, 2", "1,5,3,5,3,2"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["1 5 3 5 3 2", "1, 5, 3, 5, 3, 2", "1,5,3,5,3,2"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, green is 1, cup is 5, the is 3 and red is 2, so the encoded text is 1 5 3 5 3 2.",
@@ -33,11 +32,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -69,9 +64,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 the, 2 under, 3 green, 4 in and 5 blue. Encode the text \"under green green under the in\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["2 3 3 2 1 4", "2, 3, 3, 2, 1, 4", "2,3,3,2,1,4"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["2 3 3 2 1 4", "2, 3, 3, 2, 1, 4", "2,3,3,2,1,4"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, under is 2, green is 3, the is 1 and in is 4, so the encoded text is 2 3 3 2 1 4.",
@@ -95,11 +89,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -131,9 +121,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 blue, 3 in, 4 cup and 5 the. Encode the text \"the blue cup green the the\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["5 2 4 1 5 5", "5, 2, 4, 1, 5, 5", "5,2,4,1,5,5"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["5 2 4 1 5 5", "5, 2, 4, 1, 5, 5", "5,2,4,1,5,5"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, the is 5, blue is 2, cup is 4 and green is 1, so the encoded text is 5 2 4 1 5 5.",
@@ -157,11 +146,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -193,9 +178,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 under, 3 on, 4 cup and 5 blue. Encode the text \"small blue small small under cup\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["1 5 1 1 2 4", "1, 5, 1, 1, 2, 4", "1,5,1,1,2,4"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["1 5 1 1 2 4", "1, 5, 1, 1, 2, 4", "1,5,1,1,2,4"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, small is 1, blue is 5, under is 2 and cup is 4, so the encoded text is 1 5 1 1 2 4.",
@@ -219,11 +203,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -255,9 +235,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 box, 3 on, 4 under and 5 the. Encode the text \"box on under small small under\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["2 3 4 1 1 4", "2, 3, 4, 1, 1, 4", "2,3,4,1,1,4"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["2 3 4 1 1 4", "2, 3, 4, 1, 1, 4", "2,3,4,1,1,4"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, box is 2, on is 3, under is 4 and small is 1, so the encoded text is 2 3 4 1 1 4.",
@@ -281,11 +260,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -317,9 +292,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 under, 2 blue, 3 on, 4 box and 5 green. Encode the text \"on under under on blue box\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["3 1 1 3 2 4", "3, 1, 1, 3, 2, 4", "3,1,1,3,2,4"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["3 1 1 3 2 4", "3, 1, 1, 3, 2, 4", "3,1,1,3,2,4"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, on is 3, under is 1, blue is 2 and box is 4, so the encoded text is 3 1 1 3 2 4.",
@@ -343,11 +317,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -379,9 +349,8 @@
     "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-encode",
     "expected_seconds": 90,
     "prompt": "Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 the, 3 on, 4 bag and 5 cup. Encode the text \"the green on on bag cup\" using the dictionary. Give the numbers separated by spaces.",
-    "answer": {
-      "accepted": ["2 1 3 3 4 5", "2, 1, 3, 3, 4, 5", "2,1,3,3,4,5"]
-    },
+    "look_alike": "cs-dict-coding",
+    "answer": { "accepted": ["2 1 3 3 4 5", "2, 1, 3, 3, 4, 5", "2,1,3,3,4,5"] },
     "marks": 1,
     "hint": "Look up each word of the text in turn and write down its number.",
     "explanation": "In the dictionary, the is 2, green is 1, on is 3, bag is 4 and cup is 5, so the encoded text is 2 1 3 3 4 5.",
@@ -405,11 +374,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-1-b-dict-encode",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-encode", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,

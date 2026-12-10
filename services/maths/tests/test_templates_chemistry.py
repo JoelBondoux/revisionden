@@ -3,7 +3,8 @@ mass, and gas volume at room temperature and pressure.
 
 Each formula is a standard result the owner signed off on 2026-12-08
 (content/standard-results/gcse-chemistry.json); the items rely on those results, cite only their
-DfE leaf and stay draft. Values are exact fractions: no floats, no rounding.
+DfE leaf and stay draft. Values are exact fractions: no floats, no rounding. A third batch adds
+concentration in mol/dm³, where both given numbers have one decimal place.
 """
 import json
 import re
@@ -32,6 +33,7 @@ RELIES_ON = {
     "concentration-mass": ["gcse-chemistry-result-concentration-mass"],
     "moles-mass": ["gcse-chemistry-result-moles-mass"],
     "gas-volume": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "concentration-moles": ["gcse-chemistry-result-concentration-moles"],
 }
 # template id ending -> (answer unit, quantity for the units checker)
 BATCH2_ANSWERS = {
@@ -42,6 +44,10 @@ BATCH2_ANSWERS = {
     "7-3-2-moles-mass-find-amount-in-moles": ("mol", "amount"),
     "7-4-1-gas-volume-find-volume-of-gas": ("dm³", "volume"),
     "7-4-1-gas-volume-find-amount-of-gas": ("mol", "amount"),
+    # Third batch (2026-12-10): concentration in moles per cubic decimetre.
+    "7-5-1-concentration-moles-find-amount-of-solute": ("mol", "amount"),
+    "7-5-1-concentration-moles-find-concentration": ("mol/dm³", "concentration"),
+    "7-5-1-concentration-moles-find-volume-of-solution": ("dm³", "volume"),
 }
 
 
@@ -139,7 +145,9 @@ def test_every_draw_of_the_second_batch_is_exact_and_in_range(template):
 
 
 def test_the_molar_gas_volume_is_always_24():
-    for template in TEMPLATES[-2:]:
+    gas = [t for t in TEMPLATES if "-gas-volume-" in t.id]
+    assert len(gas) == 2
+    for template in gas:
         assert template.params[1].values() == [24]
         assert "is 24 dm³." in make_item(template, 1, NOW)["prompt"]
 
@@ -224,7 +232,7 @@ def test_the_chemistry_template_code_uses_no_floats():
 
 def test_each_learning_point_has_at_least_three_items():
     assert all(COURSE.count >= 3 for _ in TEMPLATES)
-    assert len({t.learning_point for t in TEMPLATES}) == 8
+    assert len({t.learning_point for t in TEMPLATES}) == 10
 
 
 def test_committed_chemistry_items_match_a_fresh_generation():
@@ -234,3 +242,13 @@ def test_committed_chemistry_items_match_a_fresh_generation():
 def test_the_owner_preview_writes_a_percentage_without_a_space():
     assert build._answer({"answer": {"value": "90", "unit": "%"}}) == "90%"
     assert build._answer({"answer": {"value": "3.6", "unit": "g"}}) == "3.6 g"
+
+
+def test_a_concentration_in_moles_is_never_confused_with_one_in_grams():
+    by_moles = [t for t in TEMPLATES if "-concentration-moles-" in t.id]
+    assert len(by_moles) == 3
+    for template in by_moles:
+        for seed in range(1, COURSE.count + 1):
+            prompt = make_item(template, seed, NOW)["prompt"]
+            assert "g/dm³" not in prompt and " g " not in prompt
+            assert "mol" in prompt

@@ -80,6 +80,9 @@ class Template:
     # How the answer was confirmed, for the maths-engine check (None: the maths wording).
     engine_tool: str | None = None
     engine_note: str | None = None
+    # Look-alike family (lead request 2026-12-10): templates whose questions read alike across
+    # learning points share one, and their items carry it, so the app does not serve them back to back.
+    look_alike: str | None = None
 
     @property
     def slug(self) -> str:
@@ -161,6 +164,8 @@ def make_item(template: Template, seed: int, now: str) -> dict:
         "expected_seconds": q.get("expected_seconds", template.expected_seconds),
         "prompt": q["prompt"],
     }
+    if template.look_alike:
+        item["look_alike"] = template.look_alike
     for key in ("code", "code_language"):  # a program shown under the prompt (S5 strand 4)
         if key in q:
             item[key] = q[key]
