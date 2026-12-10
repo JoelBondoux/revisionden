@@ -1,0 +1,975 @@
+[
+  {
+    "id": "alevel-fm-b10-0001",
+    "topic": "alevel-fm-core-b10",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 120,
+    "prompt": "Find all the solutions of z^3 = 8.",
+    "answer": {
+      "solutions": ["2", "-1 + sqrt(3)i", "-1 - sqrt(3)i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^3 = 8",
+      "variable": "z",
+      "mode": "complex"
+    },
+    "marks": 1,
+    "explanation": "8 has modulus 8 and argument 0 (or 2π, or -2π). The cube roots have modulus 2 and arguments 0, 2π/3 and -2π/3: z = 2, and z = 2(cos(2π/3) ± i sin(2π/3)) = -1 ± √3 i.",
+    "hint": "A cubic has three roots. Write 8 in the form re^(iθ), take the cube root of the modulus, and share a full turn equally between the three arguments.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^3 = 8 are exactly 2 and -1 ± √3 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:50Z",
+          "notes": "model answered \"2, -1 + sqrt(3)i, -1 - sqrt(3)i\"; expected \"2, -1 + sqrt(3)i, -1 - sqrt(3)i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:22Z",
+          "notes": "unsupported_claim (question): The official source quoted is truncated to only 'Find the n distinct' and does not fully evidence a question specifically about solving z^3 = 8 or using roots of complex numbers in polar form. There is not enough quoted source text to support the item content.; unsupported_claim (explanation): The explanation uses specific facts and methods not backed by the quoted source as provided, including writing 8 with argument 0 (or 2π, or -2π), finding cube roots with arguments 0, 2π/3 and -2π/3, and converting 2(cos(2π/3) ± i sin(2π/3)) to -1 ± √3 i. The supplied source quote is too incomplete to support these claims."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0002",
+    "topic": "alevel-fm-core-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 150,
+    "prompt": "Find all the solutions of z^4 = -16.",
+    "answer": {
+      "solutions": [
+        "sqrt(2) + sqrt(2)i",
+        "sqrt(2) - sqrt(2)i",
+        "-sqrt(2) + sqrt(2)i",
+        "-sqrt(2) - sqrt(2)i"
+      ]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^4 = -16",
+      "variable": "z",
+      "mode": "complex"
+    },
+    "marks": 1,
+    "explanation": "-16 = 16e^(iπ). The fourth roots have modulus 2 and arguments π/4, 3π/4, -3π/4 and -π/4. Since 2cos(π/4) = 2sin(π/4) = √2, the roots are √2 ± √2 i and -√2 ± √2 i.",
+    "hint": "Write -16 as 16e^(iπ). Take the fourth root of the modulus and divide the argument by 4, then step round by a quarter turn each time.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^4 = -16 are exactly ±√2 ± √2 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:53Z",
+          "notes": "model answered \"sqrt(2) + sqrt(2)i, -sqrt(2) + sqrt(2)i, -sqrt(2) - sqrt(2)i, sqrt(2) - sqrt(2)i\"; expected \"sqrt(2) + sqrt(2)i, sqrt(2) - sqrt(2)i, -sqrt(2) + sqrt(2)i, -sqrt(2) - sqrt(2)i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:25Z",
+          "notes": "unsupported_claim (question): The official source excerpt provided is incomplete (it only shows 'Find the n distinct'). It does not fully evidence that solving z^4 = -16 is within the quoted specification, so the question is not fully backed by the supplied source.; unsupported_claim (explanation): The explanation uses the exponential/polar form '-16 = 16e^(iπ)' and argument-based root method, but the supplied source excerpt is incomplete and does not quote any statement supporting use of this material. Under the instruction to check every factual claim against the quoted sources, these claims are unsupported by the provided source text."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0003",
+    "topic": "alevel-fm-core-b10",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 100,
+    "prompt": "Find both solutions of z^2 = 2i.",
+    "answer": {
+      "solutions": ["1 + i", "-1 - i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^2 = 2i",
+      "variable": "z",
+      "mode": "complex"
+    },
+    "marks": 1,
+    "explanation": "2i = 2e^(iπ/2). The square roots have modulus √2 and arguments π/4 and π/4 + π. √2(cos(π/4) + i sin(π/4)) = 1 + i, and the other root is its negative, -1 - i. Check: (1 + i)^2 = 1 + 2i - 1 = 2i.",
+    "hint": "Write 2i in the form re^(iθ). Take the square root of the modulus and halve the argument; the second root is half a turn further round.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^2 = 2i are exactly 1 + i and -1 - i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:56Z",
+          "notes": "model answered \"1 + i, -1 - i\"; expected \"1 + i, -1 - i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:28Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific complex-number facts and methods (for example, 2i = 2e^(iπ/2), that square roots have modulus √2 with arguments π/4 and π/4 + π, and the trigonometric/exponential-form conversion) but the only quoted source is the truncated statement 'Find the n distinct ...', which does not provide enough cited support for these claims."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0004",
+    "topic": "alevel-fm-core-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 120,
+    "prompt": "Solve z^3 = 8i. Give each root in the form re^(iθ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "solutions": ["2e^(i pi/6)", "2e^(5i pi/6)", "2e^(-i pi/2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^3 = 8i",
+      "variable": "z",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "8i = 8e^(iπ/2). The first cube root has argument (π/2)/3 = π/6. Adding 2π/3 each time gives 5π/6 and then 9π/6 = 3π/2, which is -π/2 as a principal argument.",
+    "hint": "8i has argument π/2. Divide that by 3 for the first root, then keep adding a third of a full turn.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: √3 + i, -√3 + i and -2i each cube to 8i exactly, and their principal arguments are π/6, 5π/6 and -π/2. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:59Z",
+          "notes": "model answered \"2e^(i pi/6), 2e^(i 5pi/6), 2e^(i -pi/2)\"; expected \"2e^(i pi/6), 2e^(5i pi/6), 2e^(-i pi/2)\"; maths engine (complex): not the same answer, or not in the asked form"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:33Z",
+          "notes": "unsupported_claim (question): The requirement to give each root in the form re^(iθ), with r > 0 and -π < θ ≤ π, relies on using modulus-argument/exponential form and principal arguments, but the quoted source is truncated and does not explicitly support this wording or notation.; unsupported_claim (answer): The listed roots are presented in exponential/polar form. The provided source excerpt is too incomplete to verify that this form and the principal-argument restriction are supported by the quoted official source.; unsupported_claim (hint): The hint states that 8i has argument π/2 and uses the method of dividing the argument by 3 and then adding a third of a full turn. This is a factual mathematical method claim, but the only quoted source is too incomplete to support it.; unsupported_claim (explanation): The explanation uses the facts 8i = 8e^(iπ/2), that cube roots are obtained by dividing the argument by 3, and that successive roots differ by 2π/3, with 3π/2 equivalent to -π/2 as principal argument. These are factual claims not backed by the truncated quoted source.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0005",
+    "topic": "alevel-fm-core-b10",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 45,
+    "prompt": "Find the modulus of each of the cube roots of 27i.",
+    "answer": {
+      "value": "3"
+    },
+    "verify": {
+      "expression": "27^(1/3)"
+    },
+    "marks": 1,
+    "explanation": "If z^3 = 27i then |z|^3 = |27i| = 27, so |z| is the real cube root of 27, which is 3. All three cube roots have this modulus.",
+    "hint": "All the nth roots of a complex number have the same modulus. What do you do to the modulus of 27i?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: all three cube roots of 27i have modulus 3. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:32Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:35Z",
+          "notes": "unsupported_claim (hint): The hint states, \"All the nth roots of a complex number have the same modulus.\" This is a new factual mathematical claim, and no quoted official source is provided to support it.; unsupported_claim (explanation): The explanation concludes, \"All three cube roots have this modulus.\" This is a factual claim about the roots sharing a modulus, but the quoted source supplied does not support that claim."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0006",
+    "topic": "alevel-fm-core-b10",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
+    "expected_seconds": 45,
+    "prompt": "The equation z^5 = 32e^(iπ/2) has five solutions. Find the modulus of each solution.",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "32^(1/5)"
+    },
+    "marks": 1,
+    "explanation": "If z^5 = 32e^(iπ/2) then |z|^5 = 32, so |z| is the real fifth root of 32, which is 2. All five solutions have this modulus.",
+    "hint": "All the nth roots of a complex number have the same modulus. What do you do to the modulus of the right-hand side?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "Find the n distinct",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the five numbers 2e^(i(π/10 + 2kπ/5)) all satisfy z^5 = 32i = 32e^(iπ/2) and have modulus 2. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:37Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:39Z",
+          "notes": "unsupported_claim (hint): The hint states, \"All the nth roots of a complex number have the same modulus.\" This is a new mathematical claim not explicitly backed by the quoted official source provided, which is only a fragment: \"Find the n distinct\".; unsupported_claim (explanation): The explanation states, \"All five solutions have this modulus.\" This is a mathematical claim about the roots that is not supported by the quoted official source fragment provided.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0007",
+    "topic": "alevel-fm-core-b10",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b10-lp-roots-as-a-regular-polygon",
+    "expected_seconds": 30,
+    "prompt": "How many distinct complex solutions does the equation z^7 = 3 - 2i have?",
+    "options": ["1", "2", "7", "14"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "A non-zero complex number has n distinct nth roots. Here n = 7 and 3 - 2i is not zero, so there are 7 distinct solutions.",
+    "hint": "How many distinct nth roots does a non-zero complex number have?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "and know that they form the vertices of a regular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: z^7 = 3 - 2i has 7 distinct numerical roots. The 'n distinct nth roots' fact is in the DfE statement B10. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:37Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:40Z",
+          "notes": "unsupported_claim (question): The item relies on the fact that a non-zero complex number has 7 distinct 7th roots, but the quoted source is only the fragment of content statement B10: \"and know that they form the vertices of a regular\". That fragment does not support the claim needed to answer the question about the number of distinct solutions to z^7 = 3 - 2i.; unsupported_claim (answer): The marked answer \"7\" depends on the theorem that a non-zero complex number has n distinct nth roots. The quoted source fragment does not state or support that result.; unsupported_claim (hint): The hint states a factual claim: \"How many distinct nth roots does a non-zero complex number have?\" The quoted source provided does not support this claim.; unsupported_claim (explanation): The explanation states: \"A non-zero complex number has n distinct nth roots. Here n = 7 and 3 - 2i is not zero, so there are 7 distinct solutions.\" The quoted source fragment does not back up these claims."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0008",
+    "topic": "alevel-fm-core-b10",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b10-lp-roots-as-a-regular-polygon",
+    "expected_seconds": 45,
+    "prompt": "The solutions of z^5 = 32 are plotted on an Argand diagram. What shape do they make?",
+    "options": [
+      "The vertices of a regular pentagon, on a circle of radius 32 centred at the origin",
+      "The vertices of a regular pentagon, on a circle of radius 2 centred at the origin",
+      "Five points equally spaced along the real axis",
+      "The vertices of a regular pentagon, on a circle of radius 2 centred at (2, 0)"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "Each root has modulus 2 (the fifth root of 32), so they all lie on a circle of radius 2 centred at the origin. Their arguments go up in steps of 2π/5, so they are equally spaced: the vertices of a regular pentagon.",
+    "hint": "All the roots have the same modulus, and their arguments go up in equal steps. What does that look like?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "and know that they form the vertices of a regular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: all five roots of z^5 = 32 have modulus 2. That the n roots form a regular n-gon is stated in the cited DfE quote (B10). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:42Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:47Z",
+          "notes": "unsupported_claim (question): The item asks specifically about the solutions of z^5 = 32 on an Argand diagram, but the only quoted source says students should 'know that they form the vertices of a regular ...' and does not support the specific equation, modulus 2, centre at the origin, or the Argand-diagram phrasing.; unsupported_claim (option 0): The claim about a circle of radius 32 centred at the origin is not backed by the quoted source. The source only supports that roots form the vertices of a regular polygon.; unsupported_claim (option 1): The claim about a circle of radius 2 centred at the origin is not backed by the quoted source. The source only supports that roots form the vertices of a regular polygon.; unsupported_claim (option 2): The claim 'Five points equally spaced along the real axis' is not backed by the quoted source. The source only supports the regular-polygon property.; unsupported_claim (option 3): The claim about a circle of radius 2 centred at (2, 0) is not backed by the quoted source. The source only supports that roots form the vertices of a regular polygon.; unsupported_claim (answer): The marked answer includes 'on a circle of radius 2 centred at the origin', but the quoted source does not support those details; it only supports the regular-polygon fact.; unsupported_claim (hint): The hint claims that all the roots have the same modulus and their arguments increase in equal steps. Those are mathematical claims not supported by the quoted source provided.; unsupported_claim (explanation): The explanation states that each root has modulus 2 and that their arguments increase in steps of 2π/5, so they lie on a circle of radius 2 centred at the origin as vertices of a regular pentagon. Apart from the final regular-pentagon idea, these claims are not backed by the quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0009",
+    "topic": "alevel-fm-core-b10",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b10-lp-roots-as-a-regular-polygon",
+    "expected_seconds": 45,
+    "prompt": "The six solutions of z^6 = 64 are plotted on an Argand diagram. What is the angle at the origin between neighbouring solutions?",
+    "options": ["π/6", "2π", "π/2", "π/3"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The six roots are equally spaced round a circle centred at the origin, so the angle between neighbours is a full turn shared by 6: 2π/6 = π/3.",
+    "hint": "The solutions are equally spaced round a circle. Share a full turn equally between them.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "and know that they form the vertices of a regular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: 2e^(ikπ/3), k = 0 to 5, are the six roots of z^6 = 64, spaced π/3 apart. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:49Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:52Z",
+          "notes": "unsupported_claim (question): The question asks about the six solutions of z^6 = 64 being plotted on an Argand diagram and the angle between neighbouring solutions. The only quoted source fragment is that roots 'form the vertices of a regular' polygon. It does not support the specific claim that z^6 = 64 has six solutions, nor that these are equally spaced, nor the requested angle calculation for this equation.; unsupported_claim (hint): The hint states that the solutions are equally spaced round a circle and implies sharing a full turn equally between 6. The quoted source fragment does not explicitly support these claims; it is incomplete and only says the roots form the vertices of a regular polygon.; unsupported_claim (explanation): The explanation claims that the six roots are equally spaced round a circle centred at the origin and then computes 2π/6 = π/3. The quoted source fragment does not explicitly support these factual claims for this equation.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0010",
+    "topic": "alevel-fm-core-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b10-lp-roots-as-a-regular-polygon",
+    "expected_seconds": 120,
+    "prompt": "The four solutions of z^4 = 81 are the vertices of a square on an Argand diagram. Find the side length of the square. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "4.24",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "3*sqrt(2)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "B1 for the solutions ±3 and ±3i",
+      "M1 for the distance between neighbouring vertices",
+      "A1 for 4.24"
+    ],
+    "explanation": "The solutions are 3, 3i, -3 and -3i. Two neighbouring vertices are 3 and 3i, at (3, 0) and (0, 3). The distance between them is √(3^2 + 3^2) = √18 = 4.2426..., which is 4.24 to 3 significant figures.",
+    "hint": "Find the four solutions first. Then find the distance between two that are next to each other.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "and know that they form the vertices of a regular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots are ±3 and ±3i, and |3 - 3i| = 3√2 = 4.2426... The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:27Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:42:56Z",
+          "notes": "model answered \"6.36\"; expected \"4.24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:43:00Z",
+          "notes": "unsupported_claim (question): The prompt asks for the roots of z^4 = 81 as vertices of a square on an Argand diagram, but the only quoted source says students should 'know that they form the vertices of a regular' [polygon]. It does not support this specific equation, the square, or finding the side length.; unsupported_claim (mark_scheme): The mark scheme claim 'B1 for the solutions ±3 and ±3i' is not backed by the quoted source. The source does not state these specific roots or methods for solving this equation.; unsupported_claim (mark_scheme): The mark scheme claim 'M1 for the distance between neighbouring vertices' is not backed by the quoted source. The source does not mention using distance on an Argand diagram to find side length.; unsupported_claim (explanation): The explanation states 'The solutions are 3, 3i, -3 and -3i.' This specific factual claim is not supported by the quoted source.; unsupported_claim (explanation): The explanation states 'Two neighbouring vertices are 3 and 3i, at (3, 0) and (0, 3).' These coordinate identifications and adjacency claim are not supported by the quoted source.; unsupported_claim (explanation): The explanation uses the distance formula to get the side length. This method and intermediate claim are not supported by the quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b10-0011",
+    "topic": "alevel-fm-core-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b10-lp-roots-as-a-regular-polygon",
+    "expected_seconds": 120,
+    "prompt": "The three solutions of z^3 = 8 are the vertices of an equilateral triangle on an Argand diagram. Find the side length of the triangle. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "3.46",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "sqrt((2+1)^2 + 3)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "B1 for the solutions 2 and -1 ± √3 i",
+      "M1 for the distance between two vertices",
+      "A1 for 3.46"
+    ],
+    "explanation": "The solutions are 2 and -1 ± √3 i. The distance from (2, 0) to (-1, √3) is √(3^2 + (√3)^2) = √12 = 3.4641..., which is 3.46 to 3 significant figures.",
+    "hint": "Find the three solutions first. Then find the distance between any two of them.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+        "quote": "and know that they form the vertices of a regular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: |2 - (-1 + √3 i)| = 2√3 = 3.4641... The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:28Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:43:04Z",
+          "notes": "model answered \"6.93\"; expected \"3.46\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:43:07Z",
+          "notes": "unsupported_claim (question): The prompt states that the three solutions are the vertices of an equilateral triangle on an Argand diagram. The only quoted source says students should know they form the vertices of a regular [polygon], but does not specifically support the claim that for z^3 = 8 they form an equilateral triangle.; unsupported_claim (mark_scheme): The mark scheme claims the solutions are 2 and -1 ± √3 i, but no quoted source is provided to support this factual claim.; unsupported_claim (explanation): The explanation states that the solutions are 2 and -1 ± √3 i. This factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation identifies the points as (2, 0) and (-1, √3) on an Argand diagram. This factual claim is not supported by the quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  }
+]

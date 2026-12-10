@@ -1,0 +1,121 @@
+// Blind answer for items that opt in to complex mode (workstream S7), with the REAL maths engine.
+// It lives in scripts/content because that is the test folder CI runs with Python and SymPy
+// installed; the engine-free tests of the same branch are in scripts/verify/blind-answer-domain.test.mjs. The worked
+// answer is compared by the maths engine exactly as live marking will compare it (one line through
+// check_working). Fail closed: anything the engine cannot read, or cannot be reached for, is a
+// mismatch. Items that do not opt in are compared exactly as before.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runBlindAnswer } from '../verify/blind-answer.mjs';
+import { draftItem } from '../verify/test-content.mjs';
+
+const AT = () => new Date('2026-11-24T12:00:00Z');
+const says = (answer, confidence = 'high') => ({
+  provider: 'openai',
+  model: 'openai-fixture-model',
+  async complete() {
+    return { output: { answer, confidence, reasoning: '' }, modelVersion: 'fixture-001' };
+  },
+});
+const run = (item, answer, options = {}) =>
+  runBlindAnswer(item, says(answer), { now: AT, ...options });
+
+const cartesian = draftItem('fixture-complex-expr', undefined, {
+  type: 'worked_maths',
+  prompt: 'Find (3 + 4i)/(1 - 2i). Give your answer in the form a + bi.',
+  answer: { expression: '-1 + 2i' },
+  verify: {
+    method: 'expression',
+    expression: '(3 + 4i)/(1 - 2i)',
+    mode: 'complex',
+    form: 'cartesian',
+  },
+});
+const roots = draftItem('fixture-complex-solve', undefined, {
+  type: 'worked_maths',
+  prompt: 'Solve z^2 + 4z + 13 = 0.',
+  answer: { solutions: ['-2 + 3i', '-2 - 3i'] },
+  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', mode: 'complex' },
+});
+const exponential = draftItem('fixture-complex-exp', undefined, {
+  type: 'worked_maths',
+  prompt: 'Write 1 + i in the form re^(iθ).',
+  answer: { expression: 'sqrt(2)e^(i pi/4)' },
+  verify: { method: 'expression', expression: '1 + i', mode: 'complex', form: 'exponential' },
+});
+test('a complex answer written another way passes, and a different number fails', async () => {
+  for (const answer of ['-1 + 2i', '2i - 1', '-1+2i', '−1 + 2i']) {
+    assert.equal((await run(cartesian, answer)).result, 'pass', answer);
+  }
+  assert.equal((await run(cartesian, '-1 - 2i')).result, 'fail');
+  assert.equal((await run(cartesian, '3')).result, 'fail'); // never a partial number match
+});
+
+test('a complex answer written in LaTeX is read and compared by the real engine', async () => {
+  assert.equal((await run(cartesian, '\\(-1 + 2i\\)')).result, 'pass');
+  assert.equal((await run(cartesian, '$2i - 1$')).result, 'pass');
+  assert.equal((await run(cartesian, '\\(-1 - 2i\\)')).result, 'fail');
+  assert.equal((await run(exponential, '\\sqrt{2}e^{i\\pi/4}')).result, 'pass');
+  assert.equal((await run(roots, '-2 \\pm 3i')).result, 'fail'); // not readable: never a guess
+});
+
+test('a right value in the wrong form fails, as live marking would mark it', async () => {
+  const r = await run(cartesian, '(-5 + 10i)/5');
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /maths engine/);
+  assert.equal((await run(exponential, 'sqrt(2) e^(i*pi/4)')).result, 'pass');
+  assert.equal((await run(exponential, '1 + i')).result, 'fail');
+});
+
+test('complex roots match as a set, however the model lists them', async () => {
+  for (const answer of [
+    '-2 + 3i, -2 - 3i',
+    'z = -2 - 3i, z = -2 + 3i',
+    'z = -2 + 3i or z = -2 - 3i',
+  ]) {
+    assert.equal((await run(roots, answer)).result, 'pass', answer);
+  }
+  assert.equal((await run(roots, '-2 + 3i')).result, 'fail');
+  assert.equal((await run(roots, '-2 + 3i, -2 - 3i, 0')).result, 'fail');
+  assert.equal((await run(roots, '2 + 3i, 2 - 3i')).result, 'fail');
+});
+
+test('an answer the engine cannot read is a mismatch, not an error and not a pass', async () => {
+  for (const answer of ['minus one plus two i', '-1 + 2j)', '', 'see working']) {
+    const r = await run(cartesian, answer);
+    assert.equal(r.result, 'fail', answer);
+  }
+});
+
+// The real bank, with the real engine: every opt-in worked item passes with its own key and fails
+// with a wrong one. (The general sweep in blind-answer.test.mjs runs without an engine and skips
+// these items.)
+const BANK = join(dirname(fileURLToPath(import.meta.url)), '../../content/items');
+const optIn = readdirSync(BANK, { recursive: true })
+  .filter((f) => f.endsWith('.json'))
+  .flatMap((f) => {
+    const data = JSON.parse(readFileSync(join(BANK, f), 'utf8'));
+    return Array.isArray(data) ? data : [];
+  })
+  .filter((i) => i.type === 'worked_maths' && i.verify?.mode === 'complex');
+
+test('every opt-in bank item passes with its own key and fails with a wrong one, by the real engine', async () => {
+  // The sweep must cover the bank: an empty list would pass without checking anything.
+  assert.ok(optIn.length >= 60, `only ${optIn.length} opt-in items found`);
+  const own = [];
+  const wrong = [];
+  for (const item of optIn) {
+    const key = item.answer.solutions ? item.answer.solutions.join(', ') : item.answer.expression;
+    if ((await run(item, key)).result !== 'pass') own.push(item.id);
+    // A different value: one root dropped, or the answer with 1 added.
+    const other = item.answer.solutions
+      ? item.answer.solutions.slice(1).join(', ') || '12345'
+      : `${item.answer.expression} + 1`;
+    if ((await run(item, other)).result === 'pass') wrong.push(item.id);
+  }
+  assert.deepEqual(own, []);
+  assert.deepEqual(wrong, []);
+});
