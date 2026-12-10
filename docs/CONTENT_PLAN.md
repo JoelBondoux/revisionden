@@ -133,6 +133,14 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
+multiple choice): give every option its claims in `verify.options`, with
+`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
+on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
+options should be mistakes a student could really make (the other axis, the opposite turn, the
+product the other way round). See `docs/VERIFICATION.md` and `services/maths/README.md`.
+
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
 answer is compared by the maths engine instead of word for word.
