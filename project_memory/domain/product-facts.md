@@ -1056,7 +1056,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `trig_graph` (period, amplitude, greatest and least value of a + b sin(cx + d), or cos or
   tan; it must be one plain wave as written, so 3 + 2sin(x)*x/x is an error). Every angle
   states its unit, degrees or radians. An answer is real in every part as written, like the
-  givens (review, 2026-12-10): 6 + sqrt(-1) - sqrt(-1) is an error, not 6. In
+  givens (review, 2026-12-10): 6 + sqrt(-1) - sqrt(-1) is an error, not 6, and so is a graph's
+  function with such a part. In
   `services/maths/app/trigonometry.py`.
   There was no earlier GCSE triangle or sector code in the engine, so this is the one
   implementation.

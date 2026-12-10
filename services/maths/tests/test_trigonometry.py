@@ -307,6 +307,18 @@ def test_an_answer_is_real_in_every_part_as_written(kind, check):
         assert "not defined in the real numbers" in _refused(kind, **holed), holed
 
 
+def test_a_graph_function_is_real_in_every_part_as_written():
+    """The same rule for the one given that is a formula: 3sin(2x) + sqrt(-1) - sqrt(-1) reads
+    as 3sin(2x) and was accepted."""
+    wave = {"unit": "degrees", "find": "period", "answer": "180"}
+    assert ok("trig_graph", function="3sin(2x)", **wave)
+    assert ok("trig_graph", function="sqrt(9)sin(2x + sqrt(2))", **wave)
+    for function in ("3sin(2x) + sqrt(-1) - sqrt(-1)", "(3 + sqrt(-1) - sqrt(-1))sin(2x)",
+                     "3sin((2 + sqrt(-1) - sqrt(-1))x)", "3sin(2x + sqrt(-1) - sqrt(-1))",
+                     "3sin(2x) + 0*ln(-1)", "3sin(2x) + sqrt(-2)^2 + 2"):
+        assert "real" in _refused("trig_graph", function=function, **wave), function
+
+
 def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
     """Nothing here is solved, searched or expanded: each answer is one formula from the sine or
     cosine rule or the sector formulas, on input the reader has already bounded."""

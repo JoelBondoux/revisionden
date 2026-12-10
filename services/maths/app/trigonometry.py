@@ -20,10 +20,10 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   must be more than zero and at most a full turn.
 """
 
-from sympy import Abs, Expr, Poly, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
+from sympy import Abs, Expr, Poly, S, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, read, real_here, written_here
+from app.calculus import letter, parts_domain, read, real_here, written_here
 from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -235,6 +235,12 @@ def _plain_as_written(text: str, what: str, form: str, waves: int | None = None)
     3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) both read as 3 + 2sin(x), but as written neither
     is defined everywhere, so the engine would be answering for a different function."""
     written = read(text, evaluate=False)
+    # Real in every part as written: a constant that is not real does not cancel away.
+    try:
+        parts_domain([part for part in restricted_parts(written) if not part.free_symbols],
+                     letter("x"), S.Reals, text)
+    except ValueError as err:
+        raise ValueError(f"every number in {what} must be real as written") from err
     hidden = [part for part in restricted_parts(written)
               if part.free_symbols and not isinstance(part, (sin, cos, tan))]
     inside = [part for wave in written.atoms(sin, cos, tan)
