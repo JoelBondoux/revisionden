@@ -206,6 +206,8 @@ RULE_TEMPLATES = {
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    # Strand 5b (SQL): each item declares how SQL behaves.
+    "and-count", "or-items", "like-items", "join-items", "delete-count",
 }
 SOMETIMES = set()
 

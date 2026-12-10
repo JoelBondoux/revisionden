@@ -166,3 +166,16 @@ test('unit words are not prefixed, and other words are still refused', () => {
     assert.throws(() => parseUnit(word), /unknown unit|empty unit/, word);
   }
 });
+
+// S8 (2026-12-10): GCSE Chemistry gives a concentration as a mass in each cubic decimetre.
+test('knows a concentration by mass (g/dm³) and the chemistry units around it', () => {
+  assert.deepEqual(checkUnit('g/dm³', 'mass_concentration'), { ok: true });
+  assert.deepEqual(checkUnit('g/dm^3', 'mass_concentration'), { ok: true });
+  assert.deepEqual(checkUnit('dm³', 'volume'), { ok: true });
+  assert.deepEqual(checkUnit('mol', 'amount'), { ok: true });
+  assert.equal(checkUnit('mol/dm³', 'mass_concentration').ok, false);
+  assert.equal(checkUnit('g/dm³', 'concentration').ok, false, 'moles per volume is another thing');
+  assert.equal(checkUnit('g', 'mass_concentration').ok, false);
+  // It has the dimension of density; a wrong unit is still named by the first, usual name.
+  assert.match(checkUnit('g/dm³', 'mass').error, /is a density unit, not mass/);
+});
