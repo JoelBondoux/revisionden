@@ -1,0 +1,2 @@
+# Left behind when a test kills a worker process while coverage is being measured.
+.coverage.*
