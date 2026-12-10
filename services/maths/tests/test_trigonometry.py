@@ -254,6 +254,39 @@ def test_a_value_that_is_not_a_number_is_refused_in_every_trigonometry_input(kin
     assert "not a number" in _refused(kind, **check)
 
 
+TOWER = "((((3^50)^50)^50)^50)^50"
+TOWER_X = "((((x + 1)^50)^50)^50)^50"
+DEEP = "cosh(50*arcosh(cosh(50*arcosh(9))))"          # a number as functions four deep
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("triangle", {"a": TOWER, "b": "4", "c": "5", "find": "area", "answer": "6"}),
+    ("triangle", {"a": "3", "b": "4", "C": TOWER, "find": "c", "unit": "degrees", "answer": "1"}),
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "area", "answer": TOWER}),
+    ("triangle", {"a": DEEP, "b": "4", "c": "5", "find": "area", "answer": "6"}),
+    ("sector", {"radius": TOWER, "angle": "pi/3", "unit": "radians", "find": "area",
+                "answer": "6pi"}),
+    ("sector", {"radius": "2", "angle": TOWER, "unit": "radians", "find": "area", "answer": "1"}),
+    ("sector", {"radius": "2", "angle": "1", "unit": "radians", "find": "area", "answer": TOWER}),
+    ("sector", {"radius": "2", "angle": DEEP, "unit": "radians", "find": "area", "answer": "1"}),
+    ("trig_graph", {"function": "((((sin(x) + 1)^50)^50)^50)^50", "unit": "degrees",
+                    "find": "period", "answer": "90"}),
+    ("trig_graph", {"function": "2sin(" + TOWER_X + ")", "unit": "degrees", "find": "period",
+                    "answer": "90"}),
+    ("trig_graph", {"function": "3sin(2x)", "unit": "degrees", "find": "period",
+                    "answer": TOWER}),
+    ("trig_graph", {"function": "3sin(2x) + " + DEEP, "unit": "degrees", "find": "period",
+                    "answer": "180"}),
+])
+def test_an_oversized_input_to_any_trigonometry_check_is_refused_by_the_reader(kind, check):
+    """What bounds the work of reading: the shared reader (#724). A tower of powers keeps every
+    written exponent within the limit, and a number written as functions inside functions is
+    slow to work out; before the reader's limits, 20 of the 23 shapes tried across the sequences
+    and trigonometry checks ran out of memory or did not finish. Each is refused as it is read."""
+    message = _refused(kind, **check)
+    assert "Exponents larger than 50" in message or "nested more than 2 deep" in message, message
+
+
 def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
     """Nothing here is solved, searched or expanded: each answer is one formula from the sine or
     cosine rule or the sector formulas, on input the reader has already bounded."""
