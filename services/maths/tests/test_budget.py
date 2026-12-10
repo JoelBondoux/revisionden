@@ -259,3 +259,82 @@ def test_the_services_work_gives_plain_data_for_an_answer_a_refusal_and_an_unrea
         "first_wrong_line": None, "final_answer_correct": True, "final_answer_form_ok": None}
     assert tasks.working(["2x = 4", "x = 2 @"], None)["unreadable_line"] == 1
     assert "refused" in tasks.working(["2x = 4", "x = 2"], {"solutions": ["__import__('os')"]})
+
+
+# --- starting up (Codex on #786, second pass) --------------------------------------------------
+
+def test_a_worker_that_is_slow_to_start_does_not_outlast_the_budget(monkeypatch):
+    """The wait for a new worker to say it is ready had no limit, and work sent after the time
+    was up was still accepted if it answered quickly. The time is the caller's, whatever it is
+    spent on: when it runs out before the worker is ready, the caller is told the engine was
+    busy, and the half-started worker is stopped."""
+    import sys
+
+    sys.modules.pop("tests.slow_to_load", None)            # so the worker has to load it
+    monkeypatch.setitem(budget_module.TASKS, "slow_to_load", "tests.slow_to_load:nothing")
+    budget = Budget(seconds=0.2, memory=64 * MB)
+    start = time.monotonic()
+    with pytest.raises(OverBudget) as stopped:
+        budget.run("check", ORDINARY)
+    assert stopped.value.what == "busy" and time.monotonic() - start < 0.4
+    assert budget.worker_pid is None
+    budget.close()
+
+
+def test_the_service_makes_one_budget_however_many_requests_arrive_first(monkeypatch):
+    """Forty requests reaching a service that has just started must share one budget, and so
+    one worker and one memory allowance: forty budgets would be forty workers."""
+    import threading
+
+    from app import main
+
+    made = []
+
+    def slow_to_make(*arguments, **named):
+        time.sleep(0.05)                                   # long enough for every thread to arrive
+        made.append(object())
+        return made[-1]
+
+    monkeypatch.setattr(main, "budget_from_environment", slow_to_make)
+    monkeypatch.setattr(main, "_budget", None)
+    seen = []
+    threads = [threading.Thread(target=lambda: seen.append(main.budget())) for _ in range(40)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert len(made) == 1 and all(budget is made[0] for budget in seen)
+
+
+def test_a_result_that_arrives_after_the_time_is_up_is_not_accepted():
+    """Every way out of the budget looks at the clock. Here the clock is the test's own: the
+    work is quick, but by the time its answer is in hand the time has gone."""
+    asked = []
+
+    def clock() -> float:
+        asked.append(None)
+        return 0.0 if len(asked) <= 2 else 100.0           # the deadline, the check before sending
+
+    budget = Budget(seconds=1, memory=64 * MB)
+    for _ in range(20):                                    # warm, so the work takes a millisecond
+        budget.run("check", ORDINARY)
+    budget._clock = clock
+    with pytest.raises(OverBudget) as stopped:
+        budget.run("check", ORDINARY)
+    assert stopped.value.what == "time" and len(asked) == 3
+    budget.close()
+
+
+# --- slow but legal algebra (found by S7): what the budget is for ------------------------------
+
+# One power, its exponent within the reader's limit, eight letters: nothing about it is too
+# large to read, and multiplying it out to compare does not finish.
+SLOW_ALGEBRA = "(x+a+b+c+d+f+g+h)^50"
+
+
+def test_slow_but_legal_algebra_in_a_content_check_is_over_budget(small):
+    start = time.monotonic()
+    [result] = run_checks_within(small, [{"id": "s7", "kind": "value", "expression": SLOW_ALGEBRA,
+                                          "answer": "x"}])
+    assert result["ok"] is False and result["outcome"] == "over_budget"
+    assert time.monotonic() - start < 1.5

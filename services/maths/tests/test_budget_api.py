@@ -78,3 +78,24 @@ def test_requests_that_arrive_together_share_the_time_and_none_waits_past_the_bu
     busy = next(body for status, body, _ in replies if status == 503)
     assert busy["busy"] is True and "busy" in busy["detail"] and "too_large" not in busy
     assert client.post("/equivalent", json={"a": "x + x", "b": "2x"}).json() == {"equivalent": True}
+
+
+def test_the_service_starts_its_worker_when_it_starts_not_on_the_first_request(monkeypatch):
+    """A worker takes a moment to load the engine. That moment belongs to starting the service,
+    not to the first learner's five seconds."""
+    monkeypatch.setattr(main, "_budget", None)
+    with TestClient(main.app) as started:                   # runs the service's start and stop
+        worker = main.budget().worker_pid
+        assert worker is not None and not gone(worker)
+        assert started.post("/equivalent", json={"a": "x + x", "b": "2x"}).json() == {
+            "equivalent": True}
+        assert main.budget().worker_pid == worker
+    assert gone(worker)                                     # and stops it when it stops
+
+
+def test_slow_but_legal_algebra_in_a_live_request_is_answered_too_large(one_second):
+    """Found by S7: are_equivalent("(x+a+b+c+d+f+g+h)^50", "x") did not return in 15 seconds."""
+    start = time.monotonic()
+    res = client.post("/equivalent", json={"a": "(x+a+b+c+d+f+g+h)^50", "b": "x"})
+    assert res.status_code == 413 and res.json()["too_large"] is True
+    assert time.monotonic() - start < 2

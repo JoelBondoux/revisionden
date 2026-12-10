@@ -36,7 +36,7 @@ just the wait for it.
 | The service (each request)                | 5 s  | 256 MB                           | `413` with `{"too_large": true, "detail": "too large…"}` |
 | `python -m app.content_check` (per check) | 20 s | 256 MB                           | `{"ok": false, "outcome": "over_budget", "error": "…"}`  |
 
-The budget starts when the work is asked for, so time spent waiting for the worker counts: a request still waiting when its 5 s are up is answered `503` with `{"busy": true}` and never starts. Over budget or busy is neither right nor wrong. Live, the API treats it as not marked; in content
+The budget starts when the work is asked for, so time spent waiting for the worker counts: a request still waiting when its 5 s are up is answered `503` with `{"busy": true}` and never starts. The service starts its worker as it starts, so loading the engine is not charged to the first request; replacing a killed worker (10 to 50 ms) is charged to the next one. Over budget or busy is neither right nor wrong. Live, the API treats it as not marked; in content
 verification the item fails and the checks after it still run. `MATHS_BUDGET_SECONDS` and
 `MATHS_BUDGET_MEMORY_MB` change the numbers without a code change. An ordinary check pays under
 a millisecond for this.

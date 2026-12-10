@@ -153,14 +153,22 @@ class Budget:
     def worker_pid(self) -> int | None:
         return self._process.pid if self._process is not None else None
 
-    def _start(self) -> None:
+    def _start(self, deadline: float) -> bool:
+        """Start a worker and wait, no later than the deadline, for it to say it is ready."""
         ours, theirs = self._context.Pipe()
         self._process = self._context.Process(target=_serve, args=(theirs, self.memory),
                                               daemon=True)
         self._process.start()
         theirs.close()
         self._connection = ours
-        _, self._begun = ours.recv()
+        while not ours.poll(LOOK_EVERY):
+            if self._clock() >= deadline or not self._process.is_alive():
+                return False
+        try:
+            _, self._begun = ours.recv()
+        except EOFError:
+            return False
+        return True
 
     def _stop(self) -> None:
         """Kill the worker and wait until it is gone."""
@@ -172,6 +180,15 @@ class Budget:
         self._process = self._connection = None
         self.stopped += 1
 
+    def warm(self) -> None:
+        """Start the worker now, without a deadline: for a service to call as it starts, so the
+        first request does not spend its own time on loading the engine."""
+        with self._lock:
+            if self._process is None or not self._process.is_alive():
+                self._stop()
+                self.stopped -= 1 if self.stopped else 0
+                self._start(float("inf"))
+
     def close(self) -> None:
         with self._lock:
             self._stop()
@@ -181,21 +198,38 @@ class Budget:
         return now is not None and self._begun is not None and now - self._begun > self.memory
 
     def run(self, name: str, *arguments):
-        """The result of the named work, or OverBudget. One piece of work at a time."""
+        """The result of the named work, or OverBudget. One piece of work at a time.
+
+        Nothing here waits without a limit, and nothing is returned without a look at the clock:
+        - the wait for the worker to be free: the lock is taken with the whole budget as its limit;
+        - the wait for a new worker to be ready: ``_start`` looks at the deadline every 20 ms;
+        - sending the work: only after a look at the deadline (a few hundred bytes into a pipe
+          the worker is reading);
+        - the wait for the result: a look at the deadline and the worker's memory every 20 ms;
+        - the result itself: accepted only if the deadline has not passed;
+        - stopping a worker: SIGKILL, which cannot be caught, then a wait for the process to go.
+        The one step with no limit of its own is asking the operating system to make the worker
+        process; a service does that as it starts (``warm``), not in a request."""
         if name not in TASKS:
             raise KeyError(f"{name!r} is not work the engine does")
         megabytes = f"its memory allowance of {self.memory // 2**20} MB"
         # The budget starts now, not when the worker is free: waiting for it counts. Whoever is
         # still waiting when the time is up is told so at once, and never starts.
         deadline = self._clock() + self.seconds
+        busy = OverBudget("busy", f"its time budget of {self.seconds:g} seconds while "
+                                  "waiting: the engine was busy")
         if not self._lock.acquire(timeout=self.seconds):
-            raise OverBudget("busy", f"its time budget of {self.seconds:g} seconds while "
-                                     "waiting: the engine was busy")
+            raise busy
         try:
             if self._process is None or not self._process.is_alive():
                 self._stop()
                 self.stopped -= 1 if self.stopped else 0  # a worker that died idle is not a stop
-                self._start()
+                if not self._start(deadline):             # not ready in time: stop it, half-started
+                    self._stop()
+                    self.stopped -= 1
+                    raise busy
+            if self._clock() >= deadline:                 # the time went on waiting: never start
+                raise busy
             self._connection.send((name, arguments))
             while not self._connection.poll(LOOK_EVERY):
                 if self._clock() >= deadline:
@@ -212,6 +246,8 @@ class Budget:
             if kind == "memory" or self._over_memory():
                 self._stop()
                 raise OverBudget("memory", megabytes)
+            if self._clock() >= deadline:                 # in hand, but after the time was up
+                raise OverBudget("time", f"its time budget of {self.seconds:g} seconds")
             if kind == "crash":
                 raise WorkerCrashed(value)
             return value

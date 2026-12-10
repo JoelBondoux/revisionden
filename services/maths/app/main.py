@@ -1,5 +1,7 @@
 """HTTP API for the maths engine (runs on Google Cloud Run)."""
 
+import threading
+from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI
@@ -9,7 +11,14 @@ from pydantic import BaseModel, Field, model_validator
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.working import MAX_LINES
 
-app = FastAPI(title="RevisionDen maths engine")
+@asynccontextmanager
+async def _worker_for_the_life_of_the_service(_app: FastAPI):
+    budget().warm()
+    yield
+    budget().close()
+
+
+app = FastAPI(title="RevisionDen maths engine", lifespan=_worker_for_the_life_of_the_service)
 
 # The budget for one request (app/budget.py): the work runs in a worker process that is killed
 # when it goes over. 5 s is over five times the slowest honest request measured (a 50-line piece
@@ -20,13 +29,18 @@ app = FastAPI(title="RevisionDen maths engine")
 REQUEST_SECONDS = 5
 REQUEST_MEGABYTES = 256
 _budget: Budget | None = None
+_making_the_budget = threading.Lock()
 
 
 def budget() -> Budget:
+    """The service's one budget, and so its one worker and one memory allowance. Requests that
+    arrive together at a service that has just started must not each make their own."""
     global _budget
-    if _budget is None:
-        _budget = budget_from_environment(REQUEST_SECONDS, REQUEST_MEGABYTES, start="forkserver")
-    return _budget
+    with _making_the_budget:
+        if _budget is None:
+            _budget = budget_from_environment(REQUEST_SECONDS, REQUEST_MEGABYTES,
+                                              start="forkserver")
+        return _budget
 
 
 def _within_budget(task: str, *arguments):
