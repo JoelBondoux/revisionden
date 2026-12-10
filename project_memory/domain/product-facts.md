@@ -1343,7 +1343,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
   limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
   (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
-  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted. A review
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted; a
+  wrong option is not a claim the item makes, so a sourcing flag on one is not counted in that mode
+  (lead, 2026-12-09, #745), though a wrong option that is right or false still counts. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
