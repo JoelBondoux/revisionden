@@ -136,6 +136,10 @@ check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1
 "answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
 match), but a fact is one statement, so prove it with `matrix_value`.
 
+**Roots fact proofs (S7).** A fact's `engine` can also be `roots_value` or `roots_expression`:
+`{"kind": "roots_expression", "expression": "roots(x^2 + p x + q, x, alpha + beta)", "answer": "-p"}`
+proves that the sum of the roots of a quadratic is -p.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -250,6 +254,11 @@ Two rules hold for every one of these methods:
 - **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
   input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
   domain or interval. Infinity and nan cannot be typed at all.
+- **The budget.** Size rules cannot bound SymPy (a short number with nested roots can take
+  minutes to simplify), so every check also runs within a hard budget, enforced by killing the
+  work (`services/maths/app/budget.py`): 20 seconds and 256 MB for a content check, 5 seconds and
+  256 MB for a live request. A check stopped this way has the outcome `over_budget` ("too large to
+  check"): never a pass, the item fails, and the rest of the batch still runs.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
   (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
@@ -820,6 +829,16 @@ with `verify.mode: "matrix"`. The engine check is `matrix_value`: `verify.expres
 written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
 the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
 line. No `form`.
+
+**Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
+`method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use
+`roots(p, x, expression)` (a symmetric expression in the roots `alpha`, `beta`, `gamma`, `delta`,
+worked out from the coefficients without solving) and `transformed(p, x, m x + c, w)` (the
+polynomial whose roots are a linear change of the roots of `p`). The engine checks are
+`roots_value` and `roots_expression`. When `verify.expression` is written as an equation
+(`transformed(...) = 0`) the answer must be an equation: that one times any number but 0, arranged
+any way. Otherwise the answer must be the same expression. The answer is read by the ordinary
+parser. `steps` are checked line by line. No `form`.
 
 **Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
 multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds

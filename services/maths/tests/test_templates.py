@@ -542,3 +542,30 @@ def test_an_item_carries_the_exact_facts_its_template_gives():
 
     assert make_item(replace(template, write=write), 1, NOW)["exact"] == {"quantity": "force"}
     assert "exact" not in make_item(template, 1, NOW)
+
+
+# --- a clean template run leaves no diff (lead, 2026-12-10) ------------------------------
+# The build writes compact JSON; `pnpm content:templates` then formats it with prettier, which
+# gives the same layout the content tools write (prettier over JSON.stringify), so a check that
+# writes a record back and a later template run never fight over the layout.
+
+def test_the_build_writes_compact_json_for_prettier_to_lay_out(tmp_path):
+    path = build.build_file(TEMPLATES[0], tmp_path, NOW, count=2)
+    text = path.read_text()
+    assert text == json.dumps(json.loads(text), ensure_ascii=False) + "\n"
+
+
+@pytest.mark.parametrize(
+    "course_name, doc",
+    [
+        ("gcse-maths-higher", "docs/TEMPLATE_PREVIEW.md"),
+        ("alevel-cs", "docs/TEMPLATE_PREVIEW_CS.md"),
+        ("gcse-physics", "docs/TEMPLATE_PREVIEW_PHYSICS.md"),
+        ("gcse-chemistry", "docs/TEMPLATE_PREVIEW_CHEMISTRY.md"),
+    ],
+)
+def test_the_committed_preview_matches_a_fresh_preview(course_name, doc):
+    course = build.COURSES[course_name]
+    fresh = build.preview(REPO / course.out_dir, course)
+    assert (REPO / doc).read_text() == fresh, (
+        f"{doc} is out of date: run pnpm content:templates")

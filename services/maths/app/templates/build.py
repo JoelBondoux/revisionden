@@ -91,7 +91,10 @@ def build_file(template, out_dir: Path, now: str, count: int = COUNT) -> Path:
         else:
             item["verification"]["version"] = before["verification"]["version"] + 1
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
+    # Compact, so the prettier step in `pnpm content:templates` lays it out exactly as the content
+    # tools write JSON (prettier over JSON.stringify); an indented file would keep every object
+    # expanded and fight the files those tools write back (lead, 2026-12-10).
+    path.write_text(json.dumps(items, ensure_ascii=False) + "\n")
     return path
 
 
