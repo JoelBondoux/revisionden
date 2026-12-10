@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "alevel-fm-b2-0001",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b2-lp-adding-and-subtracting",
+    "expected_seconds": 30,
+    "prompt": "z = 3 + 4i and w = 2 - 7i. Find z + w. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "5 - 3i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(3 + 4i) + (2 - 7i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "Real parts: 3 + 2 = 5. Imaginary parts: 4 + (-7) = -3. So z + w = 5 - 3i.",
+    "hint": "Add the real parts together and add the imaginary parts together.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 + 4i) + (2 - 7i) = 5 - 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:29Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:17Z",
+          "notes": "model answered \"5 - 3i\"; expected \"5 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:00Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0002",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b2-lp-adding-and-subtracting",
+    "expected_seconds": 30,
+    "prompt": "z = 5 - 2i and w = -1 + 6i. Find z - w. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "6 - 8i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(5 - 2i) - (-1 + 6i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "Real parts: 5 - (-1) = 6. Imaginary parts: -2 - 6 = -8. So z - w = 6 - 8i.",
+    "hint": "Subtract the real parts and subtract the imaginary parts. Take care with the minus signs.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (5 - 2i) - (-1 + 6i) = 6 - 8i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:29Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:19Z",
+          "notes": "model answered \"6 - 8i\"; expected \"6 - 8i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:01Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0003",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-adding-and-subtracting",
+    "expected_seconds": 40,
+    "prompt": "z = -4 + i and w = 3 - 5i. Find 2z + w. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "-5 - 3i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2(-4 + i) + (3 - 5i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "2z = -8 + 2i. Real parts: -8 + 3 = -5. Imaginary parts: 2 + (-5) = -3. So 2z + w = -5 - 3i.",
+    "hint": "Double both parts of z first, then add the real parts and the imaginary parts.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: 2(-4 + i) + (3 - 5i) = -5 - 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:29Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:21Z",
+          "notes": "model answered \"-5 - 3i\"; expected \"-5 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:02Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0004",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-multiplying",
+    "expected_seconds": 60,
+    "prompt": "Expand and simplify (2 + 3i)(1 - 4i). Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "14 - 5i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(2 + 3i)(1 - 4i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2. Since i^2 = -1, -12i^2 = 12. So the answer is 2 + 12 - 5i = 14 - 5i.",
+    "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + 3i)(1 - 4i) = 14 - 5i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:29Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:24Z",
+          "notes": "model answered \"14 - 5i\"; expected \"14 - 5i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:06Z",
+          "notes": "unsupported_claim (hint): The hint states 'Wherever you get i × i, replace it with -1.' This uses the fact i^2 = -1, but the only quoted source given merely supports multiplying complex numbers and does not explicitly quote the defining property of i. Under the instruction that any new factual claim in the hint needs a quoted source, this claim is unsupported by the provided source.; unsupported_claim (explanation): The explanation states 'Since i^2 = -1, -12i^2 = 12.' The fact i^2 = -1 is a factual claim needed for the working, but it is not explicitly supported by the only quoted source provided."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0005",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-multiplying",
+    "expected_seconds": 60,
+    "prompt": "Expand and simplify (3 - i)^2. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "8 - 6i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(3 - i)^2",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "(3 - i)(3 - i) = 9 - 3i - 3i + i^2 = 9 - 6i - 1 = 8 - 6i.",
+    "hint": "Write it as (3 - i)(3 - i), multiply out, then replace i^2 with -1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 - i)^2 = 8 - 6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:29Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:26Z",
+          "notes": "model answered \"8 - 6i\"; expected \"8 - 6i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:07Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0006",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-multiplying",
+    "expected_seconds": 60,
+    "prompt": "Expand and simplify (1 + 2i)(3 + i). Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "1 + 7i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(1 + 2i)(3 + i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "(1 + 2i)(3 + i) = 3 + i + 6i + 2i^2. Since i^2 = -1, 2i^2 = -2. So the answer is 3 - 2 + 7i = 1 + 7i.",
+    "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (1 + 2i)(3 + i) = 1 + 7i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:28Z",
+          "notes": "model answered \"1 + 7i\"; expected \"1 + 7i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:08Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0007",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-multiplying",
+    "expected_seconds": 40,
+    "prompt": "Simplify i^7. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "-i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "i^7",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "i^2 = -1, so i^4 = (-1)^2 = 1. Then i^7 = i^4 × i^2 × i = 1 × (-1) × i = -i.",
+    "hint": "Use i^2 = -1 to find i^4 first. Then split i^7 into a power of i^4 times what is left.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: i^7 = -i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:30Z",
+          "notes": "model answered \"-i\"; expected \"-i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:12Z",
+          "notes": "unsupported_claim (hint): The hint states the factual claim \"Use i^2 = -1\" and relies on powers such as i^4, but the only quoted source given is a broad specification point about adding, subtracting, multiplying and dividing complex numbers in the form a + bi. That source does not explicitly support the claim i^2 = -1 or powers of i.; unsupported_claim (explanation): The explanation states factual claims about powers of i: \"i^2 = -1\", \"i^4 = (-1)^2 = 1\", and the decomposition of i^7 using powers. The quoted source only mentions adding, subtracting, multiplying and dividing complex numbers in the form a + bi, so these claims are not backed by the provided official source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0008",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b2-lp-dividing",
+    "expected_seconds": 90,
+    "prompt": "Find (3 + 4i)/(1 - 2i). Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "-1 + 2i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(3 + 4i)/(1 - 2i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for multiplying top and bottom by 1 + 2i",
+      "A1 for -5 + 10i over 5",
+      "A1 for -1 + 2i"
+    ],
+    "explanation": "Multiply top and bottom by 1 + 2i. Top: (3 + 4i)(1 + 2i) = 3 + 6i + 4i + 8i^2 = -5 + 10i. Bottom: (1 - 2i)(1 + 2i) = 1 + 4 = 5. So the answer is (-5 + 10i)/5 = -1 + 2i.",
+    "hint": "Multiply the top and the bottom by the complex conjugate of the bottom. That makes the bottom a real number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 + 4i)/(1 - 2i) = -1 + 2i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:32Z",
+          "notes": "model answered \"-1 + 2i\"; expected \"-1 + 2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:13Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0009",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b2-lp-dividing",
+    "expected_seconds": 90,
+    "prompt": "Find (5 + 5i)/(2 + i). Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "3 + i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(5 + 5i)/(2 + i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for multiplying top and bottom by 2 - i",
+      "A1 for 15 + 5i over 5",
+      "A1 for 3 + i"
+    ],
+    "explanation": "Multiply top and bottom by 2 - i. Top: (5 + 5i)(2 - i) = 10 - 5i + 10i - 5i^2 = 15 + 5i. Bottom: (2 + i)(2 - i) = 4 + 1 = 5. So the answer is (15 + 5i)/5 = 3 + i.",
+    "hint": "Multiply the top and the bottom by the complex conjugate of the bottom. That makes the bottom a real number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (5 + 5i)/(2 + i) = 3 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:35Z",
+          "notes": "model answered \"3 + i\"; expected \"3 + i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:14Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0010",
+    "topic": "alevel-fm-core-b2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b2-lp-dividing",
+    "expected_seconds": 90,
+    "prompt": "Find (4 + 2i)/(1 + i). Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "3 - i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(4 + 2i)/(1 + i)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "Multiply top and bottom by 1 - i. Top: (4 + 2i)(1 - i) = 4 - 4i + 2i - 2i^2 = 6 - 2i. Bottom: (1 + i)(1 - i) = 1 + 1 = 2. So the answer is (6 - 2i)/2 = 3 - i.",
+    "hint": "Multiply the top and the bottom by the complex conjugate of the bottom, then divide both parts by the real number underneath.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (4 + 2i)/(1 + i) = 3 - i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:37Z",
+          "notes": "model answered \"3 - i\"; expected \"3 - i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:15Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0011",
+    "topic": "alevel-fm-core-b2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b2-lp-dividing",
+    "expected_seconds": 100,
+    "prompt": "(1 + 3i)/(2 - i) = a + bi, where a and b are real. Find the value of a. Give your answer as a decimal.",
+    "answer": {
+      "value": "-0.2",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "(1*2 + 3*(-1))/(2^2 + 1^2)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for multiplying top and bottom by 2 + i",
+      "A1 for -1 + 7i over 5",
+      "A1 for a = -0.2"
+    ],
+    "explanation": "Multiply top and bottom by 2 + i. Top: (1 + 3i)(2 + i) = 2 + i + 6i + 3i^2 = -1 + 7i. Bottom: (2 - i)(2 + i) = 4 + 1 = 5. So the fraction is -1/5 + (7/5)i, and a = -1/5 = -0.2.",
+    "hint": "Multiply the top and the bottom by the complex conjugate of the bottom, then read off the real part.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "Add, subtract, multiply and divide complex numbers in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (1 + 3i)/(2 - i) = -1/5 + (7/5)i, so a = -0.2. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:41Z",
+          "notes": "model answered \"0.2\"; expected \"-0.2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0012",
+    "topic": "alevel-fm-core-b2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b2-lp-real-and-imaginary-parts",
+    "expected_seconds": 20,
+    "prompt": "What is the imaginary part of 5 - 2i?",
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "expression": "im(5 - 2i)",
+      "mode": "complex"
+    },
+    "marks": 1,
+    "explanation": "5 - 2i is x + iy with x = 5 and y = -2. The imaginary part is y, the real number multiplying i, so it is -2 (not -2i).",
+    "hint": "For x + iy, the imaginary part is the real number that multiplies i. Keep its sign.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "understand and use the terms ‘real part’ and ‘imaginary part’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 7 Complex Numbers (Further Mathematics only), notation 7.2 (page 14)",
+        "quote": "complex number with real part x and imaginary part y",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: Im(5 - 2i) = -2. The meaning of 'imaginary part' is cited from the DfE notation list (7.2). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 14 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:39Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:16Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0013",
+    "topic": "alevel-fm-core-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-real-and-imaginary-parts",
+    "expected_seconds": 60,
+    "prompt": "z = (2 + i)(3 - 2i). Find Re(z), the real part of z.",
+    "answer": {
+      "value": "8",
+      "subject": "Re(z)"
+    },
+    "verify": {
+      "expression": "2*3 - 1*(-2)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 8"],
+    "explanation": "(2 + i)(3 - 2i) = 6 - 4i + 3i - 2i^2 = 6 + 2 - i = 8 - i. The real part is 8.",
+    "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "understand and use the terms ‘real part’ and ‘imaginary part’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + i)(3 - 2i) = 8 - i, real part 8. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:46Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0014",
+    "topic": "alevel-fm-core-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-real-and-imaginary-parts",
+    "expected_seconds": 60,
+    "prompt": "z = (4 - 3i)^2. Find Im(z), the imaginary part of z.",
+    "answer": {
+      "value": "-24",
+      "subject": "Im(z)"
+    },
+    "verify": {
+      "expression": "2*4*(-3)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for -24"],
+    "explanation": "(4 - 3i)(4 - 3i) = 16 - 12i - 12i + 9i^2 = 16 - 9 - 24i = 7 - 24i. The imaginary part is -24.",
+    "hint": "Multiply out (4 - 3i)(4 - 3i), replace i^2 with -1, then read off the number multiplying i.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "understand and use the terms ‘real part’ and ‘imaginary part’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (4 - 3i)^2 = 7 - 24i, imaginary part -24. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:30Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:49Z",
+          "notes": "model answered \"-24\"; expected \"-24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:50Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b2-0015",
+    "topic": "alevel-fm-core-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b2-lp-real-and-imaginary-parts",
+    "expected_seconds": 60,
+    "prompt": "z = 3 + 2i and w = 1 - 5i. Find Re(zw), the real part of zw.",
+    "answer": {
+      "value": "13",
+      "subject": "Re(zw)"
+    },
+    "verify": {
+      "expression": "3*1 - 2*(-5)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 13"],
+    "explanation": "(3 + 2i)(1 - 5i) = 3 - 15i + 2i - 10i^2 = 3 + 10 - 13i = 13 - 13i. The real part is 13.",
+    "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+        "quote": "understand and use the terms ‘real part’ and ‘imaginary part’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 + 2i)(1 - 5i) = 13 - 13i, real part 13. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:31Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:57Z",
+          "notes": "model answered \"13\"; expected \"13\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]
