@@ -40,6 +40,10 @@ RECORDS = {
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
                         "global's values the explanation states are right.",
+    "global-final-value": "the global total ends with that value, and the values the explanation "
+                          "gives after each call are right.",
+    "scope-start-value": "that start makes the global total end at the question's value, and the "
+                         "additions and subtraction the explanation gives are right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
     "function-calls": "the program prints that number, and the two return values the "
