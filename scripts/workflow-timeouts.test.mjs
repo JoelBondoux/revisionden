@@ -39,3 +39,13 @@ test('the TypeScript test job stops at about twice its usual 13-17 minutes (G19)
   const minutes = limit(ci.find((j) => j.id === 'typescript').block);
   assert.ok(minutes >= 25 && minutes <= 35, `typescript timeout-minutes is ${minutes}`);
 });
+
+test('a request to the deployed maths engine gets HTTP 504 after 30 seconds (G21)', () => {
+  // uvicorn has no request time limit, so without this a runaway check keeps its caller waiting
+  // until the platform default of 300 s (the check itself is not stopped). The heaviest working
+  // check measured locally (50 lines) took under a second; content checks run the engine
+  // locally, not through it.
+  const maths = readFileSync(new URL('deploy-maths.yml', dir), 'utf8');
+  const deploy = maths.slice(maths.indexOf('gcloud run deploy'));
+  assert.match(deploy, /--timeout 30s\b/);
+});
