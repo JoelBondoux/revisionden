@@ -356,6 +356,21 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
+  `content/items/gcse-chemistry/templated/` from 3 templates
+  (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
+  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition (signed off
+  by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
+  their own checks are complete. Exact values, no rounding; a yield is
+  never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+  Second batch (2026-12-10): 35 more draft items from 7 templates, 50 chemistry items in all:
+  concentration in g/dm³ (DfE-C7.3.5, three ways), moles from mass and a stated relative formula
+  mass (DfE-C7.3.2, two ways) and gas volume at room temperature and pressure with the molar gas
+  volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
+  signed-off results. No substance is named and no formula is shown: a compound's name, formula
+  or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  The units checker knows `mass_concentration` (g/dm³).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
@@ -541,7 +556,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Worked maths answers are checked by the maths engine (`MATHS_ENGINE_URL`); long answers are not
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
-  change, and the lesson says it was skipped.
+  change, and the lesson says it was skipped. The same happens when the engine is set up but
+  too slow (F43: 8-second cap on every call, `MATHS_ENGINE_TIMEOUT_MS`), unreachable, or replies
+  with an error or an unreadable reply.
 - A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
@@ -910,9 +927,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
   the back of the queue, a finished process gives up the processor at once); no tie ever decides a
   schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
-  software". All 35 list `facts` and need individual human approval. SQL (1.3.2 (d), strand 5b)
-  is not built yet: its query goes in `code` as `sql` and its table is one prompt sentence (lead
-  ruling 2026-12-09).
+  software". All 35 list `facts` and need individual human approval.
+- A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
+  (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
+  `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
+  only reading, or deleting from the one named table). The query is in `code` as `sql` and the
+  table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
+  people; list answers are in the order the rows are listed. They cite OCR by location and quote
+  the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
+  query captioned "SQL query" (F41, W37).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -965,6 +988,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   validation, and no approval route exists (if one is ever needed it will be a named check in
   the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
   `docs/VERIFICATION.md`.
+- A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
+  a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
+  `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
+  square on), `circle_tangent`, `intersection` (where two curves meet) and `cartesian` (the
+  engine eliminates the parameter). An answer is an equation in any form and passes only when it
+  is the same line or curve; a zero multiple or an extra factor fails. A parametrisation that
+  traces only part of its curve (x = t², y = t⁴ is y = x² for x ≥ 0 only) must state the part,
+  and the engine checks it; where it cannot decide (half a circle, a circle traced twice) the
+  check is an error, never a pass. Three limits (review, 2026-12-09): a bare parameter beside
+  trigonometry (x = t, y = sin t) is an error; an equation with a letter in a denominator, root
+  or function as written (y = x²/x) is an error for `intersection`, `line` and `circle`; and a
+  `cartesian` answer that as written is defined for only part of the curve (y = sqrt(x)^4 for
+  y = x²) fails. Every constant part of anything it reads is real as written (review,
+  2026-12-10): (x - sqrt(-1))² + y² = 1 is an error, not a circle of radius 1. In a
+  `cartesian` check an angle must be kt for a whole number k (plus at most a rational multiple
+  of pi), and trigonometry that would expand to a degree above 50 (cos(26t), cos(4t)^50) is
+  refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
+  when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
+  error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -980,6 +1022,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
+  30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
+  run the engine locally (`createPythonChecker`).
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
   Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
@@ -1013,6 +1060,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
+  item counts as engine-checked only when the engine derives its answer. It carries claims for
+  each option (`verify.mode: "matrix"`, `verify.options`); the `matrix_choice` check passes only
+  if every claim of the keyed option is proved and every other option has a claim proved false.
+  The engine works out standard transformation matrices itself (rotation, reflection in a line
+  through the origin, enlargement, stretch, shear, 3D rotation about an axis, reflection in a
+  coordinate plane), and decides defined or not, parallel vectors (invariant lines) and whether
+  equations are consistent. Typed matrix entry in the app is later work, so matrix-valued answers
+  stay multiple choice for now. `services/maths/README.md`, `docs/VERIFICATION.md`.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.mode: "complex"`. `verify.mode` is
   the one switch for an engine mode; `verify.domain` means a set of values only (the interval an
   inverse or an integral is meant on), and a mode written there is refused (lead, 2026-12-01). Only then is `i`
@@ -1285,9 +1341,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
   table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
-  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
-  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
+  `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
+  flashcards route use (F41), and read aloud (W37).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

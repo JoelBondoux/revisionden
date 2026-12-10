@@ -150,7 +150,8 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   potential energy passed only one run of two while its statement still began "In a gravity
   field," (words the short quote does not contain); the lead ruled to drop them, and the
   earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
-- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Signed off by the owner on 2026-12-08; the lead recorded a `human-approval` check on each
+  (#671), so all 28 are verified.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
 
@@ -170,8 +171,8 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   exact on all 255. Engine check, recheck and units check pass on all 255.
 - Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
   AQA document, no AQA wording, no constants.
-- Still to do before any can be released: the standard results' sign-off, the tier flags'
-  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+- Still to do before any can be released: the tier flags' sign-off (the
+  equations' sign-off is done), the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
 
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
@@ -201,9 +202,17 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE and gov.uk documents.
 - Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
   from iupac.org is used.
-- Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
-  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
-  exist yet.
+- Still to do: CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier.
+- First chemistry items (2026-12-08): 15 draft percentage-yield items from 3 templates in
+  `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
+  percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
+  units check and quote check pass on all 15.
+- Second batch (2026-12-10): 35 more draft items from 7 templates (concentration in g/dm³,
+  DfE-C7.3.5; moles from mass, DfE-C7.3.2; gas volume at room temperature and pressure,
+  DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
+  equations are facts awaiting a source and the owner's approval, so relative formula mass from
+  a formula and atom economy wait.
 
 ## Open
 

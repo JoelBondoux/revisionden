@@ -180,6 +180,44 @@ worked maths with `method: "expression"`).
 - Lines of working and a typed final answer are checked with `mode: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
+- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`; one row as a matrix: `row(M, n)`. Matrices the engine works out itself:
+  `identity(n)`, `zero(n)` or `zero(rows, columns)`, and the standard transformations, with angles
+  in degrees, anticlockwise: `rotation(angle)` about the origin; `reflection(angle)` in the line
+  through the origin at that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis,
+  135 is y = -x); `enlargement(k)` or `enlargement(k, 3)`; `stretch(kx, ky)`; `shearx(k)`,
+  `sheary(k)`; in three dimensions `rotationx(angle)`, `rotationy(angle)`, `rotationz(angle)`
+  (right-handed: a quarter turn about z takes the x-axis to the y-axis) and `mirrorx()`,
+  `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
+- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters). Any other single
+  letter is an unknown, so `[[a, b], [c, d]]` stands for any 2 by 2 matrix.
+
+### Multiple choice worked out by the engine (`matrix_choice`)
+
+`app/matrix_choice.py`. A multiple-choice item is engine-checked only when the engine derives its
+answer. The item gives each option a list of claims (`verify.options`, with `verify.mode:
+"matrix"`), and the check passes only when **every claim of the keyed option is proved and every
+other option has a claim that is proved false**. A wrong key fails, a second right option fails,
+and an option the engine cannot decide fails.
+
+| Claim              | Proved when                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `X = Y`            | Same size and every entry equal, by the one equality rule; with letters, for every value   |
+| `X != Y`           | A different size, or an entry that is clearly different (with letters: for some values)    |
+| `defined(X)`       | X has a value (sizes fit, no inverse of a singular matrix)                                 |
+| `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
+| `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
+| `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
+| `... or ...`       | Any part is proved (proved false only when every part is false for every value of letters) |
+
+`defined(X)` is undecided when X exists for some values of a letter and not for others: an inverse or a
+divisor with letters, also a divisor written inside a matrix entry (`[[1/k]]`, even `[[k/k]]`), a power of a
+letter that is not a whole number, or `log`/`tan` of a letter. A side of `=` that is not defined makes the claim false; a side of `!=` that is not defined leaves
+the claim undecided, so it can be neither the key nor a wrong option. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
+defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
+decided either way: it exists for some values of the letters and not for others. An equation with
+such an inverse is a statement wherever the inverse exists, and `where` may not name one. The zero
+vector counts as parallel to every vector.
 
 ## Content checks
 
@@ -193,6 +231,12 @@ A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
+Coordinate geometry kinds (`app/coordinate.py`): `line`, `circle`, `circle_tangent`,
+`intersection` and `cartesian`. The engine builds the line, circle, tangent or Cartesian curve
+from how the question gives it, and an answer passes only when it is that same curve. A
+parametrisation that traces only part of its curve must state the part (`x_range` or `y_range`),
+which the engine checks; what it cannot decide is an error.
 
 `equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
 multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
