@@ -112,6 +112,8 @@ def _find(check: dict, allowed: tuple[str, ...]) -> str:
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
+    # Real in every part, as written, like the givens: 120 + sqrt(-1) - sqrt(-1) is not 120.
+    written_here(check["answer"], {}, check["answer"])
     if same(value, read(check["answer"])):
         return None
     return f"{check['answer']} is not {what}"

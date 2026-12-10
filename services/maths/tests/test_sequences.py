@@ -664,3 +664,28 @@ def test_a_sum_to_infinity_needs_every_term_to_exist():
               answer="1")
     assert ok("series_sum", term="(-1/2)^r", lower=0, upper="infinity", answer="2/3")
     assert ok("series_sum", term="3*(1/2)^r", lower=1, upper="infinity", answer="3")
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("choose", {"n": 5, "answer": "120 + sqrt(-1) - sqrt(-1)"}),
+    ("binomial", {"expression": "(1 + 2x)^3", "find": "coefficient", "power": 2,
+                  "answer": "12 + sqrt(-1) - sqrt(-1)"}),
+    ("sequence", {"nth_term": "3n + 2", "find": "term", "n": 10,
+                  "answer": "32 + sqrt(-1) - sqrt(-1)"}),
+    ("sequence", {"first": "2", "next": "1/(1 - x)", "find": "period",
+                  "answer": "3 + 0*sqrt(-2)"}),
+    ("series_sum", {"term": "2r + 1", "lower": 1, "upper": 10,
+                    "answer": "120 + ln(-1) - ln(-1)"}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "term", "n": 4,
+                    "answer": "14 + 0*sqrt(-2)"}),
+    ("geometric", {"first": "3", "ratio": "2", "find": "term", "n": 6,
+                   "answer": "96 + sqrt(-1)^2 + 1"}),
+    ("geometric", {"first": "3", "ratio": "1/2", "find": "sum_to_infinity",
+                   "answer": "6 + sqrt(-1) - sqrt(-1)"}),
+])
+def test_a_numeric_answer_is_real_in_every_part_as_written(kind, check):
+    """Codex on #529: 120 + sqrt(-1) - sqrt(-1) reads as 120, so it was accepted as 5!. The
+    givens were already held to "real in every part as written"; the answer was not."""
+    assert "not defined in the real numbers" in _refused(kind, **check)
+    plain = {**check, "answer": check["answer"].split(" + ")[0]}
+    assert _run(kind, **plain)["ok"], plain
