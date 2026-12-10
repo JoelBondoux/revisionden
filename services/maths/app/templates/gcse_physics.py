@@ -123,7 +123,26 @@ def _times(count: int, value: int) -> int:
     return total
 
 
-def _template(rel: Relation, unknown: str) -> Template:
+@dataclass(frozen=True)
+class Source:
+    """Where a relation's templates come from: the subject's name, the DfE leaf, the citations
+    the items carry and the standard results they rely on."""
+
+    subject: str
+    leaf: dict
+    citations: tuple
+    relies_on: tuple
+
+
+def _physics_source(rel: Relation) -> Source:
+    leaf = _leaf(rel.topic)
+    citations = ({**leaf["citations"][0], "supports": ["question"]},
+                 _result(rel.result)["citations"][0])
+    return Source("physics", leaf, citations, (rel.result,))
+
+
+def _template(rel: Relation, unknown: str, source: Source | None = None) -> Template:
+    src = source or _physics_source(rel)
     target: Quantity = getattr(rel, unknown)
     sentence: str = getattr(rel, f"ask_{unknown}")
     ending = f" Give your answer in {target.unit_words}."
@@ -166,7 +185,7 @@ def _template(rel: Relation, unknown: str) -> Template:
             "hint": hint,
             "explanation": working[0].upper() + working[1:] + ".",
             "exact": {"quantity": target.kind},
-            "relies_on": [rel.result],
+            "relies_on": list(src.relies_on),
         }
 
     pattern = _pattern(sentence + ending)
@@ -197,8 +216,6 @@ def _template(rel: Relation, unknown: str) -> Template:
             errors.append(f"the answer's unit is not {target.unit}")
         return errors
 
-    leaf = _leaf(rel.topic)
-    result = _result(rel.result)
     kind = "substitute" if substitutes else "rearrange"
     decimal = 1 if any(q.places for q in (rel.y, rel.a, rel.b)) else 0  # one step harder
     return Template(
@@ -210,8 +227,8 @@ def _template(rel: Relation, unknown: str) -> Template:
         difficulty=(1 if substitutes else 2) + decimal,
         expected_seconds=60 if substitutes else 90,
         marks=2,
-        source_ref=f"DfE GCSE physics subject content {leaf['spec_ref'][0]}",
-        citations=({**leaf["citations"][0], "supports": ["question"]}, result["citations"][0]),
+        source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
+        citations=src.citations,
         params=(replace(_param(rel.a), name="a"), replace(_param(rel.b), name="b")),
         rules=(),
         write=write,

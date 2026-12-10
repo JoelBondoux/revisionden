@@ -127,3 +127,423 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Hint:** Use the equation percentage yield = actual yield ÷ theoretical yield × 100, then rearrange it to make theoretical yield the subject.
 - **Marks (2):** M1 for 32.2 × 100 ÷ 35; A1 for 92
 - Seed 5, difficulty 3, `gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-5-concentration-mass-find-mass-of-solute (gcse-chemistry-7-3-5, 5 questions)
+
+### 1. A solution has a concentration of 30 g/dm³. Calculate the mass of solute in 1.1 dm³ of the solution. Give your answer in grams (g).
+
+- **Answer:** 33 g
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 30 × 1.1 = 33 g.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
+- **Marks (2):** M1 for 30 × 1.1; A1 for 33
+- Seed 1, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 74 g/dm³. Calculate the mass of solute in 2.2 dm³ of the solution. Give your answer in grams (g).
+
+- **Answer:** 162.8 g
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 74 × 2.2 = 162.8 g.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
+- **Marks (2):** M1 for 74 × 2.2; A1 for 162.8
+- Seed 2, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 2.5 dm³ of the solution. Give your answer in grams (g).
+
+- **Answer:** 20 g
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 8 × 2.5 = 20 g.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
+- **Marks (2):** M1 for 8 × 2.5; A1 for 20
+- Seed 3, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 71 g/dm³. Calculate the mass of solute in 0.7 dm³ of the solution. Give your answer in grams (g).
+
+- **Answer:** 49.7 g
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 71 × 0.7 = 49.7 g.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
+- **Marks (2):** M1 for 71 × 0.7; A1 for 49.7
+- Seed 4, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 67 g/dm³. Calculate the mass of solute in 0.1 dm³ of the solution. Give your answer in grams (g).
+
+- **Answer:** 6.7 g
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 67 × 0.1 = 6.7 g.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
+- **Marks (2):** M1 for 67 × 0.1; A1 for 6.7
+- Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-5-concentration-mass-find-concentration (gcse-chemistry-7-3-5, 5 questions)
+
+### 1. 197.1 g of a solute is dissolved to make 2.7 dm³ of solution. Calculate the concentration of the solution. Give your answer in grams per cubic decimetre (g/dm³).
+
+- **Answer:** 73 g/dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution = 197.1 ÷ 2.7 = 73 g/dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution.
+- **Marks (2):** M1 for 197.1 ÷ 2.7; A1 for 73
+- Seed 1, difficulty 2, `gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. 1.6 g of a solute is dissolved to make 0.2 dm³ of solution. Calculate the concentration of the solution. Give your answer in grams per cubic decimetre (g/dm³).
+
+- **Answer:** 8 g/dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution = 1.6 ÷ 0.2 = 8 g/dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.6 ÷ 0.2; A1 for 8
+- Seed 2, difficulty 2, `gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. 9.5 g of a solute is dissolved to make 0.5 dm³ of solution. Calculate the concentration of the solution. Give your answer in grams per cubic decimetre (g/dm³).
+
+- **Answer:** 19 g/dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution = 9.5 ÷ 0.5 = 19 g/dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution.
+- **Marks (2):** M1 for 9.5 ÷ 0.5; A1 for 19
+- Seed 3, difficulty 2, `gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. 50.6 g of a solute is dissolved to make 2.3 dm³ of solution. Calculate the concentration of the solution. Give your answer in grams per cubic decimetre (g/dm³).
+
+- **Answer:** 22 g/dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution = 50.6 ÷ 2.3 = 22 g/dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution.
+- **Marks (2):** M1 for 50.6 ÷ 2.3; A1 for 22
+- Seed 4, difficulty 2, `gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. 123.9 g of a solute is dissolved to make 2.1 dm³ of solution. Calculate the concentration of the solution. Give your answer in grams per cubic decimetre (g/dm³).
+
+- **Answer:** 59 g/dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution = 123.9 ÷ 2.1 = 59 g/dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution.
+- **Marks (2):** M1 for 123.9 ÷ 2.1; A1 for 59
+- Seed 5, difficulty 2, `gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (gcse-chemistry-7-3-5, 5 questions)
+
+### 1. A solution has a concentration of 61 g/dm³ and contains 152.5 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.5 dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 152.5 ÷ 61 = 2.5 dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 152.5 ÷ 61; A1 for 2.5
+- Seed 1, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 73 g/dm³ and contains 87.6 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 1.2 dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 87.6 ÷ 73 = 1.2 dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 87.6 ÷ 73; A1 for 1.2
+- Seed 2, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 32 g/dm³ and contains 80 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.5 dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 80 ÷ 32 = 2.5 dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 80 ÷ 32; A1 for 2.5
+- Seed 3, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 75 g/dm³ and contains 15 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 0.2 dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 15 ÷ 75 = 0.2 dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 15 ÷ 75; A1 for 0.2
+- Seed 4, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 21 g/dm³ and contains 48.3 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.3 dm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 48.3 ÷ 21 = 2.3 dm³.
+- **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 48.3 ÷ 21; A1 for 2.3
+- Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-2-moles-mass-find-mass (gcse-chemistry-7-3-2, 5 questions)
+
+### 1. A sample contains 2.4 mol of a substance. The relative formula mass of the substance is 82. Calculate the mass of the sample. Give your answer in grams (g).
+
+- **Answer:** 196.8 g
+- **Explanation:** Amount in moles = mass ÷ relative formula mass, so mass = amount in moles × relative formula mass = 2.4 × 82 = 196.8 g.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2.4 × 82; A1 for 196.8
+- Seed 1, difficulty 3, `gcse-chemistry-7-3-2-t-moles-mass-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A sample contains 2.3 mol of a substance. The relative formula mass of the substance is 70. Calculate the mass of the sample. Give your answer in grams (g).
+
+- **Answer:** 161 g
+- **Explanation:** Amount in moles = mass ÷ relative formula mass, so mass = amount in moles × relative formula mass = 2.3 × 70 = 161 g.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2.3 × 70; A1 for 161
+- Seed 2, difficulty 3, `gcse-chemistry-7-3-2-t-moles-mass-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A sample contains 1.4 mol of a substance. The relative formula mass of the substance is 76. Calculate the mass of the sample. Give your answer in grams (g).
+
+- **Answer:** 106.4 g
+- **Explanation:** Amount in moles = mass ÷ relative formula mass, so mass = amount in moles × relative formula mass = 1.4 × 76 = 106.4 g.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 1.4 × 76; A1 for 106.4
+- Seed 3, difficulty 3, `gcse-chemistry-7-3-2-t-moles-mass-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A sample contains 1.9 mol of a substance. The relative formula mass of the substance is 126. Calculate the mass of the sample. Give your answer in grams (g).
+
+- **Answer:** 239.4 g
+- **Explanation:** Amount in moles = mass ÷ relative formula mass, so mass = amount in moles × relative formula mass = 1.9 × 126 = 239.4 g.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 1.9 × 126; A1 for 239.4
+- Seed 4, difficulty 3, `gcse-chemistry-7-3-2-t-moles-mass-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A sample contains 1.3 mol of a substance. The relative formula mass of the substance is 160. Calculate the mass of the sample. Give your answer in grams (g).
+
+- **Answer:** 208 g
+- **Explanation:** Amount in moles = mass ÷ relative formula mass, so mass = amount in moles × relative formula mass = 1.3 × 160 = 208 g.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 1.3 × 160; A1 for 208
+- Seed 5, difficulty 3, `gcse-chemistry-7-3-2-t-moles-mass-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-2-moles-mass-find-amount-in-moles (gcse-chemistry-7-3-2, 5 questions)
+
+### 1. A sample of a substance has a mass of 12 g. The relative formula mass of the substance is 20. Calculate the amount of the substance in the sample. Give your answer in moles (mol).
+
+- **Answer:** 0.6 mol
+- **Explanation:** Amount in moles = mass ÷ relative formula mass = 12 ÷ 20 = 0.6 mol.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass.
+- **Marks (2):** M1 for 12 ÷ 20; A1 for 0.6
+- Seed 1, difficulty 2, `gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A sample of a substance has a mass of 301.6 g. The relative formula mass of the substance is 104. Calculate the amount of the substance in the sample. Give your answer in moles (mol).
+
+- **Answer:** 2.9 mol
+- **Explanation:** Amount in moles = mass ÷ relative formula mass = 301.6 ÷ 104 = 2.9 mol.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass.
+- **Marks (2):** M1 for 301.6 ÷ 104; A1 for 2.9
+- Seed 2, difficulty 2, `gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A sample of a substance has a mass of 150 g. The relative formula mass of the substance is 100. Calculate the amount of the substance in the sample. Give your answer in moles (mol).
+
+- **Answer:** 1.5 mol
+- **Explanation:** Amount in moles = mass ÷ relative formula mass = 150 ÷ 100 = 1.5 mol.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass.
+- **Marks (2):** M1 for 150 ÷ 100; A1 for 1.5
+- Seed 3, difficulty 2, `gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A sample of a substance has a mass of 4.8 g. The relative formula mass of the substance is 24. Calculate the amount of the substance in the sample. Give your answer in moles (mol).
+
+- **Answer:** 0.2 mol
+- **Explanation:** Amount in moles = mass ÷ relative formula mass = 4.8 ÷ 24 = 0.2 mol.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass.
+- **Marks (2):** M1 for 4.8 ÷ 24; A1 for 0.2
+- Seed 4, difficulty 2, `gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A sample of a substance has a mass of 15.6 g. The relative formula mass of the substance is 78. Calculate the amount of the substance in the sample. Give your answer in moles (mol).
+
+- **Answer:** 0.2 mol
+- **Explanation:** Amount in moles = mass ÷ relative formula mass = 15.6 ÷ 78 = 0.2 mol.
+- **Hint:** Use the equation amount in moles = mass ÷ relative formula mass.
+- **Marks (2):** M1 for 15.6 ÷ 78; A1 for 0.2
+- Seed 5, difficulty 2, `gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-4-1-gas-volume-find-volume-of-gas (gcse-chemistry-7-4-1, 5 questions)
+
+### 1. The molar gas volume at room temperature and pressure is 24 dm³. Calculate the volume of 2.4 mol of a gas at room temperature and pressure. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 57.6 dm³
+- **Explanation:** Volume of gas = amount of gas × molar gas volume = 2.4 × 24 = 57.6 dm³.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume.
+- **Marks (2):** M1 for 2.4 × 24; A1 for 57.6
+- Seed 1, difficulty 2, `gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The molar gas volume at room temperature and pressure is 24 dm³. Calculate the volume of 4.9 mol of a gas at room temperature and pressure. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 117.6 dm³
+- **Explanation:** Volume of gas = amount of gas × molar gas volume = 4.9 × 24 = 117.6 dm³.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume.
+- **Marks (2):** M1 for 4.9 × 24; A1 for 117.6
+- Seed 2, difficulty 2, `gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The molar gas volume at room temperature and pressure is 24 dm³. Calculate the volume of 0.4 mol of a gas at room temperature and pressure. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 9.6 dm³
+- **Explanation:** Volume of gas = amount of gas × molar gas volume = 0.4 × 24 = 9.6 dm³.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume.
+- **Marks (2):** M1 for 0.4 × 24; A1 for 9.6
+- Seed 3, difficulty 2, `gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The molar gas volume at room temperature and pressure is 24 dm³. Calculate the volume of 3.5 mol of a gas at room temperature and pressure. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 84 dm³
+- **Explanation:** Volume of gas = amount of gas × molar gas volume = 3.5 × 24 = 84 dm³.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume.
+- **Marks (2):** M1 for 3.5 × 24; A1 for 84
+- Seed 4, difficulty 2, `gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The molar gas volume at room temperature and pressure is 24 dm³. Calculate the volume of 3.1 mol of a gas at room temperature and pressure. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 74.4 dm³
+- **Explanation:** Volume of gas = amount of gas × molar gas volume = 3.1 × 24 = 74.4 dm³.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume.
+- **Marks (2):** M1 for 3.1 × 24; A1 for 74.4
+- Seed 6, difficulty 2, `gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (gcse-chemistry-7-4-1, 5 questions)
+
+### 1. The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 74.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).
+
+- **Answer:** 3.1 mol
+- **Explanation:** Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 74.4 ÷ 24 = 3.1 mol.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
+- **Marks (2):** M1 for 74.4 ÷ 24; A1 for 3.1
+- Seed 1, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 86.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).
+
+- **Answer:** 3.6 mol
+- **Explanation:** Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 86.4 ÷ 24 = 3.6 mol.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
+- **Marks (2):** M1 for 86.4 ÷ 24; A1 for 3.6
+- Seed 2, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 45.6 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).
+
+- **Answer:** 1.9 mol
+- **Explanation:** Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 45.6 ÷ 24 = 1.9 mol.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
+- **Marks (2):** M1 for 45.6 ÷ 24; A1 for 1.9
+- Seed 3, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 81.6 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).
+
+- **Answer:** 3.4 mol
+- **Explanation:** Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 81.6 ÷ 24 = 3.4 mol.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
+- **Marks (2):** M1 for 81.6 ÷ 24; A1 for 3.4
+- Seed 4, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 38.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).
+
+- **Answer:** 1.6 mol
+- **Explanation:** Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 38.4 ÷ 24 = 1.6 mol.
+- **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
+- **Marks (2):** M1 for 38.4 ÷ 24; A1 for 1.6
+- Seed 5, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. A solution has a concentration of 0.7 mol/dm³. Calculate the amount of solute in 2.6 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 1.82 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.7 × 2.6 = 1.82 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.7 × 2.6; A1 for 1.82
+- Seed 1, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 0.3 mol/dm³. Calculate the amount of solute in 1.7 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 0.51 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.3 × 1.7 = 0.51 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.3 × 1.7; A1 for 0.51
+- Seed 2, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 1.1 mol/dm³. Calculate the amount of solute in 2.8 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 3.08 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.1 × 2.8 = 3.08 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 1.1 × 2.8; A1 for 3.08
+- Seed 3, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 1.5 mol/dm³. Calculate the amount of solute in 2.2 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 3.3 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.5 × 2.2 = 3.3 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 1.5 × 2.2; A1 for 3.3
+- Seed 4, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 0.6 mol/dm³. Calculate the amount of solute in 1.8 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 1.08 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.6 × 1.8 = 1.08 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.6 × 1.8; A1 for 1.08
+- Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-concentration (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. 1 mol of a solute is dissolved to make 2.5 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.4 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1 ÷ 2.5 = 0.4 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1 ÷ 2.5; A1 for 0.4
+- Seed 1, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. 0.54 mol of a solute is dissolved to make 0.6 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.9 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 0.54 ÷ 0.6 = 0.9 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 0.54 ÷ 0.6; A1 for 0.9
+- Seed 2, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. 1.08 mol of a solute is dissolved to make 2.7 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.4 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.08 ÷ 2.7 = 0.4 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.08 ÷ 2.7; A1 for 0.4
+- Seed 3, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. 1.56 mol of a solute is dissolved to make 2.6 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.6 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.56 ÷ 2.6 = 0.6 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.56 ÷ 2.6; A1 for 0.6
+- Seed 4, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. 1.44 mol of a solute is dissolved to make 2.4 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.6 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.44 ÷ 2.4 = 0.6 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.44 ÷ 2.4; A1 for 0.6
+- Seed 5, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-volume-of-solution (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. A solution has a concentration of 1.3 mol/dm³ and contains 2.34 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 1.8 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 2.34 ÷ 1.3 = 1.8 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 2.34 ÷ 1.3; A1 for 1.8
+- Seed 1, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 0.2 mol/dm³ and contains 0.58 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.9 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 0.58 ÷ 0.2 = 2.9 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 0.58 ÷ 0.2; A1 for 2.9
+- Seed 2, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 1.4 mol/dm³ and contains 3.64 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.6 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 3.64 ÷ 1.4 = 2.6 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 3.64 ÷ 1.4; A1 for 2.6
+- Seed 3, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 0.7 mol/dm³ and contains 1.12 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 1.6 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 1.12 ÷ 0.7 = 1.6 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 1.12 ÷ 0.7; A1 for 1.6
+- Seed 4, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 0.8 mol/dm³ and contains 1.84 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.3 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 1.84 ÷ 0.8 = 2.3 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 1.84 ÷ 0.8; A1 for 2.3
+- Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

@@ -1,4 +1,4 @@
-import { clashLine, clashingChoices } from './courseClash';
+import { clashLine, clashingChoices, reportedClash } from './courseClash';
 
 const VIEWS = [
   {
@@ -32,5 +32,29 @@ describe('Combined Science clashes (W36)', () => {
     expect(clashLine(VIEWS[0]!)).toBe(
       'Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate sciences.',
     );
+  });
+
+  describe('which subject in a reported clash is the course (W38)', () => {
+    const biology = { subjectId: 'gcse-biology', clashesWith: ['gcse-combined-science'] };
+    const combined = { subjectId: 'gcse-combined-science', clashesWith: ['gcse-biology'] };
+    const course = { course: 'gcse-combined-science', subjects: ['gcse-biology'] };
+
+    it('picks the course the subject list marks, when the separate science is listed first', () => {
+      expect(reportedClash([biology, combined], VIEWS)).toEqual(course);
+    });
+
+    it('picks the course the subject list marks, when the course is listed first', () => {
+      expect(reportedClash([combined, biology], VIEWS)).toEqual(course);
+    });
+
+    it('gives the same answer in either order before the subject list has loaded', () => {
+      expect(reportedClash([biology, combined], [])).toEqual(
+        reportedClash([combined, biology], []),
+      );
+    });
+
+    it('reports nothing when nothing clashes', () => {
+      expect(reportedClash([{ subjectId: 'gcse-maths' }], VIEWS)).toBeNull();
+    });
   });
 });

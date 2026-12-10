@@ -117,7 +117,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
   `parametric_derivative`, `differential_equation`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
-  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
+  `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
+  given in the question, never its equation. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -133,9 +135,16 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
-`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
 reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
 on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
 options should be mistakes a student could really make (the other axis, the opposite turn, the
@@ -244,8 +253,8 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 15 draft chemistry items (percentage
-yield).
+`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -273,6 +282,14 @@ draft. They cite OCR by location only and quote the DfE subject content for comp
 Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
+
+Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
+topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
+counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
+a global variable's final value (2.2.1 (c)), plus four reversed forms (28 more items: a missing
+hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a global's start
+value). Each cites as its topic's other items do. All list
+`facts` and need individual human approval.
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems

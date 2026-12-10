@@ -208,6 +208,13 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
   percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
   units check and quote check pass on all 15.
+- Second batch (2026-12-10): 35 more draft items from 7 templates (concentration in g/dm³,
+  DfE-C7.3.5; moles from mass, DfE-C7.3.2; gas volume at room temperature and pressure,
+  DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
+  equations are facts awaiting a source and the owner's approval, so relative formula mass from
+  a formula and atom economy wait.
+- Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
+  DfE-C7.5.1). Same checks pass on all 15.
 
 ## Open
 

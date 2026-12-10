@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// pnpm content:exact-check [--content <dir>] [--only <id>] [--write]
+// pnpm content:exact-check [--content <dir>] [--only <id>] [--write [--all]]
 // Pipeline step 5 exact checks other than maths (maths stays with services/maths):
 // units, chemical equation balancing and equation-sheet lookups, for the facts an item names in
 // its `exact` block. Also checks every equation sheet in content/equation-sheets/.
@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import Ajv from 'ajv';
 import { loadContent } from '../../content/validate.mjs';
-import { replaceInFile } from '../content-files.mjs';
+import { replaceInFile, wholeFolderWriteAllowed } from '../content-files.mjs';
 import { stamp, withCheck } from '../record.mjs';
 import { REPO_ROOT } from '../sources.mjs';
 import { checkEquation } from './chemistry.mjs';
@@ -103,6 +103,7 @@ export async function run(argv, deps = {}) {
         content: { type: 'string' },
         only: { type: 'string' },
         write: { type: 'boolean' },
+        all: { type: 'boolean' },
       },
     }));
   } catch (e) {
@@ -111,6 +112,12 @@ export async function run(argv, deps = {}) {
   }
   const root = resolve(values.content ?? `${REPO_ROOT}/content`);
   const sheets = await loadSheets(root);
+  const { items } = await loadContent(root);
+  const writable = items.filter(
+    ({ data }) =>
+      data.verification.status !== 'verified' && runExactChecks(data, { sheets, now }).length,
+  );
+  if (!wholeFolderWriteAllowed(values, writable, { err, noun: ['item', 'items'] })) return 2;
   let ok = true;
   for (const sheet of sheets) {
     const problems = [
@@ -121,7 +128,7 @@ export async function run(argv, deps = {}) {
     if (problems.length === 0) out(`pass  sheet ${sheet.id}  ${sheet.equations.length} equations`);
     ok &&= problems.length === 0;
   }
-  for (const { file, data } of (await loadContent(root)).items) {
+  for (const { file, data } of items) {
     if (values.only && data.id !== values.only) continue;
     const checks = runExactChecks(data, { sheets, now });
     for (const c of checks)

@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-01",
+    "topic": "gcse-chemistry-7-3-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 61 g/dm³ and contains 152.5 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).",
+    "answer": { "value": "2.5", "unit": "dm³" },
+    "verify": { "expression": "(305/2) / 61" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 152.5 ÷ 61", "A1 for 2.5"],
+    "hint": "Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.",
+    "explanation": "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 152.5 ÷ 61 = 2.5 dm³.",
+    "exact": { "quantity": "volume" },
+    "relies_on": ["gcse-chemistry-result-concentration-mass"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "dm³ is a unit of volume"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:13Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-02",
+    "topic": "gcse-chemistry-7-3-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 73 g/dm³ and contains 87.6 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).",
+    "answer": { "value": "1.2", "unit": "dm³" },
+    "verify": { "expression": "(438/5) / 73" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 87.6 ÷ 73", "A1 for 1.2"],
+    "hint": "Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.",
+    "explanation": "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 87.6 ÷ 73 = 1.2 dm³.",
+    "exact": { "quantity": "volume" },
+    "relies_on": ["gcse-chemistry-result-concentration-mass"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "dm³ is a unit of volume"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:13Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-03",
+    "topic": "gcse-chemistry-7-3-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 32 g/dm³ and contains 80 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).",
+    "answer": { "value": "2.5", "unit": "dm³" },
+    "verify": { "expression": "80 / 32" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 80 ÷ 32", "A1 for 2.5"],
+    "hint": "Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.",
+    "explanation": "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 80 ÷ 32 = 2.5 dm³.",
+    "exact": { "quantity": "volume" },
+    "relies_on": ["gcse-chemistry-result-concentration-mass"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "dm³ is a unit of volume"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-04",
+    "topic": "gcse-chemistry-7-3-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 75 g/dm³ and contains 15 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).",
+    "answer": { "value": "0.2", "unit": "dm³" },
+    "verify": { "expression": "15 / 75" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 15 ÷ 75", "A1 for 0.2"],
+    "hint": "Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.",
+    "explanation": "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 15 ÷ 75 = 0.2 dm³.",
+    "exact": { "quantity": "volume" },
+    "relies_on": ["gcse-chemistry-result-concentration-mass"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "dm³ is a unit of volume"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-05",
+    "topic": "gcse-chemistry-7-3-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 21 g/dm³ and contains 48.3 g of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).",
+    "answer": { "value": "2.3", "unit": "dm³" },
+    "verify": { "expression": "(483/10) / 21" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 48.3 ÷ 21", "A1 for 2.3"],
+    "hint": "Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.",
+    "explanation": "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 48.3 ÷ 21 = 2.3 dm³.",
+    "exact": { "quantity": "volume" },
+    "relies_on": ["gcse-chemistry-result-concentration-mass"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-find-volume-of-solution (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "dm³ is a unit of volume"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

@@ -339,6 +339,29 @@ describe('SubjectsPage (parent)', () => {
       );
     });
 
+    for (const order of ['separate science first', 'course first'] as const) {
+      it(`names Combined Science as the course in a one-to-one clash (${order}) (W38)`, async () => {
+        const biology = {
+          ...subject('gcse-biology', 'AQA', 'higher'),
+          clashesWith: ['gcse-combined-science'],
+        };
+        const combined = {
+          ...subject('gcse-combined-science', 'AQA', 'higher'),
+          clashesWith: ['gcse-biology'],
+        };
+        setup(
+          order === 'course first' ? [combined, biology] : [biology, combined],
+          [child],
+          [...VIEWS, { subjectId: 'gcse-biology', drawsOn: [] }],
+        );
+        const notice = await screen.findByRole('region', { name: 'Pick one' });
+        expect(notice).toHaveTextContent(
+          'Comet_7 has Combined Science and Biology as study subjects.',
+        );
+        expect(notice).toHaveTextContent(LINE);
+      });
+    }
+
     it('shows no Pick one notice when nothing clashes', async () => {
       setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
       await screen.findByRole('region', { name: 'Combined Science' });

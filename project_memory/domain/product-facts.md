@@ -222,7 +222,8 @@ Tags: #product #rules #limits #defaults
   loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
   exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
   "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
-  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  child is not taking. The notice names the course as the clashing subject GET /v1/subjects says
+  draws on others (W38), so a one-to-one pair reads the same whichever order the server lists it. On the parent dashboard (and its PDF) a Combined pupil's Biology,
   Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
   (paired grade)" row shows the pair's grade, with its target from the paired scale. The
   map's Subject selection labels a science reached through Combined Science.
@@ -356,6 +357,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used; parked by the owner on 2026-12-10 ("leave
+  PubChem parked for now"), not rejected, and no compound page was opened. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
@@ -363,6 +369,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
   their own checks are complete. Exact values, no rounding; a yield is
   never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+  Second batch (2026-12-10): 35 more draft items from 7 templates, 50 chemistry items in all:
+  concentration in g/dm³ (DfE-C7.3.5, three ways), moles from mass and a stated relative formula
+  mass (DfE-C7.3.2, two ways) and gas volume at room temperature and pressure with the molar gas
+  volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
+  signed-off results. No substance is named and no formula is shown: a compound's name, formula
+  or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
+  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
+  `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
+  row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
+  `human-approval` check on each); nothing uses them yet. Ethanol is written C2H5OH;
+  marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
+  fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
@@ -942,7 +967,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   states its conventions (a table of 8 places, null ends the list, alphabetical order, the
   lowest-numbered free place; key MOD 7 or 11 with linear probing that wraps). They cite OCR by
   location and quote the DfE line "the concept of data type, including primitive data types and
-  complex data structures". All 35 list `facts` and need individual human approval.
+  complex data structures". All 35 list `facts` and need individual human approval. Look-alike
+  families: `cs-linked-list` (the three list questions) and `cs-hash-table` (the two hash ones).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -995,12 +1021,31 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   validation, and no approval route exists (if one is ever needed it will be a named check in
   the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
   `docs/VERIFICATION.md`.
+- A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
+  a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
+  `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
+  square on), `circle_tangent`, `intersection` (where two curves meet) and `cartesian` (the
+  engine eliminates the parameter). An answer is an equation in any form and passes only when it
+  is the same line or curve; a zero multiple or an extra factor fails. A parametrisation that
+  traces only part of its curve (x = t², y = t⁴ is y = x² for x ≥ 0 only) must state the part,
+  and the engine checks it; where it cannot decide (half a circle, a circle traced twice) the
+  check is an error, never a pass. Three limits (review, 2026-12-09): a bare parameter beside
+  trigonometry (x = t, y = sin t) is an error; an equation with a letter in a denominator, root
+  or function as written (y = x²/x) is an error for `intersection`, `line` and `circle`; and a
+  `cartesian` answer that as written is defined for only part of the curve (y = sqrt(x)^4 for
+  y = x²) fails. Every constant part of anything it reads is real as written (review,
+  2026-12-10): (x - sqrt(-1))² + y² = 1 is an error, not a circle of radius 1. In a
+  `cartesian` check an angle must be kt for a whole number k (plus at most a rational multiple
+  of pi), and trigonometry that would expand to a degree above 50 (cos(26t), cos(4t)^50) is
+  refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
+  when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
+  error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
   an independent recheck of the question text) and the build fails on any disagreement. Built
   with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
-  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  hand; pytest checks they match a fresh generation; a clean `pnpm content:templates` leaves no diff, because the build writes compact JSON that prettier lays out as the content tools do, and test:scripts checks every template file is in that layout and pytest that the GCSE maths preview is current, from 2026-12-10). A rebuild keeps unchanged items' review
   records. They are ordinary `draft` items in the same pipeline and review queue. Template
   citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
   A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.
@@ -1012,9 +1057,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
 - Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
   30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
-  HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
-  deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
+  worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
+  Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
+  the API treats as not marked (never right, never wrong). Content checks
+  (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
+  `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  override the numbers. One worker per service instance (one CPU, 512 MB).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
@@ -1038,6 +1093,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
+  `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
+  of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
+  changes when the roots are renamed is refused. `transformed(p, x, m x + c, w)` gives the
+  polynomial whose roots are a linear change of the roots. When the item asks for an equation
+  (`transformed(...) = 0`) the answer is accepted as any non-zero multiple, arranged any way; an
+  expression is never accepted for an equation or the other way round. Lines of working go through
+  `/check-working` with `mode: "roots"`. `services/maths/README.md`.
 - Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
   item counts as engine-checked only when the engine derives its answer. It carries claims for
   each option (`verify.mode: "matrix"`, `verify.options`); the `matrix_choice` check passes only
@@ -1274,9 +1337,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
 - Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
-  test job 30 (usually 13-17), the Playwright shards and tier 1 contrast 15, tier 2 contrast 45,
-  deploys 15 (maths 30), small jobs 5-10. Jobs that call a reusable workflow inherit the called
-  jobs' limits. `scripts/workflow-timeouts.test.mjs` fails if a job has none.
+  test job 30 (usually 13-17), the maths engine (Python) tests 20 (usually 5-7, #800), the
+  Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
+  5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
+  `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
+  any job id (capitals, underscores) and trailing comments, and fails if a workflow has no jobs
+  block it can read (G22).
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
@@ -1307,6 +1373,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Recording checks (S4, lead ruling 2026-12-10): `content:quote-check` and `content:exact-check`
+  `--write` over the whole folder needs `--all` (otherwise it writes nothing and prints how many
+  files it would rewrite); `--only <id>` writes one entry. A rerun replaces a check in place and
+  gives it a fresh `at` (kept on purpose: the failed-batch recheck, `recheckedSince`, reads it),
+  so a second run changes nothing else. `docs/VERIFICATION.md` section 9.
 - Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
   source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
   by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
@@ -1322,6 +1393,26 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
   `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
   flashcards route use (F41), and read aloud (W37).
+- Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
+  to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
+  characters). Items in one family read alike although they sit on different learning points, so
+  the app should spread them as if they were one learning point (reader: F44). Templates set it
+  and their items carry it; a change to it keeps the item's review record (`SERVING_KEYS` in
+  `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
+  templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
+  `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
+  `alevel_cs.LOOK_ALIKE`; a test fails
+  if two templates on different learning points open with the same six words without sharing one.
+- A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
+  question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
+  (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
+  `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
+  subtraction joins `cs-floating-point` (same set-up and answer, so it feels the same: lead
+  2026-12-10); `global-final-value` has its own, `cs-scope-final-value`. Existing stems are not reworded. Reversed forms, each its own family
+  (owner 2026-12-10: no identically feeling question twice): `hexadecimal-missing-addend`,
+  `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
+  facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
+  and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

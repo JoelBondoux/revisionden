@@ -7,9 +7,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 2 holds Eel with pointer 6, place 4 holds Ant with pointer 7, place 6 holds Hen with pointer null and place 7 holds Bee with pointer 2; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Hen is deleted from the list. What is the pointer in the place holding Eel afterwards?",
-    "answer": {
-      "accepted": ["null"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["null"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Hen comes after Eel, and Hen's pointer is null, so Eel's pointer changes from 6 to null, so the pointer in the place holding Eel is null.",
@@ -49,11 +48,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -63,7 +58,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -71,7 +66,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -85,9 +80,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Owl with pointer null, place 3 holds Bat with pointer 6, place 4 holds Ant with pointer 3 and place 6 holds Fox with pointer 1; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Bat afterwards?",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Fox comes after Bat, and Fox's pointer is 1, so Bat's pointer changes from 6 to 1, so the pointer in the place holding Bat is 1.",
@@ -127,11 +121,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -141,7 +131,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -149,7 +139,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -163,9 +153,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer null, place 3 holds Pig with pointer 0, place 4 holds Elk with pointer 5 and place 5 holds Fox with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Fox afterwards?",
-    "answer": {
-      "accepted": ["0"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["0"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Pig comes after Fox, and Pig's pointer is 0, so Fox's pointer changes from 3 to 0, so the pointer in the place holding Fox is 0.",
@@ -205,11 +194,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -219,7 +204,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -227,7 +212,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -241,9 +226,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Dog with pointer 2, place 2 holds Fox with pointer 5, place 4 holds Owl with pointer null and place 5 holds Gnu with pointer 4; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Dog afterwards?",
-    "answer": {
-      "accepted": ["5"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["5"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Fox comes after Dog, and Fox's pointer is 5, so Dog's pointer changes from 2 to 5, so the pointer in the place holding Dog is 5.",
@@ -283,11 +267,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -297,7 +277,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -319,9 +299,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Pig with pointer null, place 3 holds Gnu with pointer 0, place 4 holds Bat with pointer 6 and place 6 holds Cat with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Gnu afterwards?",
-    "answer": {
-      "accepted": ["null"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["null"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Pig comes after Gnu, and Pig's pointer is null, so Gnu's pointer changes from 0 to null, so the pointer in the place holding Gnu is null.",
@@ -361,11 +340,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -375,7 +350,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -383,7 +358,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -397,9 +372,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Ram with pointer 7, place 2 holds Cat with pointer 1, place 4 holds Bee with pointer 2 and place 7 holds Yak with pointer null; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Ram is deleted from the list. What is the pointer in the place holding Cat afterwards?",
-    "answer": {
-      "accepted": ["7"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["7"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Ram comes after Cat, and Ram's pointer is 7, so Cat's pointer changes from 1 to 7, so the pointer in the place holding Cat is 7.",
@@ -439,11 +413,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -453,7 +423,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -461,7 +431,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]
@@ -475,9 +445,8 @@
     "learning_point": "alevel-cs-ocr-1-4-2-c-lp-list-delete",
     "expected_seconds": 120,
     "prompt": "A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Eel with pointer 5, place 4 holds Cod with pointer 0, place 5 holds Pig with pointer null and place 6 holds Bat with pointer 4; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Eel afterwards?",
-    "answer": {
-      "accepted": ["null"]
-    },
+    "look_alike": "cs-linked-list",
+    "answer": { "accepted": ["null"] },
     "marks": 1,
     "hint": "Find the item before the one being deleted, and what the deleted item's pointer held.",
     "explanation": "Pig comes after Eel, and Pig's pointer is null, so Eel's pointer changes from 5 to null, so the pointer in the place holding Eel is null.",
@@ -517,11 +486,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-2-c-list-delete",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-2-c-list-delete", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -531,7 +496,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-2-c-list-delete v1",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-2-c-list-delete (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -539,7 +504,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T17:49:02Z",
+          "at": "2026-12-10T22:23:41Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/structures) wrote the answer, and the template's recheck read the table back from the question and worked it out by a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each key); the two agreed. The recheck established that the pointer is right, and the item before and the pointer it takes over that the explanation gives are right."
         }
       ]

@@ -67,6 +67,12 @@ pnpm content:templates   # writes content/items/gcse-maths-higher/templated/*.js
 content:quote-check --only <id> --write`, `pnpm content:model-check --blind gemini --review
 gemini --only <id> --write`, `pnpm content:validate`, then the owner's review queue
   (`docs/REVIEW_GUIDE.md`).
+- A clean rebuild leaves no diff (S4, lead 2026-12-10). The build writes compact JSON and the
+  prettier step lays it out exactly as the content tools write JSON when they record a check
+  (`scripts/verify/content-files.mjs`, prettier over `JSON.stringify`), so neither side rewrites
+  the other's layout. `pnpm test:scripts` fails, naming the file, if a template file drifts from
+  that layout; pytest fails if any course's preview (`docs/TEMPLATE_PREVIEW*.md`) is out of date
+  with its items.
 - A rebuild keeps the review record (`verification`, `checked_by`) of every item whose content
   is unchanged, so pipeline results survive. A changed item gets a new draft version and must go
   through the pipeline again.
@@ -337,6 +343,61 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+## Look-alike families (S5, 2026-12-10)
+
+A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
+item as `look_alike` (item schema: optional kebab-case string, at most 40 characters). Templates
+whose questions read alike although they sit on different learning points share a family, so the
+app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
+
+- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+  `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
+  `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
+  `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
+  templates on different learning points open with the same six words without sharing a family;
+  it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
+  numbers) and lower-cases.
+- The family only steers serving, so a rebuild that adds or changes it keeps each item's review
+  record and version (`build.SERVING_KEYS`).
+
+## A-Level Computer Science: a second kind of question on one-kind topics (S5, 2026-12-10)
+
+Lead plan 2026-12-10 (owner bug: alike questions back to back). Five topics had only one kind of
+question; each gains a second that changes the task and the opening, not only the numbers. Existing
+stems are not reworded (that would restart their review records); only new templates vary.
+
+- 1.4.1 (e) `hexadecimal-addition` (`alevel_cs.py`): "Add the hexadecimal numbers 24 and 6F." Two
+  two-digit numbers whose right-hand column carries, sum at most FF. The recheck adds column by
+  column with its own carry and checks both denary values and the sum the explanation gives.
+- 1.4.1 (h) `floating-point-subtraction` (`alevel_cs.py`): "Work out A - B, where A has mantissa
+  …", the format sentence after the task; the exponents differ. Family `cs-floating-point`. Engine
+  record and broken-intermediate tests as for addition.
+- 1.4.3 (a) `define-a-problem-count` (`alevel_cs_boolean.py`): the problem sentence first, then
+  "For how many of the 8 combinations of A, B and C is Q equal to 1?" (3 to 6). The recheck finds
+  the sentence's own rule and checks the count, the rows listed and the expression stated.
+- 1.4.3 (d) `gate-circuit-output` (`alevel_cs_boolean.py`): a circuit in one unambiguous sentence
+  ("A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose
+  output is Q", sometimes through a NOT gate), then Q for given inputs. The recheck works each gate
+  with Python's bit operators and checks every gate output the explanation gives.
+- 2.2.1 (c) `global-final-value` (`alevel_cs_programs.py`): "After this program runs, what value
+  does the global variable total hold?" A procedure adds to the global, another has a parameter
+  named total; no print. Its own family, `cs-scope-final-value` (lead 2026-12-10: the final value
+  is a different thing asked from `local-and-global`'s output, so they do not feel identical).
+
+Reversed forms (owner 2026-12-10: no identically feeling question twice; a kind may recur in a
+different form). Each is a new template with its own look-alike family and recheck:
+
+- `hexadecimal-missing-addend` (`cs-hex-missing-addend`): "4B plus which hexadecimal number makes
+  67?" The right-hand column borrows; the recheck subtracts column by column with its own borrow.
+- `boolean-which-row` (`cs-boolean-which-row`): "Which of these rows of inputs makes Q equal to
+  1?" then the problem sentence; four rows, exactly one makes Q 1 by the sentence's own rule.
+- `gate-find-input` (`cs-gate-find-input`): "For which value of C is Q equal to 1, when A = 1 and
+  B = 0?" then the circuit sentence; drawn only when exactly one value of C works.
+- `scope-start-value` (`cs-scope-start-value`): the program starts `global total = start` and the
+  question gives the final total; the engine finds the start by running the program for each
+  candidate (it must be unique) and the recheck works it out by subtracting the additions.
+- No reversed form for floating point subtraction (it does not reverse cleanly).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
@@ -364,6 +425,8 @@ key ends up) and `hash-search` (how many places a search examines).
   approval. Citations: the leaf's OCR location and the DfE line "the concept of data type,
   including primitive data types and complex data structures" (paragraph 4, PDF page 1), the line
   the topic tree quotes for 1.4.2 (b). No model checks yet (no live model calls).
+- Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
+  hash questions (`cs-hash-table`).
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
@@ -447,8 +510,33 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 - The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
 - `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
   tenths of a gram, by repeated addition.
-- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for
-  this first batch to be reviewed).
+
+### Second batch (S8, 2026-12-10): concentration, moles and gas volume
+
+Seven more templates, 35 draft items, in the same file and folder. They reuse the physics relation
+template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
+exact decimals and the independent recheck are the ones physics already uses.
+
+| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+
+- No substance is named and no formula is shown: a compound's name, formula or equation is a
+  chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
+  The questions say "a substance", "a solute" and "a gas", and a relative formula mass is given
+  as a number.
+- A relative formula mass has no unit and the molar gas volume is the constant 24 dm³, so neither
+  is ever the unknown; that is why two of the relations are asked two ways, not three.
+- Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
+- The units checker gained `mass_concentration` (g/dm³; the dimension of density).
+- Third batch (2026-12-10): concentration = amount of solute ÷ volume of solution in mol/dm³
+  (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
+  on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
+  (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
+- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
+  to approve a list of formulas and equations).
 
 ## Later
 
