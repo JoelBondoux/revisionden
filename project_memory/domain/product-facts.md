@@ -304,7 +304,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   ledger as a charge before it is sent ("held" at its worst case) and again when it returns
   ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
   without usage figures); a provider that reports more output than the limit stops the run.
-  No paid run has been made.
+  The first paid run was made on 2026-12-09 (see the "Two-model check, first run" entry below).
 - Spending cap on the adversarial review (S4, lead ruling 2026-12-09): `pnpm content:model-check`
   with `--review` refuses to run without `--budget <usd>`, `--max-output-tokens <n>`, `--prices
 <file>` and `--ledger <file>` (`scripts/verify/spend-cap.mjs`, reusing the fact-row pieces).
@@ -323,6 +323,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
   translations must agree and a doubtful row stays draft. Details and terms read:
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- Two-model check, first run (S8, 2026-12-09): all 123 curriculum-route draft biology rows were
+  checked with `gpt-5.4-2026-03-05` and `gemini-3.1-pro-preview` (`gemini-2.5-pro` has no listed
+  price, so it is not used; lead ruling). 115 passed both checks at once; of the 8 that did not,
+  rows 12 and 117 were re-cited to a better-fitting DfE line and then passed, rows 9, 64, 67, 121
+  and 122 were dropped (no DfE line covers them; they stay listed with reasons and can come back
+  if a stating source is found), and row 138 was reworded by the owner ("one antigen" in place of
+  "one kind of pathogen") and then passed. So 118 rows have passed both checks and 171 draft rows
+  remain. A split verdict does not pass. Spend: US$0.89 of the US$5 cap. Record, prices with their
+  sources, and ledger:
+  `docs/drafts/biology-fact-rows-model-check.md`, `biology-fact-rows.prices.json`,
+  `biology-fact-rows.spend.json`. Model checks only: no row is verified until the lead records the
+  owner's approval.
 - Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and
   2", then "Yes to both. But use 'curriculum-cited, human-approved'"): approved. Such a row cites
   the DfE subject content for scope, with the owner's recorded approval and two model checks
@@ -421,6 +433,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   French headwords with English meanings, not the full 1,200 to 1,700 word list, which each board
   publishes itself. Detail, proofs of concept and owner decisions:
   `docs/research/question-generation-2026-11.md`.
+- Biology fact tables (S8; owner 2026-12-08, recorded by the lead): the owner read a draft of 53
+  cell biology fact rows (`docs/drafts/biology-cell-fact-rows.md`), found all correct at GCSE
+  level, reworded seven, and said "Biology took about 15 minutes, go ahead with that approach."
+  So the fact-table route of decision 0010 is go for GCSE Biology. Measured review cost: about
+  15 minutes per 53 rows, roughly 17 seconds a row. S8 owns the pipeline; it is designed first as
+  a docs change. A row becomes content only with a DfE quote or another official source the lead
+  has approved, never on the owner's knowledge alone; the 53 draft rows are not content. No AQA
+  or Oak material, and nothing from a site that reserves rights against AI use.
 - Onboarding takes Years 9 to 13 (9–11 GCSE, 12–13 A-Level). Exams are worked out from the year:
   Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
   Year 9 two years later.
