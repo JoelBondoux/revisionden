@@ -698,3 +698,27 @@ def test_a_cartesian_answer_must_be_defined_where_the_curve_is():
     assert ok("cartesian", x="2t", y="t^2", answer="y = sqrt(x^4)/4")
     assert ok("cartesian", x="1/t", y="t", answer="y = 1/x")
     assert ok("cartesian", x="1/t", y="t", answer="x = 1/y")
+
+
+# --- what bounds the work: the size of an equation as written (Codex, 2026-12-10) ---------------
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("intersection", {"equations": ["((((x+y)^50)^50)^50)^50 = 0", "y = x"], "find": "x",
+                      "solutions": ["0"]}),
+    ("intersection", {"equations": ["y = x", "(x + y + 1)^50*(x - y + 2)^50 = 0"], "find": "x",
+                      "solutions": ["0"]}),
+    ("line", {"equation": "((((x+y)^50)^50)^50)^50 = 0", "find": "gradient", "answer": "1"}),
+    ("circle", {"equation": "((((x+y)^50)^50)^50)^50 = 0", "find": "radius", "answer": "1"}),
+    # The same for every other expression this module multiplies out, cancels or solves.
+    ("cartesian", {"x": "(((t+1)^50)^50)^50", "y": "t", "answer": "y = x"}),
+    ("cartesian", {"x": "t", "y": "t^2", "answer": "y = ((((x+1)^50)^50)^50)^50"}),
+    ("intersection", {"equations": ["y = x", "y = 0"], "find": "x",
+                      "solutions": ["((((x+1)^50)^50)^50)^50"]}),
+    ("line", {"through": [1, 3], "gradient": 2, "answer": "y = ((((x+1)^50)^50)^50)^50"}),
+])
+def test_an_equation_too_large_to_multiply_out_is_refused_before_it_is_expanded(kind, check):
+    """Each written exponent is within the reader's limit, but a power of a power is one term of
+    degree 6,250,000: multiplying it out never finished. The size is read from what is written
+    and refused first."""
+    message = error(kind, **check)
+    assert message.startswith("could not check") and "too large" in message, message

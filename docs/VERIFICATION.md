@@ -177,8 +177,9 @@ polynomial whose real roots hold every place the curves can meet, and each root 
 found or is shown to have no real point on both curves; anything else is an error. A value that
 is not a number (1/0) in any input, the answer included, is an error. What bounds the work: two
 curves that could meet in more than 36 points, a parametric curve of degree above 8 (after sin
-and cos are written in the half-angle tangent), and an answer of more than 500 terms when
-multiplied out are refused before any work.
+and cos are written in the half-angle tangent), and any equation or expression of more than 500
+terms or degree above 50 when multiplied out are refused before any work. That size is read from
+what is written: ((x + y)^50)^50 is one short term of degree 2500.
 
 _Part of a curve._ Parametric equations can trace only part of the curve their Cartesian equation
 describes: x = t², y = t⁴ gives y = x² only for x ≥ 0. The `cartesian` check decides this for

@@ -54,7 +54,7 @@ from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
-from app.equation import equation
+from app.equation import equation, refuse_too_large
 from app.equivalence import is_zero, restricted_parts
 
 X, Y = letter("x"), letter("y")      # the reader's own real variables
@@ -70,7 +70,7 @@ def _number(value, name: str) -> Expr:
     """A real number from JSON (a number, or text such as "1/2" or "sqrt(7)")."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"{name} must be a number")
-    number = read(str(value))
+    number = _read(str(value))
     if number.free_symbols:
         raise ValueError(f"{name} must be a real number")
     # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
@@ -79,6 +79,14 @@ def _number(value, name: str) -> Expr:
         return real_here(number, what=name)
     except ValueError as err:
         raise ValueError(f"{name} must be a real number") from err
+
+
+def _read(text: str) -> Expr:
+    """Read an expression to work with. What bounds the work: its size as written is checked
+    first (app/equation.py's one rule), since everything here multiplies out, cancels or solves
+    what it reads, and a power of a power is short to write and never finishes expanding."""
+    refuse_too_large((read(text, evaluate=False),))
+    return read(text)
 
 
 def _point(value, name: str) -> tuple[Expr, Expr]:
@@ -99,11 +107,15 @@ def _polynomial(text: str, name: str) -> Poly:
     left, right = _sides(text, name)
     # Read as written first: x^2/x reads as x, which is defined at 0, but the written curve is
     # not there. A denominator, root or function of a letter makes it not a polynomial equation.
-    for side in (left, right):
-        if any(part.free_symbols for part in restricted_parts(read(side, evaluate=False))):
+    written = read(left, evaluate=False), read(right, evaluate=False)
+    # What bounds the work: the size is read from what is written, before anything is multiplied
+    # out. ((x + y)^50)^50 is one short term of degree 2500 that never finishes expanding.
+    refuse_too_large(written)
+    for side, tree in zip((left, right), written):
+        if any(part.free_symbols for part in restricted_parts(tree)):
             raise ValueError(f"{name} is not a polynomial equation in x and y as written: "
                              f"{side.strip()} is not defined everywhere")
-    difference = expand(read(left) - read(right))
+    difference = expand(_read(left) - _read(right))
     if not difference.free_symbols <= {X, Y}:
         raise ValueError(f"{name} must be an equation in x and y only")
     try:
@@ -200,16 +212,16 @@ def _line_number(check: dict, line: Line) -> Expr:
 def _in_layout(text: str, layout: str) -> bool:
     left, right = _sides(text, "answer")
     if layout == "explicit":
-        return left.strip() == "y" and Y not in read(right).free_symbols
+        return left.strip() == "y" and Y not in _read(right).free_symbols
     # integer: everything on the left, equal to zero, with whole-number coefficients.
-    if read(right) != 0:
+    if _read(right) != 0:
         return False
-    return all(c.is_integer for c in Poly(expand(read(left)), X, Y).coeffs())
+    return all(c.is_integer for c in Poly(expand(_read(left)), X, Y).coeffs())
 
 
 def _line_answer(check: dict, line: Line) -> str | None:
     if "find" in check:
-        if _zero(_line_number(check, line) - read(check["answer"])):
+        if _zero(_line_number(check, line) - _read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the line"
     layout = check.get("layout")
@@ -292,7 +304,7 @@ def circle_value(check: dict) -> Expr:
 
 def circle(check: dict) -> str | None:
     if "find" in check:
-        if _zero(circle_value(check) - read(check["answer"])):
+        if _zero(circle_value(check) - _read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the circle"
     a, b, r2 = _circle_of(check)
@@ -377,7 +389,7 @@ def intersection(check: dict) -> str | None:
         if all(real) and not any(_zero(point[wanted] - v) for v in values):
             values.append(point[wanted])
     _prove_complete(polys, wanted, Y if wanted == X else X, values)
-    given = [read(text) for text in check["solutions"]]
+    given = [_read(text) for text in check["solutions"]]
     if len(given) == len(values) and all(any(_zero(g - v) for v in values) for g in given) and all(
             any(_zero(g - v) for g in given) for v in values):
         return None
@@ -476,9 +488,9 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     for text in (check["x"], check["y"]):
         domain = written_domain(text, t, domain)
     if degree(curve, Y) == 1:
-        axis, reach = "x", read(check["x"])
+        axis, reach = "x", _read(check["x"])
     elif degree(curve, X) == 1:
-        axis, reach = "y", read(check["y"])
+        axis, reach = "y", _read(check["y"])
     else:
         # Not a graph. Each point comes from one parameter value only when the curve is traced
         # once, and then an unrestricted parameter reaches all of it (bar a few single points).
@@ -513,7 +525,7 @@ def _lost_by_answer(check: dict, sides: tuple[str, str], t: Symbol) -> str | Non
         gap = S.Reals - allowed
         if gap.is_empty:
             continue
-        reach = function_range(read(check[name]), t, domain)
+        reach = function_range(_read(check[name]), t, domain)
         if not _plain(reach) or not _plain(gap):
             raise ValueError(f"could not tell whether the answer covers every value {name} takes")
         missed = reach.intersect(gap)
@@ -529,7 +541,7 @@ MAX_PARAMETRIC_DEGREE = 8
 def cartesian(check: dict) -> str | None:
     t = _parameter(check)
     u = Symbol("u_")
-    px, py = read(check["x"]), read(check["y"])
+    px, py = _read(check["x"]), _read(check["y"])
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
     trig = px.has(sin, cos, tan) or py.has(sin, cos, tan)
@@ -552,7 +564,7 @@ def cartesian(check: dict) -> str | None:
     lost = _lost_by_answer(check, (left, right), t)
     if lost is not None:
         return lost
-    top = fraction(cancel(together(read(left) - read(right))))[0]
+    top = fraction(cancel(together(_read(left) - _read(right))))[0]
     if top == 0 or not top.free_symbols <= {X, Y} or not top.is_polynomial(X, Y):
         return wrong
     quotient, remainder = div(top, curve, X, Y)

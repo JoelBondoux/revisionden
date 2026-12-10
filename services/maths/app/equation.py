@@ -63,15 +63,12 @@ def _restrictions(tree: Expr) -> frozenset:
     return frozenset(found)
 
 
-def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
-    if not isinstance(text, str) or text.count("=") != 1:
-        raise ValueError("an equation needs exactly one = sign")
-    left, _, right = text.partition("=")
-    written = parse(left, evaluate=False, euler=euler), parse(right, evaluate=False, euler=euler)
-    # What bounds the work, checked FIRST and on the sides as written: comparing multiplies both
-    # sides out, and collecting the restrictions expands what is inside every function, root and
-    # denominator. The terms all of that would give are counted from the written trees (nothing
-    # is expanded, factored or simplified to count them) and capped before any other step.
+def refuse_too_large(written) -> None:
+    """What bounds the work, checked FIRST and on the sides as written: comparing multiplies both
+    sides out, and collecting the restrictions expands what is inside every function, root and
+    denominator. The terms all of that would give are counted from the written trees (nothing
+    is expanded, factored or simplified to count them) and capped before any other step. The one
+    rule for this: anything that multiplies an equation out (app/coordinate.py too) asks here."""
     if max(_terms(side) for side in written) > MAX_TERMS:
         raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
                          "when multiplied out")
@@ -80,6 +77,14 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
     if max(written_degree(side) for side in written) > MAX_DEGREE:
         raise ValueError(f"the equation is too large to compare: degree above {MAX_DEGREE} "
                          "when multiplied out")
+
+
+def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
+    if not isinstance(text, str) or text.count("=") != 1:
+        raise ValueError("an equation needs exactly one = sign")
+    left, _, right = text.partition("=")
+    written = parse(left, evaluate=False, euler=euler), parse(right, evaluate=False, euler=euler)
+    refuse_too_large(written)
     restrictions = _restrictions(written[0]) | _restrictions(written[1])
     sides = parse(left, euler=euler), parse(right, euler=euler)
     difference = sides[0] - sides[1]
