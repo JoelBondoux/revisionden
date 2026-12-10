@@ -253,8 +253,8 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 50 draft chemistry items (percentage
-yield, concentration in g/dm³, moles from mass, gas volume).
+`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
 
 ## A-Level Computer Science (OCR H446)
 

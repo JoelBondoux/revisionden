@@ -19,6 +19,7 @@ source: each item cites only its DfE leaf and relies on the owner-approved resul
 ``_RELATIONS``. No substance is ever named and no formula is shown: a compound's name or formula
 is a chemistry fact that needs its own source. A relative formula mass is given as a number and
 has no unit, and the molar gas volume is always 24 dm³, so neither is ever the unknown.
+The third batch (2026-12-10) adds concentration in mol/dm³ in the same way.
 """
 
 import re
@@ -207,6 +208,22 @@ _RELATIONS = (
                "amount of gas in the sample."),
         ask_b="",
     ), ("y", "a"), ("gcse-chemistry-result-molar-gas-volume",)),
+    # Third batch (2026-12-10). Both given numbers have one decimal place, so the amount of
+    # solute can have two; the smallest product is two tenths of five tenths, a tenth of a mole.
+    (Relation(
+        slug="concentration-moles", topic="gcse-chemistry-7-5-1",
+        result="gcse-chemistry-result-concentration-moles", quotient=True,
+        y=Quantity("amount of solute", **_MOLES),
+        a=Quantity("concentration", "mol/dm³", "moles per cubic decimetre (mol/dm³)",
+                   "concentration", 2, 19, **_TENTHS),
+        b=Quantity("volume of solution", low=5, high=29, **_DM3, **_TENTHS),
+        ask_y=("A solution has a concentration of {a} mol/dm³. Calculate the amount of solute "
+               "in {b} dm³ of the solution."),
+        ask_a=("{y} mol of a solute is dissolved to make {b} dm³ of solution. Calculate the "
+               "concentration of the solution."),
+        ask_b=("A solution has a concentration of {a} mol/dm³ and contains {y} mol of solute. "
+               "Calculate the volume of the solution."),
+    ), ("y", "a", "b"), ()),
 )
 
 

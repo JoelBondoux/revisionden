@@ -357,6 +357,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used; parked by the owner on 2026-12-10 ("leave
+  PubChem parked for now"), not rejected, and no compound page was opened. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
@@ -372,6 +377,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
   ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
   The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in

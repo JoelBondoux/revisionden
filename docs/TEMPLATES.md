@@ -446,8 +446,12 @@ exact decimals and the independent recheck are the ones physics already uses.
   is ever the unknown; that is why two of the relations are asked two ways, not three.
 - Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
 - The units checker gained `mass_concentration` (g/dm³; the dimension of density).
-- Not built yet: concentration in mol/dm³ (next), and relative formula mass from a formula and
-  atom economy (they wait for the owner to approve a list of formulas and equations).
+- Third batch (2026-12-10): concentration = amount of solute ÷ volume of solution in mol/dm³
+  (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
+  on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
+  (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
+- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
+  to approve a list of formulas and equations).
 
 ## Later
 
