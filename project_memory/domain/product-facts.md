@@ -490,7 +490,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   subject": no look-alike family twice in one lesson, all subjects, enforced for topics declared
   complete by S4's topic-variety check; no app behaviour change until then. Owner follow-up
   ("...Or even in a 6 question run..."): every run of any length; when the pool has enough
-  families, selection must pick distinct families (F45, to come).
+  families, selection picks distinct families (F45: starting test, lessons, 5-a-day incl.
+  top-up, recall; warm-up families count as used). The F5 same-learning-point retry after a
+  wrong answer is excluded by design.
+- What counts as one family (owner, 2026-12-10): a different operation on the same set-up is the
+  same family (floating-point addition and subtraction together); a different thing asked, a
+  reversed question or a different answer format is a different family.
+- Owner decision (2026-12-10): approved narrow topics get shorter single-topic lessons, listed in
+  core `SHORT_LESSONS` (empty until the owner confirms lengths; candidates CS 1.4.1 (e), 1.4.1
+  (h), 2.2.1 (c), 1.3.4 (c)). A row applies only once the topic has that many families
+  (`shortLessonLength`). S4's variety check imports the list.
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and

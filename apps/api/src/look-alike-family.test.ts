@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
 import { enrolments, items } from '@revisionden/db';
 import {
   itemBody,
@@ -49,6 +50,8 @@ const leaf = (id: string, lps: string[]) => ({
 });
 const PRINT = 'What does this program print when the input is';
 const others = ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'];
+// Distinct openings in words (numbers are masked, so "t1" and "t2" would read alike).
+const WORDS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel'];
 const tree: ContentTopicTree = {
   id: 'f44-tree',
   subject: SUBJECT,
@@ -60,25 +63,34 @@ const tree: ContentTopicTree = {
       children: [
         leaf('f44-loops', ['f44-lp-loop']),
         leaf('f44-recursion', ['f44-lp-rec']),
-        leaf('f44-sched', ['f44-lp-fcfs', 'f44-lp-sjf', 'f44-lp-define']),
+        leaf('f44-sched', ['f44-lp-fcfs', 'f44-lp-sjf', 'f44-lp-define', 'f44-lp-decompose']),
         ...others.map((t) => leaf(`f44-${t}`, [`f44-lp-${t}`])),
       ],
     },
   ],
 };
 
+let content: ContentItem[] = [];
 let t: TestContext;
 const familyOf = new Map<string, string>();
 
 beforeAll(async () => {
   t = await createTestContext();
-  const content: ContentItem[] = [
+  content = [
     q('f44-loop-1', 'f44-loops', 'f44-lp-loop', `${PRINT} 3?`),
     q('f44-rec-1', 'f44-recursion', 'f44-lp-rec', `${PRINT} 7?`),
     q('f44-fcfs-1', 'f44-sched', 'f44-lp-fcfs', 'Processes A, B, C and D arrive at 0, 2. FCFS?'),
     q('f44-sjf-1', 'f44-sched', 'f44-lp-sjf', 'Processes A, B, C and D arrive at 1, 3. SJF?'),
-    q('f44-def-1', 'f44-sched', 'f44-lp-define', 'Define a scheduling algorithm in one line.'),
-    ...others.map((o) => q(`f44-${o}-1`, `f44-${o}`, `f44-lp-${o}`, `Unrelated ${o} question`)),
+    q('f44-zdef-1', 'f44-sched', 'f44-lp-define', 'Define a scheduling algorithm in one line.'),
+    q('f44-zdec-1', 'f44-sched', 'f44-lp-decompose', 'Decompose this problem into smaller parts.'),
+    ...others.map((o) =>
+      q(
+        `f44-${o}-1`,
+        `f44-${o}`,
+        `f44-lp-${o}`,
+        `${WORDS[others.indexOf(o)]} question about something else`,
+      ),
+    ),
   ];
   await syncContent(t.db, { topicTrees: [tree], items: content });
   const rows = await t.db.select().from(items);
@@ -140,5 +152,67 @@ describe('look-alike families are kept apart (F44)', () => {
     expect(body).toMatchObject({ lookAlike: 'cs-trace-print' });
     expect(familyOfItem({ id: 'x', learningPoint: 'f44-lp-loop', body })).toBe('cs-trace-print');
     expect(itemBody({ ...item, look_alike: undefined })).not.toHaveProperty('lookAlike');
+  });
+});
+
+/**
+ * F45 (owner, 2026-12-10: "...Or even in a 6 question run..."): different families are PICKED
+ * while there are enough. The F5 retry after a wrong answer is the same learning point on
+ * purpose, and is not part of this rule.
+ */
+describe('different families are picked while there are enough (F45)', () => {
+  it('a topic lesson takes scheduling once, then the other kinds, before any repeat', async () => {
+    const kid = await pupil('f45_topic');
+    const res = await t.app.request('/v1/student/learn/lesson?topicId=f44-sched&count=3', {
+      headers: kid.headers,
+    });
+    const ids = ((await res.json()) as { items: { id: string }[] }).items.map((i) => i.id);
+    expect(ids).toHaveLength(3);
+    expect(new Set(ids.map((id) => familyOf.get(id))).size).toBe(3);
+  });
+
+  it('the starting test never holds both program-print twins while enough families exist', async () => {
+    for (let n = 0; n < 12; n++) {
+      t.clock.advance(60_000);
+      const kid = await pupil(`f45_start_${n}`);
+      const res = await t.app.request(
+        '/v1/student/learn/starting-tests',
+        jsonRequest('POST', { subjectId: SUBJECT }, kid.headers),
+      );
+      const ids = ((await res.json()) as { items: { id: string }[] }).items.map((i) => i.id);
+      const fam = ids.map((id) => familyOf.get(id));
+      // 11 topics but 10 families (the two program-print topics share one): 10 different ones.
+      expect(ids).toHaveLength(10);
+      expect(new Set(fam).size).toBe(10);
+    }
+  });
+
+  it('still offers the F5 retry on the SAME learning point after a wrong answer', async () => {
+    const kid = await pupil('f45_retry');
+    const [fcfs] = await t.db.select().from(items).where(eq(items.contentId, 'f44-fcfs-1'));
+    // A second seed on the same learning point, so a retry exists.
+    await syncContent(t.db, {
+      topicTrees: [tree],
+      items: [
+        ...content,
+        q(
+          'f44-fcfs-2',
+          'f44-sched',
+          'f44-lp-fcfs',
+          'Processes A, B, C and D arrive at 5, 6. FCFS?',
+        ),
+      ],
+    });
+    const [second] = await t.db.select().from(items).where(eq(items.contentId, 'f44-fcfs-2'));
+    const res = await t.app.request(
+      '/v1/student/learn/attempts',
+      jsonRequest(
+        'POST',
+        { itemId: fcfs!.id, answer: 'wrong', timeMs: 1000, mode: 'learn' },
+        kid.headers,
+      ),
+    );
+    const body = (await res.json()) as { similar?: { id: string } | null };
+    expect(body.similar?.id).toBe(second!.id);
   });
 });

@@ -65,6 +65,8 @@ export interface SelectNextItemsInput {
   focus?: ParentFocus;
   /** Topics of the items served just before, oldest first, so variety carries across batches. */
   recentTopicIds?: readonly string[];
+  /** F45: look-alike families already in the run (warm-ups), avoided while others exist. */
+  usedFamilies?: readonly string[];
 }
 
 /** Adds `points` to one key's percentage share, then scales everything back to 100. */
@@ -183,9 +185,14 @@ export function selectNextItems(input: SelectNextItemsInput): Candidate[] {
   const startRun = trailingRun(input.recentTopicIds ?? []);
   const shares = topicShares(topics, focus);
 
-  // F42: how many different kinds each topic has, so look-alikes come only when nothing else can.
+  // F42/F45: how many fresh families each topic has, so look-alikes come only when nothing else
+  // can (families already in the run do not count).
+  const already = new Set(input.usedFamilies ?? []);
   const kinds = new Map(
-    [...pools].map(([topicId, pool]) => [topicId, new Set(pool.map(groupOf)).size]),
+    [...pools].map(([topicId, pool]) => [
+      topicId,
+      new Set(pool.map(familyOf).filter((f) => !already.has(f))).size,
+    ]),
   );
   const optionsUpTo = (limit: (topicId: string) => number, counts: Map<string, number>) =>
     topics
@@ -208,6 +215,10 @@ export function selectNextItems(input: SelectNextItemsInput): Candidate[] {
     (a, b) =>
       Number(isWeakSpot(b.mastery)) - Number(isWeakSpot(a.mastery)) || a.mastery - b.mastery,
   );
+
+  // F45: which items fill each topic's slots: a family not yet in the run first.
+  const chosen = chooseDistinctFamilies(byPriority, pools, counts, already, startRun);
+  counts = chosen.counts;
   const order: string[] = [];
   let run = startRun;
   while (counts.size > 0) {
@@ -233,9 +244,76 @@ export function selectNextItems(input: SelectNextItemsInput): Candidate[] {
   const picked = order.map((topicId) => {
     const index = used.get(topicId) ?? 0;
     used.set(topicId, index + 1);
-    return pools.get(topicId)![index]!;
+    return chosen.byTopic.get(topicId)![index]!;
   });
   return keepLookAlikesApart(picked, startRun);
+}
+
+/**
+ * F45 (owner, 2026-12-10: no kind twice in any run): fills each topic's slots from its queue,
+ * taking a family not yet in the run before a repeat. Then, while a family repeats and an item of
+ * an unused family is left (in the same topic, or in another topic if the run rule still holds),
+ * swaps it in. Repeats remain only when no unused family is left. Deterministic.
+ */
+function chooseDistinctFamilies(
+  byPriority: readonly TopicState[],
+  pools: Map<string, Candidate[]>,
+  startCounts: Map<string, number>,
+  already: ReadonlySet<string>,
+  startRun: Run,
+): { byTopic: Map<string, Candidate[]>; counts: Map<string, number> } {
+  let counts = new Map(startCounts);
+  const used = new Set(already);
+  const byTopic = new Map<string, Candidate[]>();
+  const left = new Map([...pools].map(([t, pool]) => [t, [...pool]]));
+  const take = (topicId: string, index: number) => left.get(topicId)!.splice(index, 1)[0]!;
+  for (const { topicId } of byPriority) {
+    const list: Candidate[] = [];
+    for (let n = counts.get(topicId) ?? 0; n > 0; n--) {
+      const rest = left.get(topicId)!;
+      const fresh = rest.findIndex((c) => !used.has(familyOf(c)));
+      const next = take(topicId, fresh === -1 ? 0 : fresh);
+      used.add(familyOf(next));
+      list.push(next);
+    }
+    byTopic.set(topicId, list);
+  }
+  // Repair: swap a repeat for an unused family where one is left.
+  const seen = new Set(already);
+  for (const { topicId } of byPriority) {
+    const list = byTopic.get(topicId)!;
+    for (let i = 0; i < list.length; i++) {
+      const family = familyOf(list[i]!);
+      if (!seen.has(family)) {
+        seen.add(family);
+        continue;
+      }
+      const sameTopic = left.get(topicId)!.findIndex((c) => !used.has(familyOf(c)));
+      if (sameTopic !== -1) {
+        left.get(topicId)!.push(list[i]!);
+        list[i] = take(topicId, sameTopic);
+        used.add(familyOf(list[i]!));
+        seen.add(familyOf(list[i]!));
+        continue;
+      }
+      const other = byPriority.find(
+        (t) =>
+          t.topicId !== topicId &&
+          left.get(t.topicId)!.some((c) => !used.has(familyOf(c))) &&
+          canArrange(withChange(withChange(counts, topicId, -1), t.topicId, 1), startRun),
+      );
+      if (!other) continue;
+      const index = left.get(other.topicId)!.findIndex((c) => !used.has(familyOf(c)));
+      const moved = take(other.topicId, index);
+      left.get(topicId)!.push(list.splice(i, 1)[0]!);
+      i--;
+      byTopic.get(other.topicId)!.push(moved);
+      counts = withChange(withChange(counts, topicId, -1), other.topicId, 1);
+      used.add(familyOf(moved));
+      seen.add(familyOf(moved));
+    }
+  }
+  return { byTopic, counts };
 }
 
 /**

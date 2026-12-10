@@ -230,7 +230,23 @@ export function pickStartingTest(
       (c) => c.group ?? `item:${c.itemId}`,
     ),
   );
+  const familyOf = (c: StartingTestCandidate) => c.family ?? c.group ?? `item:${c.itemId}`;
   const picked: StartingTestCandidate[] = [];
+  // F45: round by round, one per topic, but only a family not yet in the test.
+  const used = new Set<string>();
+  for (let progress = true; progress && picked.length < count;) {
+    progress = false;
+    for (const queue of queues) {
+      if (picked.length >= count) break;
+      const index = queue.findIndex((c) => !used.has(familyOf(c)));
+      if (index === -1) continue;
+      const [next] = queue.splice(index, 1);
+      picked.push(next!);
+      used.add(familyOf(next!));
+      progress = true;
+    }
+  }
+  // Fewer families than questions: repeats allowed, as before (owner decision 2026-12-10).
   while (picked.length < count && queues.some((q) => q.length > 0)) {
     for (const queue of queues) {
       const next = queue.shift();

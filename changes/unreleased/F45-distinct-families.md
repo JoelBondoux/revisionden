@@ -1,0 +1,7 @@
+### What's new
+
+- A lesson, Today's 5 or the starting test no longer gives you the same kind of question twice when there are other kinds to choose from.
+
+### Changed
+
+- F45 (owner, 2026-12-10: "For the final product I would not want kind twice at all on any subject", "...Or even in a 6 question run..."): when the questions a run can draw on hold at least as many look-alike families as the run has questions, every picker now picks different families, not only keeps them apart. Starting test: one per topic per round, unused family first. Lessons, the 5-a-day and recall: unused family first per topic, then a repair swap within the 3-in-a-row topic rule (`chooseDistinctFamilies` in core). The 5-a-day top-up takes unused families first. Warm-ups count as used (`usedFamilies`). The F5 same-learning-point retry after a wrong answer is excluded by design. Warm-up ordering now reads families from the stored item, so content `look_alike` counts there too. On dev's A-Level CS content, starting tests with a repeated family: 363 in 1,000 before, 0 after. Owner-approved short lessons: core `SHORT_LESSONS` (empty; rows {topic, lessonLength, approvedBy: 'owner', date}) and `shortLessonLength`, used by single-topic lessons only once the topic has that many families. Tests: core `distinct-families.test.ts`, `short-lessons.test.ts`; API `look-alike-family.test.ts` (F45 block), `short-lessons.test.ts`.

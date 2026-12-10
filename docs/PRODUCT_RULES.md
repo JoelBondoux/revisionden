@@ -119,9 +119,31 @@
     look-alikes apart; the content check holds every topic declared complete to the strict rule.
     The owner added (2026-12-10): "...Or even in a 6 question run...": the rule is for every
     run, whatever its length (starting test, 5-a-day, warm-ups, recall, lessons). Where the
-    questions a run can draw on hold at least as many families as the run has questions, it must
-    pick different families, not only keep them apart (to be built in F45). Where they hold
-    fewer, the decision above applies.
+    questions a run can draw on hold at least as many families as the run has questions, it
+    picks different families, not only keeps them apart (F45). Where they hold fewer, the
+    decision above applies.
+  - How (F45): the starting test takes, round by round, one question per topic whose family is
+    not yet in the test, and repeats only when no unused family is left. Lessons, the 5-a-day and
+    recall fill each topic's places with an unused family first, then swap a repeat for an
+    unused family left in the same topic, or in another topic if the 3-in-a-row topic rule still
+    holds. The 5-a-day top-up takes unused families first. Warm-ups count as used, so the lesson
+    or set that follows avoids their families. On dev's A-Level Computer Science content (41
+    families) no starting test in 1,000 seeded runs repeats a family (363 did before).
+  - **Excluded:** the F5 retry after a wrong answer is on the same learning point on purpose, so it
+    is not counted as a repeat.
+  - What counts as one family (owner, 2026-12-10, "agreed, keep addition and subtraction
+    together"): a different operation on the same set-up does not by itself make a different
+    family; a different thing asked, a reversed question or a different answer format does. So
+    floating-point addition and subtraction (same set-up, layout and answer type) are one family,
+    while "what does it print" and "what value does the variable end with" are two.
+  - Short lessons on approved narrow topics (owner decision, 2026-12-10: "shorten lessons on those
+    four topics", A-Level Computer Science 1.4.1 (e), 1.4.1 (h), 2.2.1 (c) and 1.3.4 (c)): a
+    single-topic lesson on a topic listed in `SHORT_LESSONS` (`packages/core/src/short-lessons.ts`;
+    rows of topic, lesson length, approved by the owner, date) has that many questions, no family
+    twice, instead of 10. It takes effect only once the topic has at least that many families;
+    until then the standard lesson stands. The list ships empty: rows are added only when the
+    owner confirms each length. No other topic is shortened. XP stays per question, so a short
+    lesson earns proportionally less (how lessons count elsewhere is with the owner).
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
