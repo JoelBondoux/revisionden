@@ -43,6 +43,19 @@ def swallow_a_memory_error() -> str:                      # as a library might: 
     raise MemoryError
 
 
+def catch_a_memory_error_and_answer() -> str:             # the failure is handled inside the work
+    try:
+        bytearray(2**40)                                  # far more than the worker may have
+    except MemoryError:
+        return "an answer worked out after running out of memory"
+    return "the allocation was allowed"
+
+
+def nap(seconds: float) -> str:
+    time.sleep(seconds)
+    return "rested"
+
+
 def break_() -> None:
     raise AttributeError("a bug in the engine")
 
@@ -58,7 +71,8 @@ def gone(pid: int) -> bool:
 @pytest.fixture
 def tasks(monkeypatch):
     """The test's own work, named like the engine's. A forked worker inherits the names."""
-    for name in ("spin", "hoard", "swallow_a_memory_error", "break_"):
+    for name in ("spin", "hoard", "swallow_a_memory_error", "break_", "nap",
+                 "catch_a_memory_error_and_answer"):
         monkeypatch.setitem(budget_module.TASKS, name, f"tests.test_budget:{name}")
 
 
@@ -109,6 +123,62 @@ def test_a_memory_error_inside_the_work_is_over_budget_never_a_result(small, tas
     with pytest.raises(OverBudget):
         small.run("swallow_a_memory_error")
     assert small.run("check", ORDINARY)["ok"] is True
+
+
+def test_a_memory_error_caught_inside_the_work_still_throws_its_answer_away(small, tasks):
+    """Codex on #786: work that runs out of memory, catches the error itself and returns an
+    answer. The worker's memory never rose, so only the error itself shows what happened."""
+    small.run("check", ORDINARY)
+    worker = small.worker_pid
+    with pytest.raises(OverBudget) as stopped:
+        small.run("catch_a_memory_error_and_answer")
+    assert stopped.value.what == "memory" and gone(worker)
+    assert small.run("check", ORDINARY)["ok"] is True
+
+
+def test_time_spent_waiting_for_the_worker_counts_against_the_budget(tasks):
+    """Codex on #786: three requests arriving together each got a fresh budget when their turn
+    came, so the third waited for the first two. The budget starts when the work is asked for:
+    whoever is still waiting when it runs out is told the engine was busy, at once."""
+    import threading
+
+    budget = Budget(seconds=1, memory=64 * MB)
+    budget.run("check", ORDINARY)
+    outcomes, lock = [], threading.Lock()
+
+    def ask() -> None:
+        start = time.monotonic()
+        try:
+            result = budget.run("spin")
+        except OverBudget as stopped:
+            result = stopped.what
+        with lock:
+            outcomes.append((result, time.monotonic() - start))
+
+    threads = [threading.Thread(target=ask) for _ in range(3)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    budget.close()
+    assert sorted(what for what, _ in outcomes) == ["busy", "busy", "time"]
+    assert all(1 <= took < 1.5 for _, took in outcomes), outcomes
+
+
+def test_work_that_waited_gets_only_the_time_that_is_left(tasks):
+    import threading
+
+    budget = Budget(seconds=1, memory=64 * MB)
+    budget.run("check", ORDINARY)
+    first = threading.Thread(target=budget.run, args=("nap", 0.6))
+    first.start()
+    time.sleep(0.1)
+    start = time.monotonic()
+    with pytest.raises(OverBudget) as stopped:            # 0.5 s of waiting, then 0.5 s of work
+        budget.run("nap", 0.8)
+    first.join()
+    budget.close()
+    assert stopped.value.what == "time" and time.monotonic() - start < 1.3
 
 
 def test_a_bug_in_the_work_is_reported_not_hidden_and_the_worker_lives_on(small, tasks):

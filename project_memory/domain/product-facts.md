@@ -986,7 +986,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the API treats as not marked (never right, never wrong). Content checks
   (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
   `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
-  is an allowance above the loaded engine. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
   override the numbers. One worker per service instance (one CPU, 512 MB).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with

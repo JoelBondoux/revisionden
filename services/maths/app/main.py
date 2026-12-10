@@ -31,11 +31,15 @@ def budget() -> Budget:
 
 def _within_budget(task: str, *arguments):
     """The task's reply, as an HTTP reply. Stopped for going over its budget: 413 with
-    ``too_large``, which is neither right nor wrong (the API treats any reply that is not 200 or
-    an unreadable line as "not marked"). Refused by the engine: 400, as before."""
+    ``too_large``. Never started because the worker was busy for the whole of its time: 503 with
+    ``busy``. Both are neither right nor wrong (the API treats any reply that is not 200 or an
+    unreadable line as "not marked"). Refused by the engine: 400, as before."""
     try:
         reply = budget().run(task, *arguments)
     except OverBudget as err:
+        if err.what == "busy":
+            # Its time ran out while it waited for the worker: nothing is known about the answer.
+            return JSONResponse(status_code=503, content={"detail": str(err), "busy": True})
         return JSONResponse(status_code=413, content={"detail": str(err), "too_large": True})
     if "refused" in reply:
         content = {"detail": reply["refused"]}

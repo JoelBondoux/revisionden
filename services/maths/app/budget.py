@@ -23,6 +23,7 @@ import importlib
 import multiprocessing
 import os
 import resource
+import sys
 import threading
 import time
 from multiprocessing.connection import Connection
@@ -46,7 +47,7 @@ class OverBudget(Exception):
 
     def __init__(self, what: str, limit: str):
         super().__init__(f"too large to check: stopped after going over {limit}")
-        self.what = what     # "time" or "memory"
+        self.what = what     # "time", "memory", or "busy" (the time ran out while waiting)
 
 
 class WorkerCrashed(RuntimeError):
@@ -79,6 +80,7 @@ def _serve(connection: Connection, memory: int) -> None:  # pragma: no cover (ru
         resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
     except (OSError, ValueError):
         pass                                              # no /proc: the watcher is the limit
+    out_of_memory = _watch_for_memory_errors()
     connection.send(("ready", begun))
     while True:
         try:
@@ -91,9 +93,39 @@ def _serve(connection: Connection, memory: int) -> None:  # pragma: no cover (ru
             reply = ("memory", None)
         except Exception as err:                          # noqa: BLE001 (reported to the caller)
             reply = ("crash", f"{type(err).__name__}: {err}")
+        if out_of_memory:                                 # raised anywhere, caught or not
+            reply = ("memory", None)
         connection.send(reply)
         if reply[0] == "memory":
             os._exit(1)
+
+
+def _watch_for_memory_errors() -> list:  # pragma: no cover (runs in the worker)
+    """A list that becomes non-empty the moment a MemoryError is raised anywhere in this process,
+    whether or not the code that met it catches it. SymPy, or the engine, may catch one and carry
+    on to an answer; that answer was worked out after running out of memory and is never used.
+
+    Python tells a listener about every exception as it is raised (sys.monitoring, Python 3.12
+    and later; the service and CI run 3.13). Before 3.12 there is no such listener, and only an
+    error that escapes the work is seen."""
+    seen: list = []
+    monitoring = getattr(sys, "monitoring", None)
+    if monitoring is None:
+        return seen
+
+    def raised(_code, _offset, error):
+        if isinstance(error, MemoryError):
+            seen.append(True)
+
+    for tool in range(3, 5):                              # the ids Python leaves free for anyone
+        try:
+            monitoring.use_tool_id(tool, "maths-engine-budget")
+        except ValueError:
+            continue
+        monitoring.register_callback(tool, monitoring.events.RAISE, raised)
+        monitoring.set_events(tool, monitoring.events.RAISE)
+        break
+    return seen
 
 
 class Budget:
@@ -153,13 +185,18 @@ class Budget:
         if name not in TASKS:
             raise KeyError(f"{name!r} is not work the engine does")
         megabytes = f"its memory allowance of {self.memory // 2**20} MB"
-        with self._lock:
+        # The budget starts now, not when the worker is free: waiting for it counts. Whoever is
+        # still waiting when the time is up is told so at once, and never starts.
+        deadline = self._clock() + self.seconds
+        if not self._lock.acquire(timeout=self.seconds):
+            raise OverBudget("busy", f"its time budget of {self.seconds:g} seconds while "
+                                     "waiting: the engine was busy")
+        try:
             if self._process is None or not self._process.is_alive():
                 self._stop()
                 self.stopped -= 1 if self.stopped else 0  # a worker that died idle is not a stop
                 self._start()
             self._connection.send((name, arguments))
-            deadline = self._clock() + self.seconds
             while not self._connection.poll(LOOK_EVERY):
                 if self._clock() >= deadline:
                     self._stop()
@@ -178,6 +215,8 @@ class Budget:
             if kind == "crash":
                 raise WorkerCrashed(value)
             return value
+        finally:
+            self._lock.release()
 
 
 def budget_from_environment(seconds: float, megabytes: int, start: str) -> Budget:

@@ -56,3 +56,25 @@ def test_refusals_and_unreadable_lines_are_answered_as_before(one_second):
     assert refused.status_code == 400 and "detail" in refused.json()
     unreadable = client.post("/check-working", json={"lines": ["2x = 4", "x = 2 @"]})
     assert unreadable.status_code == 400 and unreadable.json()["unreadable_line"] == 1
+
+
+def test_requests_that_arrive_together_share_the_time_and_none_waits_past_the_budget(one_second):
+    """Three learners send a request SymPy does not finish at the same moment. One is worked on
+    and stopped (413); the two behind it are told the engine was busy (503) as soon as their own
+    second is up. None is marked, and none waits two or three seconds."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    client.post("/equivalent", json={"a": "x", "b": "x"})          # the worker is up
+
+    def ask(_):
+        start = time.monotonic()
+        res = client.post("/solutions", json={"expression": QUARTIC, "answers": ["1"]})
+        return res.status_code, res.json(), time.monotonic() - start
+
+    with ThreadPoolExecutor(3) as pool:
+        replies = list(pool.map(ask, range(3)))
+    assert sorted(status for status, _, _ in replies) == [413, 503, 503]
+    assert all(took < 2 for _, _, took in replies), replies
+    busy = next(body for status, body, _ in replies if status == 503)
+    assert busy["busy"] is True and "busy" in busy["detail"] and "too_large" not in busy
+    assert client.post("/equivalent", json={"a": "x + x", "b": "2x"}).json() == {"equivalent": True}
