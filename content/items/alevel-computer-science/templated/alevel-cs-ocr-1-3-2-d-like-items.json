@@ -1,0 +1,527 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-01",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Paint, stationery, 280, 20), (2, Pen, office, 330, 55), (3, Stapler, office, 90, 45), (4, Ink, office, 100, 50) and (5, Eraser, craft, 300, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Paint, Pen", "Paint,Pen"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Paint and Pen begin with P, so the query returns Paint, Pen.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-02",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 180, 40), (2, Ink, office, 200, 30), (3, Paint, office, 150, 50), (4, Glue, stationery, 120, 35) and (5, Eraser, craft, 210, 50). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Pencil, Paint", "Pencil,Paint"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Pencil and Paint begin with P, so the query returns Pencil, Paint.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-03",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 240, 30), (2, Paint, office, 110, 30), (3, Marker, craft, 400, 0), (4, Pencil, craft, 130, 45) and (5, Card, office, 70, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Paint, Pencil", "Paint,Pencil"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Paint and Pencil begin with P, so the query returns Paint, Pencil.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-04",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 450, 20), (2, Tape, office, 90, 10), (3, Ink, stationery, 320, 35), (4, Card, office, 400, 60) and (5, Pen, office, 160, 0). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Pencil, Pen", "Pencil,Pen"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Pencil and Pen begin with P, so the query returns Pencil, Pen.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-05",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pen, craft, 340, 15), (2, Eraser, craft, 250, 25), (3, Pencil, office, 140, 0), (4, Tape, office, 340, 0) and (5, Ruler, office, 100, 15). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Pen, Pencil", "Pen,Pencil"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Pen and Pencil begin with P, so the query returns Pen, Pencil.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-06",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, craft, 130, 5), (2, Ruler, office, 420, 5), (3, Pen, office, 470, 40), (4, Pencil, stationery, 230, 55) and (5, Paint, stationery, 150, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Pen, Pencil, Paint", "Pen,Pencil,Paint"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Pen, Pencil and Paint begin with P, so the query returns Pen, Pencil, Paint.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-2-d-t-like-items-07",
+    "topic": "alevel-cs-ocr-1-3-2-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-3-2-d-lp-like-items",
+    "expected_seconds": 90,
+    "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 480, 20), (2, Tape, craft, 360, 45), (3, Pencil, stationery, 140, 25), (4, Stapler, stationery, 130, 15) and (5, Pen, stationery, 340, 20). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
+    "code": "SELECT Item\nFROM Product\nWHERE Item LIKE 'P%';",
+    "code_language": "sql",
+    "answer": { "accepted": ["Pencil, Pen", "Pencil,Pen"] },
+    "marks": 1,
+    "hint": "Read the pattern one character at a time and check each item's name against it.",
+    "explanation": "Pencil and Pen begin with P, so the query returns Pencil, Pen.",
+    "facts": [
+      {
+        "statement": "In SQL, SELECT ... FROM ... WHERE returns the named columns of the rows for which the WHERE condition is true.",
+        "ask": "In SQL, which rows does SELECT ... FROM ... WHERE return?"
+      },
+      {
+        "statement": "In SQL, LIKE compares text with a pattern in which % stands for any run of characters, including none.",
+        "ask": "In an SQL LIKE pattern, what does % stand for?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.2(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+        "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-like-items", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-2-d-like-items v1",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-2-d-like-items (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T15:04:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/sql, Python's sqlite3 in memory on the question's table) ran the query and wrote the answer, and the template's recheck read the table and the query back from the question and filtered the rows by a second method, its own Python; the two agreed. The recheck established that the query returns those items in that order, as the explanation says."
+        }
+      ]
+    }
+  }
+]

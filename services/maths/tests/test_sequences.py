@@ -504,6 +504,35 @@ def test_work_that_grows_without_limit_is_refused_before_it_runs_away():
     assert _run("sequence", first="2", next="1/(1 - x)", find="period", answer="3")["ok"]
 
 
+TOWER_X, TOWER_N, TOWER_R = ("((((%s + 1)^50)^50)^50)^50" % letter for letter in "xnr")
+TOWER = "((((3^50)^50)^50)^50)^50"
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("binomial", {"expression": TOWER_X, "answer": "1"}),
+    ("binomial", {"expression": "(2 + 3x)^3", "answer": TOWER_X}),
+    ("binomial", {"expression": "(1 + 2x)^8", "terms": 3, "answer": "1 + 16x + (((x^50)^50)^50)^50"}),
+    ("choose", {"n": 7, "r": 3, "answer": TOWER}),
+    ("sequence", {"nth_term": TOWER_N, "find": "term", "n": 10, "answer": "32"}),
+    ("sequence", {"nth_term": "3n + 2", "find": "term", "n": 10, "answer": TOWER}),
+    ("sequence", {"first": "2", "next": TOWER_X, "find": "term", "n": 3, "answer": "2"}),
+    ("series_sum", {"term": TOWER_R, "lower": 1, "upper": 10, "answer": "120"}),
+    ("series_sum", {"term": "2r + 1", "lower": 1, "upper": 10, "answer": TOWER}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "nth_term", "answer": TOWER_N}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "sum_formula", "answer": TOWER_N}),
+    ("arithmetic", {"first": TOWER, "difference": "3", "find": "term", "n": 4, "answer": "14"}),
+    ("geometric", {"first": "3", "ratio": "2", "find": "nth_term", "answer": TOWER_N}),
+    ("geometric", {"first": TOWER, "ratio": "2", "find": "term", "n": 6, "answer": "96"}),
+    ("geometric", {"first": "3", "ratio": TOWER, "find": "term", "n": 6, "answer": "96"}),
+])
+def test_an_oversized_input_to_any_sequences_check_is_refused_by_the_reader(kind, check):
+    """What bounds the work of reading: the shared reader (#724). A tower of powers keeps every
+    written exponent within the limit; before the reader counted them together, 20 of the 23
+    shapes tried across the sequences and trigonometry checks ran out of memory or did not
+    finish. Each is now refused before anything is built."""
+    assert "Exponents larger than 50" in error(kind, **check)
+
+
 def test_increasing_is_proved_for_every_n_or_refused_never_read_off_a_few_terms():
     import time
     start = time.monotonic()

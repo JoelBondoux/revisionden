@@ -14,6 +14,7 @@ jobs:
   typescript:
     name: Lint, typecheck, unit tests (TypeScript)
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # usually 13-17 minutes; #766 hung for an hour (G19)
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,6 +36,7 @@ jobs:
   python:
     name: Maths engine tests (Python)
     runs-on: ubuntu-latest
+    timeout-minutes: 20 # usually 5-7 minutes with about 5,600 tests; a slow runner reached 10 (G19 rule: about twice the usual run)
     defaults:
       run:
         working-directory: services/maths
@@ -51,6 +53,7 @@ jobs:
   content:
     name: Content validation (schemas, links, maths answers)
     runs-on: ubuntu-latest
+    timeout-minutes: 10 # usually about a minute
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -82,6 +85,7 @@ jobs:
   maths-container:
     name: Maths engine container smoke test
     runs-on: ubuntu-latest
+    timeout-minutes: 15 # usually a few minutes
     steps:
       - uses: actions/checkout@v4
       - run: services/maths/smoke-test.sh

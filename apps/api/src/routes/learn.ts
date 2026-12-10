@@ -24,6 +24,8 @@ import {
   isShaky,
   pickStartingTest,
   selectNextItems,
+  lookAlikeGroup,
+  spreadLookAlikes,
   topicMastery,
   xpForAnswer,
   type Candidate,
@@ -185,8 +187,9 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             topicId: item.topicId,
             kind: 'flashcard',
             due: (dueAt.get(item.id) ?? now) <= now,
+            group: lookAlikeGroup(item),
           }
-        : { itemId: item.id, topicId: item.topicId, kind: 'question' },
+        : { itemId: item.id, topicId: item.topicId, kind: 'question', group: lookAlikeGroup(item) },
     );
     const topicIds = [...new Set(rows.map((r) => r.item.topicId))];
     const picked = selectNextItems({
@@ -219,7 +222,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     if (query.topicId) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
-      const loaded = await loadItems(studentId, inArray(items.topicId, topicIds));
+      // F42: look-alikes (one template or learning point) spread out, never back to back.
+      const loaded = spreadLookAlikes(
+        await loadItems(studentId, inArray(items.topicId, topicIds)),
+        (r) => lookAlikeGroup(r.item),
+      );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
         loaded.some(isPilotStep) &&
@@ -301,6 +308,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         topicId: item.topicId,
         difficulty: item.difficulty ?? 3,
         type: item.type as ItemType,
+        group: lookAlikeGroup(item),
       })),
       { rng: createRng(now.getTime()) },
     );

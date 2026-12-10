@@ -47,8 +47,9 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
-    if template.topic == "alevel-cs-ocr-1-2-4-c":
-        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+    if template.topic in ("alevel-cs-ocr-1-2-4-c", "alevel-cs-ocr-1-3-1-b"):
+        # No DfE line covers Little Man Computer (#499) or compression (strand 6a): location
+        # only, approved individually.
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
@@ -204,6 +205,12 @@ RULE_TEMPLATES = {
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
     "local-and-global", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
+    # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
+    "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    # Strand 5b (SQL): each item declares how SQL behaves.
+    "and-count", "or-items", "like-items", "join-items", "delete-count",
+    # Strand 6a (compression): each item declares how its coding method works.
+    "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
 }
 SOMETIMES = set()
 
@@ -386,3 +393,60 @@ def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
     for seed in range(1, 6):
         item = _bump_first(pattern)(make_item(template, seed, NOW))
         assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+# Lead request 2026-12-10 (owner bug: near-identical questions back to back). Templates whose
+# questions read alike, though they sit on different learning points, name one look-alike family,
+# and their items carry it, so the app can spread them (F44).
+LOOK_ALIKE = {
+    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"},
+    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
+                      "round-robin-finish"},
+    "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
+                          "normalise-floating-point", "floating-point-addition"},
+    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
+    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
+    "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
+    "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
+    "cs-dict-coding": {"dict-encode", "dict-decode"},
+}
+
+
+def _family_of(slug):
+    return next((f for f, slugs in LOOK_ALIKE.items() if slug in slugs), None)
+
+
+@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+def test_each_template_names_its_look_alike_family_and_its_items_carry_it(template):
+    slug = template.id[len(template.topic) + 1:]
+    family = _family_of(slug)
+    assert template.look_alike == family
+    item = make_item(template, 1, NOW)
+    if family:
+        assert item["look_alike"] == family
+    else:
+        assert "look_alike" not in item
+
+
+def _opening(template):
+    """The first six words with values masked, as F's stemOpening does (packages/core
+    look-alikes, F44): binary of 4+ digits, uppercase hex of 2+ characters, then numbers;
+    lower-cased."""
+    prompt = make_item(template, 1, NOW)["prompt"]
+    masked = re.sub(r"\b[01]{4,}\b", "#", prompt)
+    masked = re.sub(r"\b[0-9A-F]{2,}\b", "#", masked)
+    masked = re.sub(r"\d+", "#", masked).lower()
+    return " ".join(masked.split()[:6])
+
+
+def test_questions_that_open_alike_on_different_learning_points_share_a_family():
+    by_opening = {}
+    for template in TEMPLATES:
+        by_opening.setdefault(_opening(template), []).append(template)
+    for opening, group in by_opening.items():
+        if len({t.learning_point for t in group}) > 1:
+            families = {t.look_alike for t in group}
+            assert len(families) == 1 and None not in families, (opening, [t.id for t in group])

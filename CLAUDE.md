@@ -18,8 +18,9 @@ You are building RevisionDen, a family revision tutor (GCSE and A-Level). Read `
    any personal data, even in tests. Never commit secrets; use `.dev.vars` (git-ignored).
 6. **Versions.** Do not edit `VERSION` by hand; the release workflow bumps it on `main`.
 7. **Verified content only.** Any educational content (questions, answers, diagrams, facts, mark
-   schemes) follows `docs/VERIFICATION.md`: at least one official citation, all checks passed. Never
-   invent a fact, a citation or a quote.
+   schemes) follows `docs/VERIFICATION.md`: at least one official citation, all checks passed. For
+   a fact-table row the citation may show that the fact is on the course rather than state it,
+   under the curriculum route in that document. Never invent a fact, a citation or a quote.
 8. **Green before PR.** `pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm test:scripts`
    and, for `services/maths`, `python -m pytest -q`.
 

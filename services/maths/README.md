@@ -24,6 +24,23 @@ first line that does not follow from the line before (`null` when every step is 
 
 Exactly one of the three is given.
 
+## The budget: every check is stopped if it runs too long
+
+No rule on what is typed can say how long SymPy will take: a short number with nested roots can
+run for minutes. So all work runs in a separate worker process with a hard budget
+(`app/budget.py`), and going over stops the work itself (the worker is killed and replaced), not
+just the wait for it.
+
+| Where                                     | Time | Memory (above the loaded engine) | Over budget                                              |
+| ----------------------------------------- | ---- | -------------------------------- | -------------------------------------------------------- |
+| The service (each request)                | 5 s  | 256 MB                           | `413` with `{"too_large": true, "detail": "too large…"}` |
+| `python -m app.content_check` (per check) | 20 s | 256 MB                           | `{"ok": false, "outcome": "over_budget", "error": "…"}`  |
+
+The budget starts when the work is asked for, so time spent waiting for the worker counts: a request still waiting when its 5 s are up is answered `503` with `{"busy": true}` and never starts. The service starts its worker as it starts, so loading the engine is not charged to the first request; replacing a killed worker (10 to 50 ms) is charged to the next one. Over budget or busy is neither right nor wrong. Live, the API treats it as not marked; in content
+verification the item fails and the checks after it still run. `MATHS_BUDGET_SECONDS` and
+`MATHS_BUDGET_MEMORY_MB` change the numbers without a code change. An ordinary check pays under
+a millisecond for this.
+
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
 are content-checked with both, so live marking must send both for them
@@ -163,6 +180,77 @@ worked maths with `method: "expression"`).
 - Lines of working and a typed final answer are checked with `mode: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
+- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`; one row as a matrix: `row(M, n)`. Matrices the engine works out itself:
+  `identity(n)`, `zero(n)` or `zero(rows, columns)`, and the standard transformations, with angles
+  in degrees, anticlockwise: `rotation(angle)` about the origin; `reflection(angle)` in the line
+  through the origin at that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis,
+  135 is y = -x); `enlargement(k)` or `enlargement(k, 3)`; `stretch(kx, ky)`; `shearx(k)`,
+  `sheary(k)`; in three dimensions `rotationx(angle)`, `rotationy(angle)`, `rotationz(angle)`
+  (right-handed: a quarter turn about z takes the x-axis to the y-axis) and `mirrorx()`,
+  `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
+- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters). Any other single
+  letter is an unknown, so `[[a, b], [c, d]]` stands for any 2 by 2 matrix.
+
+### Multiple choice worked out by the engine (`matrix_choice`)
+
+`app/matrix_choice.py`. A multiple-choice item is engine-checked only when the engine derives its
+answer. The item gives each option a list of claims (`verify.options`, with `verify.mode:
+"matrix"`), and the check passes only when **every claim of the keyed option is proved and every
+other option has a claim that is proved false**. A wrong key fails, a second right option fails,
+and an option the engine cannot decide fails.
+
+| Claim              | Proved when                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `X = Y`            | Same size and every entry equal, by the one equality rule; with letters, for every value   |
+| `X != Y`           | A different size, or an entry that is clearly different (with letters: for some values)    |
+| `defined(X)`       | X has a value (sizes fit, no inverse of a singular matrix)                                 |
+| `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
+| `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
+| `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
+| `... or ...`       | Any part is proved (proved false only when every part is false for every value of letters) |
+
+`defined(X)` is undecided when X exists for some values of a letter and not for others: an inverse or a
+divisor with letters, also a divisor written inside a matrix entry (`[[1/k]]`, even `[[k/k]]`), a power of a
+letter that is not a whole number, or `log`/`tan` of a letter. A side of `=` that is not defined makes the claim false; a side of `!=` that is not defined leaves
+the claim undecided, so it can be neither the key nor a wrong option. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
+defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
+decided either way: it exists for some values of the letters and not for others. An equation with
+such an inverse is a statement wherever the inverse exists, and `where` may not name one. The zero
+vector counts as parallel to every vector.
+
+## Roots of polynomial equations (opt-in)
+
+`app/polynomial_roots.py`. An item opts in with `verify.mode: "roots"`; the check kinds are
+`roots_value` (numeric items) and `roots_expression` (worked maths with `method: "expression"`).
+Roots mode is the ordinary reader with a few names added, and values are compared by the one exact
+rule. **The engine never solves the equation**: it uses the relations between the roots and the
+coefficients, which is what the topic is.
+
+- `roots(p, x, expression)`: the value of `expression` for the roots of the quadratic, cubic or
+  quartic `p` in `x` (which may be written as an equation). The roots are named `alpha`, `beta`,
+  `gamma`, `delta`, as many as the degree. The expression must be a function of the whole set of
+  roots: one that changes when the roots are renamed (`alpha - beta`) is refused, as is one that
+  leaves a root's name out of a symmetric pattern. Other letters in the coefficients stay letters,
+  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`. With letters the answer is for
+  the general case: the letters stand for values where the equation keeps its degree and the
+  answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
+  is refused. An expression of degree more than 16 in the roots is refused before any work is
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere. So is a polynomial, an expression or a change of roots that could
+  multiply out to more than 2000 terms (`(x + a + b + c)^50`). A quotient is taken in lowest terms, so
+  `(alpha^3 - beta^3)/(alpha - beta)` is a function of the roots; its bottom as written must still not be 0.
+- `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
+  `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
+  for `m` (not 0) and `c`.
+- `verify.expression` is read in roots mode. **The answer is read by the ordinary parser**, so it
+  cannot repeat what it was asked for.
+- The question decides what kind of answer is right. `verify.expression` written as an expression
+  asks for the same expression. Written as an equation (`transformed(...) = 0`) it asks for an
+  equation: that one multiplied through by any number other than 0 and arranged in any way. An
+  expression is never right for an equation, or the other way round, and `0 = 0` is never right.
+- Lines of working (`check_working`, `POST /check-working` with `mode: "roots"`): an expression
+  follows from an expression with the same value, an equation from the same equation multiplied
+  through; an expression never follows from an equation. No `form`, no `solutions`.
 
 ## Content checks
 

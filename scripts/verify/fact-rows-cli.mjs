@@ -1,11 +1,15 @@
 #!/usr/bin/env node
-// pnpm content:fact-rows --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
+// pnpm content:fact-rows --rows <fact table file, e.g. content/fact-tables/gcse-biology.json>
+//   options: --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
 // The two-model check for curriculum-cited fact rows (docs/design/biology-curriculum-cited-rows.md).
 // Without --paid it is a dry run: it counts the rows, estimates the cost and calls no model.
-// With --paid it calls OpenAI and Google, writes both checks onto each row, and records the spend
-// in the ledger after every row. It stops before the budget (US$5, the owner's cap for biology;
-// --budget can only lower it). It calls real models and costs money: it never runs in CI.
-import { readFile, writeFile } from 'node:fs/promises';
+// With --paid it calls OpenAI and Google and writes both checks onto each row. Every call has an
+// output limit; its worst-case cost is written to the ledger before it is sent and replaced by
+// the real cost when the answer arrives, so a failed run never loses a charge. A row is started
+// only if the worst case of both its calls fits in what is left of the budget (US$5, the owner's
+// cap for biology; --budget can only lower it), so the cap is a hard stop.
+// It calls real models and costs money: it never runs in CI.
+import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import prettier from 'prettier';
@@ -13,8 +17,10 @@ import {
   budgetedRun,
   CHECK_PREFIX,
   estimateRowCost,
+  MAX_OUTPUT_TOKENS,
   meteredProviderFromEnv,
   rowsToCheck,
+  worstCaseCallCost,
 } from './fact-rows.mjs';
 import { stamp } from './record.mjs';
 
@@ -35,13 +41,31 @@ async function readJson(path, fallback) {
   return JSON.parse(text);
 }
 
-async function saveJson(path, data) {
-  await writeFile(path, await prettier.format(JSON.stringify(data), { parser: 'json' }));
+// Write to a temporary file beside the target, then rename it into place. A crash part-way
+// through leaves the old file whole, never a half-written ledger.
+export async function saveJson(path, data, fs = {}) {
+  const write = fs.writeFile ?? writeFile;
+  const text = await prettier.format(JSON.stringify(data), { parser: 'json' });
+  const temp = `${path}.${process.pid}.tmp`;
+  try {
+    await write(temp, text);
+    await rename(temp, path);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
 }
 
+// New checks replace earlier ones of the same name (kept elsewhere, under "superseded", by hand).
 const withChecks = (row, checks) => ({
   ...row,
-  checks: [...(row.checks ?? []).filter((c) => !checks.some((n) => n.name === c.name)), ...checks],
+  verification: {
+    ...row.verification,
+    checks: [
+      ...(row.verification.checks ?? []).filter((c) => !checks.some((n) => n.name === c.name)),
+      ...checks,
+    ],
+  },
 });
 
 export async function run(argv, deps = {}) {
@@ -83,14 +107,22 @@ export async function run(argv, deps = {}) {
     err('--limit must be a whole number, 1 or more.');
     return 2;
   }
-  const ledgerPath = values.ledger ?? values.rows.replace(/\.json$/, '.spend.json');
+  // The ledger is never guessed from the rows file: a fresh, empty one would hide what has
+  // already been spent, and a JSON file left next to a fact table would be read as one.
+  const ledgerPath = values.ledger;
+  if (values.paid && !ledgerPath) {
+    err('A paid run needs --ledger <file>: the spend record that counts towards the budget.');
+    return 2;
+  }
   let file;
   let prices;
   let ledger;
   try {
     file = await readJson(values.rows);
     prices = values.prices ? await readJson(values.prices, null) : null;
-    ledger = await readJson(ledgerPath, { spent_usd: 0, runs: [] });
+    ledger = ledgerPath
+      ? await readJson(ledgerPath, { spent_usd: 0, runs: [] })
+      : { spent_usd: 0, runs: [] };
   } catch (e) {
     err(e.message);
     return 2;
@@ -99,7 +131,8 @@ export async function run(argv, deps = {}) {
     err(`${values.rows} has no "rows" list.`);
     return 2;
   }
-  if (!isMoney(ledger.spent_usd) || !Array.isArray(ledger.runs)) {
+  ledger.charges ??= [];
+  if (!isMoney(ledger.spent_usd) || !Array.isArray(ledger.runs) || !Array.isArray(ledger.charges)) {
     err(`${ledgerPath} does not hold a usable spend record; fix it before spending more.`);
     return 2;
   }
@@ -110,7 +143,11 @@ export async function run(argv, deps = {}) {
   if (!values.paid) {
     out('Dry run: no model is called and nothing is written.');
     out(`${todo.length} rows to check (of ${file.rows.length} in the file).`);
-    out(`Spent so far: ${usd(ledger.spent_usd)} of ${usd(budget)}.`);
+    out(
+      ledgerPath
+        ? `Spent so far: ${usd(ledger.spent_usd)} of ${usd(budget)}.`
+        : 'Spent so far: not known (give --ledger <file>).',
+    );
     if (!prices) {
       out("Estimated cost: not known (give --prices <file> with each model's price).");
       return 0;
@@ -118,7 +155,16 @@ export async function run(argv, deps = {}) {
     try {
       const tools = Object.keys(prices);
       const estimate = todo.reduce((sum, r) => sum + estimateRowCost(r, tools, prices), 0);
-      out(`Estimated cost: ${usd(estimate, 4)} for ${tools.join(' and ')} (an upper guess).`);
+      out(`Estimated cost: ${usd(estimate, 4)} for ${tools.join(' and ')} (a guess).`);
+      const most = Math.max(
+        0,
+        ...todo.map((r) =>
+          tools.reduce((sum, t) => sum + worstCaseCallCost(r, t, MAX_OUTPUT_TOKENS, prices), 0),
+        ),
+      );
+      out(
+        `Most one row can cost: ${usd(most, 4)} (held back before each row; answers are limited to ${MAX_OUTPUT_TOKENS} tokens).`,
+      );
     } catch (e) {
       err(e.message);
       return 2;
@@ -145,6 +191,15 @@ export async function run(argv, deps = {}) {
   };
   const before = ledger.spent_usd;
   let rows = file.rows;
+  let charges = [];
+  let total = before;
+  const saveLedger = () =>
+    saveJson(ledgerPath, {
+      ...ledger,
+      spent_usd: total,
+      runs: [...ledger.runs, { ...entry, cost_usd: total - before }],
+      charges: [...ledger.charges, ...charges],
+    });
   let run;
   try {
     run = await budgetedRun(todo, providers, {
@@ -152,16 +207,16 @@ export async function run(argv, deps = {}) {
       prices,
       budget,
       spentBefore: before,
-      onRow: async (result, spentTotal) => {
+      onCharge: async (all, spentTotal) => {
+        charges = all;
+        total = spentTotal;
+        await saveLedger();
+      },
+      onRow: async (result) => {
         rows = rows.map((r) => (r.id === result.id ? withChecks(r, result.checks) : r));
         entry.rows += 1;
-        entry.cost_usd = spentTotal - before;
         await saveJson(values.rows, { ...file, rows });
-        await saveJson(ledgerPath, {
-          ...ledger,
-          spent_usd: spentTotal,
-          runs: [...ledger.runs, entry],
-        });
+        await saveLedger();
         const notes = result.checks.map((c) => `${c.name.slice(CHECK_PREFIX.length)}: ${c.notes}`);
         out(
           `${result.result === 'pass' ? 'pass' : 'BACK TO OWNER'}  ${result.id}  ${notes.join(' | ')}`,
@@ -170,8 +225,13 @@ export async function run(argv, deps = {}) {
     });
   } catch (e) {
     err(`Stopped on an error: ${e.message}`);
+    const open = charges.filter((c) => c.state !== 'settled').length;
     err(
-      `Recorded spend so far: ${usd(before + entry.cost_usd, 4)}. Check the providers' own usage pages before running again.`,
+      `Recorded spend so far: ${usd(total, 4)}.` +
+        (open
+          ? ` ${open} charge${open === 1 ? ' is' : 's are'} unresolved and counted at the most it could have cost.`
+          : '') +
+        " Check the providers' own usage pages before running again.",
     );
     return 1;
   }

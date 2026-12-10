@@ -44,17 +44,17 @@ is Euler's number.
   turn of a circle or ellipse). Anything else is an error: the check says it cannot decide.
 """
 
-import re
 
 from sympy import (
     Expr, FiniteSet, Integer, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
-    expand_trig, factor_list, fraction, oo, resultant, simplify, sin, solve, sqrt, tan, together,
+    expand_trig, factor_list, fraction, oo, pi, resultant, simplify, sin, solve, sqrt, tan,
+    together,
 )
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
-from app.equation import equation
+from app.equation import MAX_DEGREE, refuse_too_large, same_curve
 from app.equivalence import is_zero, restricted_parts
 
 X, Y = letter("x"), letter("y")      # the reader's own real variables
@@ -70,15 +70,35 @@ def _number(value, name: str) -> Expr:
     """A real number from JSON (a number, or text such as "1/2" or "sqrt(7)")."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"{name} must be a number")
-    number = read(str(value))
+    # Real in every part, as written (_read's rule): sqrt(-4)*sqrt(-4) is not accepted as -4.
+    try:
+        number = _read(str(value))
+    except ValueError as err:
+        if "real numbers" not in str(err):
+            raise
+        raise ValueError(f"{name} must be a real number") from err
     if number.free_symbols:
         raise ValueError(f"{name} must be a real number")
-    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
     try:
-        real_here(read(str(value), evaluate=False), what=name)
         return real_here(number, what=name)
     except ValueError as err:
         raise ValueError(f"{name} must be a real number") from err
+
+
+def _read(text: str) -> Expr:
+    """Read an expression to work with, real in every written part. What bounds the work: its size as written is checked
+    first (app/equation.py's one rule), since everything here multiplies out, cancels or solves
+    what it reads, and a power of a power is short to write and never finishes expanding."""
+    written = read(text, evaluate=False)
+    refuse_too_large((written,))
+    # Coordinate geometry is in real x and y. Every constant part is real as written, here as in
+    # a number field: (x - sqrt(-1))^2 + y^2 = 1 completes the square to an imaginary centre and
+    # radius 1, and sqrt(-1) - sqrt(-1) is zero only because two parts that are not real cancel.
+    try:
+        real_here(written)
+    except ValueError as err:
+        raise ValueError(f"{text.strip()} is not defined in the real numbers as written") from err
+    return read(text)
 
 
 def _point(value, name: str) -> tuple[Expr, Expr]:
@@ -99,11 +119,15 @@ def _polynomial(text: str, name: str) -> Poly:
     left, right = _sides(text, name)
     # Read as written first: x^2/x reads as x, which is defined at 0, but the written curve is
     # not there. A denominator, root or function of a letter makes it not a polynomial equation.
-    for side in (left, right):
-        if any(part.free_symbols for part in restricted_parts(read(side, evaluate=False))):
+    written = read(left, evaluate=False), read(right, evaluate=False)
+    # What bounds the work: the size is read from what is written, before anything is multiplied
+    # out. ((x + y)^50)^50 is one short term of degree 2500 that never finishes expanding.
+    refuse_too_large(written)
+    for side, tree in zip((left, right), written):
+        if any(part.free_symbols for part in restricted_parts(tree)):
             raise ValueError(f"{name} is not a polynomial equation in x and y as written: "
                              f"{side.strip()} is not defined everywhere")
-    difference = expand(read(left) - read(right))
+    difference = expand(_read(left) - _read(right))
     if not difference.free_symbols <= {X, Y}:
         raise ValueError(f"{name} must be an equation in x and y only")
     try:
@@ -114,12 +138,12 @@ def _polynomial(text: str, name: str) -> Poly:
 
 def _same_as(curve: Expr, answer) -> bool:
     """The answer is the equation curve = 0 in some form (app/equation.py decides)."""
-    typed = re.sub(r"\bE\b", "e", str(curve).replace("**", "^"))
     if not isinstance(answer, str) or answer.count("=") != 1:
         return False
-    # The equation check itself, so an answer that is not a number, or is too large to compare,
-    # is an error here and never just "wrong".
-    return equation({"expected": f"{typed} = 0", "given": answer, "euler": True}) is None
+    # The equation check's own rule, so an answer that is not a number, or is too large to
+    # compare, is an error here and never just "wrong". The curve goes as it is: nothing the
+    # engine built is printed and read back.
+    return same_curve(curve, answer, euler=True)
 
 
 def _only(check: dict, names: tuple[str, ...], what: str) -> str:
@@ -200,16 +224,16 @@ def _line_number(check: dict, line: Line) -> Expr:
 def _in_layout(text: str, layout: str) -> bool:
     left, right = _sides(text, "answer")
     if layout == "explicit":
-        return left.strip() == "y" and Y not in read(right).free_symbols
+        return left.strip() == "y" and Y not in _read(right).free_symbols
     # integer: everything on the left, equal to zero, with whole-number coefficients.
-    if read(right) != 0:
+    if _read(right) != 0:
         return False
-    return all(c.is_integer for c in Poly(expand(read(left)), X, Y).coeffs())
+    return all(c.is_integer for c in Poly(expand(_read(left)), X, Y).coeffs())
 
 
 def _line_answer(check: dict, line: Line) -> str | None:
     if "find" in check:
-        if _zero(_line_number(check, line) - read(check["answer"])):
+        if _zero(_line_number(check, line) - _read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the line"
     layout = check.get("layout")
@@ -273,12 +297,17 @@ def _circle_of(check: dict) -> Circle:
         (x0, y0), (x1, y1) = points
         a, b = (x0 + x1) / 2, (y0 + y1) / 2
         return a, b, _positive(simplify((x1 - x0)**2 + (y1 - y0)**2) / 4, "radius squared")
-    d, e, f = Symbol("d"), Symbol("e"), Symbol("f")
-    found = solve([px**2 + py**2 + d * px + e * py + f for px, py in points], [d, e, f], dict=True)
-    if len(found) != 1 or set(found[0]) != {d, e, f}:
+    # What bounds the work: the centre is written down directly (the standard formula for the
+    # circle through three points), never left to a general solver, which did not finish when
+    # each coordinate held a different surd.
+    (x1, y1), (x2, y2), (x3, y3) = points
+    twice_area = x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)
+    if _zero(twice_area):
         raise ValueError("points lie on one straight line: no circle passes through them")
-    a, b = -found[0][d] / 2, -found[0][e] / 2
-    return a, b, _positive(simplify(a**2 + b**2 - found[0][f]), "radius squared")
+    s1, s2, s3 = x1**2 + y1**2, x2**2 + y2**2, x3**2 + y3**2
+    a = simplify((s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / (2 * twice_area))
+    b = simplify((s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / (2 * twice_area))
+    return a, b, _positive(simplify((x1 - a)**2 + (y1 - b)**2), "radius squared")
 
 
 def circle_value(check: dict) -> Expr:
@@ -292,7 +321,7 @@ def circle_value(check: dict) -> Expr:
 
 def circle(check: dict) -> str | None:
     if "find" in check:
-        if _zero(circle_value(check) - read(check["answer"])):
+        if _zero(circle_value(check) - _read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the circle"
     a, b, r2 = _circle_of(check)
@@ -377,7 +406,7 @@ def intersection(check: dict) -> str | None:
         if all(real) and not any(_zero(point[wanted] - v) for v in values):
             values.append(point[wanted])
     _prove_complete(polys, wanted, Y if wanted == X else X, values)
-    given = [read(text) for text in check["solutions"]]
+    given = [_read(text) for text in check["solutions"]]
     if len(given) == len(values) and all(any(_zero(g - v) for v in values) for g in given) and all(
             any(_zero(g - v) for g in given) for v in values):
         return None
@@ -393,6 +422,36 @@ def _parameter(check: dict) -> Symbol:
     return letter(name)
 
 
+NOT_THE_PARAMETER = "only sin, cos and tan of the parameter itself can be eliminated"
+
+
+def _angle_degree(expr: Expr, t: Symbol) -> int:
+    """What bounds the work of expanding the trigonometry: an upper bound on the degree in
+    tan(t/2) that the expansion gives, read from the expression before anything is expanded.
+    cos(kt) and sin(kt) are degree 2|k|, tan(kt) twice that; products add, powers multiply, sums
+    take the larger. cos(1000000t) is 13 characters and its expansion does not finish.
+
+    An angle must be kt for a whole number k, plus at most a rational multiple of pi: anything
+    else cannot be eliminated, and is refused here, unexpanded (a function of a function or a
+    sum of many terms did not finish expanding either)."""
+    if expr == t:
+        return 1
+    if not expr.args:
+        return 0
+    if expr.func in (sin, cos, tan):
+        constant, rest = expr.args[0].as_independent(t, as_Add=True)
+        multiple, angle = rest.as_coeff_Mul()
+        if angle != t or not multiple.is_Integer or not (constant / pi).is_Rational:
+            raise ValueError(NOT_THE_PARAMETER)
+        return (4 if expr.func == tan else 2) * abs(int(multiple))
+    inside = [_angle_degree(argument, t) for argument in expr.args]
+    if expr.is_Mul:
+        return sum(inside)
+    if expr.is_Pow and expr.exp.is_Integer:
+        return inside[0] * abs(int(expr.exp))
+    return max(inside)
+
+
 def _rational(expr: Expr, t: Symbol, u: Symbol, trig: bool) -> Expr:
     """The expression as a fraction of polynomials in u: u is t, or tan(t/2) when ``trig``.
 
@@ -403,7 +462,7 @@ def _rational(expr: Expr, t: Symbol, u: Symbol, trig: bool) -> Expr:
         expr = expand_trig(expr.replace(tan, lambda angle: sin(angle) / cos(angle)))
         expr = expr.subs({cos(t): (1 - u**2) / (1 + u**2), sin(t): 2 * u / (1 + u**2)})
         if expr.has(sin, cos) or t in expr.free_symbols:
-            raise ValueError("only sin, cos and tan of the parameter itself can be eliminated")
+            raise ValueError(NOT_THE_PARAMETER)
     else:
         expr = expr.subs(t, u)
     expr = cancel(together(expr))
@@ -476,9 +535,9 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     for text in (check["x"], check["y"]):
         domain = written_domain(text, t, domain)
     if degree(curve, Y) == 1:
-        axis, reach = "x", read(check["x"])
+        axis, reach = "x", _read(check["x"])
     elif degree(curve, X) == 1:
-        axis, reach = "y", read(check["y"])
+        axis, reach = "y", _read(check["y"])
     else:
         # Not a graph. Each point comes from one parameter value only when the curve is traced
         # once, and then an unrestricted parameter reaches all of it (bar a few single points).
@@ -513,7 +572,7 @@ def _lost_by_answer(check: dict, sides: tuple[str, str], t: Symbol) -> str | Non
         gap = S.Reals - allowed
         if gap.is_empty:
             continue
-        reach = function_range(read(check[name]), t, domain)
+        reach = function_range(_read(check[name]), t, domain)
         if not _plain(reach) or not _plain(gap):
             raise ValueError(f"could not tell whether the answer covers every value {name} takes")
         missed = reach.intersect(gap)
@@ -529,10 +588,13 @@ MAX_PARAMETRIC_DEGREE = 8
 def cartesian(check: dict) -> str | None:
     t = _parameter(check)
     u = Symbol("u_")
-    px, py = read(check["x"]), read(check["y"])
+    px, py = _read(check["x"]), _read(check["y"])
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
     trig = px.has(sin, cos, tan) or py.has(sin, cos, tan)
+    if trig and max(_angle_degree(px, t), _angle_degree(py, t)) > MAX_DEGREE:
+        raise ValueError("the curve is too large to eliminate the parameter from: its "
+                         f"trigonometry expands to a degree above {MAX_DEGREE}")
     rx, ry = _rational(px, t, u, trig), _rational(py, t, u, trig)
     # What bounds the work: eliminating the parameter grows with these degrees.
     if max(_size(rx, u), _size(ry, u)) > MAX_PARAMETRIC_DEGREE:
@@ -552,7 +614,7 @@ def cartesian(check: dict) -> str | None:
     lost = _lost_by_answer(check, (left, right), t)
     if lost is not None:
         return lost
-    top = fraction(cancel(together(read(left) - read(right))))[0]
+    top = fraction(cancel(together(_read(left) - _read(right))))[0]
     if top == 0 or not top.free_symbols <= {X, Y} or not top.is_polynomial(X, Y):
         return wrong
     quotient, remainder = div(top, curve, X, Y)
