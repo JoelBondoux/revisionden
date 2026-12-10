@@ -371,6 +371,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
   ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
   The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags

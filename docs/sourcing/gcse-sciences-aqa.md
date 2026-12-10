@@ -213,6 +213,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
   equations are facts awaiting a source and the owner's approval, so relative formula mass from
   a formula and atom economy wait.
+- Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
+  DfE-C7.5.1). Same checks pass on all 15.
 
 ## Open
 
