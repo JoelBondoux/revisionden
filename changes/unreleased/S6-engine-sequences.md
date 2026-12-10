@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- S6 (maths engine, sequences and series): a binomial's bracket and power are taken from the expression as written. `(1 + x)^1` was refused as "not a power" because it is worked out to `1 + x` as it is read; and `(1 + x + sqrt(-1) - sqrt(-1))^3` was accepted although it is not real as written.
 - S6 (maths engine, sequences and series): a numeric answer must be real in every part as written, as the givens already were. `120 + sqrt(-1) - sqrt(-1)` reads as 120 and was accepted as 5!; it is now an error in every sequences method.
 - S6 (maths engine, sequences and series): a formula is judged at the whole numbers where it is used. Review found three faults from judging it elsewhere. A correct nth-term answer that fails only between two terms (`(4n - 1)(2n - 3)/(2n - 3)`, at n = 1.5) or that has a negative ratio (`2*(-3)^(n - 1)`) was marked wrong. A period was accepted for `(-1)^n + 0/(n - 200)`, which has no 200th term. A sum to infinity was given for `(1/2)^r (r - 3)/(r - 3)`, whose third term does not exist. One rule now covers nth-term and sum-formula answers, period and periodic, increasing and decreasing claims, and sums to infinity; if it cannot be decided the check is an error, never a pass.
 - S6 (maths engine, sequences and series): work that grows without limit is refused at once instead of running for minutes (a rule that squares a fraction, a sum of thousands of roots, exact values past 2000 digits), and "increasing" or "decreasing" is no longer attempted for terms with sin, cos or tan, where it cannot be proved.

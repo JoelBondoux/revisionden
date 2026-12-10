@@ -43,7 +43,8 @@ from sympy import (
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    defined_wherever, letter, parts_domain, read, real_here, same, value_at, written_here,
+    defined_wherever, letter, parts_domain, read, real_here, same, value_at, worked_out,
+    written_here,
 )
 from app.equivalence import is_zero, restricted_parts
 
@@ -176,10 +177,11 @@ def _defined_at_every_term(check: dict) -> str | None:
 def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     """(a, b, n, whole) for (a + bx)^n; whole means n is a positive whole number."""
     expression = read(check["expression"])
-    if not isinstance(expression, Pow) or not expression.free_symbols <= {X}:
+    if not expression.free_symbols <= {X}:
         raise ValueError("expression must have the form (a + bx)^n, in x only")
-    # The form as written, too: (1 + 2x^2/x)^3 reads as (1 + 2x)^3 but is not defined at 0, and
-    # (1 + 2x)^4/(1 + 2x) is not a power of a bracket at all.
+    # The bracket and the power are taken from the form as written. Read in the ordinary way,
+    # (1 + x)^1 is already 1 + x and no longer a power; (1 + 2x^2/x)^3 reads as (1 + 2x)^3 but
+    # is not defined at 0; and (1 + 2x)^4/(1 + 2x) is not a power of a bracket at all.
     written = read(check["expression"], evaluate=False)
     if written.is_Mul:      # 1/(1 + x) is written as 1 times a power
         rest = [factor for factor in written.args if factor != 1]
@@ -187,7 +189,18 @@ def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     if not written.is_Pow or any(
             part.free_symbols for part in restricted_parts(written.base)):
         raise ValueError("expression must have the form (a + bx)^n as written")
-    base, n = expression.args
+    # Real in every part as written: a constant that is not real (sqrt(-1) - sqrt(-1)) does not
+    # cancel away. The one rule for constant parts, in ``parts_domain``.
+    try:
+        parts_domain(restricted_parts(written.base), X, S.Reals, check["expression"])
+        parts_domain(restricted_parts(written.exp), X, S.Reals, check["expression"])
+    except ValueError as err:
+        raise ValueError("every number in the expression must be real as written") from err
+    base, n = worked_out(written.base), worked_out(written.exp)
+    if base.is_Pow and base.exp.is_Integer and base.exp > 0:     # 1/(1 - 3x)^2
+        base, n = base.base, base.exp * n
+    if n.free_symbols:
+        raise ValueError("expression must have the form (a + bx)^n as written")
     if n.is_rational is not True or n == 0:
         raise ValueError("the power must be a rational number that is not zero")
     try:
