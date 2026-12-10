@@ -356,6 +356,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used, held until the owner decides. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
