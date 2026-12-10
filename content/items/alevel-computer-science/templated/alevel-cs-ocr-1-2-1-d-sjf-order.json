@@ -7,6 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 7, 3, 9 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["B, D, A, C", "BDAC", "B,D,A,C"]
     },
@@ -81,6 +82,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 4, 3 and 8 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["C, B, D, A", "CBDA", "C,B,D,A"]
     },
@@ -155,6 +157,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 6, 5, 7 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["D, B, A, C", "DBAC", "D,B,A,C"]
     },
@@ -229,6 +232,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 1, 3 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["B, C, D, A", "BCDA", "B,C,D,A"]
     },
@@ -303,6 +307,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 8, 7, 3 and 2 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["D, C, B, A", "DCBA", "D,C,B,A"]
     },
@@ -377,6 +382,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 7, 4, 2 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["C, B, D, A", "CBDA", "C,B,D,A"]
     },
@@ -451,6 +457,7 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
     "expected_seconds": 90,
     "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 4, 2 and 3 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
     "answer": {
       "accepted": ["C, D, B, A", "CDBA", "C,D,B,A"]
     },

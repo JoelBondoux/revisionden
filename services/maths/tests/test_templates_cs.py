@@ -390,3 +390,52 @@ def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
     for seed in range(1, 6):
         item = _bump_first(pattern)(make_item(template, seed, NOW))
         assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+# Lead request 2026-12-10 (owner bug: near-identical questions back to back). Templates whose
+# questions read alike, though they sit on different learning points, name one look-alike family,
+# and their items carry it, so the app can spread them (F44).
+LOOK_ALIKE = {
+    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"},
+    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
+                      "round-robin-finish"},
+    "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
+                          "normalise-floating-point", "floating-point-addition"},
+    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
+    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
+    "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
+}
+
+
+def _family_of(slug):
+    return next((f for f, slugs in LOOK_ALIKE.items() if slug in slugs), None)
+
+
+@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+def test_each_template_names_its_look_alike_family_and_its_items_carry_it(template):
+    slug = template.id[len(template.topic) + 1:]
+    family = _family_of(slug)
+    assert template.look_alike == family
+    item = make_item(template, 1, NOW)
+    if family:
+        assert item["look_alike"] == family
+    else:
+        assert "look_alike" not in item
+
+
+def _opening(template):
+    prompt = make_item(template, 1, NOW)["prompt"]
+    return " ".join(re.sub(r"\d+", "#", prompt).split()[:6])
+
+
+def test_questions_that_open_alike_on_different_learning_points_share_a_family():
+    by_opening = {}
+    for template in TEMPLATES:
+        by_opening.setdefault(_opening(template), []).append(template)
+    for opening, group in by_opening.items():
+        if len({t.learning_point for t in group}) > 1:
+            families = {t.look_alike for t in group}
+            assert len(families) == 1 and None not in families, (opening, [t.id for t in group])

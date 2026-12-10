@@ -7,6 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 1), (2, Ink, 3), (3, Stapler, 2), (4, Paint, 3) and (5, Marker, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Leeds';",
     "code_language": "sql",
     "answer": {
@@ -87,6 +88,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Card, 2), (3, Paint, 3), (4, Pen, 3) and (5, Ink, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Hull';",
     "code_language": "sql",
     "answer": {
@@ -167,6 +169,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Pen, 3), (2, Ink, 2), (3, Stapler, 2), (4, Marker, 3) and (5, Glue, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
     "answer": {
@@ -247,6 +250,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Marker, 2), (2, Paint, 3), (3, Tape, 3), (4, Glue, 1) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
     "answer": {
@@ -327,6 +331,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Ink, 2), (2, Tape, 2), (3, Pencil, 3), (4, Marker, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Hull';",
     "code_language": "sql",
     "answer": {
@@ -407,6 +412,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Stapler, 1), (2, Glue, 1), (3, Card, 3), (4, Paint, 2) and (5, Ruler, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
     "answer": {
@@ -487,6 +493,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Folder, 3), (2, Marker, 2), (3, Eraser, 1), (4, Pencil, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
     "answer": {

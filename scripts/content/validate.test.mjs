@@ -1293,6 +1293,19 @@ test('an SQL query may be shown in code with code_language sql (lead ruling 2026
   );
 });
 
+// Lead request 2026-12-10 (owner bug: near-identical questions back to back): an item may name its
+// look-alike family, so the app spreads items that read alike across learning points (F44).
+test('an item may name its look-alike family in kebab case', async () => {
+  assert.equal(await codeErrors({ look_alike: 'cs-trace-print' }), '');
+  assert.equal(await codeErrors({ look_alike: 'cs-sql-product' }), '');
+});
+
+test('a look-alike family that is not short kebab case is rejected', async () => {
+  for (const bad of ['', 'CS-Trace', 'cs_trace', 'cs--trace', '-cs', 'cs-', 'a'.repeat(41), 7]) {
+    assert.match(await codeErrors({ look_alike: bad }), /look_alike/, String(bad));
+  }
+});
+
 test('code must stay within 30 lines of 60 characters, with spaces and no trailing newline', async () => {
   const lines = (n) => Array.from({ length: n }, (_, i) => `x = ${i}`).join('\n');
   assert.equal(await codeErrors({ code: lines(30) }), '');

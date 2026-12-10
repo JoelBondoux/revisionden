@@ -257,6 +257,12 @@
     "code_language": {
       "enum": ["pseudocode", "lmc", "sql"],
       "description": "The language of code: OCR reference pseudocode, Little Man Computer or an SQL query (lead ruling 2026-12-09). Shown as the code block's caption."
+    },
+    "look_alike": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 40,
+      "description": "The item's look-alike family (lead request 2026-12-10): items in one family read alike although they sit on different learning points, so the app spreads them as if they were one learning point and does not serve them back to back. Set by the template; absent when the item has no look-alikes."
     }
   },
   "allOf": [

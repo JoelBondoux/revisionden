@@ -51,8 +51,13 @@ OUT_DIR = DEFAULT.out_dir
 COUNT = DEFAULT.count
 
 
+# Fields that only steer how the app serves an item, not what it asks or accepts: a change to one
+# keeps the item's review record (the look-alike family, lead request 2026-12-10).
+SERVING_KEYS = ("look_alike",)
+
+
 def _content(item: dict) -> dict:
-    return {k: v for k, v in item.items() if k not in REVIEW_KEYS}
+    return {k: v for k, v in item.items() if k not in REVIEW_KEYS + SERVING_KEYS}
 
 
 def _load(path: Path) -> list[dict]:

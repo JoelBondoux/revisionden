@@ -7,6 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, office, 130, 30), (2, Ink, stationery, 140, 25), (3, Marker, stationery, 460, 5), (4, Pen, office, 160, 20) and (5, Stapler, craft, 330, 60). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 30;",
     "code_language": "sql",
     "answer": {
@@ -83,6 +84,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, craft, 170, 25), (2, Eraser, craft, 110, 20), (3, Folder, office, 190, 35), (4, Glue, craft, 290, 5) and (5, Pen, craft, 190, 60). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 35;",
     "code_language": "sql",
     "answer": {
@@ -159,6 +161,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 370, 60), (2, Ink, office, 230, 5), (3, Paint, craft, 410, 15), (4, Folder, stationery, 80, 20) and (5, Marker, office, 230, 50). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 15;",
     "code_language": "sql",
     "answer": {
@@ -235,6 +238,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 120, 55), (2, Pencil, stationery, 190, 10), (3, Eraser, office, 310, 20), (4, Marker, office, 220, 30) and (5, Pen, craft, 180, 45). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 20;",
     "code_language": "sql",
     "answer": {
@@ -311,6 +315,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 350, 50), (2, Folder, office, 250, 5), (3, Pencil, craft, 100, 30), (4, Stapler, office, 350, 45) and (5, Eraser, stationery, 290, 30). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 25;",
     "code_language": "sql",
     "answer": {
@@ -387,6 +392,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, office, 410, 30), (2, Eraser, craft, 160, 55), (3, Paint, craft, 480, 50), (4, Tape, craft, 190, 35) and (5, Pen, office, 390, 0). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 35;",
     "code_language": "sql",
     "answer": {
@@ -463,6 +469,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-delete-count",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, craft, 380, 35), (2, Tape, office, 450, 0), (3, Ruler, stationery, 420, 35), (4, Paint, stationery, 440, 10) and (5, Pencil, office, 190, 40). Price is in pence. How many rows are left in Product after this statement runs?",
+    "look_alike": "cs-sql-product",
     "code": "DELETE FROM Product\nWHERE Stock < 30;",
     "code_language": "sql",
     "answer": {

@@ -7,6 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, craft, 260, 40), (2, Paint, stationery, 390, 55), (3, Glue, office, 110, 10), (4, Folder, stationery, 70, 55) and (5, Pencil, craft, 70, 60). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 300;",
     "code_language": "sql",
     "answer": {
@@ -87,6 +88,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, office, 80, 15), (2, Tape, stationery, 70, 30), (3, Paint, stationery, 170, 35), (4, Glue, stationery, 250, 45) and (5, Marker, stationery, 360, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 350;",
     "code_language": "sql",
     "answer": {
@@ -167,6 +169,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 230, 20), (2, Ruler, stationery, 320, 0), (3, Paint, craft, 480, 45), (4, Stapler, office, 300, 15) and (5, Pencil, craft, 340, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 15 OR Price > 370;",
     "code_language": "sql",
     "answer": {
@@ -247,6 +250,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, craft, 460, 25), (2, Paint, craft, 70, 10), (3, Pencil, stationery, 260, 55), (4, Tape, craft, 380, 55) and (5, Card, office, 300, 55). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 25 OR Price > 370;",
     "code_language": "sql",
     "answer": {
@@ -327,6 +331,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 330, 60), (2, Ink, stationery, 420, 15), (3, Pen, craft, 100, 0), (4, Tape, stationery, 60, 60) and (5, Ruler, craft, 130, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 15 OR Price > 230;",
     "code_language": "sql",
     "answer": {
@@ -407,6 +412,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 180, 40), (2, Marker, office, 450, 45), (3, Pen, office, 160, 0), (4, Tape, office, 220, 40) and (5, Paint, office, 230, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 400;",
     "code_language": "sql",
     "answer": {
@@ -487,6 +493,7 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-or-items",
     "expected_seconds": 150,
     "prompt": "Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 240, 20), (2, Card, office, 210, 50), (3, Pen, craft, 100, 45), (4, Stapler, office, 320, 55) and (5, Glue, stationery, 360, 30). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Item\nFROM Product\nWHERE Stock < 30 OR Price > 340;",
     "code_language": "sql",
     "answer": {

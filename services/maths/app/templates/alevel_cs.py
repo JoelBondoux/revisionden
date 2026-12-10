@@ -12,6 +12,7 @@ complement, the floating point format), so no item relies on a choice the specif
 open.
 """
 
+import dataclasses
 import re
 from decimal import Decimal
 from fractions import Fraction
@@ -803,3 +804,24 @@ TEMPLATES += alevel_cs_tracing.TEMPLATES
 TEMPLATES += alevel_cs_programs.TEMPLATES
 TEMPLATES += alevel_cs_scheduling.TEMPLATES
 TEMPLATES += alevel_cs_sql.TEMPLATES
+
+# Look-alike families (lead request 2026-12-10, owner bug: near-identical questions back to back).
+# These templates sit on different learning points but their questions read alike (the same stem,
+# a different task), so each family is spread by the app as if it were one learning point.
+LOOK_ALIKE = {
+    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"),
+    "cs-scheduling": ("fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
+                      "round-robin-finish"),
+    "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
+                          "normalise-floating-point", "floating-point-addition"),
+    "cs-sql-product": ("and-count", "or-items", "like-items", "join-items", "delete-count"),
+    "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
+    "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
+    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
+}
+_FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
+TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t
+             for t in TEMPLATES]
+assert set(_FAMILY) <= {t.slug for t in TEMPLATES}, "a look-alike slug names no template"
