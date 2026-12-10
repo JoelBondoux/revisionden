@@ -367,8 +367,29 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 - The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
 - `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
   tenths of a gram, by repeated addition.
-- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for
-  this first batch to be reviewed).
+
+### Second batch (S8, 2026-12-10): concentration, moles and gas volume
+
+Seven more templates, 35 draft items, in the same file and folder. They reuse the physics relation
+template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
+exact decimals and the independent recheck are the ones physics already uses.
+
+| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+
+- No substance is named and no formula is shown: a compound's name, formula or equation is a
+  chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
+  The questions say "a substance", "a solute" and "a gas", and a relative formula mass is given
+  as a number.
+- A relative formula mass has no unit and the molar gas volume is the constant 24 dm³, so neither
+  is ever the unknown; that is why two of the relations are asked two ways, not three.
+- Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
+- The units checker gained `mass_concentration` (g/dm³; the dimension of density).
+- Not built yet: concentration in mol/dm³ (next), and relative formula mass from a formula and
+  atom economy (they wait for the owner to approve a list of formulas and equations).
 
 ## Later
 

@@ -1,8 +1,9 @@
-"""GCSE Chemistry templates (S8): percentage yield, the first chemistry calculation.
+"""GCSE Chemistry templates (S8): percentage yield, then concentration in g/dm³, moles from
+mass, and gas volume at room temperature and pressure.
 
-Percentage yield = actual yield ÷ theoretical yield × 100 is a definition awaiting the owner's
-sign-off (content/standard-results/gcse-chemistry.json); the items rely on it and stay draft.
-Values are exact fractions: no floats, no rounding.
+Each formula is a standard result the owner signed off on 2026-12-08
+(content/standard-results/gcse-chemistry.json); the items rely on those results, cite only their
+DfE leaf and stay draft. Values are exact fractions: no floats, no rounding.
 """
 import json
 import re
@@ -24,6 +25,28 @@ RESULTS = {r["id"]: r for r in json.loads(
 COURSE = build.COURSES["gcse-chemistry"]
 DECIMAL = r"\d+(\.\d|\.\d[1-9])?"
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+YIELD = pytest.mark.parametrize("template", TEMPLATES[:3], ids=lambda t: t.id)
+BATCH2 = pytest.mark.parametrize("template", TEMPLATES[3:], ids=lambda t: t.id)
+RELIES_ON = {
+    "yield": ["gcse-chemistry-result-percentage-yield"],
+    "concentration-mass": ["gcse-chemistry-result-concentration-mass"],
+    "moles-mass": ["gcse-chemistry-result-moles-mass"],
+    "gas-volume": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+}
+# template id ending -> (answer unit, quantity for the units checker)
+BATCH2_ANSWERS = {
+    "7-3-5-concentration-mass-find-mass-of-solute": ("g", "mass"),
+    "7-3-5-concentration-mass-find-concentration": ("g/dm³", "mass_concentration"),
+    "7-3-5-concentration-mass-find-volume-of-solution": ("dm³", "volume"),
+    "7-3-2-moles-mass-find-mass": ("g", "mass"),
+    "7-3-2-moles-mass-find-amount-in-moles": ("mol", "amount"),
+    "7-4-1-gas-volume-find-volume-of-gas": ("dm³", "volume"),
+    "7-4-1-gas-volume-find-amount-of-gas": ("mol", "amount"),
+}
+
+
+def _slug(template):
+    return next(slug for slug in RELIES_ON if f"-{slug}-find-" in template.id)
 
 
 def _leaves(nodes):
@@ -38,11 +61,17 @@ LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 
 
 def test_percentage_yield_is_asked_three_ways():
-    assert [t.id for t in TEMPLATES] == [
+    assert [t.id for t in TEMPLATES[:3]] == [
         "gcse-chemistry-8-7-1-yield-find-percentage-yield",
         "gcse-chemistry-8-7-1-yield-find-actual-yield",
         "gcse-chemistry-8-7-1-yield-find-theoretical-yield",
     ]
+
+
+def test_the_second_batch_asks_three_more_calculations_each_way_that_makes_sense():
+    # A relative formula mass has no unit and the molar gas volume is a constant, so neither is
+    # ever the unknown: moles and gas volume are asked two ways, concentration three.
+    assert [t.id for t in TEMPLATES[3:]] == [f"gcse-chemistry-{end}" for end in BATCH2_ANSWERS]
 
 
 @ALL
@@ -50,13 +79,16 @@ def test_each_template_cites_only_its_dfe_leaf_and_relies_on_the_definition(temp
     leaf = LEAVES[template.topic]
     assert template.citations == ({**leaf["citations"][0], "supports": ["question"]},)
     item = make_item(template, 1, NOW)
-    assert item["relies_on"] == ["gcse-chemistry-result-percentage-yield"]
-    assert RESULTS[item["relies_on"][0]]["route"] == "definition"
+    assert item["relies_on"] == RELIES_ON[_slug(template)]
+    for result in item["relies_on"]:
+        assert RESULTS[result]["verification"]["status"] == "verified"
+        assert RESULTS[result]["route"] == (
+            "quote" if result.endswith("molar-gas-volume") else "definition")
     assert item["verification"]["status"] == "draft"
     assert template.source_ref == f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}"
 
 
-@ALL
+@YIELD
 def test_items_have_the_content_item_shape(template):
     item = make_item(template, 1, NOW)
     assert item["type"] == "numeric"
@@ -69,6 +101,49 @@ def test_items_have_the_content_item_shape(template):
     assert f"Give your answer " in item["prompt"]
 
 
+@BATCH2
+def test_second_batch_items_have_the_content_item_shape(template):
+    item = make_item(template, 1, NOW)
+    unit, quantity = BATCH2_ANSWERS[template.id.removeprefix("gcse-chemistry-")]
+    assert item["type"] == "numeric"
+    assert item["answer"] == {"value": item["answer"]["value"], "unit": unit}
+    assert re.fullmatch(DECIMAL, item["answer"]["value"])
+    assert item["exact"] == {"quantity": quantity}
+    assert "." not in item["verify"]["expression"], "the engine sees fractions, not decimals"
+    assert f"({unit})." in item["prompt"]
+
+
+@BATCH2
+def test_no_substance_is_named_in_the_second_batch(template):
+    # A compound's name or formula is a chemistry fact that needs its own source (lead's ruling
+    # 2026-12-10), so these questions speak only of "a substance", "a solute" and "a gas".
+    for seed in range(1, COURSE.count + 1):
+        prompt = make_item(template, seed, NOW)["prompt"]
+        words = set(re.findall(r"[A-Za-z]+", prompt))
+        assert words & {"substance", "solute", "gas"}
+        assert not re.search(r"\b[A-Z][a-z]?\d", prompt), "no chemical formula"
+
+
+@BATCH2
+def test_every_draw_of_the_second_batch_is_exact_and_in_range(template):
+    a, b = template.params
+    assert len(template.params) == 2 and len(a.values()) * len(b.values()) <= 5000
+    for x in a.values():
+        for y in b.values():
+            q = template.write({a.name: x, b.name: y})
+            shown = re.findall(r"\d+(?:\.\d+)?", q["prompt"].split("Give your")[0])
+            shown = [n for n in shown if n != "3"]  # the 3 of dm3 is never written as a digit
+            shown.append(q["answer"]["value"])
+            assert all(re.fullmatch(DECIMAL, n) for n in shown), q["prompt"]
+            assert all(Fraction(1, 10) <= Fraction(n) <= 5000 for n in shown), q["prompt"]
+
+
+def test_the_molar_gas_volume_is_always_24():
+    for template in TEMPLATES[-2:]:
+        assert template.params[1].values() == [24]
+        assert "is 24 dm³." in make_item(template, 1, NOW)["prompt"]
+
+
 @ALL
 def test_every_instance_passes_the_independent_cross_check(template):
     items = generate(template, COURSE.count, NOW)
@@ -78,7 +153,7 @@ def test_every_instance_passes_the_independent_cross_check(template):
         assert cross_check(template, params, item) == []
 
 
-@ALL
+@YIELD
 def test_every_draw_is_exact_and_a_yield_is_never_above_100_percent(template):
     p, t = template.params
     assert len(template.params) == 2 and len(p.values()) * len(t.values()) <= 5000
@@ -149,7 +224,7 @@ def test_the_chemistry_template_code_uses_no_floats():
 
 def test_each_learning_point_has_at_least_three_items():
     assert all(COURSE.count >= 3 for _ in TEMPLATES)
-    assert len({t.learning_point for t in TEMPLATES}) == 2
+    assert len({t.learning_point for t in TEMPLATES}) == 8
 
 
 def test_committed_chemistry_items_match_a_fresh_generation():

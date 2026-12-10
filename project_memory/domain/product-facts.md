@@ -363,6 +363,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
   their own checks are complete. Exact values, no rounding; a yield is
   never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+  Second batch (2026-12-10): 35 more draft items from 7 templates, 50 chemistry items in all:
+  concentration in g/dm³ (DfE-C7.3.5, three ways), moles from mass and a stated relative formula
+  mass (DfE-C7.3.2, two ways) and gas volume at room temperature and pressure with the molar gas
+  volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
+  signed-off results. No substance is named and no formula is shown: a compound's name, formula
+  or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  The units checker knows `mass_concentration` (g/dm³).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
