@@ -4,12 +4,28 @@
 // one that drafted the row, each say whether the statement is correct at GCSE level and falls
 // under the quoted DfE statement. They are not told anyone has approved it. Any answer other than
 // "correct" and "in scope" from either sends the row back to the owner.
-// Calls cost money, so runs are counted against a budget and stop before it is reached.
+// Calls cost money, so every call has an output limit, its worst case is held back before it is
+// sent, and a run stops before the budget could be passed.
+import { createHash } from 'node:crypto';
 import { providerFromEnv } from './providers.mjs';
 import { stamp } from './record.mjs';
 
 export const CHECK_PREFIX = 'model-fact-check:';
 export const DRAFTING_PROVIDER = 'anthropic';
+
+/** SHA-256 (hex) of a statement or quote; a check stores it to say what it was run on. */
+export const factHash = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+
+/**
+ * One hash over every quote on a row with its address, its place and the recorded hash of its
+ * file (null for a web page): a quote check counts only for these.
+ */
+export const quotesHash = (row) =>
+  factHash(
+    JSON.stringify(
+      (row.citations ?? []).map((c) => [c.url, c.location, c.quote, c.sha256 ?? null]),
+    ),
+  );
 
 export const FACT_ROW_SCHEMA = {
   type: 'object',
@@ -74,46 +90,77 @@ function assertProviders(providers) {
 
 const toolOf = (p) => `${p.provider}:${p.model}`;
 
-/**
- * Checks one row with two providers: { id, result: 'pass' | 'back-to-owner', checks, usage }.
- * usage: [{ tool, usage }] for each call, for the cost count (usage is what the provider reported).
- */
-export async function checkFactRow(row, providers, { now = () => new Date() } = {}) {
-  assertProviders(providers);
-  const request = { ...factRowPrompt(row), schema: FACT_ROW_SCHEMA, schemaName: 'fact_row_check' };
-  const checks = [];
-  const usage = [];
-  for (const provider of providers) {
-    const { output, modelVersion, responseId, usage: used } = await provider.complete(request);
-    const ok = output.verdict === 'correct' && output.in_scope === true;
-    const problems = [
-      ...(output.verdict === 'correct' ? [] : [`verdict ${output.verdict}`]),
-      ...(output.in_scope ? [] : ['not under the quoted DfE line']),
-    ];
-    usage.push({ tool: toolOf(provider), usage: used });
-    checks.push({
-      name: `${CHECK_PREFIX}${provider.provider}`,
-      result: ok ? 'pass' : 'fail',
-      tool: toolOf(provider),
-      tool_version: modelVersion,
-      at: stamp(now()),
-      notes: `${problems.length ? `${problems.join('; ')}: ` : ''}${output.reason} (${responseId ?? 'no response id'})`,
-    });
-  }
+const requestFor = (row) => ({
+  ...factRowPrompt(row),
+  schema: FACT_ROW_SCHEMA,
+  schemaName: 'fact_row_check',
+});
+
+/** What a check was run on: the row's statement and the DfE line, as hashes. */
+const ranOn = (row) => ({
+  statement_sha256: factHash(row.statement),
+  scope_quote_sha256: factHash(scopeQuoteOf(row)),
+});
+
+/** The check record for one provider's answer on a row. */
+function checkOf(row, provider, { output, modelVersion, responseId }, now) {
+  const ok = output.verdict === 'correct' && output.in_scope === true;
+  const problems = [
+    ...(output.verdict === 'correct' ? [] : [`verdict ${output.verdict}`]),
+    ...(output.in_scope ? [] : ['not under the quoted DfE line']),
+  ];
   return {
-    id: row.id,
-    result: checks.every((c) => c.result === 'pass') ? 'pass' : 'back-to-owner',
-    checks,
-    usage,
+    name: `${CHECK_PREFIX}${provider.provider}`,
+    result: ok ? 'pass' : 'fail',
+    tool: toolOf(provider),
+    tool_version: modelVersion,
+    at: stamp(now()),
+    notes: `${problems.length ? `${problems.join('; ')}: ` : ''}${output.reason} (${responseId ?? 'no response id'})`,
+    ...ranOn(row),
   };
 }
 
-/** Draft curriculum rows that have a scope quote and lack a check from one of these providers. */
+const resultOf = (checks) => (checks.every((c) => c.result === 'pass') ? 'pass' : 'back-to-owner');
+
+/**
+ * Checks one row with two providers: { id, result: 'pass' | 'back-to-owner', checks, usage }.
+ * usage: [{ tool, usage }] for each call (usage is what the provider reported). It counts no
+ * money: paid runs go through budgetedRun.
+ */
+export async function checkFactRow(row, providers, { now = () => new Date() } = {}) {
+  assertProviders(providers);
+  const request = requestFor(row);
+  const checks = [];
+  const usage = [];
+  for (const provider of providers) {
+    const response = await provider.complete(request);
+    usage.push({ tool: toolOf(provider), usage: response.usage });
+    checks.push(checkOf(row, provider, response, now));
+  }
+  return { id: row.id, result: resultOf(checks), checks, usage };
+}
+
+/**
+ * Rows of a fact table (content/fact-tables) that still need a model check from one of these
+ * providers: draft curriculum rows that are not held and have a scope quote. A check counts only
+ * if it was run on the row's present statement and DfE line, so a reworded or re-cited row is
+ * picked again.
+ */
 export function rowsToCheck(rows, providerNames) {
   return rows.filter((row) => {
-    if (row.source_route !== 'curriculum' || row.status !== 'draft') return false;
+    if (row.source_route !== 'curriculum' || row.verification?.status !== 'draft') return false;
+    if (row.held === true) return false;
     if (!(row.citations ?? []).some((c) => c.role === 'scope' && c.quote)) return false;
-    const have = new Set((row.checks ?? []).map((c) => c.name));
+    const on = ranOn(row);
+    const have = new Set(
+      (row.verification.checks ?? [])
+        .filter(
+          (c) =>
+            c.statement_sha256 === on.statement_sha256 &&
+            c.scope_quote_sha256 === on.scope_quote_sha256,
+        )
+        .map((c) => c.name),
+    );
     return providerNames.some((n) => !have.has(`${CHECK_PREFIX}${n}`));
   });
 }
@@ -137,7 +184,7 @@ export function costOf(tool, usage, prices) {
 }
 
 // A rough guess before any call: about four characters a token, and a generous allowance for
-// the answer (some models also bill hidden reasoning as output).
+// the answer (some models also bill hidden reasoning as output). Only the dry run uses it.
 const OUTPUT_ALLOWANCE = 1200;
 
 /** Estimated US dollars to check one row with these tools ("provider:model"). */
@@ -150,40 +197,116 @@ export function estimateRowCost(row, tools, prices) {
   );
 }
 
+/** The most output tokens one call may bill (answer plus any hidden reasoning). */
+export const MAX_OUTPUT_TOKENS = 6000;
+// Room for what a provider adds around our text (roles, the schema's own framing).
+const INPUT_MARGIN = 1000;
+
+const isLimit = (n) => Number.isInteger(n) && n >= 1;
+
+/** The request body with the output limit set in the field that provider reads. */
+export function withOutputLimit(provider, body, maxOutputTokens) {
+  if (!isLimit(maxOutputTokens))
+    throw new Error('the output limit must be a whole number, 1 or more');
+  if (provider === 'openai') return { ...body, max_completion_tokens: maxOutputTokens };
+  if (provider === 'gemini') {
+    return { ...body, generationConfig: { ...body.generationConfig, maxOutputTokens } };
+  }
+  throw new Error(`no output limit is known for ${provider}`);
+}
+
+/**
+ * The most one call can cost in US dollars: the whole output limit, and one input token for
+ * every byte sent (a token is never shorter than a byte) plus a margin.
+ */
+export function worstCaseCallCost(row, tool, maxOutputTokens, prices) {
+  if (!isLimit(maxOutputTokens)) throw new Error(`${tool} has no output limit`);
+  const { system, prompt } = factRowPrompt(row);
+  const bytes = Buffer.byteLength(system + prompt + JSON.stringify(FACT_ROW_SCHEMA), 'utf8');
+  return costOf(tool, { inputTokens: bytes + INPUT_MARGIN, outputTokens: maxOutputTokens }, prices);
+}
+
 const isMoney = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 
 /**
- * Checks rows in order until they run out or the next row might pass the budget.
- * Before each row it keeps back the larger of the estimate and the dearest row seen so far.
+ * Checks rows in order until they run out or the next row could pass the budget. The cap is a
+ * hard stop: before a row starts, the worst case of both its calls must fit in what is left.
+ * Every call is a charge: { row, tool, at, state, usd }. It is "held" at its worst case before
+ * the call is sent, then "settled" at what the provider reported, or "unresolved" (still counted
+ * at its worst case) when the call failed without usage figures. onCharge(charges, spentTotal)
+ * is awaited at each change, so money already spent is on record before anything else happens.
  * onRow(result, spentTotal) is awaited after each row.
- * Returns { results, spent, spentTotal, stopped: 'done' | 'budget' }.
+ * Returns { results, charges, spent, spentTotal, stopped: 'done' | 'budget' }.
  */
 export async function budgetedRun(
   rows,
   providers,
-  { now, prices, budget, spentBefore = 0, onRow = async () => {} },
+  {
+    now = () => new Date(),
+    prices,
+    budget,
+    spentBefore = 0,
+    onRow = async () => {},
+    onCharge = async () => {},
+  },
 ) {
   if (!isMoney(budget)) throw new Error('the budget must be a number of dollars, zero or more');
   if (!isMoney(spentBefore)) throw new Error('the amount already spent must be a number');
   assertProviders(providers);
-  const tools = providers.map(toolOf);
-  const results = [];
-  let spent = 0;
-  let dearest = 0;
-  for (const row of rows) {
-    const reserve = Math.max(estimateRowCost(row, tools, prices), dearest);
-    if (spentBefore + spent + reserve > budget) {
-      return { results, spent, spentTotal: spentBefore + spent, stopped: 'budget' };
-    }
-    const result = await checkFactRow(row, providers, { now });
-    const cost = result.usage.reduce((sum, u) => sum + costOf(u.tool, u.usage, prices), 0);
-    spent += cost;
-    dearest = Math.max(dearest, cost);
-    results.push({ ...result, cost });
-    // Saved row by row, so a later failure never loses a count of money already spent.
-    await onRow({ ...result, cost }, spentBefore + spent);
+  for (const p of providers) {
+    if (!isLimit(p.maxOutputTokens)) throw new Error(`${toolOf(p)} has no output limit`);
   }
-  return { results, spent, spentTotal: spentBefore + spent, stopped: 'done' };
+  const results = [];
+  const charges = [];
+  const spent = () => charges.reduce((sum, c) => sum + c.usd, 0);
+  const total = () => spentBefore + spent();
+  const done = (stopped) => ({ results, charges, spent: spent(), spentTotal: total(), stopped });
+  for (const row of rows) {
+    const worst = providers.map((p) =>
+      worstCaseCallCost(row, toolOf(p), p.maxOutputTokens, prices),
+    );
+    if (total() + worst.reduce((a, b) => a + b, 0) > budget) return done('budget');
+    const request = requestFor(row);
+    const checks = [];
+    const usage = [];
+    let cost = 0;
+    for (const [i, provider] of providers.entries()) {
+      const tool = toolOf(provider);
+      const charge = { row: row.id, tool, at: stamp(now()), state: 'held', usd: worst[i] };
+      charges.push(charge);
+      await onCharge(charges, total());
+      const settle = async (used) => {
+        try {
+          charge.usd = costOf(tool, used, prices);
+          charge.state = 'settled';
+        } catch (e) {
+          charge.state = 'unresolved';
+          await onCharge(charges, total());
+          throw e;
+        }
+        await onCharge(charges, total());
+      };
+      let response;
+      try {
+        response = await provider.complete(request);
+      } catch (e) {
+        // A billed answer that failed validation reports its usage on the error.
+        await settle(e.usage).catch(() => {});
+        throw e;
+      }
+      await settle(response.usage);
+      if (response.usage.outputTokens > provider.maxOutputTokens) {
+        throw new Error(`${tool} used more than its limit of ${provider.maxOutputTokens} tokens`);
+      }
+      cost += charge.usd;
+      usage.push({ tool, usage: response.usage });
+      checks.push(checkOf(row, provider, response, now));
+    }
+    const result = { id: row.id, result: resultOf(checks), checks, usage, cost };
+    results.push(result);
+    await onRow(result, total());
+  }
+  return done('done');
 }
 
 const tokenCount = (n) => (typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null);
@@ -209,13 +332,21 @@ export function usageFromBody(provider, body) {
 }
 
 /**
- * A provider from the environment whose complete() also returns usage. The shared provider code
- * does not report token use, so this reads it from each response as it passes through fetch.
+ * A provider from the environment whose every call carries the output limit and whose complete()
+ * also returns usage. The shared provider code neither limits output nor reports token use, so
+ * both are done as each request passes through fetch. When a billed answer fails validation,
+ * the error carries the usage the provider reported (error.usage).
  */
-export function meteredProviderFromEnv(name, env = process.env, fetch = globalThis.fetch) {
+export function meteredProviderFromEnv(
+  name,
+  env = process.env,
+  fetch = globalThis.fetch,
+  { maxOutputTokens = MAX_OUTPUT_TOKENS } = {},
+) {
   let last = null;
   const metered = async (url, init) => {
-    const res = await fetch(url, init);
+    const body = JSON.stringify(withOutputLimit(name, JSON.parse(init.body), maxOutputTokens));
+    const res = await fetch(url, { ...init, body });
     try {
       last = usageFromBody(name, await res.clone().json());
     } catch {
@@ -226,10 +357,16 @@ export function meteredProviderFromEnv(name, env = process.env, fetch = globalTh
   const provider = providerFromEnv(name, env, metered);
   return {
     ...provider,
+    maxOutputTokens,
     async complete(request) {
       last = null;
-      const result = await provider.complete(request);
-      return { ...result, usage: last };
+      try {
+        const result = await provider.complete(request);
+        return { ...result, usage: last };
+      } catch (e) {
+        if (last) e.usage = last;
+        throw e;
+      }
     },
   };
 }

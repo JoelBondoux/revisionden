@@ -254,6 +254,19 @@ describe('onboarding API client', () => {
     expect(init2.method).toBe('DELETE');
   });
 
+  it('reads which subjects a course draws on (W36)', async () => {
+    const views = [
+      {
+        subjectId: 'gcse-combined-science',
+        drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      },
+    ];
+    const fetch = fakeFetch(200, { subjects: views });
+    const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch });
+    expect(await api.getSubjectViews()).toEqual(views);
+    expect(String(fetch.mock.calls[0]![0])).toBe('https://api.test/v1/subjects');
+  });
+
   it('reads and updates the student device subjects', async () => {
     const list = fakeFetch(200, { enrolments: [], toCheckLater: 0 });
     const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch: list });

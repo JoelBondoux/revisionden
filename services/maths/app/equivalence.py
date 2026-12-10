@@ -467,9 +467,11 @@ def is_zero(difference: Expr) -> bool:
 def clearly_different(a: Expr, b: Expr) -> bool:
     """True when two numbers are proved to be different: worked out to 60 digits, they are more
     than 10^-40 apart. This can prove a difference, never an equality (that is ``is_zero``)."""
-    difference = a - b
+    difference = simplify(a - b)
     if difference.free_symbols:
         return False
+    if difference.is_Rational:
+        return difference != 0  # exact arithmetic: any fraction that is not 0 is a difference
     return bool(abs(N(difference, 60)) > Rational(1, 10**40))
 
 
