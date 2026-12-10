@@ -1,0 +1,452 @@
+{
+  "spent_usd": 0.296138,
+  "runs": [
+    {
+      "at": "2026-12-10T17:57:38Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 0,
+      "cost_usd": 0.0956725
+    },
+    {
+      "at": "2026-12-10T17:57:52Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 1,
+      "cost_usd": 0.008195499999999994
+    },
+    {
+      "at": "2026-12-10T17:58:08Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 29,
+      "cost_usd": 0.19227000000000002
+    }
+  ],
+  "charges": [
+    {
+      "row": "gcse-chemistry-fact-3-1-1-001",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:57:38Z",
+      "state": "unresolved",
+      "usd": 0.0956725
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-001",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:57:52Z",
+      "state": "settled",
+      "usd": 0.0015175
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-001",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:57:55Z",
+      "state": "settled",
+      "usd": 0.006678
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-002",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:08Z",
+      "state": "settled",
+      "usd": 0.0015325
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-002",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:10Z",
+      "state": "settled",
+      "usd": 0.008226
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-003",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:17Z",
+      "state": "settled",
+      "usd": 0.00144
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-003",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:19Z",
+      "state": "settled",
+      "usd": 0.002848
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-004",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:22Z",
+      "state": "settled",
+      "usd": 0.001665
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-004",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:25Z",
+      "state": "settled",
+      "usd": 0.003508
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-005",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:28Z",
+      "state": "settled",
+      "usd": 0.0014725
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-005",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:30Z",
+      "state": "settled",
+      "usd": 0.004396
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-006",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:34Z",
+      "state": "settled",
+      "usd": 0.0015175
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-006",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:36Z",
+      "state": "settled",
+      "usd": 0.00838
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-007",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:42Z",
+      "state": "settled",
+      "usd": 0.00155
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-007",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:44Z",
+      "state": "settled",
+      "usd": 0.002644
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-008",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:48Z",
+      "state": "settled",
+      "usd": 0.0015325
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-008",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:50Z",
+      "state": "settled",
+      "usd": 0.0022
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-009",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:53Z",
+      "state": "settled",
+      "usd": 0.00173
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-009",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:58:56Z",
+      "state": "settled",
+      "usd": 0.00344
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-010",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:58:59Z",
+      "state": "settled",
+      "usd": 0.001505
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-010",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:01Z",
+      "state": "settled",
+      "usd": 0.003738
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-011",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:05Z",
+      "state": "settled",
+      "usd": 0.0014875
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-011",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:06Z",
+      "state": "settled",
+      "usd": 0.002608
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-012",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:10Z",
+      "state": "settled",
+      "usd": 0.001625
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-012",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:12Z",
+      "state": "settled",
+      "usd": 0.002502
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-013",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:15Z",
+      "state": "settled",
+      "usd": 0.00169
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-013",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:17Z",
+      "state": "settled",
+      "usd": 0.004774
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-014",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:22Z",
+      "state": "settled",
+      "usd": 0.00154
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-014",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:24Z",
+      "state": "settled",
+      "usd": 0.00283
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-015",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:28Z",
+      "state": "settled",
+      "usd": 0.0016175
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-015",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:30Z",
+      "state": "settled",
+      "usd": 0.007584
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-016",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:36Z",
+      "state": "settled",
+      "usd": 0.0017175
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-016",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:38Z",
+      "state": "settled",
+      "usd": 0.004966
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-017",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:43Z",
+      "state": "settled",
+      "usd": 0.0016575
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-017",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:45Z",
+      "state": "settled",
+      "usd": 0.010738
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-018",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:52Z",
+      "state": "settled",
+      "usd": 0.0016125
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-018",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T17:59:53Z",
+      "state": "settled",
+      "usd": 0.005302
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-019",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T17:59:59Z",
+      "state": "settled",
+      "usd": 0.00162
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-019",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:00Z",
+      "state": "settled",
+      "usd": 0.006052
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-020",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:05Z",
+      "state": "settled",
+      "usd": 0.00153
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-020",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:07Z",
+      "state": "settled",
+      "usd": 0.002464
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-021",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:10Z",
+      "state": "settled",
+      "usd": 0.00165
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-021",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:12Z",
+      "state": "settled",
+      "usd": 0.006736
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-022",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:17Z",
+      "state": "settled",
+      "usd": 0.001965
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-1-022",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:20Z",
+      "state": "settled",
+      "usd": 0.008122
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-001",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:26Z",
+      "state": "settled",
+      "usd": 0.00165
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-001",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:28Z",
+      "state": "settled",
+      "usd": 0.00352
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-002",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:32Z",
+      "state": "settled",
+      "usd": 0.00156
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-002",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:34Z",
+      "state": "settled",
+      "usd": 0.005342
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-003",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:39Z",
+      "state": "settled",
+      "usd": 0.001665
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-003",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:41Z",
+      "state": "settled",
+      "usd": 0.009186
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-004",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:48Z",
+      "state": "settled",
+      "usd": 0.0017475
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-004",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:50Z",
+      "state": "settled",
+      "usd": 0.004164
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-005",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:00:54Z",
+      "state": "settled",
+      "usd": 0.0016025
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-005",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:00:56Z",
+      "state": "settled",
+      "usd": 0.007806
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-006",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:01:02Z",
+      "state": "settled",
+      "usd": 0.00172
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-006",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:01:04Z",
+      "state": "settled",
+      "usd": 0.003622
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-007",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:01:09Z",
+      "state": "settled",
+      "usd": 0.001735
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-007",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:01:11Z",
+      "state": "settled",
+      "usd": 0.003524
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-008",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-10T18:01:20Z",
+      "state": "settled",
+      "usd": 0.0017425
+    },
+    {
+      "row": "gcse-chemistry-fact-3-1-3-008",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-10T18:01:22Z",
+      "state": "settled",
+      "usd": 0.003968
+    }
+  ]
+}
