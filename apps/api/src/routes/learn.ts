@@ -27,7 +27,6 @@ import {
   lookAlikeGroup,
   spreadLookAlikes,
   arrangeApart,
-  lookAlikeFamily,
   warmUpsThenLesson,
   LESSON_LENGTH,
   topicMastery,
@@ -218,6 +217,16 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return picked.map((c) => byId.get(c.itemId)!).map((r) => toLearnItem(r.item, r.topicTitle));
   }
 
+  /** F44: each item's look-alike family, from the stored item (content look_alike included). */
+  async function familiesOf(ids: readonly string[]): Promise<Map<string, string>> {
+    if (ids.length === 0) return new Map();
+    const rows = await db
+      .select({ id: items.id, learningPoint: items.learningPoint, body: items.body })
+      .from(items)
+      .where(inArray(items.id, [...ids]));
+    return new Map(rows.map((r) => [r.id, familyOfItem(r)]));
+  }
+
   /** The lesson with up to 2 warm-ups first: due learning points from the same subject (F5). */
   async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
     if (!subjectId) return list;
@@ -225,18 +234,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     const pickable = await pickableFor(db, studentId, selectable);
     const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
     const warmIds = new Set(warm.map((i) => i.id));
+    const rest = list.filter((i) => !warmIds.has(i.id));
     // F44: warm-ups first, but never next to a lesson question of their family where another
-    // question can go between them.
-    return warmUpsThenLesson(
-      warm,
-      list.filter((i) => !warmIds.has(i.id)),
-      (i) =>
-        lookAlikeFamily({
-          id: i.id,
-          learningPoint: i.learningPoint ?? null,
-          prompt: 'prompt' in i ? i.prompt : 'front' in i ? i.front : null,
-        }),
-    );
+    // question can go between them. One family definition: the stored item's (review of #799).
+    const family = await familiesOf([...warm, ...rest].map((i) => i.id));
+    return warmUpsThenLesson(warm, rest, (i) => family.get(i.id) ?? `item:${i.id}`);
   }
 
   app.get('/lesson', async (c) => {

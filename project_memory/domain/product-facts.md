@@ -487,7 +487,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   top-up from other topics). A completed topic must pass a content check that a standard lesson
   (10 questions, core `LESSON_LENGTH`) needs no repeat: core `lessonNeedsRepeat`, same family rule.
 - Owner target (2026-12-10): "For the final product I would not want kind twice at all on any
-  subject": no look-alike family twice in one lesson, all subjects, enforced for topics declared
+  subject", refined to "no identically feeling question twice" (the unit is the look-alike
+  family; a genuinely different form of the same kind is a different family): no family twice in one lesson, all subjects, enforced for topics declared
   complete by S4's topic-variety check; no app behaviour change until then. Owner follow-up
   ("...Or even in a 6 question run..."): every run of any length; when the pool has enough
   families, selection must pick distinct families (F45, to come).

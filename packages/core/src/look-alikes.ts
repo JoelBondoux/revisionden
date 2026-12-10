@@ -122,15 +122,19 @@ export function lookAlikeGroup(item: { id: string; learningPoint?: string | null
  * so every seed of one stem gives the same text ("In this floating point format the …").
  */
 export function stemOpening(prompt: string): string {
-  return prompt
-    .replace(/\b[01]{4,}\b/g, '#')
-    .replace(/\b(0x)?[0-9A-F]{2,}\b/g, '#')
-    .replace(/-?\d+(\.\d+)?/g, '#')
-    .toLowerCase()
-    .trim()
-    .split(/\s+/)
-    .slice(0, 6)
-    .join(' ');
+  return (
+    prompt
+      .replace(/\b[01]{4,}\b/g, '#')
+      // Hexadecimal: upper case, or any case with a digit in it (so "bad" and "face" stay words).
+      .replace(/\b(0x)?[0-9A-F]{2,}\b/g, '#')
+      .replace(/\b(0x)?(?=[0-9a-f]*\d)[0-9a-f]{2,}\b/gi, '#')
+      .replace(/-?\d+(\.\d+)?/g, '#')
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)
+      .slice(0, 6)
+      .join(' ')
+  );
 }
 
 /**

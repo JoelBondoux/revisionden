@@ -32,6 +32,11 @@ describe('look-alike families', () => {
       stemOpening('In this floating point format the mantissa is 10010 and the exponent 0101.'),
     );
     expect(stemOpening('Convert 2F to denary.')).toBe(stemOpening('Convert 9A to denary.'));
+    // Stand-in review of #799 (P2): lower-case hex is masked too, but ordinary words made of the
+    // letters a to f are not.
+    expect(stemOpening('Convert 2f to denary.')).toBe(stemOpening('Convert 3a to denary.'));
+    expect(stemOpening('Convert 2f to denary.')).toBe(stemOpening('Convert 9A to denary.'));
+    expect(stemOpening('A bad face was added')).toBe('a bad face was added');
     expect(stemOpening('Processes A, B, C and D arrive at 0, 2, 4, 6')).toBe(
       'processes a, b, c and d',
     );

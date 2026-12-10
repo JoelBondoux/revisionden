@@ -114,8 +114,10 @@
     calls core's `lessonNeedsRepeat` (in `packages/core/src/look-alikes.ts`), which uses the
     same family rule as the app.
   - The target for a finished product (owner, 2026-12-10: "For the final product I would not
-    want kind twice at all on any subject"): no look-alike family twice within one lesson, in
-    every subject. Until a topic has enough kinds, lessons stay as above and the order keeps
+    want kind twice at all on any subject", refined the same day to **"no identically feeling
+    question twice"**): no look-alike family twice within one lesson, in every subject. The unit
+    is the family: the same kind of question in a genuinely different form (reversed, a different
+    thing asked, a different answer format) is a different family and may appear. Until a topic has enough kinds, lessons stay as above and the order keeps
     look-alikes apart; the content check holds every topic declared complete to the strict rule.
     The owner added (2026-12-10): "...Or even in a 6 question run...": the rule is for every
     run, whatever its length (starting test, 5-a-day, warm-ups, recall, lessons). Where the
