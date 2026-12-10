@@ -330,16 +330,16 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 - percentage yield = actual yield ÷ theoretical yield × 100 (DfE-C8.7.1, a separate-science
   leaf), asked three ways: 3 templates, 15 draft items.
 - The DfE states no chemistry formulas, so the formula is a **definition** standard result
-  (`gcse-chemistry-result-percentage-yield`) awaiting the owner's sign-off. Each item names it
-  in `relies_on` and cites only its DfE leaf, so it cannot be verified before the definition is.
+  (`gcse-chemistry-result-percentage-yield`), signed off by the owner on 2026-12-08. Each item
+  names it in `relies_on` and cites only its DfE leaf.
 - Parameters: a whole-number percentage from 10 to 95 in fives, and a theoretical yield from 4
   to 200 g in fours, so the actual yield is exact to one decimal place and never above the
   theoretical yield. Exact fractions, no rounding, as in physics.
 - The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
 - `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
   tenths of a gram, by repeated addition.
-- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for the
-  stack to be reviewed and for the owner's sign-off of the chemistry results).
+- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for
+  this first batch to be reviewed).
 
 ## Later
 

@@ -2,8 +2,8 @@
 
 Decision 0014 and the lead's rulings of 2026-12-08: built from the DfE subject content only; no
 AQA document is read or cited. The DfE states no chemistry formulas, so the formula is a
-definition in content/standard-results/gcse-chemistry.json that the items rely on; they stay
-draft until the owner signs it off.
+definition in content/standard-results/gcse-chemistry.json that the items rely on (signed off by
+the owner on 2026-12-08). The items stay draft until their own checks are complete.
 
 percentage yield = actual yield ÷ theoretical yield × 100, asked three ways. The parameters are a
 whole-number percentage below 100 and a whole-number theoretical yield, chosen so the actual yield

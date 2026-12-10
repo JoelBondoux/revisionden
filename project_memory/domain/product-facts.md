@@ -359,8 +359,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
-  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition, which awaits
-  the owner's sign-off, and cite only their DfE leaf. Exact values, no rounding; a yield is
+  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition (signed off
+  by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
+  their own checks are complete. Exact values, no rounding; a yield is
   never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
