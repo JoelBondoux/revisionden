@@ -117,7 +117,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
   `parametric_derivative`, `differential_equation`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
-  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
+  `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
+  given in the question, never its equation. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -133,9 +135,16 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
-`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
 reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
 on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
 options should be mistakes a student could really make (the other axis, the opposite turn, the
@@ -244,8 +253,8 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 15 draft chemistry items (percentage
-yield).
+`content/items/gcse-chemistry/templated/` holds the first 50 draft chemistry items (percentage
+yield, concentration in g/dm³, moles from mass, gas volume).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -276,8 +285,16 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
-software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
-is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
+software". All 35 list `facts` and need individual human approval.
+Items, strand 5b (SQL, 1.3.2 (d)): 35 template items (5 templates), all draft, with the query in
+`code` as `sql` and the table as one prompt sentence (lead ruling 2026-12-09). They cite OCR by
+location and quote the DfE line on databases. All 35 list `facts` and need individual human
+approval. The app shows the query as an "SQL query" code block (F41, W37).
+
+Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all draft: run length
+encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
+stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
+list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

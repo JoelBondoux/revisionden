@@ -43,9 +43,10 @@ const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
 const engineWorked = (item) =>
   MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 // Verify methods whose answer is a list of solutions, not one expression.
-const SOLUTION_METHODS = new Set(['solve', 'derivative_roots']);
+const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection']);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py). The verify block is sent as it is, under kind = method.
+// functions.py, partial_fractions.py, coordinate.py). The verify block is sent as it is, under
+// kind = method.
 const COMPUTED_METHODS = new Set([
   'derivative',
   'integral',
@@ -57,6 +58,11 @@ const COMPUTED_METHODS = new Set([
   'implicit_derivative',
   'parametric_derivative',
   'differential_equation',
+  'line',
+  'circle',
+  'circle_tangent',
+  'intersection',
+  'cartesian',
 ]);
 
 async function filesUnder(dir) {
@@ -954,6 +960,7 @@ export function mathsChecks(items) {
   for (const item of items) {
     // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const roots = item.verify?.mode === 'roots';
     const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'multiple_choice' && item.verify) {
       // The engine must prove the keyed option and prove every other option wrong.
@@ -964,8 +971,14 @@ export function mathsChecks(items) {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
-        ...(complex || matrix ? { expression: item.verify.expression } : fields),
+        kind: complex
+          ? 'complex_value'
+          : matrix
+            ? 'matrix_value'
+            : roots
+              ? 'roots_value'
+              : (method ?? 'value'),
+        ...(complex || matrix || roots ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -984,6 +997,25 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (roots) {
+        // Roots of polynomials (S7): the answer is plain notation; an answer with an = sign is an
+        // equation, right when it is the expected polynomial = 0 times any number but 0.
+        checks.push({
+          id: item.id,
+          kind: 'roots_expression',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'roots', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (matrix) {
         checks.push({
           id: item.id,

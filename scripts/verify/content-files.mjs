@@ -23,11 +23,21 @@ export async function replaceInFile(root, file, data) {
   } else {
     throw new Error(`${data.id} is not in ${file}`);
   }
+  await writeFile(path, await formatJson(next));
+}
+
+/** The repository's JSON layout for data: prettier over compact JSON.stringify. */
+async function formatJson(data) {
   const options = (await prettier.resolveConfig(join(REPO_ROOT, 'package.json'))) ?? {};
-  await writeFile(
-    path,
-    await prettier.format(JSON.stringify(next), { ...options, parser: 'json' }),
-  );
+  return prettier.format(JSON.stringify(data), { ...options, parser: 'json' });
+}
+
+/**
+ * JSON text in the layout every content writer uses, whatever layout it came in. Template
+ * items must match it, so a template run and a check that writes back agree (lead, 2026-12-10).
+ */
+export async function canonicalJson(text) {
+  return formatJson(JSON.parse(text));
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
