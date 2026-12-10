@@ -16,6 +16,7 @@ import {
   dailySetProgress,
   localDate,
   selectDailySet,
+  lookAlikeGroup,
   type Candidate,
   type DailySetResponse,
 } from '@revisionden/core';
@@ -60,7 +61,12 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
     const level = new Map(levels.map((m) => [m.topicId, Math.round(m.value * 100)]));
     // Extended answers are not marked in the lesson player, so they never finish a set.
     const rows = await db
-      .select({ id: items.id, topicId: items.topicId, type: items.type })
+      .select({
+        id: items.id,
+        topicId: items.topicId,
+        type: items.type,
+        learningPoint: items.learningPoint,
+      })
       .from(items)
       .where(
         and(
@@ -86,8 +92,9 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
             topicId: r.topicId,
             kind: 'flashcard',
             due: (dueAt.get(r.id) ?? nowMs) <= nowMs,
+            group: lookAlikeGroup(r),
           }
-        : { itemId: r.id, topicId: r.topicId, kind: 'question' },
+        : { itemId: r.id, topicId: r.topicId, kind: 'question', group: lookAlikeGroup(r) },
     );
     const topicSubject = new Map(practised.map((p) => [p.topicId, p.subjectId]));
     /** Warm-ups due on the review ladder (F5), then the usual picks, from some subjects. */
