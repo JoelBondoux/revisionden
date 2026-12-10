@@ -319,6 +319,25 @@ def test_a_graph_function_is_real_in_every_part_as_written():
         assert "real" in _refused("trig_graph", function=function, **wave), function
 
 
+@pytest.mark.parametrize("kind, check", [
+    ("triangle", {"a": "3x/x", "b": "4", "c": "5", "find": "area", "answer": "6"}),
+    ("triangle", {"a": "3", "b": "4", "C": "90 + 0/x", "find": "c", "unit": "degrees",
+                  "answer": "5"}),
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "area", "answer": "6 + 0/x"}),
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "area", "answer": "6x/x"}),
+    ("sector", {"radius": "6 + 0*ln(x)", "angle": "pi/3", "unit": "radians", "find": "area",
+                "answer": "6pi"}),
+    ("sector", {"radius": "6", "angle": "pi/3", "unit": "radians", "find": "area",
+                "answer": "6pi*k/k"}),
+    ("trig_graph", {"function": "3sin(2x)", "unit": "degrees", "find": "period",
+                    "answer": "180x/x"}),
+])
+def test_a_number_has_no_letter_in_it_as_written(kind, check):
+    """Found by reviewing the sequences checks and the same here: x/x reads as 1 and 6 + 0/x as
+    6, so a letter that cancels got through every field that should hold a number."""
+    assert "number" in _refused(kind, **check)
+
+
 def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
     """Nothing here is solved, searched or expanded: each answer is one formula from the sine or
     cosine rule or the sector formulas, on input the reader has already bounded."""

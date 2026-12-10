@@ -40,8 +40,8 @@ def _number(check: dict, name: str) -> Expr:
     if not isinstance(text, str):
         raise ValueError(f"{name} must be a number written as text")
     number = read(text)
-    if number.free_symbols:
-        raise ValueError(f"{name} must be a real number")
+    if read(text, evaluate=False).free_symbols:          # as written: 3x/x is not the number 3
+        raise ValueError(f"{name} must be a real number, with no letter in it")
     try:
         written_here(text, {}, name)
         return real_here(number, what=name)
@@ -71,7 +71,10 @@ def _in_unit(value: Expr, unit: str) -> Expr:
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
-    # Real in every part, as written, like the givens: 6 + sqrt(-1) - sqrt(-1) is not 6.
+    # A number as written, like the givens: no letter in it (6x/x is not 6), and real in every
+    # part (6 + sqrt(-1) - sqrt(-1) is not 6).
+    if read(check["answer"], evaluate=False).free_symbols:
+        raise ValueError(f"{check['answer']} must be a number, with no letter in it")
     written_here(check["answer"], {}, check["answer"])
     if same_value(value, read(check["answer"])):
         return None
