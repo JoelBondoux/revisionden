@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-01",
+    "topic": "gcse-chemistry-7-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-4-1-lp-gas-volume-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 74.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "3.1", "unit": "mol" },
+    "verify": { "expression": "(372/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 74.4 ÷ 24", "A1 for 3.1"],
+    "hint": "Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.",
+    "explanation": "Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 74.4 ÷ 24 = 3.1 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-02",
+    "topic": "gcse-chemistry-7-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-4-1-lp-gas-volume-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 86.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "3.6", "unit": "mol" },
+    "verify": { "expression": "(432/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 86.4 ÷ 24", "A1 for 3.6"],
+    "hint": "Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.",
+    "explanation": "Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 86.4 ÷ 24 = 3.6 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-03",
+    "topic": "gcse-chemistry-7-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-4-1-lp-gas-volume-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 45.6 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "1.9", "unit": "mol" },
+    "verify": { "expression": "(228/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 45.6 ÷ 24", "A1 for 1.9"],
+    "hint": "Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.",
+    "explanation": "Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 45.6 ÷ 24 = 1.9 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:14Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-04",
+    "topic": "gcse-chemistry-7-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-4-1-lp-gas-volume-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 81.6 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "3.4", "unit": "mol" },
+    "verify": { "expression": "(408/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 81.6 ÷ 24", "A1 for 3.4"],
+    "hint": "Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.",
+    "explanation": "Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 81.6 ÷ 24 = 3.4 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:15Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-05",
+    "topic": "gcse-chemistry-7-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-4-1-lp-gas-volume-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The molar gas volume at room temperature and pressure is 24 dm³. A sample of a gas has a volume of 38.4 dm³ at room temperature and pressure. Calculate the amount of gas in the sample. Give your answer in moles (mol).",
+    "answer": { "value": "1.6", "unit": "mol" },
+    "verify": { "expression": "(192/5) / 24" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 38.4 ÷ 24", "A1 for 1.6"],
+    "hint": "Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.",
+    "explanation": "Volume of gas = amount of gas × molar gas volume, so amount of gas = volume of gas ÷ molar gas volume = 38.4 ÷ 24 = 1.6 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-gas-volume", "gcse-chemistry-result-molar-gas-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas v1",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Generated from template gcse-chemistry-7-4-1-gas-volume-find-amount-of-gas (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T12:23:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:23:56Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T12:24:15Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

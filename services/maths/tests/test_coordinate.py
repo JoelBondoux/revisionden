@@ -582,8 +582,8 @@ def test_line_and_circle_answers_are_compared_by_the_one_same_equation_rule():
     from pathlib import Path
 
     source = (Path(__file__).resolve().parents[1] / "app" / "coordinate.py").read_text()
-    # The equation check itself (not its true/false wrapper), so its errors stay errors.
-    assert "from app.equation import equation" in source and "equation({" in source
+    # The equation check's own rule (same_curve raises its errors), so its errors stay errors.
+    assert "from app.equation import" in source and "same_curve(curve, answer" in source
     assert "p * b - q * a" not in source and "answer.as_expr() - k *" not in source
     # The rule's own behaviour shows through: a restricted form is not the same line.
     assert not ok("line", through=[1, 3], gradient=2, answer="(y - 3)/(x - 1) = 2")
@@ -698,3 +698,212 @@ def test_a_cartesian_answer_must_be_defined_where_the_curve_is():
     assert ok("cartesian", x="2t", y="t^2", answer="y = sqrt(x^4)/4")
     assert ok("cartesian", x="1/t", y="t", answer="y = 1/x")
     assert ok("cartesian", x="1/t", y="t", answer="x = 1/y")
+
+
+# --- what bounds the work: the size of an equation as written (Codex, 2026-12-10) ---------------
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("intersection", {"equations": ["((((x+y)^50)^50)^50)^50 = 0", "y = x"], "find": "x",
+                      "solutions": ["0"]}),
+    ("intersection", {"equations": ["y = x", "(x + y + 1)^50*(x - y + 2)^50 = 0"], "find": "x",
+                      "solutions": ["0"]}),
+    ("line", {"equation": "((((x+y)^50)^50)^50)^50 = 0", "find": "gradient", "answer": "1"}),
+    ("circle", {"equation": "((((x+y)^50)^50)^50)^50 = 0", "find": "radius", "answer": "1"}),
+    # The same for every other expression this module multiplies out, cancels or solves.
+    ("cartesian", {"x": "(((t+1)^50)^50)^50", "y": "t", "answer": "y = x"}),
+    ("cartesian", {"x": "t", "y": "t^2", "answer": "y = ((((x+1)^50)^50)^50)^50"}),
+    ("intersection", {"equations": ["y = x", "y = 0"], "find": "x",
+                      "solutions": ["((((x+1)^50)^50)^50)^50"]}),
+    ("line", {"through": [1, 3], "gradient": 2, "answer": "y = ((((x+1)^50)^50)^50)^50"}),
+    # Not a power of a power, so the reader takes it; too large all the same, by this module's
+    # own count of what is written.
+    ("line", {"equation": "(x + y + 1)^50*(x - y + 2)^50 = 0", "find": "gradient", "answer": "1"}),
+    ("circle", {"equation": "(x + y + 1)^50*(x - y + 2)^50 = 0", "find": "radius", "answer": "1"}),
+    ("cartesian", {"x": "(t + 1)^50*(t + 2)^50", "y": "t", "answer": "y = x"}),
+    ("cartesian", {"x": "t", "y": "t^2", "answer": "y = (x + 1)^50*(x + 2)^50"}),
+    ("line", {"through": [1, 3], "gradient": 2, "answer": "y = (x + 1)^50*(x + 2)^50"}),
+])
+def test_an_equation_too_large_to_multiply_out_is_refused_before_it_is_expanded(kind, check):
+    """Each written exponent is within the reader's limit, but a power of a power is one term of
+    degree 6,250,000: multiplying it out never finished. The size is read from what is written
+    and refused first: a power of a power by the reader itself (its exponents multiply past its
+    limit), anything else too large by this module's count of terms and degree."""
+    message = error(kind, **check)
+    assert message.startswith("could not check"), message
+    assert "too large" in message or "Exponents larger than 50" in message, message
+
+
+# --- a part that is not real, wherever it is written (Codex on #518, 2026-12-10) --------------
+
+NOT_REAL = [
+    ("circle", {"equation": "(x - sqrt(-1))^2 + y^2 = 1", "find": "radius", "answer": "1"}),
+    # The parts that are not real cancel, or multiply to a real number: still not real as written.
+    ("circle", {"equation": "x^2 + y^2 + sqrt(-1) = 1 + sqrt(-1)", "find": "radius",
+                "answer": "1"}),
+    ("circle", {"equation": "x^2 + y^2 = sqrt(-1)*sqrt(-1) + 2", "find": "radius", "answer": "1"}),
+    ("circle", {"equation": "x^2 + y^2 = ln(-1)^2 + 20", "find": "centre_x", "answer": "0"}),
+    ("circle", {"equation": "x^2 + y^2 = 1", "find": "radius", "answer": "sqrt(-1)*sqrt(-1) + 2"}),
+    ("line", {"equation": "y = x + sqrt(-1)^2", "find": "gradient", "answer": "1"}),
+    ("line", {"equation": "y = x", "find": "gradient", "answer": "sqrt(-1)^2 + 2"}),
+    ("line", {"through": [0, 0], "parallel_to": "y = x + sqrt(-4)*sqrt(-4)", "answer": "y = x"}),
+    ("intersection", {"equations": ["y = x + sqrt(-1)^2", "y = 0"], "find": "x",
+                      "solutions": ["1"]}),
+    ("intersection", {"equations": ["y = x", "y = 0"], "find": "x",
+                      "solutions": ["sqrt(-1)^2 + 1"]}),
+    ("cartesian", {"x": "t + sqrt(-1)^2", "y": "t", "answer": "y = x + 1"}),
+    ("cartesian", {"x": "t", "y": "t + ln(-1) - ln(-1)", "answer": "y = x"}),
+]
+
+
+@pytest.mark.parametrize(("kind", "check"), NOT_REAL)
+def test_a_written_part_that_is_not_real_is_an_error_even_when_it_cancels(kind, check):
+    """(x - sqrt(-1))^2 + y^2 = 1 completed the square to an imaginary centre and radius 1, and
+    passed. Coordinate geometry is in real x and y: every constant part must be real as written,
+    in every expression this module reads, as a number field already had to be."""
+    message = error(kind, **check)
+    assert message.startswith("could not check") and "real numbers" in message, message
+
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("circle", {"equation": "(x - sqrt(2))^2 + y^2 = pi^2", "find": "radius", "answer": "pi"}),
+    ("circle", {"equation": "x^2 + y^2 = e^2 + ln(2) - ln(2)", "find": "radius", "answer": "e"}),
+    ("line", {"equation": "y = sin(1)*x + 2^(1/3)", "find": "gradient", "answer": "sin(1)"}),
+    ("line", {"equation": "2y = -x + 1", "find": "gradient", "answer": "-1/2"}),
+])
+def test_real_constants_however_written_are_still_read(kind, check):
+    assert run_check({"id": "c", "kind": kind, **check}) == {"id": "c", "ok": True}
+
+
+# --- the same answer whatever the hash seed (a failure seen once locally and once in CI) ------
+
+SEED_CHECKS = [
+    {"kind": "cartesian", "x": "5 + 6cos(t)", "y": "0 + 6sin(t)",
+     "answer": "36(x - 5)^2 + 36(y - 0)^2 = 1296"},
+    {"kind": "circle", "centre": ["1 - 0", "2 - 0*3"], "radius": "3 - 0", "find": "radius",
+     "answer": "3 - 0"},
+    {"kind": "line", "equation": "y - 0 = 2(x - 0) + 1 - 0", "find": "gradient", "answer": "2"},
+]
+
+
+@pytest.mark.parametrize("seed", [10, 13, 24, 39, 62, 76])
+def test_a_written_minus_zero_is_real_under_every_hash_seed(seed):
+    """SymPy cannot be asked whether an unevaluated -1*0 is real: for some orders of its own
+    bookkeeping (they follow the hash seed) it raises instead of answering, and y - 0 was then
+    "not defined in the real numbers" about one run in twenty. Only worked-out values are asked.
+    The seeds are ones that failed; each runs in its own process, since a seed is fixed at start."""
+    import json
+    import os
+    import subprocess
+    import sys
+
+    code = ("import json, sys; from app.content_check import run_check; "
+            "print(json.dumps([run_check({'id': 'c', **c}) for c in json.loads(sys.argv[1])]))")
+    done = subprocess.run([sys.executable, "-c", code, json.dumps(SEED_CHECKS)],
+                          capture_output=True, text=True, timeout=120, check=True,
+                          env={**os.environ, "PYTHONHASHSEED": str(seed)})
+    assert json.loads(done.stdout) == [{"id": "c", "ok": True}] * len(SEED_CHECKS)
+
+
+# --- what bounds the work: multiples of the angle (Codex on #518, 2026-12-10) -----------------
+
+@pytest.mark.parametrize(("x", "y"), [
+    ("cos(1000000t)", "sin(t)"),          # Codex: the multiple-angle formula was expanded first
+    ("tan(1000000t)", "tan(t)"), ("sin(t)", "cos(-1000000t)"), ("cos(1000000t + pi)", "sin(t)"),
+    ("cos(4t)^50", "sin(t)"), ("cos(5t)^5*sin(5t)^5", "sin(t)"), ("cos(26t)", "sin(t)"),
+    ("sin(t)", "1/(cos(13t)^2 + 1)^2"),
+])
+def test_a_large_multiple_of_the_angle_is_refused_before_it_is_expanded(x, y):
+    """cos(1000000t) is 13 characters and its multiple-angle formula never finished expanding.
+    The degree the expansion would give is read from what is written (cos(kt) is degree 2k in
+    tan(t/2); products add, powers multiply) and refused before anything is expanded."""
+    import time
+    start = time.monotonic()
+    message = error("cartesian", x=x, y=y, answer="y = x")
+    assert message.startswith("could not check") and "too large" in message, message
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize(("x", "y"), [
+    ("cos(sin(1000000t))", "sin(t)"), ("cos(1000000t^2)", "sin(t)"), ("cos(t^2)", "sin(t)"),
+    ("cos(t + 1 + sqrt(2) + sqrt(3) + sqrt(5) + sqrt(6) + sqrt(7) + sqrt(10) + sqrt(11) + sqrt(13)"
+     " + sqrt(14) + sqrt(15) + sqrt(17) + sqrt(19) + sqrt(21) + sqrt(22) + sqrt(23))", "sin(t)"),
+    ("cos(1000000/t)", "sin(t)"), ("sin(cos(t))", "cos(t)"), ("cos(sqrt(2)t)", "sin(t)"),
+    ("cos(t/2)", "sin(t)"), ("cos(t + 1)", "sin(t)"),
+])
+def test_an_angle_that_is_not_a_whole_multiple_of_the_parameter_is_refused_unexpanded(x, y):
+    """Only sin, cos and tan of kt (+ a multiple of pi/2) can be eliminated. Anything else was
+    an error already, but only after SymPy had expanded it, which for a function of a function
+    or a sum of many terms did not finish."""
+    import time
+    start = time.monotonic()
+    message = error("cartesian", x=x, y=y, answer="y = x")
+    assert "only sin, cos and tan" in message, message
+    assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize("check", [
+    {"x": "cos(t + pi)", "y": "sin(pi/2 - t)", "answer": "y = -x", "x_range": [["-1", "1"]]},
+    {"x": "3cos(t)", "y": "2sin(t)", "answer": "4x^2 + 9y^2 = 36"},
+    {"x": "cos(2t)", "y": "cos(t)", "answer": "x = 2y^2 - 1", "y_range": [["-1", "1"]]},
+    {"x": "2 + 3cos(-t)", "y": "1 + 3sin(t + 2pi)", "answer": "(x - 2)^2 + (y - 1)^2 = 9"},
+])
+def test_ordinary_trigonometric_curves_are_still_eliminated(check):
+    assert run_check({"id": "c", "kind": "cartesian", **check}) == {"id": "c", "ok": True}
+
+
+# --- what bounds the work: the circle through three points (S6's own sweep, 2026-12-10) -------
+
+@pytest.mark.parametrize(("points", "find", "answer"), [
+    ([["sqrt(2)", "sqrt(7)"], ["sqrt(3)", "sqrt(6)"], ["sqrt(5)", "2"]], "radius", "3"),
+    ([["sqrt(2)", "sqrt(7)"], ["sqrt(3)", "sqrt(6)"], ["sqrt(5)", "2"]], "centre_x", "0"),
+    ([["sqrt(2)", "sqrt(3)"], ["sqrt(5)", "sqrt(7)"], ["sqrt(11)", "sqrt(13)"]], "radius", None),
+    ([["1 + sqrt(2)", "2 + sqrt(7)"], ["1 + sqrt(3)", "2 + sqrt(6)"], ["1 - sqrt(5)", "4"]],
+     "centre_y", "2"),
+])
+def test_a_circle_through_three_points_with_surds_is_found_at_once(points, find, answer):
+    """Three points with a different surd in each coordinate: the general solver did not finish
+    on the three equations. The centre is now written down directly (the standard formula), so
+    the only work left is deciding the answer."""
+    import time
+    start = time.monotonic()
+    result = run_check({"id": "c", "kind": "circle", "points": points, "find": find,
+                        "answer": answer or "1"})
+    # Six different surds (the case that did not finish): decided, and 1 is not its radius.
+    assert result == ({"id": "c", "ok": True} if answer else
+                      {"id": "c", "ok": False, "error": "1 is not the radius of the circle"})
+    assert time.monotonic() - start < 5
+
+
+# --- an answer is compared with the curve itself, never with its printed form (Codex on #518) --
+
+@pytest.mark.parametrize(("kind", "check"), [
+    ("line", {"through": ["0", "0"], "gradient": "arctan(2)", "answer": "y = arctan(2)*x"}),
+    ("line", {"through": ["0", "0"], "gradient": "arsinh(2)", "answer": "y = arsinh(2)x"}),
+    ("line", {"through": ["0", "arccos(1/3)"], "gradient": "2", "answer": "y = 2x + arccos(1/3)"}),
+    ("line", {"through": ["0", "artanh(1/2)"], "gradient": "arcosh(2)",
+              "answer": "y - artanh(1/2) = arcosh(2)x"}),
+    ("circle", {"centre": ["arcsin(1/3)", "0"], "radius": "2",
+                "answer": "(x - arcsin(1/3))^2 + y^2 = 4"}),
+    ("circle_tangent", {"centre": ["0", "0"], "radius": "arctan(1)", "at": ["arctan(1)", "0"],
+                        "answer": "x = arctan(1)"}),
+    # Still right, and still compared as before.
+    ("line", {"through": ["0", "0"], "gradient": "e", "answer": "y = e*x"}),
+    ("line", {"through": ["0", "abs(-3)"], "gradient": "sinh(1)", "answer": "y = sinh(1)x + 3"}),
+])
+def test_a_curve_with_an_inverse_function_in_it_is_compared_without_printing_it(kind, check):
+    """The engine's own line or circle used to be printed and read back to compare it with the
+    answer. SymPy prints arctan as atan, which the reader does not know, so y = arctan(2)x could
+    never be right. The curve is now compared as it is, and nothing is read back."""
+    assert run_check({"id": "c", "kind": kind, **check}) == {"id": "c", "ok": True}
+
+
+def test_the_wrong_line_is_still_wrong_when_it_holds_an_inverse_function():
+    assert "is not the line" in error("line", through=["0", "0"], gradient="arctan(2)",
+                                      answer="y = arctan(3)*x")
+
+
+def test_no_curve_is_printed_and_read_back():
+    import inspect
+
+    from app import coordinate
+    assert "str(curve)" not in inspect.getsource(coordinate)

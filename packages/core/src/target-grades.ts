@@ -99,15 +99,132 @@ export const GRADE_SCALES: readonly GradeScale[] = [
   },
 ];
 
-/** The grades a target can take for this enrolment, best first, or null when none is cited. */
-export function gradeScaleFor(enrolment: {
-  subjectId: string;
-  board: string;
-  tier: string;
-}): readonly string[] | null {
-  const scale = GRADE_SCALES.find(
-    (s) => s.subjectId === enrolment.subjectId && s.board === enrolment.board,
+/**
+ * A content subject's award (content/subjects `award`, synced to `subject_views`). Only a double
+ * award (GCSE Combined Science) changes the scale; a single award uses the subject's own.
+ */
+export type SubjectAward = 'double';
+
+/** A grade scale fixed by the award, the same for every subject and board with that award. */
+export interface AwardGradeScale {
+  award: SubjectAward;
+  grades: GradeScale['grades'];
+  citations: readonly ScaleCitation[];
+}
+
+/**
+ * Ofqual's rules for GCSE Combined Science (Ofqual's subject-level conditions; publication page
+ * updated 13 July 2015). Read fresh from gov.uk on 2026-12-09 (lead ruling, F40).
+ */
+const OFQUAL_GCSE_COMBINED_SCIENCE_SUBJECT_LEVEL = {
+  source_type: 'ofqual',
+  publisher: 'Ofqual',
+  title: 'GCSE Subject Level Conditions and Requirements for Combined Science',
+  document_ref: 'gov.uk publication, July 2015',
+  url: 'https://assets.publishing.service.gov.uk/media/5d35b71aed915d0d083f29b7/gcse-subject-level-conditions-and-requirements-for-combined-science.pdf',
+  location:
+    'Tiering requirements, Awarding of grades in each tier, paragraphs 6 and 7 (page 18; PDF page 19)',
+  retrieved_at: '2026-12-09',
+  sha256: 'ff58cd4e87e3501baf741f8467caa345993d01d0afc2a219c96c0ced105880bd',
+} as const;
+
+/** The 17 paired grades, best first, as Ofqual lists them. */
+const DOUBLE_AWARD_GRADES = [
+  '9-9',
+  '9-8',
+  '8-8',
+  '8-7',
+  '7-7',
+  '7-6',
+  '6-6',
+  '6-5',
+  '5-5',
+  '5-4',
+  '4-4',
+  '4-3',
+  '3-3',
+  '3-2',
+  '2-2',
+  '2-1',
+  '1-1',
+] as const;
+const pairedRange = (best: string, worst: string) =>
+  DOUBLE_AWARD_GRADES.slice(
+    DOUBLE_AWARD_GRADES.indexOf(best as never),
+    DOUBLE_AWARD_GRADES.indexOf(worst as never) + 1,
   );
+
+export const AWARD_GRADE_SCALES: readonly AwardGradeScale[] = [
+  {
+    award: 'double',
+    grades: {
+      foundation: [...pairedRange('5-5', '1-1'), 'U'],
+      // 4-4 to 9-9, plus the 4-3 Ofqual allows just below the 4-4 boundary.
+      higher: [...pairedRange('9-9', '4-3'), 'U'],
+      all: [...DOUBLE_AWARD_GRADES, 'U'],
+    },
+    citations: [
+      {
+        ...OFQUAL_GCSE_QUALIFICATION_LEVEL,
+        location: 'Specified levels of attainment for GCSE double award qualifications',
+        retrieved_at: '2026-12-09',
+        quote:
+          'An awarding organisation must ensure that the specified levels of attainment for a GCSE double award qualification which it makes available take the form of a 17-point scale in the following format, with 9-9 representing the highest level of attainment –',
+        supports: ['double award grade scale 9-9 to 1-1'],
+      },
+      {
+        ...OFQUAL_GCSE_QUALIFICATION_LEVEL,
+        location: 'Specified levels of attainment for GCSE double award qualifications',
+        retrieved_at: '2026-12-09',
+        quote:
+          '9-9, 9-8, 8-8, 8-7, 7-7, 7-6, 6-6, 6-5, 5-5, 5-4, 4-4, 4-3, 3-3, 3-2, 2-2, 2-1, 1-1',
+        supports: ['double award grade scale 9-9 to 1-1'],
+      },
+      {
+        ...OFQUAL_GCSE_QUALIFICATION_LEVEL,
+        location: 'Specified levels of attainment for GCSE double award qualifications',
+        retrieved_at: '2026-12-09',
+        quote:
+          'A Learner who does not meet the criteria to be awarded a specified level of attainment on the above scale must be issued with a result of ‘unclassified’.',
+        supports: ['grade U'],
+      },
+      {
+        ...OFQUAL_GCSE_COMBINED_SCIENCE_SUBJECT_LEVEL,
+        quote:
+          'A Learner who takes foundation tier assessments must be awarded a grade within the range of 1-1 to 5-5, or be unclassified.',
+        supports: ['foundation tier grades'],
+      },
+      {
+        ...OFQUAL_GCSE_COMBINED_SCIENCE_SUBJECT_LEVEL,
+        quote:
+          'A Learner who takes higher tier assessments must be awarded a grade within the range of 4-4 to 9-9, or be unclassified.',
+        supports: ['higher tier grades'],
+      },
+      {
+        ...OFQUAL_GCSE_COMBINED_SCIENCE_SUBJECT_LEVEL,
+        quote:
+          'However, if the mark achieved by such a Learner is a small number of marks below the lower 4-4 grade boundary, that Learner may be awarded a grade 4-3.',
+        supports: ['higher tier grade 4-3'],
+      },
+    ],
+  },
+];
+
+/**
+ * The grades a target can take for this enrolment, best first, or null when none is cited. A
+ * double-award subject (from content, never a subject id) takes the paired scale on any board.
+ */
+export function gradeScaleFor(
+  enrolment: {
+    subjectId: string;
+    board: string;
+    tier: string;
+  },
+  award?: SubjectAward | null,
+): readonly string[] | null {
+  const scale = award
+    ? AWARD_GRADE_SCALES.find((s) => s.award === award)
+    : GRADE_SCALES.find((s) => s.subjectId === enrolment.subjectId && s.board === enrolment.board);
   if (!scale) return null;
   const tier = enrolment.tier as Tier;
   if (tier === 'foundation') return scale.grades.foundation;
@@ -118,8 +235,9 @@ export function gradeScaleFor(enrolment: {
 export function isAllowedTarget(
   enrolment: { subjectId: string; board: string; tier: string },
   grade: string,
+  award?: SubjectAward | null,
 ): boolean {
-  return gradeScaleFor(enrolment)?.includes(grade) ?? false;
+  return gradeScaleFor(enrolment, award)?.includes(grade) ?? false;
 }
 
 /** PUT /v1/students/:id/target-grades/:subjectId: a grade, or null to clear it. */

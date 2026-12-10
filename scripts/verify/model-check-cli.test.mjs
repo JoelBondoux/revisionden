@@ -6,14 +6,46 @@ import { join } from 'node:path';
 import { run } from './model-check-cli.mjs';
 import { statementHash } from '../content/validate.mjs';
 import { draftItem } from './test-content.mjs';
+import { REVIEW_SCHEMA, reviewPrompt } from './adversarial-review.mjs';
+import { worstCaseRequestCost } from './spend-cap.mjs';
+
+// Lead ruling 2026-12-09: a run with --review is capped. These fixtures carry the output limit
+// and report usage, and cap() gives the four arguments a capped run needs.
+const LIMIT = 2000;
+const USAGE = { inputTokens: 300, outputTokens: 60 };
+const PRICE = { input_per_million: 2.5, output_per_million: 15 };
+async function cap(budget = '100') {
+  const dir = await mkdtemp(join(tmpdir(), 'rd-mc-cap-'));
+  const prices = join(dir, 'prices.json');
+  await writeFile(
+    prices,
+    JSON.stringify(
+      Object.fromEntries(
+        ['openai', 'gemini', 'anthropic'].map((p) => [`${p}:${p}-fixture-model`, PRICE]),
+      ),
+    ),
+  );
+  const ledger = join(dir, 'spend.json');
+  return [
+    '--budget',
+    budget,
+    '--max-output-tokens',
+    String(LIMIT),
+    '--prices',
+    prices,
+    '--ledger',
+    ledger,
+  ];
+}
 
 const fake = (provider, output) => ({
   provider,
   model: `${provider}-fixture-model`,
+  maxOutputTokens: LIMIT,
   calls: 0,
   async complete() {
     this.calls += 1;
-    return { output, modelVersion: `${provider}-fixture-model-001` };
+    return { output, modelVersion: `${provider}-fixture-model-001`, usage: USAGE };
   },
 });
 
@@ -36,10 +68,13 @@ test('runs the blind answer and the adversarial review for every draft item', as
     gemini: fake('gemini', { problems: [], confidence: 'high' }),
   };
   const out = io();
-  const code = await run(['--content', root, '--blind', 'openai', '--review', 'gemini'], {
-    ...out,
-    providerFor: (name) => providers[name],
-  });
+  const code = await run(
+    ['--content', root, '--blind', 'openai', '--review', 'gemini', ...(await cap())],
+    {
+      ...out,
+      providerFor: (name) => providers[name],
+    },
+  );
   assert.equal(code, 0);
   assert.match(out.lines.join('\n'), /pass {2}fixture-a {2}blind-answer/);
   assert.match(out.lines.join('\n'), /pass {2}fixture-a {2}adversarial-review/);
@@ -52,7 +87,7 @@ test('exits 1 when any check fails, and --write records both checks', async () =
     anthropic: fake('anthropic', { problems: [], confidence: 'high' }),
   };
   const code = await run(
-    ['--content', root, '--blind', 'openai', '--review', 'anthropic', '--write'],
+    ['--content', root, '--blind', 'openai', '--review', 'anthropic', ...(await cap()), '--write'],
     { ...io(), providerFor: (name) => providers[name] },
   );
   assert.equal(code, 1);
@@ -236,7 +271,7 @@ test('--review runs the review twice for each item and records the two-run resul
   const root = await contentDir([item]);
   const reviewer = fake('gemini', { problems: [], confidence: 'high' });
   const out = io();
-  const code = await run(['--content', root, '--review', 'gemini', '--write'], {
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...out,
     providerFor: () => reviewer,
   });
@@ -253,10 +288,13 @@ test('--single-run runs the review once, prints it as exploratory and never reco
   const before = await readFile(join(root, 'items/f.json'), 'utf8');
   const reviewer = fake('gemini', { problems: [], confidence: 'high' });
   const out = io();
-  const code = await run(['--content', root, '--review', 'gemini', '--single-run', '--write'], {
-    ...out,
-    providerFor: () => reviewer,
-  });
+  const code = await run(
+    ['--content', root, '--review', 'gemini', ...(await cap()), '--single-run', '--write'],
+    {
+      ...out,
+      providerFor: () => reviewer,
+    },
+  );
   assert.equal(reviewer.calls, 1);
   assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
   assert.match(out.lines.join('\n'), /single run, not recorded/);
@@ -271,7 +309,17 @@ test('--single-run still records the blind answer it was asked for', async () =>
     gemini: fake('gemini', { problems: [], confidence: 'high' }),
   };
   await run(
-    ['--content', root, '--blind', 'openai', '--review', 'gemini', '--single-run', '--write'],
+    [
+      '--content',
+      root,
+      '--blind',
+      'openai',
+      '--review',
+      'gemini',
+      ...(await cap()),
+      '--single-run',
+      '--write',
+    ],
     { ...io(), providerFor: (name) => providers[name] },
   );
   const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
@@ -322,14 +370,14 @@ const recordingReviewer = (output) => ({
   async complete(req) {
     this.prompts.push(req.prompt);
     this.calls += 1;
-    return { output, modelVersion: 'gemini-fixture-model-001' };
+    return { output, modelVersion: 'gemini-fixture-model-001', usage: USAGE };
   },
 });
 
 test('a two-run pass records the hash of every standard result the item relies on', async () => {
   const root = await contentWithResults([relyingItem]);
   const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
-  const code = await run(['--content', root, '--review', 'gemini', '--write'], {
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => reviewer,
   });
@@ -357,7 +405,7 @@ test('a failing review records no hashes', async () => {
     confidence: 'high',
     facts_relied_on: [],
   };
-  await run(['--content', root, '--review', 'gemini', '--write'], {
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => fake('gemini', flaggedReview),
   });
@@ -368,10 +416,13 @@ test('a failing review records no hashes', async () => {
 test('a single run records no hashes', async () => {
   const root = await contentWithResults([relyingItem]);
   const before = await readFile(join(root, 'items/f.json'), 'utf8');
-  await run(['--content', root, '--review', 'gemini', '--single-run', '--write'], {
-    ...io(),
-    providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
-  });
+  await run(
+    ['--content', root, '--review', 'gemini', ...(await cap()), '--single-run', '--write'],
+    {
+      ...io(),
+      providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
+    },
+  );
   assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
 });
 
@@ -380,7 +431,7 @@ test('a single run records no hashes', async () => {
 test('an unverified standard result is not shown to the reviewer and gets no hash', async () => {
   const root = await contentWithResults([relyingItem], 'draft');
   const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
-  await run(['--content', root, '--review', 'gemini', '--write'], {
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => reviewer,
   });
@@ -397,7 +448,7 @@ const staleHashes = { 'fixture-result-gone': 'f'.repeat(64) };
 test('a two-run pass clears stored hashes when the item no longer relies on any result', async () => {
   const stale = { ...item, verification: { ...item.verification, relies_on_hashes: staleHashes } };
   const root = await contentWithResults([stale]);
-  await run(['--content', root, '--review', 'gemini', '--write'], {
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
   });
@@ -414,7 +465,7 @@ test('a two-run pass clears a stored hash for a result that is no longer verifie
     },
   };
   const root = await contentWithResults([stale], 'draft');
-  await run(['--content', root, '--review', 'gemini', '--write'], {
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
   });
@@ -428,7 +479,7 @@ test('a two-run pass replaces stale hashes with exactly the current ones', async
     verification: { ...item.verification, relies_on_hashes: staleHashes },
   };
   const root = await contentWithResults([stale]);
-  await run(['--content', root, '--review', 'gemini', '--write'], {
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
     ...io(),
     providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
   });
@@ -436,4 +487,290 @@ test('a two-run pass replaces stale hashes with exactly the current ones', async
   assert.deepEqual(saved.verification.relies_on_hashes, {
     'fixture-result-a': statementHash({ statement: RULE }),
   });
+});
+
+// Lead, 2026-12-08 (owner approved 2026-12-08): --claim-scope answer-path asks for
+// a quote only on the answer path. Without the flag the review stays strict.
+const unquotedExplanation = {
+  problems: [
+    {
+      kind: 'unsupported_claim',
+      part: 'explanation',
+      description: 'Fixture unquoted fact.',
+      backed_by: 'nothing',
+      backed_ref: 0,
+      rule: '',
+      content: 'fact',
+      fact: '',
+    },
+  ],
+  confidence: 'high',
+};
+
+test('--claim-scope answer-path accepts an unquoted explanation fact; the default does not', async () => {
+  for (const [args, expected] of [
+    [[], 'fail'],
+    [['--claim-scope', 'strict'], 'fail'],
+    [['--claim-scope', 'answer-path'], 'pass'],
+  ]) {
+    const root = await contentDir([item]);
+    const reviewer = fake('gemini', unquotedExplanation);
+    await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write', ...args], {
+      ...io(),
+      providerFor: () => reviewer,
+    });
+    const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+    const review = saved.verification.checks.find((c) => c.name === 'adversarial-review');
+    assert.equal(review.result, expected, args.join(' ') || 'default');
+    if (expected === 'pass') assert.match(review.notes, /claim scope answer-path/);
+  }
+});
+
+test('--claim-scope takes only a known scope and needs --review', async () => {
+  for (const args of [
+    ['--review', 'gemini', ...(await cap()), '--claim-scope', 'loose'],
+    ['--blind', 'openai', '--claim-scope', 'answer-path'],
+  ]) {
+    const out = io();
+    const code = await run(args, { ...out, providerFor: () => null });
+    assert.equal(code, 2, args.join(' '));
+    assert.match(out.lines.join('\n'), /--claim-scope/);
+  }
+});
+
+// Lead ruling 2026-12-09: the review is capped like the fact rows (#710). A run with --review needs
+// a budget, an output limit, the prices and a ledger; every call is held at its worst case before
+// it is sent; an item starts only if the worst case of all its review calls fits; the cap is a
+// hard stop.
+test('a run with --review is refused without its budget, output limit, prices and ledger', async () => {
+  const root = await contentDir([item]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const full = await cap();
+  for (let i = 0; i < full.length; i += 2) {
+    const args = [...full.slice(0, i), ...full.slice(i + 2)];
+    const out = io();
+    const code = await run(['--content', root, '--review', 'gemini', ...args], {
+      ...out,
+      providerFor: () => reviewer,
+    });
+    assert.equal(code, 2, full[i]);
+    assert.match(out.lines.join('\n'), new RegExp(full[i]));
+  }
+  assert.equal(reviewer.calls, 0);
+});
+
+test('a capped run asks for providers with the output limit and refuses one without it', async () => {
+  const root = await contentDir([item]);
+  const asked = [];
+  const unlimited = { ...fake('gemini', { problems: [], confidence: 'high' }), maxOutputTokens: 9 };
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...out,
+    providerFor: (name, opts) => {
+      asked.push(opts);
+      return unlimited;
+    },
+  });
+  assert.equal(code, 2);
+  assert.deepEqual(asked, [{ maxOutputTokens: LIMIT }]);
+  assert.match(out.lines.join('\n'), /output limit/);
+  assert.equal(unlimited.calls, 0);
+});
+
+test('a capped review writes every charge and the run to the ledger', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const args = await cap();
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...args], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 0, out.lines.join('\n'));
+  const ledger = JSON.parse(await readFile(args.at(-1), 'utf8'));
+  const each = (300 * 2.5 + 60 * 15) / 1_000_000;
+  assert.deepEqual(
+    ledger.charges.map((c) => [c.item, c.tool, c.state]),
+    [
+      ['fixture-a', 'gemini:gemini-fixture-model', 'settled'],
+      ['fixture-a', 'gemini:gemini-fixture-model', 'settled'],
+      ['fixture-b', 'gemini:gemini-fixture-model', 'settled'],
+      ['fixture-b', 'gemini:gemini-fixture-model', 'settled'],
+    ],
+  );
+  assert.ok(Math.abs(ledger.spent_usd - 4 * each) < 1e-12);
+  assert.equal(ledger.runs.length, 1);
+  assert.equal(ledger.runs[0].items, 2);
+  assert.equal(ledger.runs[0].max_output_tokens, LIMIT);
+  assert.match(out.lines.join('\n'), /Spent this run: \$0\.0066/);
+});
+
+test('an item starts only if the worst case of both its review calls fits in the budget', async () => {
+  const root = await contentDir([item, draftItem('fixture-b'), draftItem('fixture-c')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  // The budget holds one item's worst case plus the real cost of one item and a little more: the
+  // first two items fit, and the third would not.
+  const request = { ...reviewPrompt(item, { standardResults: new Map() }), schema: REVIEW_SCHEMA };
+  const worst =
+    2 *
+    worstCaseRequestCost(request, 'gemini:gemini-fixture-model', LIMIT, {
+      'gemini:gemini-fixture-model': PRICE,
+    });
+  const realItem = (2 * (300 * 2.5 + 60 * 15)) / 1_000_000;
+  const budget = String(worst + realItem + 0.001);
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap(budget))], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 4);
+  const text = out.lines.join('\n');
+  assert.match(text, /pass {2}fixture-a/);
+  assert.match(text, /pass {2}fixture-b/);
+  assert.match(
+    text,
+    /Stopped: the budget would be passed by the next item\. Not started: fixture-c/,
+  );
+});
+
+test('money spent before, as recorded in the ledger, counts against the budget', async () => {
+  const root = await contentDir([item]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const args = await cap('0.5');
+  await writeFile(args.at(-1), JSON.stringify({ spent_usd: 0.48, runs: [], charges: [] }));
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...args], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 0);
+  assert.match(out.lines.join('\n'), /Not started: fixture-a/);
+});
+
+test('a call that reports no usage stops the run, counted at its worst case', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = {
+    ...fake('gemini', { problems: [], confidence: 'high' }),
+    async complete() {
+      this.calls += 1;
+      return { output: { problems: [], confidence: 'high' }, modelVersion: 'v' };
+    },
+  };
+  const args = await cap();
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...args], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 1);
+  const ledger = JSON.parse(await readFile(args.at(-1), 'utf8'));
+  assert.deepEqual(
+    ledger.charges.map((c) => c.state),
+    ['unresolved'],
+  );
+  assert.match(out.lines.join('\n'), /unresolved/);
+});
+
+for (const [flag, value] of [
+  ['--budget', '-1'],
+  ['--budget', 'lots'],
+  ['--max-output-tokens', '0'],
+  ['--max-output-tokens', '1.5'],
+]) {
+  test(`${flag} ${value} is refused`, async () => {
+    const args = await cap();
+    args[args.indexOf(flag) + 1] = value;
+    const out = io();
+    const code = await run(['--review', 'gemini', ...args], { ...out, providerFor: () => null });
+    assert.equal(code, 2);
+    assert.match(out.lines.join('\n'), new RegExp(flag));
+  });
+}
+
+// Lead review of #731: the two review calls for an item, and every ledger write, run one after
+// another, never at the same time; a ledger write that fails stops the run.
+test('the review calls and ledger writes of a capped run never overlap', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  let inFlight = 0;
+  let most = 0;
+  const track = async (fn) => {
+    inFlight += 1;
+    most = Math.max(most, inFlight);
+    await new Promise((r) => setTimeout(r, 5));
+    try {
+      return await fn();
+    } finally {
+      inFlight -= 1;
+    }
+  };
+  const base = fake('gemini', { problems: [], confidence: 'high' });
+  const reviewer = { ...base, complete: () => track(() => base.complete()) };
+  const writes = [];
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...io(),
+    providerFor: () => reviewer,
+    saveLedgerFile: (path, data) => track(async () => writes.push(data.spent_usd)),
+  });
+  assert.equal(code, 0);
+  assert.equal(most, 1, 'nothing ran at the same time as anything else');
+  assert.ok(writes.length >= 8);
+  for (let i = 1; i < writes.length; i += 1) assert.ok(writes[i] >= 0, 'spend is always written');
+});
+
+test('a ledger write that fails stops the run before another call is sent', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  let n = 0;
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...out,
+    providerFor: () => reviewer,
+    saveLedgerFile: async () => {
+      n += 1;
+      if (n === 2) throw new Error('disk full');
+    },
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 1, 'the first call was sent; nothing after the failed write');
+  assert.match(out.lines.join('\n'), /Stopped on an error: .*disk full/);
+});
+
+test('the ledger is written whole: to a temporary file, then renamed over the old one', async () => {
+  const root = await contentDir([item]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const args = await cap();
+  await run(['--content', root, '--review', 'gemini', ...args], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
+  const { readdir } = await import('node:fs/promises');
+  const { dirname } = await import('node:path');
+  const left = await readdir(dirname(args.at(-1)));
+  assert.deepEqual(left.sort(), ['prices.json', 'spend.json']);
+  assert.equal(JSON.parse(await readFile(args.at(-1), 'utf8')).charges.length, 2);
+});
+
+test('a ledger write that fails after an item stops the run before the next item', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  let n = 0;
+  const out = io();
+  // Writes 1 to 4 are the first item's two calls (held, settled); write 5 closes the item.
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...out,
+    providerFor: () => reviewer,
+    saveLedgerFile: async () => {
+      n += 1;
+      if (n === 5) throw new Error('disk full');
+    },
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 2);
+  assert.match(
+    out.lines.join('\n'),
+    /Stopped on an error: the ledger could not be written \(disk full\)/,
+  );
 });

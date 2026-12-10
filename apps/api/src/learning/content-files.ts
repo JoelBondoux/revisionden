@@ -1,6 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { ContentItem, ContentMarkScheme, ContentTopicTree } from './content-sync';
+import type {
+  ContentItem,
+  ContentMarkScheme,
+  ContentSubject,
+  ContentTopicTree,
+} from './content-sync';
 
 async function jsonFiles(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true, recursive: true });
@@ -12,11 +17,15 @@ async function jsonFiles(dir: string): Promise<string[]> {
 
 const readJsonFile = async (path: string) => JSON.parse(await readFile(path, 'utf8')) as unknown;
 
-/** Reads topic trees, items and mark schemes from a content/ folder (Node only, for the sync CLI). */
+/**
+ * Reads topic trees, items, mark schemes and subjects from a content/ folder (Node only, for the
+ * sync CLI).
+ */
 export async function readContentDir(dir: string): Promise<{
   topicTrees: ContentTopicTree[];
   items: ContentItem[];
   markSchemes: ContentMarkScheme[];
+  subjects: ContentSubject[];
 }> {
   const topicTrees = await Promise.all(
     (await jsonFiles(join(dir, 'topic-trees'))).map(
@@ -35,5 +44,11 @@ export async function readContentDir(dir: string): Promise<{
       async (f) => (await readJsonFile(f)) as ContentMarkScheme,
     ),
   );
-  return { topicTrees, items, markSchemes };
+  // F39: subjects, for `draws_on` (Combined Science).
+  const subjects = await Promise.all(
+    (await jsonFiles(join(dir, 'subjects'))).map(
+      async (f) => (await readJsonFile(f)) as ContentSubject,
+    ),
+  );
+  return { topicTrees, items, markSchemes, subjects };
 }
