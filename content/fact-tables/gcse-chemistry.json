@@ -46,6 +46,15 @@
             "notes": "Water is a simple covalent compound, so knowing its chemical formula is H2O directly addresses the requirement to write the formulae of such compounds using chemical symbols. (I-gaa4XTLfPSjMcP2ZWY4AU)",
             "statement_sha256": "517028458929f867da7a63ba16b68e2a3286fe54d7f3aacc7d3fa11bccf006e1",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:48Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -95,6 +104,15 @@
             "notes": "Carbon dioxide is a simple covalent compound so knowing its chemical formula directly aligns with the requirement to write the formulae of simple covalent compounds. (Mugaa9ykO8Lj-sAPjpaOwAQ)",
             "statement_sha256": "84d23d0c3c4d8ee9a26f53cd742460a69268817e0ca14b05563e5705582ce106",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:48Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -144,6 +162,15 @@
             "notes": "Methane is a simple covalent compound, so knowing its chemical formula is directly covered by the curriculum statement. (O-gaa5ygDtLT_PUPy8zxmAM)",
             "statement_sha256": "89d762341a610dfc06f0cfd37e6aa125dd76c906a08c2b8c6ad92bf28d95a5ce",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -193,6 +220,15 @@
             "notes": "Ammonia is a simple covalent compound, so knowing and writing its formula directly aligns with the requirement to write the formulae of such compounds. (Qegaa-fHDLuY_uMPma6Y-QQ)",
             "statement_sha256": "1e6470b42f019719417b0a2737b1dad9c55276fb2fb52467f668e75cbeb5b050",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -242,6 +278,15 @@
             "notes": "Hydrogen chloride is a simple covalent compound, so identifying its formula as HCl directly matches the requirement to write formulae for simple covalent compounds. (Rugaa-mmD_fSjMcP6In6gAw)",
             "statement_sha256": "d0412de14782b9b093b5bba33cf194206aa75d98d7de07823d738a8d277e6639",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -291,6 +336,15 @@
             "notes": "Sodium chloride is a simple ionic compound, so stating its formula directly aligns with the curriculum requirement to write formulae using chemical symbols. (TOgaa6HlHMDQjMcP-Yr6qA4)",
             "statement_sha256": "14563593b6b8f961963c8b316f6cef75416083a2d17fb0b61586d65096a1bd23",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -340,6 +394,15 @@
             "notes": "Sodium hydroxide is a simple ionic compound, so its formula falls directly under using chemical symbols to write the formulae of simple ionic compounds. (Vegaa_YZuNT6wA_8tsRw)",
             "statement_sha256": "cef871519134efc50d1d855481aef2b3d0387c48124c64fb0af2b8e15427cb66",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -389,6 +452,15 @@
             "notes": "Magnesium oxide is a simple ionic compound, so writing its formula using chemical symbols falls directly under the curriculum line. (Wugaa8SwG-DcjMcP56v1mA0)",
             "statement_sha256": "b3051205c82f52aaf9016bf5761209c12038b5fe73182779d59a965880f05b6d",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -438,6 +510,15 @@
             "notes": "Magnesium chloride is a simple ionic compound, so writing its formula falls directly under the requirement to write the formulae of simple ionic compounds. (YOgaa7bHBoS639IPi_mloAI)",
             "statement_sha256": "35b41ac9c042b554b866dd0aa7798851754861df17adeec85e406e40393d4204",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -487,6 +568,15 @@
             "notes": "Calcium carbonate is a simple ionic compound, so knowing and writing its chemical formula directly aligns with the requirement. (Zegaa4CtI_b8-sAPwI-bgAE)",
             "statement_sha256": "697015321edd588774dbddd6fa2fc926c3e78099317fe7dc6f67332110def2cb",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -536,6 +626,15 @@
             "notes": "Calcium oxide is a simple ionic compound, so knowing its chemical formula aligns with the requirement to write formulae for such compounds. (augaa9G_OsDN_PUPtPCZoAQ)",
             "statement_sha256": "87571cdbb9f1cfc3c4118e251f829d4b4e4a2743c5af3bb7f4c43d4715602bad",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -585,6 +684,15 @@
             "notes": "Calcium chloride is a simple ionic compound, so deriving and writing its formula is directly covered by this curriculum statement. (cOgaa7ToD82X_uMPjZaf-Ao)",
             "statement_sha256": "f16b876530d88ed07006317558f896584abd4ced817c08c91fdcd0ea81395cb7",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -634,6 +742,15 @@
             "notes": "Sulfuric acid is a common compound, and writing its formula is a standard requirement when learning to use chemical symbols for compounds. (degaa97lM5XZ39IPk--EsAc)",
             "statement_sha256": "8c73c84453b7982996d681b462fb9c801b83a3c447f0483732f42fb0a7d84425",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -683,6 +800,15 @@
             "notes": "Copper(II) oxide is a simple ionic compound, and the curriculum requires students to use chemical symbols to write the formulae of such compounds. (fegaa5nUAa7Z39IP_tWy4Q0)",
             "statement_sha256": "c32c335bba2b41a82ce011363fd6015aff8402463e112d19063e7b7313e4a1e2",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -732,6 +858,15 @@
             "notes": "Copper(II) sulfate is a standard ionic compound, so knowing its chemical formula directly demonstrates the ability to write the formulae of simple ionic compounds. (gugaa472Er7TjrEPt-yPgQU)",
             "statement_sha256": "feb45bac360e743a35bdcd7e5048476f2aecc413c70ea39064640d6055ea7cfb",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -781,6 +916,15 @@
             "notes": "Aluminium oxide is a simple ionic compound, so knowing its chemical formula directly aligns with the requirement to write the formulae of simple ionic compounds. (iugaa_rXL7_N_PUP9J3KyAo)",
             "statement_sha256": "4f79aafe31f1c5cd3e123fc319b463e2edc92edae67857320698da130f7b1d2a",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -830,6 +974,15 @@
             "notes": "Ethene is a simple covalent compound, so stating its chemical formula as C2H4 directly exemplifies using chemical symbols to write the formulae of simple covalent compounds. (kegaa9G-B6-7sOIPtsPimQc)",
             "statement_sha256": "9494340fd622645533723fea0be7b5d8a03004ea505ef922c8f02eedaaca2bcd",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -879,6 +1032,15 @@
             "notes": "Ethanol is a simple covalent compound, and the statement demonstrates writing its formula using chemical symbols. (mugaa4_eBMCV_uMP-K68yQk)",
             "statement_sha256": "fa2bd1accd3a8fc082f4bb2614cee3d5140b3632e88e2b346c67893c408e3730",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -928,6 +1090,15 @@
             "notes": "Writing the diatomic formula for hydrogen gas directly demonstrates using chemical symbols to write the formula of an element. (oOgaa7nrMIS639IPi_mloAI)",
             "statement_sha256": "cd6f3da56255397dc069e06c7b8e4d2b83d865959942db375d7e8e408a93d62c",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -977,6 +1148,15 @@
             "notes": "Writing the formula of elemental oxygen as O2 directly applies the use of chemical symbols to write the formula of an element. (p-gaa-33DsaM_PUPsY6ukA0)",
             "statement_sha256": "965e0e7b34431bf8f84e1b774f4a73eec74503be6181743560e886fb50d74541",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -1026,55 +1206,15 @@
             "notes": "Knowing that elemental nitrogen exists as a diatomic molecule and writing its formula as N2 directly aligns with the requirement to write the formulae of elements. (rOgaa_miKYWu_PUPwqXe0AY)",
             "statement_sha256": "ebc0967b83da2efe79b89767c8da7a1b69e9805174868637068b44e2d60e7103",
             "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
-          }
-        ]
-      }
-    },
-    {
-      "id": "gcse-chemistry-fact-3-1-1-022",
-      "draft_row": 22,
-      "topic": "gcse-chemistry-3-1-1",
-      "statement": "Hydrochloric acid is hydrogen chloride dissolved in water; in equations it is written HCl.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "publisher": "Department for Education",
-          "title": "Biology, Chemistry and Physics: GCSE subject content",
-          "document_ref": "June 2015 (file updated May 2019)",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "location": "Chemistry: Chemical changes (page 23)",
-          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
-          "retrieved_at": "2026-12-08",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-        }
-      ],
-      "sources_searched": { "date": "2026-12-10", "sources": ["dfe"] },
-      "verification": {
-        "status": "draft",
-        "version": 1,
-        "checks": [
-          {
-            "name": "model-fact-check:openai",
-            "result": "fail",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-10T18:00:20Z",
-            "notes": "verdict incorrect: At GCSE, hydrochloric acid is aqueous hydrogen chloride, so writing it simply as HCl is incomplete and can be misleading because HCl also means hydrogen chloride gas; it does fall under the curriculum line because this content includes using chemical symbols and formulae such as HCl and distinguishing substances represented by them. (chatcmpl-EtcjCm3T7oeMHEYlSxUW6g4ewJsku)",
-            "statement_sha256": "e616a11d61de1eb5eee6fb01fa8962c13b398b2f94a5cabb58ce101120ac72e1",
-            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
           },
           {
-            "name": "model-fact-check:gemini",
+            "name": "quote-check",
             "result": "pass",
-            "tool": "gemini:gemini-3.1-pro-preview",
-            "tool_version": "gemini-3.1-pro-preview",
-            "at": "2026-12-10T18:00:26Z",
-            "notes": "The statement provides the chemical formula for hydrochloric acid, directly demonstrating the use of chemical symbols to write the formula of a simple compound. (tOgaa_3uLv6hjMcPgYrBgA8)",
-            "statement_sha256": "e616a11d61de1eb5eee6fb01fa8962c13b398b2f94a5cabb58ce101120ac72e1",
-            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
           }
         ]
       }
@@ -1124,6 +1264,15 @@
             "notes": "The statement correctly provides the balanced equation for a common reaction, directly demonstrating the use of element symbols and the conservation of mass to write balanced chemical equations. (vOgaa76JMPzS_PUPwoaP0A8)",
             "statement_sha256": "fab4eba778026857c54c65ab51c9b11cc7a8dee687d539f07a1f7a289c7a8207",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1173,6 +1322,15 @@
             "notes": "The statement provides a correctly balanced chemical equation using the standard chemical formulae for the decomposition of a common compound, directly aligning with the curriculum requirement. (wugaa4mEMKac_uMP09yp-Q8)",
             "statement_sha256": "e7b411484137b02400aa9c73e619586558d93ef8ded22d252f1343b0461300f2",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1222,6 +1380,15 @@
             "notes": "The statement correctly provides a balanced chemical equation for a common chemical reaction, directly demonstrating the use of chemical formulas and the conservation of mass. (yegaa-GsL-nRjMcPlrGo8A4)",
             "statement_sha256": "17673df48e0ca837a7aa873417722e13cf1db32261815e01a07b619fb0b3125f",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1271,6 +1438,15 @@
             "notes": "The statement provides a balanced chemical equation for a common reaction, which directly aligns with the requirement to write balanced chemical equations using symbols of common elements and compounds. (0ugaa9OfGuDU_uMPpPydwAo)",
             "statement_sha256": "ebe771e404391f4e1cad01f17be435d195af8f16aaa433de1af5f8afb1fe0f5f",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1320,6 +1496,15 @@
             "notes": "The statement provides a completely correct and balanced chemical equation for a common neutralisation reaction, directly aligning with the requirement to write balanced chemical equations using the symbols of common compounds. (2Ogaa_uJDrqBjrEP8oy-wA4)",
             "statement_sha256": "6e175601fddca8b7cbc221f9ae52f495aec91c9cd6807c5b2187064599307080",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1369,6 +1554,15 @@
             "notes": "The statement correctly provides a balanced chemical equation for a reaction involving a common element and compound, which directly aligns with the requirement to write balanced chemical equations. (4Ogaa7v3EcvMjrEP8rje2Qs)",
             "statement_sha256": "6ffc69c144290bf5d79ee50281900a79b4bb6cb233603bd58b3c35e79bc64c76",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1418,6 +1612,15 @@
             "notes": "The statement provides a correctly balanced chemical equation using the formulae of common compounds, which directly demonstrates the required skill. (5-gaa7i-K_rZ-8YPrfXNmAs)",
             "statement_sha256": "53636f6445b0db0b852546289d943ff2e622670cf7026733d8472c392dd2e09d",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }
@@ -1467,6 +1670,15 @@
             "notes": "The statement provides a correctly balanced chemical equation using chemical formulas, directly applying the principle of conservation of mass as required by the curriculum. (8ugaa-aaOubX-8YPmpDxkQs)",
             "statement_sha256": "6a4fe0a3cf8c2e7c1cab045aa57cffcd424d323834e8c914b9f6d2f64520d21e",
             "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
           }
         ]
       }

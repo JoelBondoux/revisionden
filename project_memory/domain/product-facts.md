@@ -371,10 +371,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
   ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
   The units checker knows `mass_concentration` (g/dm³).
-- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 30
-  draft rows on the curriculum route (21 formulas under DfE-C3.1.1, one row saying hydrochloric
-  acid is hydrogen chloride in water, 8 balanced equations under DfE-C3.1.3). None is approved
-  or model-checked and nothing uses them. A compound's name, formula or balanced equation is a
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
+  draft rows on the curriculum route (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
+  `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
+  row, on hydrochloric acid, failed one model and was dropped by the owner. The rows stay draft
+  until the lead records the owner's approval; nothing uses them. Ethanol is written C2H5OH;
+  marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
   fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
