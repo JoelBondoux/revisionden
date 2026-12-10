@@ -919,9 +919,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
   the back of the queue, a finished process gives up the processor at once); no tie ever decides a
   schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
-  software". All 35 list `facts` and need individual human approval. SQL (1.3.2 (d), strand 5b)
-  is not built yet: its query goes in `code` as `sql` and its table is one prompt sentence (lead
-  ruling 2026-12-09).
+  software". All 35 list `facts` and need individual human approval.
+- A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
+  (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
+  `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
+  only reading, or deleting from the one named table). The query is in `code` as `sql` and the
+  table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
+  people; list answers are in the order the rows are listed. They cite OCR by location and quote
+  the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
+  query captioned "SQL query" (F41, W37).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -1298,9 +1304,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
   table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
-  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
-  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
+  `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
+  flashcards route use (F41), and read aloud (W37).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

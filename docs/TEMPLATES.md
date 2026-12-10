@@ -285,6 +285,34 @@ arrivals), shortest remaining time and round robin (when a process finishes).
   systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
 - No model checks yet (no live model calls in this change).
 
+## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
+
+`app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for
+1.3.2 (d): `and-count` (how many rows a SELECT with AND returns); `or-items`, `like-items` (a `%` wildcard)
+and `join-items` (an INNER JOIN), which list the items in table order; and `delete-count` (how
+many rows a DELETE leaves).
+
+- The query is in the item's `code` with `code_language` `sql` (lead ruling 2026-12-09; schema
+  #729), and the table is one sentence of the question. The tables hold stock items and towns,
+  never people. A list answer gives the items in the order their rows are listed, and the question
+  says so.
+- The CS engine's SQL runner (`app/cs/sql.py`) is Python's built-in sqlite3, in memory, on tables
+  built for the question: no file, network or extension; an authorizer allows only reading the
+  question's tables (and, for a DELETE, deleting from the one named table); one statement only;
+  rows come back in the first table's listed order. Each `recheck` checks the question and query
+  are the ones its parameters draw, reads the table and the query back and filters the rows with
+  its own Python, then checks the answer, every row the explanation names and its last clause.
+- Parameters are drawn so each condition matters (AND: each part alone picks more rows; OR: each
+  part picks its own rows) and a list has two or three items.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer or order, a wrong row named, a changed query) and expect the
+  recheck to fail.
+- Every item declares how SQL behaves in `facts` (decision 0009) and needs individual approval.
+  Citations: the leaf's OCR location and the DfE line on databases (paragraph 5, page 2), the line
+  the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
+- Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
+  `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
