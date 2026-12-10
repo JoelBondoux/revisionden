@@ -67,7 +67,7 @@ test('--json prints the full results', async () => {
 
 test('--write records the check and the hash in draft content files', async () => {
   const root = await contentDir([draftItem('fixture-a', [good])]);
-  await run(['--content', root, '--write'], { store, ...capture() });
+  await run(['--content', root, '--write', '--all'], { store, ...capture() });
   const [saved] = JSON.parse(await readFile(join(root, 'items/fixture.json'), 'utf8'));
   assert.equal(saved.citations[0].sha256, sha);
   assert.equal(saved.verification.checks[0].name, 'quote-check');
@@ -77,8 +77,46 @@ test('--write skips verified content and says so', async () => {
   const item = { ...draftItem('fixture-a', [good]), verification: verifiedRecord() };
   const root = await contentDir([item]);
   const io = capture();
-  await run(['--content', root, '--write'], { store, ...io });
+  await run(['--content', root, '--write', '--all'], { store, ...io });
   assert.match(io.lines.err.join('\n'), /not written: fixture-a: verified version 1 is immutable/);
+});
+
+test('--write over the whole folder needs --all: without it, nothing is fetched or written', async () => {
+  const root = await contentDir([draftItem('fixture-a', [good]), draftItem('fixture-b', [good])]);
+  const before = await readFile(join(root, 'items/fixture.json'), 'utf8');
+  const io = capture();
+  let fetched = 0;
+  const counting = { get: (url) => (fetched++, store.get(url)) };
+  assert.equal(await run(['--content', root, '--write'], { store: counting, ...io }), 2);
+  assert.equal(fetched, 0);
+  assert.equal(await readFile(join(root, 'items/fixture.json'), 'utf8'), before);
+  assert.match(io.lines.err.join('\n'), /would rewrite 1 file \(2 entries\).*--all.*--only <id>/s);
+});
+
+test('--write with --only writes that one entry without --all', async () => {
+  const root = await contentDir([draftItem('fixture-a', [good]), draftItem('fixture-b', [good])]);
+  assert.equal(
+    await run(['--content', root, '--write', '--only', 'fixture-b'], { store, ...capture() }),
+    0,
+  );
+  const [a, b] = JSON.parse(await readFile(join(root, 'items/fixture.json'), 'utf8'));
+  assert.equal(a.citations[0].sha256, undefined);
+  assert.equal(b.citations[0].sha256, sha);
+});
+
+test('running --write again changes nothing but the check times', async () => {
+  const T1 = () => new Date('2026-11-24T12:00:00Z');
+  const T2 = () => new Date('2026-11-25T08:30:00Z');
+  const root = await contentDir([draftItem('fixture-a', [good]), draftItem('fixture-b', [good])]);
+  const file = join(root, 'items/fixture.json');
+  await run(['--content', root, '--write', '--all'], { store, now: T1, ...capture() });
+  const first = await readFile(file, 'utf8');
+  await run(['--content', root, '--write', '--all'], { store, now: T1, ...capture() });
+  assert.equal(await readFile(file, 'utf8'), first);
+  await run(['--content', root, '--write', '--all'], { store, now: T2, ...capture() });
+  const third = await readFile(file, 'utf8');
+  assert.notEqual(third, first);
+  assert.equal(third.replaceAll('2026-11-25T08:30:00Z', '2026-11-24T12:00:00Z'), first);
 });
 
 test('--only with an unknown id is an error', async () => {
