@@ -404,8 +404,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
 - Quote: "understand and use alternate and corresponding angles on parallel lines"
 - Proof: maths engine, identity proved: a + (180 - a) = 180
-- Status: draft
-- Checks passed: quote-check, maths-engine
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (1): gcse-maths-h-g3-0105
 
@@ -416,8 +416,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
 - Quote: "derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)"
 - Proof: maths engine, identity proved: n*180 - (n - 2)*180 = 360
-- Status: draft
-- Checks passed: quote-check, maths-engine
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (1): gcse-maths-h-g3-0112
 
@@ -428,8 +428,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 3 (page 9)
 - Quote: "derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)"
 - Proof: maths engine, identity proved: 180 - (180 - a - b) = a + b
-- Status: draft
-- Checks passed: quote-check, maths-engine
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (1): gcse-maths-h-g6-0107
 

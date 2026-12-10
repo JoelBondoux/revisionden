@@ -385,6 +385,12 @@ fact-table rows only (GCSE Biology at first); it is never used for calculable fa
 results or hand-written questions. When the DfE replaces a cited document, every row citing the
 old file is flagged for re-review and stays in use until it has been re-reviewed.
 
+A row that cites the NHS website (any `nhs.uk` address) in any role, stating, partial or scope,
+must be `held: true`, and so stays draft and is never used, until the solicitor has looked at the
+NHS terms (lead ruling 2026-12-08). The content validator refuses such a row that is not held.
+The host is compared lower-cased and without a trailing dot, and a citation whose address cannot
+be read also forces the hold.
+
 The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
 Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
 stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
@@ -605,7 +611,12 @@ kinds are let through there (`unsupported_claim`, and a `computation` that names
 factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
 reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
 without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
-answer-path". Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+answer-path". A wrong option is not a claim the item makes (lead, 2026-12-09, after S4's pilot 3b
+on #745): in this mode the prompt says not to report `unsupported_claim` for one, and a sourcing
+flag whose part names a numbered option other than the answer is not counted ("not counted:
+unsupported_claim on a wrong option (option 1): …"). A wrong option that is also correct
+(`second_correct_option`) or false (`factual_error`) still counts, and the correct option still needs
+a quote. Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
 second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
 under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
 

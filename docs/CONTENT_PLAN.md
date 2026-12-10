@@ -228,7 +228,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 210 draft physics calculation items (42
+`content/items/gcse-physics/templated/` holds the first 255 draft physics calculation items (51
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -265,10 +265,13 @@ Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template 
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
+Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
+They cite OCR by location and quote the DfE line "the need for and functions of systems
+software". All 35 list `facts` and need individual human approval.
 Items, strand 5b (SQL, 1.3.2 (d)): 35 template items (5 templates), all draft, with the query in
 `code` as `sql` and the table as one prompt sentence (lead ruling 2026-12-09). They cite OCR by
 location and quote the DfE line on databases. All 35 list `facts` and need individual human
-approval, and stay draft until the app handles `sql`.
+approval. The app shows the query as an "SQL query" code block (F41, W37).
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

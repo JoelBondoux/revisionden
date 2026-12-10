@@ -1,6 +1,7 @@
-// The real GCSE Biology fact table (S8): 171 draft rows, reviewed by the owner in three batches
-// and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). Everything is
-// still draft: the owner's approvals are recorded by the lead, never by a build session.
+// The real GCSE Biology fact table (S8): 171 rows, reviewed by the owner in three batches
+// and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). The owner's
+// approvals were recorded by the lead on 2026-12-09, never by a build session: 139 rows are
+// verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -48,13 +49,30 @@ test('it has 171 rows: 12 stated by the DfE, 41 by another official source, 118 
   );
 });
 
-test('every row is still a draft with no approval recorded, so no generator may use any of them', () => {
+test("every row carries the owner's approval of its present wording, recorded by the lead", () => {
   for (const r of rows) {
-    assert.equal(r.verification.status, 'draft', r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].result, 'pass', r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
     assert.equal(r.verification.version, 1, r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
   }
-  assert.deepEqual(usableFactRows(content), []);
+});
+
+test('139 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
+  const draft = rows.filter((r) => r.verification.status === 'draft');
+  assert.deepEqual(
+    draft.map((r) => r.draft_row),
+    rows.filter((r) => r.held === true || USGS_ROWS.includes(r.draft_row)).map((r) => r.draft_row),
+  );
+  assert.equal(draft.length, 32);
+  const verified = rows.filter((r) => r.verification.status === 'verified');
+  assert.equal(verified.length, 139);
+  assert.deepEqual(
+    usableFactRows(content).map((r) => r.id),
+    verified.map((r) => r.id),
+  );
 });
 
 test('each row keeps the number the owner read it under, and the five dropped rows are not here', () => {
@@ -70,7 +88,7 @@ test('each row keeps the number the owner read it under, and the five dropped ro
 test('every curriculum row has passed both model checks on its present wording and DfE line', () => {
   for (const r of rows.filter((x) => x.source_route === 'curriculum')) {
     const scope = r.citations.find((c) => c.role === 'scope');
-    const checks = r.verification.checks.filter((c) => c.name !== 'quote-check');
+    const checks = r.verification.checks.filter((c) => c.name.startsWith('model-fact-check:'));
     assert.deepEqual(
       checks.map((c) => `${c.name} ${c.result}`),
       ['model-fact-check:openai pass', 'model-fact-check:gemini pass'],
@@ -97,19 +115,27 @@ test('every row has a quote check on its present quotes; only the four citing th
     USGS_ROWS,
   );
   // That page refuses our fetch (HTTP 403), so its quotes are unconfirmed by the tool.
-  for (const r of failed) assert.match(r.verification.checks.at(-1).notes, /usgs\.gov.*HTTP 403/);
+  for (const r of failed) {
+    const check = r.verification.checks.find((c) => c.name === 'quote-check');
+    assert.match(check.notes, /usgs\.gov.*HTTP 403/);
+  }
 });
 
-test('the rows that rest on the NHS website alone are held, and only those', () => {
+test('every row with an NHS citation in any role is held, and only those', () => {
+  // The lead's ruling (2026-12-08): no NHS-cited row ships until the solicitor has read the NHS
+  // terms. That covers a partial NHS quote on a curriculum row as much as a stating one.
+  const nhsCited = (r) => r.citations.some((c) => host(c) === 'www.nhs.uk');
   const nhsOnly = (r) =>
     r.source_route === 'official' &&
     r.citations.filter((c) => c.role === 'states').every((c) => host(c) === 'www.nhs.uk');
   const held = rows.filter((r) => r.held === true);
-  assert.equal(held.length, 14);
+  assert.equal(held.length, 28);
   assert.deepEqual(
     held.map((r) => r.id),
-    rows.filter(nhsOnly).map((r) => r.id),
+    rows.filter(nhsCited).map((r) => r.id),
   );
+  assert.equal(rows.filter(nhsOnly).length, 14);
+  for (const r of held) assert.equal(r.verification.status, 'draft', r.id);
 });
 
 test('every citation is to a permitted source, and none is to an exam board', () => {

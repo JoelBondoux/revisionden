@@ -140,7 +140,10 @@ Tags: #product #rules #limits #defaults
   the board's additions, optional topics and required practicals are not in it (open question).
   `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
-  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  in `docs/design/alevel-physics-topic-map.md`. The tree sets `a_level_only: true` on the 55 and
+  `level_flags` `status: provisional` (lead, 2026-12-09; schema fields from S5, #754), so nothing
+  in it can be verified until a person checks the flags; the 2 part-flagged leaves are unflagged
+  until they have learning points.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
   `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
@@ -252,12 +255,17 @@ Tags: #product #rules #limits #defaults
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
   in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
-  `content/fact-tables/gcse-biology.json`: 171 rows, all draft (12 on the dfe route, 41 official,
-  118 curriculum; 14 NHS-cited rows are `held: true` and can never be used until the solicitor
+  `content/fact-tables/gcse-biology.json`: 171 rows (12 on the dfe route, 41 official,
+  118 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
+  14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
   has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
   row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
   (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
-  No row has an approval yet, so none is verified. Each
+  The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
+  1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
+  in the owner's own wording; each approval is tied to the row's present wording, which was
+  compared word for word with what the owner read). 139 rows are verified; 32 stay draft: the 28
+  held NHS rows and the four USGS rows. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
   (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
   `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
@@ -277,7 +285,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
-  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
   most.
@@ -370,17 +379,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08): 210 draft template items in
-  `content/items/gcse-physics/templated/` from 42 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08): 255 draft template items in
+  `content/items/gcse-physics/templated/` from 51 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
-  acceleration, density, pressure (separate-only), energy from charge flow), each asked three
-  ways (substitute, and
-  rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
+  acceleration, density, pressure (separate-only), energy from charge flow, spring force, and potential difference and charge flow again with
+  a current to one decimal place), each asked three ways (substitute, and
+  rearrange for either factor). Exact values in SI units: whole numbers, or one decimal place held as exact fractions (no floats, no rounding; answers end within two decimal places, written with a leading digit and no trailing zero; decimal relations are one difficulty step harder). Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 210. Template items can now carry
+  independent recheck, units check and quote check pass on all 255. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
@@ -448,6 +457,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
+  of each kind before a repeat and never two back to back while another kind is left; repeats
+  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
@@ -888,14 +902,23 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
   line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
   until the app shows `code` as a code block (W29).
+- A-Level Computer Science items, strand 5a (S5, 2026-12-09): 35 draft template items on
+  scheduling algorithms (1.2.1 (d)), from `app/templates/alevel_cs_scheduling.py` with the CS
+  engine's scheduler `app/cs/scheduling.py`: first come first served, shortest job first (order,
+  and finish time with staggered arrivals), shortest remaining time and round robin, all with
+  whole-number answers. Every question states no switching time and its algorithm's conventions
+  (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
+  the back of the queue, a finished process gives up the processor at once); no tie ever decides a
+  schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
+  software". All 35 list `facts` and need individual human approval.
 - A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
   (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
   `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
   only reading, or deleting from the one named table). The query is in `code` as `sql` and the
   table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
   people; list answers are in the order the rows are listed. They cite OCR by location and quote
-  the DfE line on databases. All 35 list `facts` and need individual human approval, and stay draft
-  until the app handles `sql`.
+  the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
+  query captioned "SQL query" (F41, W37).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -1212,6 +1235,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `dev`, `staging` and `main`; `e2e.yml` runs the full Playwright + axe suite (phone, tablet,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
+- Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
+  test job 30 (usually 13-17), the Playwright shards and tier 1 contrast 15, tier 2 contrast 45,
+  deploys 15 (maths 30), small jobs 5-10. Jobs that call a reusable workflow inherit the called
+  jobs' limits. `scripts/workflow-timeouts.test.mjs` fails if a job has none.
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
@@ -1254,9 +1281,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
   table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
-  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
-  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
+  `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
+  flashcards route use (F41), and read aloud (W37).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1309,7 +1336,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three draft engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, wait for the owner's sign-off, and are relied on by g3-0105, g3-0112 and g6-0107.
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -1333,7 +1360,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
   limit: the words are proved present, not proved to mean the claim. A claim-scope switch exists
   (`--claim-scope answer-path`, owner approved 2026-12-08 via the lead; default strict): it asks
-  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted. A review
+  for a quote only on the answer path and checks hint and explanation facts for truth, unquoted; a
+  wrong option is not a claim the item makes, so a sourcing flag on one is not counted in that mode
+  (lead, 2026-12-09, #745), though a wrong option that is right or false still counts. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

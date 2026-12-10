@@ -55,6 +55,9 @@ FOLLOWING_ALGORITHMS = dfe(
 FUNDAMENTALS_OF_PROGRAMMING = dfe(
     "fundamentals of programming",
     "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)")
+SYSTEMS_SOFTWARE = dfe(
+    "the need for and functions of systems software",
+    "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)")
 DATABASES = dfe(
     "the use of databases to store, retrieve and manipulate data, including database "
     "programming and producing a data model",

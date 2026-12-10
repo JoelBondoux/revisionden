@@ -262,6 +262,18 @@ committed (public repository); the quote checker caches it outside the repo.
   items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
   blind misses stay recorded for individual review with the hand trace above.
 
+## Items, strand 5a (scheduling algorithms)
+
+- 35 template items (5 templates) for 1.2.1 (d): first come first served, shortest job first,
+  shortest remaining time and round robin. Answers come from the CS engine's scheduler
+  (`app/cs/scheduling.py`), each rechecked by the template's own Python (see `docs/TEMPLATES.md`).
+- Citations: each item cites its leaf by location and quotes the DfE subject content line "the need
+  for and functions of systems software" (paragraph 4, page 2), the same line the topic tree's
+  1.2.1 leaves quote. No OCR text is quoted. Quote check, 2026-12-09: 35 of 35 pass (exact).
+- Unsupported by any quoted source (listed in `facts`): how each of the four algorithms chooses
+  the next process. Conventions the specification leaves open are stated in every question (no
+  switching time; round robin's queue order, that every process arrives at time 0 and that a
+  finished process gives up the processor at once). All 35 need individual approval.
 ## Items, strand 5b (SQL)
 
 - 35 template items (5 templates) for 1.3.2 (d): SELECT with AND, OR and LIKE, an INNER JOIN and

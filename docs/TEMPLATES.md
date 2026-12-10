@@ -256,6 +256,34 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
+
+`app/templates/alevel_cs_scheduling.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.2.1 (d): first come first served (when a process finishes), shortest job first (the
+finishing order with every process waiting from time 0, and when a process finishes with staggered
+arrivals), shortest remaining time and round robin (when a process finishes).
+
+- The CS engine (`app/cs/scheduling.py`) works out each schedule for the answer. Each `recheck`
+  checks the question is the one its parameters draw, reads the processes back from the question
+  and works the schedule out by its own second method (a closed formula for first come first
+  served, event-to-event jumps for shortest remaining time, one time unit at a time round the
+  remaining processes for round robin), then checks the answer, every stretch of processor time
+  the explanation lists and its final clause. The cross-check caught a recheck bug while the
+  templates were written (round robin skipped the next process after one finished), so the engine
+  and the recheck do disagree when either is wrong.
+- Every question states what it depends on: no time to switch between processes; for shortest job
+  first, that a process runs to the end once it starts; for shortest remaining time, that a shorter
+  arrival interrupts; for round robin, the time quantum, that all processes arrive at time 0 in
+  the listed order, that a process that still needs time joins the back of the queue and that a
+  process gives up the processor as soon as it finishes. Parameters are drawn so that no tie ever
+  decides a schedule (distinct needs; `srt_has_tie` for shortest remaining time).
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items the way each statement rules out (a wrong answer or order, a wrong stretch, a
+  changed need in the question) and expect the recheck to fail.
+- Every item declares how its algorithm works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the need for and functions of
+  systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
+- No model checks yet (no live model calls in this change).
 ## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
 
 `app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for
@@ -281,8 +309,8 @@ many rows a DELETE leaves).
 - Every item declares how SQL behaves in `facts` (decision 0009) and needs individual approval.
   Citations: the leaf's OCR location and the DfE line on databases (paragraph 5, page 2), the line
   the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
-- Display: the app does not handle `sql` yet (core's `ProgramLanguageSchema` and caption, the
-  API's content sync and flashcards route); the strand stays draft until it does.
+- Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
+  `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
@@ -293,8 +321,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 14 relations, 42
-  templates, 210 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
+  templates, 255 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -315,16 +343,29 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
   | energy transferred = charge flow × potential difference | `gcse-physics-6-6-1` | both |
 
-  Batches 1 to 4, all 2026-12-08: four, five, four and one relations.
+  | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
+  | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
+  | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  Batches 1 to 4 and the decimals batch, all 2026-12-08.
+
+- **One decimal place (decimals batch).** A `Quantity` with `places=1` takes its values in
+  tenths (never a whole number, so nothing is shown as 3.0). Values are exact fractions
+  everywhere: no floats, no rounding, and the engine expression is written in fractions
+  (`(7/10) * 20`). An answer must be exact and end within two decimal places, written with a
+  leading digit and no trailing zero (0.7, 62.9, 1.25); anything else is refused. The recheck
+  works in whole tenths and hundredths. Decimal relations are one difficulty step harder (2 for
+  substitute, 3 for rearrange).
 
 - **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
   is marked `quotient`: the numbers are still a, b and their product y, but the explanation
   starts from the DfE's line, finding a is the substitution, and y and b are the
   rearrangements.
 
-- **Whole numbers, SI units, no rounding.** Every parameter is a whole number of at least 1, and
-  y is their product, so every answer is an exact whole number and nothing divides by zero.
-  Unit conversions, decimals and rounding (the design below) are not built yet.
+- **Exact values, SI units, no rounding.** Every parameter is a whole number of at least 1 (of
+  units, or of tenths for a one-decimal quantity), and y is the product, so every answer is
+  exact and nothing divides by zero. Unit conversions and rounding (the design below) are not
+  built yet.
 - **Sources.** Each item cites its topic leaf's DfE bullet (supports the question) and the DfE
   Appendix 1 equation (supports the answer), both copied from the tree and from
   `content/standard-results/gcse-physics.json`, never typed in the template. It names that
