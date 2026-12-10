@@ -1048,7 +1048,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   formula with no value at some term (0/(n - 200)) is refused for an nth-term or sum-formula
   answer, for a period or a periodic, increasing or decreasing claim, and for the term of a sum
   to infinity. Undecided is an error. A numeric answer is real in every part as written, like
-  the givens: 120 + sqrt(-1) - sqrt(-1) is an error, not 120. In `services/maths/app/sequences.py`.
+  the givens: 120 + sqrt(-1) - sqrt(-1) is an error, not 120. A binomial's bracket and power
+  are taken from the form as written, so (1 + x)^1 is read as a power, and a constant in it that
+  is not real is an error even when it cancels. In `services/maths/app/sequences.py`.
 - A-Level trigonometry methods, part A (S6, 2026-12-01): `triangle` (three of the sides and
   angles, at least one side: the engine picks the sine rule, the cosine rule or (1/2)ab sin C;
   impossible triangles are errors and the ambiguous case must say acute or obtuse), `sector`

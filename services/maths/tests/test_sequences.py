@@ -689,3 +689,23 @@ def test_a_numeric_answer_is_real_in_every_part_as_written(kind, check):
     assert "not defined in the real numbers" in _refused(kind, **check)
     plain = {**check, "answer": check["answer"].split(" + ")[0]}
     assert _run(kind, **plain)["ok"], plain
+
+
+def test_a_binomial_is_read_from_its_written_bracket_and_power():
+    """Codex on #529, twice. (1 + x)^1 is worked out to 1 + x as it is read, so it was refused
+    as "not a power"; and a non-real constant that cancels inside the bracket was accepted,
+    because only parts with x in them were looked at as written."""
+    assert ok("binomial", expression="(1 + x)^1", answer="1 + x")
+    assert ok("binomial", expression="(2 + 3x)^1", answer="2 + 3x")
+    assert ok("binomial", expression="(2 + 3x)^1", find="coefficient", power=1, answer="3")
+    assert "not zero" in error("binomial", expression="(1 + x)^0", answer="1")
+    cube = {"find": "coefficient", "power": 2}
+    assert ok("binomial", expression="(1 + x)^3", **cube, answer="3")
+    for expression in ("(1 + x + sqrt(-1) - sqrt(-1))^3", "(1 + (1 + sqrt(-1) - sqrt(-1))x)^3",
+                       "(1 + x + 0*ln(-1))^3", "(1 + x)^(3 + 0*ln(-1))",
+                       "(1 + x + sqrt(-2)^2 + 2)^3"):
+        message = error("binomial", expression=expression, **cube, answer="3")
+        assert "real" in message, (expression, message)
+    # Real surds and fractions in the bracket are still read.
+    assert ok("binomial", expression="(sqrt(4) + x/2)^2", answer="4 + 2x + x^2/4")
+    assert ok("binomial", expression="(1 + x)^(6/2)", **cube, answer="3")
