@@ -12,17 +12,34 @@ an expression may use:
   divided by a number, brackets;
 - ``^n`` for a whole-number power of a square matrix, ``^-1`` or ``inv(M)`` for the inverse,
   ``^T`` for the transpose;
-- ``det(M)`` and ``entry(M, row, column)`` (rows and columns counted from 1), which give numbers.
+- ``det(M)``, ``entry(M, row, column)`` (rows and columns counted from 1), ``rank(M)``,
+  ``rows(M)`` and ``cols(M)``, which give numbers, and ``row(M, n)``, one row as a matrix;
+- matrices the engine works out itself: ``identity(n)``, ``zero(n)`` or ``zero(rows, columns)``,
+  and the standard transformations. In the plane (angles in degrees, anticlockwise):
+  ``rotation(angle)`` about the origin; ``reflection(angle)`` in the line through the origin at
+  that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis, 135 is y = -x);
+  ``enlargement(k)`` or ``enlargement(k, 3)``, centre the origin; ``stretch(kx, ky)`` (scale
+  factor kx parallel to the x-axis and ky parallel to the y-axis); ``shearx(k)`` and
+  ``sheary(k)``. In three dimensions: ``rotationx(angle)``, ``rotationy(angle)`` and
+  ``rotationz(angle)`` about a coordinate axis (right-handed: a quarter turn about z takes the
+  x-axis to the y-axis, about x takes y to z, about y takes z to x), and ``mirrorx()``,
+  ``mirrory()``, ``mirrorz()`` for reflection in the plane x = 0, y = 0 or z = 0.
+
+A check may name matrices for a question (``A``, ``B``, ``M``, ``v``: single letters); any other
+single letter is an unknown, so ``[[a, b], [c, d]]`` is "any 2 by 2 matrix".
 
 Sizes must fit: adding matrices of different sizes, multiplying when the columns of the first do
 not match the rows of the second, the inverse of a singular matrix and the determinant of a
-matrix that is not square are errors, never a guess.
+matrix that is not square are errors (``NotDefined``), never a guess.
 """
 
 import re
 from typing import Callable
 
-from sympy import Expr, ImmutableMatrix, N, Rational, Symbol, count_ops, expand, simplify
+from sympy import (
+    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, cosh, count_ops, diag, exp, expand, eye,
+    nan, oo, pi, preorder_traversal, simplify, sin, sinh, zeros, zoo,
+)
 
 from app.equivalence import is_zero, parse
 from app.notation import normalise
@@ -39,17 +56,69 @@ TOO_LARGE = "That is too large to work out: use smaller powers or fewer letters"
 # The characters of the ordinary reader (an entry is read by it, so |x| is allowed there), plus the
 # brackets and commas of a matrix.
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|,\[\]\s]+$")
-FUNCTIONS = ("det", "inv", "entry")
+FUNCTIONS = (
+    "det", "inv", "entry", "row", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
+    "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
+)
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
 
 Value = Expr | ImmutableMatrix
+
+
+class NotDefined(ValueError):
+    """The expression is read correctly but has no value: sizes that do not fit, the inverse of a
+    singular matrix, the determinant of a matrix that is not square."""
 
 
 def _is_matrix(value) -> bool:
     return isinstance(value, ImmutableMatrix)
 
 
-def _literal(text: str) -> ImmutableMatrix:
+def _exists(value: Value) -> Value:
+    """The value, when every number in it is a number. 1/0, 0^-1, 0/0 and log(0) are read without
+    complaint by the ordinary reader and are not values: a matrix holding one is not a matrix, and
+    no later step (rank, an inverse, a product with 0, an entry picked from elsewhere) may swallow
+    it. Every value the reader produces passes through here, so the rule holds at every step."""
+    entries = value if _is_matrix(value) else [value]
+    if any(entry.has(zoo, oo, nan) for entry in entries):
+        raise NotDefined("That has no value: it divides by zero or is otherwise not a number")
+    return value
+
+
+# Functions that have a value for every value of what is inside them. Any other function of a
+# letter (log, tan, ...) may have none somewhere, so it leaves a condition.
+ENTIRE = (sin, cos, exp, sinh, cosh, Abs)
+
+
+def _restrictions(written: Expr) -> list[Expr]:
+    """What an entry AS WRITTEN needs for it to exist and that depends on letters: a divisor (also
+    one that later cancels, as in k/k), a power that is not a whole number, or a function that has
+    no value somewhere. Read before the ordinary reader simplifies anything."""
+    found: list[Expr] = []
+    for part in preorder_traversal(written):
+        if part.is_Pow:
+            base, exponent = part.base.doit(), part.exp.doit()
+            if exponent.free_symbols and (base.free_symbols or exponent.free_symbols):
+                found.append(part.doit())  # 2^(1/k), k^k: not proved to exist everywhere
+            elif base.free_symbols and not (exponent.is_integer and exponent.is_nonnegative):
+                found.append(base)
+        elif part.is_Function and part.free_symbols and not isinstance(part, ENTIRE):
+            found.append(part.doit())
+    return found
+
+
+def _entry(text: str, conditions: list[Expr]) -> Expr:
+    """One entry of a matrix, read by the ordinary reader. Whether it is a number is decided from
+    the entry AS WRITTEN: the reader simplifies (1/0)^-1 to 0, so every part of what was written is
+    checked before anything is cancelled. What it needs of its letters goes to ``conditions``."""
+    written = parse(text, evaluate=False, exact=True)
+    for part in preorder_traversal(written):
+        _exists(part.doit())
+    conditions.extend(_restrictions(written))
+    return _exists(parse(text, exact=True))
+
+
+def _literal(text: str, conditions: list[Expr]) -> ImmutableMatrix:
     """``[[a, b], [c, d]]`` as a matrix; every entry goes through the ordinary safe parser."""
     inner = text.strip()[1:-1].strip()
     rows_text = re.findall(r"\[([^\[\]]*)\]", inner)
@@ -61,7 +130,7 @@ def _literal(text: str) -> ImmutableMatrix:
         cells = [cell.strip() for cell in row.split(",")]
         if any(not cell for cell in cells):
             raise ValueError(f"A matrix entry is missing in {text!r}")
-        rows.append([parse(cell, exact=True) for cell in cells])
+        rows.append([_entry(cell, conditions) for cell in cells])
     if len({len(row) for row in rows}) != 1:
         raise ValueError(f"Every row of a matrix needs the same number of entries: {text!r}")
     if len(rows) > MAX_SIZE or len(rows[0]) > MAX_SIZE:
@@ -69,7 +138,7 @@ def _literal(text: str) -> ImmutableMatrix:
     return ImmutableMatrix(rows)
 
 
-def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
+def _lift_literals(text: str, conditions: list[Expr]) -> tuple[str, list[ImmutableMatrix]]:
     """Replace each matrix literal with a placeholder ``@n`` and return the matrices."""
     matrices: list[ImmutableMatrix] = []
     out, i = "", 0
@@ -90,7 +159,7 @@ def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
             j += 1
         if depth != 0:
             raise ValueError(f"Unmatched [ in {text!r}")
-        matrices.append(_literal(text[i:j + 1]))
+        matrices.append(_literal(text[i:j + 1], conditions))
         out += f" @{len(matrices) - 1} "
         i = j + 1
     return out, matrices
@@ -99,8 +168,12 @@ def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
 class _Reader:
     """A small reader for expressions around matrices (see the module notes for the grammar)."""
 
-    def __init__(self, text: str, matrices: list[ImmutableMatrix]):
+    def __init__(self, text: str, matrices: list[ImmutableMatrix], names: dict[str, Value] | None = None):
         self.matrices = matrices
+        self.names = names or {}
+        # What had to be non-zero for the value to exist but depends on letters: the determinant of
+        # an inverse, a divisor. Empty when the value exists whatever the letters stand for.
+        self.conditions: list[Expr] = []
         self.tokens: list[str] = []
         position = 0
         text = text.rstrip()
@@ -136,7 +209,7 @@ class _Reader:
             if _is_matrix(value) != _is_matrix(other):
                 raise ValueError("A matrix and a number cannot be added")
             if _is_matrix(value) and value.shape != other.shape:
-                raise ValueError(f"Matrices of sizes {_size(value)} and {_size(other)} cannot be added")
+                raise NotDefined(f"Matrices of sizes {_size(value)} and {_size(other)} cannot be added")
             value = value + other if sign == "+" else value - other
         return value
 
@@ -153,11 +226,13 @@ class _Reader:
                 if _is_matrix(other):
                     raise ValueError("Dividing by a matrix is not defined: multiply by its inverse")
                 if is_zero(other):
-                    raise ValueError("Cannot divide by zero")
+                    raise NotDefined("Cannot divide by zero")
+                if other.free_symbols:
+                    self.conditions.append(other)
                 value = _bounded(ImmutableMatrix(value / other)) if _is_matrix(value) else value / other
             elif _is_matrix(value) and _is_matrix(other):
                 if value.cols != other.rows:
-                    raise ValueError(
+                    raise NotDefined(
                         f"A {_size(value)} matrix cannot multiply a {_size(other)} matrix: the columns "
                         "of the first must match the rows of the second")
                 value = _times(value, other)
@@ -177,7 +252,12 @@ class _Reader:
         return self.power()
 
     def power(self) -> Value:
-        base = self.atom()
+        # Every value passes through here on its way into the expression: a literal, a name, a
+        # bracket, a function, a power. Sums and products of values that exist also exist.
+        return _exists(self.raised())
+
+    def raised(self) -> Value:
+        base = _exists(self.atom())
         if self.peek() != "^":
             return base
         self.take("^")
@@ -188,8 +268,10 @@ class _Reader:
             return base.T
         exponent = self.whole_number()
         if not _is_matrix(base):
+            if exponent < 0 and base.free_symbols:
+                self.conditions.append(base)
             return base**exponent
-        return _matrix_power(base, exponent)
+        return _matrix_power(base, exponent, self.conditions)
 
     def whole_number(self) -> int:
         bracket = self.peek() == "("
@@ -220,27 +302,107 @@ class _Reader:
         if token in FUNCTIONS:
             return self.function(token)
         if len(token) == 1 and token.isalpha():
-            return Symbol(token)
+            return self.names.get(token, Symbol(token))
         raise ValueError(f"Unknown name {token!r}")
 
     def function(self, name: str) -> Value:
         self.take("(")
-        matrix = self.sum()
-        if not _is_matrix(matrix):
-            raise ValueError(f"{name}(...) needs a matrix")
-        if name == "entry":
-            self.take(",")
-            row = self.whole_number()
-            self.take(",")
-            column = self.whole_number()
-            self.take(")")
-            if not (1 <= row <= matrix.rows and 1 <= column <= matrix.cols):
-                raise ValueError(f"A {_size(matrix)} matrix has no entry in row {row}, column {column}")
-            return matrix[row - 1, column - 1]
+        arguments: list[Value] = []
+        if self.peek() != ")":
+            arguments.append(self.sum())
+            while self.peek() == ",":
+                self.take(",")
+                arguments.append(self.sum())
         self.take(")")
+        return _call(name, arguments, self.conditions)
+
+
+def _matrix_argument(name: str, arguments: list[Value], count: int = 1) -> ImmutableMatrix:
+    if len(arguments) != count or not _is_matrix(arguments[0]):
+        raise ValueError(f"{name}(...) needs a matrix")
+    return arguments[0]
+
+
+def _whole(name: str, value: Value, least: int, most: int) -> int:
+    if _is_matrix(value) or not isinstance(simplify(value), Integer) or not least <= int(value) <= most:
+        raise ValueError(f"{name}(...) needs a whole number from {least} to {most}")
+    return int(value)
+
+
+def _numbers(name: str, arguments: list[Value], counts: tuple[int, ...]) -> list[Expr]:
+    if len(arguments) not in counts or any(_is_matrix(a) for a in arguments):
+        wanted = " or ".join(str(c) for c in counts)
+        raise ValueError(f"{name}(...) needs {wanted} number{'s' if counts != (1,) else ''}")
+    return arguments
+
+
+def _turn(angle: Expr) -> tuple[Expr, Expr]:
+    """The cosine and sine of an angle given in degrees, exactly."""
+    radians = angle * pi / 180
+    return simplify(cos(radians)), simplify(sin(radians))
+
+
+def _call(name: str, arguments: list[Value], conditions: list[Expr]) -> Value:
+    if name in ("det", "inv", "rank", "rows", "cols"):
+        matrix = _matrix_argument(name, arguments)
+        if name == "rows":
+            return Integer(matrix.rows)
+        if name == "cols":
+            return Integer(matrix.cols)
+        if name == "rank":
+            if matrix.free_symbols:
+                raise ValueError("rank(...) needs a matrix of numbers")
+            return Integer(matrix.rank(iszerofunc=is_zero))
         if matrix.rows != matrix.cols:
-            raise ValueError(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
-        return simplify(_determinant(matrix)) if name == "det" else _matrix_power(matrix, -1)
+            raise NotDefined(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
+        return simplify(_determinant(matrix)) if name == "det" else _matrix_power(matrix, -1, conditions)
+    if name == "entry":
+        matrix = _matrix_argument(name, arguments, 3)
+        if any(_is_matrix(a) or not isinstance(simplify(a), Integer) for a in arguments[1:]):
+            raise ValueError("entry(M, row, column) needs a whole-number row and column")
+        row, column = int(arguments[1]), int(arguments[2])
+        if not (1 <= row <= matrix.rows and 1 <= column <= matrix.cols):
+            raise ValueError(f"A {_size(matrix)} matrix has no entry in row {row}, column {column}")
+        return matrix[row - 1, column - 1]
+    if name == "row":
+        matrix = _matrix_argument(name, arguments, 2)
+        if _is_matrix(arguments[1]) or not isinstance(simplify(arguments[1]), Integer):
+            raise ValueError("row(M, n) needs a whole-number row")
+        if not 1 <= int(arguments[1]) <= matrix.rows:
+            raise ValueError(f"A {_size(matrix)} matrix has no row {int(arguments[1])}")
+        return ImmutableMatrix(matrix.row(int(arguments[1]) - 1))
+    if name == "identity":
+        (size,) = _numbers(name, arguments, (1,))
+        return ImmutableMatrix(eye(_whole(name, size, 1, MAX_SIZE)))
+    if name == "zero":
+        sizes = [_whole(name, a, 1, MAX_SIZE) for a in _numbers(name, arguments, (1, 2))]
+        return ImmutableMatrix(zeros(sizes[0], sizes[-1]))
+    if name in ("mirrorx", "mirrory", "mirrorz"):
+        _numbers(name, arguments, (0,))
+        return ImmutableMatrix(diag(*[-1 if axis == name[-1] else 1 for axis in "xyz"]))
+    if name == "enlargement":
+        numbers = _numbers(name, arguments, (1, 2))
+        size = _whole(name, numbers[1], 2, 3) if len(numbers) == 2 else 2
+        return ImmutableMatrix(numbers[0] * eye(size))
+    if name == "stretch":
+        kx, ky = _numbers(name, arguments, (2,))
+        return ImmutableMatrix([[kx, 0], [0, ky]])
+    (number,) = _numbers(name, arguments, (1,))
+    if name == "shearx":
+        return ImmutableMatrix([[1, number], [0, 1]])
+    if name == "sheary":
+        return ImmutableMatrix([[1, 0], [number, 1]])
+    c, s = _turn(number)
+    if name == "rotation":
+        return ImmutableMatrix([[c, -s], [s, c]])
+    if name == "reflection":
+        c2, s2 = _turn(2 * number)
+        return ImmutableMatrix([[c2, s2], [s2, -c2]])
+    if name == "rotationx":
+        return ImmutableMatrix([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if name == "rotationy":
+        return ImmutableMatrix([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return ImmutableMatrix([[c, -s, 0], [s, c, 0], [0, 0, 1]])  # rotationz
 
 
 def _ops(value) -> int:
@@ -280,14 +442,17 @@ def _size(matrix: ImmutableMatrix) -> str:
     return f"{matrix.rows} by {matrix.cols}"
 
 
-def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
+def _matrix_power(matrix: ImmutableMatrix, exponent: int, conditions: list[Expr] | None = None) -> ImmutableMatrix:
     if matrix.rows != matrix.cols:
-        raise ValueError("Only a square matrix can be raised to a power")
+        raise NotDefined("Only a square matrix can be raised to a power")
     matrix = _bounded(matrix)
     if exponent < 0:
         _letters_fit(matrix, "The inverse")
-        if is_zero(_determinant(matrix)):
-            raise ValueError("A singular matrix (determinant 0) has no inverse")
+        determinant = _determinant(matrix)
+        if is_zero(determinant):
+            raise NotDefined("A singular matrix (determinant 0) has no inverse")
+        if conditions is not None and simplify(determinant).free_symbols:
+            conditions.append(determinant)
         matrix, exponent = _bounded(ImmutableMatrix(matrix.inv())), -exponent
     result = ImmutableMatrix.eye(matrix.rows)
     for _ in range(exponent):
@@ -295,8 +460,14 @@ def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
     return result
 
 
-def evaluate(text: str) -> Value:
-    """The value of an expression with matrices: a matrix, or a number or expression."""
+def evaluate(text: str, names: dict[str, Value] | None = None, conditions: list[Expr] | None = None) -> Value:
+    """The value of an expression with matrices: a matrix, or a number or expression. ``names``
+    gives the matrices a question has named (single letters). ``conditions``, when given, receives
+    everything that had to be non-zero for the value to exist and depends on letters (the
+    determinant of an inverse, a divisor, also one written inside a matrix entry): the value is
+    proved to exist only when there are none."""
+    if any(len(name) != 1 or not name.isalpha() for name in names or {}):
+        raise ValueError("A matrix is named with a single letter")
     text = normalise(text)
     if not text.strip():
         raise ValueError("Expression is empty")
@@ -304,10 +475,14 @@ def evaluate(text: str) -> Value:
         raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
     if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
-    lifted, matrices = _lift_literals(text)
+    written: list[Expr] = []
+    lifted, matrices = _lift_literals(text, written)
     if "|" in lifted:
         raise ValueError("Bars are read only inside a matrix entry: write det(A) for a determinant")
-    value = _Reader(lifted, matrices).read()
+    reader = _Reader(lifted, matrices, names)
+    value = reader.read()
+    if conditions is not None:
+        conditions.extend(written + reader.conditions)
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
 

@@ -133,6 +133,14 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
+multiple choice): give every option its claims in `verify.options`, with
+`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
+on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
+options should be mistakes a student could really make (the other axis, the opposite turn, the
+product the other way round). See `docs/VERIFICATION.md` and `services/maths/README.md`.
+
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
 answer is compared by the maths engine instead of word for word.
@@ -235,8 +243,9 @@ units checker. Record:
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
-"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
-chemistry items yet.
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
+`content/items/gcse-chemistry/templated/` holds the first 15 draft chemistry items (percentage
+yield).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -267,8 +276,11 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
-software". All 35 list `facts` and need individual human approval. Strand 5b (SQL, 1.3.2 (d))
-is next: query in `code` as `sql`, table as one prompt sentence (lead ruling 2026-12-09).
+software". All 35 list `facts` and need individual human approval.
+Items, strand 5b (SQL, 1.3.2 (d)): 35 template items (5 templates), all draft, with the query in
+`code` as `sql` and the table as one prompt sentence (lead ruling 2026-12-09). They cite OCR by
+location and quote the DfE line on databases. All 35 list `facts` and need individual human
+approval. The app shows the query as an "SQL query" code block (F41, W37).
 
 Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all draft: run length
 encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question

@@ -285,6 +285,34 @@ arrivals), shortest remaining time and round robin (when a process finishes).
   systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
 - No model checks yet (no live model calls in this change).
 
+## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
+
+`app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for
+1.3.2 (d): `and-count` (how many rows a SELECT with AND returns); `or-items`, `like-items` (a `%` wildcard)
+and `join-items` (an INNER JOIN), which list the items in table order; and `delete-count` (how
+many rows a DELETE leaves).
+
+- The query is in the item's `code` with `code_language` `sql` (lead ruling 2026-12-09; schema
+  #729), and the table is one sentence of the question. The tables hold stock items and towns,
+  never people. A list answer gives the items in the order their rows are listed, and the question
+  says so.
+- The CS engine's SQL runner (`app/cs/sql.py`) is Python's built-in sqlite3, in memory, on tables
+  built for the question: no file, network or extension; an authorizer allows only reading the
+  question's tables (and, for a DELETE, deleting from the one named table); one statement only;
+  rows come back in the first table's listed order. Each `recheck` checks the question and query
+  are the ones its parameters draw, reads the table and the query back and filters the rows with
+  its own Python, then checks the answer, every row the explanation names and its last clause.
+- Parameters are drawn so each condition matters (AND: each part alone picks more rows; OR: each
+  part picks its own rows) and a list has two or three items.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer or order, a wrong row named, a changed query) and expect the
+  recheck to fail.
+- Every item declares how SQL behaves in `facts` (decision 0009) and needs individual approval.
+  Citations: the leaf's OCR location and the DfE line on databases (paragraph 5, page 2), the line
+  the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
+- Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
+  `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
+
 ## A-Level Computer Science, strand 6a: compression (S5, 2026-12-10)
 
 `app/templates/alevel_cs_compression.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
@@ -373,6 +401,26 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   (`exact.quantity`, `pnpm content:exact-check`).
 - Every question says which unit to answer in, and a guard test fails if one does not.
 - `core.make_item` now copies a template's `relies_on` and `exact` onto the item.
+
+## GCSE Chemistry, percentage yield (S8, 2026-12-08)
+
+`app/templates/gcse_chemistry.py`, course `gcse-chemistry`
+(`python -m app.templates.build --course gcse-chemistry`, part of `pnpm content:templates`), into
+`content/items/gcse-chemistry/templated/`; preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+
+- percentage yield = actual yield ÷ theoretical yield × 100 (DfE-C8.7.1, a separate-science
+  leaf), asked three ways: 3 templates, 15 draft items.
+- The DfE states no chemistry formulas, so the formula is a **definition** standard result
+  (`gcse-chemistry-result-percentage-yield`), signed off by the owner on 2026-12-08. Each item
+  names it in `relies_on` and cites only its DfE leaf.
+- Parameters: a whole-number percentage from 10 to 95 in fives, and a theoretical yield from 4
+  to 200 g in fours, so the actual yield is exact to one decimal place and never above the
+  theoretical yield. Exact fractions, no rounding, as in physics.
+- The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
+- `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
+  tenths of a gram, by repeated addition.
+- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for
+  this first batch to be reviewed).
 
 ## Later
 

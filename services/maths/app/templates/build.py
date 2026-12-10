@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app.templates import alevel_cs, gcse_maths_higher, gcse_physics
+from app.templates import alevel_cs, gcse_chemistry, gcse_maths_higher, gcse_physics
 from app.templates.core import GenerationError, generate
 
 REPO = Path(__file__).resolve().parents[4]
@@ -41,6 +41,9 @@ COURSES = {
     "gcse-physics": Course("gcse-physics", tuple(gcse_physics.TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),
+    "gcse-chemistry": Course("gcse-chemistry", tuple(gcse_chemistry.TEMPLATES),
+                             Path("content/items/gcse-chemistry/templated"), 5,
+                             "GCSE Chemistry"),
 }
 DEFAULT = COURSES["gcse-maths-higher"]
 TEMPLATES = DEFAULT.templates
@@ -119,8 +122,10 @@ def _answer(item: dict) -> str:
     if "accepted" in answer:
         return answer["accepted"][0]
     unit = answer.get("unit", "")
-    # A currency sign goes before the number (£126); any other unit after it (128 N).
-    return f"{unit}{answer['value']}" if unit in CURRENCY else f"{answer['value']} {unit}".strip()
+    # A currency sign goes before the number (£126); any other unit after it (128 N, 90%).
+    if unit in CURRENCY:
+        return f"{unit}{answer['value']}"
+    return f"{answer['value']}%" if unit == "%" else f"{answer['value']} {unit}".strip()
 
 
 def preview(out_dir: Path, course: Course = DEFAULT) -> str:

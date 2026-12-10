@@ -356,6 +356,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
+  `content/items/gcse-chemistry/templated/` from 3 templates
+  (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
+  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition (signed off
+  by the owner on 2026-12-08, verified) and cite only their DfE leaf; the items stay draft until
+  their own checks are complete. Exact values, no rounding; a yield is
+  never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
@@ -541,7 +548,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Worked maths answers are checked by the maths engine (`MATHS_ENGINE_URL`); long answers are not
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
-  change, and the lesson says it was skipped.
+  change, and the lesson says it was skipped. The same happens when the engine is set up but
+  too slow (F43: 8-second cap on every call, `MATHS_ENGINE_TIMEOUT_MS`), unreachable, or replies
+  with an error or an unreadable reply.
 - A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
@@ -910,9 +919,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (round robin: all arrive at time 0 in the listed order, a process that still needs time joins
   the back of the queue, a finished process gives up the processor at once); no tie ever decides a
   schedule. They cite OCR by location and quote the DfE line "the need for and functions of systems
-  software". All 35 list `facts` and need individual human approval. SQL (1.3.2 (d), strand 5b)
-  is not built yet: its query goes in `code` as `sql` and its table is one prompt sentence (lead
-  ruling 2026-12-09).
+  software". All 35 list `facts` and need individual human approval.
+- A-Level Computer Science items, strand 5b (S5, 2026-12-09): 35 draft template items on SQL
+  (1.3.2 (d)), from `app/templates/alevel_cs_sql.py` with the CS engine's SQL runner
+  `app/cs/sql.py` (Python's sqlite3, in memory, on tables built per question; an authorizer allows
+  only reading, or deleting from the one named table). The query is in `code` as `sql` and the
+  table is one prompt sentence (lead ruling 2026-12-09); tables hold stock items and towns, never
+  people; list answers are in the order the rows are listed. They cite OCR by location and quote
+  the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
+  query captioned "SQL query" (F41, W37).
 - A-Level Computer Science items, strand 6a (S5, 2026-12-10): 35 draft template items on
   compression (1.3.1 (b)), from `app/templates/alevel_cs_compression.py` with the CS engine's
   `app/cs/compression.py`: run length encoding (encode, decode, bytes saved) and dictionary coding
@@ -987,6 +1002,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
+  30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
+  HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
+  deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
+  run the engine locally (`createPythonChecker`).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
@@ -1010,6 +1030,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
+  item counts as engine-checked only when the engine derives its answer. It carries claims for
+  each option (`verify.mode: "matrix"`, `verify.options`); the `matrix_choice` check passes only
+  if every claim of the keyed option is proved and every other option has a claim proved false.
+  The engine works out standard transformation matrices itself (rotation, reflection in a line
+  through the origin, enlargement, stretch, shear, 3D rotation about an axis, reflection in a
+  coordinate plane), and decides defined or not, parallel vectors (invariant lines) and whether
+  equations are consistent. Typed matrix entry in the app is later work, so matrix-valued answers
+  stay multiple choice for now. `services/maths/README.md`, `docs/VERIFICATION.md`.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.mode: "complex"`. `verify.mode` is
   the one switch for an engine mode; `verify.domain` means a set of values only (the interval an
   inverse or an integral is meant on), and a mode written there is refused (lead, 2026-12-01). Only then is `i`
@@ -1282,9 +1311,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
   table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
-  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
-  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
+  `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
+  flashcards route use (F41), and read aloud (W37).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

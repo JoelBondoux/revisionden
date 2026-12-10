@@ -221,7 +221,8 @@
                   "complex_solve",
                   "differential_equation",
                   "equation",
-                  "matrix_value"
+                  "matrix_value",
+                  "matrix_choice"
                 ]
               }
             }
@@ -426,6 +427,42 @@
         },
         "marks": {
           "$ref": "#/$defs/marks"
+        },
+        "verify": {
+          "type": "object",
+          "required": ["mode", "options"],
+          "properties": {
+            "mode": {
+              "const": "matrix"
+            },
+            "where": {
+              "type": "object",
+              "maxProperties": 10,
+              "propertyNames": {
+                "pattern": "^[A-Za-z]$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/maths"
+              },
+              "description": "Matrices the question names, each with a single letter, written by rows; a later one may use the earlier ones."
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "description": "For each option, in order, the claims it makes in matrix mode: X = Y, X != Y, defined(X), parallel(u, v), consistent(M, b), with 'not' in front of the last three for the opposite."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Multiple choice worked out by the maths engine (S7): the engine must prove every claim of the keyed option and prove at least one claim of every other option false (services/maths/app/matrix_choice.py). Without it a multiple-choice item is not engine-checked."
         }
       }
     },
