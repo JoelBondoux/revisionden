@@ -319,6 +319,30 @@ many rows a DELETE leaves).
 - Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
   `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
 
+## A-Level Computer Science, strand 6a: compression (S5, 2026-12-10)
+
+`app/templates/alevel_cs_compression.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.3.1 (b): `rle-encode` and `rle-decode` (run length encoding of a text in the letters A
+to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict-decode`
+(dictionary coding of a six-word text with a five-word dictionary).
+
+- Every question states its convention: a run is written as its length followed by its character,
+  so XXX becomes 3X (runs of 1 to 6, so a count is one digit); for sizes, one byte for each
+  character of the text and for each count and character of the encoded form; dictionary numbers
+  count from 1. Parameters are drawn so that neighbouring runs use different letters, encoding
+  saves at least one byte, and a text uses at least four of the dictionary's words.
+- The CS engine (`app/cs/compression.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the text, code or dictionary back from the question and works
+  the answer out by a second method (regular expressions for runs and pairs, a lookup built from
+  the dictionary sentence), then checks the answer, the working the explanation gives and its
+  final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong run, pair, size or dictionary number in the working,
+  a changed question) and expect the recheck to fail.
+- Every item declares how its coding method works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
+  content line or annex topic covers compression. No model checks yet (no live model calls).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -401,8 +425,29 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 - The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
 - `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
   tenths of a gram, by repeated addition.
-- Not built yet: concentration, gas volumes, relative formula mass and moles (they wait for
-  this first batch to be reviewed).
+
+### Second batch (S8, 2026-12-10): concentration, moles and gas volume
+
+Seven more templates, 35 draft items, in the same file and folder. They reuse the physics relation
+template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
+exact decimals and the independent recheck are the ones physics already uses.
+
+| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+
+- No substance is named and no formula is shown: a compound's name, formula or equation is a
+  chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
+  The questions say "a substance", "a solute" and "a gas", and a relative formula mass is given
+  as a number.
+- A relative formula mass has no unit and the molar gas volume is the constant 24 dm³, so neither
+  is ever the unknown; that is why two of the relations are asked two ways, not three.
+- Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
+- The units checker gained `mass_concentration` (g/dm³; the dimension of density).
+- Not built yet: concentration in mol/dm³ (next), and relative formula mass from a formula and
+  atom economy (they wait for the owner to approve a list of formulas and equations).
 
 ## Later
 
