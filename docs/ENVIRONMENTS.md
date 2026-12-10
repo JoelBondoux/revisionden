@@ -192,7 +192,10 @@ with any static server, or `pnpm --filter @revisionden/www exec wrangler dev`.
 `.github/workflows/deploy-maths.yml` deploys `services/maths` to Cloud Run (`europe-west2`,
 London, scale to zero) as `revisionden-maths-dev`, `revisionden-maths-staging` and
 `revisionden-maths`. It only runs by hand and only when the repository variable
-`MATHS_DEPLOY_ENABLED` is `true`. The owner needs to:
+`MATHS_DEPLOY_ENABLED` is `true`. Each instance has 512 MiB and 1 CPU (at most 2 instances), and
+Cloud Run stops any one request after 30 seconds (`--timeout 30s`, G21) instead of the 300-second
+default: uvicorn itself has no request time limit, and the heaviest working check measured
+(50 lines) takes under a second. The owner needs to:
 
 1. Create (or pick) a Google Cloud project and enable Cloud Run, Cloud Build and Artifact
    Registry; add the repository variable `GCP_PROJECT_ID`.
