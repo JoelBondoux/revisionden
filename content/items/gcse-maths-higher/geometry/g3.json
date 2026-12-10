@@ -397,6 +397,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0105",
+    "relies_on": ["gcse-maths-result-co-interior-angles"],
     "topic": "gcse-maths-h-g3",
     "type": "numeric",
     "difficulty": 1,
@@ -488,8 +489,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:57Z",
-          "notes": "unsupported_claim (hint): The hint states that co-interior angles make a C shape between the parallel lines. This is a new factual claim not covered by the declared fact or by any quoted source provided.; unsupported_claim (explanation): The explanation states that co-interior angles on parallel lines add up to 180°. This matches a declared fact, but the explanation also applies that specifically to this diagram situation without any quoted source describing co-interior angles; only alternate and corresponding angles are quoted in the sources. Since declared fact 1 covers the sum property, this is acceptable for the sum statement itself, but no additional issue arises.; relied on declared fact 1 (Co-interior angles on parallel lines add up to 180°.); confidence medium"
+          "at": "2026-12-08T06:32:18Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj2EfOcWXnbiWB3MrxAsiOHDHrnE): unsupported_claim (hint): The hint's 'C shape' mnemonic relies on the fact that co-interior angles are the pair of angles between parallel lines on the same side of the transversal, but no quoted source states this and the engine only checked the final answer. (encodes \"co-interior angles are the pair of angles between parallel lines on the same side of the crossing line\"); not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states that co-interior angles on parallel lines add up to 180°, but this is not supported by any quoted official source; it is only given as a declared standard fact.; relied on declared fact 1 (Co-interior angles on parallel lines add up to 180°.) | run 2 (chatcmpl-Esj2HBuUWOO8Su5EYgFdQyr0VyEIa): no problems found; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states that co-interior angles on parallel lines add up to 180°, but this factual claim is not supported by any quoted official source; it is only backed by a declared standard fact.; relied on declared fact 1 (Co-interior angles on parallel lines add up to 180°.)"
         }
       ]
     }
@@ -694,6 +695,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0108",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g3",
     "type": "numeric",
     "difficulty": 2,
@@ -993,6 +995,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0111",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g3",
     "type": "flashcard",
     "difficulty": 1,
@@ -1082,6 +1085,7 @@
   },
   {
     "id": "gcse-maths-h-g3-0112",
+    "relies_on": ["gcse-maths-result-full-turn", "gcse-maths-result-exterior-angle-sum"],
     "topic": "gcse-maths-h-g3",
     "type": "flashcard",
     "difficulty": 1,
@@ -1163,8 +1167,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:50:54Z",
-          "notes": "unsupported_claim (hint): The hint says, \"Picture walking all the way round the shape, turning at each corner.\" This introduces the factual idea that the exterior angles correspond to the turning made when walking round the polygon. That claim is not one of the declared facts and is not supported by a quoted source.; unsupported_claim (explanation): The explanation claims, \"Walking round a convex polygon you turn through each exterior angle once and make one full turn.\" The first part introduces the factual claim that each exterior angle equals the turning at a corner when walking round the polygon, and the second part claims this walk makes one full turn. These claims are not covered by the declared fact and are not supported by a quoted source.; relied on declared fact 1 (The exterior angles of any convex polygon add up to 360°.)"
+          "at": "2026-12-08T06:32:24Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj2JwrXONpM26z9Qlw8KR6p4KEgI): unsupported_claim (explanation): The explanation claims that walking round a convex polygon, you turn through each exterior angle once. This is a factual claim about exterior angles and the walking-round model, but no quoted source states it and it is not one of the declared facts.; unsupported_claim (hint): The hint's walking-round picture relies on the fact that as you go all the way round the polygon, the turns at the corners correspond to the exterior angles and total one full turn. That supporting fact is not stated by the quoted sources. (encodes \"Walking all the way round a convex polygon, the turn at each corner is the exterior angle, and the total turning is one full turn.\"); not counted: unsupported_claim (explanation) backed by declared_fact 2 (standard result gcse-maths-result-full-turn): The explanation claims that walking round a convex polygon, making those turns gives one full turn. This is a factual claim not stated by the quoted sources or the declared facts.; relied on standard result gcse-maths-result-full-turn (declared fact 2) | run 2 (chatcmpl-Esj2NKCn5hzz0v2HQv2tBHZaFYiEs): unsupported_claim (explanation): The explanation claims that when walking round a convex polygon, you turn through each exterior angle once. That factual claim is not stated in any quoted source or declared fact/definition.; relied on declared fact 1 (The exterior angles of any convex polygon add up to 360°.); relied on standard result gcse-maths-result-full-turn (declared fact 2)"
         }
       ]
     }

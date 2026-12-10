@@ -1,4 +1,5 @@
 import { failureRef, reportClientError } from '../../api/client';
+import type { SubjectView } from './courseClash';
 import { z, type ZodType } from 'zod';
 import {
   AvatarCodeSchema,
@@ -16,8 +17,8 @@ import {
   type LinkKind,
   type LinkStatus,
   StudentSubjectsSchema,
-  ParentSubjectsSchema,
   type AddSubjectRequest,
+  ParentSubjectsSchema,
   type ParentSubject,
   type Enrolment,
   type LinkToken,
@@ -27,10 +28,17 @@ import {
   type Student,
   type StudentAvatar,
   type StudentSubjects,
+  type StudentAddSubjectRequest,
+  type ParentUpdateSubjectRequest,
   type UpdateSubjectChoiceRequest,
 } from '@revisionden/core';
 
 /** A failed onboarding request, with the server's own message when it sent one. */
+/** GET /v1/subjects (W36, F's #721): every onboarding subject, `drawsOn` [] when ordinary. */
+const SubjectViewsSchema = z.object({
+  subjects: z.array(z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) })),
+});
+
 export class OnboardingApiError extends Error {
   constructor(
     readonly code: string,
@@ -99,9 +107,14 @@ export interface OnboardingApi {
   updateChildSubject(
     studentId: string,
     subjectId: string,
-    change: UpdateSubjectChoiceRequest,
+    change: ParentUpdateSubjectRequest,
   ): Promise<Enrolment>;
   /** Student device: their own subjects and how many are left to check. */
+  /**
+   * Which subjects a course draws on (W36, GET /v1/subjects from subject_views): Combined Science
+   * covers Biology, Chemistry and Physics, so the pickers never offer both.
+   */
+  getSubjectViews(): Promise<SubjectView[]>;
   /** Parent: a child's subjects, each saying whether questions are ready yet (E5). */
   getChildSubjects(studentId: string): Promise<ParentSubject[]>;
   /** Parent: add a subject from the catalogue (same choices as onboarding). */
@@ -109,6 +122,10 @@ export interface OnboardingApi {
   /** Parent: remove a subject. The child's progress is kept and comes back if re-added. */
   removeChildSubject(studentId: string, subjectId: string): Promise<void>;
   getMySubjects(): Promise<StudentSubjects>;
+  /** Student device: add a subject just for fun (F36). It is always an interest subject. */
+  addMySubject(choice: StudentAddSubjectRequest): Promise<Enrolment>;
+  /** Student device: remove a subject for fun. A study subject is refused (403 study_subject). */
+  removeMySubject(subjectId: string): Promise<void>;
   /** Student device: turn a Not sure board or tier into a real one. */
   updateMySubject(subjectId: string, change: UpdateSubjectChoiceRequest): Promise<Enrolment>;
   /** Student device: the student's own nickname and avatar (W9 Me page). */
@@ -248,7 +265,17 @@ export function createOnboardingApi({
         'DELETE',
       );
     },
+    getSubjectViews: async () => (await request('v1/subjects', SubjectViewsSchema)).subjects,
     getMySubjects: () => request('v1/student/subjects', StudentSubjectsSchema),
+    addMySubject: (choice) => request('v1/student/subjects', EnrolmentSchema, choice),
+    removeMySubject: async (subjectId) => {
+      await request(
+        `v1/student/subjects/${encodeURIComponent(subjectId)}`,
+        z.unknown(),
+        undefined,
+        'DELETE',
+      );
+    },
     updateMySubject: (subjectId, change) =>
       request(
         `v1/student/subjects/${encodeURIComponent(subjectId)}`,

@@ -105,9 +105,9 @@ def test_equations_with_the_names_are_solved_like_their_reciprocals():
     assert solutions_match("cot(x) = 1", ["pi/4"]) == solutions_match("cos(x)/sin(x) = 1", ["pi/4"])
 
 
-@pytest.mark.parametrize("text", ["sec", "cosec", "cot", "csc(x)", "sech(x)", "cosech(x)", "coth(x)", "arcsec(x)",
+@pytest.mark.parametrize("text", ["sec", "cosec", "cot", "csc(x)", "csch(x)", "arsech(x)", "arcoth(x)", "arcsec(x)",
                                   "secant(x)", "cotan(x)", "sec()", "cot(x, 2)"])
-def test_only_these_three_spellings_are_read(text):
+def test_only_these_spellings_are_read(text):
     with pytest.raises(ValueError):
         parse(text)
 
@@ -167,7 +167,7 @@ def test_one_rule_says_which_runs_of_letters_are_names():
     from app.equivalence import FUNCTIONS, RECIPROCALS, is_name
 
     assert all(is_name(word) for word in [*FUNCTIONS, *RECIPROCALS])
-    assert not any(is_name(word) for word in ["x", "ab", "second", "cotx", "secx", "csc", "sech", "or"])
+    assert not any(is_name(word) for word in ["x", "ab", "second", "cotx", "secx", "csc", "csch", "or"])
     app = pathlib.Path(__file__).resolve().parent.parent / "app"
     importers = [path.name for path in sorted(app.rglob("*.py")) if path.name != "equivalence.py"
                  and re.search(r"from app\.equivalence import[^)]*?\bFUNCTIONS\b", path.read_text(), re.S)]

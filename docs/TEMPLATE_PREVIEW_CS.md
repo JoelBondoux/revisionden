@@ -410,6 +410,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-e-hexadecimal-addition (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Add the hexadecimal numbers 24 and 6F. Give the answer in hexadecimal.
+
+- **Answer:** 93
+- **Explanation:** 24 is 36 and 6F is 111 in denary; 36 + 111 = 147, which is 93 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Add the hexadecimal numbers A7 and 3A. Give the answer in hexadecimal.
+
+- **Answer:** E1
+- **Explanation:** A7 is 167 and 3A is 58 in denary; 167 + 58 = 225, which is E1 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Add the hexadecimal numbers 8B and 5F. Give the answer in hexadecimal.
+
+- **Answer:** EA
+- **Explanation:** 8B is 139 and 5F is 95 in denary; 139 + 95 = 234, which is EA in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Add the hexadecimal numbers 4F and 56. Give the answer in hexadecimal.
+
+- **Answer:** A5
+- **Explanation:** 4F is 79 and 56 is 86 in denary; 79 + 86 = 165, which is A5 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Add the hexadecimal numbers 5E and 82. Give the answer in hexadecimal.
+
+- **Answer:** E0
+- **Explanation:** 5E is 94 and 82 is 130 in denary; 94 + 130 = 224, which is E0 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Add the hexadecimal numbers 4A and 4B. Give the answer in hexadecimal.
+
+- **Answer:** 95
+- **Explanation:** 4A is 74 and 4B is 75 in denary; 74 + 75 = 149, which is 95 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Add the hexadecimal numbers 1C and 64. Give the answer in hexadecimal.
+
+- **Answer:** 80
+- **Explanation:** 1C is 28 and 64 is 100 in denary; 28 + 100 = 128, which is 80 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. 4B plus which hexadecimal number makes 67? Give the answer in hexadecimal.
+
+- **Answer:** 1C
+- **Explanation:** 67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 37 plus which hexadecimal number makes A3? Give the answer in hexadecimal.
+
+- **Answer:** 6C
+- **Explanation:** A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. CA plus which hexadecimal number makes E4? Give the answer in hexadecimal.
+
+- **Answer:** 1A
+- **Explanation:** E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 7C plus which hexadecimal number makes B0? Give the answer in hexadecimal.
+
+- **Answer:** 34
+- **Explanation:** B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 59 plus which hexadecimal number makes C6? Give the answer in hexadecimal.
+
+- **Answer:** 6D
+- **Explanation:** C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 9B plus which hexadecimal number makes DA? Give the answer in hexadecimal.
+
+- **Answer:** 3F
+- **Explanation:** DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 27 plus which hexadecimal number makes C1? Give the answer in hexadecimal.
+
+- **Answer:** 9A
+- **Explanation:** C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
 
 ### 1. Write the hexadecimal number BA as an 8-bit binary number.
@@ -767,6 +869,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
 - Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-h-floating-point-subtraction (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Work out A - B, where A has mantissa 10011111 and exponent 0000, and B has mantissa 10110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101010 1111
+- **Explanation:** A is -0.7578125 and B is -1.171875. A - B is 0.4140625. Normalised, that is mantissa 01101010 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Work out A - B, where A has mantissa 10100011 and exponent 0010, and B has mantissa 10111101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10001001 0001
+- **Explanation:** A is -2.90625 and B is -1.046875. A - B is -1.859375. Normalised, that is mantissa 10001001 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Work out A - B, where A has mantissa 10110100 and exponent 0001, and B has mantissa 10010011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01011010 0011
+- **Explanation:** A is -1.1875 and B is -6.8125. A - B is 5.625. Normalised, that is mantissa 01011010 and exponent 0011.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Work out A - B, where A has mantissa 01101000 and exponent 1111, and B has mantissa 01001011 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10100100 1110
+- **Explanation:** A is 0.40625 and B is 0.5859375. A - B is -0.1796875. Normalised, that is mantissa 10100100 and exponent 1110.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Work out A - B, where A has mantissa 01110001 and exponent 0010, and B has mantissa 01110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101101 0001
+- **Explanation:** A is 3.53125 and B is 1.828125. A - B is 1.703125. Normalised, that is mantissa 01101101 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Work out A - B, where A has mantissa 10101110 and exponent 0001, and B has mantissa 10010100 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10010000 1111
+- **Explanation:** A is -1.28125 and B is -0.84375. A - B is -0.4375. Normalised, that is mantissa 10010000 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Work out A - B, where A has mantissa 10100101 and exponent 0100, and B has mantissa 10101000 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111011 0100
+- **Explanation:** A is -11.375 and B is -2.75. A - B is -8.625. Normalised, that is mantissa 10111011 and exponent 0100.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
@@ -919,6 +1072,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** ¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+## alevel-cs-ocr-1-4-3-a-define-a-problem-count (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Q is 1 when exactly one of B and A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = B ⊕ A, which is 1 for ABC = 010, 011, 100 and 101, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Q is 1 only when B is 1 and at least one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 3
+- **Explanation:** Q = (A ∨ C) ∧ B, which is 1 for ABC = 011, 110 and 111, so Q is 1 for 3 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ ¬B) ∨ A, which is 1 for ABC = 001, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ B) ∨ A, which is 1 for ABC = 011, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Q is 1 when exactly one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = A ⊕ C, which is 1 for ABC = 001, 011, 100 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Q is 1 when B is 1, when A is 1, or when both are 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 6
+- **Explanation:** Q = B ∨ A, which is 1 for ABC = 010, 011, 100, 101, 110 and 111, so Q is 1 for 6 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Q is 1 when exactly one of C and B is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = C ⊕ B, which is 1 for ABC = 001, 010, 101 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-a-boolean-which-row (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Which of these rows of inputs makes Q equal to 1? Q is 1 when exactly one of C and A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 1 | A = 1, B = 1, C = 1
+- **Explanation:** Q = C ⊕ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 0 and C is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 1, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1
+- **Explanation:** Q = ¬B ∧ C. With A = 1, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and B is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | A = 0, B = 1, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 1
+- **Explanation:** Q = C ∧ ¬B. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 1, B = 0, C = 1 | A = 1, B = 1, C = 0 | **A = 0, B = 1, C = 1** | A = 1, B = 1, C = 1
+- **Explanation:** Q = B ∧ ¬A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these rows of inputs makes Q equal to 1? Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 1 | A = 0, B = 1, C = 0 | A = 0, B = 0, C = 0 | **A = 0, B = 1, C = 1**
+- **Explanation:** Q = (C ∧ B) ∨ A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 0
+- **Explanation:** Q = C ∧ ¬A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these rows of inputs makes Q equal to 1? Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1 | A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1**
+- **Explanation:** Q = (C ∧ ¬B) ∨ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -1225,6 +1480,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-circuit-output (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0; the NOT gate gives NOT 0 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the OR gate gives 0 OR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an AND gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The XOR gate gives 0 XOR 1 = 1; the AND gate gives 1 AND 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 1 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the XOR gate gives 0 XOR 1 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-find-input (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 1 and B = 0 the AND gate gives 1 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0, so Q = 0; with C = 1 the XOR gate gives 0 XOR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an OR gate. The output of the OR gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 0 the OR gate gives 1 OR 0 = 1; with C = 0 the XOR gate gives 1 XOR 0 = 1, so Q = 1; with C = 1 the XOR gate gives 1 XOR 1 = 0, so Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. For which value of C is Q equal to 1, when A = 1 and B = 1? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 1 the XOR gate gives 1 XOR 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the AND gate gives 0 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the XOR gate gives 0 XOR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the XOR gate gives 0 XOR 0 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0, so Q = 0; with C = 1 the OR gate gives 0 OR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -2297,6 +2654,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-c-global-final-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 18
+- **Explanation:** addOn(8) changes the global total to 6 + 8 = 14; scale works on its own parameter total, so the global total stays 14; addOn(4) changes it to 14 + 4 = 18, so the global total ends as 18.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(5) changes the global total to 9 + 5 = 14; scale works on its own parameter total, so the global total stays 14; addOn(6) changes it to 14 + 6 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 16
+- **Explanation:** addOn(5) changes the global total to 4 + 5 = 9; scale works on its own parameter total, so the global total stays 9; addOn(7) changes it to 9 + 7 = 16, so the global total ends as 16.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 11
+- **Explanation:** addOn(5) changes the global total to 3 + 5 = 8; scale works on its own parameter total, so the global total stays 8; addOn(3) changes it to 8 + 3 = 11, so the global total ends as 11.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(9) changes the global total to 8 + 9 = 17; scale works on its own parameter total, so the global total stays 17; addOn(3) changes it to 17 + 3 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 15
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(2) changes it to 13 + 2 = 15, so the global total ends as 15.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 17
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-start-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program ends with the global variable total equal to 21. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 7
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 21 - 14 = 7.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program ends with the global variable total equal to 16. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 16 - 14 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program ends with the global variable total equal to 20. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 7 and then 9, 16 in all, while scale changes only its own parameter, so start = 20 - 16 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program ends with the global variable total equal to 10. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 6, 8 in all, while scale changes only its own parameter, so start = 10 - 8 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program ends with the global variable total equal to 15. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 6
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 5, 9 in all, while scale changes only its own parameter, so start = 15 - 9 = 6.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program ends with the global variable total equal to 8. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 3
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 3, 5 in all, while scale changes only its own parameter, so start = 8 - 5 = 3.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program ends with the global variable total equal to 11. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 3, 7 in all, while scale changes only its own parameter, so start = 11 - 7 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 
 ### 1. What does this program print? Give the two numbers in order, separated by commas.
@@ -2551,3 +3010,768 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-1-d-fcfs-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Processes A, B, C and D arrive at times 0, 3, 4 and 8 and need 3, 7, 3 and 2 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 15
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 10, C from 10 to 13 and D from 13 to 15, so process D finishes at time 15.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Processes A, B, C and D arrive at times 0, 2, 6 and 10 and need 3, 2, 6 and 3 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 12
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 5, C from 6 to 12 and D from 12 to 15, so process C finishes at time 12.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Processes A, B, C and D arrive at times 0, 3, 6 and 7 and need 7, 3, 6 and 2 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 7, B from 7 to 10, C from 10 to 16 and D from 16 to 18, so process B finishes at time 10.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Processes A, B, C and D arrive at times 0, 2, 6 and 9 and need 4, 5, 7 and 6 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 16
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 9, C from 9 to 16 and D from 16 to 22, so process C finishes at time 16.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Processes A, B, C and D arrive at times 0, 3, 4 and 7 and need 3, 6, 3 and 2 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 14
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 9, C from 9 to 12 and D from 12 to 14, so process D finishes at time 14.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Processes A, B, C and D arrive at times 0, 3, 4 and 5 and need 7, 4, 7 and 4 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 18
+- **Explanation:** The processor runs A from 0 to 7, B from 7 to 11, C from 11 to 18 and D from 18 to 22, so process C finishes at time 18.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 6, 5, 6 and 6 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 11
+- **Explanation:** The processor runs A from 0 to 6, B from 6 to 11, C from 11 to 17 and D from 17 to 23, so process B finishes at time 11.
+- **Hint:** Draw a time line: each process starts when the one before it ends, or when it arrives if that is later.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-fcfs-finish-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sjf-order (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Processes A, B, C and D all arrive at time 0 and need 7, 3, 9 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** B, D, A, C
+- **Explanation:** The processor runs B from 0 to 3, D from 3 to 7, A from 7 to 14 and C from 14 to 23, so the processes finish in the order B, D, A, C.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Processes A, B, C and D all arrive at time 0 and need 9, 4, 3 and 8 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** C, B, D, A
+- **Explanation:** The processor runs C from 0 to 3, B from 3 to 7, D from 7 to 15 and A from 15 to 24, so the processes finish in the order C, B, D, A.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Processes A, B, C and D all arrive at time 0 and need 6, 5, 7 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** D, B, A, C
+- **Explanation:** The processor runs D from 0 to 4, B from 4 to 9, A from 9 to 15 and C from 15 to 22, so the processes finish in the order D, B, A, C.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Processes A, B, C and D all arrive at time 0 and need 9, 1, 3 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** B, C, D, A
+- **Explanation:** The processor runs B from 0 to 1, C from 1 to 4, D from 4 to 10 and A from 10 to 19, so the processes finish in the order B, C, D, A.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Processes A, B, C and D all arrive at time 0 and need 8, 7, 3 and 2 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** D, C, B, A
+- **Explanation:** The processor runs D from 0 to 2, C from 2 to 5, B from 5 to 12 and A from 12 to 20, so the processes finish in the order D, C, B, A.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Processes A, B, C and D all arrive at time 0 and need 7, 4, 2 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** C, B, D, A
+- **Explanation:** The processor runs C from 0 to 2, B from 2 to 6, D from 6 to 12 and A from 12 to 19, so the processes finish in the order C, B, D, A.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Processes A, B, C and D all arrive at time 0 and need 9, 4, 2 and 3 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.
+
+- **Answer:** C, D, B, A
+- **Explanation:** The processor runs C from 0 to 2, D from 2 to 5, B from 5 to 9 and A from 9 to 18, so the processes finish in the order C, D, B, A.
+- **Hint:** With every process waiting from the start, sort them by the time they need.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-2-1-d-t-sjf-order-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sjf-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 7, 5, 2 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 18
+- **Explanation:** The processor runs A from 0 to 7, C from 7 to 9, D from 9 to 13 and B from 13 to 18, so process B finishes at time 18.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 9, 5, 1 and 3 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 9, C from 9 to 10, D from 10 to 13 and B from 13 to 18, so process C finishes at time 10.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Processes A, B, C and D arrive at times 0, 2, 4 and 5 and need 7, 6, 5 and 1 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 13
+- **Explanation:** The processor runs A from 0 to 7, D from 7 to 8, C from 8 to 13 and B from 13 to 19, so process C finishes at time 13.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 6, 4, 1 and 5 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 11
+- **Explanation:** The processor runs A from 0 to 6, C from 6 to 7, B from 7 to 11 and D from 11 to 16, so process B finishes at time 11.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Processes A, B, C and D arrive at times 0, 2, 4 and 5 and need 6, 1, 5 and 3 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 6, B from 6 to 7, D from 7 to 10 and C from 10 to 15, so process D finishes at time 10.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 7, 6, 3 and 2 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 18
+- **Explanation:** The processor runs A from 0 to 7, D from 7 to 9, C from 9 to 12 and B from 12 to 18, so process B finishes at time 18.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Processes A, B, C and D arrive at times 0, 1, 2 and 4 and need 8, 6, 5 and 2 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 8, D from 8 to 10, C from 10 to 15 and B from 15 to 21, so process D finishes at time 10.
+- **Hint:** Each time the processor is free, look only at the processes that have arrived and pick the one that needs least.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-finish-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-srt-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 8, 9, 6 and 1 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 6, D from 6 to 7, A from 7 to 9, C from 9 to 15 and B from 15 to 24, so process D finishes at time 7.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Processes A, B, C and D arrive at times 0, 3, 5 and 7 and need 5, 5, 9 and 1 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 8
+- **Explanation:** The processor runs A from 0 to 5, B from 5 to 7, D from 7 to 8, B from 8 to 11 and C from 11 to 20, so process D finishes at time 8.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 8, 1, 1 and 7 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 2, B from 2 to 3, C from 3 to 4, A from 4 to 10 and D from 10 to 17, so process A finishes at time 10.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Processes A, B, C and D arrive at times 0, 3, 4 and 6 and need 3, 8, 8 and 4 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 10
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, D from 6 to 10, B from 10 to 15 and C from 15 to 23, so process D finishes at time 10.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Processes A, B, C and D arrive at times 0, 3, 4 and 7 and need 9, 5, 1 and 3 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 12
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 4, C from 4 to 5, B from 5 to 9, D from 9 to 12 and A from 12 to 18, so process D finishes at time 12.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Processes A, B, C and D arrive at times 0, 2, 3 and 4 and need 1, 9, 4 and 2 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process B finish?
+
+- **Answer:** 17
+- **Explanation:** The processor runs A from 0 to 1, B from 2 to 3, C from 3 to 4, D from 4 to 6, C from 6 to 9 and B from 9 to 17, so process B finishes at time 17.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Processes A, B, C and D arrive at times 0, 2, 4 and 5 and need 9, 5, 9 and 3 units of processor time. With shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 17
+- **Explanation:** The processor runs A from 0 to 2, B from 2 to 7, D from 7 to 10, A from 10 to 17 and C from 17 to 26, so process A finishes at time 17.
+- **Hint:** At every arrival, compare the new process's need with the time the running process still has left.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-finish-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-round-robin-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Processes A, B, C and D all arrive at time 0, queued in that order, and need 3, 4, 5 and 5 units of processor time. With round robin scheduling and a time quantum of 2 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process C finish?
+
+- **Answer:** 16
+- **Explanation:** The processor runs A from 0 to 2, B from 2 to 4, C from 4 to 6, D from 6 to 8, A from 8 to 9, B from 9 to 11, C from 11 to 13, D from 13 to 15, C from 15 to 16 and D from 16 to 17, so process C finishes at time 16.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 6, 9 and 8 units of processor time. With round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 29
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 8, C from 8 to 12, D from 12 to 16, A from 16 to 19, B from 19 to 21, C from 21 to 25, D from 25 to 29 and C from 29 to 30, so process D finishes at time 29.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Processes A, B, C and D all arrive at time 0, queued in that order, and need 4, 3, 4 and 4 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 13
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 13, C from 13 to 14 and D from 14 to 15, so process A finishes at time 13.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 4, 3 and 7 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 14
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 15 and D from 15 to 19, so process A finishes at time 14.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 4, 2 and 6 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process D finish?
+
+- **Answer:** 18
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 8, D from 8 to 11, A from 11 to 14, B from 14 to 15 and D from 15 to 18, so process D finishes at time 18.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 8, 6 and 3 units of processor time. With round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 26
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 8, C from 8 to 12, D from 12 to 15, A from 15 to 19, B from 19 to 23, C from 23 to 25 and A from 25 to 26, so process A finishes at time 26.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 3, 8 and 7 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?
+
+- **Answer:** 24
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21, A from 21 to 24, C from 24 to 26 and D from 26 to 27, so process A finishes at time 24.
+- **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-and-count (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, office, 260, 50), (2, Ink, craft, 380, 40), (3, Eraser, office, 460, 25), (4, Pencil, craft, 310, 35) and (5, Pen, office, 320, 10). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'office' and Price > 290 are Eraser and Pen, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, stationery, 80, 30), (2, Card, office, 480, 50), (3, Eraser, office, 280, 5), (4, Ruler, office, 120, 10) and (5, Stapler, stationery, 340, 60). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'office' and Price > 210 are Card and Eraser, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 110, 45), (2, Pen, craft, 470, 5), (3, Eraser, office, 350, 15), (4, Marker, stationery, 410, 35) and (5, Pencil, stationery, 270, 50). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 110 are Marker and Pencil, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, stationery, 420, 45), (2, Stapler, stationery, 270, 30), (3, Tape, stationery, 60, 10), (4, Card, craft, 480, 55) and (5, Eraser, craft, 220, 20). Price is in pence. How many rows does this query return?
+
+- **Answer:** 1
+- **Explanation:** The rows where Category = 'craft' and Price > 360 is Card, so the query returns 1 row.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 260, 20), (2, Tape, office, 410, 35), (3, Ink, stationery, 170, 40), (4, Paint, stationery, 450, 20) and (5, Marker, office, 350, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 180 are Pencil and Paint, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, stationery, 220, 25), (2, Card, stationery, 400, 5), (3, Folder, stationery, 400, 50), (4, Stapler, craft, 290, 20) and (5, Marker, office, 80, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 2
+- **Explanation:** The rows where Category = 'stationery' and Price > 240 are Card and Folder, so the query returns 2 rows.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 410, 15), (2, Pen, office, 140, 45), (3, Folder, stationery, 440, 0), (4, Marker, stationery, 450, 35) and (5, Pencil, stationery, 330, 15). Price is in pence. How many rows does this query return?
+
+- **Answer:** 1
+- **Explanation:** The rows where Category = 'office' and Price > 170 is Ruler, so the query returns 1 row.
+- **Hint:** Check each row against both parts of the condition; a row is returned only if it passes both.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-and-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-or-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, craft, 260, 40), (2, Paint, stationery, 390, 55), (3, Glue, office, 110, 10), (4, Folder, stationery, 70, 55) and (5, Pencil, craft, 70, 60). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Glue
+- **Explanation:** Stock < 30 holds for Glue, and Price > 300 holds for Paint, so the query returns Paint, Glue.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, office, 80, 15), (2, Tape, stationery, 70, 30), (3, Paint, stationery, 170, 35), (4, Glue, stationery, 250, 45) and (5, Marker, stationery, 360, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Stapler, Marker
+- **Explanation:** Stock < 30 holds for Stapler, and Price > 350 holds for Marker, so the query returns Stapler, Marker.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 230, 20), (2, Ruler, stationery, 320, 0), (3, Paint, craft, 480, 45), (4, Stapler, office, 300, 15) and (5, Pencil, craft, 340, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ruler, Paint, Pencil
+- **Explanation:** Stock < 15 holds for Ruler and Pencil, and Price > 370 holds for Paint, so the query returns Ruler, Paint, Pencil.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, craft, 460, 25), (2, Paint, craft, 70, 10), (3, Pencil, stationery, 260, 55), (4, Tape, craft, 380, 55) and (5, Card, office, 300, 55). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Folder, Paint, Tape
+- **Explanation:** Stock < 25 holds for Paint, and Price > 370 holds for Folder and Tape, so the query returns Folder, Paint, Tape.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 330, 60), (2, Ink, stationery, 420, 15), (3, Pen, craft, 100, 0), (4, Tape, stationery, 60, 60) and (5, Ruler, craft, 130, 45). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Ink, Pen
+- **Explanation:** Stock < 15 holds for Pen, and Price > 230 holds for Pencil and Ink, so the query returns Pencil, Ink, Pen.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, stationery, 180, 40), (2, Marker, office, 450, 45), (3, Pen, office, 160, 0), (4, Tape, office, 220, 40) and (5, Paint, office, 230, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Marker, Pen, Paint
+- **Explanation:** Stock < 30 holds for Pen and Paint, and Price > 400 holds for Marker, so the query returns Marker, Pen, Paint.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, office, 240, 20), (2, Card, office, 210, 50), (3, Pen, craft, 100, 45), (4, Stapler, office, 320, 55) and (5, Glue, stationery, 360, 30). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ruler, Glue
+- **Explanation:** Stock < 30 holds for Ruler, and Price > 340 holds for Glue, so the query returns Ruler, Glue.
+- **Hint:** Mark the rows that pass the first test, then the rows that pass the second; a row is returned if it passes either.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-or-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-like-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Paint, stationery, 280, 20), (2, Pen, office, 330, 55), (3, Stapler, office, 90, 45), (4, Ink, office, 100, 50) and (5, Eraser, craft, 300, 5). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Pen
+- **Explanation:** Paint and Pen begin with P, so the query returns Paint, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, stationery, 180, 40), (2, Ink, office, 200, 30), (3, Paint, office, 150, 50), (4, Glue, stationery, 120, 35) and (5, Eraser, craft, 210, 50). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Paint
+- **Explanation:** Pencil and Paint begin with P, so the query returns Pencil, Paint.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ruler, stationery, 240, 30), (2, Paint, office, 110, 30), (3, Marker, craft, 400, 0), (4, Pencil, craft, 130, 45) and (5, Card, office, 70, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Pencil
+- **Explanation:** Paint and Pencil begin with P, so the query returns Paint, Pencil.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, craft, 450, 20), (2, Tape, office, 90, 10), (3, Ink, stationery, 320, 35), (4, Card, office, 400, 60) and (5, Pen, office, 160, 0). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Pen
+- **Explanation:** Pencil and Pen begin with P, so the query returns Pencil, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pen, craft, 340, 15), (2, Eraser, craft, 250, 25), (3, Pencil, office, 140, 0), (4, Tape, office, 340, 0) and (5, Ruler, office, 100, 15). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Pencil
+- **Explanation:** Pen and Pencil begin with P, so the query returns Pen, Pencil.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, craft, 130, 5), (2, Ruler, office, 420, 5), (3, Pen, office, 470, 40), (4, Pencil, stationery, 230, 55) and (5, Paint, stationery, 150, 25). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Pencil, Paint
+- **Explanation:** Pen, Pencil and Paint begin with P, so the query returns Pen, Pencil, Paint.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 480, 20), (2, Tape, craft, 360, 45), (3, Pencil, stationery, 140, 25), (4, Stapler, stationery, 130, 15) and (5, Pen, stationery, 340, 20). Price is in pence. Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pencil, Pen
+- **Explanation:** Pencil and Pen begin with P, so the query returns Pencil, Pen.
+- **Hint:** Read the pattern one character at a time and check each item's name against it.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-2-d-t-like-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-join-items (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 1), (2, Ink, 3), (3, Stapler, 2), (4, Paint, 3) and (5, Marker, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Eraser, Marker
+- **Explanation:** Supplier 1 is in Leeds, and the products with SupplierID 1 are Eraser and Marker, so the query returns Eraser, Marker.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Card, 2), (3, Paint, 3), (4, Pen, 3) and (5, Ink, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Tape, Card, Ink
+- **Explanation:** Supplier 2 is in Hull, and the products with SupplierID 2 are Tape, Card and Ink, so the query returns Tape, Card, Ink.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item and SupplierID, and rows (1, Pen, 3), (2, Ink, 2), (3, Stapler, 2), (4, Marker, 3) and (5, Glue, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Pen, Marker, Glue
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Pen, Marker and Glue, so the query returns Pen, Marker, Glue.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item and SupplierID, and rows (1, Marker, 2), (2, Paint, 3), (3, Tape, 3), (4, Glue, 1) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Paint, Tape
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Paint and Tape, so the query returns Paint, Tape.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item and SupplierID, and rows (1, Ink, 2), (2, Tape, 2), (3, Pencil, 3), (4, Marker, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Ink, Tape, Pen
+- **Explanation:** Supplier 2 is in Hull, and the products with SupplierID 2 are Ink, Tape and Pen, so the query returns Ink, Tape, Pen.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item and SupplierID, and rows (1, Stapler, 1), (2, Glue, 1), (3, Card, 3), (4, Paint, 2) and (5, Ruler, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Card, Ruler
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Card and Ruler, so the query returns Card, Ruler.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item and SupplierID, and rows (1, Folder, 3), (2, Marker, 2), (3, Eraser, 1), (4, Pencil, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.
+
+- **Answer:** Folder, Pencil
+- **Explanation:** Supplier 3 is in York, and the products with SupplierID 3 are Folder and Pencil, so the query returns Folder, Pencil.
+- **Hint:** Find the supplier in the named town first, then the products that point to it.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-join-items-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-delete-count (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Folder, office, 130, 30), (2, Ink, stationery, 140, 25), (3, Marker, stationery, 460, 5), (4, Pen, office, 160, 20) and (5, Stapler, craft, 330, 60). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 2
+- **Explanation:** The rows where Stock < 30 are Ink, Marker and Pen, so they are deleted and 2 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Marker, craft, 170, 25), (2, Eraser, craft, 110, 20), (3, Folder, office, 190, 35), (4, Glue, craft, 290, 5) and (5, Pen, craft, 190, 60). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 2
+- **Explanation:** The rows where Stock < 35 are Marker, Eraser and Glue, so they are deleted and 2 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 370, 60), (2, Ink, office, 230, 5), (3, Paint, craft, 410, 15), (4, Folder, stationery, 80, 20) and (5, Marker, office, 230, 50). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 15 is Ink, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 120, 55), (2, Pencil, stationery, 190, 10), (3, Eraser, office, 310, 20), (4, Marker, office, 220, 30) and (5, Pen, craft, 180, 45). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 20 is Pencil, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 350, 50), (2, Folder, office, 250, 5), (3, Pencil, craft, 100, 30), (4, Stapler, office, 350, 45) and (5, Eraser, stationery, 290, 30). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 4
+- **Explanation:** The rows where Stock < 25 is Folder, so it is deleted and 4 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, office, 410, 30), (2, Eraser, craft, 160, 55), (3, Paint, craft, 480, 50), (4, Tape, craft, 190, 35) and (5, Pen, office, 390, 0). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 3
+- **Explanation:** The rows where Stock < 35 are Pencil and Pen, so they are deleted and 3 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, craft, 380, 35), (2, Tape, office, 450, 0), (3, Ruler, stationery, 420, 35), (4, Paint, stationery, 440, 10) and (5, Pencil, office, 190, 40). Price is in pence. How many rows are left in Product after this statement runs?
+
+- **Answer:** 3
+- **Explanation:** The rows where Stock < 30 are Tape and Paint, so they are deleted and 3 rows are left.
+- **Hint:** Find the rows the condition picks out; those are the ones removed.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EEAAAAAEEBBBBBCCC using run length encoding.
+
+- **Answer:** 2E5A2E5B3C
+- **Explanation:** The runs are EE, AAAAA, EE, BBBBB and CCC, so the encoded form is 2E5A2E5B3C.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDDDDDBBBBBBDDDD using run length encoding.
+
+- **Answer:** 6D6B4D
+- **Explanation:** The runs are DDDDDD, BBBBBB and DDDD, so the encoded form is 6D6B4D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DDCCCADDD using run length encoding.
+
+- **Answer:** 2D3C1A3D
+- **Explanation:** The runs are DD, CCC, A and DDD, so the encoded form is 2D3C1A3D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode DCCCAAAC using run length encoding.
+
+- **Answer:** 1D3C3A1C
+- **Explanation:** The runs are D, CCC, AAA and C, so the encoded form is 1D3C3A1C.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EBDDD using run length encoding.
+
+- **Answer:** 1E1B3D
+- **Explanation:** The runs are E, B and DDD, so the encoded form is 1E1B3D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBBBBBEEBBBCCCCD using run length encoding.
+
+- **Answer:** 6B2E3B4C1D
+- **Explanation:** The runs are BBBBBB, EE, BBB, CCCC and D, so the encoded form is 6B2E3B4C1D.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode BBDDDBBBB using run length encoding.
+
+- **Answer:** 2B3D4B
+- **Explanation:** The runs are BB, DDD and BBBB, so the encoded form is 2B3D4B.
+- **Hint:** Split the text wherever the character changes, then count the characters in each piece.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-encode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-decode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 3C3B6E, which was written using run length encoding.
+
+- **Answer:** CCCBBBEEEEEE
+- **Explanation:** 3C is CCC, 3B is BBB and 6E is EEEEEE, so the text is CCCBBBEEEEEE.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 2A6D1A2B4A, which was written using run length encoding.
+
+- **Answer:** AADDDDDDABBAAAA
+- **Explanation:** 2A is AA, 6D is DDDDDD, 1A is A, 2B is BB and 4A is AAAA, so the text is AADDDDDDABBAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 3E1A1B, which was written using run length encoding.
+
+- **Answer:** EEEAB
+- **Explanation:** 3E is EEE, 1A is A and 1B is B, so the text is EEEAB.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 6B4E5A, which was written using run length encoding.
+
+- **Answer:** BBBBBBEEEEAAAAA
+- **Explanation:** 6B is BBBBBB, 4E is EEEE and 5A is AAAAA, so the text is BBBBBBEEEEAAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 4C5B3A, which was written using run length encoding.
+
+- **Answer:** CCCCBBBBBAAA
+- **Explanation:** 4C is CCCC, 5B is BBBBB and 3A is AAA, so the text is CCCCBBBBBAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 4C1A3B4E4A, which was written using run length encoding.
+
+- **Answer:** CCCCABBBEEEEAAAA
+- **Explanation:** 4C is CCCC, 1A is A, 3B is BBB, 4E is EEEE and 4A is AAAA, so the text is CCCCABBBEEEEAAAA.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Decode 2D3A2C, which was written using run length encoding.
+
+- **Answer:** DDAAACC
+- **Explanation:** 2D is DD, 3A is AAA and 2C is CC, so the text is DDAAACC.
+- **Hint:** Take the encoded form two characters at a time: a count, then the character to repeat.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-rle-decode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-saving (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCCBCAAAADD using run length encoding?
+
+- **Answer:** 4
+- **Explanation:** Stored as it is, the text takes 14 bytes. It has 5 runs (CCCCCC, B, C, AAAA and DD), each 2 bytes when encoded, which is 10 bytes, so 4 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding AAAAADDDC using run length encoding?
+
+- **Answer:** 3
+- **Explanation:** Stored as it is, the text takes 9 bytes. It has 3 runs (AAAAA, DDD and C), each 2 bytes when encoded, which is 6 bytes, so 3 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCBBBBBBEEEE using run length encoding?
+
+- **Answer:** 6
+- **Explanation:** Stored as it is, the text takes 12 bytes. It has 3 runs (CC, BBBBBB and EEEE), each 2 bytes when encoded, which is 6 bytes, so 6 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding BBBBCCCBBBB using run length encoding?
+
+- **Answer:** 5
+- **Explanation:** Stored as it is, the text takes 11 bytes. It has 3 runs (BBBB, CCC and BBBB), each 2 bytes when encoded, which is 6 bytes, so 5 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCAAAACCCCCC using run length encoding?
+
+- **Answer:** 7
+- **Explanation:** Stored as it is, the text takes 13 bytes. It has 3 runs (CCC, AAAA and CCCCCC), each 2 bytes when encoded, which is 6 bytes, so 7 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCDDDDEEEBBE using run length encoding?
+
+- **Answer:** 2
+- **Explanation:** Stored as it is, the text takes 12 bytes. It has 5 runs (CC, DDDD, EEE, BB and E), each 2 bytes when encoded, which is 10 bytes, so 2 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCEEEEAAEEEEE using run length encoding?
+
+- **Answer:** 8
+- **Explanation:** Stored as it is, the text takes 16 bytes. It has 4 runs (CCCCC, EEEE, AA and EEEEE), each 2 bytes when encoded, which is 8 bytes, so 8 bytes are saved.
+- **Hint:** Work out the size before and after: one byte a character before, two bytes a run after.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-saving-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 red, 3 the, 4 in and 5 cup. Encode the text "green cup the cup the red" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 5 3 5 3 2
+- **Explanation:** In the dictionary, green is 1, cup is 5, the is 3 and red is 2, so the encoded text is 1 5 3 5 3 2.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 the, 2 under, 3 green, 4 in and 5 blue. Encode the text "under green green under the in" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 3 3 2 1 4
+- **Explanation:** In the dictionary, under is 2, green is 3, the is 1 and in is 4, so the encoded text is 2 3 3 2 1 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 blue, 3 in, 4 cup and 5 the. Encode the text "the blue cup green the the" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 5 2 4 1 5 5
+- **Explanation:** In the dictionary, the is 5, blue is 2, cup is 4 and green is 1, so the encoded text is 5 2 4 1 5 5.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 under, 3 on, 4 cup and 5 blue. Encode the text "small blue small small under cup" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 5 1 1 2 4
+- **Explanation:** In the dictionary, small is 1, blue is 5, under is 2 and cup is 4, so the encoded text is 1 5 1 1 2 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 box, 3 on, 4 under and 5 the. Encode the text "box on under small small under" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 3 4 1 1 4
+- **Explanation:** In the dictionary, box is 2, on is 3, under is 4 and small is 1, so the encoded text is 2 3 4 1 1 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 under, 2 blue, 3 on, 4 box and 5 green. Encode the text "on under under on blue box" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 3 1 1 3 2 4
+- **Explanation:** In the dictionary, on is 3, under is 1, blue is 2 and box is 4, so the encoded text is 3 1 1 3 2 4.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 the, 3 on, 4 bag and 5 cup. Encode the text "the green on on bag cup" using the dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 2 1 3 3 4 5
+- **Explanation:** In the dictionary, the is 2, green is 1, on is 3, bag is 4 and cup is 5, so the encoded text is 2 1 3 3 4 5.
+- **Hint:** Look up each word of the text in turn and write down its number.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-encode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-decode (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 in, 3 cup, 4 the and 5 bag. Decode "4 1 3 1 5 1", which was written using the dictionary.
+
+- **Answer:** the box cup box bag box
+- **Explanation:** 4 is the, 1 is box, 3 is cup and 5 is bag, so the text is the box cup box bag box.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 small, 3 red, 4 in and 5 cup. Decode "2 1 2 3 5 4", which was written using the dictionary.
+
+- **Answer:** small green small red cup in
+- **Explanation:** 2 is small, 1 is green, 3 is red, 5 is cup and 4 is in, so the text is small green small red cup in.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 cup, 2 under, 3 in, 4 bag and 5 green. Decode "1 5 1 1 4 2", which was written using the dictionary.
+
+- **Answer:** cup green cup cup bag under
+- **Explanation:** 1 is cup, 5 is green, 4 is bag and 2 is under, so the text is cup green cup cup bag under.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 in, 2 bag, 3 green, 4 the and 5 small. Decode "1 5 4 4 1 2", which was written using the dictionary.
+
+- **Answer:** in small the the in bag
+- **Explanation:** 1 is in, 5 is small, 4 is the and 2 is bag, so the text is in small the the in bag.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 under, 3 big, 4 red and 5 the. Decode "3 2 1 1 5 5", which was written using the dictionary.
+
+- **Answer:** big under box box the the
+- **Explanation:** 3 is big, 2 is under, 1 is box and 5 is the, so the text is big under box box the the.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 red, 3 cup, 4 small and 5 in. Decode "1 5 3 4 2 2", which was written using the dictionary.
+
+- **Answer:** box in cup small red red
+- **Explanation:** 1 is box, 5 is in, 3 is cup, 4 is small and 2 is red, so the text is box in cup small red red.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 on, 2 green, 3 blue, 4 big and 5 red. Decode "5 3 4 5 2 1", which was written using the dictionary.
+
+- **Answer:** red blue big red green on
+- **Explanation:** 5 is red, 3 is blue, 4 is big, 2 is green and 1 is on, so the text is red blue big red green on.
+- **Hint:** Look up each number in turn and write down its word.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.

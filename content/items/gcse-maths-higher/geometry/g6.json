@@ -596,6 +596,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0107",
+    "relies_on": ["gcse-maths-result-triangle-exterior-angle"],
     "topic": "gcse-maths-h-g6",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -692,8 +693,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:05Z",
-          "notes": "no problems found; relied on declared fact 1 (The angles in a triangle add up to 180°.); relied on declared fact 2 (Angles on a straight line add up to 180°.); relied on declared fact 3 (An exterior angle of a triangle equals the sum of the two interior angles opposite it.)"
+          "at": "2026-12-08T06:32:27Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj2PWHMDJ8XkWStiql5JgsmJS9JE): no problems found; relied on declared fact 1 (The angles in a triangle add up to 180°.); relied on declared fact 2 (Angles on a straight line add up to 180°.) | run 2 (chatcmpl-Esj2Qic14eXXSAtNydt1ES7TXnXTg): no problems found; relied on declared fact 1 (The angles in a triangle add up to 180°.); relied on declared fact 2 (Angles on a straight line add up to 180°.)"
         }
       ]
     }

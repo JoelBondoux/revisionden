@@ -41,6 +41,9 @@ different places. Stored with the content (`content/`), never shown to students.
 
 Commercial revision sites, forums and AI output are never sources.
 
+A citation records whether its quote **states** the claim or only shows it is in **scope**; a
+scope citation is enough only for a fact-table row on the curriculum route (section 3).
+
 **Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
 and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
 by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
@@ -52,8 +55,16 @@ statements share the board's numbering. Its attribution, used on the About page,
 default: "Contains public sector information licensed under the Open Government Licence v3.0."
 An item with no DfE match keeps the location only and is reviewed individually
 (`needs_human_approval: true`); its quote check then passes with the note "location only:
-individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
-quote from a Pearson source.
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/board-sources.test.mjs`) refuses any
+quote from a Pearson, OCR or AQA source.
+
+**AQA documents: location only too** (lead ruling 2026-12-08, S8,
+`docs/research/aqa-terms-2026-12.md`). AQA's terms forbid download or storage beyond personal use
+and any AI-related use, so AQA documents are cited exactly as Pearson and OCR documents are: by
+location only, never quoted, and never fetched. The content validator rejects an AQA citation (by
+publisher or by an `aqa.org.uk` address) that is not a location citation or carries a quote, and
+`aqa.org.uk` is not among the quote checker's hosts. Quoted support comes from the DfE subject
+content where it covers the point.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
@@ -86,14 +97,14 @@ citations?, needs_human_approval?, verification }`, and items name it in `relies
 records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
 never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
-(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson, OCR and AQA by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled. Twelve shared basics were added after the two-run review pilot (lead ruling 2026-12-08), so that items stop failing on facts no quoted source states: the trigonometric ratios (quote route, DfE G20; two-run quote check passed); two index laws, multiplying a single term over a bracket and multiplying two binomials (engine identities, proved); and seven definitions for individual owner sign-off (gf(x) notation, column-vector directions, triangle side labels, bearings, a full turn of 360° and pie charts, regular polygons and their symmetry, the cube). 127 GCSE Higher items now name them in `relies_on` (generated template items cannot yet: the generator in `services/maths` does not emit `relies_on`). All twelve stay draft until the owner signs them off. Two more engine-route basics were added after the third pilot (lead's go-ahead 2026-12-09), for the facts named in g3-0105 and g3-0112 that the DfE G3 text does not state word for word: co-interior angles on parallel lines add up to 180° (cited to "understand and use alternate and corresponding angles on parallel lines"; the identity `a + (180 - a) = 180` is proved by the engine) and the exterior angles of a convex polygon add up to 360° (cited to the G3 polygon angle-sum line; `n*180 - (n - 2)*180 = 360` is proved). A third followed for g6-0107 (pilot 3b): an exterior angle of a triangle equals the sum of the two interior angles opposite it (cited to the same G3 line; `180 - (180 - a - b) = a + b` is proved). All three passed the quote check (page 9) and the engine. All three stay draft until the owner signs them off.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
@@ -120,6 +131,15 @@ expression is computation with an empty rule, not a rule.
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
+match), but a fact is one statement, so prove it with `matrix_value`.
+
+**Roots fact proofs (S7).** A fact's `engine` can also be `roots_value` or `roots_expression`:
+`{"kind": "roots_expression", "expression": "roots(x^2 + p x + q, x, alpha + beta)", "answer": "-p"}`
+proves that the sum of the roots of a quadratic is -p.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -134,20 +154,57 @@ the third provider's blind statement, as above; a proof alone never passes a fac
 **A-Level verify methods (maths engine, workstream S6).** An item's `verify` block can name a
 method the engine works out **from the function in the question**, so the writer never supplies
 the derivative, integral, composite or inverse that the answer is checked against
-(`services/maths/app/calculus.py`, `functions.py`, `partial_fractions.py`; none uses AI). In these
+(`services/maths/app/calculus.py`, `functions.py`, `partial_fractions.py`, `coordinate.py`; none uses AI). In these
 methods the letter e is Euler's number.
 
-| Method                  | Item type and fields                                                                                                                       | The engine checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `derivative`            | worked: `function`, optional `variable`, `order` (1 to 10). numeric: also `at`                                                             | It differentiates the function; `answer.expression` must equal the result, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `integral`              | worked: `function`, optional `variable`, `constant`, `domain` (`[lower, upper]`, null for no bound). numeric: `function`, `lower`, `upper` | Indefinite: the derivative of `answer.expression` is the function (any antiderivative passes) and it adds a constant of integration unless `constant` is false. Definite: the value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `compose`               | worked: `functions` (name to rule), `composite` (`"fg"` is f(g(x))), optional `variable`. numeric: also `at`                               | It builds the composite, right-hand function first; `answer.expression` must equal it, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `inverse`               | worked: `function`, optional `variable`, `domain_point`, `domain` (`[lower, upper]`). numeric: also `at`                                   | The inverse is taken on one branch: the stretch of the function's domain around `domain_point` on which it is one to one. A branch ends at turning points (which belong to it) and at breaks in the function such as x = 0 in 1/x^2 (which do not). With no domain point the function must be one to one on its whole domain, or on the declared `domain`; otherwise the check is an error. Numeric: `answer.value` is the one value on the branch that the function sends to `at`; a value the branch never reaches is an error. A branch ends only where the function changes direction: a stationary point of inflection (x = 0 for x^3) does not end one. Worked: `answer.expression` g passes when f(g(b)) = b for b in the branch's image (so x^2 is the inverse of sqrt(x)) and g(f(a)) = a for values a across the branch; an odd root in g is the real root |
-| `partial_fractions`     | worked: `expression`, optional `variable`                                                                                                  | `answer.expression` equals the expression **and** is a sum of polynomial terms and constants over powers of one linear factor, no denominator used twice                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `derivative_roots`      | worked: `function`, optional `variable`, `order`, `interval` (`[lower, upper]`); `answer.solutions`                                        | The solutions are exactly the real values, or the values in the interval, where that derivative is zero (stationary points for order 1). A derivative that is zero endlessly often (sin x) is an error unless an interval is given: a partial set never passes. `steps` are checked as solving steps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Method                  | Item type and fields                                                                                                                                                                                                                                                           | The engine checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `derivative`            | worked: `function`, optional `variable`, `order` (1 to 10). numeric: also `at`                                                                                                                                                                                                 | It differentiates the function; `answer.expression` must equal the result, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `integral`              | worked: `function`, optional `variable`, `constant`, `domain` (`[lower, upper]`, null for no bound). numeric: `function`, `lower`, `upper`                                                                                                                                     | Indefinite: the derivative of `answer.expression` is the function (any antiderivative passes) and it adds a constant of integration unless `constant` is false. Definite: the value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `compose`               | worked: `functions` (name to rule), `composite` (`"fg"` is f(g(x))), optional `variable`. numeric: also `at`                                                                                                                                                                   | It builds the composite, right-hand function first; `answer.expression` must equal it, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `inverse`               | worked: `function`, optional `variable`, `domain_point`, `domain` (`[lower, upper]`). numeric: also `at`                                                                                                                                                                       | The inverse is taken on one branch: the stretch of the function's domain around `domain_point` on which it is one to one. A branch ends at turning points (which belong to it) and at breaks in the function such as x = 0 in 1/x^2 (which do not). With no domain point the function must be one to one on its whole domain, or on the declared `domain`; otherwise the check is an error. Numeric: `answer.value` is the one value on the branch that the function sends to `at`; a value the branch never reaches is an error. A branch ends only where the function changes direction: a stationary point of inflection (x = 0 for x^3) does not end one. Worked: `answer.expression` g passes when f(g(b)) = b for b in the branch's image (so x^2 is the inverse of sqrt(x)) and g(f(a)) = a for values a across the branch; an odd root in g is the real root |
+| `partial_fractions`     | worked: `expression`, optional `variable`                                                                                                                                                                                                                                      | `answer.expression` equals the expression **and** is a sum of polynomial terms and constants over powers of one linear factor, no denominator used twice                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `derivative_roots`      | worked: `function`, optional `variable`, `order`, `interval` (`[lower, upper]`); `answer.solutions`                                                                                                                                                                            | The solutions are exactly the real values, or the values in the interval, where that derivative is zero (stationary points for order 1). A derivative that is zero endlessly often (sin x) is an error unless an interval is given: a partial set never passes. `steps` are checked as solving steps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                                                                                                                                                        | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                                                                                                                                                       | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                                                                                                                                                     | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                                                                                                                                                             | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`). A value that is not a number in any input is an error, and an answer whose powers, once put into the equation, would pass degree 50 is refused before anything is compared                                                                                                                                                                                                  |
+| `line`                  | worked: the line given one way: `equation`; `bisects` (two points); or `through` with exactly one of `gradient`, `second_point`, `parallel_to`, `perpendicular_to`; optional `layout` (`explicit`, `integer`). numeric: also `find` (`gradient`, `y_intercept`, `x_intercept`) | It builds the line. `answer.expression` is an equation and must be that same line in any form (a non-zero multiple); a zero multiple, an extra factor or another curve fails. `layout` also checks how it is written (y = ..., or ... = 0 with whole-number coefficients). Numeric: `answer.value` is the number named by `find`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `circle`                | worked: the circle given one way: `equation`; `centre` with `radius` or `through`; `diameter` (two ends); `points` (three). numeric: also `find` (`radius`, `centre_x`, `centre_y`)                                                                                            | It builds the circle (completing the square for an `equation`). `answer.expression` must be that same circle in any form. An equation that is not a circle (unequal squares, an xy term, radius squared zero or less) is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `circle_tangent`        | worked: a circle as above and `at` (a point); optional `layout`. numeric: also `find` as for `line`                                                                                                                                                                            | The point must lie on the circle (else an error). `answer.expression` is the tangent there, at right angles to the radius, compared as a line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `intersection`          | worked: `equations` (two, polynomial in x and y), `find` (`x` or `y`); `answer.solutions`                                                                                                                                                                                      | The solutions are exactly the real values of that coordinate where the two curves meet. Curves that meet endlessly often are an error; so is an equation with a letter in a denominator, root or function as written (y = x²/x)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `cartesian`             | worked: `x`, `y` in a `parameter` (default t); optional `parameter_range`, `x_range` or `y_range`                                                                                                                                                                              | It eliminates the parameter itself (polynomials, fractions of them, and sin, cos, tan of the parameter). `answer.expression` is an equation and must be that curve: a zero multiple, an extra factor or another curve fails, and so does an answer that as written is defined for only part of the curve (y = sqrt(x)^4 for y = x²). A bare parameter beside trigonometry (x = t, y = sin t) is an error. See "part of a curve" below                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+**Coordinate geometry methods** (`services/maths/app/coordinate.py`; the letters are always x and
+y, a point is `["3", "4"]`). The writer gives how the line, circle or curve is defined in the
+question and never the equation the answer is checked against, so the perpendicular gradient,
+the completed square, the tangent to a circle and the elimination of a parameter are all the
+engine's own work. Anything the engine cannot decide is an error, never a pass. Every constant
+part of everything it reads (equations, parametric x and y, answers, solutions) is real as written:
+(x - sqrt(-1))^2 + y^2 = 1 is an error, and so is a part that is not real but cancels. For a parametric curve, an angle is
+kt for a whole number k (plus at most a rational multiple of pi) and the degree its trigonometry
+expands to is read from what is written and capped at 50 before anything is expanded. The meeting
+points of two curves are never taken on the solver's word: eliminating one letter gives a
+polynomial whose real roots hold every place the curves can meet, and each root is either a point
+found or is shown to have no real point on both curves; anything else is an error. A value that
+is not a number (1/0) in any input, the answer included, is an error. What bounds the work: two
+curves that could meet in more than 36 points, a parametric curve of degree above 8 (after sin
+and cos are written in the half-angle tangent), and any equation or expression of more than 500
+terms or degree above 50 when multiplied out are refused before any work. That size is read from
+what is written: ((x + y)^50)^50 is one short term of degree 2500.
+
+_Part of a curve._ Parametric equations can trace only part of the curve their Cartesian equation
+describes: x = t², y = t⁴ gives y = x² only for x ≥ 0. The `cartesian` check decides this for
+every item. Where only part is traced, the check is an error unless the item states the part as
+`x_range` (or `y_range` for a curve of the form x = h(y)): a list of `[lower, upper]` stretches,
+`null` for no bound, which must be exactly the values the parametric equations reach. The item's
+question or explanation must then say so in words (reviewers check the wording). Where the whole
+curve is traced, stating a range is an error. "Whole" and "exactly" are up to a few single points
+(a hole, an end point). The engine decides in two cases, and otherwise reports that it cannot
+decide: the curve is a graph (y = g(x) or x = h(y)), where the part traced is exactly where x (or
+y) reaches; or the parameter is unrestricted and every point of the curve comes from one parameter
+value (one turn of a circle or ellipse, for example). So half a circle (a restricted angle) and a
+circle traced twice (cos 2t, sin 2t) are not checked by this method.
 
 A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
 `form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
@@ -156,6 +213,19 @@ the line-by-line check does not apply, and an unchecked model solution is not al
 the working goes in the explanation. An integral the engine cannot do is an error, never a pass. The same holds for an implicit
 answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
 other checks in the run.
+
+**The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
+optional `euler`). Two equations are the same relation when one side minus the other, for one, is
+a non-zero constant multiple of the same for the other, exactly, and both are restricted as
+written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
+2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
+multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
+A side that is not a number (1/0) is an error. What bounds the work: the number of terms each
+side would have when multiplied out is counted from how it is written, including what is inside
+every function, root and denominator, and an equation above 500 is refused first, before
+anything is expanded, factored or simplified (live marking then marks it not correct rather than
+hanging). Its degree is read from how it is written in the same way (powers multiply, products
+add), and an equation of degree above 50 is refused at the same point.
 
 Two rules hold for every one of these methods:
 
@@ -183,10 +253,18 @@ Two rules hold for every one of these methods:
   when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
 - **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
   input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
-  domain or interval. Infinity and nan cannot be typed at all.
+  domain or interval. Infinity and nan cannot be typed at all. This holds wherever the part
+  sits: the reader looks at every written part, so (1/0)^-1, x/(1/0) and 1/log(0), which would
+  otherwise read as 0, are not numbers either, and nothing equals them.
+- **The budget.** Size rules cannot bound SymPy (a short number with nested roots can take
+  minutes to simplify), so every check also runs within a hard budget, enforced by killing the
+  work (`services/maths/app/budget.py`): 20 seconds and 256 MB for a content check, 5 seconds and
+  256 MB for a live request. A check stopped this way has the outcome `over_budget` ("too large to
+  check"): never a pass, the item fails, and the rest of the batch still runs.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
-  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  (the reader), and the exponents of a power of a power multiply towards that 50, so (x^10)^10
+  is refused as x^100 is (an exponent counts as the number it works out to, so x - x + 50 is 50; a root counts as 1; a written 0, 1 or -1 to any power is no work), and no number of more than 4300 digits is built while reading, however it is written (e^(50 ln 9) is 9^50); a number written as functions inside functions is read to two deep and no deeper (sin(arccos(3/5)) is read, sin(cos(tan(1))) is refused; round a letter depth is not limited); a derivative's `order` is at most 10; a composite names at most 6 functions,
   and its powers multiplied together stay within 50 and its size within 200 operations; a
   definite integral of anything but a polynomial is refused above the 12th power (it would be
   integrated by parts once per power); a numeric scan is always 3600 steps.
@@ -198,11 +276,27 @@ Two rules hold for every one of these methods:
   inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
   curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
   be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **Complete, or not claimed** (lead ruling, 2026-12-08). The engine certifies "these are ALL the
+  roots" only where that is proved: a polynomial (algebra); a factor that is never zero (e^x);
+  a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
+  own period lists every root with an exact count and no solver; and what identities reduce to
+  those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
+  still show the set is wrong, but `derivative_roots` returns the distinct outcome
+  `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
+  cannot be verified by the engine alone. Such items are not supported yet: nothing records a
+  person's approval of completeness, so the item fails content validation. If a real item needs
+  one, the approval will be a named check in the item's verification record (S5's reviewer
+  tools), not an item field (lead decision, 2026-12-08). An `inverse` whose turning points are not proved complete is an error. The numeric
+  scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
   worked item's model answer through the live-marking check as one typed line, so an answer
   cannot be verified here and then marked wrong for the learner who types it.
+  A model answer that is itself an equation (y = 2x - 1) goes through the same check as an
+  equation in any form (`expected.equation` on `/check-working`).
   The model answer compared with itself would always pass, so the same check is also run on the
   answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
   unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
@@ -285,16 +379,16 @@ storage exists, so a citation still works if a board moves a document.
 
 ## 3. The pipeline every item passes before release
 
-| Step | Check              | Who or what                                                                                                       | Fails if                                                             |
-| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                      | Any claim lacks a citation                                           |
-| 2    | Quote check        | Code                                                                                                              | The quoted text is not found in the source at the stated location    |
-| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                      | Its answer differs                                                   |
-| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification        | Any problem found                                                    |
-| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement         | A fact neither cited nor proved and matched (then individual review) |
-| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks | Any mismatch                                                         |
-| 6    | Schema and links   | Content validator in CI                                                                                           | Missing fields, broken topic links, duplicate IDs                    |
-| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                             | Rejected, or any earlier step marked uncertain                       |
+| Step | Check              | Who or what                                                                                                                                                                           | Fails if                                                             |
+| ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 1    | Grounded writing   | Writer model, given only the source excerpts                                                                                                                                          | Any claim lacks a citation                                           |
+| 2    | Quote check        | Code                                                                                                                                                                                  | The quoted text is not found in the source at the stated location    |
+| 3    | Blind answer       | A model from a different provider, without seeing the answer                                                                                                                          | Its answer differs                                                   |
+| 4    | Adversarial review | A third pass told to find errors, ambiguity, a second correct option, or content outside the specification                                                                            | Any problem found                                                    |
+| 4b   | Fact check         | Items with `facts` only: official citation, or maths engine proof plus a third provider's blind statement. A fact backed by a verified fact-table row of either route counts as cited | A fact neither cited nor proved and matched (then individual review) |
+| 5    | Exact checks       | Maths engine (all numeric and algebraic answers), unit checks, chemical equation balancing, equation-sheet checks                                                                     | Any mismatch                                                         |
+| 6    | Schema and links   | Content validator in CI                                                                                                                                                               | Missing fields, broken topic links, duplicate IDs                    |
+| 7    | Human approval     | Product owner or a subject teacher, in a review queue                                                                                                                                 | Rejected, or any earlier step marked uncertain                       |
 
 **Extended answers and essays.** There is no single correct answer to check blind, so step 3
 becomes **blind marking**: the writer also produces three exemplar answers from the mark scheme
@@ -322,8 +416,39 @@ correction resets the count. A note may start from an Oak lesson published after
 is never a citation source: every claim still needs an official citation. Oak content from before
 that date and anything Oak marks as third-party are never used.
 
-**Fact tables** (decision 0010). Items generated by code from fact-table rows that were each
-approved individually may be batch-sampled; every item still passes steps 1 to 6.
+**Fact tables** (decision 0010; curriculum route, decision 0015). Items generated by code from
+fact-table rows that were each approved individually may be batch-sampled; every item still
+passes steps 1 to 6. A fact-table row is verified by one of two routes, and its `source_route`
+says which. **Official source states it** (`dfe`, `official`): a permitted official source
+states the fact in its own words and the quote is attached. **Curriculum-cited, human-approved**
+(`curriculum`): used only where no permitted source states the fact. The row cites the DfE GCSE
+subject content statement it falls under (document, SHA-256, location, quote), marked as showing
+scope; it carries a human-approval check from the owner; and two models from two different
+providers, neither the provider that drafted the row, each judge the statement `correct` at GCSE
+level and within the quoted DfE statement, without being told of the owner's approval. Any other
+answer from either model returns the row to the owner, and a reworded row is checked again from
+the start. A quote that only partly states the fact (citation role `partial`) never counts as
+stating it; such a row takes the curriculum route with the partial quote kept. A source that
+states the fact, when one exists, takes precedence and is attached. The curriculum route is for
+fact-table rows only (GCSE Biology at first); it is never used for calculable facts, standard
+results or hand-written questions. When the DfE replaces a cited document, every row citing the
+old file is flagged for re-review and stays in use until it has been re-reviewed.
+
+A row that cites the NHS website (any `nhs.uk` address) in any role, stating, partial or scope,
+must be `held: true`, and so stays draft and is never used, until the solicitor has looked at the
+NHS terms (lead ruling 2026-12-08). The content validator refuses such a row that is not held.
+The host is compared lower-cased and without a trailing dot, and a citation whose address cannot
+be read also forces the hold.
+
+The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
+Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
+stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
+quote only has to be on the page. A near match fails. The record stores one hash over the row's
+quotes, addresses, locations and recorded file hashes, and a verified row's quote check must
+match the current ones.
+Besides the item checker's hosts the tool may read only the hosts the lead has cleared for fact
+rows (`FACT_TABLE_HOSTS` in `scripts/verify/fact-quote-check.mjs`); the item quote checker never
+reads those.
 
 ## 4. Diagrams and images
 
@@ -384,19 +509,46 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                                                                               |
-| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
+| Command                                                | Step | What it does                                                                                                                                                                                           |
+| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                                                                      |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money, so a run with `--review` is capped (below) |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                                                                        |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                                                                   |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                                                              |
 
-`--write` only changes draft content: verified versions are immutable.
+`--write` only changes draft content: verified versions are immutable. For `quote-check` and
+`exact-check`, `--write` without `--only <id>` (the whole folder) needs `--all`; without it the
+command writes nothing and says how many files it would rewrite (lead ruling 2026-12-10), so use
+`--only <id>` for the items you changed. A rerun replaces each check where it stands in the
+record and keeps the rest of the file as it was; only the check's time (`at`) is new, because
+the failed-batch recheck (`recheckedSince`) reads it.
+
+**The spending cap on the review** (S4, lead ruling 2026-12-09, the same pieces as the fact-row
+cap in #710). A run with `--review` needs four arguments: `--budget <usd>` (the approved cap),
+`--max-output-tokens <n>`, `--prices <file>` (US dollars per million input and output tokens for
+each `provider:model`, as `{"openai:<model>": {"input_per_million": 2.5, "output_per_million": 15}}`)
+and `--ledger <file>`. Every call in the run (blind answer and fact-check too) carries the output
+limit (`max_completion_tokens` for OpenAI, `maxOutputTokens` for Gemini; hidden reasoning bills as
+output) and is held at its worst case (the whole output limit plus one input token per byte sent
+and a margin) before it is sent. An item starts only if the worst case of all its review calls
+fits in what is left of the budget, counting the spend the ledger already records; a call that
+would not fit is never sent. Each charge goes to the ledger as `held`, then `settled` at the usage
+the provider reported, or `unresolved` (counted at its worst case) if it reported none; an
+unresolved charge, a refused call or a ledger write that fails ends the run. Calls and ledger writes run one at a time; the ledger is written to a temporary file and renamed over the old one, and the budget check counts the charges held in memory, so a failed write can never lower the spend it counts; no call is sent until its held charge is written. When the budget stops a run, the items not
+started are listed. All input is priced at the full input rate, so cached input is over-counted,
+never under. A blind-answer or fact-check run without `--review` is not capped yet.
+
+**Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
+symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
+`packages/core`): "minutes", "hours", "seconds", "days", "metres", "litres", "grams", "degrees",
+"percent", "pounds", "pence" and their listed variants, and "per" between units ("litres per
+minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
+guessed. `pnpm content:exact-check` does not yet run in CI.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
-lead ruling 2026-12-01: both are cited by location only) over https, and cached
+`scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
+lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
@@ -471,9 +623,56 @@ substitution, rearranging) is not a sourced fact: the reviewer tags it `computat
 empty; one that names a rule (the gradient rule, the sine ratio, what fg(x) means, how bearings are
 written) needs a resolving backing like an `unsupported_claim`, so standard rules are declared as
 facts or definitions on the item. Computation is still checked for correctness, by the engine
-record or the reviewer's literal factual_error check. A review with no
+record or the reviewer's literal factual_error check.
+
+**Computations and strategies (lead ruling, 2026-12-08, S4 pilot #625).** A bare computation is
+never counted, however the model labels it: every `unsupported_claim` also says in `content`
+whether it is a `fact`, a `computation` or a `strategy`, and one whose content is `computation`
+with an empty `rule` is treated like a `computation` step (r2-0110, "3 × 50 = 150", had been filed
+as an unsupported claim and slipped through). A strategy or mnemonic in a hint or explanation
+("walk round the polygon", "look at the first number", "a C shape") is not itself a claim and is
+not counted when its `fact` field is empty. Any mathematical fact a strategy encodes goes in
+`fact` and still needs a resolving backing, normally `declared_fact` pointing at a verified
+standard result the item relies on; the notes record it ("not counted: strategy (hint) encoding
+"…" backed by declared_fact 2 (standard result …)"). A missing or unknown `content` counts as a
+fact, and a strategy with no `fact` field counts as encoding one, so the model cannot skip either.
+Lead review of #629: a bare computation names no rule and no fact, and a bare strategy names
+neither; a strategy is only possible in the hint or the explanation (in the question, answer or
+anywhere else it counts as a fact). Blank means a string of whitespace at most: a missing, null or
+non-string `rule` or `fact` is not blank. **The backing must state the claim** (lead, 2026-12-08, closing the earlier limit that only the
+pointer was checked): every problem copies into `backing_quote`, word for word, the words of its
+backing that state the claim, and the pointer resolves only if at least three of those words, as a
+run, are really in that declared fact, definition, passing engine record or quoted source
+(compared with the quote checker's normaliser, `normaliseText`: spacing, curly quotes, dashes and minus signs evened out; case and words exact; the quote must start and end on whole words and whole numbers, so "angle is isosceles" is not found in "triangle is isosceles" and "3 means" is not found in "-3 means" or "1.3 means"). A strategy's fact is backed only by a
+verified standard result the item relies on: not the item's own declared fact, a definition, the
+engine record or a quoted source. The notes record the quote ("backed by declared_fact 2 (…)
+("…")") for audit. Remaining limit: the code proves the words are in the backing, not that they
+mean the same as the claim; the two runs and the person who approves the item cover that.
+Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
+call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**Claim scope (owner approved 2026-12-08, via the lead; off by default).** `--claim-scope
+answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
+the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
+the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for
+truth and to report any false or doubtful one as `factual_error`, which counts. The hint
+instructions in this mode never ask for a quote, and in every scope the prompt says a statement
+the reviewer believes false is always a `factual_error`, never an `unsupported_claim`, so a false
+hint cannot slip through as merely unsourced (lead's stand-in review of #649). Only the sourcing
+kinds are let through there (`unsupported_claim`, and a `computation` that names a rule); a
+factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
+reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
+without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
+answer-path". A wrong option is not a claim the item makes (lead, 2026-12-09, after S4's pilot 3b
+on #745): in this mode the prompt says not to report `unsupported_claim` for one, and a sourcing
+flag whose part names a numbered option other than the answer is not counted ("not counted:
+unsupported_claim on a wrong option (option 1): …"). A wrong option that is also correct
+(`second_correct_option`) or false (`factual_error`) still counts, and the correct option still needs
+a quote. Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
+under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
 
 **The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
 calls and passes only if both runs pass. If they disagree, the check fails with the notes
@@ -495,6 +694,25 @@ draw: 6 items passed both pinned runs and failed an unpinned one. Two unpinned r
 pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" recorded from a
 single run before this rule stays valid on a draft, but the item is checked again under the two-run
 rule before anyone marks it verified.
+
+**Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
+
+**Second two-run pilot, same 40 items (S4, 2026-12-08, after the twelve shared basics, their sign-off and S5's strategy and computation fix #629):** 16 pass, 15 fail in both runs, 9 unstable (first pilot: 17, 16, 7). 80 calls, 153,310 input and 7,744 output tokens, about $0.50. The reviewer now cites the shared results, but flags the next claim along: a rectangle's or kite's symmetry, a cube's view from above, due east as 90° from north, the equal sides of a right-angled isosceles triangle, "a pie chart is a full circle" against the declared "angles add up to 360°". Verdicts also moved for reasons unrelated to the change: 8 of 40 items switched between pass and fail (4 each way), for claims one run listed and the other did not ("milli means one thousandth"). Adding standard results one claim at a time does not shorten the owner's queue on this evidence.
+
+**Third two-run pilot, answer-path scope (S4, 2026-12-09, owner's approval, run under the spending cap).** The same 40 items (seed 532), in id order, reviewed twice each by `openai:gpt-5.4-2026-03-05` with `--claim-scope answer-path`, `--budget 0.50` and `--max-output-tokens 4000` on dev `b8730a1d`. The cap stopped the run after 28 items. With the output limit, each item's worst case (two calls of about 2,400 input tokens plus 4,000 output tokens each) is about $0.17, and after 28 items that no longer fitted in what was left of $0.50, so g6-0107 and the 11 items after it were not started. Real spend was $0.334 on the ledger (56 calls, 119,384 input and 2,361 output tokens, no reasoning tokens, all input at the full rate). At the $0.25 cached rate it would be about $0.23, because 46,592 input tokens were cached. That is about $0.012 an item on the ledger. On those 28 items: 25 pass, 2 fail, 1 unstable (pilot 1: 9, 14 and 5; pilot 2: 9, 11 and 8). Sixteen items that did not pass in pilot 2 now pass, and none that passed now fails. What is left:
+
+- g1-0104 failed in both runs on `factual_error`, and this is a false alarm. The reviewer said a non-square rhombus does not have 2 lines of symmetry, but it does (its diagonals); its own notes contradict themselves. Run 2 also raised `ambiguity` and `second_correct_option`: a square is a rhombus under the inclusive definition. That point is for the owner to judge.
+- g3-0105 failed in both runs on `unsupported_claim`. The question names co-interior angles, the DfE quote names only alternate and corresponding angles, and the declared fact was not counted as backing. The question is on the answer path, so this follows the rule; a shared basic for co-interior angles would answer it.
+- g3-0112 was unstable. One run raised the same kind of gap for the exterior-angle sum named in the question.
+
+As the lead's brief asked, no item file was changed: the per-run results and the run log are in PR #745, and nothing was re-run.
+
+**Pilot 3b: the rest of the pilot-3 items (run by the lead in the lead session on the owner's direct approval, 2026-12-09).** S4's command, the 12 items not started, `--budget 0.20` on a new ledger, `--max-output-tokens 1000`, no `--write`, fresh dev `ab00ba3a`. The cap stopped this run too, after 10 of the 12: s4-0112 and s6-0102 were not started and stay unrun. S4's estimate that all 12 would fit was wrong again, because the worst case counts one input token for every byte sent, about four times the real token count. With a 1,000-token limit an item's worst case is about $0.085. Spend was $0.124 on the second ledger (20 charges). Results: 8 pass, 1 fail (p5-0103), 1 unstable (g6-0107). The flags:
+
+- g6-0107, run 2: `unsupported_claim` on the exterior-angle-of-a-triangle theorem named in the question. This is real under the rule and the same kind of gap as g3-0112. Run 1 accepted it through declared fact 3.
+- p5-0103, both runs: false alarms. Run 1 flagged the correct option ("more rolls are needed") as unsupported, but the cited DfE P5 line (unbiased samples tend towards the theoretical distribution as the sample grows) supports it, as run 2 found. Run 2 flagged the three wrong options as unsupported claims, but a distractor is not a claim the item makes.
+
+**All 38 items run (pilot 3 and 3b): 33 pass, 3 fail, 2 unstable** (pilot 1 on the same 38: 15, 16, 7; pilot 2: 14, 15, 9). Twenty items that did not pass in pilot 2 now pass. One that passed (g6-0107) is now unstable. Total spend was $0.458 on the two ledgers.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
@@ -609,10 +827,40 @@ answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
-behave exactly as those do on every path and are not defined where the reciprocal is not.
+behave exactly as those do on every path and are not defined where the reciprocal is not. The
+same holds for `sech(x)`, `cosech(x)` and `coth(x)` (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`).
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.mode: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
+
+**Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
+`method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use
+`roots(p, x, expression)` (a symmetric expression in the roots `alpha`, `beta`, `gamma`, `delta`,
+worked out from the coefficients without solving) and `transformed(p, x, m x + c, w)` (the
+polynomial whose roots are a linear change of the roots of `p`). The engine checks are
+`roots_value` and `roots_expression`. When `verify.expression` is written as an equation
+(`transformed(...) = 0`) the answer must be an equation: that one times any number but 0, arranged
+any way. Otherwise the answer must be the same expression. The answer is read by the ordinary
+parser. `steps` are checked line by line. No `form`.
+
+**Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
+multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds
+`verify: { "mode": "matrix", "where": { "M": "…" }, "options": [[claims for option 1], …] }` and
+`checked_by` includes `maths-engine`. The engine check is `matrix_choice`: every claim of the keyed
+option must be proved, and every other option must have a claim that is proved false, so a wrong
+key, a second right option, and an option the engine cannot decide all fail validation. Claims are
+`X = Y`, `X != Y`, `defined(X)`, `parallel(u, v)` and `consistent(M, b)` (with `not` in front of
+the last three, and `or` between claims), and may use the transformation matrices the engine works out itself
+(`rotation(90)`, `reflection(45)`, `enlargement(3)`, `rotationz(90)`, `mirrorx()` and so on; list
+in `services/maths/README.md`). A claim with letters is a statement about every value of the
+letters. Multiple-choice items without `verify` are not engine-checked and are listed for
+individual review.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
