@@ -214,7 +214,8 @@ Two rules hold for every one of these methods:
   otherwise read as 0, are not numbers either, and nothing equals them.
 - **What bounds the work.** Oversized input is refused from what is written, before anything is
   expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
-  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  (the reader), and the exponents of a power of a power multiply towards that 50, so (x^10)^10
+  is refused as x^100 is (a root counts as 1; 0, 1 and -1 to any power are no work); a derivative's `order` is at most 10; a composite names at most 6 functions,
   and its powers multiplied together stay within 50 and its size within 200 operations; a
   definite integral of anything but a polynomial is refused above the 12th power (it would be
   integrated by parts once per power); a numeric scan is always 3600 steps.

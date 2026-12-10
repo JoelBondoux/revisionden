@@ -200,6 +200,32 @@ def _check_powers(expr: Expr) -> None:
             raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
 
 
+def _check_powers_of_powers(tree: Expr) -> None:
+    """What bounds the work: the exponents of a power of a power multiply, so the limit is on
+    their product. ((((3^50)^50)^50)^50)^50 keeps every written exponent within the limit and
+    does not finish being worked out; ((x + 1)^50)^50 is one short term of degree 2500. Read
+    from the tree as written, before anything is worked out. A root counts as 1, so
+    sqrt(x)^4 is 4; and 0, 1 and -1 to any power are no work, so ((1^50)^50)^50 is still read
+    (typed working relies on it)."""
+    def no_work(base: Expr) -> bool:
+        return base in (0, 1, -1) or (
+            base.is_Pow and base.args[1].is_number and no_work(base.args[0]))
+
+    def largest(part: Expr) -> Rational:
+        inside = max((largest(argument) for argument in part.args), default=Rational(1))
+        if not (part.is_Pow and part.args[1].is_number and part.args[1].is_real):
+            return inside
+        if no_work(part.args[0]):
+            return Rational(1)
+        size = max(abs(part.args[1]), 1) * largest(part.args[0])
+        if not size <= MAX_EXPONENT:
+            raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported "
+                             "(the exponents of a power of a power multiply)")
+        return size
+
+    largest(tree)
+
+
 def _hidden_non_number(tree: Expr) -> bool:
     """A written part is not a number (1/0, 0/0, log(0)), wherever it sits in the expression.
 
@@ -264,6 +290,7 @@ def parse(
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
             raise ValueError(f"Could not read expression: {typed!r}")
+        _check_powers_of_powers(unevaluated)
         not_a_number = _hidden_non_number(unevaluated)
         if not not_a_number:
             _check_powers(unevaluated)

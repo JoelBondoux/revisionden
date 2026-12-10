@@ -154,3 +154,56 @@ def test_a_function_at_a_pole_is_not_a_number_wherever_it_is_written(pole, aroun
 def test_a_function_away_from_its_poles_is_still_read(typed, value):
     from app.equivalence import are_equivalent
     assert are_equivalent(typed, value) is True
+
+
+# --- what bounds the work: a power of a power (found reviewing S6 engine kinds, 2026-12-10) -----
+
+@pytest.mark.parametrize("typed", [
+    "((((3^50)^50)^50)^50)^50", "((((x+1)^50)^50)^50)^50", "(x^10)^10", "((x^50 + 1)^50)^2",
+    "(1/(x+1)^50)^50", "(2^(-50))^(-50)", "((x+1)^50)^50 + 1", "sqrt((x^50 + 1)^50)^4",
+    "sin(((x+1)^50)^50)", "abs((x^7)^8)", "((1/0)^50)^50",
+    # Codex on #724: a tower inside an exponent was worked out before the exponent was refused.
+    "2^((((((9^50)^50)^50)^50)^50)^50)", "x^(((3^50)^50)^50)",
+    # An exponent that is itself a power or a product, and negative or fractional nesting.
+    "x^(5^5)", "2^(10*10)", "x^(2^(2^3))", "(x^-10)^-10", "(x^(1/2))^200", "(x^(-1/2))^(-200)",
+    "(x^(1/2))^100",                 # a root counts as 1: it never makes room for a bigger power
+    "((x^(1/3))^30)^5", "2^(50 + 1)", "(x^10)^(2*3)",
+])
+def test_a_power_of_a_power_counts_as_one_exponent(typed):
+    """Each written exponent is within the limit, but ((((3^50)^50)^50)^50)^50 did not finish
+    being read, and ((((x+1)^50)^50)^50)^50 ran whatever multiplied it out out of memory. The
+    exponents of a power of a power multiply, so the limit is on that product, read from what is
+    written before anything is worked out."""
+    import time
+
+    from app.equivalence import parse
+    start = time.monotonic()
+    for evaluate in (True, False):
+        with pytest.raises(ValueError, match="Exponents larger than 50"):
+            parse(typed, evaluate=evaluate)
+    assert time.monotonic() - start < 1
+
+
+@pytest.mark.parametrize(("typed", "same"), [
+    ("(x^2)^3", "x^6"), ("sqrt(x^2 + 1)^4", "(x^2 + 1)^2"), ("(x^5)^10", "x^50"),
+    ("((x+1)^2)^2*((x+1)^5)^5", "(x+1)^29"), ("(2^5)^10", "2^50"), ("1/(x^25)^2", "x^(-50)"),
+    ("x^50*x^50", "x^25*x^25*x^50"), ("(x^(1/2))^50", "x^25"),
+    ("((((1^50)^50)^50)^50)^50*x", "x"), ("((0^50)^50)^50 + x", "x"), ("(((-1)^50)^50)^3*x", "x"),
+    # A big base with small exponents is no more work than its length.
+    ("(123456789^2)^3", "123456789^6"), ("(99999999999999999999^5)^10", "99999999999999999999^50"),
+    ("x^(2*25)", "x^50"), ("(x^-5)^-10", "x^50"),
+])
+def test_a_power_of_a_power_within_the_limit_is_still_read(typed, same):
+    from app.equivalence import parse
+    assert parse(typed, evaluate=False) is not None
+    from sympy import simplify, symbols
+    x = symbols("x", positive=True)
+    difference = parse(typed) - parse(same)
+    assert simplify(difference.subs(next(iter(difference.free_symbols), x), x)) == 0
+
+
+def test_a_power_inside_an_exponent_is_refused_as_it_always_was():
+    from app.equivalence import parse
+    for typed in ("2^(2^3)", "x^(x^2)", "2^(3^2 + 1)"):
+        with pytest.raises(ValueError, match="inside exponents|Exponents larger"):
+            parse(typed)
