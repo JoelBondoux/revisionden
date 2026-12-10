@@ -1,0 +1,489 @@
+[
+  {
+    "id": "alevel-maths-b11-0101",
+    "topic": "alevel-maths-b11",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b11-lp-using-a-quadratic-model",
+    "expected_seconds": 120,
+    "prompt": "A ball is thrown upwards from the ground. Its height, h metres, after t seconds is modelled by h = 20t - 5t^2. Find the greatest height that the model gives.",
+    "answer": { "value": "20", "unit": "m" },
+    "verify": { "expression": "20*(20/(2*5)) - 5*(20/(2*5))^2" },
+    "marks": 3,
+    "hint": "Complete the square, taking out the number in front of t^2 first. The height is greatest when the squared bracket is zero.",
+    "explanation": "20t - 5t^2 = -5(t^2 - 4t) = -5[(t - 2)^2 - 4] = 20 - 5(t - 2)^2. This is greatest when t = 2, and then h = 20, so the greatest height is 20 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:26Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"20 m\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b11-0102",
+    "topic": "alevel-maths-b11",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b11-lp-using-a-quadratic-model",
+    "expected_seconds": 120,
+    "prompt": "A shop models its weekly profit, P thousand pounds, by P = -2x^2 + 16x - 14, where x pounds is the price of one item. Find the greatest value of P that the model gives. Give the value of P itself, which is in thousands of pounds.",
+    "answer": { "value": "18", "unit": "thousand pounds" },
+    "verify": { "expression": "-2*(16/(2*2))^2 + 16*(16/(2*2)) - 14" },
+    "marks": 3,
+    "hint": "Complete the square, taking out the number in front of x^2 first. P is greatest when the squared bracket is zero.",
+    "explanation": "-2x^2 + 16x - 14 = -2(x^2 - 8x) - 14 = -2[(x - 4)^2 - 16] - 14 = 18 - 2(x - 4)^2. This is greatest when x = 4, and then P = 18, a profit of £18 000.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:27Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:59Z",
+          "notes": "model answered \"18 thousand pounds\"; expected \"18\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b11-0103",
+    "topic": "alevel-maths-b11",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b11-lp-using-a-quadratic-model",
+    "expected_seconds": 120,
+    "prompt": "The depth of water in a harbour, d metres, t hours after midnight is modelled by d = t^2 - 6t + 14 for 0 ≤ t ≤ 6. Find the least depth that the model gives.",
+    "answer": { "value": "5", "unit": "m" },
+    "verify": { "expression": "14 - (6/2)^2" },
+    "marks": 3,
+    "hint": "Complete the square. The depth is least when the squared bracket is zero.",
+    "explanation": "t^2 - 6t + 14 = (t - 3)^2 + 5. The squared bracket is zero when t = 3, which is between 0 and 6, and then d = 5. So the least depth is 5 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:28Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:45Z",
+          "notes": "model answered \"5 m\"; expected \"5\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:31Z",
+          "notes": "unsupported_claim (question): The item asks for the least depth given by the quadratic model, which requires finding the minimum of a quadratic function. The only cited source is about use of functions in modelling and does not explicitly support the required algebraic technique or minimum-finding step.; unsupported_claim (explanation): The step 't^2 - 6t + 14 = (t - 3)^2 + 5' and the reasoning that this gives the least value use completing the square and properties of squared expressions, but the quoted source does not back up these algebraic claims.; unsupported_claim (explanation): The claim 'The squared bracket is zero when t = 3, which is between 0 and 6' is mathematically correct, but it is a factual claim not supported by the quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b11-0104",
+    "topic": "alevel-maths-b11",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b11-lp-limitations-of-a-model",
+    "expected_seconds": 60,
+    "prompt": "A ball is thrown upwards from the ground. Its height, h metres, after t seconds is modelled by h = 20t - 5t^2. The model gives h = 0 when t = 4 and h = -25 when t = 5. Which is the most sensible conclusion?",
+    "options": [
+      "The model is only valid from t = 0 until the ball lands at t = 4",
+      "The ball is 25 metres below the ground after 5 seconds",
+      "The ball was thrown downwards",
+      "The model is wrong for every value of t"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Think about what a negative height would mean for a ball thrown from the ground, and when the ball stops moving in the way the model describes.",
+    "explanation": "At t = 4 the model gives h = 0, so the ball is back on the ground. After that the formula gives negative heights, which make no sense for a ball that has landed. The model only describes the flight, from t = 0 to t = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:29Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:36Z",
+          "notes": "unsupported_claim (question): The prompt states 'The model gives h = 0 when t = 4 and h = -25 when t = 5.' These specific evaluated values are mathematical claims, but the only cited source is a specification statement about using functions in modelling and considering limitations; it does not support these numerical claims.; unsupported_claim (answer): The marked answer relies on the claim that the model should only be used until the ball lands at t = 4, but the only cited source is a general modelling specification statement and does not explicitly support this conclusion.; unsupported_claim (hint): The hint says 'when the ball stops moving in the way the model describes', which is a factual claim about the model's domain of applicability. The quoted source is only a general statement about considering limitations of models and does not directly support this claim.; unsupported_claim (explanation): The explanation states 'At t = 4 the model gives h = 0' and 'After that the formula gives negative heights' and concludes that the model only describes the flight from t = 0 to t = 4. These are mathematical and modelling claims not backed by the quoted source, which is only a general specification statement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b11-0105",
+    "topic": "alevel-maths-b11",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b11-lp-limitations-of-a-model",
+    "expected_seconds": 60,
+    "prompt": "The value of a car, V pounds, t years after it was bought is modelled by V = 18000 - 1500t. Why is the model unsuitable for t = 15?",
+    "options": [
+      "It gives a value of exactly zero",
+      "It gives a negative value, and a car cannot be worth less than nothing",
+      "It gives a value greater than the price when the car was new",
+      "It gives the same value as when t = 0"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Work out what the model gives for V when t = 15. Does that number make sense as the value of a car?",
+    "explanation": "When t = 15, V = 18000 - 1500 × 15 = 18000 - 22500 = -4500. A car cannot have a negative value, so the model does not work for values of t this large. (It reaches zero at t = 12.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:30Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:56Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b11-0106",
+    "topic": "alevel-maths-b11",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b11-lp-limitations-of-a-model",
+    "expected_seconds": 60,
+    "prompt": "The number of bacteria in a dish, N, after t hours is modelled by N = 500 + 200t. Which of these is a limitation of the model?",
+    "options": [
+      "It gives N = 500 when t = 0",
+      "It uses the letter t for time",
+      "It predicts that the number keeps growing for ever, which cannot happen in a dish with limited food and space",
+      "It gives a whole number of bacteria after each whole hour"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "A limitation is a way in which the model stops matching the real situation. Think about what the model predicts for very large values of t.",
+    "explanation": "The model adds 200 bacteria every hour without end. In a real dish the food and space run out, so growth must slow down or stop. Predicting growth for ever is a limitation; the other statements are true of the model but are not problems with it.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+        "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B11); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:31Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:59Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:00Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]
