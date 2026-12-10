@@ -1051,6 +1051,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
   line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- Not a number anywhere (S6, 2026-12-09): the engine's one reader looks at every written part
+  of an expression, so one that divides by zero inside ((1/0)^-1, x/(1/0), 1/log(0), which
+  SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
+  not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
+- Powers of powers (S6, 2026-12-10): the reader's limit of 50 on an exponent applies to the
+  product of the exponents of a power of a power: (x^10)^10 is refused as x^100 is, and
+  ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish being read). An exponent
+  counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
+  worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
+  One pass over the written tree, in `services/maths/app/equivalence.py`
+  (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
+  is built while reading, as a whole number or as the top or bottom of a fraction (a power, product, sum and e^(...) are sized from their parts before
+  they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
+  and exp(10^9) are refused as "too large to read". And a number written as functions inside
+  functions is refused past two deep (`MAX_NESTED = 2`: sin(arccos(3/5)) is read, sin(cos(tan(1)))
+  is not), before the outer one is worked out: each layer roughly trebles SymPy's work, and
+  eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
+  (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
+  growth, it is not a bound on time: the engine's budget is.
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
   Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
