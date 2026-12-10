@@ -102,12 +102,12 @@ def _names() -> dict:
     return names
 
 
-def _check_text(text: str, extra=()) -> None:
+def _check_text(text: str, extra=(), characters: str = "") -> None:
     if not text.strip():
         raise ValueError("Expression is empty")
     if len(text) > MAX_LENGTH:
         raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
-    if not ALLOWED.match(text):
+    if not ALLOWED.match("".join(c for c in text if c not in characters)):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
@@ -200,7 +200,7 @@ def _check_powers(expr: Expr) -> None:
 def parse(
     text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
     euler: bool = False,
-    names: dict | None = None,
+    names: dict | None = None, characters: str = "",
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
 
@@ -216,11 +216,13 @@ def parse(
 
     ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
     ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
+    ``characters`` allows a mode a few extra characters (roots mode: the comma between the
+    arguments of ``roots(p, x, expression)``).
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
     typed = normalise(text)
-    _check_text(typed, names or ())
+    _check_text(typed, names or (), characters)
     # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
     text = _reciprocals(_bars(typed))
     euler_name = {"e": E} if euler else {}

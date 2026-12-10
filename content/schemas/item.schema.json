@@ -227,7 +227,9 @@
                   "cartesian",
                   "equation",
                   "matrix_value",
-                  "matrix_choice"
+                  "matrix_choice",
+                  "roots_value",
+                  "roots_expression"
                 ]
               }
             }
@@ -1032,6 +1034,21 @@
                 },
                 {
                   "if": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "roots"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
+                },
+                {
+                  "if": {
                     "not": {
                       "required": ["mode"]
                     }
@@ -1711,8 +1728,8 @@
       "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     },
     "maths_mode": {
-      "enum": ["complex", "matrix"],
-      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. A mode is never written in verify.domain, which is a set of values."
+      "enum": ["complex", "matrix", "roots"],
+      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. roots: roots(p, x, expression) is the value of a symmetric expression in the roots alpha, beta, gamma, delta of the polynomial p, and transformed(p, x, m x + c, w) is the polynomial in w whose roots are m r + c; the answer is read by the ordinary parser, with no form. A mode is never written in verify.domain, which is a set of values."
     },
     "complex_mode": {
       "const": "complex",

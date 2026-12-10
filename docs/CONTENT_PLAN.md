@@ -135,9 +135,16 @@ Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
-`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
 reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
 on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
 options should be mistakes a student could really make (the other axis, the opposite turn, the
