@@ -539,8 +539,15 @@ def test_the_build_writes_compact_json_for_prettier_to_lay_out(tmp_path):
     assert text == json.dumps(json.loads(text), ensure_ascii=False) + "\n"
 
 
-# The physics preview waits for S8's refresh (#780); the lead tightens this once it is on dev.
-@pytest.mark.parametrize("course_name, doc", [("gcse-maths-higher", "docs/TEMPLATE_PREVIEW.md")])
+@pytest.mark.parametrize(
+    "course_name, doc",
+    [
+        ("gcse-maths-higher", "docs/TEMPLATE_PREVIEW.md"),
+        ("alevel-cs", "docs/TEMPLATE_PREVIEW_CS.md"),
+        ("gcse-physics", "docs/TEMPLATE_PREVIEW_PHYSICS.md"),
+        ("gcse-chemistry", "docs/TEMPLATE_PREVIEW_CHEMISTRY.md"),
+    ],
+)
 def test_the_committed_preview_matches_a_fresh_preview(course_name, doc):
     course = build.COURSES[course_name]
     fresh = build.preview(REPO / course.out_dir, course)
