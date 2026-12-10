@@ -667,7 +667,9 @@ positive whole numbers; negatives later).
   steps first in the A4 lesson. Not at exactly 60 or above, not for a topic with no answers yet,
   and never in a unit challenge or subject lesson (`showsInteractivePilot`,
   `arrangeInteractivePilot` in `packages/core/src/interactive/pilot-lesson.ts`; content tag
-  `interactive-pilot`). The same gate covers warm-ups and "similar question" retries: a pilot
+  `interactive-pilot`). Look-alikes in the lesson are spread out after the pilot steps are set
+  aside, so a hidden step never stood between two look-alikes (F45, catch-up review of #768).
+  The same gate covers warm-ups and "similar question" retries: a pilot
   step is never picked as either, so it cannot come back into a subject lesson, a unit challenge
   or a lesson after mastery reaches 60, and keeps its order in an eligible lesson (W8b, Codex
   review; `apps/api/src/learning/mistakes.ts`).

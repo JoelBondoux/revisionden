@@ -131,3 +131,28 @@ describe('lessons, the 5-a-day and recall pick different families when there are
     expect(repeats(daily.map((d) => d.family))).toBe(1);
   });
 });
+
+describe('due flashcards never crowd out another kind (catch-up review of #768)', () => {
+  it('two due cards of one kind and a question of another: picks one card and the question', () => {
+    const card = (itemId: string): Candidate => ({
+      itemId,
+      topicId: 't',
+      kind: 'flashcard',
+      due: true,
+      group: 'G1',
+    });
+    for (let seed = 1; seed <= 20; seed++) {
+      const picked = selectNextItems({
+        topics: [{ topicId: 't', subjectId: 's', mastery: 30 }],
+        candidates: [
+          card('c1'),
+          card('c2'),
+          { itemId: 'q1', topicId: 't', kind: 'question', group: 'G2' },
+        ],
+        count: 2,
+        rng: createRng(seed),
+      });
+      expect(picked.map((p) => p.itemId).sort()).toEqual(['c1', 'q1']);
+    }
+  });
+});

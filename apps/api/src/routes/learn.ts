@@ -264,25 +264,28 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       const all = await loadItems(studentId, inArray(items.topicId, topicIds));
       const warm = await warmFor(studentId, all[0]?.subjectId);
       const warmFamilies = [...(await familiesOf(warm.map((i) => i.id))).values()];
+      // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
+      const show =
+        all.some(isPilotStep) &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        });
       // F42: look-alikes (one template or learning point) spread out, never back to back.
       // F45: then one of each family before any repeat, families already in the warm-ups last,
       // so the lesson picks different families while there are enough. F44: kept apart.
+      // Spread only what the lesson shows: pilot steps are set aside first, so a hidden one never
+      // stood between two look-alikes (catch-up review of #768).
       const byFamily = (r: (typeof all)[number]) => familyOfItem(r.item);
+      const questions = all.filter((r) => !isPilotStep(r));
       const loaded = arrangeApart(
         spreadLookAlikes(
-          spreadLookAlikes(all, (r) => lookAlikeGroup(r.item)),
+          spreadLookAlikes(questions, (r) => lookAlikeGroup(r.item)),
           byFamily,
           warmFamilies,
         ),
         byFamily,
       );
-      // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
-      const show =
-        loaded.some(isPilotStep) &&
-        showsInteractivePilot({
-          mastery: (await masteryByTopic(studentId)).get(query.topicId),
-          topicCount: topicIds.length,
-        });
       // Owner decision (2026-12-10): a listed narrow topic has its approved shorter lesson,
       // once it has that many families (`SHORT_LESSONS` in core); never automatic.
       const short =
@@ -290,7 +293,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           ? shortLessonLength(query.topicId, new Set(all.map(byFamily)).size, SHORT_LESSONS)
           : undefined;
       const length = short === undefined ? query.count : Math.min(query.count, short);
-      const rows = arrangeInteractivePilot(loaded, isPilotStep, show).slice(0, length);
+      const pilots = show ? all.filter(isPilotStep) : [];
+      const rows = arrangeInteractivePilot([...pilots, ...loaded], isPilotStep, show).slice(
+        0,
+        length,
+      );
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
       return c.json(lessonResponse(await withWarmUps(warm, list)));
     }
