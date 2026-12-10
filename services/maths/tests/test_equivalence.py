@@ -207,3 +207,23 @@ def test_a_power_inside_an_exponent_is_refused_as_it_always_was():
     for typed in ("2^(2^3)", "x^(x^2)", "2^(3^2 + 1)"):
         with pytest.raises(ValueError, match="inside exponents|Exponents larger"):
             parse(typed)
+
+
+@pytest.mark.parametrize("typed", [
+    "((((1+0)^50)^50)^50)^50", "(((2-1)^50)^50)^50", "((0*x)^50)^50", "((x/x)^50)^50",
+    "((1*1)^50)^50", "((sin(0))^50)^50",
+])
+def test_only_a_written_0_1_or_minus_1_is_exempt_never_a_base_that_works_out_to_one(typed):
+    """The exemption is decided from the base as written (the literal 0, 1 or -1), never by
+    working the base out: (1+0) and (2-1) are refused like any other base."""
+    from app.equivalence import parse
+    with pytest.raises(ValueError, match="Exponents larger than 50"):
+        parse(typed)
+
+
+def test_a_sign_written_on_the_literal_is_part_of_the_literal():
+    """--1 and -(1) reach the tree already as the literals 1 and -1 (the parser folds a sign into
+    a number it is written on), so they are the written literal, not a base worked out."""
+    from app.equivalence import parse
+    assert parse("((--1)^50)^50*x") == parse("x")
+    assert parse("((-(1))^50)^50*x") == parse("x")
