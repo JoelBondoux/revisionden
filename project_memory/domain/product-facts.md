@@ -1054,7 +1054,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   power of a power is only combined when the outer power is whole (sqrt((x - 1)^2) is refused,
   1/(1 - 3x)^2 is read; 1/sqrt(1 + x) is read because its bracket is positive near 0). Own
   review, 2026-12-10: a field that holds a number has no letter in it as written (x/x is not 1,
-  35 + 0/x is not 35) and a formula answer only its own letter; 0 to a power that is not
+  35 + 0/x is not 35) and a formula, given or answer, only its own letter; 0 to a power that is not
   positive and a fractional power of a negative number count as not defined at a term; a
   binomial expansion answer must be written expanded (the live-marking rule); `neither` is
   judged from `from_term`; arithmetic formulas are compared at the terms, as geometric ones

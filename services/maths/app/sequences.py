@@ -196,7 +196,7 @@ def _defined_at_every_term(check: dict) -> str | None:
 def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
     """(a, b, n, whole) for (a + bx)^n; whole means n is a positive whole number."""
     expression = read(check["expression"])
-    if not expression.free_symbols <= {X}:
+    if not _letters(check["expression"]) <= {X}:
         raise ValueError("expression must have the form (a + bx)^n, in x only")
     # The bracket and the power are taken from the form as written. Read in the ordinary way,
     # (1 + x)^1 is already 1 + x and no longer a power; (1 + 2x^2/x)^3 reads as (1 + 2x)^3 but
@@ -323,13 +323,13 @@ def _rule(check: dict):
         raise ValueError("a sequence needs nth_term, or first and next, not both")
     if by_formula:
         formula = read(check["nth_term"])
-        if not formula.free_symbols <= {N}:
+        if not _letters(check["nth_term"]) <= {N}:
             raise ValueError("nth_term must be a formula in n only")
         return formula, lambda n: _at_whole(formula, N, n, "the nth term", check["nth_term"])
     if "first" not in check or "next" not in check:
         raise ValueError("a recurrence needs both first and next")
     first, step = _real(check["first"], "first"), read(check["next"])
-    if not step.free_symbols <= {X}:
+    if not _letters(check["next"]) <= {X}:
         raise ValueError("next must be written in x only, for the term before")
 
     reached = [first]           # each term is worked out once, however often it is asked for
@@ -453,7 +453,7 @@ def series_sum_value(check: dict) -> Expr:
         raise ValueError("index must be one letter, not e")
     index = letter(name)
     term = read(check["term"])
-    if not term.free_symbols <= {index}:
+    if not _letters(check["term"]) <= {index}:
         raise ValueError(f"term must be written in {name} only")
     lower = _whole(check.get("lower"), "lower", -MAX_SUM, MAX_SUM)
     if check.get("upper") == "infinity":
