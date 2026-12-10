@@ -22,6 +22,7 @@ jobs:
     if: vars.MATHS_DEPLOY_ENABLED == 'true'
     name: Deploy maths engine to ${{ inputs.environment }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # smoke test plus a Cloud Run build
     environment: ${{ inputs.environment }}
     env:
       SERVICE: ${{ inputs.environment == 'production' && 'revisionden-maths' || format('revisionden-maths-{0}', inputs.environment) }}
