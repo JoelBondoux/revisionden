@@ -44,6 +44,7 @@ jobs:
             --project "${{ vars.GCP_PROJECT_ID }}" \
             --min-instances 0 --max-instances 2 \
             --memory 512Mi --cpu 1 \
+            --timeout 30s \
             --allow-unauthenticated \
             --quiet
       - name: Show the service URL (set it as MATHS_ENGINE_URL on the API Worker)
