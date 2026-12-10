@@ -67,6 +67,12 @@ pnpm content:templates   # writes content/items/gcse-maths-higher/templated/*.js
 content:quote-check --only <id> --write`, `pnpm content:model-check --blind gemini --review
 gemini --only <id> --write`, `pnpm content:validate`, then the owner's review queue
   (`docs/REVIEW_GUIDE.md`).
+- A clean rebuild leaves no diff (S4, lead 2026-12-10). The build writes compact JSON and the
+  prettier step lays it out exactly as the content tools write JSON when they record a check
+  (`scripts/verify/content-files.mjs`, prettier over `JSON.stringify`), so neither side rewrites
+  the other's layout. `pnpm test:scripts` fails, naming the file, if a template file drifts from
+  that layout; pytest fails if any course's preview (`docs/TEMPLATE_PREVIEW*.md`) is out of date
+  with its items.
 - A rebuild keeps the review record (`verification`, `checked_by`) of every item whose content
   is unchanged, so pipeline results survive. A changed item gets a new draft version and must go
   through the pipeline again.
@@ -312,6 +318,30 @@ many rows a DELETE leaves).
   the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
 - Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
   `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
+
+## A-Level Computer Science, strand 6a: compression (S5, 2026-12-10)
+
+`app/templates/alevel_cs_compression.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.3.1 (b): `rle-encode` and `rle-decode` (run length encoding of a text in the letters A
+to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict-decode`
+(dictionary coding of a six-word text with a five-word dictionary).
+
+- Every question states its convention: a run is written as its length followed by its character,
+  so XXX becomes 3X (runs of 1 to 6, so a count is one digit); for sizes, one byte for each
+  character of the text and for each count and character of the encoded form; dictionary numbers
+  count from 1. Parameters are drawn so that neighbouring runs use different letters, encoding
+  saves at least one byte, and a text uses at least four of the dictionary's words.
+- The CS engine (`app/cs/compression.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the text, code or dictionary back from the question and works
+  the answer out by a second method (regular expressions for runs and pairs, a lookup built from
+  the dictionary sentence), then checks the answer, the working the explanation gives and its
+  final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong run, pair, size or dictionary number in the working,
+  a changed question) and expect the recheck to fail.
+- Every item declares how its coding method works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
+  content line or annex topic covers compression. No model checks yet (no live model calls).
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 

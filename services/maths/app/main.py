@@ -1,15 +1,67 @@
 """HTTP API for the maths engine (runs on Google Cloud Run)."""
 
+import threading
+from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, model_validator
 
-from app.equivalence import are_equivalent, solutions_match
-from app.working import MAX_LINES, UnreadableLine, check_working
+from app.budget import Budget, OverBudget, budget_from_environment
+from app.working import MAX_LINES
 
-app = FastAPI(title="RevisionDen maths engine")
+@asynccontextmanager
+async def _worker_for_the_life_of_the_service(_app: FastAPI):
+    budget().warm()
+    yield
+    budget().close()
+
+
+app = FastAPI(title="RevisionDen maths engine", lifespan=_worker_for_the_life_of_the_service)
+
+# The budget for one request (app/budget.py): the work runs in a worker process that is killed
+# when it goes over. 5 s is over five times the slowest honest request measured (a 50-line piece
+# of working, 0.86 s) and inside the 8 s after which the API stops waiting. 256 MB, with the
+# 50 MB each of this process, the worker and the process that makes workers, fits the 512 MB the
+# service is deployed with. One worker: the service has one CPU, and two could not both use
+# their allowance in that memory.
+REQUEST_SECONDS = 5
+REQUEST_MEGABYTES = 256
+_budget: Budget | None = None
+_making_the_budget = threading.Lock()
+
+
+def budget() -> Budget:
+    """The service's one budget, and so its one worker and one memory allowance. Requests that
+    arrive together at a service that has just started must not each make their own."""
+    global _budget
+    with _making_the_budget:
+        if _budget is None:
+            _budget = budget_from_environment(REQUEST_SECONDS, REQUEST_MEGABYTES,
+                                              start="forkserver")
+        return _budget
+
+
+def _within_budget(task: str, *arguments):
+    """The task's reply, as an HTTP reply. Stopped for going over its budget: 413 with
+    ``too_large``. Never started because the worker was busy for the whole of its time: 503 with
+    ``busy``. Both are neither right nor wrong (the API treats any reply that is not 200 or an
+    unreadable line as "not marked"). Refused by the engine: 400, as before."""
+    try:
+        reply = budget().run(task, *arguments)
+    except OverBudget as err:
+        if err.what == "busy":
+            # Its time ran out while it waited for the worker: nothing is known about the answer.
+            return JSONResponse(status_code=503, content={"detail": str(err), "busy": True})
+        return JSONResponse(status_code=413, content={"detail": str(err), "too_large": True})
+    if "refused" in reply:
+        content = {"detail": reply["refused"]}
+        if "unreadable_line" in reply:
+            # F27: which line to fix, so the student is asked to retype it (never marked wrong).
+            content["unreadable_line"] = reply["unreadable_line"]
+        return JSONResponse(status_code=400, content=content)
+    return reply
 
 
 class EquivalenceRequest(BaseModel):
@@ -34,7 +86,9 @@ class ExpectedAnswer(BaseModel):
     subject: str | None = Field(default=None, min_length=1, max_length=20)
     # Opt in to a mode of the engine (S7). complex: i is the imaginary unit and the three complex
     # forms apply. matrix: square brackets are matrices written by rows; the answer is an expression.
-    mode: Literal["complex", "matrix"] | None = None
+    # roots: roots(p, x, expression) and transformed(p, x, m x + c, w); the answer is an expression
+    # or an equation, with no form.
+    mode: Literal["complex", "matrix", "roots"] | None = None
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
@@ -64,6 +118,8 @@ class ExpectedAnswer(BaseModel):
             raise ValueError("A complex form needs mode: complex")
         if self.mode == "matrix" and (self.form is not None or self.expression is None):
             raise ValueError("A matrix answer is an expression, with no form")
+        if self.mode == "roots" and (self.form is not None or self.expression is None):
+            raise ValueError("A roots answer is an expression or an equation, with no form")
         return self
 
 
@@ -79,40 +135,22 @@ def health():
 
 @app.post("/equivalent")
 def equivalent(req: EquivalenceRequest):
-    try:
-        return {"equivalent": are_equivalent(req.a, req.b)}
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
+    return _within_budget("equivalent", req.a, req.b)
 
 
 @app.post("/solutions")
 def solutions(req: SolutionsRequest):
-    try:
-        return {"correct": solutions_match(req.expression, req.answers, req.variable)}
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
+    return _within_budget("solutions", req.expression, req.answers, req.variable)
 
 
 @app.post("/check-working")
 def working(req: WorkingRequest):
     """Index (0-based) of the first line not equivalent to the one before, and final answer."""
     expected = req.expected.model_dump(exclude_none=True) if req.expected else None
-    try:
-        result = check_working(req.lines, expected)
-    except UnreadableLine as err:
-        # F27: which line to fix, so the student is asked to retype it (never marked wrong).
-        return JSONResponse(
-            status_code=400, content={"detail": str(err), "unreadable_line": err.line}
-        )
-    except ValueError as err:
-        raise HTTPException(status_code=400, detail=str(err)) from err
-    reply = {
-        "first_wrong_line": result.first_wrong_line,
-        "final_answer_correct": result.final_answer_correct,
-    }
+    reply = _within_budget("working", req.lines, expected)
     # Complex mode with a form asked: False means "right value, wrong form" (the answer is still
     # marked not correct); True means value and form are both right. Left out otherwise, so
     # replies for real working are exactly as before.
-    if result.final_answer_form_ok is not None:
-        reply["final_answer_form_ok"] = result.final_answer_form_ok
+    if isinstance(reply, dict) and reply.get("final_answer_form_ok") is None:
+        reply.pop("final_answer_form_ok", None)
     return reply

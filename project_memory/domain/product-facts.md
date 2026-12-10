@@ -944,6 +944,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   people; list answers are in the order the rows are listed. They cite OCR by location and quote
   the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
   query captioned "SQL query" (F41, W37).
+- A-Level Computer Science items, strand 6a (S5, 2026-12-10): 35 draft template items on
+  compression (1.3.1 (b)), from `app/templates/alevel_cs_compression.py` with the CS engine's
+  `app/cs/compression.py`: run length encoding (encode, decode, bytes saved) and dictionary coding
+  (encode, decode). Every question states its convention (a run is its length then its character,
+  so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
+  location only: no DfE subject content line or annex topic covers compression. All 35 list
+  `facts` and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -1020,7 +1027,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   same seed always remakes the same item; every instance is cross-checked (content checks plus
   an independent recheck of the question text) and the build fails on any disagreement. Built
   with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
-  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  hand; pytest checks they match a fresh generation; a clean `pnpm content:templates` leaves no diff, because the build writes compact JSON that prettier lays out as the content tools do, and test:scripts checks every template file is in that layout and pytest that the GCSE maths preview is current, from 2026-12-10). A rebuild keeps unchanged items' review
   records. They are ordinary `draft` items in the same pipeline and review queue. Template
   citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
   A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.
@@ -1032,9 +1039,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
 - Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
   30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
-  HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
-  deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
+  worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
+  Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
+  the API treats as not marked (never right, never wrong). Content checks
+  (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
+  `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  override the numbers. One worker per service instance (one CPU, 512 MB).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
@@ -1058,6 +1075,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
+  `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
+  of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
+  changes when the roots are renamed is refused. `transformed(p, x, m x + c, w)` gives the
+  polynomial whose roots are a linear change of the roots. When the item asks for an equation
+  (`transformed(...) = 0`) the answer is accepted as any non-zero multiple, arranged any way; an
+  expression is never accepted for an equation or the other way round. Lines of working go through
+  `/check-working` with `mode: "roots"`. `services/maths/README.md`.
 - Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
   item counts as engine-checked only when the engine derives its answer. It carries claims for
   each option (`verify.mode: "matrix"`, `verify.options`); the `matrix_choice` check passes only

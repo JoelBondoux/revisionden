@@ -1,0 +1,394 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-01",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCCBCAAAADD using run length encoding?",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 14 bytes. It has 5 runs (CCCCCC, B, C, AAAA and DD), each 2 bytes when encoded, which is 10 bytes, so 4 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-02",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding AAAAADDDC using run length encoding?",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 9 bytes. It has 3 runs (AAAAA, DDD and C), each 2 bytes when encoded, which is 6 bytes, so 3 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-03",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCBBBBBBEEEE using run length encoding?",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 12 bytes. It has 3 runs (CC, BBBBBB and EEEE), each 2 bytes when encoded, which is 6 bytes, so 6 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-04",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding BBBBCCCBBBB using run length encoding?",
+    "answer": { "accepted": ["5"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 11 bytes. It has 3 runs (BBBB, CCC and BBBB), each 2 bytes when encoded, which is 6 bytes, so 5 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-05",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCAAAACCCCCC using run length encoding?",
+    "answer": { "accepted": ["7"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 13 bytes. It has 3 runs (CCC, AAAA and CCCCCC), each 2 bytes when encoded, which is 6 bytes, so 7 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-06",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCDDDDEEEBBE using run length encoding?",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 12 bytes. It has 5 runs (CC, DDDD, EEE, BB and E), each 2 bytes when encoded, which is 10 bytes, so 2 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-saving-07",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-saving",
+    "expected_seconds": 120,
+    "prompt": "Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. How many bytes are saved by encoding CCCCCEEEEAAEEEEE using run length encoding?",
+    "answer": { "accepted": ["8"] },
+    "marks": 1,
+    "hint": "Work out the size before and after: one byte a character before, two bytes a run after.",
+    "explanation": "Stored as it is, the text takes 16 bytes. It has 4 runs (CCCCC, EEEE, AA and EEEEE), each 2 bytes when encoded, which is 8 bytes, so 8 bytes are saved.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-saving", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-saving v1",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-saving (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T11:54:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that that many bytes are saved, and the run count and both sizes the explanation gives are right."
+        }
+      ]
+    }
+  }
+]
