@@ -4,4 +4,5 @@
 
 ### Fixed
 
+- S6 (maths engine, trigonometry): an answer must be real in every part as written, as the givens already were. `6 + sqrt(-1) - sqrt(-1)` reads as 6 and was accepted as the area of a 3-4-5 triangle; it is now an error for `triangle`, `sector` and `trig_graph`.
 - S6 (maths engine, trigonometry): a graph function must be one plain wave as written. 3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) read as 3 + 2sin(x) but are not defined everywhere, and are now refused instead of being answered as if they were.

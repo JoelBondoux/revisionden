@@ -287,6 +287,26 @@ def test_an_oversized_input_to_any_trigonometry_check_is_refused_by_the_reader(k
     assert "Exponents larger than 50" in message or "nested more than 2 deep" in message, message
 
 
+@pytest.mark.parametrize("kind, check", [
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "area", "answer": "6"}),
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "C", "unit": "degrees", "answer": "90"}),
+    ("sector", {"radius": "6", "angle": "pi/3", "unit": "radians", "find": "area",
+                "answer": "6pi"}),
+    ("trig_graph", {"function": "3sin(2x)", "unit": "degrees", "find": "period",
+                    "answer": "180"}),
+    ("trig_graph", {"function": "3sin(2x)", "unit": "degrees", "find": "amplitude",
+                    "answer": "3"}),
+])
+def test_an_answer_is_real_in_every_part_as_written(kind, check):
+    """Found on #529 by Codex and the same here: 6 + sqrt(-1) - sqrt(-1) reads as 6 and was
+    accepted. The givens were already held to "real in every part as written"."""
+    from app.content_check import run_check
+    assert run_check({"id": "t", "kind": kind, **check})["ok"]
+    for extra in (" + sqrt(-1) - sqrt(-1)", " + 0*ln(-1)", " + sqrt(-2)^2 + 2"):
+        holed = {**check, "answer": check["answer"] + extra}
+        assert "not defined in the real numbers" in _refused(kind, **holed), holed
+
+
 def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
     """Nothing here is solved, searched or expanded: each answer is one formula from the sine or
     cosine rule or the sector formulas, on input the reader has already bounded."""
