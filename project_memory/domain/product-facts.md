@@ -1034,6 +1034,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
   deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- Not a number anywhere (S6, 2026-12-09): the engine's one reader looks at every written part
+  of an expression, so one that divides by zero inside ((1/0)^-1, x/(1/0), 1/log(0), which
+  SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
+  not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
+- Powers of powers (S6, 2026-12-10): the reader's limit of 50 on an exponent applies to the
+  product of the exponents of a power of a power: (x^10)^10 is refused as x^100 is, and
+  ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish being read). An exponent
+  counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
+  worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
+  One pass over the written tree, in `services/maths/app/equivalence.py`
+  (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
+  is built while reading, as a whole number or as the top or bottom of a fraction (a power, product, sum and e^(...) are sized from their parts before
+  they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
+  and exp(10^9) are refused as "too large to read".
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a

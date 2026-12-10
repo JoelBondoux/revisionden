@@ -715,13 +715,22 @@ def test_a_cartesian_answer_must_be_defined_where_the_curve_is():
     ("intersection", {"equations": ["y = x", "y = 0"], "find": "x",
                       "solutions": ["((((x+1)^50)^50)^50)^50"]}),
     ("line", {"through": [1, 3], "gradient": 2, "answer": "y = ((((x+1)^50)^50)^50)^50"}),
+    # Not a power of a power, so the reader takes it; too large all the same, by this module's
+    # own count of what is written.
+    ("line", {"equation": "(x + y + 1)^50*(x - y + 2)^50 = 0", "find": "gradient", "answer": "1"}),
+    ("circle", {"equation": "(x + y + 1)^50*(x - y + 2)^50 = 0", "find": "radius", "answer": "1"}),
+    ("cartesian", {"x": "(t + 1)^50*(t + 2)^50", "y": "t", "answer": "y = x"}),
+    ("cartesian", {"x": "t", "y": "t^2", "answer": "y = (x + 1)^50*(x + 2)^50"}),
+    ("line", {"through": [1, 3], "gradient": 2, "answer": "y = (x + 1)^50*(x + 2)^50"}),
 ])
 def test_an_equation_too_large_to_multiply_out_is_refused_before_it_is_expanded(kind, check):
     """Each written exponent is within the reader's limit, but a power of a power is one term of
     degree 6,250,000: multiplying it out never finished. The size is read from what is written
-    and refused first."""
+    and refused first: a power of a power by the reader itself (its exponents multiply past its
+    limit), anything else too large by this module's count of terms and degree."""
     message = error(kind, **check)
-    assert message.startswith("could not check") and "too large" in message, message
+    assert message.startswith("could not check"), message
+    assert "too large" in message or "Exponents larger than 50" in message, message
 
 
 # --- a part that is not real, wherever it is written (Codex on #518, 2026-12-10) --------------
