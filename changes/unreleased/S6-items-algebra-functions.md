@@ -1,0 +1,3 @@
+### Added
+
+- S6: first A-Level Maths items (draft): 120 for Pure, algebra and functions (DfE content references B1 to B11) in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 120 of 120 exact; the maths engine confirms all 87 numeric and worked answers, working composite functions, inverses and partial fractions out from the question itself. Blind answer and adversarial review were run with OpenAI and their failures are listed in `docs/sourcing/alevel-maths-edexcel-9ma0.md`; the fact-check stage was not run (capped). No Pearson document was read or quoted. Tests: `scripts/content/alevel-maths-9ma0.test.mjs`.

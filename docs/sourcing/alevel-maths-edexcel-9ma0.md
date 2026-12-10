@@ -92,6 +92,189 @@ image of the page.
 0 near matches. (First run: 83 exact, 4 near matches from italic letters, 1 not found; those five
 quotes were then shortened as listed above.)
 
+## Items, Pure: algebra and functions (B1 to B11)
+
+120 draft items in `content/items/alevel-maths/pure/algebra-functions/` (`b1.json` to `b11.json`):
+39 numeric, 48 worked maths and 33 multiple choice. 40 learning points, 3 items each. Every item
+has a hint and an explanation.
+
+| Reference | Items | Learning points                                                                                                                       |
+| --------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| B1        | 9     | fractional indices; negative fractional indices; combining indices                                                                    |
+| B2        | 9     | simplifying surds; rationalising denominators; expanding surd brackets                                                                |
+| B3        | 15    | discriminant; equal roots; completing the square; turning point; hidden quadratics                                                    |
+| B4        | 6     | two linear equations; one linear and one quadratic                                                                                    |
+| B5        | 12    | linear inequalities; quadratic inequalities; set notation; regions                                                                    |
+| B6        | 15    | expanding three brackets; factor theorem; factorising cubics; algebraic division; simplifying rational expressions                    |
+| B7        | 15    | y-intercept of a factorised curve; asymptotes of reciprocal graphs; intersections; modulus equations; proportion                      |
+| B8        | 15    | composite function values; composite function expressions; inverse function values; inverse function expressions; range of a function |
+| B9        | 9     | translations; stretches; combined transformations                                                                                     |
+| B10       | 9     | two linear factors; three linear factors; repeated linear factor                                                                      |
+| B11       | 6     | using a quadratic model; limitations of a model                                                                                       |
+
+- **Citations.** One DfE citation per item, `supports: ["question"]`: it shows the question is
+  required content, never that an answer is right. Most items reuse their leaf's quote. Nine
+  learning points use a closer run of words from the same reference (B5 set notation and regions,
+  B6 rational expressions, B7 asymptotes, intersections, modulus and proportion, B9 combinations).
+  The three range items quote overarching theme OT1.4 on page 4 ("domain and range of
+  functions"), because B8 itself does not name range.
+- **Answers.** All 87 numeric and worked items are checked by the maths engine. 66 are checked
+  from the numbers or the equation in the question (`verify.expression`, `solve`). 21 use the
+  A-Level methods, where the engine works the answer out from the functions in the question:
+  `compose` (6, B8), `inverse` (6, B8) and `partial_fractions` (9, B10, which also checks the
+  answer is written as partial fractions). The 33 multiple choice items have no engine check; S6
+  checked the right option and every wrong option with SymPy. S6 also checked every item's answer
+  a second way with SymPy.
+- **Rewritten on 2026-12-01 for the A-Level engine methods (lead ruling):** B8 0101 to 0109 and
+  all of B10. The B10 items used to ask for one constant and now ask for the whole decomposition.
+  The inverse value items became numeric. Three inverse expression items were added (B8 0113 to
+  0115). These 21 items had all their checks run fresh.
+- **Conventions stated in the question**, so no item rests on an unstated one: "fg(x) means
+  f(g(x))" and "f^-1 is the inverse function of f".
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 24 items: the
+  discriminant and the equal-roots condition (6), set notation (3), the factor theorem (3), the
+  asymptotes of y = a/x (3) and the graph transformation rules (9, plus 2 of the asymptote items).
+  The 11 transformation facts carry a maths engine proof. The other rules have none (the engine
+  cannot express them).
+- **Not listed in `facts`:** standard rules that hints and explanations use while working (index
+  laws, "multiply by the conjugate", "the squared bracket is never negative"), following the pilot's
+  practice for items whose answer the engine checks. The adversarial review flags many of these;
+  see below.
+- **Marking note.** The app checks each line of typed working against the line before. For the
+  compose, inverse and partial fractions items, honest working lines are not equal to one another,
+  so these items stay draft until the app marks the final line only (routed by the lead).
+
+### Checks run (2026-12-01)
+
+| Step                 | Result                                                                                                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 120 pass, all exact                                                                                                                                                     |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 95 pass, 25 fail at first (18 model slips, 7 format mismatches; none is an error in the item); after the re-run 101 pass, 19 fail          |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 91 pass, 29 fail at first (27 "unsupported claim" only; 2 where the reviewer's own reasoning is wrong); after the re-run 110 pass, 10 fail |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`                                                                                                                             |
+| 5 Maths engine       | 87 of 87 numeric and worked items pass                                                                                                                                  |
+| 6 Schema and links   | Pass                                                                                                                                                                    |
+
+- **Blind answer failures.** Not re-run to get a pass (lead ruling for S5, 2026-11-27); they go to
+  individual review. In each case the engine and S6's SymPy check agree with the item:
+  - Model gave a wrong value: B2 0102, 0103, 0106; B3 0114; B4 0105; B5 0102; B6 0104, 0105, 0106;
+    B7 0108; B8 0103; B9 0109; B10 0102, 0104, 0105, 0106, 0107, 0108. Examples: for
+    √98 + √50 - √8 = k√2 it answered 12 (7 + 5 - 2 = 10); for fg(-3) with f(x) = 12/x and
+    g(x) = x + 7 it answered -3 (12/4 = 3); for (7x - 1)/((x + 1)(x - 3)) it gave constants 5/2
+    and 9/2 (they are 2 and 5).
+  - Format only, the same answer written another way: B6 0109 (factors in another order), B6 0114,
+    B8 0108 and B10 0101, 0103, 0109 (LaTeX), and B8 0115 (a √ sign). The blind comparison does
+    not read these forms (reported to the lead for S4).
+- **Adversarial review failures.**
+  - 27 are "unsupported claim": the reviewer wants a quoted source for a standard rule in a hint
+    or explanation, or says the DfE line is too general for the exact question (B9, B5 and B7
+    mostly). The DfE quote can only show scope, so these cannot pass by quoting more. Not re-run
+    until the reviewer change (S5) lands.
+  - B6 0101: the reviewer says (x + 2)(x - 3)(x + 1) is x^3 - 5x - 6. It is x^3 - 7x - 6 (engine,
+    SymPy, and its own first expansion).
+  - B5 0111: filed as "wrong answer", but its text ends "option 3 is correct; no issue here".
+  - The 27 items given a closer quote were reviewed again after the change, since the citation
+    the reviewer sees had changed.
+  - All 21 rewritten B8 and B10 items pass the review.
+- **Modulus.** The three modulus items first checked the squared equation, because the engine
+  could not read modulus signs. They now give the engine the equation as the question writes it
+  (`|2x - 1| = 5`), using the modulus support added to the engine by workstream S7. The questions
+  and answers did not change, so their blind answer and review records stand.
+- **Engine limit still met:** products of two letters ("xh") are not read.
+- **Re-run on 2026-12-01** (once, after the reviewer change #507 and the blind LaTeX fix #510
+  reached dev).
+  - Adversarial review, the 29 failures run again: 19 now pass, 10 still fail. Now 110 pass, 10
+    fail. Still failing: B1 0101; B5 0112; B6 0101, 0114; B7 0102, 0103; B8 0111; B11 0102, 0103, 0104. Nine are "unsupported claim" (a method step, or the DfE line being too general for the
+    exact question). B11 0102 is a fair wording point (P is in thousands of pounds, so "18" could
+    be read as £18 or £18 000). It has been reworded (the prompt now asks for the value of P itself,
+    in thousands of pounds) and its blind answer run again; its review waits for the next
+    reviewer change, so the count is 110 pass, 9 fail, 1 not yet reviewed.
+  - Blind answer, the 7 format-only failures run again as an accuracy fix: 6 now pass. Now 101
+    pass, 19 fail: the 18 model slips (not re-run) and B10 0109, where the model wrote the whole
+    identity "fraction = partial fractions" rather than the partial fractions alone.
+
+## Items, Pure: differentiation (G1 to G6)
+
+69 draft items in `content/items/alevel-maths/pure/differentiation/` (`g1.json` to `g6.json`): 27
+numeric, 27 worked maths and 15 multiple choice. 23 learning points, 3 items each. Every item has a
+hint and an explanation.
+
+| Reference | Items | Learning points                                                                                                                                                                     |
+| --------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1        | 15    | gradient of a chord; first principles; second derivative; rate of change; convex and concave                                                                                        |
+| G2        | 9     | differentiating powers; exponentials and logarithms; trigonometric functions                                                                                                        |
+| G3        | 21    | gradient at a point; equation of a tangent; equation of a normal; finding stationary points; nature of stationary points; increasing and decreasing functions; points of inflection |
+| G4        | 12    | chain rule; product rule; quotient rule; connected rates of change                                                                                                                  |
+| G5        | 6     | implicit differentiation; parametric differentiation                                                                                                                                |
+| G6        | 6     | writing a differential equation; finding the constant in a differential equation                                                                                                    |
+
+- **Answers: the engine does the calculus.** All 54 numeric and worked items pass the maths
+  engine, and none is author-checked. For 48 of them the engine works the answer out from the
+  function in the question (`docs/VERIFICATION.md`, "A-Level verify methods"): `derivative` (30:
+  expressions, values at a point, second derivatives, rates of change and connected rates),
+  `tangent` (6: tangent and normal lines), `derivative_roots` (6: stationary points and points of
+  inflection, with their solving steps checked), `implicit_derivative` (3) and
+  `parametric_derivative` (3). The other 6 (chord gradients, constants in differential equations)
+  are checked from the question's own numbers. The 15 multiple choice items have no engine check;
+  S6 checked the right option and every wrong option with SymPy.
+- **History (lead ruling, 2026-12-01).** These 48 items were first written with the derivative
+  typed in by S6 and only its arithmetic engine-checked. That is not allowed. The engine methods
+  were built first (#493), the items were moved onto them, and all their checks were run fresh.
+  The engine agreed with every answer. Six "find c" and "gradient of the normal" items became
+  "find the equation of the tangent" and "find the equation of the normal".
+- **Connected rates.** The engine differentiates with respect to time: a radius of 5 cm growing at
+  2 cm per second is written 5 + 2t and differentiated at t = 0.
+- **Answers typed as "dy/dx = …" or "y = …"** are accepted (`answer.subject`).
+- **Citations.** One DfE citation per item, `supports: ["question"]`. Five learning points use a
+  closer run of words from the same reference (G1 convex and concave; G2 exponentials and
+  logarithms, and trigonometric functions; G3 increasing and decreasing, and points of inflection).
+  The sentence in G2 that names e^(kx), sin kx and cos kx is typeset and cannot be quoted, so those
+  items quote the plain words next to it; the reviewer notices this.
+- **Conventions stated in the question:** "a stationary point is a point where dy/dx = 0", "x is in
+  radians", and the formulae for the area of a circle and the volume of a sphere and a cube.
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 24 items. With a maths
+  engine proof, 9 items (all of G2): the rules for differentiating x^n, e^(kx), ln x, sin kx and
+  cos kx. Without one, 15 items (the engine cannot express them): convex and concave by the sign
+  of the second derivative (3), perpendicular gradients for a normal (3), the second derivative
+  test (3), increasing and decreasing by the sign of the derivative (3), points of inflection (3).
+- **Marking note.** The app checks each line of typed working against the line before, and the
+  lines of a differentiation are not equal to one another. The worked items here stay draft until
+  the app marks the final line only for these methods (routed by the lead).
+
+### Checks run (2026-12-01)
+
+| Step                 | Result                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2 Quote check        | 69 pass, all exact                                                                                                                                           |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 50 pass, 19 fail at first (7 model slips, 12 format mismatches; none is an error in the item); after the re-run 62 pass, 7 fail |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 43 pass, 26 fail at first (25 "unsupported claim" only; 1 reviewer confusion); after the re-run 54 pass, 15 fail                |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`, 9 of them with an engine proof                                                                                  |
+| 5 Maths engine       | 54 of 54 numeric and worked items pass; 48 worked out by the engine from the function                                                                        |
+| 6 Schema and links   | Pass                                                                                                                                                         |
+
+- **Blind answer failures** (not re-run to get a pass; the engine's own calculus agrees with every
+  item):
+  - Model gave a wrong value: G1 0109, 0111, 0112, 0114; G3 0109, 0113; G5 0103. Examples: for the
+    rate of change of A = 5t^2 - t^3/3 at t = 3 it answered 36 (10 × 3 - 3^2 = 21); for the normal
+    to y = x^2 - 5x at x = 4 it gave the intercept 28/3 (it is -8/3).
+  - Format only, the same answer written another way: G2 0102, 0106, 0107, 0108, 0109; G3 0105,
+    0107, 0108; G4 0103, 0104, 0105, 0106 (LaTeX such as `\cos` and `\frac`, a `√` sign, or
+    factors in another order). The blind comparison does not read these forms (reported to the
+    lead for S4).
+- **Adversarial review failures.** 25 are "unsupported claim" (differentiation rules stated in
+  hints and explanations, G1 to G3 mostly). G3 0115 is filed as "wrong answer" but its text agrees
+  the marked option is right; it is confused by option numbering. Not re-run until the reviewer
+  change (S5) lands.
+- **Re-run on 2026-12-01** (once, after the reviewer change #507 and the blind LaTeX fix #510
+  reached dev).
+  - Adversarial review, the 26 failures run again: 11 now pass, 15 still fail. Now 54 pass, 15
+    fail. Still failing: G1 0101, 0102, 0103, 0105, 0106; G2 0105, 0106, 0109; G3 0113, 0114,
+    0115; G4 0105, 0106; G6 0101, 0102. Thirteen are "unsupported claim" (for example the
+    constant-multiple step, or that a chord gradient is close to the tangent's). G1 0102 and
+    G3 0115 are filed as errors but their own text agrees the marked answer is right.
+  - Blind answer, the 12 format-only failures run again as an accuracy fix: all 12 now pass. Now
+    62 pass, 7 fail: the 7 model slips (not re-run).
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation
@@ -101,5 +284,5 @@ quotes were then shortened as listed above.)
 - Not recorded, because they are Pearson facts S6 cannot cite: the paper structure, calculator
   rules, the formulae booklet and the large data set. Statistics items will use made-up data
   and say so.
-- The tree is `draft`. No items yet; the fact-check stage is capped, so item PRs will list what
-  could not be checked.
+- Everything is `draft`. The fact-check stage (step 4b) is capped and has not been run for any
+  item.
