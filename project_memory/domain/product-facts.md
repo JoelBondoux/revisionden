@@ -1031,9 +1031,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
 - Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
   30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
-  HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
-  deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
+  worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
+  Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
+  the API treats as not marked (never right, never wrong). Content checks
+  (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
+  `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  override the numbers. One worker per service instance (one CPU, 512 MB).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a

@@ -52,6 +52,7 @@ from app import (
     calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
     partial_fractions, polynomial_roots,
 )
+from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
 from app.equivalence import (
     are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
@@ -303,13 +304,38 @@ def run_checks(checks: list[dict]) -> list[dict]:
     return [run_check(check) for check in checks]
 
 
-def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
+# The budget for one content check (app/budget.py). The slowest check in the content today takes
+# 0.09 s and the slowest A-Level check in the engine's own tests about 2 s, so 20 s is ten times
+# the slowest honest check; 256 MB is five times what the engine holds once loaded.
+CHECK_SECONDS = 20
+CHECK_MEGABYTES = 256
+
+
+def run_checks_within(budget: Budget, checks: list[dict]) -> list[dict]:
+    """Every check, each in the budget's worker. A check stopped for going over is a distinct
+    outcome and never a pass: the item fails loudly and the checks after it still run."""
+    results = []
+    for check in checks:
+        try:
+            results.append(budget.run("check", check))
+        except OverBudget as err:
+            results.append({"id": check.get("id") if isinstance(check, dict) else None,
+                            "ok": False, "error": str(err), "outcome": "over_budget"})
+    return results
+
+
+def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout,
+         budget: Budget | None = None) -> int:
     try:
         checks = json.load(stdin)["checks"]
     except (json.JSONDecodeError, KeyError, TypeError) as err:
         json.dump({"error": f"expected {{\"checks\": [...]}} on stdin: {err}"}, stdout)
         return 2
-    json.dump({"results": run_checks(checks)}, stdout)
+    budget = budget or budget_from_environment(CHECK_SECONDS, CHECK_MEGABYTES, start="fork")
+    try:
+        json.dump({"results": run_checks_within(budget, checks)}, stdout)
+    finally:
+        budget.close()
     return 0
 
 
