@@ -119,7 +119,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
   the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
-  given in the question, never its equation. `solve` takes `real: true` (real roots only),
+  given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
+  `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
+  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -303,6 +305,11 @@ Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all 
 encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
+
+Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
+draft: linked-list traversal, insertion and deletion, and hash table placement and search with
+linear probing, each question stating its conventions. They cite OCR by location and quote the
+DfE line on complex data structures. All 35 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

@@ -274,6 +274,11 @@ from how the question gives it, and an answer passes only when it is that same c
 parametrisation that traces only part of its curve must state the part (`x_range` or `y_range`),
 which the engine checks; what it cannot decide is an error.
 
+Sequences and series kinds (`app/sequences.py`): `binomial`, `choose`, `sequence`, `series_sum`,
+`arithmetic` and `geometric`. The engine expands (a + bx)^n, follows a recurrence in exact
+fractions, adds a sum term by term and finds the terms of an arithmetic or geometric sequence. A
+sum to infinity or a binomial approximation outside its condition is an error.
+
 `equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
 multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
 is the same decision in Python.
