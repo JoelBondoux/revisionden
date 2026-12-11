@@ -382,3 +382,22 @@ def test_plain_waves_written_in_ordinary_ways_still_pass():
     assert ok("trig_graph", function="5cos((x + 30)/2)", unit="degrees", find="period",
               answer="720")
     assert ok("trig_graph", function="tan(2x)", unit="degrees", find="period", answer="90")
+
+
+@pytest.mark.parametrize("function, find, answer", [
+    ("tan(x + pi/2)", "period", "pi"),                 # SymPy rewrites this one as -cot(x)
+    ("3 + 2tan(4x - pi/2)", "period", "pi/4"),
+    ("2sin(x + pi)", "amplitude", "2"),                # and this one as -2sin(x)
+    ("2sin(x + pi)", "maximum", "2"),
+    ("1 - 3cos(2x + pi)", "minimum", "-2"),
+    ("1 - 3cos(2x + pi)", "period", "pi"),
+    ("5 + 2sin(pi/2 - x)", "maximum", "7"),            # rewritten as 5 + 2cos(x)
+])
+def test_a_shifted_wave_is_read_as_written_not_as_rewritten(function, find, answer):
+    """Found in review: a shift of a quarter or half turn made SymPy rewrite the wave, and the
+    graph was refused although it has exactly the documented form."""
+    from app.content_check import run_check
+    check = {"id": "t", "kind": "trig_graph", "function": function, "unit": "radians",
+             "find": find}
+    assert run_check({**check, "answer": answer})["ok"]
+    assert not run_check({**check, "answer": f"{answer} + 1"})["ok"]

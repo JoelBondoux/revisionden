@@ -20,10 +20,13 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   must be more than zero and at most a full turn.
 """
 
-from sympy import Abs, Expr, Poly, S, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
+from sympy import (
+    Abs, Expr, Function, Poly, S, Symbol, acos, asin, cos, pi, preorder_traversal, simplify, sin,
+    sqrt, tan,
+)
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, number_as_written, parts_domain, read
+from app.calculus import letter, number_as_written, parts_domain, read, worked_out
 from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -225,6 +228,15 @@ def sector(check: dict) -> str | None:
 
 # --- graphs of sine, cosine and tangent ---------------------------------------------------------
 
+def _restricted_as_written(tree: Expr):
+    """The parts ``restricted_parts`` lists (denominators, roots, functions), left as written."""
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part
+
+
 def _plain_as_written(text: str, what: str, form: str, waves: int | None = None) -> None:
     """The expression AS WRITTEN is nothing but the plain form: no letter in a denominator, root
     or other function, and (for a graph) one wave written once.
@@ -238,11 +250,14 @@ def _plain_as_written(text: str, what: str, form: str, waves: int | None = None)
                      letter("x"), S.Reals, text)
     except ValueError as err:
         raise ValueError(f"every number in {what} must be real as written") from err
-    hidden = [part for part in restricted_parts(written)
+    # Counted on the tree as written, with nothing worked out: worked out, sin(x + pi) is
+    # -sin(x), a product, and would not be seen as the one wave it is.
+    hidden = [part for part in _restricted_as_written(written)
               if part.free_symbols and not isinstance(part, (sin, cos, tan))]
     inside = [part for wave in written.atoms(sin, cos, tan)
-              for part in restricted_parts(wave.args[0]) if part.free_symbols]
-    count = sum(1 for part in restricted_parts(written) if isinstance(part, (sin, cos, tan)))
+              for part in _restricted_as_written(wave.args[0]) if part.free_symbols]
+    count = sum(1 for part in _restricted_as_written(written)
+                if isinstance(part, (sin, cos, tan)))
     if hidden or inside or (waves is not None and count != waves):
         raise ValueError(f"{what} must have the form {form} as written")
 
@@ -257,15 +272,18 @@ def trig_graph_value(check: dict) -> Expr:
     function = read(check["function"])
     if not function.free_symbols <= {x}:
         raise ValueError("the function must be written in x only")
-    waves = function.atoms(sin, cos, tan)
+    # The wave as written: SymPy rewrites tan(x + pi/2) as -cot(x) and 2sin(x + pi) as -2sin(x),
+    # which are the same graphs but no longer the form the item wrote.
+    written = read(check["function"], evaluate=False)
+    waves = written.atoms(sin, cos, tan)
     if len(waves) != 1:
-        raise ValueError("the function must have exactly one sin, cos or tan in it")
+        raise ValueError("the function must have exactly one sin, cos or tan in it, as written")
     _plain_as_written(check["function"], "the function", "a + b sin(cx + d)", waves=1)
     [wave] = waves
-    stand_in = Symbol("w_")
+    stand_in = Symbol("w_", real=True)
     try:
-        outside = Poly(function.subs(wave, stand_in), stand_in)
-        inside = Poly(wave.args[0], x)
+        outside = Poly(worked_out(written.xreplace({wave: stand_in})), stand_in)
+        inside = Poly(worked_out(wave.args[0]), x)
     except BasePolynomialError as err:
         raise ValueError("the function must have the form a + b sin(cx + d)") from err
     if outside.degree() != 1 or inside.degree() != 1 or outside.free_symbols_in_domain:
