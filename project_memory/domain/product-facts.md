@@ -1050,6 +1050,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
+  with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
+  integrals and numbers; real answers, no mode) and each key was recomputed numerically by a
+  second method; 13 multiple-choice items (domains, ranges, graphs and the logarithmic forms in
+  a letter) are listed for individual review. No blind answer, adversarial review or fact check
+  was run: no model-paid run is made without a recorded owner approval and a ledger (lead,
+  2026-12-11). The engine does not accept the arcosh form of an integral or derivative, so no
+  item asks for one. Detail: `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -1290,6 +1299,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
+- Hyperbolic functions in the calculus checks (S6, 2026-12-11, `services/maths/app/calculus.py`
+  `same_on`, `_exponential_roots`; `equivalence.is_zero`). A derivative or an integral is compared
+  where the function is defined (and inside the item's `domain`), so `1/sqrt(x^2 - 1)` is the
+  derivative of `arcosh(x)` and `arcosh(x/4) + c` integrates `1/sqrt(x^2 - 16)` on `["4", null]`;
+  without a domain that covers only x > 4 the integral is still refused, because arcosh(x/4)
+  does not exist for x < -4. A number with cosh or sinh under a root (`sqrt(cosh(2)^2 - 1)`) is
+  proved equal to its plain form, so a definite integral may have a limit such as `3*cosh(2)`.
+  `derivative_roots` proves the full set of roots of a polynomial in one e^(rx + s) (which covers
+  sinh and cosh of one angle), up to degree 12, with or without an interval.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -1583,6 +1601,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
   `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
   approval.
+
+- A-Level CS floating point forms (S5, 2026-12-11): 1.4.1 (h) has four families, adding
+  `fp-align-shift` (which mantissa moves right before adding, and how far), `fp-precision-loss`
+  (how much is lost when a positive sum is stored with extra mantissa bits cut off: the engine's
+  `floating.encode_truncated`) and `fp-sum-denary` (A + B in denary, the weakest form), each its
+  own family (`cs-fp-align`, `cs-fp-precision`, `cs-fp-denary`); 21 draft items, needing
+  individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

@@ -332,7 +332,10 @@ Two rules hold for every one of these methods:
   a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
   own period lists every root with an exact count and no solver; and what identities reduce to
   those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
-  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  sums, a sin x + b cos x as R sin(x + α)); and a polynomial in one e^u, u = rx + s, which is
+  what sinh and cosh of one angle are (5 sinh x − 3 cosh x is e^x − 4e^−x): e^u takes each
+  positive value once, so the roots are the logarithms of the polynomial's positive roots, on
+  any interval or none (degree at most 12). For anything else (waves that stay mixed; ln or e^x
   with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
   still show the set is wrong, but `derivative_roots` returns the distinct outcome
   `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item

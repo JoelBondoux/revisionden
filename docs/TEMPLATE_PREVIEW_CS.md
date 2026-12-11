@@ -1073,6 +1073,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
 - Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-h-fp-align-shift (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Before adding A and B, where A has mantissa 10100001 and exponent 0010, and B has mantissa 10011001 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 3
+- **Explanation:** A's exponent 0010 is 2 and B's exponent 1111 is -1. B's exponent is smaller by 3, so B's mantissa moves 3 places right: 10011001 becomes 11110011001, while A's mantissa 10100001 stays as it is, and both numbers then have exponent 2.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Before adding A and B, where A has mantissa 01100100 and exponent 0101, and B has mantissa 10110100 and exponent 0001, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0101 is 5 and B's exponent 0001 is 1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10110100 becomes 111110110100, while A's mantissa 01100100 stays as it is, and both numbers then have exponent 5.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Before adding A and B, where A has mantissa 01000110 and exponent 0010, and B has mantissa 10100011 and exponent 0101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** A 3
+- **Explanation:** A's exponent 0010 is 2 and B's exponent 0101 is 5. A's exponent is smaller by 3, so A's mantissa moves 3 places right: 01000110 becomes 00001000110, while B's mantissa 10100011 stays as it is, and both numbers then have exponent 5.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Before adding A and B, where A has mantissa 10010000 and exponent 0001, and B has mantissa 01111010 and exponent 1101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0001 is 1 and B's exponent 1101 is -3. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01111010 becomes 000001111010, while A's mantissa 10010000 stays as it is, and both numbers then have exponent 1.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Before adding A and B, where A has mantissa 10111111 and exponent 0011, and B has mantissa 10100110 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10100110 becomes 111110100110, while A's mantissa 10111111 stays as it is, and both numbers then have exponent 3.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Before adding A and B, where A has mantissa 01011000 and exponent 0011, and B has mantissa 01100011 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01100011 becomes 000001100011, while A's mantissa 01011000 stays as it is, and both numbers then have exponent 3.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Before adding A and B, where A has mantissa 01000101 and exponent 0100, and B has mantissa 01101010 and exponent 0011, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 1
+- **Explanation:** A's exponent 0100 is 4 and B's exponent 0011 is 3. B's exponent is smaller by 1, so B's mantissa moves 1 places right: 01101010 becomes 001101010, while A's mantissa 01000101 stays as it is, and both numbers then have exponent 4.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-h-fp-precision-loss (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Add A and B, where A has mantissa 01000111 and exponent 1111, and B has mantissa 01111111 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.01171875
+- **Explanation:** A is 0.27734375 and B is 1.984375, so the exact sum is 2.26171875. Stored with the extra bits cut off it is mantissa 01001000 and exponent 0010, worth 2.25. 2.26171875 - 2.25 = 0.01171875.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Add A and B, where A has mantissa 01000001 and exponent 0001, and B has mantissa 01001011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.015625
+- **Explanation:** A is 1.015625 and B is 4.6875, so the exact sum is 5.703125. Stored with the extra bits cut off it is mantissa 01011011 and exponent 0011, worth 5.6875. 5.703125 - 5.6875 = 0.015625.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Add A and B, where A has mantissa 01011011 and exponent 0011, and B has mantissa 01000101 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.03125
+- **Explanation:** A is 5.6875 and B is 2.15625, so the exact sum is 7.84375. Stored with the extra bits cut off it is mantissa 01111101 and exponent 0011, worth 7.8125. 7.84375 - 7.8125 = 0.03125.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Add A and B, where A has mantissa 01100110 and exponent 1111, and B has mantissa 01011110 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0234375
+- **Explanation:** A is 0.3984375 and B is 11.75, so the exact sum is 12.1484375. Stored with the extra bits cut off it is mantissa 01100001 and exponent 0100, worth 12.125. 12.1484375 - 12.125 = 0.0234375.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Add A and B, where A has mantissa 01010110 and exponent 0100, and B has mantissa 01101111 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.09375
+- **Explanation:** A is 10.75 and B is 3.46875, so the exact sum is 14.21875. Stored with the extra bits cut off it is mantissa 01110001 and exponent 0100, worth 14.125. 14.21875 - 14.125 = 0.09375.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Add A and B, where A has mantissa 01000001 and exponent 0000, and B has mantissa 01000010 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0078125
+- **Explanation:** A is 0.5078125 and B is 8.25, so the exact sum is 8.7578125. Stored with the extra bits cut off it is mantissa 01000110 and exponent 0100, worth 8.75. 8.7578125 - 8.75 = 0.0078125.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Add A and B, where A has mantissa 01100011 and exponent 0011, and B has mantissa 01110100 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0625
+- **Explanation:** A is 6.1875 and B is 3.625, so the exact sum is 9.8125. Stored with the extra bits cut off it is mantissa 01001110 and exponent 0100, worth 9.75. 9.8125 - 9.75 = 0.0625.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-h-fp-sum-denary (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Give A + B in denary, where A has mantissa 01000110 and exponent 1111, and B has mantissa 01010100 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 5.5234375
+- **Explanation:** A is 0.2734375 and B is 5.25. A + B is 5.5234375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Give A + B in denary, where A has mantissa 10111101 and exponent 0010, and B has mantissa 01101011 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -0.421875
+- **Explanation:** A is -2.09375 and B is 1.671875. A + B is -0.421875.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Give A + B in denary, where A has mantissa 01001011 and exponent 0011, and B has mantissa 01100101 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 7.84375
+- **Explanation:** A is 4.6875 and B is 3.15625. A + B is 7.84375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Give A + B in denary, where A has mantissa 01010000 and exponent 0100, and B has mantissa 10001001 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 9.0703125
+- **Explanation:** A is 10 and B is -0.9296875. A + B is 9.0703125.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Give A + B in denary, where A has mantissa 10001010 and exponent 0010, and B has mantissa 10101101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -14.0625
+- **Explanation:** A is -3.6875 and B is -10.375. A + B is -14.0625.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Give A + B in denary, where A has mantissa 01111100 and exponent 0011, and B has mantissa 10100101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -3.625
+- **Explanation:** A is 7.75 and B is -11.375. A + B is -3.625.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Give A + B in denary, where A has mantissa 01100110 and exponent 1111, and B has mantissa 01100101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 13.0234375
+- **Explanation:** A is 0.3984375 and B is 12.625. A + B is 13.0234375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.

@@ -25,19 +25,27 @@ def test_stationary_points_are_certified_where_completeness_is_proved():
 
 
 def test_stationary_points_that_are_not_proved_complete_are_never_a_pass():
-    # The gradient e^x - 2 is zero at ln 2 and nowhere else, but the engine has no proof of
+    # The gradient ln(x) is zero at 1 and nowhere else, but the engine has no proof of
     # "nowhere else": the value given is verified, the scan sees no other, and that is all.
-    right = outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
-                    solutions=["ln(2)"])
+    right = outcome("derivative_roots", function="x*ln(x) - x", interval=["1/2", "3"],
+                    solutions=["1"])
     assert not right["ok"] and right["outcome"] == "completeness_not_proved"
     assert right["error"].startswith("completeness not proved")
     # A wrong value is still plainly wrong, with no special outcome.
-    wrong = outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"], solutions=["1"])
+    wrong = outcome("derivative_roots", function="x*ln(x) - x", interval=["1/2", "3"],
+                    solutions=["2"])
     assert not wrong["ok"] and "outcome" not in wrong and "are not where" in wrong["error"]
 
 
+def test_a_gradient_that_is_a_polynomial_in_e_to_the_x_is_proved_complete():
+    # e^x - 2 is a polynomial in e^x: its one root is ln 2, by algebra (it was not proved before).
+    assert outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+                   solutions=["ln(2)"])["ok"]
+    assert outcome("derivative_roots", function="e^x - 2x", solutions=["ln(2)"])["ok"]
+
+
 def test_an_inverse_needs_its_turning_points_proved_complete():
-    result = outcome("inverse", function="e^x - 2x", domain=["1", "3"], answer="x")
+    result = outcome("inverse", function="x*ln(x) - x", domain=["2", "3"], answer="x")
     assert not result["ok"] and "completeness not proved" in result["error"]
     assert "outcome" not in result       # an error: nothing here for a person to approve
     assert outcome("inverse", function="sin(x)", domain=["-pi/2", "pi/2"], answer="arcsin(x)")["ok"]
