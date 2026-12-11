@@ -494,8 +494,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
-  templates, 255 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 19 relations, 57
+  templates, 285 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -519,6 +519,15 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
   | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
   | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  | moment = force × distance (distance to 1 decimal place) | `gcse-physics-2-4-1` | both; separate-only |
+  | thermal energy = mass × specific latent heat (kJ, kJ/kg) | `gcse-physics-8-4-2` | both |
+
+  Sixth batch (2026-12-11): the force acts at right angles to a spanner, under a metre from the
+  pivot; a specific latent heat is given as a number for "a substance", never a named material
+  (a material's value is a fact that needs its own source). Each of these two relations asked
+  three ways is its own look-alike family (`moment-three-ways`, `latent-heat-three-ways`). The
+  units checker gained `specific_latent_heat` (J/kg, kJ/kg).
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
