@@ -431,7 +431,7 @@ More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics f
 - `fp-compare` (`cs-fp-compare`): which of A and B is larger, drawn so the larger mantissa is the
   smaller number (the exponents decide).
 - `fp-precision-gap` (`cs-fp-gap`, numeric): the difference between a number and the next larger
-  one with the same exponent (the last mantissa bit's worth, 1/128 x 2^e). The explanation names
+  one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
   the next mantissa, so a changed question mantissa is caught.
 
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling

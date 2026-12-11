@@ -1071,8 +1071,9 @@ def _gap_working(mantissa: str, exponent: str) -> tuple[str, Fraction]:
     e = _signed_place_value(exponent)
     gap = Fraction(1, 128) * Fraction(2) ** e
     nxt = format(int(mantissa, 2) + 1, "08b")
-    return (f"The next larger mantissa after {mantissa} is {nxt}; they differ by the last bit, "
-            f"worth 1/128 = 0.0078125, and the exponent {exponent} is {e}, so the gap is "
+    return (f"The next larger mantissa after {mantissa} is {nxt}, one unit of the last place "
+            f"more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent "
+            f"{exponent} is {e}, so the gap is "
             f"0.0078125 × 2^{e} = {_decimal(gap)}."), gap
 
 
@@ -1086,7 +1087,8 @@ def _write_fp_gap(p):
         f"{exponent} and the next larger number with the same exponent? {FP_FORMAT} Give the "
         "answer in denary.",
         _decimal(gap), f"1/128 * 2^({p['e']})",
-        "The next larger mantissa differs only in its last bit; work out what that bit is worth "
+        "The next larger mantissa is one unit of the last place more; work out what that unit is "
+        "worth "
         "after the exponent moves the binary point.",
         explanation) | _facts([MANTISSA_PLACES, EXPONENT_PLACES])
 

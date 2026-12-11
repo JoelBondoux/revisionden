@@ -1384,50 +1384,50 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 1. What is the difference between the number with mantissa 01111101 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.00390625
-- **Explanation:** The next larger mantissa after 01111101 is 01111110; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01111101 is 01111110, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. What is the difference between the number with mantissa 01010100 and exponent 0001 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.015625
-- **Explanation:** The next larger mantissa after 01010100 is 01010101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01010100 is 01010101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. What is the difference between the number with mantissa 01111011 and exponent 0101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.25
-- **Explanation:** The next larger mantissa after 01111011 is 01111100; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01111011 is 01111100, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. What is the difference between the number with mantissa 01100100 and exponent 0010 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.03125
-- **Explanation:** The next larger mantissa after 01100100 is 01100101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01100100 is 01100101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. What is the difference between the number with mantissa 01110001 and exponent 0000 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.0078125
-- **Explanation:** The next larger mantissa after 01110001 is 01110010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01110001 is 01110010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. What is the difference between the number with mantissa 01000111 and exponent 1101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.0009765625
-- **Explanation:** The next larger mantissa after 01000111 is 01001000; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01000111 is 01001000, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. What is the difference between the number with mantissa 01001001 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
 
 - **Answer:** 0.00390625
-- **Explanation:** The next larger mantissa after 01001001 is 01001010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
-- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- **Explanation:** The next larger mantissa after 01001001 is 01001010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
 - Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)

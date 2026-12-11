@@ -909,3 +909,12 @@ def test_a_wrong_reason_in_the_normalised_explanation_is_caught():
         item["explanation"] = item["explanation"].replace("starts 01", "starts 00", 1).replace(
             "starts 10", "starts 11", 1)
         assert cross_check(template, draw_params(template, seed), item), seed
+
+
+def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change():
+    # Codex on #851: 01000111 + 1 = 01001000 changes four bits, so "differs only in its last
+    # bit" teaches a wrong increment rule. The gap is one unit of the last place's value.
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        for text in (item["hint"], item["explanation"]):
+            assert "only in its last bit" not in text and "differ by the last bit" not in text
+        assert "one unit of the last place" in item["explanation"]

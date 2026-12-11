@@ -11,8 +11,8 @@
     "answer": { "value": "0.00390625" },
     "verify": { "expression": "1/128 * 2^(-1)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01111101 is 01111110; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01111101 is 01111110, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -59,7 +59,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -67,7 +67,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -85,8 +85,8 @@
     "answer": { "value": "0.015625" },
     "verify": { "expression": "1/128 * 2^(1)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01010100 is 01010101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01010100 is 01010101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -133,7 +133,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -141,7 +141,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -159,8 +159,8 @@
     "answer": { "value": "0.25" },
     "verify": { "expression": "1/128 * 2^(5)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01111011 is 01111100; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01111011 is 01111100, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -207,7 +207,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -215,7 +215,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -233,8 +233,8 @@
     "answer": { "value": "0.03125" },
     "verify": { "expression": "1/128 * 2^(2)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01100100 is 01100101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01100100 is 01100101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -281,7 +281,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -289,7 +289,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -307,8 +307,8 @@
     "answer": { "value": "0.0078125" },
     "verify": { "expression": "1/128 * 2^(0)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01110001 is 01110010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01110001 is 01110010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -355,7 +355,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -363,7 +363,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -381,8 +381,8 @@
     "answer": { "value": "0.0009765625" },
     "verify": { "expression": "1/128 * 2^(-3)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01000111 is 01001000; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01000111 is 01001000, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -429,7 +429,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -437,7 +437,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
@@ -455,8 +455,8 @@
     "answer": { "value": "0.00390625" },
     "verify": { "expression": "1/128 * 2^(-1)" },
     "marks": 1,
-    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
-    "explanation": "The next larger mantissa after 01001001 is 01001010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
+    "hint": "The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01001001 is 01001010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
     "facts": [
       {
         "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
@@ -503,7 +503,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -511,7 +511,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:09:16Z",
+          "at": "2026-12-11T04:56:26Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
         }
       ]
