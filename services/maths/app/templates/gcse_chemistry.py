@@ -588,9 +588,11 @@ def _economy_template(slug: str, difficulty: int, rows: tuple, count: int, round
         reactants = counted(row.reactants)
         reactants = reactants if reactants == _show(bottom) else f"{reactants} = {_show(bottom)}"
         if one_product:
-            hint = ("There is only one product, so every atom of the reactants ends up in it: the "
-                    "desired product's total equals the reactants' total, which makes the atom "
-                    "economy 100%.")
+            # The hint says why without the number (the validator refuses a hint that gives the
+            # answer away); the explanation finishes the thought.
+            hint = ("There is only one product, so every atom of the reactants ends up in it. "
+                    "Compare the desired product's total with the reactants' total: what share "
+                    "of the reactants' mass does it hold?")
         else:
             hint = ("Work out the relative formula mass of the desired product and of every "
                     "reactant, count each as many times as the balanced equation shows, then "
@@ -604,7 +606,9 @@ def _economy_template(slug: str, difficulty: int, rows: tuple, count: int, round
             "hint": hint,
             "explanation": (f"The desired product {desired[1]} counts for {product}. The "
                             f"reactants count for {reactants}. Atom economy = {sum_} = "
-                            f"{answer['value']}%" + (_ONE_PLACE if rounded else "") + "."),
+                            f"{answer['value']}%" + (_ONE_PLACE if rounded else "") + "."
+                            + (" With only one product, every atom of the reactants ends up in "
+                               "the desired product, so nothing is wasted." if one_product else "")),
             # The exact checkers confirm the unit and, by their own count, that the equation balances.
             "exact": {"quantity": "ratio",
                       "chemical_equation": row.statement[:-1].rpartition(" is ")[2]},

@@ -489,6 +489,8 @@ def test_the_one_product_questions_are_their_own_look_alike_family():
         assert item["look_alike"] == "atom-economy-one-product"
         assert item["answer"] == {"value": "100", "unit": "%"}
         assert "only one product" in item["hint"] and "every atom" in item["hint"]
+        assert "100" not in item["hint"], "the hint says why without giving the answer"
+        assert "nothing is wasted" in item["explanation"]
 
 
 @ECONOMY

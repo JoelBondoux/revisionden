@@ -679,24 +679,24 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 ### 1. The balanced equation for ethene reacting with steam to make ethanol is C2H4 + H2O → C2H5OH. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is C2H5OH. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
 
 - **Answer:** 100%
-- **Explanation:** The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%.
-- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Explanation:** The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
 - **Marks (2):** M1 for 46 ÷ 46 × 100; A1 for 100
 - Seed 1, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
 
 ### 2. The balanced equation for magnesium burning in oxygen is 2Mg + O2 → 2MgO. Relative atomic masses: Mg = 24, O = 16. The desired product is MgO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
 
 - **Answer:** 100%
-- **Explanation:** The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%.
-- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Explanation:** The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
 - **Marks (2):** M1 for 80 ÷ 80 × 100; A1 for 100
 - Seed 2, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
 
 ### 3. The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N2 + 3H2 ⇌ 2NH3. Relative atomic masses: N = 14, H = 1. The desired product is NH3. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
 
 - **Answer:** 100%
-- **Explanation:** The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%.
-- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Explanation:** The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
 - **Marks (2):** M1 for 34 ÷ 34 × 100; A1 for 100
 - Seed 3, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
 

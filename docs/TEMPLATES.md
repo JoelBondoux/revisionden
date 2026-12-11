@@ -591,7 +591,7 @@ exact decimals and the independent recheck are the ones physics already uses.
   desired product by its formula and gives the relative atomic masses. The desired product is
   counted as many times as the equation shows, like each reactant. Three sets: one product
   (always 100%; 3 items, the easy level, their own look-alike family `atom-economy-one-product`,
-  with a hint that says why), two products with whole-number answers (4 items), and two products
+  with a hint that says why without giving the number), two products with whole-number answers (4 items), and two products
   rounded "to 1 decimal place", said in the question and recorded as `decimal_places` (5 of 6
   questions). Rounding is exact: the engine checks the fraction and its half-up rounding, the
   recheck confirms by whole-number comparison that the answer is within half a step, and no

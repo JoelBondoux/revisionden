@@ -14,8 +14,8 @@
     },
     "marks": 2,
     "mark_scheme": ["M1 for 46 ÷ 46 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.",
-    "explanation": "The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%.",
+    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
+    "explanation": "The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "C2H4 + H2O → C2H5OH" },
     "relies_on": [
       "gcse-chemistry-result-atom-economy",
@@ -52,7 +52,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -60,7 +60,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -68,7 +68,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:37Z",
+          "at": "2026-12-11T03:54:51Z",
           "notes": "% is a unit of ratio"
         },
         {
@@ -76,7 +76,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:37Z",
+          "at": "2026-12-11T03:54:51Z",
           "notes": "C2H4 + H2O → C2H5OH balances"
         },
         {
@@ -84,7 +84,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:37Z",
+          "at": "2026-12-11T03:54:52Z",
           "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -103,8 +103,8 @@
     "verify": { "expression": "(2 * (1 * 24 + 1 * 16)) / (2 * (1 * 24) + 1 * (2 * 16)) * 100" },
     "marks": 2,
     "mark_scheme": ["M1 for 80 ÷ 80 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.",
-    "explanation": "The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%.",
+    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
+    "explanation": "The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "2Mg + O2 → 2MgO" },
     "relies_on": [
       "gcse-chemistry-result-atom-economy",
@@ -140,7 +140,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -148,7 +148,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -156,7 +156,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:38Z",
+          "at": "2026-12-11T03:54:53Z",
           "notes": "% is a unit of ratio"
         },
         {
@@ -164,7 +164,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:38Z",
+          "at": "2026-12-11T03:54:53Z",
           "notes": "2Mg + O2 → 2MgO balances"
         },
         {
@@ -172,7 +172,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:39Z",
+          "at": "2026-12-11T03:54:54Z",
           "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -191,8 +191,8 @@
     "verify": { "expression": "(2 * (1 * 14 + 3 * 1)) / (1 * (2 * 14) + 3 * (2 * 1)) * 100" },
     "marks": 2,
     "mark_scheme": ["M1 for 34 ÷ 34 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.",
-    "explanation": "The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%.",
+    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
+    "explanation": "The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "N2 + 3H2 ⇌ 2NH3" },
     "relies_on": [
       "gcse-chemistry-result-atom-economy",
@@ -228,7 +228,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -236,7 +236,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:50:32Z",
+          "at": "2026-12-11T03:54:45Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -244,7 +244,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:39Z",
+          "at": "2026-12-11T03:54:54Z",
           "notes": "% is a unit of ratio"
         },
         {
@@ -252,7 +252,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:39Z",
+          "at": "2026-12-11T03:54:54Z",
           "notes": "N2 + 3H2 ⇌ 2NH3 balances"
         },
         {
@@ -260,7 +260,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T03:50:40Z",
+          "at": "2026-12-11T03:54:55Z",
           "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
