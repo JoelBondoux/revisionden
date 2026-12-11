@@ -1498,6 +1498,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
+  (which variables are local to a procedure), `scope-error-variable` (which variable stops a
+  program because it is out of scope) and `scope-which-changes` (which of three procedures changes
+  a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
+  `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
+  approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
