@@ -210,7 +210,7 @@ RULE_TEMPLATES = {
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
-    "lmc-countdown", "lmc-bigger",
+    "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after", "lmc-missing-input",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -453,6 +453,9 @@ LOOK_ALIKE = {
     "cs-sched-running-at": {"srt-running-at"},
     "cs-sql-which-condition": {"sql-which-condition"},
     "cs-sql-join-town": {"sql-join-town"},
+    "cs-lmc-machine-code": {"lmc-machine-code"},
+    "cs-lmc-memory": {"lmc-mailbox-after"},
+    "cs-lmc-missing-input": {"lmc-missing-input"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},
