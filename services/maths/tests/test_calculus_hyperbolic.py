@@ -184,3 +184,16 @@ def test_a_polynomial_in_e_to_the_x_of_too_high_a_degree_is_not_proved_by_this_r
     assert refused(result)
     # One power alone is a polynomial of degree 1 in it, whatever the power.
     assert check("derivative_roots", function="e^(20x)/20 - 2*e^x", solutions=["ln(2)/19"])["ok"]
+
+
+def test_rates_that_are_nearly_but_not_exactly_in_proportion_are_not_treated_as_equal():
+    # sqrt(10^30 + 1)/10^15 is not 1, though it rounds to 1 at any ordinary precision. e^x - 2e^(rx)
+    # has the root -ln(2)/(r - 1); read as e^x - 2e^x it would have none. (Found in review.)
+    from sympy import S, cos, exp, sin, sqrt
+
+    from app.calculus import _exponential_roots, _whole_multiples, letter
+    x, rate = letter("x"), sqrt(10**30 + 1) / 10**15
+    assert _exponential_roots(exp(x) - 2 * exp(rate * x), x, S.Reals) is None
+    assert _whole_multiples(sin(x) + cos(rate * x), x) is None
+    assert _exponential_roots(exp(x) - 2 * exp(3 * x / 2), x, S.Reals) is not None
+    assert _whole_multiples(sin(x) + cos(3 * x / 2), x) is not None

@@ -424,7 +424,7 @@ def _exponential_roots(factor: Expr, x: Symbol, domain):
     try:
         if not powers or Poly(powers[0], x).degree() != 1:
             return None
-        ratios = [nsimplify(simplify(power / powers[0])) for power in powers]
+        ratios = [simplify(power / powers[0]) for power in powers]      # exact, never rounded
         if not all(ratio.is_Rational for ratio in ratios):
             return None
         common = ilcm(1, *[int(ratio.q) for ratio in ratios])
@@ -485,7 +485,7 @@ def _whole_multiples(top: Expr, x: Symbol):
         return None
     if not rates:
         return None
-    ratios = [nsimplify(rate / rates[0]) for rate in rates]
+    ratios = [simplify(rate / rates[0]) for rate in rates]              # exact, never rounded
     if not all(ratio.is_Rational for ratio in ratios):
         return None
     common = ilcm(1, *[int(ratio.q) for ratio in ratios])
