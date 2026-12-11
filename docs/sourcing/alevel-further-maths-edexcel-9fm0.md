@@ -177,7 +177,9 @@ of 215 citations exact, 0 near matches.
 
 **Model checks** (OpenAI `gpt-5.4-2026-03-05`; Gemini returned HTTP 429, capped).
 
-- Blind answer: 120 of 132 agree. For the 65 converted items the blind answer was run again on the
+- Blind answer: 120 of 132 agreed when run; 117 passes are on record now, 3 were withdrawn on
+  2026-12-11 (B1-0002, B5-0010, B9-0001; see "Blind-answer examples that were keyed answers"
+  below). For the 65 converted items the blind answer was run again on the
   new form, compared by the maths engine in complex mode (fail closed: an answer the engine
   cannot read is a mismatch): 61 agree. The 12 on record as failed are B1-0009, B2-0011, B3-0010,
   B4-0007, B6-0004, B7-0010, B8-0002, B8-0004, B10-0004, B10-0010, B10-0011 and B11-0006. Each
@@ -385,7 +387,9 @@ engine.
 - **Second method.** Every keyed answer was also recomputed from the numerical roots of the
   polynomial (40 digits): all 28 agree. For D2 each transformed root was put into the keyed
   equation and the degree checked.
-- **Blind answer** (OpenAI only, Gemini capped): 20 of 28 agree. The 8 that do not are arithmetic
+- **Blind answer** (OpenAI only, Gemini capped): 20 of 28 agreed when run; 18 passes are on record
+  now, 2 were withdrawn on 2026-12-11 (D1-0016, D1-0018; see "Blind-answer examples that were
+  keyed answers" below). The 8 that do not are arithmetic
   slips by the model, and the key stands on the two methods above; they are listed for individual
   review, not overridden: D1-0011, D1-0013, D1-0015, D1-0019, D2-0004, D2-0006, D2-0007, D2-0008.
 - One exception, recorded so it is not mistaken for a re-roll: on the first run D1-0016, D1-0017
@@ -401,6 +405,28 @@ engine.
   the roots -b/a, sum of products of pairs c/a, and so on with alternating signs), and that
   substituting x = (w - c)/m gives the equation whose roots are m x + c.
 
+## Blind-answer examples that were keyed answers (found 2026-12-11)
+
+The blind-answer step tells the model how to type an answer in complex, matrix or roots mode, with
+examples. Four of those examples were the keyed answer of an item, so the model was shown the
+answer it was meant to work out (found by the automated review of #565):
+
+| Example in the instruction   | Item it was the answer to      |
+| ---------------------------- | ------------------------------ |
+| `3 - 4i`                     | B1-0002 (one of its two roots) |
+| `2(cos(pi/6) + i sin(pi/6))` | B5-0010                        |
+| `sqrt(2)e^(i pi/4)`          | B9-0001                        |
+| `p^2 - 2q`                   | D1-0016 and D1-0018            |
+
+- The examples were replaced (`MODE_EXAMPLES` in `scripts/verify/blind-answer.mjs`), and a test
+  now fails if any example is the keyed answer of any Further Maths item in that mode.
+- The five blind-answer passes are not independent, so their records were removed. The five
+  items have no blind-answer record and wait for one run each. That run was **not** made: it is a
+  model-paid call and needs a recorded owner approval and a ledger (lead, 2026-12-11).
+- Nothing else about the five changed. Each key is still proved by the maths engine, and D1-0016
+  and D1-0018 also by the second method (numerical roots).
+- The matrix examples are not the answer to any item.
+
 ## The mode field was renamed (2026-12-08)
 
 Items now switch the maths engine's mode with `verify.mode` (`complex`, `matrix`, `roots`); it was
@@ -410,6 +436,8 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
 
 ## Still open
 
+- Five items wait for a blind answer after their records were withdrawn: B1-0002, B5-0010,
+  B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
 

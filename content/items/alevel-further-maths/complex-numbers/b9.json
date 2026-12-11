@@ -84,14 +84,6 @@
           "at": "2026-12-01T05:46:17Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:42Z",
-          "notes": "model answered \"sqrt(2)e^(i pi/4)\"; expected \"sqrt(2)e^(i pi/4)\"; maths engine (complex): same answer"
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
