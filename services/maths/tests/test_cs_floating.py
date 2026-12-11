@@ -79,3 +79,22 @@ def test_widths_are_checked():
         floating.decode("0110", "01x1")
     with pytest.raises(ValueError):
         floating.encode(Fraction(1), 1, 4)
+
+
+# Strand 1 forms (lead 2026-12-10): a sum that needs more mantissa bits than fit is stored by
+# cutting off (truncating) the bits after the last one that fits.
+@pytest.mark.parametrize("value,mantissa,exponent", [
+    (Fraction(3, 4), "01100000", "0000"),            # fits exactly: unchanged
+    (Fraction(255, 64), "01111111", "0010"),         # 3.984375 = 0.11111111 x 2^2: last bit cut
+    (Fraction(513, 128), "01000000", "0011"),        # 4.0078125: the tiny part is lost
+])
+def test_a_value_too_precise_for_the_mantissa_is_stored_with_its_extra_bits_cut_off(
+        value, mantissa, exponent):
+    assert floating.encode_truncated(value, 8, 4) == (mantissa, exponent)
+
+
+def test_truncating_refuses_a_negative_value_or_an_exponent_out_of_range():
+    with pytest.raises(ValueError):
+        floating.encode_truncated(Fraction(-3, 4), 8, 4)
+    with pytest.raises(ValueError):
+        floating.encode_truncated(Fraction(1000), 8, 4)

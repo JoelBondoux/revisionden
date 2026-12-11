@@ -59,3 +59,19 @@ def add(a: tuple[str, str], b: tuple[str, str], m_bits: int, e_bits: int) -> tup
 
 def subtract(a: tuple[str, str], b: tuple[str, str], m_bits: int, e_bits: int) -> tuple[str, str]:
     return encode(decode(*a) - decode(*b), m_bits, e_bits)
+
+
+def encode_truncated(value: Fraction, m_bits: int, e_bits: int) -> tuple[str, str]:
+    """``value`` stored normalised, with any mantissa bits that do not fit cut off (truncated).
+
+    Positive values only: cutting bits off a two's complement mantissa rounds a negative value
+    down, away from zero, which is a different lesson. ValueError if the exponent does not fit.
+    """
+    value = Fraction(value)
+    if value <= 0:
+        raise ValueError("only positive values are truncated")
+    m, e = value, 0
+    while not Fraction(1, 2) <= m < 1:
+        m, e = (m / 2, e + 1) if m >= 1 else (m * 2, e - 1)
+    kept = int(m * 2 ** (m_bits - 1))  # floor: the bits after the last that fits are cut off
+    return to_twos_complement(kept, m_bits), to_twos_complement(e, e_bits)

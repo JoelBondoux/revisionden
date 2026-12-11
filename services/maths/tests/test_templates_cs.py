@@ -192,6 +192,7 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
+    "fp-align-shift", "fp-precision-loss", "fp-sum-denary",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
@@ -269,7 +270,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
-                  "floating-point-to-denary", "hexadecimal-digit-value"}
+                  "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
+                  "fp-sum-denary"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
                "hexadecimal-missing-addend"}
 
@@ -433,6 +435,9 @@ LOOK_ALIKE = {
     "cs-hex-largest": {"hexadecimal-largest"},
     "cs-hex-digit-value": {"hexadecimal-digit-value"},
     "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
+    "cs-fp-align": {"fp-align-shift"},
+    "cs-fp-precision": {"fp-precision-loss"},
+    "cs-fp-denary": {"fp-sum-denary"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},
@@ -720,3 +725,101 @@ def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change)
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
         assert _recheck_with(slug, seed, lambda _: changed), seed
+
+# Lead 2026-12-10: three more forms on 1.4.1 (h) (ceiling 4), each its own family. The denary
+# answer form is the weakest (a different answer format only) and was built last.
+FP_FORMS = {"fp-align-shift": "cs-fp-align", "fp-precision-loss": "cs-fp-precision",
+            "fp-sum-denary": "cs-fp-denary"}
+FP_FORM_RECORDS = {
+    "fp-align-shift": "the number with the smaller exponent is the one named, the shift is the "
+                      "difference of the exponents, and the exponent values and shifted mantissa "
+                      "the explanation states are right.",
+    "fp-precision-loss": "the answer is the exact sum minus the value stored with the extra "
+                         "mantissa bits cut off, and the values, stored bits and difference the "
+                         "explanation states are right.",
+    "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
+                     "explanation states are right.",
+}
+
+
+def _ab(item):
+    return re.search(r"A has mantissa ([01]{8}) and exponent ([01]{4}), and B has mantissa "
+                     r"([01]{8}) and exponent ([01]{4})", item["prompt"]).groups()
+
+
+def _bits_value(bits):
+    return -int(bits[0]) * 2 ** (len(bits) - 1) + int(bits[1:], 2)
+
+
+@pytest.mark.parametrize("slug", list(FP_FORMS))
+def test_each_new_floating_point_form_sits_on_1_4_1_h_with_its_own_family_and_record(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-h" and template.look_alike == FP_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        assert FP_FORMAT_WORDS in item["prompt"]
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith("The recheck established that " + FP_FORM_RECORDS[slug])
+
+
+FP_FORMAT_WORDS = "the mantissa is 8 bits and the exponent is 4 bits, both in two's complement"
+
+
+def test_the_shifted_number_is_the_one_with_the_smaller_exponent():
+    letters = set()
+    for item in generate(_fp_template("fp-align-shift"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        x, y = _bits_value(ea), _bits_value(eb)
+        assert x != y
+        letter = "A" if x < y else "B"
+        assert item["answer"]["accepted"][0] == f"{letter} {abs(x - y)}"
+        letters.add(letter)
+    assert letters == {"A", "B"}
+
+
+def test_the_precision_loss_is_the_exact_sum_minus_the_truncated_value():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-precision-loss"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        exact = floating.decode(ma, ea) + floating.decode(mb, eb)
+        stored = floating.decode(*floating.encode_truncated(exact, 8, 4))
+        loss = Fraction(item["answer"]["value"])
+        assert loss == exact - stored and loss > 0
+        assert ma[:2] == "01" and mb[:2] == "01"  # positive numbers only
+        assert "cut off" in item["prompt"]
+
+
+def test_the_denary_sum_is_the_two_values_added():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-sum-denary"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        assert Fraction(item["answer"]["value"]) == floating.decode(ma, ea) + floating.decode(mb, eb)
+
+
+FP_FORM_BREAKS = {
+    "fp-align-shift": [r"A's exponent [01]{4} is (-?\d+)", r"B's exponent [01]{4} is (-?\d+)",
+                       r"smaller by (\d+)"],
+    "fp-precision-loss": [r"^A is ([\d.]+)", r" and B is ([\d.]+),", r"the exact sum is ([\d.]+)\.",
+                          r"worth ([\d.]+)\.", r"= ([\d.]+)\.$"],
+    "fp-sum-denary": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+)\.", r"A \+ B is (-?[\d.]+)\."],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in FP_FORM_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_new_floating_point_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_shifted_mantissa_in_the_alignment_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-align-shift")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = re.sub(r"becomes ([01]+)", lambda m: "becomes " + m.group(1)[::-1]
+                                     if m.group(1) != m.group(1)[::-1] else "becomes 1" + m.group(1),
+                                     item["explanation"])
+        assert cross_check(template, draw_params(template, seed), item), seed
