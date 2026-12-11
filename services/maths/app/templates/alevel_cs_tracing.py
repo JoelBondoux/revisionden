@@ -629,3 +629,10 @@ TEMPLATES = [
                            "insertion order", _tree_ok)],
        difficulty=3, seconds=150, facts=(TREE_FACT,)),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 2.3.1 (f)
+    "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
+}

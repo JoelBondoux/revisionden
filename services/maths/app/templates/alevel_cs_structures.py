@@ -424,3 +424,11 @@ TEMPLATES = [
        [DISTINCT_KEYS, Rule("the search examines at least two places", _collides)],
        (HASH_FACT, SEARCH_FACT)),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 1.4.2 (c)
+    "cs-linked-list": ("list-traverse", "list-insert", "list-delete"),
+    "cs-hash-table": ("hash-place", "hash-search"),
+}

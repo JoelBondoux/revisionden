@@ -206,12 +206,19 @@ RULE_TEMPLATES = {
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
     "tree-traversal",
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
-    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
-    "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
-    "recursion-call-count", "recursion-missing-base",
+    # 1.2.4 (c)
+    "lmc-arithmetic", "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after",
+    "lmc-missing-input",
+    # 2.2.1 (a)
+    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count", "do-until-loop",
+    "digit-sum", "array-maximum",
+    # 2.2.1 (b)
+    "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
-    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
-    "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after", "lmc-missing-input",
+    "scope-error-variable", "scope-which-changes",
+    # 2.2.1 (d)
+    "by-ref-and-by-val", "function-calls",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -419,53 +426,110 @@ def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
 # questions read alike, though they sit on different learning points, name one look-alike family,
 # and their items carry it, so the app can spread them (F44).
 LOOK_ALIKE = {
-    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
-                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
-                       "recursive-countdown", "by-ref-and-by-val"},
-    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
-                      "round-robin-finish"},
+    # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"},
-    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
-    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
-    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
-    "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
-    "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
-    "cs-dict-coding": {"dict-encode", "dict-decode"},
-    "cs-scope-final-value": {"global-final-value"},
-    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
-    "cs-hash-table": {"hash-place", "hash-search"},
-    "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
-    "cs-hex-largest": {"hexadecimal-largest"},
-    "cs-hex-digit-value": {"hexadecimal-digit-value"},
-    "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
-    "cs-fp-align": {"fp-align-shift"},
-    "cs-fp-precision": {"fp-precision-loss"},
-    "cs-fp-denary": {"fp-sum-denary"},
-    "cs-recursion-calls": {"recursion-call-count"},
-    "cs-recursion-missing-base": {"recursion-missing-base"},
-    "cs-fp-which-normalised": {"fp-which-normalised"},
-    "cs-fp-largest": {"fp-largest-value"},
-    "cs-fp-compare": {"fp-compare"},
-    "cs-fp-gap": {"fp-precision-gap"},
+
+    # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
+    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"},
+
+    # 1.2.1 (d)
+    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish"},
     "cs-sched-waiting": {"sched-waiting"},
     "cs-sched-which": {"sched-which-algorithm"},
     "cs-sched-saving": {"sched-sjf-saving"},
     "cs-sched-switches": {"rr-switches"},
     "cs-sched-running-at": {"srt-running-at"},
-    "cs-sql-which-condition": {"sql-which-condition"},
-    "cs-sql-join-town": {"sql-join-town"},
+
+    # 1.2.4 (c)
+    "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
     "cs-lmc-machine-code": {"lmc-machine-code"},
     "cs-lmc-memory": {"lmc-mailbox-after"},
     "cs-lmc-missing-input": {"lmc-missing-input"},
+
+    # 1.3.1 (b)
+    "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
+    "cs-dict-coding": {"dict-encode", "dict-decode"},
+
+    # 1.3.2 (d)
+    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
+    "cs-sql-which-condition": {"sql-which-condition"},
+    "cs-sql-join-town": {"sql-join-town"},
+
+    # 1.4.1 (e)
+    "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
+    "cs-hex-largest": {"hexadecimal-largest"},
+    "cs-hex-digit-value": {"hexadecimal-digit-value"},
+    "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
+
+    # 1.4.1 (g)
+    "cs-fp-which-normalised": {"fp-which-normalised"},
+    "cs-fp-largest": {"fp-largest-value"},
+    "cs-fp-compare": {"fp-compare"},
+    "cs-fp-gap": {"fp-precision-gap"},
+
+    # 1.4.1 (h)
+    "cs-fp-align": {"fp-align-shift"},
+    "cs-fp-precision": {"fp-precision-loss"},
+    "cs-fp-denary": {"fp-sum-denary"},
+
+    # 1.4.2 (c)
+    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
+    "cs-hash-table": {"hash-place", "hash-search"},
+
+    # 1.4.3 (a)
     "cs-boolean-which-row": {"boolean-which-row"},
+
+    # 1.4.3 (b)
+    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+
+    # 1.4.3 (d)
     "cs-gate-find-input": {"gate-find-input"},
+
+    # 2.2.1 (b)
+    "cs-recursion-calls": {"recursion-call-count"},
+    "cs-recursion-missing-base": {"recursion-missing-base"},
+
+    # 2.2.1 (c)
+    "cs-scope-final-value": {"global-final-value"},
     "cs-scope-start-value": {"scope-start-value"},
     "cs-scope-local-names": {"scope-local-names"},
     "cs-scope-error-variable": {"scope-error-variable"},
     "cs-scope-which-changes": {"scope-which-changes"},
+
+    # 2.3.1 (f)
+    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
 }
+
+
+# Lead 2026-12-11: each topic module declares the families of its own templates, so forms PRs on
+# different topics no longer edit one shared list; alevel_cs.LOOK_ALIKE merges them unchanged.
+CS_MODULES = ("alevel_cs_boolean", "alevel_cs_tracing", "alevel_cs_programs",
+              "alevel_cs_scheduling", "alevel_cs_sql", "alevel_cs_compression",
+              "alevel_cs_structures")
+
+
+@pytest.mark.parametrize("name", CS_MODULES)
+def test_each_topic_module_declares_only_its_own_templates_families(name):
+    import importlib
+    module = importlib.import_module(f"app.templates.{name}")
+    own = {t.slug for t in module.TEMPLATES}
+    for family, slugs in module.LOOK_ALIKE.items():
+        assert set(slugs) <= own, (family, set(slugs) - own)
+
+
+def test_no_family_is_declared_in_two_modules_and_the_merge_keeps_every_family():
+    import importlib
+    from app.templates import alevel_cs
+    seen = dict(alevel_cs.OWN_LOOK_ALIKE)
+    for name in CS_MODULES:
+        for family, slugs in importlib.import_module(f"app.templates.{name}").LOOK_ALIKE.items():
+            assert family not in seen, family
+            seen[family] = slugs
+    assert seen == alevel_cs.LOOK_ALIKE
 
 
 def _family_of(slug):
