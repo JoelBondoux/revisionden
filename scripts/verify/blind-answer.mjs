@@ -53,16 +53,30 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
-// Items that opt in to complex mode or matrices (S7, verify.mode): how to type the answer so the
+// Items that opt in to complex mode, matrices or roots of polynomials (S7, verify.mode): how to
+// type the answer so the
 // maths engine can read it. Only these items get this line.
+// The notation examples shown to the model. None may be the keyed answer of an item in that mode:
+// an example that is the answer hands it to the model (a test checks every Further Maths item).
+export const MODE_EXAMPLES = {
+  complex: ['7 - 9i', '5(cos(2pi/7) + i sin(2pi/7))', 'sqrt(7)e^(i pi/9)'],
+  matrix: ['[[1, 2], [3, 4]]', '[[1], [2]]'],
+  roots: ['7p - q^2/3'],
+};
 const HOW_MODE = {
   complex:
     'Write it in plain calculator notation: i for the imaginary unit, pi, sqrt(), ^ for powers, ' +
-    '* or a space between factors, for example 3 - 4i, 2(cos(pi/6) + i sin(pi/6)) or ' +
-    'sqrt(2)e^(i pi/4). Separate several solutions with commas.',
+    `* or a space between factors, for example ${MODE_EXAMPLES.complex[0]}, ` +
+    `${MODE_EXAMPLES.complex[1]} or ${MODE_EXAMPLES.complex[2]}. ` +
+    'Separate several solutions with commas.',
   matrix:
-    'Write a matrix by rows in square brackets, for example [[1, 2], [3, 4]], and a column vector as ' +
-    '[[1], [2]]. Write fractions as 1/2.',
+    `Write a matrix by rows in square brackets, for example ${MODE_EXAMPLES.matrix[0]}, and a ` +
+    `column vector as ${MODE_EXAMPLES.matrix[1]}. Write fractions as 1/2.`,
+  roots:
+    'Write only the value or expression asked for, in plain calculator notation: ^ for powers and ' +
+    `fractions as 1/2, for example ${MODE_EXAMPLES.roots[0]}, with nothing and no "=" in front of ` +
+    'it. Only when the question asks for an equation, write the equation with every term on the ' +
+    'left, ending in = 0.',
 };
 const optedIn = (item) =>
   item.type === 'worked_maths' && Object.hasOwn(HOW_MODE, item.verify?.mode ?? '')
