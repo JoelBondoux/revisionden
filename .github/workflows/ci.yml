@@ -36,7 +36,7 @@ jobs:
   python:
     name: Maths engine tests (Python)
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # usually 12-15 minutes with about 8,100-8,500 tests; #859 hit the old 20 (G19 rule: about twice the usual run)
+    timeout-minutes: 30 # 12-15 minutes one at a time with about 8,500 tests (#859 hit the old 20); about 8-9 in parallel on CI (G23)
     defaults:
       run:
         working-directory: services/maths
@@ -48,7 +48,13 @@ jobs:
           cache: pip
           cache-dependency-path: services/maths/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: python -m pytest -q
+      # In parallel, one worker per core (G23). Tests that time themselves (they read the clock,
+      # wait with a limit or set a time budget) run alone after, adding to the same coverage
+      # report and its 90% gate: under parallel load an 8 s check failed its 30 s limit (#871).
+      - name: List the tests that time themselves
+        run: python ../../scripts/maths-timed-tests.py tests > "$RUNNER_TEMP/timed.txt"
+      - run: python -m pytest -q -n auto $(sed 's/^/--deselect=/' "$RUNNER_TEMP/timed.txt")
+      - run: python -m pytest -q --cov-append $(cat "$RUNNER_TEMP/timed.txt")
 
   content:
     name: Content validation (schemas, links, maths answers)
