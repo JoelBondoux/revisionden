@@ -1498,6 +1498,8 @@ LOOK_ALIKE = {
     "cs-sched-saving": ("sched-sjf-saving",),
     "cs-sched-switches": ("rr-switches",),
     "cs-sched-running-at": ("srt-running-at",),
+    "cs-sql-which-condition": ("sql-which-condition",),
+    "cs-sql-join-town": ("sql-join-town",),
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),

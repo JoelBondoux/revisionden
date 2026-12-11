@@ -452,6 +452,19 @@ function that the writer feeds the engine's schedule and the recheck feeds its o
   shortest remaining time, drawn so first come first served would run a different one.
 - `parse_processes` no longer needs the process list at the start of the question.
 
+Reversed SQL forms on 1.3.2 (d) (lead 2026-12-11: topics furthest below 10 families first), in
+`alevel_cs_sql.py`. The question gives the result and asks for part of the query, so the `code`
+holds a placeholder (`condition`, `'?'`) and is not run as it stands; each has its own family:
+
+- `sql-which-condition` (`cs-sql-which-condition`): which of four listed conditions (Price >,
+  Stock <, Category =, Price <) makes `SELECT Item FROM Product WHERE ...` return exactly the
+  stated items? Answer the letter. sqlite runs each condition; the recheck filters with its own
+  Python and checks that exactly one condition fits and the rows the explanation names for each.
+- `sql-join-town` (`cs-sql-join-town`): the join returns exactly the stated items; which town
+  does its WHERE clause name? sqlite runs the join for each town and only one may fit.
+- Not built: forms that need statements the current items do not use (INSERT, UPDATE, ORDER BY,
+  aggregates). Whether OCR's 1.3.2 (d) covers them cannot be read from the cited location alone.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no

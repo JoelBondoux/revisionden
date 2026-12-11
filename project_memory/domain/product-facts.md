@@ -1638,6 +1638,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `srt-running-at`, each its own family (`cs-sched-waiting`, `cs-sched-which`,
   `cs-sched-saving`, `cs-sched-switches`, `cs-sched-running-at`); 35 draft items needing
   individual approval. A process's waiting time is its finish less its arrival less its need.
+
+- A-Level CS reversed SQL forms (S5, 2026-12-11): 1.3.2 (d) has three families, adding
+  `sql-which-condition` (pick the condition that gives the stated items, a letter) and
+  `sql-join-town` (the town a join's WHERE clause names), each its own family
+  (`cs-sql-which-condition`, `cs-sql-join-town`); 14 draft items needing individual approval.
+  More SQL forms would need statements the items do not yet use (INSERT, UPDATE, ORDER BY,
+  aggregates), and OCR is cited by location only, so S5 asked the lead whether they are in scope.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

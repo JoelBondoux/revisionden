@@ -4439,6 +4439,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-3-2-d-sql-which-condition (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Which condition, A, B, C or D, makes this query return exactly Pen, Glue and Ink? A: Price > 250; B: Stock < 10; C: Category = 'office'; D: Price < 170. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, stationery, 430, 35), (2, Card, office, 440, 10), (3, Pen, office, 70, 15), (4, Glue, craft, 110, 15) and (5, Ink, stationery, 60, 20). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 250) picks Tape and Card; B (Stock < 10) picks no rows; C (Category = 'office') picks Card and Pen; D (Price < 170) picks Pen, Glue and Ink, so only D returns exactly Pen, Glue and Ink.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which condition, A, B, C or D, makes this query return exactly Ruler and Tape? A: Price > 340; B: Stock < 15; C: Category = 'office'; D: Price < 140. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 180, 25), (2, Ruler, stationery, 460, 35), (3, Card, craft, 270, 5), (4, Tape, stationery, 390, 0) and (5, Marker, office, 210, 45). Price is in pence. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A (Price > 340) picks Ruler and Tape; B (Stock < 15) picks Card and Tape; C (Category = 'office') picks Marker; D (Price < 140) picks no rows, so only A returns exactly Ruler and Tape.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which condition, A, B, C or D, makes this query return exactly Glue? A: Price > 270; B: Stock < 35; C: Category = 'craft'; D: Price < 190. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, craft, 170, 0), (2, Paint, office, 110, 55), (3, Card, office, 250, 30), (4, Ruler, stationery, 220, 25) and (5, Eraser, stationery, 200, 10). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 270) picks no rows; B (Stock < 35) picks Glue, Card, Ruler and Eraser; C (Category = 'craft') picks Glue; D (Price < 190) picks Glue and Paint, so only C returns exactly Glue.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which condition, A, B, C or D, makes this query return exactly Glue, Ink and Ruler? A: Price > 280; B: Stock < 35; C: Category = 'stationery'; D: Price < 180. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, office, 460, 35), (2, Eraser, craft, 210, 10), (3, Glue, stationery, 140, 25), (4, Ink, stationery, 290, 60) and (5, Ruler, stationery, 200, 10). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 280) picks Pencil and Ink; B (Stock < 35) picks Eraser, Glue and Ruler; C (Category = 'stationery') picks Glue, Ink and Ruler; D (Price < 180) picks Glue, so only C returns exactly Glue, Ink and Ruler.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which condition, A, B, C or D, makes this query return exactly Stapler, Pen and Paint? A: Price > 390; B: Stock < 10; C: Category = 'craft'; D: Price < 250. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, office, 80, 25), (2, Pen, office, 220, 55), (3, Paint, stationery, 170, 0), (4, Marker, office, 400, 30) and (5, Ruler, office, 330, 5). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 390) picks Marker; B (Stock < 10) picks Paint and Ruler; C (Category = 'craft') picks no rows; D (Price < 250) picks Stapler, Pen and Paint, so only D returns exactly Stapler, Pen and Paint.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which condition, A, B, C or D, makes this query return exactly Ruler and Stapler? A: Price > 300; B: Stock < 10; C: Category = 'stationery'; D: Price < 200. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 270, 45), (2, Folder, craft, 390, 15), (3, Ruler, office, 90, 10), (4, Stapler, office, 160, 30) and (5, Ink, stationery, 410, 55). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 300) picks Folder and Ink; B (Stock < 10) picks no rows; C (Category = 'stationery') picks Card and Ink; D (Price < 200) picks Ruler and Stapler, so only D returns exactly Ruler and Stapler.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which condition, A, B, C or D, makes this query return exactly Stapler and Eraser? A: Price > 250; B: Stock < 40; C: Category = 'stationery'; D: Price < 100. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, stationery, 60, 35), (2, Folder, office, 370, 45), (3, Glue, craft, 440, 25), (4, Eraser, stationery, 430, 10) and (5, Tape, office, 140, 45). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 250) picks Folder, Glue and Eraser; B (Stock < 40) picks Stapler, Glue and Eraser; C (Category = 'stationery') picks Stapler and Eraser; D (Price < 100) picks Stapler, so only C returns exactly Stapler and Eraser.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-join-town (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. This query returns exactly Eraser, Paint and Ruler. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 2), (2, Folder, 3), (3, Ink, 3), (4, Paint, 2) and (5, Ruler, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Eraser, Paint and Ruler have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This query returns exactly Glue and Ink. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Glue, 3), (2, Paint, 1), (3, Ink, 3), (4, Marker, 1) and (5, Card, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** York
+- **Explanation:** Glue and Ink have SupplierID 3, and Supplier 3 is in York, so the WHERE clause names York.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This query returns exactly Tape and Ink. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Ruler, 3), (3, Eraser, 3), (4, Ink, 2) and (5, Pencil, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Tape and Ink have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This query returns exactly Paint and Pen. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Paint, 2), (2, Marker, 3), (3, Pen, 2), (4, Ink, 3) and (5, Pencil, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Paint and Pen have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This query returns exactly Glue, Ink and Pen. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 1), (2, Glue, 2), (3, Eraser, 1), (4, Ink, 2) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Glue, Ink and Pen have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This query returns exactly Glue and Tape. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Pencil, 3), (2, Glue, 2), (3, Tape, 2), (4, Folder, 1) and (5, Marker, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Glue and Tape have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This query returns exactly Eraser and Tape. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 3), (2, Pencil, 2), (3, Paint, 2), (4, Tape, 3) and (5, Ink, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** York
+- **Explanation:** Eraser and Tape have SupplierID 3, and Supplier 3 is in York, so the WHERE clause names York.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-3-1-b-rle-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
 
 ### 1. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Encode EEAAAAAEEBBBBBCCC using run length encoding.

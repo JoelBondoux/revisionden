@@ -309,6 +309,9 @@ approval.
 Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
 waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
 how many times round robin switches, and which process runs at a given time. All list `facts` and
+
+Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
+condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
 need individual human approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
