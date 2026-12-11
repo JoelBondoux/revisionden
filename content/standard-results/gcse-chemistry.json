@@ -930,7 +930,7 @@
       ],
       "verification": {
         "status": "verified",
-        "version": 1,
+        "version": 2,
         "checks": [
           {
             "name": "grounded-writing",
