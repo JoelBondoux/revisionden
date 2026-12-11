@@ -299,6 +299,11 @@ four hexadecimal numbers is largest (multiple choice), what one digit is worth i
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
 
+Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
+waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
+how many times round robin switches, and which process runs at a given time. All list `facts` and
+need individual human approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual
