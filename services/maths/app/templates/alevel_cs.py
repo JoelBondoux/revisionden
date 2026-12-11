@@ -1301,6 +1301,8 @@ LOOK_ALIKE = {
     "cs-fp-align": ("fp-align-shift",),
     "cs-fp-precision": ("fp-precision-loss",),
     "cs-fp-denary": ("fp-sum-denary",),
+    "cs-sql-which-condition": ("sql-which-condition",),
+    "cs-sql-join-town": ("sql-join-town",),
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),

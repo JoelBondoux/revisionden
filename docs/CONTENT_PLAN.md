@@ -299,6 +299,10 @@ four hexadecimal numbers is largest (multiple choice), what one digit is worth i
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
 
+Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
+condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
+need individual human approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual
