@@ -478,6 +478,17 @@ first), in `alevel_cs_programs.py`. Each has its own family:
 - `lmc-missing-input` (`cs-lmc-missing-input`): given the first input and the output, what was
   the second input (reversed arithmetic)?
 
+More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 families first), in
+`alevel_cs_programs.py`. Each has its own family:
+
+- `recursion-call-count` (`cs-recursion-calls`): how many times a two-branch recursive function
+  is called in all, counting the first call. The engine runs the same program with a global
+  counter added; the recheck uses the recurrence 1 + calls(n - 1) + calls(n - 2) and checks each
+  count the explanation lists.
+- `recursion-missing-base` (`cs-recursion-missing-base`): the program prints a stated number; what
+  is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
+  exactly one; the recheck subtracts the sum f adds on its way down.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no

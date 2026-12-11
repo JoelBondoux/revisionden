@@ -208,6 +208,7 @@ RULE_TEMPLATES = {
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
+    "recursion-call-count", "recursion-missing-base",
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after", "lmc-missing-input",
@@ -442,6 +443,8 @@ LOOK_ALIKE = {
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
+    "cs-recursion-calls": {"recursion-call-count"},
+    "cs-recursion-missing-base": {"recursion-missing-base"},
     "cs-fp-which-normalised": {"fp-which-normalised"},
     "cs-fp-largest": {"fp-largest-value"},
     "cs-fp-compare": {"fp-compare"},
