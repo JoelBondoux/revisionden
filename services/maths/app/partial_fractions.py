@@ -3,11 +3,16 @@
 ``partial_fractions``: ``expression`` (the rational function), ``answer``; optional ``variable``.
 Returns ``None`` when right, or the reason it is not. Bad input raises ``ValueError``.
 
-Written as partial fractions means a sum of terms, each either a polynomial or a constant over a
-power of one linear factor, with no two terms over the same denominator.
+Written as partial fractions means a sum of terms, with no two terms over the same denominator,
+each either a polynomial, a constant over a power of one linear factor, or a linear numerator
+(Ax + B, either of which may be zero) over a power of one quadratic factor that does not
+factorise: one with number coefficients and a negative discriminant (x^2 + 1, x^2 + 2x + 5).
+x^2 - 2 factorises, with surds, so 1/(x^2 - 2) is not a partial fraction; nor is anything over a
+cubic or higher factor, which always factorises further over the real numbers.
 """
 
 from sympy import Add, Expr, Poly, Symbol, cancel, factor_list, fraction, together
+from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import read, same, undefined_somewhere, variable_of, written_domain
 
@@ -17,13 +22,24 @@ def _term_denominator(term: Expr, x: Symbol) -> Expr | None:
     numerator, denominator = fraction(together(term))
     if not denominator.has(x):
         return denominator / denominator if numerator.is_polynomial(x) else None
-    if numerator.has(x):
+    try:
+        _, factors = factor_list(denominator, x)
+        if len(factors) != 1:
+            return None
+        base, power = factors[0]
+        factor, top = Poly(base, x), Poly(numerator, x)
+    except BasePolynomialError:
         return None
-    _, factors = factor_list(denominator, x)
-    if len(factors) != 1 or Poly(factors[0][0], x).degree() != 1:
+    if factor.degree() == 2:
+        a, b, c = factor.all_coeffs()
+        # Does not factorise over the real numbers: decided only for number coefficients.
+        if any(part.free_symbols for part in (a, b, c)) or (b**2 - 4 * a * c < 0) != True:  # noqa: E712
+            return None
+    elif factor.degree() != 1:
         return None
-    base, power = factors[0]
-    return Poly(base, x).monic().as_expr() ** power
+    if top.degree() >= factor.degree():
+        return None
+    return factor.monic().as_expr() ** power
 
 
 def _terms(expr: Expr) -> list[Expr]:
