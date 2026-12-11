@@ -164,10 +164,11 @@ function definitionOf(item) {
 /**
  * The facts an item may rely on, numbered as the reviewer sees them: the item's own declared
  * facts, then each standard result in its relies_on that exists and is verified (lead ruling
- * 2026-12-01, format agreed with S4 on #570). Unverified, missing or unlisted results are left
- * out, so a claim leaning on them stays unbacked.
+ * 2026-12-01, format agreed with S4 on #570), then each fact row in its relies_on_facts that
+ * exists, is verified (owner-approved) and is not held (lead 2026-12-11). Anything else is left
+ * out, so a claim leaning on it stays unbacked.
  */
-export function declaredFacts(item, standardResults = new Map()) {
+export function declaredFacts(item, standardResults = new Map(), factRows = new Map()) {
   const own = (Array.isArray(item.facts) ? item.facts : []).map((f) => ({
     statement: f.statement,
   }));
@@ -175,10 +176,18 @@ export function declaredFacts(item, standardResults = new Map()) {
     .map((id) => standardResults.get(id))
     .filter((r) => r && r.verification?.status === 'verified')
     .map((r) => ({ statement: r.statement, resultId: r.id, route: r.route }));
-  return [...own, ...results];
+  const rows = (Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [])
+    .map((id) => factRows.get(id))
+    .filter((r) => r && r.verification?.status === 'verified' && r.held !== true)
+    .map((r) => ({ statement: r.statement, factRowId: r.id }));
+  return [...own, ...results, ...rows];
 }
 
-export function reviewPrompt(item, { standardResults, claimScope } = {}) {
+/** The audit name of a shared fact: "standard result <id>", "fact row <id>", or null if own. */
+const sharedName = (f) =>
+  f.resultId ? `standard result ${f.resultId}` : f.factRowId ? `fact row ${f.factRowId}` : null;
+
+export function reviewPrompt(item, { standardResults, factRows, claimScope } = {}) {
   const scope = claimScopeOf(claimScope);
   const answerPath = scope === 'answer-path';
   const shown = Object.fromEntries(
@@ -276,13 +285,16 @@ export function reviewPrompt(item, { standardResults, claimScope } = {}) {
   // a matching claim is checked elsewhere (step 4b, or a person), so it is not "unsupported", but
   // a false or misapplied one is still an error, and anything neither cited nor declared still
   // needs a source.
-  const allFacts = declaredFacts(item, standardResults);
-  const ownCount = allFacts.filter((f) => !f.resultId).length;
+  const allFacts = declaredFacts(item, standardResults, factRows);
+  const ownCount = allFacts.filter((f) => !sharedName(f)).length;
+  const resultCount = allFacts.filter((f) => f.resultId).length;
   const definition = item.needs_human_approval ? definitionOf(item) : null;
   const factLine = (f, i) =>
     f.resultId
       ? `${i + 1}. ${f.statement} (standard result ${f.resultId}; route: ${f.route})`
-      : `${i + 1}. ${f.statement}`;
+      : f.factRowId
+        ? `${i + 1}. ${f.statement} (fact row ${f.factRowId}; approved by the owner)`
+        : `${i + 1}. ${f.statement}`;
   const declared =
     allFacts.length || definition
       ? [
@@ -293,10 +305,16 @@ export function reviewPrompt(item, { standardResults, claimScope } = {}) {
                 ...allFacts.slice(0, ownCount).map(factLine),
               ]
             : []),
-          ...(allFacts.length > ownCount
+          ...(resultCount
             ? [
                 `Shared standard results this item relies on (each verified once for every item that uses it), numbered as declared facts${ownCount ? ' after the ones above' : ''}:`,
-                ...allFacts.map(factLine).slice(ownCount),
+                ...allFacts.map(factLine).slice(ownCount, ownCount + resultCount),
+              ]
+            : []),
+          ...(allFacts.length > ownCount + resultCount
+            ? [
+                `Fact rows this item relies on (each approved by the owner once for every item that uses it), numbered as declared facts${ownCount + resultCount ? ' after the ones above' : ''}:`,
+                ...allFacts.map(factLine).slice(ownCount + resultCount),
               ]
             : []),
           ...(definition
@@ -344,14 +362,14 @@ export function reviewPrompt(item, { standardResults, claimScope } = {}) {
 }
 
 /** Audit notes for the declared facts the reviewer relied on ("relied on declared fact 1 (...)"). */
-function relied(item, numbers, standardResults) {
-  const facts = declaredFacts(item, standardResults);
+function relied(item, numbers, standardResults, factRows) {
+  const facts = declaredFacts(item, standardResults, factRows);
   return numbers
     .filter((n) => Number.isInteger(n) && n >= 1 && n <= facts.length)
     .map((n) => {
       const f = facts[n - 1];
-      return f.resultId
-        ? `relied on standard result ${f.resultId} (declared fact ${n})`
+      return sharedName(f)
+        ? `relied on ${sharedName(f)} (declared fact ${n})`
         : `relied on declared fact ${n} (${f.statement})`;
     });
 }
@@ -397,20 +415,18 @@ function quotedIn(text, words) {
  * backing_quote. A quoted source needs quoted text: a citation by location only never backs a
  * claim. With `strategy`, only a verified standard result the item relies on can back it.
  */
-export function backing(item, problem, { standardResults, strategy = false } = {}) {
+export function backing(item, problem, { standardResults, factRows, strategy = false } = {}) {
   const ref = problem.backed_ref;
   const words = problem.backing_quote;
   const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
   if (strategy && problem.backed_by !== 'declared_fact') return null;
   switch (problem.backed_by) {
     case 'declared_fact': {
-      const facts = declaredFacts(item, standardResults);
+      const facts = declaredFacts(item, standardResults, factRows);
       if (!inRange(facts)) return null;
       const f = facts[ref - 1];
       if ((strategy && !f.resultId) || !quotedIn(f.statement, words)) return null;
-      return f.resultId
-        ? `declared_fact ${ref} (standard result ${f.resultId})`
-        : `declared_fact ${ref}`;
+      return sharedName(f) ? `declared_fact ${ref} (${sharedName(f)})` : `declared_fact ${ref}`;
     }
     case 'definition': {
       const definition = item.needs_human_approval ? definitionOf(item) : null;
@@ -438,7 +454,7 @@ export function backing(item, problem, { standardResults, strategy = false } = {
 export async function runAdversarialReview(
   item,
   provider,
-  { now = () => new Date(), standardResults, claimScope } = {},
+  { now = () => new Date(), standardResults, factRows, claimScope } = {},
 ) {
   const scope = claimScopeOf(claimScope);
   const {
@@ -446,7 +462,7 @@ export async function runAdversarialReview(
     modelVersion,
     responseId = null,
   } = await provider.complete({
-    ...reviewPrompt(item, { standardResults, claimScope: scope }),
+    ...reviewPrompt(item, { standardResults, factRows, claimScope: scope }),
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
@@ -479,7 +495,8 @@ export async function runAdversarialReview(
   const needsSource = (p) =>
     (p.kind === 'unsupported_claim' && !pureComputation(p) && !bareStrategy(p)) ||
     (p.kind === 'computation' && !pureComputation(p));
-  const backs = (p) => backing(item, p, { standardResults, strategy: content(p) === 'strategy' });
+  const backs = (p) =>
+    backing(item, p, { standardResults, factRows, strategy: content(p) === 'strategy' });
   const backed = (p) => needsSource(p) && backs(p) !== null;
   // Answer-path mode (owner approved 2026-12-08): in the hint and the explanation a claim needs
   // no quote. Only the sourcing kinds are let through; a false, doubtful, wrong or badly worded
@@ -551,7 +568,7 @@ export async function runAdversarialReview(
       notes: [
         found,
         ...notCounted,
-        ...relied(item, reliedOn, standardResults),
+        ...relied(item, reliedOn, standardResults, factRows),
         ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
         ...(scope === 'strict' ? [] : [`claim scope ${scope}`]),
       ].join('; '),
@@ -568,11 +585,13 @@ export async function runAdversarialReview(
 export async function runReviewTwice(
   item,
   provider,
-  { now = () => new Date(), standardResults, claimScope } = {},
+  { now = () => new Date(), standardResults, factRows, claimScope } = {},
 ) {
   const runs = [];
   for (let i = 0; i < 2; i += 1)
-    runs.push(await runAdversarialReview(item, provider, { now, standardResults, claimScope }));
+    runs.push(
+      await runAdversarialReview(item, provider, { now, standardResults, factRows, claimScope }),
+    );
   const { result, notes, tool_version } = combineRuns(
     runs.map((r) => ({
       passed: r.result === 'pass',

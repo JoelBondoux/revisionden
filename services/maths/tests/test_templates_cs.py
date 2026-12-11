@@ -206,7 +206,8 @@ RULE_TEMPLATES = {
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
-    "local-and-global", "global-final-value", "scope-start-value", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
+    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
@@ -435,6 +436,9 @@ LOOK_ALIKE = {
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},
+    "cs-scope-local-names": {"scope-local-names"},
+    "cs-scope-error-variable": {"scope-error-variable"},
+    "cs-scope-which-changes": {"scope-which-changes"},
 }
 
 

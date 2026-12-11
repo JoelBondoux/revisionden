@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run } from './model-check-cli.mjs';
@@ -773,4 +774,79 @@ test('a ledger write that fails after an item stops the run before the next item
     out.lines.join('\n'),
     /Stopped on an error: the ledger could not be written \(disk full\)/,
   );
+});
+
+// Fact rows (lead 2026-12-11, after #823): the CLI loads the fact tables, shows the reviewer each
+// verified, unheld row the item relies on, and on a two-run pass pins each shown row in
+// verification.relies_on_fact_hashes (the SHA-256 of its statement, as the validator checks).
+const FACT = 'Fixture fact row: the fixture compound has formula FX2.';
+const sha = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+async function contentWithFactRows(items, rows) {
+  const root = await contentDir(items);
+  await mkdir(join(root, 'fact-tables'), { recursive: true });
+  await writeFile(
+    join(root, 'fact-tables/fixture.json'),
+    JSON.stringify({ subject: 'fixture-subject', rows }),
+  );
+  return root;
+}
+const factRowFixture = (id, status = 'verified', held) => ({
+  id,
+  topic: 'fixture-leaf',
+  statement: `${FACT} (${id})`,
+  tier: 'foundation',
+  source_route: 'curriculum',
+  ...(held === undefined ? {} : { held }),
+  citations: [],
+  verification: { status, version: 1, checks: [] },
+});
+
+test('a two-run pass pins each shown fact row, and only those', async () => {
+  const rows = [
+    factRowFixture('fixture-fact-ok'),
+    factRowFixture('fixture-fact-draft', 'draft'),
+    factRowFixture('fixture-fact-held', 'draft', true),
+  ];
+  const relyingOnRows = {
+    ...item,
+    relies_on_facts: ['fixture-fact-ok', 'fixture-fact-draft', 'fixture-fact-held'],
+    verification: {
+      ...item.verification,
+      relies_on_fact_hashes: { 'fixture-fact-draft': '0'.repeat(64) },
+    },
+  };
+  const root = await contentWithFactRows([relyingOnRows], rows);
+  const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 0);
+  assert.match(reviewer.prompts[0], /fact row fixture-fact-ok; approved by the owner/);
+  assert.doesNotMatch(reviewer.prompts[0], /fixture-fact-draft|fixture-fact-held/);
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.deepEqual(saved.verification.relies_on_fact_hashes, {
+    'fixture-fact-ok': sha(`${FACT} (fixture-fact-ok)`),
+  });
+});
+
+test('a pass that shows no fact rows leaves no fact-row hashes behind', async () => {
+  const relyingOnDraft = {
+    ...item,
+    relies_on_facts: ['fixture-fact-draft'],
+    verification: {
+      ...item.verification,
+      relies_on_fact_hashes: { 'fixture-fact-draft': '0'.repeat(64) },
+    },
+  };
+  const root = await contentWithFactRows(
+    [relyingOnDraft],
+    [factRowFixture('fixture-fact-draft', 'draft')],
+  );
+  await run(['--content', root, '--review', 'gemini', ...(await cap()), '--write'], {
+    ...io(),
+    providerFor: () => recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] }),
+  });
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal('relies_on_fact_hashes' in saved.verification, false);
 });

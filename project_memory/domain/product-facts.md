@@ -158,8 +158,30 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics standard results (S9, lead 2026-12-11):
+  `content/standard-results/alevel-physics.json` holds the 79 lines of that list as data, in
+  the list's order. Each
+  statement is the draft row's own cells under their column headings, and
+  `scripts/content/alevel-physics-results.test.mjs` rebuilds it from the draft, so a wording
+  change in either place fails. Routes: lines 1 to 16 `quote` (DfE A-level document); 17 to 33
+  `quote` (the DfE GCSE equation as stating citation, plus the "build on" paragraph as scope);
+  34 to 39 the six BIPM constants, filed as `definition` because the quote route accepts only
+  DfE or gov.uk documents, cited by location with no quote-check (the BIPM host is not on the
+  quote checker's source list); 40 to 79 `definition`, citing only the DfE bullet that names
+  the topic. Quote check: 73 of 73 quoted lines exact. The `ask` questions are the build
+  session's and were not part of what the owner read. Held, not in the data: G, the
+  permittivity of free space, the electron, proton and neutron masses and the atomic mass unit
+  (no permitted source), the five parked equations and the two flux definitions. The paid
+  "quote states the result" check has not been run.
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
+  Owner sign-off (recorded by the lead, 2026-12-11): the owner accepted lines 1 to 79 on
+  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. 44
+  `definition` lines are `verified` with a `human-approval` check. Lines 73 and 75 are back
+  to `draft` with no approval: they say "magnitude" but use signed charges, so the formula as
+  written can be negative (review finding, 2026-12-11); a reworded line needs the owner. The 33 `quote` lines
+  stay `draft` until the paid "quote states the result" check, which needs the owner's
+  go-ahead.
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
@@ -1157,6 +1179,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
   (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
   growth, it is not a bound on time: the engine's budget is.
+- A number is a number as written, in every A-Level method (S6, 2026-12-10): an answer that
+  reads as a number, and every number a method is given (a point, a limit, a gradient, a centre,
+  a radius), has no letter in it (2x/x is not 2, 3 + 0/k is not 3) and is real in every part
+  (3 + sqrt(-1) - sqrt(-1) is not 3). One rule, `number_as_written` in
+  `services/maths/app/calculus.py`, applied by `content_check` to every accepted answer and in
+  the shared rounding path (`decimal_places`, `significant_figures`, `tolerance`), which used to
+  skip each method's own checks. The reader's as-written tree (`parse(text, evaluate=False)`)
+  has nothing worked out in it, not even inside a modulus (|sqrt(-4)| is not already 2). And a
+  power is defined where the point-by-point rule gives it a value: x^(1/3) for x >= 0 only, 0^x
+  for x >= 0 only (`piece_domain`); for a periodic base, sin(x)^(1/3), in every period of the
+  interval asked about, and undecided over all the reals. These are content checks (item answers); live marking of
+  typed working (`/check-working`) reads through the same `parse`.
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
   Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
@@ -1520,6 +1554,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
+  (which variables are local to a procedure), `scope-error-variable` (which variable stops a
+  program because it is out of scope) and `scope-which-changes` (which of three procedures changes
+  a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
+  `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
+  approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1563,7 +1603,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `verification.relies_on_fact_hashes` (row id to SHA-256 of the statement, as `statement_sha256`).
   The validator refuses an unknown or held row (even on a draft item), a hash for an unlisted row
   and a stale hash (reworded row); a verified item needs every row verified (owner-approved, not
-  held) and pinned. `docs/VERIFICATION.md` section 3.
+  held) and pinned. The reviewer sees each verified, unheld row as a numbered declared fact
+  ("fact row <id>; approved by the owner"), and a two-run review pass writes
+  `relies_on_fact_hashes` for the shown rows only. `docs/VERIFICATION.md` section 3.
 - Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,

@@ -36,18 +36,19 @@ import { runBlindMarking } from './blind-marking.mjs';
 import { runFactCheck } from './fact-check.mjs';
 import { createPythonChecker } from '../content/maths-engine.mjs';
 import { replaceInFile } from './content-files.mjs';
-import { meteredProviderFromEnv } from './fact-rows.mjs';
+import { factHash, meteredProviderFromEnv } from './fact-rows.mjs';
 import { providerFromEnv } from './providers.mjs';
 import { stamp, withCheck } from './record.mjs';
 import { createSpendCap, toolOf, worstCaseRequestCost } from './spend-cap.mjs';
 import { REPO_ROOT } from './sources.mjs';
 
 /**
- * The item with verification.relies_on_hashes set for every relied-on result the reviewer saw:
- * one that exists and is verified (agreed with S4). Hashing an unseen result would pin a review
- * that never judged it.
+ * The item with verification.relies_on_hashes set for every relied-on result the reviewer saw
+ * (one that exists and is verified, agreed with S4), and verification.relies_on_fact_hashes for
+ * every relied-on fact row the reviewer saw (one that exists, is verified and is not held, lead
+ * 2026-12-11). Hashing an unseen result or row would pin a review that never judged it.
  */
-function withReliesOnHashes(item, standardResults) {
+function withReliesOnHashes(item, standardResults, factRows = new Map()) {
   const ids = Array.isArray(item.relies_on) ? item.relies_on : [];
   const seen = (id) => standardResults.get(id)?.verification?.status === 'verified';
   const hashes = Object.fromEntries(
@@ -55,10 +56,20 @@ function withReliesOnHashes(item, standardResults) {
   );
   // A fresh pass replaces any stored hashes outright: one for a result the item no longer relies
   // on, or that is no longer verified, must not linger (train #594 review).
+  const rowIds = Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [];
+  const shownRow = (id) => {
+    const row = factRows.get(id);
+    return row?.verification?.status === 'verified' && row.held !== true;
+  };
+  const rowHashes = Object.fromEntries(
+    rowIds.filter(shownRow).map((id) => [id, factHash(factRows.get(id).statement)]),
+  );
   const verification = { ...item.verification };
   delete verification.relies_on_hashes;
-  if (Object.keys(hashes).length === 0) return { ...item, verification };
-  return { ...item, verification: { ...verification, relies_on_hashes: hashes } };
+  delete verification.relies_on_fact_hashes;
+  if (Object.keys(hashes).length) verification.relies_on_hashes = hashes;
+  if (Object.keys(rowHashes).length) verification.relies_on_fact_hashes = rowHashes;
+  return { ...item, verification };
 }
 
 const CAP_FLAGS = ['budget', 'max-output-tokens', 'prices', 'ledger'];
@@ -274,6 +285,10 @@ export async function run(argv, deps = {}) {
   const content = await loadContent(root);
   // Shared standard results (S4, #570): the reviewer sees the verified ones an item relies on.
   const standardResults = await loadStandardResults(root);
+  // Fact rows (lead 2026-12-11): the reviewer sees the verified, unheld rows an item relies on.
+  const factRows = new Map(
+    (content.factTables ?? []).flatMap(({ data }) => (data?.rows ?? []).map((r) => [r.id, r])),
+  );
   const schemes = new Map(content.markSchemes.map(({ data }) => [data.id, data]));
   // Extended answers have no single answer: they get blind marking of their exemplars instead.
   const blindMarking = (item, provider, opts) => {
@@ -293,7 +308,7 @@ export async function run(argv, deps = {}) {
   const worstItem = (data) =>
     (single ? 1 : 2) *
     worstCaseRequestCost(
-      { ...reviewPrompt(data, { standardResults, claimScope }), schema: REVIEW_SCHEMA },
+      { ...reviewPrompt(data, { standardResults, factRows, claimScope }), schema: REVIEW_SCHEMA },
       toolOf(reviewer),
       settings.limit,
       settings.prices,
@@ -318,7 +333,7 @@ export async function run(argv, deps = {}) {
         const run = essay ? blindMarking : step.run;
         // Each stage sees the checks recorded earlier in this run (the fact-check must know which
         // provider gave the blind answer just saved).
-        const r = await run(updated, step.provider, { now, standardResults });
+        const r = await run(updated, step.provider, { now, standardResults, factRows });
         if (step.explore) {
           // One run is never a review pass: print it for exploration and record nothing.
           out(
@@ -335,7 +350,7 @@ export async function run(argv, deps = {}) {
         // A two-run review pass pins each standard result the item relies on by the hash of its
         // statement, so the item must be reviewed again if a result's wording changes.
         if (step.name === 'adversarial-review' && r.result === 'pass') {
-          updated = withReliesOnHashes(updated, standardResults);
+          updated = withReliesOnHashes(updated, standardResults, factRows);
         }
       } catch (e) {
         out(`ERROR ${data.id}  ${step.name}  ${e.message}`);
