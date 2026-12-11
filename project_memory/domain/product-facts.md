@@ -1508,7 +1508,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
 - Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
-  test job 30 (usually 13-17), the maths engine (Python) tests 20 (usually 5-7, #800), the
+  test job 30 (usually 13-17), the maths engine (Python) tests 30 (usually 12-15, G23), the
   Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
   5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
   `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
