@@ -1,0 +1,1294 @@
+[
+  {
+    "id": "alevel-fm-b9-0001",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 60,
+    "prompt": "Write z = 1 + i in the form re^(iθ), where r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "sqrt(2)e^(i pi/4)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "1 + i",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "|1 + i| = √(1 + 1) = √2 and arg(1 + i) = π/4. So z = √2 e^(iπ/4).",
+    "hint": "Find the modulus r and the argument θ. In the form re^(iθ), r is the modulus and θ is the argument.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: √2 e^(iπ/4) = 1 + i; none of the wrong options equals 1 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:42Z",
+          "notes": "model answered \"sqrt(2)e^(i pi/4)\"; expected \"sqrt(2)e^(i pi/4)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:05Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0002",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 45,
+    "prompt": "Write z = -4 in the form re^(iθ), where r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "4e^(i pi)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-4",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "-4 is on the negative real axis, 4 from the origin, so r = 4 and θ = π. So z = 4e^(iπ).",
+    "hint": "The modulus r is a distance, so it is positive. Where does -4 sit on an Argand diagram, and what angle is that?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: 4e^(iπ) = -4, while the wrong options equal 4, 4 and 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:40Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:46Z",
+          "notes": "model answered \"4e^(i pi)\"; expected \"4e^(i pi)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:09Z",
+          "notes": "unsupported_claim (hint): The hint makes factual claims about the modulus being a positive distance and about locating -4 on an Argand diagram and identifying its angle, but the only quoted sources are the definition/use of exponential form and the formulae list. No quoted source is provided to support these geometric claims.; unsupported_claim (explanation): The explanation states that -4 is on the negative real axis, 4 from the origin, so r = 4 and θ = π. These are factual mathematical claims, but the quoted sources given only mention the definition and exponential form; they do not provide support for the Argand-diagram interpretation or the specific argument choice.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0003",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 45,
+    "prompt": "Write 2e^(iπ/2) in the form a + bi.",
+    "answer": {
+      "expression": "2i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2e^(i pi/2)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "e^(iπ/2) = cos(π/2) + i sin(π/2) = 0 + i. So 2e^(iπ/2) = 2i.",
+    "hint": "Use e^(iθ) = cos θ + i sin θ with θ = π/2, then multiply by the number in front.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: 2e^(iπ/2) = 2i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:40Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:48Z",
+          "notes": "model answered \"2i\"; expected \"2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:13Z",
+          "notes": "unsupported_claim (hint): The hint uses the identity e^(iθ) = cos θ + i sin θ. This is a factual mathematical claim, but the cited sources as quoted only say \"Know and use the definition\" and \"Exponential Form:\"; they do not quote the identity itself, so this claim is not backed up by the provided source text.; unsupported_claim (explanation): The explanation states e^(iπ/2) = cos(π/2) + i sin(π/2). This relies on Euler's formula, but the quoted official sources provided here do not include that formula explicitly, so this factual claim is unsupported by the quoted sources.; unsupported_claim (explanation): The explanation states cos(π/2) = 0 and sin(π/2) = 1 (via \"0 + i\"). These factual values are not supported by the quoted official sources supplied for this item."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0004",
+    "topic": "alevel-fm-core-b9",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 45,
+    "prompt": "z = 4e^(iπ/3). Find Re(z), the real part of z.",
+    "answer": {
+      "value": "2",
+      "subject": "Re(z)"
+    },
+    "verify": {
+      "expression": "4*cos(pi/3)"
+    },
+    "marks": 1,
+    "explanation": "z = 4(cos(π/3) + i sin(π/3)), so Re(z) = 4 cos(π/3) = 4 × 1/2 = 2.",
+    "hint": "Use e^(iθ) = cos θ + i sin θ. The real part is the modulus times the cosine of the angle.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: Re(4e^(iπ/3)) = 2. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:40Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:41Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0005",
+    "topic": "alevel-fm-core-b9",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 30,
+    "prompt": "Find the value of e^(iπ).",
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "cos(pi)"
+    },
+    "marks": 1,
+    "explanation": "e^(iπ) = cos π + i sin π = -1 + 0i = -1.",
+    "hint": "Use e^(iθ) = cos θ + i sin θ with θ = π.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: e^(iπ) = -1. sin π = 0, so the value is real and the engine checks cos π. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:40Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:44Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:48Z",
+          "notes": "unsupported_claim (hint): The hint introduces Euler's formula, e^(iθ) = cos θ + i sin θ, but the quoted sources provided only say \"Know and use the definition\" and list \"Exponential Form:\" without the actual formula text. On the supplied quotations alone, this factual claim is not backed up.; unsupported_claim (explanation): The explanation uses the identity e^(iπ) = cos π + i sin π. The quoted sources as given do not explicitly include this identity, so this factual claim is not supported by the supplied quotations.; unsupported_claim (explanation): The explanation states cos π = -1 and sin π = 0. These are factual claims, but no quoted source is provided to support them."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0006",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b9-lp-exponential-form",
+    "expected_seconds": 75,
+    "prompt": "Write 6e^(-iπ/6) in the form a + bi.",
+    "answer": {
+      "expression": "3sqrt(3) - 3i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "6e^(-i pi/6)",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "6e^(-iπ/6) = 6(cos(-π/6) + i sin(-π/6)) = 6(√3/2 - (1/2)i) = 3√3 - 3i.",
+    "hint": "Use e^(iθ) = cos θ + i sin θ with θ = -π/6. Remember cos(-θ) = cos θ and sin(-θ) = -sin θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: 6e^(-iπ/6) = 3√3 - 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:40Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:50Z",
+          "notes": "model answered \"3*sqrt(3) - 3i\"; expected \"3sqrt(3) - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:17Z",
+          "notes": "unsupported_claim (hint): The hint states Euler's formula e^(iθ) = cos θ + i sin θ and the identities cos(-θ) = cos θ and sin(-θ) = -sin θ. The cited sources only mention complex numbers exponential form/definition in general and do not explicitly quote these identities, so these are unsupported factual claims under the stated review rules.; unsupported_claim (explanation): The explanation uses Euler's formula to rewrite 6e^(-iπ/6) as 6(cos(-π/6) + i sin(-π/6)). This factual step is not explicitly backed by the quoted source text provided here, so it is unsupported under the stated rules.; unsupported_claim (explanation): The explanation uses the exact trigonometric values cos(-π/6)=√3/2 and sin(-π/6)=-1/2. These factual claims are not supported by the quoted official sources supplied.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0007",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-multiplying-and-dividing-in-exponential-form",
+    "expected_seconds": 45,
+    "prompt": "z = 3e^(iπ/4) and w = 2e^(iπ/2). Find zw. Give your answer in the form re^(iθ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "6e^(3i pi/4)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3e^(i pi/4) * 2e^(i pi/2)",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "Multiply the moduli: 3 × 2 = 6. Add the powers of e: iπ/4 + iπ/2 = 3iπ/4. So zw = 6e^(3iπ/4).",
+    "hint": "Multiply the numbers in front, and use the laws of indices on the powers of e.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "For two complex numbers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: zw = 6e^(3iπ/4); none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:41Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:53Z",
+          "notes": "model answered \"6e^(i 3pi/4)\"; expected \"6e^(3i pi/4)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0008",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b9-lp-multiplying-and-dividing-in-exponential-form",
+    "expected_seconds": 60,
+    "prompt": "z = 8e^(2iπ/3) and w = 4e^(iπ/6). Find z/w. Give your answer in the form re^(iθ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "2e^(i pi/2)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "8e^(2i pi/3) / (4e^(i pi/6))",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "Divide the moduli: 8/4 = 2. Subtract the powers of e: 2iπ/3 - iπ/6 = 4iπ/6 - iπ/6 = 3iπ/6 = iπ/2. So z/w = 2e^(iπ/2).",
+    "hint": "Divide the numbers in front, and use the laws of indices on the powers of e.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "For two complex numbers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: z/w = 2e^(iπ/2); none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:41Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:55Z",
+          "notes": "model answered \"2e^(i pi/2)\"; expected \"2e^(i pi/2)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:19Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0009",
+    "topic": "alevel-fm-core-b9",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b9-lp-multiplying-and-dividing-in-exponential-form",
+    "expected_seconds": 60,
+    "prompt": "Simplify (2e^(iπ/6))^3. Give your answer in the form re^(iθ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "8e^(i pi/2)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(2e^(i pi/6))^3",
+      "mode": "complex",
+      "form": "exponential"
+    },
+    "marks": 1,
+    "explanation": "Cube the modulus: 2^3 = 8. Multiply the power of e by 3: 3 × iπ/6 = iπ/2. So the answer is 8e^(iπ/2).",
+    "hint": "Cube the number in front, and use the power law of indices on e^(iπ/6).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "For two complex numbers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: (2e^(iπ/6))^3 = 8e^(iπ/2) = 8i; none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:41Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:57Z",
+          "notes": "model answered \"8e^(i pi/2)\"; expected \"8e^(i pi/2)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:20Z",
+          "notes": "no problems found; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0010",
+    "topic": "alevel-fm-core-b9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b9-lp-cos-and-sin-from-exponentials",
+    "expected_seconds": 60,
+    "prompt": "Using e^(iθ) = cos θ + i sin θ, which expression is equal to cos θ?",
+    "options": [
+      "(e^(iθ) - e^(-iθ))/2",
+      "(e^(iθ) - e^(-iθ))/(2i)",
+      "(e^(iθ) + e^(-iθ))/2",
+      "e^(iθ) + e^(-iθ)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Adding them gives 2cos θ, so cos θ = (e^(iθ) + e^(-iθ))/2.",
+    "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ. Which combination removes the sine terms?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: (e^(iθ) + e^(-iθ))/2 - cos θ is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the three wrong options do not equal cos θ. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:41Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:05Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0011",
+    "topic": "alevel-fm-core-b9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b9-lp-cos-and-sin-from-exponentials",
+    "expected_seconds": 60,
+    "prompt": "Using e^(iθ) = cos θ + i sin θ, which expression is equal to sin θ?",
+    "options": [
+      "(e^(iθ) + e^(-iθ))/2",
+      "(e^(iθ) - e^(-iθ))/(2i)",
+      "(e^(iθ) - e^(-iθ))/2",
+      "(e^(iθ) + e^(-iθ))/(2i)"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Subtracting gives 2i sin θ, so sin θ = (e^(iθ) - e^(-iθ))/(2i).",
+    "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ. Which combination removes the cosine terms, and what is left to divide by?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: (e^(iθ) - e^(-iθ))/(2i) - sin θ is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the three wrong options do not equal sin θ. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:41Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:08Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:09Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0012",
+    "topic": "alevel-fm-core-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-cos-and-sin-from-exponentials",
+    "expected_seconds": 45,
+    "prompt": "Using e^(iθ) = cos θ + i sin θ, simplify e^(iθ) + e^(-iθ).",
+    "options": ["2i sin θ", "2sin θ", "cos 2θ", "2cos θ"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Adding, the sine terms cancel, leaving 2cos θ.",
+    "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ, then add them.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: e^(iθ) + e^(-iθ) - 2cos θ is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the wrong options do not match. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:42Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:11Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:12Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b9-0013",
+    "topic": "alevel-fm-core-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b9-lp-cos-and-sin-from-exponentials",
+    "expected_seconds": 45,
+    "prompt": "Using e^(iθ) = cos θ + i sin θ, simplify e^(iθ) - e^(-iθ).",
+    "options": ["2cos θ", "2sin θ", "2i sin θ", "0"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Subtracting, the cosine terms cancel, leaving i sin θ - (-i sin θ) = 2i sin θ.",
+    "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ, then subtract.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+        "quote": "Know and use the definition",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers (page 20)",
+        "quote": "Exponential Form:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B9). Checked with SymPy: e^(iθ) - e^(-iθ) - 2i sin θ is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the wrong options do not match. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:42Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:14Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  }
+]

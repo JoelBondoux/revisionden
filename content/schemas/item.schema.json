@@ -225,6 +225,12 @@
                   "circle_tangent",
                   "intersection",
                   "cartesian",
+                  "binomial",
+                  "choose",
+                  "sequence",
+                  "series_sum",
+                  "arithmetic",
+                  "geometric",
                   "equation",
                   "matrix_value",
                   "matrix_choice",
@@ -900,6 +906,223 @@
               },
               "additionalProperties": false,
               "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.value is the number named by find for the tangent there."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression", "find"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["coefficient", "valid_below", "approximation"]
+                },
+                "power": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.value is the coefficient of x to the power; or the k in |x| < k where the expansion is valid; or the first terms at x = at (an error where the expansion is not valid)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "n"],
+              "properties": {
+                "method": {
+                  "const": "choose"
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "r": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.value is nCr, or n! when r is left out."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "sequence"
+                },
+                "nth_term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "next": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["term", "period"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sequence given by nth_term (a formula in n), or by first and next (the next term in terms of x, the term before). answer.value is the n-th term, or the least number of terms after which the sequence repeats."
+            },
+            {
+              "type": "object",
+              "required": ["method", "term", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "series_sum"
+                },
+                "term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "index": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "lower": {
+                  "type": "integer"
+                },
+                "upper": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "const": "infinity"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Sigma notation: the engine adds the term up from lower to upper. upper may be \"infinity\" only for a geometric term whose ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["term", "sum", "first", "difference", "number_of_terms", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "last": {
+                  "$ref": "#/$defs/maths"
+                },
+                "total": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "An arithmetic sequence given by first and difference, or by two of its terms. answer.value is the number named by find (number_of_terms with last or total; least_n with exactly one of term_above, term_below, sum_above, sum_below)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["term", "sum", "sum_to_infinity", "first", "ratio", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "A geometric sequence given by first and ratio, or by two of its terms (with ratio_sign when two ratios are possible). answer.value is the number named by find; sum_to_infinity is an error unless the ratio is between -1 and 1."
             }
           ]
         },
@@ -1524,6 +1747,92 @@
               },
               "additionalProperties": false,
               "description": "The engine eliminates the parameter; answer.expression is the Cartesian equation. Where the parametric equations trace only part of that curve, x_range (or y_range) must state the part, and the engine checks it."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.expression is the full expansion (a positive whole power), or with terms the first terms in ascending powers of x: exactly those, no more and no fewer."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["nth_term", "sum_formula"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term, or the sum of the first n terms, as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["nth_term"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term as an expression in n."
             }
           ]
         },
@@ -1563,7 +1872,10 @@
                       "circle",
                       "circle_tangent",
                       "intersection",
-                      "cartesian"
+                      "cartesian",
+                      "binomial",
+                      "arithmetic",
+                      "geometric"
                     ]
                   }
                 }

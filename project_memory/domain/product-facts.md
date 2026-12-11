@@ -977,10 +977,36 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
   Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
   pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
-  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
-  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  be cited by location only, which is still to do. All eight optional papers are in scope after Core
+  Pure (owner, 2026-12-01) and are not in the tree yet. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
+  `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
+  each, all with a hint and an explanation. 100 are checked by the maths engine: 40 numeric (a
+  real value) and 60 worked maths with a one-line answer in complex mode (a complex number or a
+  root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
+  check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
+  individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
+  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
+- A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
+  `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
+  with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
+  answer is a matrix typed by rows (matrix mode), 27 numeric (a determinant or one entry worked
+  out in matrix mode, or plain arithmetic), and 41 multiple choice whose options carry engine
+  claims (the engine proves the key and disproves every other option). 6 multiple-choice items
+  ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
+  how planes meet); the engine cannot derive those, and they are listed in the sourcing record
+  for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
+  each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -1040,6 +1066,36 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
   when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
   error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
+- A-Level sequences and series methods (S6, 2026-12-01): `binomial` (the engine expands
+  (a + bx)^n: the full expansion, the first terms, one coefficient, the range of validity |x| < k
+  for a power that is not a positive whole number, or an approximation, which is refused outside
+  that range), `choose` (nCr and n!), `sequence` (a term or the period of a formula or a
+  recurrence, in exact fractions; increasing, decreasing, periodic or neither as a fact proof),
+  `series_sum` (sigma notation added term by term; to infinity only for a geometric term with
+  ratio between -1 and 1), `arithmetic` and `geometric` (from first term and difference or
+  ratio, or from two terms; term, sum, number of terms, the first term to pass a value, and sum
+  to infinity only when the ratio is between -1 and 1). Limits: 20 terms of an expansion, 1,000
+  steps of a recurrence, 10,000 terms of a sum. As written (self-review, 2026-12-09): a binomial
+  expression must have the form (a + bx)^n as written, a binomial answer must be defined
+  wherever the expansion is used (8x^4/x is not 8x^3), and a formula answer in n must be defined
+  at every term. "Every term" means every whole number the formula is used at, not every real
+  number (review, 2026-12-10): (4n - 1)(2n - 3)/(2n - 3) and 2(-3)^(n - 1) are accepted, and a
+  formula with no value at some term (0/(n - 200)) is refused for an nth-term or sum-formula
+  answer, for a period or a periodic, increasing or decreasing claim, and for the term of a sum
+  to infinity. Undecided is an error. A numeric answer is real in every part as written, like
+  the givens: 120 + sqrt(-1) - sqrt(-1) is an error, not 120. A binomial's bracket and power
+  are taken from the form as written, so (1 + x)^1 is read as a power, and a constant in it that
+  is not real is an error even when it cancels. The written power has no letter in it, and a
+  power of a power is only combined when the outer power is whole (sqrt((x - 1)^2) is refused,
+  1/(1 - 3x)^2 is read; 1/sqrt(1 + x) is read because its bracket is positive near 0). Own
+  review, 2026-12-10: a field that holds a number has no letter in it as written (x/x is not 1,
+  35 + 0/x is not 35) and a formula, given or answer, only its own letter; 0 to a power that is not
+  positive and a fractional power of a negative number count as not defined at a term; a
+  binomial expansion answer must be written expanded (the live-marking rule); `neither` is
+  judged from `from_term`; arithmetic formulas are compared at the terms, as geometric ones
+  are. Not yet closed, in shared code: a modulus hides a part that is not real
+  (|sqrt(-4)| reads as 2), and an answer compared with rounding or a tolerance is not checked
+  as written. In `services/maths/app/sequences.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
