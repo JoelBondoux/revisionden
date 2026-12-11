@@ -1547,7 +1547,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `verification.relies_on_fact_hashes` (row id to SHA-256 of the statement, as `statement_sha256`).
   The validator refuses an unknown or held row (even on a draft item), a hash for an unlisted row
   and a stale hash (reworded row); a verified item needs every row verified (owner-approved, not
-  held) and pinned. `docs/VERIFICATION.md` section 3.
+  held) and pinned. The reviewer sees each verified, unheld row as a numbered declared fact
+  ("fact row <id>; approved by the owner"), and a two-run review pass writes
+  `relies_on_fact_hashes` for the shown rows only. `docs/VERIFICATION.md` section 3.
 - Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
