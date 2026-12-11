@@ -19,7 +19,7 @@ test('content validation runs the whole-bank exact check (units, equations, shee
 });
 
 test('the maths engine tests run in parallel, with the timing tests on their own after (G23)', () => {
-  // About 14 minutes one at a time; under 6 across a 4-core runner. The budget tests time real
+  // 12-17 minutes one at a time on CI; about 8-9 in parallel (#871). The budget tests time real
   // seconds (stopped within 1-2 s), and one failed once in about 23 runs with twice as many
   // workers as cores, so they run alone and add to the same coverage report.
   const python = job('python');
