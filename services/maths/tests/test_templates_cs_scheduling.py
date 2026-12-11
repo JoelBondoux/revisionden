@@ -31,7 +31,20 @@ RECORDS = {
                   "explanation lists is right.",
     "round-robin-finish": "the process finishes at that time, and each turn the explanation "
                           "lists is right.",
+    "sched-waiting": "the process waits that long, and the run times, finish, arrival and need "
+                     "the explanation states are right.",
+    "sched-which-algorithm": "exactly one of the three algorithms gives the run the question "
+                             "lists, and the runs the explanation gives for each are right.",
+    "sched-sjf-saving": "the average waiting time falls by that much, and the runs and waiting "
+                        "times the explanation gives for both algorithms are right.",
+    "rr-switches": "the processor switches that many times, and each turn the explanation lists "
+                   "is right.",
+    "srt-running-at": "that process runs in that time unit, and each stretch of processor time "
+                      "the explanation lists is right.",
 }
+NEW_FORMS = {"sched-waiting": "cs-sched-waiting", "sched-which-algorithm": "cs-sched-which",
+             "sched-sjf-saving": "cs-sched-saving", "rr-switches": "cs-sched-switches",
+             "srt-running-at": "cs-sched-running-at"}
 ALGORITHM = {"fcfs-finish": scheduling.fcfs, "sjf-finish": scheduling.sjf,
              "srt-finish": scheduling.srt}
 
@@ -44,7 +57,7 @@ def _recheck(template, seed, change):
     return cross_check(template, draw_params(template, seed), change(make_item(template, seed, NOW)))
 
 
-def test_scheduling_has_its_five_templates_and_about_thirty_five_items():
+def test_scheduling_has_its_templates_and_about_thirty_five_items():
     assert {_slug(t) for t in SCHEDULING} == set(RECORDS)
     assert len(SCHEDULING) * build.COURSES["alevel-cs"].count >= 35
 
@@ -109,6 +122,10 @@ def _wrong_answer(item):
     first = item["answer"]["accepted"][0]
     if first.isdigit():
         wrong = [str(int(first) + 1)]
+    elif " " in first and "," not in first:  # an algorithm's name
+        wrong = ["round robin"]
+    elif len(first) == 1:  # a process letter
+        wrong = ["Z"]
     else:  # an order: swap the first two letters
         letters = first.split(", ")
         letters[0], letters[1] = letters[1], letters[0]
@@ -190,3 +207,61 @@ def test_round_robin_targets_need_more_than_one_turn():
         assert need > quantum
         run = scheduling.round_robin(processes, quantum)
         assert item["answer"]["accepted"] == [str(run.finish[target])]
+
+
+@pytest.mark.parametrize("slug", list(NEW_FORMS))
+def test_each_new_scheduling_form_has_its_own_family(slug):
+    template = next(t for t in SCHEDULING if _slug(t) == slug)
+    assert template.look_alike == NEW_FORMS[slug]
+
+
+def _form(slug):
+    return next(t for t in SCHEDULING if _slug(t) == slug)
+
+
+def test_the_waiting_time_is_finish_minus_arrival_minus_need():
+    for item in generate(_form("sched-waiting"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        target = re.search(r"does process ([A-Z]) spend waiting", item["prompt"]).group(1)
+        assert item["answer"]["accepted"] == [str(scheduling.sjf(processes).waiting[target])]
+        assert int(item["answer"]["accepted"][0]) > 0
+
+
+def test_exactly_one_algorithm_gives_the_listed_run():
+    names = {"first come first served": scheduling.fcfs, "shortest job first": scheduling.sjf,
+             "shortest remaining time": scheduling.srt}
+    seen = set()
+    for item in generate(_form("sched-which-algorithm"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        listed = [(n, int(a), int(b)) for n, a, b in
+                  re.findall(r"([A-Z]) from (\d+) to (\d+)", item["prompt"])]
+        matches = [n for n, run in names.items() if run(processes).slices == listed]
+        assert matches == [item["answer"]["accepted"][0]]
+        seen.add(matches[0])
+    assert len(seen) >= 2
+
+
+def test_the_sjf_saving_is_the_drop_in_average_waiting_time():
+    for item in generate(_form("sched-sjf-saving"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        fcfs = sum(scheduling.fcfs(processes).waiting.values())
+        sjf = sum(scheduling.sjf(processes).waiting.values())
+        assert (fcfs - sjf) % len(processes) == 0 and fcfs > sjf
+        assert item["answer"]["accepted"] == [str((fcfs - sjf) // len(processes))]
+
+
+def test_round_robin_switches_are_the_turns_less_one():
+    for item in generate(_form("rr-switches"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        q = int(re.search(r"time quantum of (\d+) units", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(len(scheduling.round_robin(processes, q).slices) - 1)]
+
+
+def test_the_running_process_is_the_srt_one_and_differs_from_fcfs():
+    for item in generate(_form("srt-running-at"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        t = int(re.search(r"from time (\d+) to", item["prompt"]).group(1))
+        def at(run):
+            return next(n for n, a, b in run.slices if a <= t < b)
+        assert item["answer"]["accepted"] == [at(scheduling.srt(processes))]
+        assert at(scheduling.srt(processes)) != at(scheduling.fcfs(processes))

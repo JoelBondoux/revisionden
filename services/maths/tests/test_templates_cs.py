@@ -192,7 +192,8 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
-    "fp-align-shift", "fp-precision-loss", "fp-sum-denary",
+    "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
+    "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
@@ -212,6 +213,8 @@ RULE_TEMPLATES = {
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
+    "srt-running-at",
     # Strand 5b (SQL): each item declares how SQL behaves.
     "and-count", "or-items", "like-items", "join-items", "delete-count",
     "sql-which-condition", "sql-join-town",
@@ -272,7 +275,7 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
                   "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
-                  "fp-sum-denary"}
+                  "fp-sum-denary", "fp-largest-value", "fp-precision-gap"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
                "hexadecimal-missing-addend"}
 
@@ -439,6 +442,15 @@ LOOK_ALIKE = {
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
+    "cs-fp-which-normalised": {"fp-which-normalised"},
+    "cs-fp-largest": {"fp-largest-value"},
+    "cs-fp-compare": {"fp-compare"},
+    "cs-fp-gap": {"fp-precision-gap"},
+    "cs-sched-waiting": {"sched-waiting"},
+    "cs-sched-which": {"sched-which-algorithm"},
+    "cs-sched-saving": {"sched-sjf-saving"},
+    "cs-sched-switches": {"rr-switches"},
+    "cs-sched-running-at": {"srt-running-at"},
     "cs-sql-which-condition": {"sql-which-condition"},
     "cs-sql-join-town": {"sql-join-town"},
     "cs-boolean-which-row": {"boolean-which-row"},
@@ -826,3 +838,93 @@ def test_a_wrong_shifted_mantissa_in_the_alignment_explanation_is_caught():
                                      if m.group(1) != m.group(1)[::-1] else "becomes 1" + m.group(1),
                                      item["explanation"])
         assert cross_check(template, draw_params(template, seed), item), seed
+
+
+# Lead 2026-12-11: more forms on 1.4.1 (g) (floating point representation and normalisation),
+# each its own family and engine record, version 1.
+G_FORMS = {"fp-which-normalised": "cs-fp-which-normalised", "fp-largest-value": "cs-fp-largest",
+           "fp-compare": "cs-fp-compare", "fp-precision-gap": "cs-fp-gap"}
+
+
+@pytest.mark.parametrize("slug", list(G_FORMS))
+def test_each_new_representation_form_sits_on_1_4_1_g_with_its_own_family(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-g" and template.look_alike == G_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert "The recheck established that" in engine["notes"]
+
+
+def test_exactly_one_listed_mantissa_is_normalised_and_it_is_the_marked_option():
+    for item in generate(_fp_template("fp-which-normalised"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        normal = [o[0] != o[1] and set(o) != {"0"} for o in item["options"]]
+        assert normal.count(True) == 1 and item["answer"]["option"] == normal.index(True)
+        assert all(o in item["prompt"] for o in item["options"])
+
+
+def _format(prompt):
+    return [int(x) for x in re.search(r"the mantissa is (\d+) bits and the exponent is (\d+) "
+                                      r"bits", prompt).groups()]
+
+
+def test_the_largest_value_is_the_largest_mantissa_times_the_largest_power():
+    seen = set()
+    for item in generate(_fp_template("fp-largest-value"), 7, NOW):
+        m, e = _format(item["prompt"])
+        expected = (1 - Fraction(1, 2 ** (m - 1))) * Fraction(2) ** (2 ** (e - 1) - 1)
+        assert Fraction(item["answer"]["value"]) == expected
+        seen.add((m, e))
+    assert len({e for _, e in seen}) > 1 and len({m for m, _ in seen}) > 1
+
+
+def test_the_larger_number_is_not_the_one_with_the_larger_mantissa_alone():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-compare"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        va, vb = floating.decode(ma, ea), floating.decode(mb, eb)
+        assert va != vb and item["answer"]["accepted"][0] == ("A" if va > vb else "B")
+        # the mantissas alone point the other way, so the exponents matter
+        assert (_bits_value(ma) > _bits_value(mb)) != (va > vb)
+
+
+def test_the_precision_gap_is_the_last_mantissa_bit_times_the_power_of_two():
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        exponent = re.search(r"exponent ([01]{4})", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == Fraction(1, 128) * Fraction(2) ** _bits_value(exponent)
+
+
+G_BREAKS = {
+    "fp-largest-value": [r"worth ([\d.]+), and", r"worth (\d+), so", r"= ([\d.]+)\.$"],
+    "fp-compare": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+),"],
+    "fp-precision-gap": [r"the exponent [01]{4} is (-?\d+)", r"= ([\d.]+)\.$"],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in G_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_representation_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_reason_in_the_normalised_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-which-normalised")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = item["explanation"].replace("starts 01", "starts 00", 1).replace(
+            "starts 10", "starts 11", 1)
+        assert cross_check(template, draw_params(template, seed), item), seed
+
+
+def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change():
+    # Codex on #851: 01000111 + 1 = 01001000 changes four bits, so "differs only in its last
+    # bit" teaches a wrong increment rule. The gap is one unit of the last place's value.
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        for text in (item["hint"], item["explanation"]):
+            assert "only in its last bit" not in text and "differ by the last bit" not in text
+        assert "one unit of the last place" in item["explanation"]

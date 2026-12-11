@@ -417,6 +417,41 @@ ceiling 6). Each asks a different thing and has its own family:
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
 
+More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
+10 families first). Each has its own family and records what its recheck established
+(`FORM_ESTABLISHED`, version 1):
+
+- `fp-which-normalised` (`cs-fp-which-normalised`, multiple choice): which one of four listed
+  mantissas is normalised? The other three start 00 or 11. The recheck reads the mantissas back,
+  checks exactly one has first two bits that differ, and checks the first two bits the
+  explanation gives for each.
+- `fp-largest-value` (`cs-fp-largest`, numeric): the largest positive number a format can hold,
+  for mantissas of 5 to 8 bits and exponents of 3 to 5 bits (`_fp_format`). The engine decodes
+  0 then ones for both; the recheck works out (1 - 2^-(m-1)) x 2^(2^(e-1) - 1) itself.
+- `fp-compare` (`cs-fp-compare`): which of A and B is larger, drawn so the larger mantissa is the
+  smaller number (the exponents decide).
+- `fp-precision-gap` (`cs-fp-gap`, numeric): the difference between a number and the next larger
+  one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
+  the next mantissa, so a changed question mantissa is caught.
+
+More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
+in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
+function that the writer feeds the engine's schedule and the recheck feeds its own:
+
+- `sched-waiting` (`cs-sched-waiting`): how long a process waits under shortest job first (finish
+  less arrival less need; `WAIT_FACT`).
+- `sched-which-algorithm` (`cs-sched-which`): which of first come first served, shortest job
+  first and shortest remaining time gives a listed run; the three runs always differ and no tie
+  decides the shortest remaining time run.
+- `sched-sjf-saving` (`cs-sched-saving`): by how much the average waiting time falls when
+  shortest job first replaces first come first served (all arrive at time 0; the drop is a whole
+  number).
+- `rr-switches` (`cs-sched-switches`): how many times round robin switches between processes
+  (turns less one; a process's back-to-back turns count as one).
+- `srt-running-at` (`cs-sched-running-at`): which process runs in a given time unit under
+  shortest remaining time, drawn so first come first served would run a different one.
+- `parse_processes` no longer needs the process list at the start of the question.
+
 Reversed SQL forms on 1.3.2 (d) (lead 2026-12-11: topics furthest below 10 families first), in
 `alevel_cs_sql.py`. The question gives the result and asks for part of the query, so the `code`
 holds a placeholder (`condition`, `'?'`) and is not run as it stands; each has its own family:
@@ -616,7 +651,19 @@ exact decimals and the independent recheck are the ones physics already uses.
   21 formula rows can be drawn; the four with chlorine were added once the owner approved the
   chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
   check.
-- Not built yet: atom economy (after the relative formula mass batch is reviewed).
+- Fifth batch (2026-12-11): atom economy (DfE-C8.7.4, a separate-science leaf): 3 templates, 12
+  draft items. Each question states one owner-approved balanced equation row word for word
+  (`equation_row`; all 8 rows are used, named in `relies_on_facts`), names one product as the
+  desired product by its formula and gives the relative atomic masses. The desired product is
+  counted as many times as the equation shows, like each reactant. Three sets: one product
+  (always 100%; 3 items, the easy level, their own look-alike family `atom-economy-one-product`,
+  with a hint that says why without giving the number), two products with whole-number answers (4 items), and two products
+  rounded "to 1 decimal place", said in the question and recorded as `decimal_places` (5 of 6
+  questions). Rounding is exact: the engine checks the fraction and its half-up rounding, the
+  recheck confirms by whole-number comparison that the answer is within half a step, and no
+  answer sits on a boundary. The exact checkers also confirm that each equation balances
+  (`exact.chemical_equation`). A template may now set `count` when it has fewer different
+  questions than its course asks for.
 
 ## Later
 

@@ -121,7 +121,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
   given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
   `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
-  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
+  and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
+  `trig_graph` take the sides, angles, radius or function from the question, with the unit of
+  the angles stated. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -255,9 +257,9 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 80 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, and relative formula mass
-from the owner-approved formula rows).
+`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -298,6 +300,15 @@ Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
+
+Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
+items, which mantissa is normalised, the largest number a format holds, which of two numbers is
+larger, and the gap to the next larger number. All list `facts` and need individual human
+approval.
+
+Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
+waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
+how many times round robin switches, and which process runs at a given time. All list `facts` and
 
 Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
 condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
