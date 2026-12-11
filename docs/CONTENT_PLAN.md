@@ -258,9 +258,9 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 80 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, and relative formula mass
-from the owner-approved formula rows).
+`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -300,6 +300,11 @@ value). Each cites as its topic's other items do. All list
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
+approval.
+
+Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
+items, which mantissa is normalised, the largest number a format holds, which of two numbers is
+larger, and the gap to the next larger number. All list `facts` and need individual human
 approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which

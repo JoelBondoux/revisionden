@@ -221,6 +221,9 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   (DfE-C7.2.3). Each states one owner-approved formula row word for word and uses only
   owner-approved relative atomic masses. The four rows with chlorine are included: the owner
   approved the chlorine result naming its symbol (Cl) on 2026-12-11.
+- Fifth batch (2026-12-11): 12 draft items from 3 templates, atom economy (DfE-C8.7.4), from the
+  8 owner-approved balanced equations and the owner-approved relative atomic masses. Three
+  equations need rounding; the question says "to 1 decimal place".
 
 ## Open
 
