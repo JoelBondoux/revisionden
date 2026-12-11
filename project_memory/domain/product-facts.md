@@ -352,8 +352,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
@@ -1003,8 +1003,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   how planes meet); the engine cannot derive those, and they are listed in the sourcing record
   for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
   each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
-  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
-  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 7 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
 - A-Level Further Maths items, roots of polynomials (S7, 2026-12-01): 28 draft items for D1 and D2

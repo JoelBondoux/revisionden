@@ -393,7 +393,7 @@
     "difficulty": 3,
     "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
     "expected_seconds": 100,
-    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 3). Which lines through the origin are invariant lines of this transformation?",
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 3). Which lines through the origin are invariant lines of this transformation (lines that are mapped onto themselves)?",
     "options": [
       "The line y = x only",
       "Every line through the origin",
@@ -475,16 +475,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:18:52Z",
+          "at": "2026-12-11T00:03:08Z",
           "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:08:50Z",
-          "notes": "second_correct_option (option 1): 'Every line through the origin' is also correct if 'invariant lines' is interpreted in the standard A-level sense of lines mapped to themselves as sets, not pointwise. For the transformation (x,y) -> (2x,3y), a line y = mx maps to y = (3m/2)x, so the line is invariant exactly when m = 0, m undefined (the y-axis), or m maps to itself. The explanation assumes only setwise invariance and correctly finds x-axis and y-axis. However, the wording 'Which lines through the origin are invariant lines' can also be read as asking for all invariant lines among the family through the origin, making the marked option correct. The issue is that option 1 may tempt students if they think any line through the origin stays through the origin under a linear transformation. This makes the item potentially ambiguous rather than cleanly discriminating.; ambiguity (question): The phrase 'Which lines through the origin are invariant lines of this transformation?' is not fully precise about whether a line must map to itself as a set or whether merely mapping to another line through the origin counts. Since all lines through the origin are sent to lines through the origin by this linear transformation, some students may reasonably misread the intended meaning. The prompt should specify 'mapped onto themselves'.; confidence medium"
         }
       ]
     }
