@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "alevel-fm-h4-0001",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that arsinh(3/4) = ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(arsinh(3/4))"
+    },
+    "marks": 1,
+    "explanation": "arsinh x = ln(x + √(x^2 + 1)). With x = 3/4, x^2 + 1 = 25/16 and its square root is 5/4, so arsinh(3/4) = ln(3/4 + 5/4) = ln 2. So k = 2.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:51Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0002",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that arcosh(5/4) = ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(arcosh(5/4))"
+    },
+    "marks": 1,
+    "explanation": "arcosh x = ln(x + √(x^2 - 1)). With x = 5/4, x^2 - 1 = 9/16 and its square root is 3/4, so arcosh(5/4) = ln(5/4 + 3/4) = ln 2. So k = 2.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:53Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0003",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that artanh(1/2) = (1/2) ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(2*artanh(1/2))"
+    },
+    "marks": 1,
+    "explanation": "artanh x = (1/2) ln((1 + x)/(1 - x)). With x = 1/2, (1 + x)/(1 - x) = (3/2)/(1/2) = 3, so artanh(1/2) = (1/2) ln 3. So k = 3.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:54Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0004",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that arcosh(13/5) = ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "5",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(arcosh(13/5))"
+    },
+    "marks": 1,
+    "explanation": "arcosh x = ln(x + √(x^2 - 1)). With x = 13/5, x^2 - 1 = 144/25 and its square root is 12/5, so arcosh(13/5) = ln(13/5 + 12/5) = ln 5. So k = 5.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 5. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:55Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0005",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that artanh(3/5) = ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(artanh(3/5))"
+    },
+    "marks": 1,
+    "explanation": "artanh x = (1/2) ln((1 + x)/(1 - x)). With x = 3/5, (1 + x)/(1 - x) = (8/5)/(2/5) = 4, so artanh(3/5) = (1/2) ln 4 = ln 2. So k = 2.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:56Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0006",
+    "topic": "alevel-fm-core-h4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-logarithmic-form-values",
+    "expected_seconds": 90,
+    "prompt": "Given that arsinh(4/3) = ln k, where k is a positive whole number, find the value of k.",
+    "answer": {
+      "value": "3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "exp(arsinh(4/3))"
+    },
+    "marks": 1,
+    "explanation": "arsinh x = ln(x + √(x^2 + 1)). With x = 4/3, x^2 + 1 = 25/9 and its square root is 5/3, so arsinh(4/3) = ln(4/3 + 5/3) = ln 3. So k = 3.",
+    "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The logarithmic form gives k = 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:57Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0007",
+    "topic": "alevel-fm-core-h4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h4-lp-equations-with-logarithmic-answers",
+    "expected_seconds": 180,
+    "prompt": "Solve 2 cosh^2 x - 5 cosh x + 2 = 0. Give your answers as exact natural logarithms where they are not 0.",
+    "answer": {
+      "solutions": ["ln(2 + sqrt(3))", "-ln(2 + sqrt(3))"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2*cosh(x)^2 - 5*cosh(x) + 2 = 0",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a quadratic in one hyperbolic function",
+      "A1 for its correct roots, rejecting any that are impossible",
+      "M1 for using a logarithmic form of an inverse hyperbolic function",
+      "A1 for all the solutions and no others"
+    ],
+    "explanation": "Factorise: (2 cosh x - 1)(cosh x - 2) = 0, so cosh x = 1/2 or cosh x = 2. cosh x is never less than 1, so cosh x = 2. Then x = ±arcosh 2 = ±ln(2 + √(2^2 - 1)) = ±ln(2 + √3).",
+    "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give ln(2 + sqrt(3)), -ln(2 + sqrt(3)). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:59Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0008",
+    "topic": "alevel-fm-core-h4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h4-lp-equations-with-logarithmic-answers",
+    "expected_seconds": 180,
+    "prompt": "Solve sinh^2 x = 3 sinh x + 4. Give your answers as exact natural logarithms where they are not 0.",
+    "answer": {
+      "solutions": ["ln(4 + sqrt(17))", "ln(sqrt(2) - 1)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "sinh(x)^2 = 3*sinh(x) + 4",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a quadratic in one hyperbolic function",
+      "A1 for its correct roots, rejecting any that are impossible",
+      "M1 for using a logarithmic form of an inverse hyperbolic function",
+      "A1 for all the solutions and no others"
+    ],
+    "explanation": "Rearrange: sinh^2 x - 3 sinh x - 4 = 0, so (sinh x - 4)(sinh x + 1) = 0 and sinh x = 4 or sinh x = -1. Use arsinh k = ln(k + √(k^2 + 1)): x = ln(4 + √17) or x = ln(-1 + √2).",
+    "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give ln(4 + sqrt(17)), ln(sqrt(2) - 1). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:00Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0009",
+    "topic": "alevel-fm-core-h4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h4-lp-equations-with-logarithmic-answers",
+    "expected_seconds": 180,
+    "prompt": "Solve cosh^2 x - 3 cosh x + 2 = 0. Give your answers as exact natural logarithms where they are not 0.",
+    "answer": {
+      "solutions": ["0", "ln(2 + sqrt(3))", "-ln(2 + sqrt(3))"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "cosh(x)^2 - 3*cosh(x) + 2 = 0",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a quadratic in one hyperbolic function",
+      "A1 for its correct roots, rejecting any that are impossible",
+      "M1 for using a logarithmic form of an inverse hyperbolic function",
+      "A1 for all the solutions and no others"
+    ],
+    "explanation": "Factorise: (cosh x - 1)(cosh x - 2) = 0, so cosh x = 1 or cosh x = 2. cosh x = 1 only at x = 0. cosh x = 2 gives x = ±arcosh 2 = ±ln(2 + √3).",
+    "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give 0, ln(2 + sqrt(3)), -ln(2 + sqrt(3)). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:01Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0010",
+    "topic": "alevel-fm-core-h4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h4-lp-equations-with-logarithmic-answers",
+    "expected_seconds": 180,
+    "prompt": "Solve sinh^2 x - 5 cosh x + 7 = 0. Give your answers as exact natural logarithms where they are not 0.",
+    "answer": {
+      "solutions": [
+        "ln(2 + sqrt(3))",
+        "-ln(2 + sqrt(3))",
+        "ln(3 + 2*sqrt(2))",
+        "-ln(3 + 2*sqrt(2))"
+      ]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "sinh(x)^2 - 5*cosh(x) + 7 = 0",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a quadratic in one hyperbolic function",
+      "A1 for its correct roots, rejecting any that are impossible",
+      "M1 for using a logarithmic form of an inverse hyperbolic function",
+      "A1 for all the solutions and no others"
+    ],
+    "explanation": "Use sinh^2 x = cosh^2 x - 1: cosh^2 x - 5 cosh x + 6 = 0, so (cosh x - 2)(cosh x - 3) = 0 and cosh x = 2 or cosh x = 3. Use arcosh k = ln(k + √(k^2 - 1)) and remember both signs: x = ±ln(2 + √3) or x = ±ln(3 + √8) = ±ln(3 + 2√2).",
+    "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give ln(2 + sqrt(3)), -ln(2 + sqrt(3)), ln(3 + 2*sqrt(2)), -ln(3 + 2*sqrt(2)). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:02Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0011",
+    "topic": "alevel-fm-core-h4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-derive-the-logarithmic-form",
+    "expected_seconds": 45,
+    "prompt": "Which expression is equal to arsinh x for all real x?",
+    "options": [
+      "ln(x + √(x^2 - 1))",
+      "ln(x + √(x^2 + 1))",
+      "(1/2) ln((1 + x)/(1 - x))",
+      "ln(x - √(x^2 + 1))"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "Let y = arsinh x, so x = sinh y = (e^y - e^-y)/2. Multiply by 2e^y: e^(2y) - 2x e^y - 1 = 0. The quadratic formula gives e^y = x ± √(x^2 + 1). e^y is positive, so take the plus sign: y = ln(x + √(x^2 + 1)).",
+    "hint": "Write x = sinh y using exponentials and solve the quadratic in e^y.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). Solving x = (e^y - e^-y)/2 for e^y gives e^y = x + √(x^2 + 1), the only positive root. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:03Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0012",
+    "topic": "alevel-fm-core-h4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-derive-the-logarithmic-form",
+    "expected_seconds": 45,
+    "prompt": "Which expression is equal to arcosh x for x ≥ 1?",
+    "options": [
+      "ln(x + √(x^2 - 1))",
+      "ln(x + √(x^2 + 1))",
+      "(1/2) ln((1 + x)/(1 - x))",
+      "ln(x - √(x^2 - 1))"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "Let y = arcosh x with y ≥ 0, so x = cosh y = (e^y + e^-y)/2. Multiply by 2e^y: e^(2y) - 2x e^y + 1 = 0. The quadratic formula gives e^y = x ± √(x^2 - 1). Because y ≥ 0, e^y ≥ 1, which is the plus sign: y = ln(x + √(x^2 - 1)).",
+    "hint": "Write x = cosh y using exponentials and solve the quadratic in e^y. Remember y ≥ 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). Solving x = (e^y + e^-y)/2 for e^y gives x ± √(x^2 - 1); y ≥ 0 needs e^y ≥ 1, the plus sign. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:05Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0013",
+    "topic": "alevel-fm-core-h4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h4-lp-derive-the-logarithmic-form",
+    "expected_seconds": 45,
+    "prompt": "Which expression is equal to artanh x for -1 < x < 1?",
+    "options": [
+      "ln(x + √(x^2 + 1))",
+      "ln((1 + x)/(1 - x))",
+      "(1/2) ln((1 + x)/(1 - x))",
+      "(1/2) ln((1 - x)/(1 + x))"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "Let y = artanh x, so x = tanh y = (e^(2y) - 1)/(e^(2y) + 1). Then x(e^(2y) + 1) = e^(2y) - 1, so e^(2y)(1 - x) = 1 + x and e^(2y) = (1 + x)/(1 - x). Taking logs, y = (1/2) ln((1 + x)/(1 - x)).",
+    "hint": "Write x = tanh y in terms of e^(2y) and make e^(2y) the subject.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). Solving x = (e^(2y) - 1)/(e^(2y) + 1) gives e^(2y) = (1 + x)/(1 - x). The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:06Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h4-0014",
+    "topic": "alevel-fm-core-h4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h4-lp-derive-the-logarithmic-form",
+    "expected_seconds": 60,
+    "prompt": "Let y = arsinh x. Writing x = sinh y with exponentials leads to e^y = x + √(x^2 + 1) or e^y = x - √(x^2 + 1). Why is the second one rejected?",
+    "options": [
+      "It gives the same value of y as the first one",
+      "It is only valid when x ≥ 1",
+      "It would make y greater than 1",
+      "x - √(x^2 + 1) is negative for every real x, and e^y is always positive"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "√(x^2 + 1) is greater than √(x^2), which is the size of x. So x - √(x^2 + 1) is negative for every real x. e^y is positive for every real y, so e^y cannot equal it. That leaves e^y = x + √(x^2 + 1), so arsinh x = ln(x + √(x^2 + 1)).",
+    "hint": "Is x - √(x^2 + 1) positive or negative? What values can e^y take?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+        "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). √(x^2 + 1) > |x|, so x - √(x^2 + 1) < 0, and e^y > 0 for all real y. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:07Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  }
+]
