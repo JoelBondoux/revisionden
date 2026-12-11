@@ -1079,6 +1079,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
   (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
   growth, it is not a bound on time: the engine's budget is.
+- A number is a number as written, in every A-Level method (S6, 2026-12-10): an answer that
+  reads as a number, and every number a method is given (a point, a limit, a gradient, a centre,
+  a radius), has no letter in it (2x/x is not 2, 3 + 0/k is not 3) and is real in every part
+  (3 + sqrt(-1) - sqrt(-1) is not 3). One rule, `number_as_written` in
+  `services/maths/app/calculus.py`, applied by `content_check` to every accepted answer and in
+  the shared rounding path (`decimal_places`, `significant_figures`, `tolerance`), which used to
+  skip each method's own checks. The reader's as-written tree (`parse(text, evaluate=False)`)
+  has nothing worked out in it, not even inside a modulus (|sqrt(-4)| is not already 2). And a
+  power is defined where the point-by-point rule gives it a value: x^(1/3) for x >= 0 only, 0^x
+  for x >= 0 only (`piece_domain`). These are content checks (item answers); live marking of
+  typed working (`/check-working`) reads through the same `parse`.
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
   Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which

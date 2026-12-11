@@ -129,7 +129,8 @@ def test_values_inside_the_domain_still_work():
 
 
 def test_a_point_that_is_not_a_plain_number_is_an_error():
-    assert "not defined" in error("derivative", function="x^2", at="a", answer="2a")
+    assert "must be a number" in error("derivative", function="x^2", at="a", answer="2a")
+    assert "must be a number" in error("derivative", function="x^2", at="1 + 0/a", answer="2")
 
 
 # --- the same two rules for differential equations ---------------------------------------------
