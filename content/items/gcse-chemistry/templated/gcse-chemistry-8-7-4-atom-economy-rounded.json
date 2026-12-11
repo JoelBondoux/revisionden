@@ -1,0 +1,454 @@
+[
+  {
+    "id": "gcse-chemistry-8-7-4-t-atom-economy-rounded-01",
+    "topic": "gcse-chemistry-8-7-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-rounded",
+    "expected_seconds": 150,
+    "prompt": "The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.",
+    "answer": { "value": "10.1", "unit": "%", "decimal_places": 1 },
+    "verify": {
+      "expression": "(1 * (2 * 1 + 1 * 16)) / (1 * (1 * (127/2) + 1 * 16) + 1 * (2 * 1 + 1 * 32 + 4 * 16)) * 100"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 18 ÷ 177.5 × 100", "A1 for 10.1"],
+    "hint": "Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.",
+    "explanation": "The desired product H2O counts for 18. The reactants count for 79.5 + 98 = 177.5. Atom economy = 18 ÷ 177.5 × 100 = 10.1% to 1 decimal place.",
+    "exact": { "quantity": "ratio", "chemical_equation": "CuO + H2SO4 → CuSO4 + H2O" },
+    "relies_on": [
+      "gcse-chemistry-result-atom-economy",
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-copper",
+      "gcse-chemistry-result-ar-oxygen",
+      "gcse-chemistry-result-ar-hydrogen",
+      "gcse-chemistry-result-ar-sulfur"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-3-007"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the atom economy of a reaction to form a desired product from the balanced equation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-rounded", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-rounded v1",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-rounded (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:41Z",
+          "notes": "% is a unit of ratio"
+        },
+        {
+          "name": "chemical-equation",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:41Z",
+          "notes": "CuO + H2SO4 → CuSO4 + H2O balances"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:41Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-4-t-atom-economy-rounded-02",
+    "topic": "gcse-chemistry-8-7-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-rounded",
+    "expected_seconds": 150,
+    "prompt": "The balanced equation for magnesium reacting with hydrochloric acid is Mg + 2HCl → MgCl2 + H2. Relative atomic masses: Mg = 24, H = 1, Cl = 35.5. The desired product is H2. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.",
+    "answer": { "value": "2.1", "unit": "%", "decimal_places": 1 },
+    "verify": { "expression": "(1 * (2 * 1)) / (1 * (1 * 24) + 2 * (1 * 1 + 1 * (71/2))) * 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2 ÷ 97 × 100", "A1 for 2.1"],
+    "hint": "Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.",
+    "explanation": "The desired product H2 counts for 2. The reactants count for 24 + (2 × 36.5) = 97. Atom economy = 2 ÷ 97 × 100 = 2.1% to 1 decimal place.",
+    "exact": { "quantity": "ratio", "chemical_equation": "Mg + 2HCl → MgCl2 + H2" },
+    "relies_on": [
+      "gcse-chemistry-result-atom-economy",
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-magnesium",
+      "gcse-chemistry-result-ar-hydrogen",
+      "gcse-chemistry-result-ar-chlorine"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-3-006"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the atom economy of a reaction to form a desired product from the balanced equation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-rounded", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-rounded v1",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-rounded (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:42Z",
+          "notes": "% is a unit of ratio"
+        },
+        {
+          "name": "chemical-equation",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:42Z",
+          "notes": "Mg + 2HCl → MgCl2 + H2 balances"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:42Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-4-t-atom-economy-rounded-03",
+    "topic": "gcse-chemistry-8-7-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-rounded",
+    "expected_seconds": 150,
+    "prompt": "The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is NaCl. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.",
+    "answer": { "value": "76.5", "unit": "%", "decimal_places": 1 },
+    "verify": {
+      "expression": "(1 * (1 * 23 + 1 * (71/2))) / (1 * (1 * 1 + 1 * (71/2)) + 1 * (1 * 23 + 1 * 16 + 1 * 1)) * 100"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 58.5 ÷ 76.5 × 100", "A1 for 76.5"],
+    "hint": "Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.",
+    "explanation": "The desired product NaCl counts for 58.5. The reactants count for 36.5 + 40 = 76.5. Atom economy = 58.5 ÷ 76.5 × 100 = 76.5% to 1 decimal place.",
+    "exact": { "quantity": "ratio", "chemical_equation": "HCl + NaOH → NaCl + H2O" },
+    "relies_on": [
+      "gcse-chemistry-result-atom-economy",
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-hydrogen",
+      "gcse-chemistry-result-ar-chlorine",
+      "gcse-chemistry-result-ar-sodium",
+      "gcse-chemistry-result-ar-oxygen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-3-005"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the atom economy of a reaction to form a desired product from the balanced equation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-rounded", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-rounded v1",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-rounded (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:43Z",
+          "notes": "% is a unit of ratio"
+        },
+        {
+          "name": "chemical-equation",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:43Z",
+          "notes": "HCl + NaOH → NaCl + H2O balances"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:44Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-4-t-atom-economy-rounded-04",
+    "topic": "gcse-chemistry-8-7-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-rounded",
+    "expected_seconds": 150,
+    "prompt": "The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is CuSO4. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.",
+    "answer": { "value": "89.9", "unit": "%", "decimal_places": 1 },
+    "verify": {
+      "expression": "(1 * (1 * (127/2) + 1 * 32 + 4 * 16)) / (1 * (1 * (127/2) + 1 * 16) + 1 * (2 * 1 + 1 * 32 + 4 * 16)) * 100"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 159.5 ÷ 177.5 × 100", "A1 for 89.9"],
+    "hint": "Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.",
+    "explanation": "The desired product CuSO4 counts for 159.5. The reactants count for 79.5 + 98 = 177.5. Atom economy = 159.5 ÷ 177.5 × 100 = 89.9% to 1 decimal place.",
+    "exact": { "quantity": "ratio", "chemical_equation": "CuO + H2SO4 → CuSO4 + H2O" },
+    "relies_on": [
+      "gcse-chemistry-result-atom-economy",
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-copper",
+      "gcse-chemistry-result-ar-oxygen",
+      "gcse-chemistry-result-ar-hydrogen",
+      "gcse-chemistry-result-ar-sulfur"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-3-007"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the atom economy of a reaction to form a desired product from the balanced equation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-rounded", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-rounded v1",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-rounded (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:44Z",
+          "notes": "% is a unit of ratio"
+        },
+        {
+          "name": "chemical-equation",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:44Z",
+          "notes": "CuO + H2SO4 → CuSO4 + H2O balances"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:45Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-8-7-4-t-atom-economy-rounded-07",
+    "topic": "gcse-chemistry-8-7-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-rounded",
+    "expected_seconds": 150,
+    "prompt": "The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.",
+    "answer": { "value": "23.5", "unit": "%", "decimal_places": 1 },
+    "verify": {
+      "expression": "(1 * (2 * 1 + 1 * 16)) / (1 * (1 * 1 + 1 * (71/2)) + 1 * (1 * 23 + 1 * 16 + 1 * 1)) * 100"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 18 ÷ 76.5 × 100", "A1 for 23.5"],
+    "hint": "Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.",
+    "explanation": "The desired product H2O counts for 18. The reactants count for 36.5 + 40 = 76.5. Atom economy = 18 ÷ 76.5 × 100 = 23.5% to 1 decimal place.",
+    "exact": { "quantity": "ratio", "chemical_equation": "HCl + NaOH → NaCl + H2O" },
+    "relies_on": [
+      "gcse-chemistry-result-atom-economy",
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-hydrogen",
+      "gcse-chemistry-result-ar-chlorine",
+      "gcse-chemistry-result-ar-sodium",
+      "gcse-chemistry-result-ar-oxygen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-3-005"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C8.7.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical and allied industries (page 31)",
+        "quote": "calculate the atom economy of a reaction to form a desired product from the balanced equation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-rounded", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-rounded v1",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-rounded (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T03:50:32Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:45Z",
+          "notes": "% is a unit of ratio"
+        },
+        {
+          "name": "chemical-equation",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:45Z",
+          "notes": "HCl + NaOH → NaCl + H2O balances"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:46Z",
+          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
