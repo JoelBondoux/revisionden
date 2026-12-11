@@ -35,14 +35,14 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 """
 
 from sympy import (
-    Abs, Expr, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi,
-    simplify, sin, sqrt, tan, together, zoo,
+    Abs, Expr, Function, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, nan,
+    oo, pi, preorder_traversal, simplify, sin, sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
     SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, number_as_written,
-    parts_domain, read, roots_in, scanned_roots, written_domain,
+    parts_domain, read, roots_in, scanned_roots, worked_out, written_domain,
 )
 from app.equivalence import restricted_parts, same_value
 
@@ -87,10 +87,12 @@ def _in_unit(value: Expr, unit: str) -> Expr:
     return simplify(value * 180 / pi) if unit == "degrees" else simplify(value)
 
 
-def _compare(check: dict, value: Expr, what: str) -> str | None:
+def _compare(check: dict, value: Expr, what: str, number: bool = True) -> str | None:
     # A number as written, like the givens: no letter in it (6x/x is not 6), and real in every
-    # part (6 + sqrt(-1) - sqrt(-1) is not 6).
-    if same_value(value, number_as_written(check["answer"])):
+    # part (6 + sqrt(-1) - sqrt(-1) is not 6). An answer that is an expression in the letter
+    # (a small-angle approximation) is read as one; where it is defined is its method's check.
+    answer = number_as_written(check["answer"]) if number else read(check["answer"])
+    if same_value(value, answer):
         return None
     return f"{check['answer']} is not {what}"
 
@@ -245,6 +247,15 @@ def sector(check: dict) -> str | None:
 
 # --- graphs of sine, cosine and tangent ---------------------------------------------------------
 
+def _restricted_as_written(tree: Expr):
+    """The parts ``restricted_parts`` lists (denominators, roots, functions), left as written."""
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part
+
+
 def _plain_as_written(text: str, what: str, form: str, waves: int | None = None) -> None:
     """The expression AS WRITTEN is nothing but the plain form: no letter in a denominator, root
     or other function, and (for a graph) one wave written once.
@@ -258,11 +269,14 @@ def _plain_as_written(text: str, what: str, form: str, waves: int | None = None)
                      letter("x"), S.Reals, text)
     except ValueError as err:
         raise ValueError(f"every number in {what} must be real as written") from err
-    hidden = [part for part in restricted_parts(written)
+    # Counted on the tree as written, with nothing worked out: worked out, sin(x + pi) is
+    # -sin(x), a product, and would not be seen as the one wave it is.
+    hidden = [part for part in _restricted_as_written(written)
               if part.free_symbols and not isinstance(part, (sin, cos, tan))]
     inside = [part for wave in written.atoms(sin, cos, tan)
-              for part in restricted_parts(wave.args[0]) if part.free_symbols]
-    count = sum(1 for part in restricted_parts(written) if isinstance(part, (sin, cos, tan)))
+              for part in _restricted_as_written(wave.args[0]) if part.free_symbols]
+    count = sum(1 for part in _restricted_as_written(written)
+                if isinstance(part, (sin, cos, tan)))
     if hidden or inside or (waves is not None and count != waves):
         raise ValueError(f"{what} must have the form {form} as written")
 
@@ -277,15 +291,18 @@ def trig_graph_value(check: dict) -> Expr:
     function = read(check["function"])
     if not function.free_symbols <= {x}:
         raise ValueError("the function must be written in x only")
-    waves = function.atoms(sin, cos, tan)
+    # The wave as written: SymPy rewrites tan(x + pi/2) as -cot(x) and 2sin(x + pi) as -2sin(x),
+    # which are the same graphs but no longer the form the item wrote.
+    written = read(check["function"], evaluate=False)
+    waves = written.atoms(sin, cos, tan)
     if len(waves) != 1:
-        raise ValueError("the function must have exactly one sin, cos or tan in it")
+        raise ValueError("the function must have exactly one sin, cos or tan in it, as written")
     _plain_as_written(check["function"], "the function", "a + b sin(cx + d)", waves=1)
     [wave] = waves
-    stand_in = Symbol("w_")
+    stand_in = Symbol("w_", real=True)
     try:
-        outside = Poly(function.subs(wave, stand_in), stand_in)
-        inside = Poly(wave.args[0], x)
+        outside = Poly(worked_out(written.xreplace({wave: stand_in})), stand_in)
+        inside = Poly(worked_out(wave.args[0]), x)
     except BasePolynomialError as err:
         raise ValueError("the function must have the form a + b sin(cx + d)") from err
     if outside.degree() != 1 or inside.degree() != 1 or outside.free_symbols_in_domain:
@@ -498,6 +515,9 @@ def harmonic_form(check: dict) -> str | None:
 
 # --- small-angle approximations ---------------------------------------------------------------
 
+MAX_SMALL_POWER = 12
+
+
 def small_angle_approximation(check: dict) -> Expr:
     """The expression with sin kx and tan kx replaced by kx, and cos kx by 1 - (kx)^2/2."""
     x = _letter(check)
@@ -505,6 +525,10 @@ def small_angle_approximation(check: dict) -> Expr:
     waves = expression.atoms(*TRIG)
     if not expression.free_symbols <= {x} or not waves:
         raise ValueError(f"expression must contain sin, cos or tan of a multiple of {x}")
+    # What bounds the work: the powers multiplied out once the waves are replaced.
+    if highest_power(expression) > MAX_SMALL_POWER:
+        raise ValueError(f"the expression is too large to approximate: powers above "
+                         f"{MAX_SMALL_POWER}")
     # Each angle a multiple of the letter as written: sin(x^2/x) reads as sin(x) but is not it.
     for wave in read(check["expression"], evaluate=False).atoms(*TRIG):
         if any(part.free_symbols for part in restricted_parts(wave.args[0])):
@@ -533,7 +557,8 @@ SMALL = Interval.open(-Rational(1, 10), Rational(1, 10))     # "small": within 0
 
 
 def small_angle(check: dict) -> str | None:
-    wrong = _compare(check, small_angle_approximation(check), "the small-angle approximation")
+    wrong = _compare(check, small_angle_approximation(check), "the small-angle approximation",
+                     number=False)
     if wrong is not None:
         return wrong
     # The answer as written is defined wherever the expression is, for small angles: 2x^3/x is

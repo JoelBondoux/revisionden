@@ -401,7 +401,9 @@ def test_a_small_angle_answer_must_be_defined_wherever_the_expression_is():
         assert not result["ok"] and "not defined everywhere" in result["error"], result
     # Where the expression itself is not defined (here at 0), the answer need not be either.
     assert ok("small_angle", expression="sin(3x)/x", answer="3")
-    assert ok("small_angle", expression="sin(3x)/x", answer="3x/x")
+    # An answer that reads as a number is a number as written (the engine's one rule, #820):
+    # 3x/x is not the number 3, even though the expression has the same gap at 0.
+    assert "must be a number" in error("small_angle", expression="sin(3x)/x", answer="3x/x")
     assert ok("small_angle", expression="1/cos(x)", answer="1/(1 - x^2/2)")
     assert ok("small_angle", expression="(1 - cos(4x))/(x sin(3x))", answer="8/3")
 
@@ -410,3 +412,32 @@ def test_a_small_angle_must_be_a_multiple_of_the_letter_as_written():
     for expression in ("sin(sqrt(x)^2)", "sin(x^2/x)", "cos(2x*ln(x)/ln(x))"):
         assert "as written" in error("small_angle", expression=expression, answer="x")
     assert ok("small_angle", expression="sin(x/2)", answer="x/2")
+
+
+BIG = "((((x+1)^50)^50)^50)^50"
+BIG_NUMBER = "((((3^50)^50)^50)^50)^50"
+
+
+@pytest.mark.parametrize("kind, fields", [
+    ("trig_solve", {"equation": f"sin({BIG}) = 1/2", "interval": ["0", "360"], "unit": "degrees",
+                    "solutions": ["30"]}),
+    ("trig_solve", {"equation": "sin(x) = 1/2", "interval": ["0", "360"], "unit": "degrees",
+                    "solutions": [BIG_NUMBER, "150"]}),
+    ("harmonic_form", {"expression": "((((cos(x)+sin(x))^50)^50)^50)^50", "target": "cos_minus",
+                       "unit": "degrees", "find": "R", "answer": "5"}),
+    ("harmonic_form", {"expression": "3cos(x) + 4sin(x)", "target": "cos_minus",
+                       "unit": "degrees", "find": "R", "answer": BIG_NUMBER}),
+    ("small_angle", {"expression": "((((sin(2x)+1)^50)^50)^50)^50", "answer": "5x"}),
+    ("small_angle", {"expression": "sin(2x) + tan(3x)", "answer": BIG}),
+])
+def test_an_oversized_input_is_refused_by_the_reader_in_every_field(kind, fields):
+    assert "Exponents larger than 50" in error(kind, **fields)
+
+
+def test_a_small_angle_expression_with_high_powers_is_refused_before_any_work():
+    # What bounds the work: the powers that are multiplied out. Inside the reader's own limit,
+    # (..)^50 over (..)^50 took seconds; real approximations stop at small powers.
+    heavy = "(sin(2x) + cos(3x) + tan(x))^50/(tan(x) + cos(x) + sin(5x))^50"
+    assert "too large" in error("small_angle", expression=heavy, answer="1")
+    assert ok("small_angle", expression="(sin(2x) + cos(3x))^12", answer="(2x + 1 - 9x^2/2)^12")
+    assert "too large" in error("small_angle", expression="sin(x)^13", answer="x^13")
