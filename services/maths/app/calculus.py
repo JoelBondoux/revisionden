@@ -122,10 +122,47 @@ def piece_domain(piece: Expr, x: Symbol, within=S.Reals):
         # negative power; a domain must not say otherwise.
         base, exponent = piece.args
         if exponent.is_number and exponent.is_integer is False:
-            domain = domain & solveset(base >= 0, x, within)
+            domain = domain & _not_negative(base, x, within)
         if base.is_zero:
-            domain = domain & solveset(exponent >= 0, x, within)
+            domain = domain & _not_negative(exponent, x, within)
     return domain
+
+
+MAX_PERIODS = 200
+
+
+def _shifted(points, by: Expr):
+    if isinstance(points, Union):
+        return Union(*[_shifted(piece, by) for piece in points.args])
+    if isinstance(points, Interval):
+        return Interval(points.start + by, points.end + by, points.left_open, points.right_open)
+    if isinstance(points, FiniteSet):
+        return FiniteSet(*[point + by for point in points])
+    if points is S.EmptySet:
+        return points
+    raise NotImplementedError("cannot describe where this is not negative")
+
+
+def _not_negative(expr: Expr, x: Symbol, within):
+    """Where an expression is not negative, inside ``within``.
+
+    SymPy solves an inequality in something periodic for one period only: sin(x) >= 0 comes back
+    as [0, pi] whatever interval is asked about. So the one period is laid end to end across
+    ``within``. Over all the reals that set cannot be written down here, and it is not decided
+    (NotImplementedError): never a guess.
+    """
+    period = periodicity(expr, x) if x in expr.free_symbols else None
+    if period is None or period == 0:
+        return solveset(expr >= 0, x, within)
+    once = solveset(expr >= 0, x, S.Reals)
+    if not once.is_subset(Interval(0, period)):
+        raise NotImplementedError("cannot describe where this is not negative")
+    if not (within.inf.is_finite and within.sup.is_finite):
+        raise NotImplementedError("where a periodic power is defined, over all the reals")
+    first, last = floor(within.inf / period), ceiling(within.sup / period)
+    if last - first > MAX_PERIODS:
+        raise NotImplementedError("too many periods to lay end to end")
+    return Union(*[_shifted(once, k * period) for k in range(int(first), int(last) + 1)]) & within
 
 
 def parts_domain(parts, x: Symbol, within, what: str):
@@ -605,7 +642,10 @@ def integral_value(check: dict) -> Expr:
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
     function, lower, upper = read(check["function"]), number_as_written(check["lower"]), number_as_written(check["upper"])
-    if Interval(Min(lower, upper), Max(lower, upper)).is_subset(written_domain(check["function"], x)) is not True:
+    between = Interval(Min(lower, upper), Max(lower, upper))
+    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
+    # written down inside an interval and not over all the reals.
+    if between.is_subset(written_domain(check["function"], x, between)) is not True:
         raise ValueError(f"{check['function']} is not defined all the way from "
                          f"{check['lower']} to {check['upper']}")
     # What bounds the work: integrating by parts once per power. High powers of x times sin, e^x

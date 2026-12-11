@@ -154,3 +154,23 @@ def test_an_answer_with_a_power_that_has_no_value_is_not_defined_everywhere():
     assert run_check({**cube, "answer": "3x^2"})["ok"]
     for answer in ("3x^2 + 0*x^(1/3)", "3x^2 + 0*0^x", "3x^2 + 0*(x - 2)^(3/5)"):
         assert not run_check({**cube, "answer": answer})["ok"], answer
+
+
+def test_a_power_of_a_periodic_base_is_defined_in_every_period_not_only_the_first():
+    """Codex on #820: SymPy solves sin(x) >= 0 for one period only, [0, pi], so sin(x)^(1/3)
+    counted as not defined from 2pi to 3pi, where it is."""
+    from sympy import pi
+    x = letter("x")
+    assert written_domain("sin(x)^(1/3)", x, Interval(2 * pi, 3 * pi)) == Interval(2 * pi, 3 * pi)
+    assert written_domain("sin(x)^(1/3)", x, Interval(-2 * pi, 3 * pi)) == Union(
+        Interval(-2 * pi, -pi), Interval(0, pi), Interval(2 * pi, 3 * pi))
+    assert written_domain("cos(2x)^(3/5)", x, Interval(pi, 2 * pi)) == Union(
+        Interval(pi, 5 * pi / 4), Interval(7 * pi / 4, 2 * pi))
+    whole = {"id": "w", "kind": "integral", "lower": "2pi", "upper": "3pi", "answer": "pi"}
+    assert run_check({**whole, "function": "1 + 0*sin(x)^(1/3)"})["ok"]
+    # Where the base is negative it is still refused, in any period.
+    result = run_check({**whole, "function": "1 + 0*sin(x)^(1/3)", "lower": "3pi", "upper": "4pi"})
+    assert not result["ok"] and "not defined" in result["error"], result
+    # Over all the reals SymPy cannot write the set down: undecided, never "defined everywhere".
+    cube = {"id": "w", "kind": "derivative", "function": "x^3"}
+    assert not run_check({**cube, "answer": "3x^2 + 0*sin(x)^(1/3)"})["ok"]

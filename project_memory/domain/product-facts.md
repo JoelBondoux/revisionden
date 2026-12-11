@@ -1088,7 +1088,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   skip each method's own checks. The reader's as-written tree (`parse(text, evaluate=False)`)
   has nothing worked out in it, not even inside a modulus (|sqrt(-4)| is not already 2). And a
   power is defined where the point-by-point rule gives it a value: x^(1/3) for x >= 0 only, 0^x
-  for x >= 0 only (`piece_domain`). These are content checks (item answers); live marking of
+  for x >= 0 only (`piece_domain`); for a periodic base, sin(x)^(1/3), in every period of the
+  interval asked about, and undecided over all the reals. These are content checks (item answers); live marking of
   typed working (`/check-working`) reads through the same `parse`.
 - The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
   worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
