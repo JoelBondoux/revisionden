@@ -236,9 +236,12 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
     assert.equal(r.route, 'quote', r.id);
     assert.equal(r.verification.status, 'verified', r.id);
     const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
-    assert.equal(approvals.length, 1, r.id);
-    assert.equal(approvals[0].tool, 'human:owner', r.id);
-    assert.equal(approvals[0].result, 'pass', r.id);
+    // Chlorine has a second approval: the owner approved adding the symbol on 2026-12-11.
+    assert.equal(approvals.length, r.id === 'gcse-chemistry-result-ar-chlorine' ? 2 : 1, r.id);
+    for (const a of approvals) {
+      assert.equal(a.tool, 'human:owner', r.id);
+      assert.equal(a.result, 'pass', r.id);
+    }
     assert.equal(r.citations.length, 1, r.id);
     const [c] = r.citations;
     assert.equal(c.url, DFE_SINGLE, r.id);
@@ -271,9 +274,12 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
     assert.match(r.id, /^gcse-chemistry-result-[a-z0-9-]+$/);
     assert.equal(r.verification.status, 'verified', r.id);
     const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
-    assert.equal(approvals.length, 1, r.id);
-    assert.equal(approvals[0].tool, 'human:owner', r.id);
-    assert.equal(approvals[0].result, 'pass', r.id);
+    // Chlorine has a second approval: the owner approved adding the symbol on 2026-12-11.
+    assert.equal(approvals.length, r.id === 'gcse-chemistry-result-ar-chlorine' ? 2 : 1, r.id);
+    for (const a of approvals) {
+      assert.equal(a.tool, 'human:owner', r.id);
+      assert.equal(a.result, 'pass', r.id);
+    }
     assert.ok(r.citations?.length >= 1, `${r.id} cites its source`);
     assert.doesNotMatch(JSON.stringify(r.citations), /iupac\.org|aqa\.org\.uk/i, r.id);
     if (r.route === 'definition') assert.equal(r.needs_human_approval, true, r.id);
