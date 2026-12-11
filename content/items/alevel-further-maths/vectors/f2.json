@@ -1,0 +1,1133 @@
+[
+  {
+    "id": "alevel-fm-f2-0001",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-cartesian-equation-from-a-normal",
+    "expected_seconds": 75,
+    "prompt": "A plane passes through the point (1, 2, 3) and is perpendicular to the vector (2, -1, 2). Its Cartesian equation is 2x - y + 2z = d. Find the value of d.",
+    "answer": {
+      "value": "6",
+      "subject": "d"
+    },
+    "verify": {
+      "expression": "entry([[2], [-1], [2]]^T * [[1], [2], [3]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "A plane with normal vector (2, -1, 2) has equation 2x - y + 2z = d. The point (1, 2, 3) lies in the plane, so d = 2 × 1 + (-1) × 2 + 2 × 3 = 6.",
+    "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). d is the scalar product of the normal and the position vector of the point: 6. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:24Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0002",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-cartesian-equation-from-a-normal",
+    "expected_seconds": 75,
+    "prompt": "A plane passes through the point (4, 0, -1) and is perpendicular to the vector (1, 3, 2). Its Cartesian equation is x + 3y + 2z = d. Find the value of d.",
+    "answer": {
+      "value": "2",
+      "subject": "d"
+    },
+    "verify": {
+      "expression": "entry([[1], [3], [2]]^T * [[4], [0], [-1]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "A plane with normal vector (1, 3, 2) has equation x + 3y + 2z = d. The point (4, 0, -1) lies in the plane, so d = 1 × 4 + 3 × 0 + 2 × (-1) = 2.",
+    "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). d is the scalar product of the normal and the position vector of the point: 2. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:25Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0003",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-cartesian-equation-from-a-normal",
+    "expected_seconds": 75,
+    "prompt": "A plane passes through the point (2, -3, 1) and is perpendicular to the vector (3, 1, -4). Its Cartesian equation is 3x + y - 4z = d. Find the value of d.",
+    "answer": {
+      "value": "-1",
+      "subject": "d"
+    },
+    "verify": {
+      "expression": "entry([[3], [1], [-4]]^T * [[2], [-3], [1]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "A plane with normal vector (3, 1, -4) has equation 3x + y - 4z = d. The point (2, -3, 1) lies in the plane, so d = 3 × 2 + 1 × (-3) + (-4) × 1 = -1.",
+    "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). d is the scalar product of the normal and the position vector of the point: -1. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:26Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0004",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-cartesian-equation-from-a-normal",
+    "expected_seconds": 75,
+    "prompt": "A plane passes through the point (0, 5, 2) and is perpendicular to the vector (5, -2, 1). Its Cartesian equation is 5x - 2y + z = d. Find the value of d.",
+    "answer": {
+      "value": "-8",
+      "subject": "d"
+    },
+    "verify": {
+      "expression": "entry([[5], [-2], [1]]^T * [[0], [5], [2]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "A plane with normal vector (5, -2, 1) has equation 5x - 2y + z = d. The point (0, 5, 2) lies in the plane, so d = 5 × 0 + (-2) × 5 + 1 × 2 = -8.",
+    "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). d is the scalar product of the normal and the position vector of the point: -8. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:27Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0005",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-points-in-a-plane",
+    "expected_seconds": 75,
+    "prompt": "Which of these points lies in the plane 2x - y + 2z = 6?",
+    "options": ["(1, 2, 2)", "(1, 2, 3)", "(2, 1, 3)", "(3, 0, 1)"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "N": "[[2], [-1], [2]]"
+      },
+      "options": [
+        ["N^T * [[1], [2], [2]] = [[6]]"],
+        ["N^T * [[1], [2], [3]] = [[6]]"],
+        ["N^T * [[2], [1], [3]] = [[6]]"],
+        ["N^T * [[3], [0], [1]] = [[6]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Substitute each point into the left-hand side. For (1, 2, 3): 2 × 1 + (-1) × 2 + 2 × 3 = 6, which equals 6, so this point lies in the plane. The others give 4, 9, 8, so they do not.",
+    "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out the left-hand side at each point; only (1, 2, 3) gives 6. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:28Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0006",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-points-in-a-plane",
+    "expected_seconds": 75,
+    "prompt": "Which of these points lies in the plane x + 3y + 2z = 7?",
+    "options": ["(2, 1, 1)", "(1, 1, 1)", "(7, 1, 2)", "(0, 2, 1)"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "N": "[[1], [3], [2]]"
+      },
+      "options": [
+        ["N^T * [[2], [1], [1]] = [[7]]"],
+        ["N^T * [[1], [1], [1]] = [[7]]"],
+        ["N^T * [[7], [1], [2]] = [[7]]"],
+        ["N^T * [[0], [2], [1]] = [[7]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Substitute each point into the left-hand side. For (2, 1, 1): 1 × 2 + 3 × 1 + 2 × 1 = 7, which equals 7, so this point lies in the plane. The others give 6, 14, 8, so they do not.",
+    "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out the left-hand side at each point; only (2, 1, 1) gives 7. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:29Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0007",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-points-in-a-plane",
+    "expected_seconds": 75,
+    "prompt": "Which of these points lies in the plane 3x + y - 4z = 5?",
+    "options": ["(1, 2, 1)", "(3, 1, -4)", "(2, 3, -1)", "(2, 3, 1)"],
+    "answer": {
+      "option": 3
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "N": "[[3], [1], [-4]]"
+      },
+      "options": [
+        ["N^T * [[1], [2], [1]] = [[5]]"],
+        ["N^T * [[3], [1], [-4]] = [[5]]"],
+        ["N^T * [[2], [3], [-1]] = [[5]]"],
+        ["N^T * [[2], [3], [1]] = [[5]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Substitute each point into the left-hand side. For (2, 3, 1): 3 × 2 + 1 × 3 + (-4) × 1 = 5, which equals 5, so this point lies in the plane. The others give 1, 26, 13, so they do not.",
+    "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out the left-hand side at each point; only (2, 3, 1) gives 5. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:31Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0008",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-points-in-a-plane",
+    "expected_seconds": 90,
+    "prompt": "The point (1, p, 4) lies in the plane 2x - y + 2z = 6. Find the value of p.",
+    "answer": {
+      "value": "4",
+      "subject": "p"
+    },
+    "verify": {
+      "expression": "(6 - ((2)*(1) + (2)*(4)))/(-1)"
+    },
+    "marks": 1,
+    "explanation": "Substitute the point into the equation. The known coordinates give 10, so 10 - p = 6 and p = 4.",
+    "hint": "Substitute the coordinates into the equation of the plane and solve for p.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). Substituting gives p = 4. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:32Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0009",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-points-in-a-plane",
+    "expected_seconds": 90,
+    "prompt": "The point (p, 2, -1) lies in the plane x + 3y + 2z = 7. Find the value of p.",
+    "answer": {
+      "value": "3",
+      "subject": "p"
+    },
+    "verify": {
+      "expression": "(7 - ((3)*(2) + (2)*(-1)))/(1)"
+    },
+    "marks": 1,
+    "explanation": "Substitute the point into the equation. The known coordinates give 4, so 4 + p = 7 and p = 3.",
+    "hint": "Substitute the coordinates into the equation of the plane and solve for p.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). Substituting gives p = 3. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:33Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0010",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f2-lp-vector-form-of-a-plane",
+    "expected_seconds": 90,
+    "prompt": "A plane has vector equation r = (1, 0, 0) + λ(1, 1, 0) + μ(0, 1, 1). Which of these vectors is perpendicular to the plane?",
+    "options": ["(1, -1, 1)", "(1, 1, 1)", "(1, 1, 0)", "(0, 1, 1)"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "B": "[[1], [1], [0]]",
+        "C": "[[0], [1], [1]]"
+      },
+      "options": [
+        [
+          "[[1], [-1], [1]]^T * B = [[0]]",
+          "[[1], [-1], [1]]^T * C = [[0]]",
+          "[[1], [-1], [1]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[1], [1], [1]]^T * B = [[0]]",
+          "[[1], [1], [1]]^T * C = [[0]]",
+          "[[1], [1], [1]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[1], [1], [0]]^T * B = [[0]]",
+          "[[1], [1], [0]]^T * C = [[0]]",
+          "[[1], [1], [0]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[0], [1], [1]]^T * B = [[0]]",
+          "[[0], [1], [1]]^T * C = [[0]]",
+          "[[0], [1], [1]] != [[0], [0], [0]]"
+        ]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (1, -1, 1) · (1, 1, 0) = 0 and (1, -1, 1) · (0, 1, 1) = 0, so (1, -1, 1) is a normal to the plane. Each other option has a scalar product with (1, 1, 0) or (0, 1, 1) that is not 0.",
+    "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out both scalar products for each option; only (1, -1, 1) gives 0 with both. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:34Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0011",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f2-lp-vector-form-of-a-plane",
+    "expected_seconds": 90,
+    "prompt": "A plane has vector equation r = (2, 1, 3) + λ(1, 0, 2) + μ(0, 1, 1). Which of these vectors is perpendicular to the plane?",
+    "options": ["(1, 1, 3)", "(2, 1, 1)", "(2, 1, -1)", "(1, 0, 2)"],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "B": "[[1], [0], [2]]",
+        "C": "[[0], [1], [1]]"
+      },
+      "options": [
+        [
+          "[[1], [1], [3]]^T * B = [[0]]",
+          "[[1], [1], [3]]^T * C = [[0]]",
+          "[[1], [1], [3]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[2], [1], [1]]^T * B = [[0]]",
+          "[[2], [1], [1]]^T * C = [[0]]",
+          "[[2], [1], [1]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[2], [1], [-1]]^T * B = [[0]]",
+          "[[2], [1], [-1]]^T * C = [[0]]",
+          "[[2], [1], [-1]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[1], [0], [2]]^T * B = [[0]]",
+          "[[1], [0], [2]]^T * C = [[0]]",
+          "[[1], [0], [2]] != [[0], [0], [0]]"
+        ]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (2, 1, -1) · (1, 0, 2) = 0 and (2, 1, -1) · (0, 1, 1) = 0, so (2, 1, -1) is a normal to the plane. Each other option has a scalar product with (1, 0, 2) or (0, 1, 1) that is not 0.",
+    "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out both scalar products for each option; only (2, 1, -1) gives 0 with both. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:35Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0012",
+    "topic": "alevel-fm-core-f2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f2-lp-vector-form-of-a-plane",
+    "expected_seconds": 90,
+    "prompt": "A plane has vector equation r = (0, 4, 1) + λ(2, 1, 0) + μ(1, 0, 3). Which of these vectors is perpendicular to the plane?",
+    "options": ["(3, 1, 3)", "(3, -6, -1)", "(2, 1, 0)", "(3, 6, -1)"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "B": "[[2], [1], [0]]",
+        "C": "[[1], [0], [3]]"
+      },
+      "options": [
+        [
+          "[[3], [1], [3]]^T * B = [[0]]",
+          "[[3], [1], [3]]^T * C = [[0]]",
+          "[[3], [1], [3]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[3], [-6], [-1]]^T * B = [[0]]",
+          "[[3], [-6], [-1]]^T * C = [[0]]",
+          "[[3], [-6], [-1]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[2], [1], [0]]^T * B = [[0]]",
+          "[[2], [1], [0]]^T * C = [[0]]",
+          "[[2], [1], [0]] != [[0], [0], [0]]"
+        ],
+        [
+          "[[3], [6], [-1]]^T * B = [[0]]",
+          "[[3], [6], [-1]]^T * C = [[0]]",
+          "[[3], [6], [-1]] != [[0], [0], [0]]"
+        ]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (3, -6, -1) · (2, 1, 0) = 0 and (3, -6, -1) · (1, 0, 3) = 0, so (3, -6, -1) is a normal to the plane. Each other option has a scalar product with (2, 1, 0) or (1, 0, 3) that is not 0.",
+    "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The engine works out both scalar products for each option; only (3, -6, -1) gives 0 with both. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:36Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0013",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-vector-form-of-a-plane",
+    "expected_seconds": 75,
+    "prompt": "A plane has vector equation r = (1, 0, 0) + λ(1, 1, 0) + μ(0, 1, 1). Find the y-coordinate of the point in the plane where λ = 2 and μ = -1.",
+    "answer": {
+      "value": "1"
+    },
+    "verify": {
+      "expression": "entry([[1], [0], [0]] + (2)*[[1], [1], [0]] + (-1)*[[0], [1], [1]], 2, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "r = (1, 0, 0) + 2(1, 1, 0) + (-1)(0, 1, 1) = (3, 1, -1). The y-coordinate is 1.",
+    "hint": "Multiply each direction vector by its parameter and add everything to the fixed point.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The point is (3, 1, -1). The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:38Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f2-0014",
+    "topic": "alevel-fm-core-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f2-lp-vector-form-of-a-plane",
+    "expected_seconds": 75,
+    "prompt": "A plane has vector equation r = (2, 1, 3) + λ(1, 0, 2) + μ(0, 1, 1). Find the z-coordinate of the point in the plane where λ = -1 and μ = 3.",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "entry([[2], [1], [3]] + (-1)*[[1], [0], [2]] + (3)*[[0], [1], [1]], 3, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "r = (2, 1, 3) + (-1)(1, 0, 2) + 3(0, 1, 1) = (1, 4, 4). The z-coordinate is 4.",
+    "hint": "Multiply each direction vector by its parameter and add everything to the fixed point.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+        "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F2). The point is (1, 4, 4). The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:39Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  }
+]
