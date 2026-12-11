@@ -673,3 +673,105 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
 - **Marks (2):** M1 for 63.5 + 32 + (4 × 16); A1 for 159.5
 - Seed 5, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-one-product (gcse-chemistry-8-7-4, 3 questions)
+
+### 1. The balanced equation for ethene reacting with steam to make ethanol is C2H4 + H2O → C2H5OH. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is C2H5OH. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Marks (2):** M1 for 46 ÷ 46 × 100; A1 for 100
+- Seed 1, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for magnesium burning in oxygen is 2Mg + O2 → 2MgO. Relative atomic masses: Mg = 24, O = 16. The desired product is MgO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Marks (2):** M1 for 80 ÷ 80 × 100; A1 for 100
+- Seed 2, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N2 + 3H2 ⇌ 2NH3. Relative atomic masses: N = 14, H = 1. The desired product is NH3. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it: the desired product's total equals the reactants' total, which makes the atom economy 100%.
+- **Marks (2):** M1 for 34 ÷ 34 × 100; A1 for 100
+- Seed 3, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-two-products (gcse-chemistry-8-7-4, 4 questions)
+
+### 1. The balanced equation for the thermal decomposition of calcium carbonate is CaCO3 → CaO + CO2. Relative atomic masses: Ca = 40, C = 12, O = 16. The desired product is CO2. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 44%
+- **Explanation:** The desired product CO2 counts for 44. The reactants count for 100. Atom economy = 44 ÷ 100 × 100 = 44%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 44 ÷ 100 × 100; A1 for 44
+- Seed 1, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for the thermal decomposition of calcium carbonate is CaCO3 → CaO + CO2. Relative atomic masses: Ca = 40, C = 12, O = 16. The desired product is CaO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 56%
+- **Explanation:** The desired product CaO counts for 56. The reactants count for 100. Atom economy = 56 ÷ 100 × 100 = 56%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 56 ÷ 100 × 100; A1 for 56
+- Seed 2, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for the complete combustion of methane is CH4 + 2O2 → CO2 + 2H2O. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is CO2. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 55%
+- **Explanation:** The desired product CO2 counts for 44. The reactants count for 16 + (2 × 32) = 80. Atom economy = 44 ÷ 80 × 100 = 55%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 44 ÷ 80 × 100; A1 for 55
+- Seed 3, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 4. The balanced equation for the complete combustion of methane is CH4 + 2O2 → CO2 + 2H2O. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 45%
+- **Explanation:** The desired product H2O counts for 2 × 18 = 36. The reactants count for 16 + (2 × 32) = 80. Atom economy = 36 ÷ 80 × 100 = 45%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 36 ÷ 80 × 100; A1 for 45
+- Seed 4, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-04`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-rounded (gcse-chemistry-8-7-4, 5 questions)
+
+### 1. The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 10.1%
+- **Explanation:** The desired product H2O counts for 18. The reactants count for 79.5 + 98 = 177.5. Atom economy = 18 ÷ 177.5 × 100 = 10.1% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 18 ÷ 177.5 × 100; A1 for 10.1
+- Seed 1, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for magnesium reacting with hydrochloric acid is Mg + 2HCl → MgCl2 + H2. Relative atomic masses: Mg = 24, H = 1, Cl = 35.5. The desired product is H2. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 2.1%
+- **Explanation:** The desired product H2 counts for 2. The reactants count for 24 + (2 × 36.5) = 97. Atom economy = 2 ÷ 97 × 100 = 2.1% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 2 ÷ 97 × 100; A1 for 2.1
+- Seed 2, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is NaCl. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 76.5%
+- **Explanation:** The desired product NaCl counts for 58.5. The reactants count for 36.5 + 40 = 76.5. Atom economy = 58.5 ÷ 76.5 × 100 = 76.5% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 58.5 ÷ 76.5 × 100; A1 for 76.5
+- Seed 3, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 4. The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is CuSO4. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 89.9%
+- **Explanation:** The desired product CuSO4 counts for 159.5. The reactants count for 79.5 + 98 = 177.5. Atom economy = 159.5 ÷ 177.5 × 100 = 89.9% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 159.5 ÷ 177.5 × 100; A1 for 89.9
+- Seed 4, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-04`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 5. The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 23.5%
+- **Explanation:** The desired product H2O counts for 18. The reactants count for 36.5 + 40 = 76.5. Atom economy = 18 ÷ 76.5 × 100 = 23.5% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 18 ÷ 76.5 × 100; A1 for 23.5
+- Seed 7, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-07`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
