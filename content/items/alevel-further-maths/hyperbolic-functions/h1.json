@@ -659,7 +659,7 @@
     },
     "marks": 1,
     "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). The top is always smaller in size than the bottom, so tanh x lies strictly between -1 and 1. As x gets large tanh x gets close to 1, and as x gets large and negative it gets close to -1, without reaching either. The range is -1 < g(x) < 1.",
-    "hint": "Compare the size of the top and bottom of (e^x - e^-x)/(e^x + e^-x).",
+    "hint": "Write tanh x using its exponential definition, then compare the size of the top and the bottom.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -788,7 +788,7 @@
     },
     "marks": 1,
     "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). As x gets large, e^-x becomes very small, so tanh x approaches e^x/e^x = 1. As x gets large and negative, e^x becomes very small, so tanh x approaches -e^-x/e^-x = -1. The asymptotes are y = 1 and y = -1.",
-    "hint": "Think about what happens to e^-x when x is large, and to e^x when x is large and negative.",
+    "hint": "Write tanh x using its exponential definition. What happens to it when x is very large, and when x is very large and negative?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
