@@ -119,7 +119,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
   the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
-  given in the question, never its equation. `solve` takes `real: true` (real roots only),
+  given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
+  `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
+  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
