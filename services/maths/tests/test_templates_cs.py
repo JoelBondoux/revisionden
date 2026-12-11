@@ -196,7 +196,8 @@ RULE_TEMPLATES = {
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
-    "hexadecimal-to-denary",
+    "hexadecimal-to-denary", "hexadecimal-largest", "hexadecimal-digit-value",
+    "hexadecimal-digits-needed",
     "define-a-problem", "define-a-problem-count", "boolean-which-row", "gate-circuit-output",
     "gate-find-input", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
     "name-the-rule", "full-adder", "d-type-flip-flop",
@@ -206,7 +207,8 @@ RULE_TEMPLATES = {
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
-    "local-and-global", "global-final-value", "scope-start-value", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
+    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
@@ -268,7 +270,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
-                  "floating-point-to-denary", "fp-precision-loss", "fp-sum-denary"}
+                  "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
+                  "fp-sum-denary"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
                "hexadecimal-missing-addend"}
 
@@ -283,6 +286,8 @@ def test_denary_answers_are_marked_by_value_and_hex_in_its_usual_forms(template)
         elif slug in HEX_RESULTS:
             hexa = item["answer"]["accepted"][0]
             assert {f"0x{hexa}", f"0{hexa}"} <= set(item["answer"]["accepted"]), item["id"]
+        elif template.type == "multiple_choice":
+            assert "option" in item["answer"], item["id"]
         elif not template.topic.startswith("alevel-cs-ocr-1-4-3-"):
             assert item["type"] == "short_answer", item["id"]
 
@@ -427,12 +432,18 @@ LOOK_ALIKE = {
     "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
     "cs-hash-table": {"hash-place", "hash-search"},
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
+    "cs-hex-largest": {"hexadecimal-largest"},
+    "cs-hex-digit-value": {"hexadecimal-digit-value"},
+    "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},
+    "cs-scope-local-names": {"scope-local-names"},
+    "cs-scope-error-variable": {"scope-error-variable"},
+    "cs-scope-which-changes": {"scope-which-changes"},
 }
 
 
@@ -660,6 +671,60 @@ def test_the_start_value_is_the_one_that_makes_total_end_where_the_question_says
         assert pseudocode.run(code).variables["total"] == final
         assert item["code"].startswith("global total = start\n")
 
+
+# Lead 2026-12-10 (owner: shorter lessons, but every honest form built): three more forms on
+# 1.4.1 (e), each a different thing asked, each its own family.
+HEX_FORMS = {"hexadecimal-largest": "cs-hex-largest",
+             "hexadecimal-digit-value": "cs-hex-digit-value",
+             "hexadecimal-digits-needed": "cs-hex-digits-needed"}
+
+
+@pytest.mark.parametrize("slug", list(HEX_FORMS))
+def test_each_new_hexadecimal_form_sits_on_1_4_1_e_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-e" and template.look_alike == HEX_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_largest_hexadecimal_number_is_the_marked_option_and_needs_the_second_digit():
+    for item in generate(_template("hexadecimal-largest"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        assert item["prompt"].endswith(", ".join(item["options"][:-1]) + f" or {item['options'][-1]}?")
+        values = [int(o, 16) for o in item["options"]]
+        assert len(set(values)) == 4 and all(len(o) == 2 for o in item["options"])
+        best = values.index(max(values))
+        assert item["answer"]["option"] == best
+        runner_up = sorted(values)[-2]
+        assert runner_up // 16 == max(values) // 16, item["options"]  # same first digit
+
+
+def test_a_digit_value_is_the_digit_times_its_place_and_the_digit_is_unambiguous():
+    for item in generate(_template("hexadecimal-digit-value"), 7, NOW):
+        text, digit = re.search(r"hexadecimal number ([0-9A-F]{3}), what is the digit ([0-9A-F]) "
+                                r"worth in denary\?", item["prompt"]).groups()
+        assert text.count(digit) == 1 and text.index(digit) < 2 and digit not in "01"
+        place = 16 ** (2 - text.index(digit))
+        assert Fraction(item["answer"]["value"]) == int(digit, 16) * place
+
+
+def test_digits_needed_counts_hexadecimal_digits_not_denary_ones():
+    for item in generate(_template("hexadecimal-digits-needed"), 7, NOW):
+        n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(len(format(n, "X")))]
+        assert len(str(n)) != len(format(n, "X")), n
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("hexadecimal-largest", lambda i: {**i, "explanation": re.sub(r"\d+", lambda m: str(int(m.group()) + 1), i["explanation"], count=1)}),
+    ("hexadecimal-digit-value", lambda i: {**i, "explanation": re.sub(r"= (\d+)\.$", lambda m: f"= {int(m.group(1)) + 1}.", i["explanation"])}),
+    ("hexadecimal-digits-needed", lambda i: {**i, "explanation": re.sub(r"\(([0-9A-F]+) in hexadecimal\)", "(1 in hexadecimal)", i["explanation"])}),
+])
+def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
 
 # Lead 2026-12-10: three more forms on 1.4.1 (h) (ceiling 4), each its own family. The denary
 # answer form is the weakest (a different answer format only) and was built last.

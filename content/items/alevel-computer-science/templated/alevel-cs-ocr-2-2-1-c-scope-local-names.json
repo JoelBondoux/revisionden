@@ -1,0 +1,555 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-01",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 7\nprocedure tally(n, q)\n    step = n * q\n    count = step + 1\n    total = total + step\nendprocedure\ntally(6, 6)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["count, n, q, step"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "n and q are parameters and step and count are first assigned inside tally, so they are local; total is global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-02",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 6\nglobal level = 0\nprocedure tally(q, p)\n    extra = q * p\n    level = extra + 1\n    total = total + extra\nendprocedure\ntally(6, 4)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["extra, p, q"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "q and p are parameters and extra is first assigned inside tally, so they are local; level and total are global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-03",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 9\nprocedure tally(m, a)\n    temp = m * a\n    bonus = temp + 1\n    total = total + temp\nendprocedure\ntally(3, 6)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["a, bonus, m, temp"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "m and a are parameters and temp and bonus are first assigned inside tally, so they are local; total is global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-04",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 7\nglobal score = 0\nprocedure tally(n, a)\n    step = n * a\n    score = step + 1\n    total = total + step\nendprocedure\ntally(4, 2)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["a, n, step"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "n and a are parameters and step is first assigned inside tally, so they are local; score and total are global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-05",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 2\nglobal level = 0\nprocedure tally(m, b)\n    part = m * b\n    level = part + 1\n    total = total + part\nendprocedure\ntally(6, 5)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["b, m, part"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "m and b are parameters and part is first assigned inside tally, so they are local; level and total are global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-06",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 5\nglobal bonus = 0\nprocedure tally(m, b)\n    temp = m * b\n    bonus = temp + 1\n    total = total + temp\nendprocedure\ntally(6, 3)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["b, m, temp"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "m and b are parameters and temp is first assigned inside tally, so they are local; bonus and total are global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-scope-local-names-07",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-scope-local-names",
+    "expected_seconds": 90,
+    "prompt": "Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.",
+    "look_alike": "cs-scope-local-names",
+    "code": "global total = 3\nprocedure tally(n, b)\n    extra = n * b\n    level = extra + 1\n    total = total + extra\nendprocedure\ntally(5, 3)\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["b, extra, level, n"] },
+    "marks": 1,
+    "hint": "A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.",
+    "explanation": "n and b are parameters and extra and level are first assigned inside tally, so they are local; total is global.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      },
+      {
+        "statement": "A variable first assigned inside a subroutine, when no global variable has that name, is local to the subroutine: it exists only while the subroutine runs, so the main program cannot use it.",
+        "ask": "Can the main program use a variable that was first assigned inside a subroutine?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-scope-local-names", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-scope-local-names v1",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-scope-local-names (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:08:58Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those are exactly the parameters and the variables first assigned inside the procedure without global, and the names the explanation gives as local and as global are right."
+        }
+      ]
+    }
+  }
+]

@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadContent } from './validate.mjs';
+import { loadContent, mathsChecks } from './validate.mjs';
+import { createPythonChecker } from './maths-engine.mjs';
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
 const content = await loadContent(CONTENT);
@@ -100,7 +101,7 @@ const leafIds = new Set(treeLeaves.map(({ node }) => node.id));
 const strandOf = (id) => id.replace(/^alevel-fm-core-([a-i])\d+$/, '$1').toUpperCase();
 
 test('every Further Maths item links to a 9FM0 leaf, stays draft and has a hint and an explanation', () => {
-  assert.ok(items.length >= 130, `only ${items.length} items`);
+  assert.ok(items.length >= 215, `only ${items.length} items`);
   for (const { data } of items) {
     assert.ok(leafIds.has(data.topic), `${data.id} -> ${data.topic}`);
     assert.equal(data.verification.status, 'draft', data.id);
@@ -129,32 +130,66 @@ test('every Further Maths learning point has at least 3 items', () => {
   for (const [point, n] of counts) assert.ok(n >= 3, `${point} has only ${n} items`);
 });
 
-test('every complex numbers topic (B1 to B11) has items', () => {
+test('every complex numbers (B) and matrices (C) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (strandOf(node.id) === 'B') assert.ok(covered.has(node.id), `${node.id} has no items`);
+    if (['B', 'C'].includes(strandOf(node.id)))
+      assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
 
-test('complex-number answers are engine-checked, and typed complex answers go through complex mode', () => {
-  const engineChecked = items.filter(({ data }) => ['numeric', 'worked_maths'].includes(data.type));
-  assert.ok(engineChecked.length >= 100, `only ${engineChecked.length} engine-checked items`);
+// An item is engine-worked when the maths engine derives its answer: numeric and worked maths, and
+// multiple choice that carries engine claims for every option (lead ruling 2026-12-01).
+const engineWorked = (data) =>
+  ['numeric', 'worked_maths'].includes(data.type) ||
+  (data.type === 'multiple_choice' && data.verify !== undefined);
+
+test('answers are engine-worked, and typed complex or matrix answers go through their own mode', () => {
+  const worked = items.filter(({ data }) => engineWorked(data));
+  assert.ok(worked.length >= 179, `only ${worked.length} engine-worked items`);
+  const mode = { B: 'complex', C: 'matrix' };
   for (const { data } of items) {
     // A typed answer such as "7 - 2i" is never left to the text matcher.
     assert.notEqual(data.type, 'short_answer', data.id);
-    // A complex answer or root set is worked maths in complex mode; a real value stays numeric.
-    if (data.type === 'worked_maths') assert.equal(data.verify.mode, 'complex', data.id);
-    if (data.type !== 'multiple_choice') {
+    // A complex answer or root set, or a matrix, is worked maths in its own mode; a real value
+    // stays numeric.
+    if (data.type === 'worked_maths')
+      assert.equal(data.verify.mode, mode[strandOf(data.topic)], data.id);
+    if (data.type === 'multiple_choice' && data.verify) {
+      // Every option carries its claims, so the engine proves the key and disproves the rest.
+      assert.equal(data.verify.mode, 'matrix', data.id);
+      assert.equal(data.verify.options.length, data.options.length, data.id);
+    }
+    if (engineWorked(data)) {
       assert.ok(data.checked_by.includes('maths-engine'), data.id);
+      assert.ok(
+        data.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
+        `${data.id} has no maths-engine record`,
+      );
+    } else {
+      // Nothing claims the engine checked an item it did not work out.
+      assert.ok(!data.checked_by.includes('maths-engine'), data.id);
+      assert.ok(!data.verification.checks.some((c) => c.name === 'maths-engine'), data.id);
     }
   }
 });
 
-test('the complex-number items the engine cannot check are multiple choice and listed for review', () => {
+test('the items the engine cannot work out are multiple choice and listed for review', () => {
   const unchecked = items
-    .filter(({ data }) => data.type === 'multiple_choice')
-    .map(({ data }) => data.id.replace('alevel-fm-', '').toUpperCase());
-  assert.ok(unchecked.length <= 32, `${unchecked.length} items are not engine-checked`);
+    .filter(({ data }) => !engineWorked(data))
+    .map(({ data }) => ({
+      type: data.type,
+      strand: strandOf(data.topic),
+      id: data.id.replace('alevel-fm-', '').toUpperCase(),
+    }));
+  assert.ok(unchecked.every((u) => u.type === 'multiple_choice'));
+  // Strand C: only questions about what a fact means are left (conceptual, lead 2026-12-01).
+  const cap = { B: 32, C: 6 };
+  for (const [strand, most] of Object.entries(cap)) {
+    const n = unchecked.filter((u) => u.strand === strand).length;
+    assert.ok(n <= most, `${n} strand ${strand} items are not engine-worked`);
+  }
+  assert.ok(unchecked.every((u) => u.strand in cap));
   const record = readFileSync(
     join(
       dirname(fileURLToPath(import.meta.url)),
@@ -162,12 +197,48 @@ test('the complex-number items the engine cannot check are multiple choice and l
     ),
     'utf8',
   );
-  for (const id of unchecked)
-    assert.ok(record.includes(id), `${id} is not listed in the sourcing record`);
+  const section = (heading) => record.slice(record.indexOf(heading));
+  for (const { id, strand } of unchecked) {
+    const listed = section(
+      strand === 'C' ? 'Not engine-worked: 6 multiple-choice items' : 'Not engine-checked: 32',
+    );
+    assert.ok(
+      listed.includes(id),
+      `${id} is not listed in the sourcing record as not engine-worked`,
+    );
+  }
+});
+
+test('the engine proves the key of every engine-worked multiple-choice item and refuses every other key', async () => {
+  const choices = items
+    .map(({ data }) => data)
+    .filter((data) => data.type === 'multiple_choice' && data.verify);
+  assert.ok(choices.length >= 41, `only ${choices.length} engine-worked multiple-choice items`);
+  const variants = choices.flatMap((item) =>
+    item.options.map((_, option) => ({ ...item, id: `${item.id}@${option}`, answer: { option } })),
+  );
+  const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });
+  const results = await check(mathsChecks(variants));
+  assert.equal(results.length, variants.length);
+  const wrong = [];
+  for (const [index, result] of results.entries()) {
+    const [id, option] = result.id.split('@');
+    const keyed = choices.find((item) => item.id === id).answer.option === Number(option);
+    if (result.ok !== keyed) wrong.push(`${variants[index].id}: ${result.error ?? 'passed'}`);
+  }
+  assert.deepEqual(wrong, []);
 });
 
 test('Further Maths items for the optional papers do not exist yet', () => {
   for (const { file } of items) {
     assert.match(file, /items\/alevel-further-maths\//, file);
   }
+});
+
+test('docs/WORKSTREAMS.md has exactly one S7 row', () => {
+  const table = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../../docs/WORKSTREAMS.md'),
+    'utf8',
+  );
+  assert.equal(table.split('\n').filter((line) => line.startsWith('| S7 ')).length, 1);
 });
