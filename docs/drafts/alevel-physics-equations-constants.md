@@ -1,8 +1,16 @@
 # DRAFT: A-Level Physics equations and constants for the owner's sign-off (unapproved)
 
-> **Unapproved. Not content.** A numbered list for the owner to read (S9, 2026-12-09). Nothing
-> here is in `content/`, no question uses it, and nothing is "verified". An approval counts only
-> when the lead records it from the owner's own words.
+> **Unapproved.** A numbered list for the owner to read (S9, 2026-12-09). No question uses it
+> and nothing is "verified". An approval counts only when the lead records it from the owner's
+> own words.
+>
+> **Now also data (2026-12-11).** Lines 1 to 79 are in
+> `content/standard-results/alevel-physics.json`, one draft result per line, in this order. Each
+> statement is built from this page's own cells, and
+> `scripts/content/alevel-physics-results.test.mjs` rebuilds it from this page, so **a changed
+> word in a numbered row here fails the test**: change the row and the data together, and only
+> with the owner's say. Part E, the parked equations and the constants with no source are not
+> in the data.
 >
 > **How to read it.** For each line: is the equation right as written, are the symbols and
 > units right, and is it the form you want students to see? Tick, correct, or strike out. Lines
