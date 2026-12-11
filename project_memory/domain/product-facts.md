@@ -1003,8 +1003,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   how planes meet); the engine cannot derive those, and they are listed in the sourcing record
   for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
   each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
-  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
-  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 7 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
