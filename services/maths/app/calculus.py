@@ -7,9 +7,11 @@ Bad input raises ``ValueError``. No AI involved.
   default 1), ``at`` (a value: the answer is then the derivative's value there) and ``subject``
   (an answer may read ``<subject> = ...``).
 - ``integral``: ``function``, ``answer``; optional ``variable``, ``subject``. With ``lower`` and
-  ``upper`` it is a definite integral, compared as a value. Without, the answer is right when its
-  derivative is the function, so any antiderivative passes; it must end in a constant of
-  integration (a letter added on its own) unless ``constant`` is false.
+  ``upper`` it is a definite integral, compared as a value; a limit may be ``infinity`` or
+  ``-infinity`` and the function may have no value at a limit, when the integral converges (an
+  improper integral that does not, or that cannot be confirmed, is an error). Without, the
+  answer is right when its derivative is the function, so any antiderivative passes; it must end
+  in a constant of integration (a letter added on its own) unless ``constant`` is false.
 
 - ``derivative_roots``: ``function``, ``solutions``; optional ``variable``, ``order`` and
   ``interval`` ([lower, upper]). The solutions must be exactly the real values, or the values in
@@ -35,16 +37,19 @@ In these checks the letter e is Euler's number.
 import math
 import string
 
+import mpmath
+
 from sympy import (
-    Abs, acos, asin, atan, atan2, ceiling, cos, cosh, diff, exp, expand, expand_trig, Expr,
+    Abs, acos, arg, asin, atan, atan2, ceiling, cos, cosh, diff, exp, expand, expand_trig, Expr,
     factor_list,
-    FiniteSet, floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval,
-    lambdify, log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S,
+    FiniteSet, floor, fraction, Function, Heaviside, idiff, ilcm, Integer, Integral, integrate, Interval,
+    lambdify, limit, Limit, log, Max, Min, N, nan, nsimplify, oo, pi, Piecewise, Poly,
+    preorder_traversal, Rational, rem, S,
     sign, simplify, sin, sinh, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 from sympy.simplify.fu import TR8
-from sympy.calculus.util import continuous_domain, function_range, periodicity
+from sympy.calculus.util import AccumBounds, continuous_domain, function_range, periodicity
 
 from app.equivalence import is_zero, reader, REAL_LETTERS, restricted_parts, same_value
 
@@ -730,26 +735,100 @@ def highest_power(expr: Expr) -> int:
     return max(powers, default=1)
 
 
+# Functions that can jump at a point where they are defined: an antiderivative written with one
+# is not trusted across a whole stretch.
+JUMPS = (floor, ceiling, sign, Heaviside, Piecewise, atan2, arg)
+INFINITE_LIMITS = {"infinity": oo, "-infinity": -oo}      # those words exactly, and only here
+
+
+def _limit_of_integration(text) -> Expr:
+    """A limit of integration: a number as written, or the word infinity or -infinity."""
+    if isinstance(text, str) and text.strip() in INFINITE_LIMITS:
+        return INFINITE_LIMITS[text.strip()]
+    return number_as_written(text)
+
+
 def integral_value(check: dict) -> Expr:
     """The value of the definite integral from ``lower`` to ``upper``."""
     x = variable_of(check)
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
-    function, lower, upper = read(check["function"]), number_as_written(check["lower"]), number_as_written(check["upper"])
-    between = Interval(Min(lower, upper), Max(lower, upper))
-    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
-    # written down inside an interval and not over all the reals.
-    if between.is_subset(written_domain(check["function"], x, between)) is not True:
-        raise ValueError(f"{check['function']} is not defined all the way from "
-                         f"{check['lower']} to {check['upper']}")
+    function = read(check["function"])
+    lower, upper = (_limit_of_integration(check[end]) for end in ("lower", "upper"))
+    if lower == upper and not lower.is_finite:
+        raise ValueError("the limits of an integral cannot both be the same infinity")
+    low, high = (lower, upper) if lower == Min(lower, upper) else (upper, lower)
+    between = Interval(low, high)
     # What bounds the work: integrating by parts once per power. High powers of x times sin, e^x
     # and the like are refused before any integrating is tried.
     if not function.is_polynomial(x) and highest_power(function) > MAX_INTEGRAL_POWER:
         raise ValueError(f"{check['function']} is too large to integrate: powers above "
                          f"{MAX_INTEGRAL_POWER} with a function that is not a polynomial")
+    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
+    # written down inside an interval and not over all the reals.
+    proper = low.is_finite and high.is_finite and _defined_on(check, x, between)
+    if not proper:
+        value = _improper_value(check, function, x, low, high)
+        return value if low == lower else -value
     value = integrate(function, (x, lower, upper))
     if value.has(Integral):
         raise ValueError(f"could not integrate {check['function']}")
+    return value
+
+
+def _defined_on(check: dict, x: Symbol, stretch) -> bool:
+    try:
+        return stretch.is_subset(written_domain(check["function"], x, stretch)) is True
+    except NotImplementedError:
+        return False
+
+
+def _improper_value(check: dict, function: Expr, x: Symbol, low: Expr, high: Expr) -> Expr:
+    """An improper integral from ``low`` up to ``high``: an infinite limit, or a function with no
+    value at a limit. Three things must all hold, or it is an error and never a pass:
+
+    - the function as written is defined everywhere strictly between the limits (1/x^2 from -1
+      to 1 is not an integral the antiderivative can be trusted with);
+    - an antiderivative has a finite real limit at each end, and the value is their difference.
+      It is an antiderivative on the whole stretch by proof, not on SymPy's word: its derivative
+      is exactly the function, it is defined all the way between the limits, and it is built
+      only from functions that are continuous wherever they are defined (no floor, sign or
+      piecewise part that could hide a jump);
+    - a numeric integral over the same stretch does not disagree. That check can only refuse.
+
+    The engine's own definite integral is not asked: for some of these it does not finish.
+    """
+    name = f"the integral of {check['function']} from {check['lower']} to {check['upper']}"
+    inside = Interval.open(low, high)
+    if not _defined_on(check, x, inside):
+        raise ValueError(f"{check['function']} is not defined everywhere between "
+                         f"{check['lower']} and {check['upper']}")
+    antiderivative = integrate(function, x)
+    try:
+        trusted = (not antiderivative.has(Integral, *JUMPS)
+                   and inside.is_subset(expr_domain(antiderivative, x, inside)) is True
+                   and same_on(differentiate(antiderivative, x), function, x, inside))
+    except NotImplementedError:          # a domain SymPy cannot write down (Si, Ei and the like)
+        trusted = False
+    if not trusted:
+        raise ValueError(f"could not integrate {check['function']}")
+    ends = [limit(antiderivative, x, high, "-"), limit(antiderivative, x, low, "+")]
+    if any(end.free_symbols - function.free_symbols or end.is_real is not True
+           or end.has(Limit, AccumBounds, oo, -oo, zoo, nan) for end in ends):
+        raise ValueError(f"{name} does not have a finite value (it does not converge, or the "
+                         "engine cannot show that it does)")
+    value = ends[0] - ends[1]
+    if not value.free_symbols:
+        try:
+            numeric = mpmath.quad(lambdify(x, function, "mpmath"),
+                                  [mpmath.mpf(str(N(low, 30))) if low.is_finite else -mpmath.inf,
+                                   mpmath.mpf(str(N(high, 30))) if high.is_finite else mpmath.inf])
+            agrees = abs(complex(numeric) - complex(N(value, 30))) <= 1e-6 * max(1, abs(N(value)))
+        except (ValueError, TypeError, ZeroDivisionError, ArithmeticError,
+                mpmath.libmp.NoConvergence):
+            agrees = False
+        if not agrees:
+            raise ValueError(f"a numeric check of {name} does not agree with the exact value")
     return value
 
 
