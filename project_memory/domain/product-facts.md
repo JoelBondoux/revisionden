@@ -176,11 +176,10 @@ Tags: #product #rules #limits #defaults
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
   Owner sign-off (recorded by the lead, 2026-12-11): the owner accepted lines 1 to 79 on
-  2026-12-09. 36 lines are `verified` with a `human-approval` check: the `definition` lines
-  whose wording is unchanged since the owner read it (the six constants and 30 of lines 40 to
-  79). 43 stay `draft`: the ten reworded lines above wait for the owner to read the new
-  wording, and the 33 `quote` lines wait for the paid "quote states the result" check, which
-  needs the owner's go-ahead.
+  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. All
+  46 `definition` lines are `verified` with a `human-approval` check. The 33 `quote` lines
+  stay `draft` until the paid "quote states the result" check, which needs the owner's
+  go-ahead.
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant

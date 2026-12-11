@@ -570,8 +570,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 40 (page 13)
 - Quote: "force-extension graphs, energy stored"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -603,8 +603,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 41, emf and potential difference (page 13)
 - Quote: "definition of emf and concept of internal resistance"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -702,8 +702,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 41, capacitance (page 14)
 - Quote: "quantitative treatment of charge and discharge curves"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -801,8 +801,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "gravitational force and inverse square field for point (or spherical) masses"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -823,8 +823,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "electric force and field for point (or spherical) charges in a vacuum"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -834,8 +834,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "force fields: • concept and definition"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -845,8 +845,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "electric force and field for point (or spherical) charges in a vacuum"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -856,8 +856,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "electric and gravitational potential and changes in potential energy"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -867,8 +867,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "uniform electric field"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -889,8 +889,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, B-fields (page 15)
 - Quote: "force on a straight wire and force on a moving charge in a uniform field"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 

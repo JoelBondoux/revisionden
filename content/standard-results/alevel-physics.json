@@ -2362,7 +2362,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2380,6 +2380,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:01Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 50. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2507,7 +2515,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2525,6 +2533,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:04Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 53. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2958,7 +2974,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2976,6 +2992,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:12Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 62. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3409,7 +3433,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3427,6 +3451,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:21Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 71. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3503,7 +3535,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3521,6 +3553,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:23Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 73. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3546,7 +3586,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3564,6 +3604,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:24Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 74. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3589,7 +3637,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3607,6 +3655,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:24Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 75. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3632,7 +3688,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3650,6 +3706,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:25Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 76. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3675,7 +3739,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3693,6 +3757,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:26Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 77. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3769,7 +3841,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3787,6 +3859,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:28Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:50:00Z",
+            "notes": "The owner accepted this equation on 2026-12-09 with a wording note; the line was reworded from that note. On 2026-12-11 the lead session showed the owner the reworded equation and conditions of the ten such lines (50, 53, 62, 71, 73 to 77, 79) and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". This is line 79. The symbol and unit list was unchanged from the list the owner read on 2026-12-09 except where the note added to it. The ask question was not part of what the owner read."
           }
         ]
       }

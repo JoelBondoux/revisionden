@@ -88,31 +88,40 @@ test('every result has a question to ask and its own draft line in the record', 
 });
 
 // The owner read the list on 2026-12-09 and accepted lines 1 to 79, with wording notes on ten
-// equations. Those ten lines were reworded afterwards, so they wait for the owner to read the new
-// wording. Quote-route lines also wait for the "quote states the result" check.
+// equations. Those ten lines were reworded from the notes, and the owner read and accepted the
+// new wording on 2026-12-11. Quote-route lines wait for the "quote states the result" check.
 const REWORDED_AFTER_SIGN_OFF = [50, 53, 62, 71, 73, 74, 75, 76, 77, 79];
 
-test('the 36 definitions the owner read as they stand are approved and verified; nothing else is', () => {
+test('the 46 definitions are approved and verified, each on the wording the owner read; the quoted lines are not', () => {
   let approved = 0;
   for (const n of range(1, 79)) {
     const r = line(n);
     const human = r.verification.checks.filter((c) => c.name === 'human-approval');
-    const expectApproved = r.route === 'definition' && !REWORDED_AFTER_SIGN_OFF.includes(n);
     assert.equal(r.verification.version, 1, r.id);
     for (const c of r.verification.checks) assert.equal(c.result, 'pass', `${r.id}: ${c.name}`);
-    if (expectApproved) {
+    if (r.route === 'definition') {
       approved += 1;
       assert.equal(r.verification.status, 'verified', r.id);
       assert.equal(human.length, 1, r.id);
       assert.equal(human[0].tool, 'human:owner', r.id);
-      assert.match(human[0].notes, /"1 to 39: yes\."|"40 to 79: yes, with notes on/, r.id);
+      const reworded = REWORDED_AFTER_SIGN_OFF.includes(n);
+      assert.equal(
+        human[0].tool_version,
+        `sign-off ${reworded ? '2026-12-11' : '2026-12-09'}`,
+        r.id,
+      );
+      assert.match(
+        human[0].notes,
+        reworded ? /"yes to the ten wordings/ : /"1 to 39: yes\."|"40 to 79: yes, with notes on/,
+        r.id,
+      );
     } else {
       assert.equal(r.verification.status, 'draft', r.id);
       assert.equal(human.length, 0, r.id);
       for (const c of r.verification.checks) assert.doesNotMatch(c.tool, /^human:/, r.id);
     }
   }
-  assert.equal(approved, 36);
+  assert.equal(approved, 46);
 });
 
 test('every quoted citation passed the quote check; the BIPM constants have none to check', () => {
