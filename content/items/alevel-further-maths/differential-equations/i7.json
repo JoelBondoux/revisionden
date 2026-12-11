@@ -1,0 +1,645 @@
+[
+  {
+    "id": "alevel-fm-i7-0001",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i7-lp-period",
+    "expected_seconds": 90,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -16x. The period of the motion is kπ seconds. Find the value of k. Give your answer as a fraction.",
+    "answer": {
+      "value": "1/2",
+      "subject": "k",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "2/sqrt(16)"
+    },
+    "marks": 1,
+    "explanation": "This is simple harmonic motion d²x/dt² = -ω²x with ω² = 16, so ω = 4. The period is 2π/ω = 2π/4, so k = 1/2.",
+    "hint": "Compare with d²x/dt² = -ω²x. The period is 2π/ω.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). ω = 4, period 2π/4. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:33Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0002",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i7-lp-period",
+    "expected_seconds": 90,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -9x. The period of the motion is kπ seconds. Find the value of k. Give your answer as a fraction.",
+    "answer": {
+      "value": "2/3",
+      "subject": "k",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "2/sqrt(9)"
+    },
+    "marks": 1,
+    "explanation": "This is simple harmonic motion d²x/dt² = -ω²x with ω² = 9, so ω = 3. The period is 2π/ω = 2π/3, so k = 2/3.",
+    "hint": "Compare with d²x/dt² = -ω²x. The period is 2π/ω.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). ω = 3, period 2π/3. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:34Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0003",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i7-lp-period",
+    "expected_seconds": 90,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -25x. The period of the motion is kπ seconds. Find the value of k. Give your answer as a fraction.",
+    "answer": {
+      "value": "2/5",
+      "subject": "k",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "2/sqrt(25)"
+    },
+    "marks": 1,
+    "explanation": "This is simple harmonic motion d²x/dt² = -ω²x with ω² = 25, so ω = 5. The period is 2π/ω = 2π/5, so k = 2/5.",
+    "hint": "Compare with d²x/dt² = -ω²x. The period is 2π/ω.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). ω = 5, period 2π/5. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:35Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0004",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i7-lp-amplitude-and-greatest-speed",
+    "expected_seconds": 120,
+    "prompt": "A particle moves with simple harmonic motion and x = 3 cos 2t + 4 sin 2t, where x is in metres and t in seconds. Find the amplitude of the motion.",
+    "answer": {
+      "value": "5"
+    },
+    "verify": {
+      "expression": "sqrt(3^2 + 4^2)"
+    },
+    "marks": 1,
+    "explanation": "A cos ωt + B sin ωt can be written as R cos(ωt - α) with R = √(A² + B²). Here R = √(9 + 16) = 5, so the amplitude is 5 metres.",
+    "hint": "Write A cos ωt + B sin ωt as R cos(ωt - α); R is the amplitude.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). √(3² + 4²) = 5. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:37Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0005",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i7-lp-amplitude-and-greatest-speed",
+    "expected_seconds": 120,
+    "prompt": "A particle moves with simple harmonic motion and x = 5 cos 2t + 12 sin 2t, where x is in metres and t in seconds. Find the amplitude of the motion.",
+    "answer": {
+      "value": "13"
+    },
+    "verify": {
+      "expression": "sqrt(5^2 + 12^2)"
+    },
+    "marks": 1,
+    "explanation": "A cos ωt + B sin ωt can be written as R cos(ωt - α) with R = √(A² + B²). Here R = √(25 + 144) = 13, so the amplitude is 13 metres.",
+    "hint": "Write A cos ωt + B sin ωt as R cos(ωt - α); R is the amplitude.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). √(5² + 12²) = 13. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:38Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0006",
+    "topic": "alevel-fm-core-i7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i7-lp-amplitude-and-greatest-speed",
+    "expected_seconds": 120,
+    "prompt": "A particle moves with simple harmonic motion and x = 5 cos 3t, where x is in metres and t in seconds. Find the greatest speed of the particle, in metres per second.",
+    "answer": {
+      "value": "15"
+    },
+    "verify": {
+      "expression": "5*3"
+    },
+    "marks": 1,
+    "explanation": "The velocity is dx/dt = -15 sin 3t. The largest size of sin 3t is 1, so the greatest speed is 15 m/s (amplitude times ω).",
+    "hint": "Differentiate to get the velocity. What is the largest value it can take?",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). The velocity is -15 sin 3t, with greatest size 15. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:39Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0007",
+    "topic": "alevel-fm-core-i7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²x/dt² = -9x?",
+    "options": [
+      "x = Ae^(3t) + Be^(-3t)",
+      "x = A cos 3t + B sin 3t",
+      "x = A cos 9t + B sin 9t",
+      "x = (A + Bt)e^(-3t)"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "This is d²x/dt² = -ω²x with ω = 3. The auxiliary equation m² + 9 = 0 has roots ±3i, so x = A cos 3t + B sin 3t.",
+    "hint": "Compare with d²x/dt² = -ω²x; the solution uses cos ωt and sin ωt.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:40Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0008",
+    "topic": "alevel-fm-core-i7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²x/dt² + 4x = 0?",
+    "options": [
+      "x = A cos 4t + B sin 4t",
+      "x = Ae^(2t) + Be^(-2t)",
+      "x = (A + Bt)e^(-2t)",
+      "x = A cos 2t + B sin 2t"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "Rearranged, d²x/dt² = -4x, so ω² = 4 and ω = 2. The solution is x = A cos 2t + B sin 2t.",
+    "hint": "Rearrange to d²x/dt² = -ω²x first.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:41Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0009",
+    "topic": "alevel-fm-core-i7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "A particle moves with d²x/dt² = -16x. It starts at x = 3 with velocity 0. Which of these describes its motion?",
+    "options": ["x = 3 cos 4t", "x = 3 sin 4t", "x = 3 cos 16t", "x = 3e^(-4t)"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "ω = 4, so x = A cos 4t + B sin 4t. At t = 0, x = 3 gives A = 3. The velocity is -4A sin 4t + 4B cos 4t, which is 4B at t = 0, so B = 0. So x = 3 cos 4t: the particle oscillates between x = 3 and x = -3.",
+    "hint": "Use x = A cos ωt + B sin ωt and the two starting conditions.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). x = 3 cos 4t satisfies the equation, x(0) = 3 and dx/dt = 0 at t = 0; no other option does all three (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:43Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

@@ -19,6 +19,10 @@
     "marks": 1,
     "explanation": "The conjugate of x + iy is x - iy: the real part stays and the sign of the imaginary part changes. So z* = 4 + 7i.",
     "hint": "The conjugate keeps the real part and changes the sign of the imaginary part.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-conjugate",
+      "alevel-further-maths-result-complex-multiplication"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -119,6 +123,10 @@
     "marks": 1,
     "explanation": "z* = 3 - 4i. zz* = (3 + 4i)(3 - 4i) = 9 - 12i + 12i - 16i^2 = 9 + 16 = 25.",
     "hint": "Write down z*, then multiply out the two brackets. The terms in i cancel.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-conjugate",
+      "alevel-further-maths-result-complex-multiplication"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -207,6 +215,10 @@
     "marks": 1,
     "explanation": "z* = 2 - 5i. z + z* = (2 + 5i) + (2 - 5i). The imaginary parts cancel, leaving 2 + 2 = 4.",
     "hint": "Write down z*, then add. What happens to the imaginary parts?",
+    "relies_on": [
+      "alevel-further-maths-result-complex-conjugate",
+      "alevel-further-maths-result-complex-multiplication"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -298,6 +310,10 @@
     "marks": 1,
     "explanation": "z* = 1 + 3i. z - z* = (1 - 3i) - (1 + 3i). The real parts cancel, leaving -3i - 3i = -6i.",
     "hint": "Write down z*, then subtract. What happens to the real parts?",
+    "relies_on": [
+      "alevel-further-maths-result-complex-conjugate",
+      "alevel-further-maths-result-complex-multiplication"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -384,6 +400,10 @@
     "marks": 1,
     "explanation": "z + z* = (x + iy) + (x - iy) = 2x, which is real. The others are not: z - z* = 2iy, z^2 = x^2 - y^2 + 2ixy (not real when x is not 0), and iz = -y + ix (not real when x is not 0).",
     "hint": "Write each one out using z = x + iy and z* = x - iy, and see which has no i left in it.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-conjugate",
+      "alevel-further-maths-result-complex-multiplication"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -467,6 +487,10 @@
     "marks": 1,
     "explanation": "The coefficients are real, so non-real roots occur in conjugate pairs. The conjugate of 3 - 2i is 3 + 2i, so that is the other root.",
     "hint": "When the coefficients are real, non-real roots come in conjugate pairs.",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -557,6 +581,10 @@
     "mark_scheme": ["M1 for using 2 - 3i as the other root", "A1 for c = 13"],
     "explanation": "The coefficients are real, so the other root is 2 - 3i. (z - 2 - 3i)(z - 2 + 3i) = (z - 2)^2 + 9 = z^2 - 4z + 13. So c = 13.",
     "hint": "The other root is the conjugate. Multiply out (z - first root)(z - second root) and compare with z^2 + bz + c.",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -647,6 +675,10 @@
     "mark_scheme": ["M1 for using 4 + i as the other root", "A1 for b = -8"],
     "explanation": "The coefficients are real, so the other root is 4 + i. (z - 4 + i)(z - 4 - i) = (z - 4)^2 + 1 = z^2 - 8z + 17. So b = -8.",
     "hint": "The other root is the conjugate. Multiply out (z - first root)(z - second root) and compare with z^2 + bz + c.",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -738,6 +770,10 @@
     "marks": 1,
     "explanation": "The coefficients are real, so non-real roots occur in conjugate pairs. 1 + 4i is a root, so its conjugate 1 - 4i is the third root.",
     "hint": "When the coefficients are real, a non-real root always has a partner. What is the partner of 1 + 4i?",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -824,6 +860,10 @@
     "marks": 1,
     "explanation": "The coefficients are real, so non-real roots occur in conjugate pairs. The conjugate of i is -i and the conjugate of 2 - i is 2 + i.",
     "hint": "When the coefficients are real, each non-real root has a conjugate partner. Find the conjugate of each given root.",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -902,6 +942,10 @@
     "marks": 1,
     "explanation": "With real coefficients, non-real roots occur in conjugate pairs. Only '3, 1 + i and 1 - i' pairs every non-real root with its conjugate. In the other lists, 1 + i, 2 - i, i, 2i and 3i are missing their conjugates.",
     "hint": "With real coefficients, every non-real root must have its conjugate in the list too.",
+    "relies_on": [
+      "alevel-further-maths-result-conjugate-root-pairs",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B3 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

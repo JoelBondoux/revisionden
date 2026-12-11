@@ -27,6 +27,7 @@
     "marks": 1,
     "explanation": "An invariant point is mapped to itself. Any 2 × 2 matrix times the column vector (0, 0) gives (0, 0), because every term is something times 0. So the origin is always invariant.",
     "hint": "An invariant point is a point that the transformation maps to itself. Try multiplying any matrix by the column vector with both entries 0.",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -131,6 +132,7 @@
     ],
     "explanation": "The image of (x, y) is (2x + y, y). For an invariant point, 2x + y = x and y = y. The first equation gives y = -x and the second is always true. So every point on the line y = -x is invariant.",
     "hint": "An invariant point (x, y) is mapped to itself. Multiply the matrix by (x, y), set the result equal to (x, y) and solve the equations.",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -230,6 +232,7 @@
     "marks": 1,
     "explanation": "The image of (x, y) is (y, x). For an invariant point, y = x. So every point on the mirror line y = x is invariant, as expected for a reflection.",
     "hint": "An invariant point is mapped to itself. Which points does a reflection leave where they are?",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -315,6 +318,7 @@
     "mark_scheme": ["M1 for the image (3k - 8, k) set equal to (k, 4)", "A1 for k = 4"],
     "explanation": "The image of (k, 4) is (3k - 8, k). For an invariant point this equals (k, 4). The bottom entries give k = 4, and the top entries agree: 3 × 4 - 8 = 4.",
     "hint": "An invariant point is mapped to itself. Multiply the matrix by the column vector (k, 4) and set the result equal to (k, 4).",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -418,6 +422,7 @@
     "marks": 1,
     "explanation": "The image of (x, y) is (2x, 3y). A point (x, 0) on the x-axis goes to (2x, 0), still on the x-axis, and (0, y) goes to (0, 3y), still on the y-axis. But a point on y = mx (m not 0) goes to (2x, 3mx), which is on y = (3m/2)x, a different line.",
     "hint": "A line is invariant if every point on it is mapped to a point on the same line. Test a point on each candidate line.",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -515,6 +520,7 @@
     ],
     "explanation": "The image of (x, mx) is (x + 2mx, 2x + mx). For it to lie on y = mx: 2 + m = m(1 + 2m), so 2m^2 = 2 and m = 1 or m = -1. The invariant lines through the origin are y = x and y = -x.",
     "hint": "Take a point (x, mx) on the line y = mx. Find its image and make the image lie on y = mx too. Solve for m.",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -618,6 +624,7 @@
     "marks": 1,
     "explanation": "The image of (x, y) is (2x, 2y). A point (x, mx) on the line y = mx goes to (2x, 2mx), which is still on y = mx, and points on the y-axis stay on the y-axis. So every line through the origin is invariant.",
     "hint": "A line is invariant if every point on it is mapped to a point on the same line. Where does a point (x, mx) go?",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -721,6 +728,7 @@
     "marks": 1,
     "explanation": "The image of (x, 0) is (2x, 0). That is still on the x-axis, so the x-axis is an invariant line. But (x, 0) has moved to (2x, 0) unless x = 0, so the points themselves are not invariant.",
     "hint": "An invariant line is mapped to itself as a whole; its points may still move along it. A line of invariant points has every point fixed.",
+    "relies_on": ["alevel-further-maths-result-invariant-points-and-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

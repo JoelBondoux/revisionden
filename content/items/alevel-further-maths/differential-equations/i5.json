@@ -1,0 +1,515 @@
+[
+  {
+    "id": "alevel-fm-i5-0001",
+    "topic": "alevel-fm-core-i5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i5-lp-find-a-particular-integral",
+    "expected_seconds": 150,
+    "prompt": "The differential equation d²y/dx² + 3 dy/dx + 2y = 12e^(2x) has a particular integral of the form y = ke^(2x). Find the value of k.",
+    "answer": {
+      "value": "1",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "12/(2^2 + 3*2 + 2)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for substituting y = ke^(2x)", "A1 for k = 1"],
+    "explanation": "With y = ke^(2x): dy/dx = 2ke^(2x) and d²y/dx² = 4ke^(2x). Substituting: (4k + 6k + 2k)e^(2x) = 12e^(2x), so 12k = 12 and k = 1.",
+    "hint": "Differentiate y = ke^(2x) twice and substitute into the equation.",
+    "relies_on": ["alevel-further-maths-result-complementary-function-and-particular-integral"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Substituting ke^(2x) gives 12k = 12 (checked with a computer algebra system). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:16Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0002",
+    "topic": "alevel-fm-core-i5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i5-lp-find-a-particular-integral",
+    "expected_seconds": 150,
+    "prompt": "The differential equation d²y/dx² + 4y = 6 sin x has a particular integral of the form y = k sin x. Find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "6/(4 - 1)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for substituting y = k sin x", "A1 for k = 2"],
+    "explanation": "With y = k sin x: d²y/dx² = -k sin x. Substituting: -k sin x + 4k sin x = 6 sin x, so 3k = 6 and k = 2.",
+    "hint": "Differentiate y = k sin x twice and substitute into the equation.",
+    "relies_on": ["alevel-further-maths-result-complementary-function-and-particular-integral"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Substituting k sin x gives 3k = 6 (checked with a computer algebra system). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:17Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0003",
+    "topic": "alevel-fm-core-i5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-find-a-particular-integral",
+    "expected_seconds": 180,
+    "prompt": "The differential equation d²y/dx² + 3 dy/dx + 2y = 4x + 8 has a particular integral of the form y = px + q. Find the value of p.",
+    "answer": {
+      "value": "2",
+      "subject": "p"
+    },
+    "verify": {
+      "expression": "4/2"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for substituting y = px + q", "A1 for p = 2"],
+    "explanation": "With y = px + q: dy/dx = p and d²y/dx² = 0. Substituting: 3p + 2(px + q) = 4x + 8. Comparing the x terms: 2p = 4, so p = 2.",
+    "hint": "Substitute y = px + q and compare the coefficients of x.",
+    "relies_on": ["alevel-further-maths-result-complementary-function-and-particular-integral"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Comparing coefficients gives p = 2 and q = 1 (checked with a computer algebra system). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:19Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0004",
+    "topic": "alevel-fm-core-i5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-find-a-particular-integral",
+    "expected_seconds": 180,
+    "prompt": "The differential equation d²y/dx² + 3 dy/dx + 2y = 4x + 8 has a particular integral of the form y = px + q. Find the value of q.",
+    "answer": {
+      "value": "1",
+      "subject": "q"
+    },
+    "verify": {
+      "expression": "(8 - 3*(4/2))/2"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for substituting y = px + q", "A1 for p = 2", "A1 for q = 1"],
+    "explanation": "With y = px + q: dy/dx = p and d²y/dx² = 0. Substituting: 3p + 2(px + q) = 4x + 8. Comparing the x terms: p = 2. Comparing the constants: 3p + 2q = 8, so 2q = 2 and q = 1.",
+    "hint": "Find p from the x terms first, then compare the constant terms.",
+    "relies_on": ["alevel-further-maths-result-complementary-function-and-particular-integral"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Comparing coefficients gives p = 2 and q = 1 (checked with a computer algebra system). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:20Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0005",
+    "topic": "alevel-fm-core-i5",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 3 dy/dx + 2y = 12e^(2x)?",
+    "options": [
+      "y = Ae^(-x) + Be^(-2x)",
+      "y = e^(2x)",
+      "y = Ae^(-x) + Be^(-2x) + e^(2x)",
+      "y = Ae^x + Be^(2x) + e^(2x)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The complementary function solves the equation with 0 on the right: y = Ae^(-x) + Be^(-2x). A particular integral is y = e^(2x) (since 4 + 6 + 2 = 12). The general solution is their sum. The complementary function alone solves the wrong equation, and e^(2x) alone has no arbitrary constants.",
+    "hint": "General solution = complementary function + particular integral.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). The key satisfies the equation with two arbitrary constants; option 2 satisfies it but has none; the others do not satisfy it (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:21Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0006",
+    "topic": "alevel-fm-core-i5",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 4y = 6 sin x?",
+    "options": [
+      "y = A cos 2x + B sin 2x + 2 sin x",
+      "y = A cos 2x + B sin 2x",
+      "y = Ae^(2x) + Be^(-2x) + 2 sin x",
+      "y = A cos x + B sin x + 2 sin 2x"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation m² + 4 = 0 has roots ±2i, so the complementary function is A cos 2x + B sin 2x. A particular integral is 2 sin x. The general solution is their sum.",
+    "hint": "General solution = complementary function + particular integral.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:22Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0007",
+    "topic": "alevel-fm-core-i5",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 3 dy/dx + 2y = 4x + 8?",
+    "options": [
+      "y = Ae^(-x) + Be^(-2x) + 4x + 8",
+      "y = Ae^(-x) + Be^(-2x) + 2x + 1",
+      "y = Ae^x + Be^(2x) + 2x + 1",
+      "y = Ae^(-x) + Be^(-2x) + 2x"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "The complementary function is Ae^(-x) + Be^(-2x). Trying y = px + q gives p = 2 and q = 1, so a particular integral is 2x + 1. The general solution is their sum. The right-hand side 4x + 8 is not itself a particular integral.",
+    "hint": "Find the complementary function, then a particular integral of the form px + q.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:23Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

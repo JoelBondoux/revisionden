@@ -1,0 +1,498 @@
+[
+  {
+    "id": "alevel-fm-i3-0001",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i3-lp-kinematics",
+    "expected_seconds": 240,
+    "prompt": "A particle moves in a straight line. Its velocity v m/s at time t seconds satisfies dv/dt = 10 - 2v, and v = 0 when t = 0. Find v in terms of t.",
+    "answer": {
+      "expression": "5*(1 - exp(-2*t))"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "10 - 2*v",
+      "variable": "t",
+      "dependent": "v",
+      "through": ["0", "0"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: dv/(10 - 2v) = dt. Integrate: -(1/2) ln(10 - 2v) = t + c. At t = 0, v = 0: c = -(1/2) ln 10. So ln((10 - 2v)/10) = -2t, giving v = 5(1 - e^(-2t)).",
+    "hint": "Separate the variables, or treat it as dv/dt + 2v = 10 and use an integrating factor.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:59Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i3-0002",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i3-lp-kinematics",
+    "expected_seconds": 240,
+    "prompt": "A particle moves in a straight line. Its velocity v m/s at time t seconds satisfies dv/dt = -3v, and v = 12 when t = 0. Find v in terms of t.",
+    "answer": {
+      "expression": "12*exp(-3*t)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "-3*v",
+      "variable": "t",
+      "dependent": "v",
+      "through": ["0", "12"]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: (1/v) dv = -3 dt. Integrate: ln v = -3t + c, so v = A e^(-3t). At t = 0, v = 12: A = 12. So v = 12e^(-3t).",
+    "hint": "Separate the variables and integrate.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:00Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i3-0003",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i3-lp-kinematics",
+    "expected_seconds": 240,
+    "prompt": "A particle falls from rest. Its velocity v m/s at time t seconds satisfies dv/dt = 8 - 4v. Find v in terms of t.",
+    "answer": {
+      "expression": "2*(1 - exp(-4*t))"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "8 - 4*v",
+      "variable": "t",
+      "dependent": "v",
+      "through": ["0", "0"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: dv/(8 - 4v) = dt. Integrate: -(1/4) ln(8 - 4v) = t + c. At t = 0, v = 0: c = -(1/4) ln 8. So ln((8 - 4v)/8) = -4t, giving v = 2(1 - e^(-4t)).",
+    "hint": "\"From rest\" means v = 0 when t = 0. Separate the variables.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:02Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i3-0004",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i3-lp-other-contexts",
+    "expected_seconds": 240,
+    "prompt": "The temperature T °C of a drink at time t minutes satisfies dT/dt = -(T - 20)/10, and T = 80 when t = 0. Find T in terms of t.",
+    "answer": {
+      "expression": "20 + 60*exp(-t/10)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "-(T - 20)/10",
+      "variable": "t",
+      "dependent": "T",
+      "through": ["0", "80"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: dT/(T - 20) = -(1/10) dt. Integrate: ln(T - 20) = -t/10 + c, so T - 20 = A e^(-t/10). At t = 0, T = 80: A = 60. So T = 20 + 60e^(-t/10).",
+    "hint": "Separate the variables; T - 20 is the quantity that decays.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:03Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i3-0005",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i3-lp-other-contexts",
+    "expected_seconds": 240,
+    "prompt": "The size P of a population at time t years satisfies dP/dt = P/2, and P = 100 when t = 0. Find P in terms of t.",
+    "answer": {
+      "expression": "100*exp(t/2)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "P/2",
+      "variable": "t",
+      "dependent": "P",
+      "through": ["0", "100"]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: (1/P) dP = (1/2) dt. Integrate: ln P = t/2 + c, so P = A e^(t/2). At t = 0, P = 100: A = 100. So P = 100e^(t/2).",
+    "hint": "Separate the variables and integrate.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:04Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i3-0006",
+    "topic": "alevel-fm-core-i3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i3-lp-other-contexts",
+    "expected_seconds": 240,
+    "prompt": "A tank holds salt solution. The mass m kg of salt in the tank at time t minutes satisfies dm/dt = 6 - m/5, and m = 0 when t = 0. Find m in terms of t.",
+    "answer": {
+      "expression": "30*(1 - exp(-t/5))"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "6 - m/5",
+      "variable": "t",
+      "dependent": "m",
+      "through": ["0", "0"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Write it as dm/dt + m/5 = 6. The integrating factor is e^(t/5): d/dt(m e^(t/5)) = 6e^(t/5). Integrate: m e^(t/5) = 30e^(t/5) + c. At t = 0, m = 0: c = -30. So m = 30(1 - e^(-t/5)).",
+    "hint": "Rearrange to dm/dt + m/5 = 6 and use an integrating factor.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I3 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+        "quote": "Use differential equations in modelling in kinematics and in other contexts",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I3). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:05Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

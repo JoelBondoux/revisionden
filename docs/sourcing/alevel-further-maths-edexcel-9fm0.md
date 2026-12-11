@@ -102,8 +102,9 @@ of working); matrices, opt-in (`verify.mode: "matrix"`); and the names `sinh`, `
 
 Still not checkable, so such items stay multiple choice and are reviewed individually:
 
-- loci and regions, polar curves, and anything read from a diagram;
-- vectors and equations of lines and planes;
+- loci and regions, the shape of a polar curve, and anything read from a diagram;
+- an equation of a line or a plane typed as an answer (numbers about lines and planes are
+  checked: see strand F below);
 - an answer that must be "in terms of" something (the engine checks equality, not that form);
 - the logarithmic form of an inverse hyperbolic function in a letter (numbers are checked);
 - general solutions with arbitrary constants, and series with a general term;
@@ -412,32 +413,70 @@ engine.
   the roots -b/a, sum of products of pairs c/a, and so on with alternating signs), and that
   substituting x = (w - c)/m gives the equation whose roots are m x + c.
 
+## Items: polar coordinates (strand G, G1 to G3)
+
+40 draft items in `content/items/alevel-further-maths/polar-coordinates/` (`g1.json` to
+`g3.json`, 2026-12-11), 9 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (G2 uses the leaf's shortened
+quote); 40 of 40 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic | Items | Learning points | Numeric (engine) | Multiple choice (not engine-checked) |
+| ----- | ----- | --------------- | ---------------- | ------------------------------------ |
+| G1    | 16    | 3               | 12               | 4                                    |
+| G2    | 13    | 3               | 9                | 4                                    |
+| G3    | 11    | 3               | 11               | 0                                    |
+| Total | 40    | 9               | 32               | 8                                    |
+
+- **32 are worked out by the maths engine.** 21 are numbers from an expression (a Cartesian
+  coordinate from r and θ, r from x and y, the angle as a multiple of π, r at a given angle, the
+  first angle at which a curve reaches the pole). The 11 areas use the `integral` method: the
+  engine is given half of r squared and the limits and does the integration itself, so no
+  antiderivative is typed in. An exact area is asked as "the area is kπ, find k" (or kπ³), so the
+  answer is a fraction; two are asked to 3 significant figures.
+- **Second method.** Every one of the 32 keys was written by hand and checked numerically to 40
+  digits with a separate library (mpmath, areas by quadrature) when the items were written: all
+  agree. A test changes every keyed answer and checks that the engine refuses it.
+- **Not engine-checked: 8 multiple-choice items (strand G)**, listed for individual review. An
+  equation converted between polar and Cartesian form: G1-0013, G1-0014, G1-0015, G1-0016 (the
+  three with a squared term were checked by substitution with a computer algebra system when
+  written). Recognising a curve from its equation: G2-0010, G2-0011, G2-0012, G2-0013.
+- **No sketching item.** The app has no way to draw or mark a sketch, and nothing here is read
+  from a diagram: G2 is covered by values of r, where a curve meets the pole, and recognising a
+  curve in words.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **Standard facts the cited DfE quotes name but do not state**: x = r cos θ, y = r sin θ and
+  r² = x² + y²; the area formula (1/2)∫ r² dθ; and the double-angle identities used to integrate a
+  squared sine or cosine.
+
 ## Items: hyperbolic functions (strand H, H1 to H5)
 
-74 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
-`h5.json`, 2026-12-11), 17 learning points, at least 3 items each, every item with a hint and an
-explanation. Each item quotes its leaf's DfE content statement (H1 to H5); 74 of 74 quotes exact
+80 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
+`h5.json`, 2026-12-11; 74 at first, 6 added the same day once the engine read the arcosh form),
+18 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (H1 to H5); 80 of 80 quotes exact
 (`pnpm content:quote-check`, 2026-12-11). H1 and H5 use the leaf's shortened quote, because the
 typeset maths in those statements does not survive text extraction.
 
 | Topic | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
 | ----- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
 | H1    | 18    | 4               | 5                     | 8                | 5                                    |
-| H2    | 18    | 4               | 10                    | 8                | 0                                    |
+| H2    | 21    | 5               | 13                    | 8                | 0                                    |
 | H3    | 13    | 3               | 0                     | 9                | 4                                    |
 | H4    | 14    | 3               | 4                     | 6                | 4                                    |
-| H5    | 11    | 3               | 7                     | 4                | 0                                    |
-| Total | 74    | 17              | 26                    | 35               | 13                                   |
+| H5    | 14    | 3               | 10                    | 4                | 0                                    |
+| Total | 80    | 18              | 32                    | 35               | 13                                   |
 
-- **61 are worked out by the maths engine**, with no mode (real answers): equations by `solve`
-  with `real` (9), derivatives by `derivative` (5, and 4 gradients at a point), integrals by
-  `integral` (12 indefinite, 8 definite), and 23 numbers the engine evaluates from an expression
+- **67 are worked out by the maths engine**, with no mode (real answers): equations by `solve`
+  with `real` (9), derivatives by `derivative` (5, and 4 gradients at a point), stationary points
+  by `derivative_roots` (3), integrals by `integral` (15 indefinite, 8 definite), and 23 numbers the engine evaluates from an expression
   (for example `cosh(arsinh(4/3))`, or `exp(arsinh(3/4))` for the k in "arsinh(3/4) = ln k"). No
   expression nests more than two real functions, the reader's limit since #724.
-- **Second method.** Every one of the 61 keys was recomputed numerically to 40 digits with a
+- **Second method.** Every one of the first 61 keys was recomputed numerically to 40 digits with a
   separate library (mpmath): values directly, gradients by numerical differentiation, definite
   integrals by quadrature, indefinite integrals by differentiating the key at three points, and
-  each solution set by substitution and a scan for sign changes between -6 and 6. All 61 agree.
+  each solution set by substitution and a scan for sign changes between -6 and 6. All 61 agree. The 6 added items were checked by hand (each derivative and
+  each value of tanh x worked out again) and by the engine.
   A test also changes every keyed answer and checks that the engine refuses it.
 - **Not engine-checked: 13 multiple-choice items (strand H)**, listed for individual review.
   Domains, ranges and features of graphs: H1-0009, H1-0010, H1-0011, H1-0012, H1-0013, H3-0010,
@@ -446,17 +485,19 @@ typeset maths in those statements does not survive text extraction.
 - **Blind answer, adversarial review and fact check: not run.** No model-paid run is made without
   a recorded owner approval and a ledger (lead, 2026-12-11), so these items carry no model
   record at all.
-- **What the engine could not do, and how the items avoid it** (found on 2026-12-11; reported to
-  the lead, not worked around in the engine):
-  - it does not accept `arcosh(x/a) + c` as an integral of 1/√(x^2 - a^2), nor 1/√(x^2 - 1) as
-    the derivative of arcosh x, even on a stated domain; it does accept the logarithm
-    `ln(x + sqrt(x^2 - a^2)) + c` with a domain. So the x^2 - a^2 items are definite integrals
-    with a rounded answer, with both limits above a, and there is no item on differentiating an
-    inverse hyperbolic function;
+- **Engine gaps found on 2026-12-11 and fixed the same day by S6 (#840).** The engine did not
+  accept `arcosh(x/a) + c` as an integral of 1/√(x^2 - a^2), nor 1/√(x^2 - 1) as the derivative
+  of arcosh x, and could not prove it had every stationary point of a hyperbolic function. The
+  first 74 items were written around that. With #840 on `dev`, 6 items were added: three
+  integrals whose answer is arcosh(x/a) + c, on a stated domain (H5-0012 to H5-0014), and three
+  stationary points (H2-0019 to H2-0021).
+- **What the engine still does not do:**
   - an integral whose limit is where the function is undefined (from x = a) is refused, as
     designed;
-  - stationary points of a hyperbolic function (`derivative_roots`) end as "completeness not
-    proved", so there is no such item; gradients at a point are asked instead;
+  - the arcosh form needs the domain stated (x > a); without one the answer is called wrong
+    rather than "state the domain", which is what the logarithm form is told;
+  - there is still no item on differentiating an inverse hyperbolic function: the DfE section H
+    does not name it;
   - an answer asked for "as a logarithm" is checked for its value, not its form, so an equation
     item also accepts, for example, arcosh 2 for ln(2 + √3). The "= ln k, find k" items avoid
     this.
@@ -465,6 +506,184 @@ typeset maths in those statements does not survive text extraction.
   quoted); cosh^2 x - sinh^2 x = 1 and the double-angle results, each derived from the
   definitions in the item's explanation; the derivatives and integrals of sinh and cosh; the three
   logarithmic forms; and the standard integrals arsinh(x/a) and arcosh(x/a).
+
+## Items: further calculus (strand E, E1 to E6)
+
+52 draft items in `content/items/alevel-further-maths/further-calculus/` (`e1.json` to `e6.json`,
+2026-12-11), 13 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (E4 and E6 use the leaf's
+shortened quote); 52 of 52 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic                         | Items | Learning points | Worked maths | Numeric |
+| ----------------------------- | ----- | --------------- | ------------ | ------- |
+| E1 improper integrals         | 8     | 2               | 0            | 8       |
+| E2 volumes of revolution      | 9     | 2               | 0            | 9       |
+| E3 mean value                 | 7     | 2               | 0            | 7       |
+| E4 partial fractions          | 7     | 2               | 4            | 3       |
+| E5 inverse trig derivatives   | 10    | 2               | 6            | 4       |
+| E6 trigonometric substitution | 11    | 3               | 7            | 4       |
+| Total                         | 52    | 13              | 17           | 35      |
+
+- **44 are worked out by the maths engine from the function in the question**: it integrates
+  (23 definite, 11 indefinite) or differentiates (6 expressions, 4 gradients at a point). A volume
+  is asked as "kπ, find k" with the engine integrating y² (or x² in terms of y); a mean value is
+  the engine's integral of f(x)/(b - a).
+- **The 8 improper integrals (E1) are not integrated by the engine.** It has no limit: an upper
+  limit of infinity is not read, and an integral whose integrand is undefined at a limit is
+  refused, as designed. For these items the engine only evaluates the limiting value of the
+  antiderivative that this workstream wrote in the verify block, and each item's maths-engine
+  record says so (a test requires it). The keys rest on the second method below.
+- **Second method.** Every one of the 52 keys was written by hand and checked numerically with a
+  separate library (mpmath) when the items were written: definite and improper integrals by
+  quadrature (to infinity, or up to the undefined point), indefinite integrals by differentiating
+  the key at two points, derivatives by numerical differentiation. All agree. A test changes
+  every keyed answer and checks that the engine refuses it.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6; the items are written around it):
+  - improper integrals, as above;
+  - `partial_fractions` accepts linear factors only, so there is no "write in partial fractions"
+    item for a quadratic factor: E4 asks for the integral, which needs the decomposition;
+  - an indefinite integral with a logarithm needs a stated domain (x > 0, x > 1), which each E4
+    question gives.
+- **No "derive the formula" item** for volumes of revolution (E2 says "derive formulae for and
+  calculate"): a derivation has no single answer to check. The items calculate.
+- **Standard facts the cited DfE quotes name but do not state**: the volume formulas π∫ y² dx and
+  π∫ x² dy; the mean value (1/(b - a))∫ f(x) dx; the derivatives of arcsin, arccos and arctan
+  (derived in the explanations of the first two items); and the standard integrals
+  arcsin(x/a) and (1/a) arctan(x/a).
+
+## Items: further vectors (strand F, F1 to F5)
+
+71 draft items in `content/items/alevel-further-maths/vectors/` (`f1.json` to `f5.json`,
+2026-12-11), 16 learning points, at least 3 items each, every item with a hint and an explanation.
+Each item quotes its leaf's DfE content statement; F5 has two statements, and each F5 item quotes
+the one it tests. 71 of 71 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic | Items | Learning points | Numeric (matrix mode) | Numeric (expression) | Multiple choice (engine) |
+| ----- | ----- | --------------- | --------------------- | -------------------- | ------------------------ |
+| F1    | 17    | 3               | 8                     | 3                    | 6                        |
+| F2    | 14    | 3               | 6                     | 2                    | 6                        |
+| F3    | 12    | 4               | 3                     | 9                    | 0                        |
+| F4    | 8     | 2               | 0                     | 4                    | 4                        |
+| F5    | 20    | 4               | 6                     | 12                   | 2                        |
+| Total | 71    | 16              | 23                    | 30                   | 18                       |
+
+- **All 71 are worked out by the maths engine.** A vector is a column matrix, so 23 numbers come
+  from matrix mode (a scalar product is `entry(a^T * b, 1, 1)`; a point on a line or plane, and
+  where a line meets a plane, are worked out from the vectors in the question). 30 numbers are
+  ordinary expressions built only from the numbers in the question (an angle from arccos or
+  arcsin in degrees, a distance with a square root or a modulus), because matrix mode has no
+  square root. 18 multiple-choice items carry claims the engine proves for the key and disproves
+  for every other option (`parallel`, a scalar product equal to 0, a point that satisfies a
+  plane). No item is left unchecked.
+- **Second method.** The script that wrote the items worked out every key itself with exact
+  fractions (angles in floating point), separately from the expression given to the engine, and
+  the two agree on all 71. A test changes every typed key and checks that the engine refuses it,
+  and the existing test gives every multiple-choice item each wrong key in turn.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6; the items are written around it):
+  - matrix mode has no square root, modulus or inverse cosine of a number, and no magnitude of a
+    vector, so an angle or a distance cannot be worked out from the vectors themselves; the
+    expression spells out the arithmetic instead;
+  - a numeric matrix-mode check cannot name its vectors (`where` exists only for multiple
+    choice), so each vector is written out in the expression;
+  - an equation of a line or plane typed as an answer cannot be checked, so those questions ask
+    for a number (the d in a plane's equation, a coordinate, a parameter) or are multiple
+    choice;
+  - in the three "direction of a line from its Cartesian equation" items the engine is given two
+    points on the line, which this workstream read off the equation by hand (each fraction 0
+    and each fraction 1).
+- **No vector product.** The DfE section F does not name it, so the common perpendicular to two
+  skew lines is given in the question, or chosen from options by two scalar products.
+- **Standard facts the cited DfE quotes name but do not state**: the scalar product formula and
+  a · b = |a||b| cos θ; that a plane's normal gives the coefficients of its Cartesian equation;
+  that the angle between a line and a plane is 90° minus the angle with the normal; and the
+  distance formulas, each of which the explanation derives or states in words.
+
+## Items: differential equations (strand I, I1 to I9)
+
+65 draft items in `content/items/alevel-further-maths/differential-equations/` (`i1.json` to
+`i9.json`, 2026-12-11), 19 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (I1, I4, I5, I7, I8 and I9 use the
+leaf's shortened quote); 65 of 65 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic                            | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
+| -------------------------------- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
+| I1 integrating factors           | 8     | 2               | 8                     | 0                | 0                                    |
+| I2 general and particular        | 6     | 2               | 6                     | 0                | 0                                    |
+| I3 modelling                     | 6     | 2               | 6                     | 0                | 0                                    |
+| I4 second order, homogeneous     | 8     | 2               | 4                     | 0                | 4                                    |
+| I5 second order, non-homogeneous | 7     | 2               | 0                     | 4                | 3                                    |
+| I6 the discriminant              | 7     | 2               | 0                     | 3                | 4                                    |
+| I7 simple harmonic motion        | 9     | 3               | 0                     | 6                | 3                                    |
+| I8 damped oscillations           | 7     | 2               | 0                     | 3                | 4                                    |
+| I9 coupled equations             | 7     | 2               | 0                     | 4                | 3                                    |
+| Total                            | 65    | 19              | 24                    | 20               | 21                                   |
+
+- **The 20 first order items (I1 to I3) are checked properly by the engine**: it substitutes the
+  typed solution into dy/dx = ... and checks that it passes through the given point, or that a
+  general solution has exactly one arbitrary constant. An integrating factor is asked as the
+  solution of dμ/dx = Pμ that equals 1 at a stated point, so the engine checks that too.
+- **The second order topics (I4 to I9) are only partly engine-checked.** The engine has no check
+  for a second order equation. It solves the auxiliary equation (4 items, one in complex mode),
+  and for 20 numeric items it only evaluates arithmetic this workstream wrote (a coefficient of a
+  particular integral, a critical value from the discriminant, a period, an amplitude; for I9
+  the determinant and trace of the matrix of coefficients, in matrix mode). Their keys rest on
+  the second method below.
+- **Not engine-checked: 21 multiple-choice items (strand I)**, listed for individual review. The
+  general solution of a second order equation: I4-0005, I4-0006, I4-0007, I4-0008, I5-0005,
+  I5-0006, I5-0007, I7-0007, I7-0008, I7-0009. The form of the solution or type of damping from
+  the discriminant: I6-0001, I6-0002, I6-0003, I6-0004, I8-0001, I8-0002, I8-0003, I8-0004.
+  Interpreting or solving a coupled model: I9-0005, I9-0006, I9-0007.
+- **Second method.** The script that wrote the items checked every key with a computer algebra
+  system (SymPy): each first order solution substituted into its equation and its condition;
+  each particular integral substituted into its equation; and for every multiple-choice item
+  about a solution, that the key satisfies the equation (and conditions) and no other option
+  does. Two items have a wrong option that satisfies the equation but is not the general
+  solution because it has too few arbitrary constants (I4-0006, I5-0005); their explanations say
+  so. The four I6 and four I8 classification items were checked by their discriminants.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6): a second order differential
+  equation (general or particular solution); a pair of coupled equations.
+- The 7 standard results these items rest on are in the standard-results file below.
+
+## Standard results: declared once, and no item leaves draft yet (2026-12-11)
+
+Decision 0009 says an item that rests on a standard result which no cited source states must
+declare it. Until now each strand only listed its undeclared results in this record ("Standard
+facts the cited DfE quotes name but do not state"). The automated review of #848 pointed out
+that this lets items skip the fact-check stage. The lead ruled on 2026-12-11:
+
+- **Hold: no A-Level Further Maths item leaves draft until every result it rests on is
+  verified.** All 553 items (488 when the pass was made, then 65 for strand I) are draft, and a test keeps them so.
+- The results are declared once in `content/standard-results/alevel-further-maths.json` (60
+  results for strands B to H, and 7 more for strand I added with its items: 67) and each item names the ones it uses in `relies_on`. Which results
+  a learning point uses is recorded in `scripts/content/further-maths-relies.json`; a test fails
+  if an item's `relies_on` differs from it, if a learning point is missing from it, or if a
+  declared result is used by no item.
+
+| Route      | Results | State                                                                                  |
+| ---------- | ------- | -------------------------------------------------------------------------------------- |
+| engine     | 20      | Proved by the maths engine (`pnpm content:results --engine`); waits for owner sign-off |
+| quote      | 1       | Quote found exactly; the two-run model check of the quote has not been run             |
+| definition | 18      | Each keeps individual approval (decision 0008)                                         |
+| fact-check | 28      | Fact check not run                                                                     |
+
+- An engine proof proves only the check given. Five of the twenty prove one part of a result that
+  has several (for example the sum of the roots of a quadratic, where the result also gives the
+  product); each record says which part, and the owner's sign-off judges whether that is enough.
+- Three results are fact-check rather than engine because the engine proves them only for
+  particular numbers, not a general positive a (the arcsin and inverse hyperbolic integrals) or
+  not in a letter (the logarithmic forms).
+- One result (the nth roots form a regular n-gon) is stated by DfE B10, but its n is typeset and
+  the quote check finds only a near match, so it is on the fact-check route.
+- **Nothing here is verified.** No model-paid check was run (the quote check and the engine are
+  free). Every result is draft, and the list has not gone to the owner for sign-off; the lead
+  takes it.
+- Two items also keep the per-item `facts` they already had (B8-0005 and C6-0004).
 
 ## Blind-answer examples that were keyed answers (found 2026-12-11)
 
@@ -497,13 +716,23 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
 
 ## Still open
 
+- **No Further Maths item leaves draft** until the 67 standard results are verified (owner
+  sign-off of the list; the quote and fact-check routes also need checks that cost money).
+
 - Five items wait for a blind answer after their records were withdrawn: B1-0002, B5-0010,
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
+- Differential equations: 21 multiple-choice items for individual review; the engine has no
+  check for a second order equation; blind answer, adversarial review and fact check not run.
+- Further calculus: the 8 improper integrals are not integrated by the engine (no limits);
+  blind answer, adversarial review and fact check not run.
+- Further vectors: blind answer, adversarial review and fact check not run; an equation of a
+  line or plane cannot be checked as a typed answer.
+- Polar coordinates: 8 multiple-choice items for individual review; no sketching item; blind
+  answer, adversarial review and fact check not run.
 - Hyperbolic functions: 13 multiple-choice items for individual review; blind answer,
-  adversarial review and fact check not run; the engine does not accept the arcosh form of an
-  integral or derivative.
+  adversarial review and fact check not run.
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.

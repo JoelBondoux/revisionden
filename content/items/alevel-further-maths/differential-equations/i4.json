@@ -1,0 +1,579 @@
+[
+  {
+    "id": "alevel-fm-i4-0001",
+    "topic": "alevel-fm-core-i4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i4-lp-auxiliary-equation",
+    "expected_seconds": 90,
+    "prompt": "The differential equation d²y/dx² + 3 dy/dx + 2y = 0 is solved by trying y = e^(mx). Find the value or values of m.",
+    "answer": {
+      "solutions": ["-1", "-2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "m^2 + (3)*m + 2 = 0",
+      "variable": "m"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the auxiliary equation", "A1 for its roots"],
+    "explanation": "Substituting y = e^(mx) gives the auxiliary equation m² + 3m + 2 = 0. Here m² + 3m + 2 = (m + 1)(m + 2), so m = -1 or m = -2.",
+    "hint": "Replace d²y/dx² by m², dy/dx by m and y by 1 to get the auxiliary equation.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The auxiliary equation has roots -1, -2 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:06Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0002",
+    "topic": "alevel-fm-core-i4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i4-lp-auxiliary-equation",
+    "expected_seconds": 90,
+    "prompt": "The differential equation d²y/dx² - 5 dy/dx + 6y = 0 is solved by trying y = e^(mx). Find the value or values of m.",
+    "answer": {
+      "solutions": ["2", "3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "m^2 + (-5)*m + 6 = 0",
+      "variable": "m"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the auxiliary equation", "A1 for its roots"],
+    "explanation": "Substituting y = e^(mx) gives the auxiliary equation m² - 5m + 6 = 0. Here m² - 5m + 6 = (m - 2)(m - 3), so m = 2 or m = 3.",
+    "hint": "Replace d²y/dx² by m², dy/dx by m and y by 1 to get the auxiliary equation.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The auxiliary equation has roots 2, 3 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:07Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0003",
+    "topic": "alevel-fm-core-i4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i4-lp-auxiliary-equation",
+    "expected_seconds": 90,
+    "prompt": "The differential equation d²y/dx² + 6 dy/dx + 9y = 0 is solved by trying y = e^(mx). Find the value or values of m.",
+    "answer": {
+      "solutions": ["-3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "m^2 + (6)*m + 9 = 0",
+      "variable": "m"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the auxiliary equation", "A1 for its roots"],
+    "explanation": "Substituting y = e^(mx) gives the auxiliary equation m² + 6m + 9 = 0. Here m² + 6m + 9 = (m + 3)², so m = -3 (a repeated root).",
+    "hint": "Replace d²y/dx² by m², dy/dx by m and y by 1 to get the auxiliary equation.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The auxiliary equation has roots -3 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:09Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0004",
+    "topic": "alevel-fm-core-i4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-i4-lp-auxiliary-equation",
+    "expected_seconds": 90,
+    "prompt": "The differential equation d²y/dx² + 2 dy/dx + 5y = 0 is solved by trying y = e^(mx). Find the value or values of m.",
+    "answer": {
+      "solutions": ["-1 + 2i", "-1 - 2i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "m^2 + (2)*m + 5 = 0",
+      "variable": "m",
+      "mode": "complex"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the auxiliary equation", "A1 for its roots"],
+    "explanation": "Substituting y = e^(mx) gives the auxiliary equation m² + 2m + 5 = 0. Here m = (-2 ± √(4 - 20))/2 = (-2 ± 4i)/2, so m = -1 + 2i or m = -1 - 2i.",
+    "hint": "Replace d²y/dx² by m², dy/dx by m and y by 1 to get the auxiliary equation.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The auxiliary equation has roots -1 + 2i, -1 - 2i (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:10Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0005",
+    "topic": "alevel-fm-core-i4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i4-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 3 dy/dx + 2y = 0?",
+    "options": [
+      "y = Ae^(-x) + Be^(-2x)",
+      "y = Ae^x + Be^(2x)",
+      "y = (A + Bx)e^(-x)",
+      "y = Ae^(-x) + Be^(2x)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation m² + 3m + 2 = 0 has roots m = -1 and m = -2. Two different real roots give y = Ae^(-x) + Be^(-2x).",
+    "hint": "Solve the auxiliary equation. Two different real roots give two exponential terms.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:11Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0006",
+    "topic": "alevel-fm-core-i4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i4-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 6 dy/dx + 9y = 0?",
+    "options": [
+      "y = Ae^(-3x) + Be^(3x)",
+      "y = Ae^(-3x)",
+      "y = (A + Bx)e^(-3x)",
+      "y = (A + Bx)e^(3x)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation m² + 6m + 9 = 0 has the repeated root m = -3. A repeated root m gives y = (A + Bx)e^(mx), here (A + Bx)e^(-3x). y = Ae^(-3x) alone has only one arbitrary constant, so it is not the general solution.",
+    "hint": "A repeated root needs an extra factor of x in the second term.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The key satisfies the equation with two arbitrary constants; option 2 satisfies it but has one constant; the others do not satisfy it (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:12Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0007",
+    "topic": "alevel-fm-core-i4",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i4-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² + 2 dy/dx + 5y = 0?",
+    "options": [
+      "y = Ae^(-x) + Be^(2x)",
+      "y = e^(-x)(A cos 2x + B sin 2x)",
+      "y = e^(2x)(A cos x + B sin x)",
+      "y = A cos 2x + B sin 2x"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation m² + 2m + 5 = 0 has roots m = -1 ± 2i. Complex roots p ± qi give y = e^(px)(A cos qx + B sin qx), here e^(-x)(A cos 2x + B sin 2x).",
+    "hint": "Complex roots p ± qi: p goes in the exponential and q in the sine and cosine.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:14Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i4-0008",
+    "topic": "alevel-fm-core-i4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i4-lp-general-solution",
+    "expected_seconds": 75,
+    "prompt": "Which of these is the general solution of d²y/dx² - 4y = 0?",
+    "options": [
+      "y = A cos 2x + B sin 2x",
+      "y = (A + Bx)e^(2x)",
+      "y = Ae^(4x) + B",
+      "y = Ae^(2x) + Be^(-2x)"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation m² - 4 = 0 has roots m = 2 and m = -2. Two different real roots give y = Ae^(2x) + Be^(-2x).",
+    "hint": "Solve m² - 4 = 0. Are the roots real or complex?",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I4 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+        "quote": "constants by using the auxiliary equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I4). The key satisfies the equation and the other options do not (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:15Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

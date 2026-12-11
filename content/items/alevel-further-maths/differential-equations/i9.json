@@ -1,0 +1,526 @@
+[
+  {
+    "id": "alevel-fm-i9-0001",
+    "topic": "alevel-fm-core-i9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i9-lp-eliminate-to-a-second-order-equation",
+    "expected_seconds": 240,
+    "prompt": "Two quantities x and y satisfy dx/dt = x + 2y and dy/dt = 3x + 2y. Eliminating y gives a second order equation d²x/dt² + a dx/dt + bx = 0. Find the value of b.",
+    "answer": {
+      "value": "-4",
+      "subject": "b"
+    },
+    "verify": {
+      "expression": "det([[1, 2], [3, 2]])",
+      "mode": "matrix"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for differentiating one equation",
+      "M1 for eliminating y and dy/dt",
+      "A1 for b = -4"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = 1 dx/dt + 2 dy/dt. Replace dy/dt using the second equation, then replace y using the first. The result is d²x/dt² - (3) dx/dt + (-4)x = 0, so a = -3 and b = -4.",
+    "hint": "Differentiate the first equation, then use both equations to remove y and dy/dt.",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). b is the determinant of the matrix of coefficients: -4. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:52Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0002",
+    "topic": "alevel-fm-core-i9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i9-lp-eliminate-to-a-second-order-equation",
+    "expected_seconds": 240,
+    "prompt": "Two quantities x and y satisfy dx/dt = x + 2y and dy/dt = 3x + 2y. Eliminating y gives a second order equation d²x/dt² + a dx/dt + bx = 0. Find the value of a.",
+    "answer": {
+      "value": "-3",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "-(entry([[1, 2], [3, 2]], 1, 1) + entry([[1, 2], [3, 2]], 2, 2))",
+      "mode": "matrix"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for differentiating one equation",
+      "M1 for eliminating y and dy/dt",
+      "A1 for a = -3"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = 1 dx/dt + 2 dy/dt. Replace dy/dt using the second equation, then replace y using the first. The result is d²x/dt² - (3) dx/dt + (-4)x = 0, so a = -3 and b = -4.",
+    "hint": "Differentiate the first equation, then use both equations to remove y and dy/dt.",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). a is minus the sum of the two diagonal coefficients: -3. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:53Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0003",
+    "topic": "alevel-fm-core-i9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i9-lp-eliminate-to-a-second-order-equation",
+    "expected_seconds": 240,
+    "prompt": "Two quantities x and y satisfy dx/dt = 2x + y and dy/dt = -4x - 3y. Eliminating y gives a second order equation d²x/dt² + a dx/dt + bx = 0. Find the value of b.",
+    "answer": {
+      "value": "-2",
+      "subject": "b"
+    },
+    "verify": {
+      "expression": "det([[2, 1], [-4, -3]])",
+      "mode": "matrix"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for differentiating one equation",
+      "M1 for eliminating y and dy/dt",
+      "A1 for b = -2"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = 2 dx/dt + 1 dy/dt. Replace dy/dt using the second equation, then replace y using the first. The result is d²x/dt² - (-1) dx/dt + (-2)x = 0, so a = 1 and b = -2.",
+    "hint": "Differentiate the first equation, then use both equations to remove y and dy/dt.",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). b is the determinant of the matrix of coefficients: -2. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:54Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0004",
+    "topic": "alevel-fm-core-i9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i9-lp-eliminate-to-a-second-order-equation",
+    "expected_seconds": 240,
+    "prompt": "Two quantities x and y satisfy dx/dt = y and dy/dt = -2x - 3y. Eliminating y gives a second order equation d²x/dt² + a dx/dt + bx = 0. Find the value of a.",
+    "answer": {
+      "value": "3",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "-(entry([[0, 1], [-2, -3]], 1, 1) + entry([[0, 1], [-2, -3]], 2, 2))",
+      "mode": "matrix"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for differentiating one equation",
+      "M1 for eliminating y and dy/dt",
+      "A1 for a = 3"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = 0 dx/dt + 1 dy/dt. Replace dy/dt using the second equation, then replace y using the first. The result is d²x/dt² - (-3) dx/dt + (2)x = 0, so a = 3 and b = 2.",
+    "hint": "Differentiate the first equation, then use both equations to remove y and dy/dt.",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). a is minus the sum of the two diagonal coefficients: 3. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:56Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0005",
+    "topic": "alevel-fm-core-i9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i9-lp-interpret-a-model",
+    "expected_seconds": 75,
+    "prompt": "In a model, x is the number of prey and y the number of predators, with dx/dt = 0.5x - 0.1y and dy/dt = 0.2x - 0.3y. What does the term -0.1y in the first equation represent?",
+    "options": [
+      "Prey being born",
+      "Predators dying",
+      "Prey being eaten by predators",
+      "Predators being born"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The first equation gives the rate of change of the prey. The term -0.1y lowers that rate in proportion to the number of predators: more predators means prey are lost faster, which is prey being eaten.",
+    "hint": "Which quantity's rate of change is on the left of that equation, and does the term raise or lower it?",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). A negative term in dx/dt proportional to y: prey lost in proportion to the predators. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:57Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0006",
+    "topic": "alevel-fm-core-i9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i9-lp-interpret-a-model",
+    "expected_seconds": 75,
+    "prompt": "In a model, x is the number of prey and y the number of predators, with dx/dt = 0.5x - 0.1y and dy/dt = 0.2x - 0.3y. What does the term 0.2x in the second equation represent?",
+    "options": [
+      "Predator numbers growing because prey are available as food",
+      "Prey being born",
+      "Predators dying of natural causes",
+      "Prey being eaten"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "The second equation gives the rate of change of the predators. The term 0.2x raises that rate in proportion to the number of prey: more prey means more food, so predator numbers grow faster.",
+    "hint": "Which quantity's rate of change is on the left of that equation, and does the term raise or lower it?",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). A positive term in dy/dt proportional to x: predators gained in proportion to the prey. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:58Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0007",
+    "topic": "alevel-fm-core-i9",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i9-lp-interpret-a-model",
+    "expected_seconds": 75,
+    "prompt": "Two quantities satisfy dx/dt = -y and dy/dt = x, with x = 1 and y = 0 when t = 0. Which of these gives x and y?",
+    "options": [
+      "x = cos t, y = sin t",
+      "x = e^(-t), y = 0",
+      "x = sin t, y = cos t",
+      "x = cos t, y = -sin t"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "Differentiate the first equation: d²x/dt² = -dy/dt = -x, which is simple harmonic motion with ω = 1. So x = A cos t + B sin t, and y = -dx/dt = A sin t - B cos t. At t = 0, x = 1 and y = 0 give A = 1 and B = 0. So x = cos t and y = sin t.",
+    "hint": "Differentiate the first equation and use the second to get an equation in x alone.",
+    "relies_on": ["alevel-further-maths-result-coupled-first-order-equations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). x = cos t, y = sin t satisfies both equations and both starting values; no other option does (checked with a computer algebra system). The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:59Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

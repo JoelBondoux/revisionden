@@ -17,6 +17,7 @@
     "marks": 1,
     "explanation": "arsinh x = ln(x + √(x^2 + 1)). With x = 3/4, x^2 + 1 = 25/16 and its square root is 5/4, so arsinh(3/4) = ln(3/4 + 5/4) = ln 2. So k = 2.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -90,6 +91,7 @@
     "marks": 1,
     "explanation": "arcosh x = ln(x + √(x^2 - 1)). With x = 5/4, x^2 - 1 = 9/16 and its square root is 3/4, so arcosh(5/4) = ln(5/4 + 3/4) = ln 2. So k = 2.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -163,6 +165,7 @@
     "marks": 1,
     "explanation": "artanh x = (1/2) ln((1 + x)/(1 - x)). With x = 1/2, (1 + x)/(1 - x) = (3/2)/(1/2) = 3, so artanh(1/2) = (1/2) ln 3. So k = 3.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -236,6 +239,7 @@
     "marks": 1,
     "explanation": "arcosh x = ln(x + √(x^2 - 1)). With x = 13/5, x^2 - 1 = 144/25 and its square root is 12/5, so arcosh(13/5) = ln(13/5 + 12/5) = ln 5. So k = 5.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -309,6 +313,7 @@
     "marks": 1,
     "explanation": "artanh x = (1/2) ln((1 + x)/(1 - x)). With x = 3/5, (1 + x)/(1 - x) = (8/5)/(2/5) = 4, so artanh(3/5) = (1/2) ln 4 = ln 2. So k = 2.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -382,6 +387,7 @@
     "marks": 1,
     "explanation": "arsinh x = ln(x + √(x^2 + 1)). With x = 4/3, x^2 + 1 = 25/9 and its square root is 5/3, so arsinh(4/3) = ln(4/3 + 5/3) = ln 3. So k = 3.",
     "hint": "Use the logarithmic form of the inverse hyperbolic function and substitute the number.",
+    "relies_on": ["alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -463,6 +469,10 @@
     ],
     "explanation": "Factorise: (2 cosh x - 1)(cosh x - 2) = 0, so cosh x = 1/2 or cosh x = 2. cosh x is never less than 1, so cosh x = 2. Then x = ±arcosh 2 = ±ln(2 + √(2^2 - 1)) = ±ln(2 + √3).",
     "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -544,6 +554,10 @@
     ],
     "explanation": "Rearrange: sinh^2 x - 3 sinh x - 4 = 0, so (sinh x - 4)(sinh x + 1) = 0 and sinh x = 4 or sinh x = -1. Use arsinh k = ln(k + √(k^2 + 1)): x = ln(4 + √17) or x = ln(-1 + √2).",
     "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -625,6 +639,10 @@
     ],
     "explanation": "Factorise: (cosh x - 1)(cosh x - 2) = 0, so cosh x = 1 or cosh x = 2. cosh x = 1 only at x = 0. cosh x = 2 gives x = ±arcosh 2 = ±ln(2 + √3).",
     "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -711,6 +729,10 @@
     ],
     "explanation": "Use sinh^2 x = cosh^2 x - 1: cosh^2 x - 5 cosh x + 6 = 0, so (cosh x - 2)(cosh x - 3) = 0 and cosh x = 2 or cosh x = 3. Use arcosh k = ln(k + √(k^2 - 1)) and remember both signs: x = ±ln(2 + √3) or x = ±ln(3 + √8) = ±ln(3 + 2√2).",
     "hint": "Treat it as a quadratic in one hyperbolic function. Then use the logarithmic form of the inverse function, and remember that cosh x = k has two solutions when k > 1.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -786,6 +808,10 @@
     "marks": 1,
     "explanation": "Let y = arsinh x, so x = sinh y = (e^y - e^-y)/2. Multiply by 2e^y: e^(2y) - 2x e^y - 1 = 0. The quadratic formula gives e^y = x ± √(x^2 + 1). e^y is positive, so take the plus sign: y = ln(x + √(x^2 + 1)).",
     "hint": "Write x = sinh y using exponentials and solve the quadratic in e^y.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -853,6 +879,10 @@
     "marks": 1,
     "explanation": "Let y = arcosh x with y ≥ 0, so x = cosh y = (e^y + e^-y)/2. Multiply by 2e^y: e^(2y) - 2x e^y + 1 = 0. The quadratic formula gives e^y = x ± √(x^2 - 1). Because y ≥ 0, e^y ≥ 1, which is the plus sign: y = ln(x + √(x^2 - 1)).",
     "hint": "Write x = cosh y using exponentials and solve the quadratic in e^y. Remember y ≥ 0.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -920,6 +950,10 @@
     "marks": 1,
     "explanation": "Let y = artanh x, so x = tanh y = (e^(2y) - 1)/(e^(2y) + 1). Then x(e^(2y) + 1) = e^(2y) - 1, so e^(2y)(1 - x) = 1 + x and e^(2y) = (1 + x)/(1 - x). Taking logs, y = (1/2) ln((1 + x)/(1 - x)).",
     "hint": "Write x = tanh y in terms of e^(2y) and make e^(2y) the subject.",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -987,6 +1021,10 @@
     "marks": 1,
     "explanation": "√(x^2 + 1) is greater than √(x^2), which is the size of x. So x - √(x^2 + 1) is negative for every real x. e^y is positive for every real y, so e^y cannot equal it. That leaves e^y = x + √(x^2 + 1), so arsinh x = ln(x + √(x^2 + 1)).",
     "hint": "Is x - √(x^2 + 1) positive or negative? What values can e^y take?",
+    "relies_on": [
+      "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H4 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

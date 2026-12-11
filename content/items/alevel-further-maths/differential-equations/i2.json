@@ -1,0 +1,497 @@
+[
+  {
+    "id": "alevel-fm-i2-0001",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-of-a-linear-equation",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx + 2y = e^x, given that y = 1 when x = 0.",
+    "answer": {
+      "expression": "exp(x)/3 + 2*exp(-2*x)/3"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "exp(x) - 2*y",
+      "through": ["0", "1"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "The general solution is y = (1/3)e^x + c e^(-2x). At x = 0, y = 1: 1 = 1/3 + c, so c = 2/3. So y = (1/3)e^x + (2/3)e^(-2x).",
+    "hint": "Find the general solution first, then use the given values to find the constant.",
+    "relies_on": [
+      "alevel-further-maths-result-general-and-particular-solutions",
+      "alevel-further-maths-result-integrating-factor"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:52Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i2-0002",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-of-a-linear-equation",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx + y/x = x, for x > 0, given that y = 2 when x = 1.",
+    "answer": {
+      "expression": "x^2/3 + 5/(3*x)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "x - y/x",
+      "through": ["1", "2"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "The general solution is y = x^2/3 + c/x. At x = 1, y = 2: 2 = 1/3 + c, so c = 5/3. So y = x^2/3 + 5/(3x).",
+    "hint": "Find the general solution first, then use the given values to find the constant.",
+    "relies_on": [
+      "alevel-further-maths-result-general-and-particular-solutions",
+      "alevel-further-maths-result-integrating-factor"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:53Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i2-0003",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-of-a-linear-equation",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx + y = e^(-x), given that y = 3 when x = 0.",
+    "answer": {
+      "expression": "(x + 3)*exp(-x)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "exp(-x) - y",
+      "through": ["0", "3"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "The general solution is y = (x + c)e^(-x). At x = 0, y = 3: c = 3. So y = (x + 3)e^(-x).",
+    "hint": "Find the general solution first, then use the given values to find the constant.",
+    "relies_on": [
+      "alevel-further-maths-result-general-and-particular-solutions",
+      "alevel-further-maths-result-integrating-factor"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:55Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i2-0004",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-by-separating-variables",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx = 2xy, given that y = 3 when x = 0.",
+    "answer": {
+      "expression": "3*exp(x^2)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "2*x*y",
+      "through": ["0", "3"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: (1/y) dy = 2x dx. Integrate: ln y = x^2 + c, so y = A e^(x^2). At x = 0, y = 3: A = 3. So y = 3e^(x^2).",
+    "hint": "Separate the variables, integrate both sides, then use the given values to find the constant.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:56Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i2-0005",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-by-separating-variables",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx = -y^2, given that y = 1 when x = 0.",
+    "answer": {
+      "expression": "1/(x + 1)"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "-y^2",
+      "through": ["0", "1"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: -(1/y^2) dy = dx. Integrate: 1/y = x + c. At x = 0, y = 1: c = 1. So y = 1/(x + 1).",
+    "hint": "Separate the variables, integrate both sides, then use the given values to find the constant.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:57Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i2-0006",
+    "topic": "alevel-fm-core-i2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i2-lp-particular-solution-by-separating-variables",
+    "expected_seconds": 240,
+    "prompt": "Find the particular solution of dy/dx = y/x, for x > 0, given that y = 2 when x = 1.",
+    "answer": {
+      "expression": "2*x"
+    },
+    "verify": {
+      "method": "differential_equation",
+      "rhs": "y/x",
+      "through": ["1", "2"]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a correct method (integrating factor or separating the variables)",
+      "M1 for integrating correctly",
+      "M1 for dealing with the constant",
+      "A1 for the solution"
+    ],
+    "explanation": "Separate: (1/y) dy = (1/x) dx. Integrate: ln y = ln x + c, so y = Ax. At x = 1, y = 2: A = 2. So y = 2x.",
+    "hint": "Separate the variables, integrate both sides, then use the given values to find the constant.",
+    "relies_on": ["alevel-further-maths-result-general-and-particular-solutions"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I2 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+        "quote": "Find both general and particular solutions to differential equations",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I2). Substituting the key into the equation gives 0 (checked with a computer algebra system when the item was written). The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:11:58Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (differential_equation)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,927 @@
+[
+  {
+    "id": "alevel-fm-e6-0001",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-e6-lp-standard-forms",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of 1/√(9 - x²) with respect to x.",
+    "answer": {
+      "expression": "arcsin(x/3) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(9 - x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 3 sin u, so dx = 3 cos u du and √(9 - x²) = 3 cos u. The integral becomes the integral of 1 du = u + c = arcsin(x/3) + c.",
+    "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:00Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0002",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-e6-lp-standard-forms",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of 1/(4 + x²) with respect to x.",
+    "answer": {
+      "expression": "arctan(x/2)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/(4 + x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 2 tan u, so dx = 2 sec² u du and 4 + x² = 4 sec² u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arctan(x/2) + c.",
+    "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:01Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0003",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-e6-lp-standard-forms",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of 1/√(25 - x²) with respect to x.",
+    "answer": {
+      "expression": "arcsin(x/5) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(25 - x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 5 sin u, so dx = 5 cos u du and √(25 - x²) = 5 cos u. The integral becomes the integral of 1 du = u + c = arcsin(x/5) + c.",
+    "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:02Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0004",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-e6-lp-standard-forms",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of 1/(1 + 9x²) with respect to x.",
+    "answer": {
+      "expression": "arctan(3*x)/3 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/(1 + 9*x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute 3x = tan u, so dx = (1/3) sec² u du and 1 + 9x² = sec² u. The integral becomes the integral of 1/3 du = u/3 + c = (1/3) arctan 3x + c.",
+    "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:04Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0005",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e6-lp-choose-a-substitution",
+    "expected_seconds": 210,
+    "prompt": "Use a suitable trigonometric substitution to find the integral of √(4 - x²) with respect to x.",
+    "answer": {
+      "expression": "2*arcsin(x/2) + x*sqrt(4 - x^2)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "sqrt(4 - x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 2 sin u, so dx = 2 cos u du and √(4 - x²) = 2 cos u. The integral becomes the integral of 4 cos² u du = the integral of (2 + 2 cos 2u) du = 2u + sin 2u + c. Now sin 2u = 2 sin u cos u = 2 (x/2)(√(4 - x²)/2). The answer is 2 arcsin(x/2) + (1/2) x√(4 - x²) + c.",
+    "hint": "Substitute x = 2 sin u so that the square root becomes 2 cos u, then use cos² u = (1 + cos 2u)/2.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:05Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0006",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e6-lp-choose-a-substitution",
+    "expected_seconds": 210,
+    "prompt": "Use a suitable trigonometric substitution to find the integral of 1/(x² + 2x + 5) with respect to x.",
+    "answer": {
+      "expression": "arctan((x + 1)/2)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/(x^2 + 2*x + 5)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Complete the square: x² + 2x + 5 = (x + 1)² + 4. Substitute x + 1 = 2 tan u, so dx = 2 sec² u du and the denominator is 4 sec² u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arctan((x + 1)/2) + c.",
+    "hint": "Complete the square first, then use a tangent substitution.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:06Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0007",
+    "topic": "alevel-fm-core-e6",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e6-lp-choose-a-substitution",
+    "expected_seconds": 210,
+    "prompt": "Use a suitable trigonometric substitution to find the integral of 1/√(3 + 2x - x²) with respect to x.",
+    "answer": {
+      "expression": "arcsin((x - 1)/2) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(3 + 2*x - x^2)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Complete the square: 3 + 2x - x² = 4 - (x - 1)². Substitute x - 1 = 2 sin u, so dx = 2 cos u du and the square root is 2 cos u. The integral becomes the integral of 1 du = u + c = arcsin((x - 1)/2) + c.",
+    "hint": "Complete the square first, then use a sine substitution.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:07Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0008",
+    "topic": "alevel-fm-core-e6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
+    "expected_seconds": 180,
+    "prompt": "The integral of 1/(9 + x²) with respect to x, from x = 0 to x = 3, is kπ. Find the value of k.",
+    "answer": {
+      "value": "1/12",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/(9 + x^2))/pi",
+      "variable": "x",
+      "lower": "0",
+      "upper": "3"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1/12"
+    ],
+    "explanation": "The integral is [(1/3) arctan(x/3)] from 0 to 3 = (1/3)(π/4) = π/12. So k = 1/12.",
+    "hint": "Use the standard result or a trigonometric substitution, then evaluate the inverse function at the limits.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.0833333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:08Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0009",
+    "topic": "alevel-fm-core-e6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
+    "expected_seconds": 180,
+    "prompt": "The integral of 1/√(4 - x²) with respect to x, from x = 0 to x = 1, is kπ. Find the value of k.",
+    "answer": {
+      "value": "1/6",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/sqrt(4 - x^2))/pi",
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1/6"
+    ],
+    "explanation": "The integral is [arcsin(x/2)] from 0 to 1 = arcsin(1/2) = π/6. So k = 1/6.",
+    "hint": "Use the standard result or a trigonometric substitution, then evaluate the inverse function at the limits.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.166666666667. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:09Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0010",
+    "topic": "alevel-fm-core-e6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
+    "expected_seconds": 180,
+    "prompt": "The integral of 1/(1 + x²) with respect to x, from x = 0 to x = √3, is kπ. Find the value of k.",
+    "answer": {
+      "value": "1/3",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/(1 + x^2))/pi",
+      "variable": "x",
+      "lower": "0",
+      "upper": "sqrt(3)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1/3"
+    ],
+    "explanation": "The integral is [arctan x] from 0 to √3 = arctan √3 = π/3. So k = 1/3.",
+    "hint": "Use the standard result or a trigonometric substitution, then evaluate the inverse function at the limits.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.333333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:11Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e6-0011",
+    "topic": "alevel-fm-core-e6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
+    "expected_seconds": 180,
+    "prompt": "The integral of √(4 - x²) with respect to x, from x = 0 to x = 2, is kπ. Find the value of k.",
+    "answer": {
+      "value": "1",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(sqrt(4 - x^2))/pi",
+      "variable": "x",
+      "lower": "0",
+      "upper": "2"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1"
+    ],
+    "explanation": "With x = 2 sin u the integral becomes the integral of 4 cos² u du from 0 to π/2 = [2u + sin 2u] = π. (This is a quarter of a circle of radius 2.). So k = 1.",
+    "hint": "Use the standard result or a trigonometric substitution, then evaluate the inverse function at the limits.",
+    "relies_on": [
+      "alevel-further-maths-result-integral-giving-arcsin",
+      "alevel-further-maths-result-integral-giving-arctan"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E6 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+        "quote": "choose trigonometric substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 1.0. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:33:12Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  }
+]
