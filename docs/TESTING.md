@@ -70,6 +70,7 @@ pnpm test:scripts    # repo scripts, scripts/verify and the evals harness (fakes
 UPDATE_SNAPSHOTS=1 node --test scripts/verify/audit.test.mjs   # refresh the audit snapshot
 cd services/maths && pip install -r requirements-dev.txt && python -m pytest -q
 cd services/maths && python -m pytest -q -n auto   # in parallel, one worker per core (pytest-xdist)
+# CI runs the tests that time themselves alone afterwards: scripts/maths-timed-tests.py lists them
 pnpm --filter @revisionden/web build && pnpm --filter @revisionden/e2e e2e   # end-to-end + axe
 E2E_BASE_URL=https://dev.revisionden.com pnpm --filter @revisionden/e2e e2e  # against a live site
 E2E_BASE_URL=https://staging.revisionden.com pnpm --filter @revisionden/e2e smoke  # deployed smoke

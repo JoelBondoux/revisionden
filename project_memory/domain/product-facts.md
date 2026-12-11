@@ -1515,10 +1515,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   any job id (capitals, underscores) and trailing comments, and fails if a workflow has no jobs
   block it can read (G22).
 - CI runs the maths engine tests in parallel with pytest-xdist (`-n auto`, one worker per core):
-  about 8-9 minutes on CI instead of 12-17 for about 8,500 tests (about 6 instead of 14 locally). The budget tests (`tests/test_budget.py`,
-  `tests/test_budget_api.py`) time real seconds, so they run alone afterwards and add to the same
-  coverage report (`--cov-append`), which keeps the 90% gate (G23). One of them failed once in
-  about 23 runs with twice as many workers as cores; with one per core every run passed.
+  about 8-9 minutes on CI instead of 12-17 for about 8,500 tests (about 6 instead of 14 locally).
+  Tests that time themselves (they read the clock, wait with a `timeout=` or set a time budget;
+  about 125 including both budget files) run alone afterwards and add to the same coverage report
+  (`--cov-append`), which keeps the 90% gate (G23). `scripts/maths-timed-tests.py` lists them
+  from the test source, so a new one is picked up without a list to maintain. Under parallel load
+  an 8-second check failed its 30-second limit on #871.
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web

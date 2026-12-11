@@ -48,10 +48,13 @@ jobs:
           cache: pip
           cache-dependency-path: services/maths/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      # In parallel, one worker per core (G23). The budget tests time real seconds, so they run
-      # alone after, adding to the same coverage report and its 90% gate.
-      - run: python -m pytest -q -n auto --ignore=tests/test_budget.py --ignore=tests/test_budget_api.py
-      - run: python -m pytest -q --cov-append tests/test_budget.py tests/test_budget_api.py
+      # In parallel, one worker per core (G23). Tests that time themselves (they read the clock,
+      # wait with a limit or set a time budget) run alone after, adding to the same coverage
+      # report and its 90% gate: under parallel load an 8 s check failed its 30 s limit (#871).
+      - name: List the tests that time themselves
+        run: python ../../scripts/maths-timed-tests.py tests > "$RUNNER_TEMP/timed.txt"
+      - run: python -m pytest -q -n auto $(sed 's/^/--deselect=/' "$RUNNER_TEMP/timed.txt")
+      - run: python -m pytest -q --cov-append $(cat "$RUNNER_TEMP/timed.txt")
 
   content:
     name: Content validation (schemas, links, maths answers)
