@@ -434,6 +434,24 @@ More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics f
   one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
   the next mantissa, so a changed question mantissa is caught.
 
+More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
+in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
+function that the writer feeds the engine's schedule and the recheck feeds its own:
+
+- `sched-waiting` (`cs-sched-waiting`): how long a process waits under shortest job first (finish
+  less arrival less need; `WAIT_FACT`).
+- `sched-which-algorithm` (`cs-sched-which`): which of first come first served, shortest job
+  first and shortest remaining time gives a listed run; the three runs always differ and no tie
+  decides the shortest remaining time run.
+- `sched-sjf-saving` (`cs-sched-saving`): by how much the average waiting time falls when
+  shortest job first replaces first come first served (all arrive at time 0; the drop is a whole
+  number).
+- `rr-switches` (`cs-sched-switches`): how many times round robin switches between processes
+  (turns less one; a process's back-to-back turns count as one).
+- `srt-running-at` (`cs-sched-running-at`): which process runs in a given time unit under
+  shortest remaining time, drawn so first come first served would run a different one.
+- `parse_processes` no longer needs the process list at the start of the question.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
