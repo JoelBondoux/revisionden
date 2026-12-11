@@ -1559,6 +1559,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
   `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
   approval.
+
+- A-Level CS floating point forms (S5, 2026-12-11): 1.4.1 (h) has four families, adding
+  `fp-align-shift` (which mantissa moves right before adding, and how far), `fp-precision-loss`
+  (how much is lost when a positive sum is stored with extra mantissa bits cut off: the engine's
+  `floating.encode_truncated`) and `fp-sum-denary` (A + B in denary, the weakest form), each its
+  own family (`cs-fp-align`, `cs-fp-precision`, `cs-fp-denary`); 21 draft items, needing
+  individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
