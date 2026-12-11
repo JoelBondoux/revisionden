@@ -1118,6 +1118,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   validation, and no approval route exists (if one is ever needed it will be a named check in
   the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
   `docs/VERIFICATION.md`.
+- Partial fractions with a quadratic factor (S6, 2026-12-11, `services/maths/app/partial_fractions.py`).
+  A term may be a linear numerator (Ax + B) over a power of one quadratic factor that does not
+  factorise: number coefficients and a negative discriminant (`x^2 + 1`, `x^2 + 2x + 5`). `x^2 - 2`
+  factorises with surds, so `1/(x^2 - 2)` is not a partial fraction; nor is anything over a cubic
+  or higher factor, or over a quadratic with a letter in it (not decided).
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
