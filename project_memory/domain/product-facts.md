@@ -1266,6 +1266,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
+- Hyperbolic functions in the calculus checks (S6, 2026-12-11, `services/maths/app/calculus.py`
+  `same_on`, `_exponential_roots`; `equivalence.is_zero`). A derivative or an integral is compared
+  where the function is defined (and inside the item's `domain`), so `1/sqrt(x^2 - 1)` is the
+  derivative of `arcosh(x)` and `arcosh(x/4) + c` integrates `1/sqrt(x^2 - 16)` on `["4", null]`;
+  without a domain that covers only x > 4 the integral is still refused, because arcosh(x/4)
+  does not exist for x < -4. A number with cosh or sinh under a root (`sqrt(cosh(2)^2 - 1)`) is
+  proved equal to its plain form, so a definite integral may have a limit such as `3*cosh(2)`.
+  `derivative_roots` proves the full set of roots of a polynomial in one e^(rx + s) (which covers
+  sinh and cosh of one angle), up to degree 12, with or without an interval.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
