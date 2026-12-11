@@ -381,7 +381,10 @@ def parse(
         if not not_a_number:
             _check_powers(unevaluated)
         if not evaluate:
-            return unevaluated
+            # The tree in which nothing at all is worked out. SymPy's own evaluate=False still
+            # works out what is inside abs(...): |sqrt(-4)| is already 2 in it and |x/x| is 1,
+            # so a rule that reads "as written" would not see the root or the letter.
+            return written
         value = parse_expr(
             text,
             local_dict=names,
