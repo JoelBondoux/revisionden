@@ -409,13 +409,21 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or mass. An item names its fact row in `relies_on_facts`. All 21 formula rows can be asked, in
   sets by number of atoms (two, three, four or more); the four rows with chlorine were added
   once the owner approved the chlorine result naming its symbol (Cl) on 2026-12-11 (recorded by
-  the lead). Atom economy is not built.
+  the lead).
+  Fifth batch (2026-12-11, lead's go-ahead): 12 more draft items from 3 templates, 92 chemistry
+  items in all: atom economy (DfE-C8.7.4, separate science only). Each question states one of
+  the 8 owner-approved balanced equations word for word and names the desired product by its
+  formula; the desired product is counted as many times as the equation shows. One-product
+  equations always give 100% (3 items, the easy level, look-alike family
+  `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
+  so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
+  exactly, none on a rounding boundary). A template can set its own `count` of items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
-  `human-approval` check on each); the relative formula mass templates use the 21 formula rows (2026-12-11), nothing uses the equations yet. Ethanol is written C2H5OH;
+  `human-approval` check on each); the relative formula mass templates use the 21 formula rows and the atom economy templates the 8 equations (2026-12-11). Ethanol is written C2H5OH;
   marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
   fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
@@ -1050,6 +1058,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
+  with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
+  integrals and numbers; real answers, no mode) and each key was recomputed numerically by a
+  second method; 13 multiple-choice items (domains, ranges, graphs and the logarithmic forms in
+  a letter) are listed for individual review. No blind answer, adversarial review or fact check
+  was run: no model-paid run is made without a recorded owner approval and a ledger (lead,
+  2026-12-11). The engine does not accept the arcosh form of an integral or derivative, so no
+  item asks for one. Detail: `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -1139,6 +1156,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   are. Not yet closed, in shared code: a modulus hides a part that is not real
   (|sqrt(-4)| reads as 2), and an answer compared with rounding or a tolerance is not checked
   as written. In `services/maths/app/sequences.py`.
+- A-Level trigonometry methods, part A (S6, 2026-12-01): `triangle` (three of the sides and
+  angles, at least one side: the engine picks the sine rule, the cosine rule or (1/2)ab sin C;
+  impossible triangles are errors and the ambiguous case must say acute or obtuse), `sector`
+  (two of radius, angle, arc length and area give the rest, plus perimeter and segment area) and
+  `trig_graph` (period, amplitude, greatest and least value of a + b sin(cx + d), or cos or
+  tan; it must be one plain wave as written, so 3 + 2sin(x)*x/x is an error). Every angle
+  states its unit, degrees or radians. An answer is real in every part as written, like the
+  givens (review, 2026-12-10): 6 + sqrt(-1) - sqrt(-1) is an error, not 6, and so is a graph's
+  function with such a part. A field that holds a number has no letter in it as written (3x/x
+  is not 3). In
+  `services/maths/app/trigonometry.py`.
+  There was no earlier GCSE triangle or sector code in the engine, so this is the one
+  implementation.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -1562,6 +1592,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
+  adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
+  bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
+  (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
+  needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
+  honest families, so it is a short-lesson candidate for the owner.
+
 - A-Level CS scheduling forms (S5, 2026-12-11): 1.2.1 (d) has six families, adding
   `sched-waiting`, `sched-which-algorithm`, `sched-sjf-saving`, `rr-switches` and
   `srt-running-at`, each its own family (`cs-sched-waiting`, `cs-sched-which`,
