@@ -841,8 +841,9 @@ stays an ordinary letter). Methods:
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
 -π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
-value, equation lines by their complex roots). The blind-answer step does not compare complex
-answers yet.
+value, equation lines by their complex roots). The blind-answer step compares a complex or
+matrix answer with the maths engine, as one line of working in that mode, and fails closed when
+the answer cannot be read or the engine cannot be reached.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
