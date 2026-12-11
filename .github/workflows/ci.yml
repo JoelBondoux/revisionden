@@ -36,7 +36,7 @@ jobs:
   python:
     name: Maths engine tests (Python)
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # usually 5-7 minutes with about 5,600 tests; a slow runner reached 10 (G19 rule: about twice the usual run)
+    timeout-minutes: 30 # usually 12-15 minutes with about 8,100-8,500 tests; #859 hit the old 20 (G19 rule: about twice the usual run)
     defaults:
       run:
         working-directory: services/maths
