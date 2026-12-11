@@ -356,18 +356,19 @@ def test_stationary_points_are_certified_only_when_proved_complete():
     assert _outcome("derivative_roots", function="sin(x)", interval=["0", "2pi"],
                     solutions=["pi/2", "3pi/2"])["ok"]
     assert _outcome("derivative_roots", function="x*e^x", solutions=["-1"])["ok"]
-    # e^x - 2 is zero at ln 2 and nowhere else, but the engine has no proof of "nowhere else".
-    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
-                      solutions=["ln(2)"])
-    assert not result["ok"] and result.get("outcome") == "completeness_not_proved"
-    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+    # ln(x) is zero at 1 and nowhere else, but the engine has no proof of "nowhere else".
+    # (e^x - 2, the example here before, is a polynomial in e^x and is proved since #840.)
+    result = _outcome("derivative_roots", function="x*ln(x) - x", interval=["1/2", "3"],
                       solutions=["1"])
+    assert not result["ok"] and result.get("outcome") == "completeness_not_proved"
+    result = _outcome("derivative_roots", function="x*ln(x) - x", interval=["1/2", "3"],
+                      solutions=["2"])
     assert not result["ok"] and "outcome" not in result
 
 
 def test_an_inverse_needs_its_turning_points_proved_complete():
     # One to one on the branch cannot rest on an unproved set of turning points.
-    result = _outcome("inverse", function="e^x - 2x", domain=["1", "3"], answer="x")
+    result = _outcome("inverse", function="x*ln(x) - x", domain=["2", "3"], answer="x")
     assert not result["ok"] and "completeness not proved" in result["error"]
 
 
