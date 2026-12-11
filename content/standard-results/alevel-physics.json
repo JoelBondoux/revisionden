@@ -1609,7 +1609,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1619,6 +1619,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 34 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: Lines 8, 28; the DfE's own example."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 34; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1641,7 +1649,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1651,6 +1659,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 35 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: Lines 64 and 65 (photon model)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 35; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1673,7 +1689,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1683,6 +1699,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 36 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: Charges of particles in fields (line 78)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 36; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1705,7 +1729,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1715,6 +1739,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 37 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: Lines 6 and 63."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 37; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1737,7 +1769,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1747,6 +1779,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 38 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: Lines 18 and 22."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 38; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1769,7 +1809,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1779,6 +1819,14 @@
             "tool_version": "S9 2026-12-11",
             "at": "2026-12-11T00:20:00Z",
             "notes": "Draft line 39 of docs/drafts/alevel-physics-equations-constants.md, wording unchanged. Part C: a constant, value from the BIPM SI Brochure (Creative Commons Attribution 4.0), cited by location, so there is no quote and no quote-check (the BIPM host is not on the quote checker's list of sources); the three-figure value is our rounding. Filed under the definition route because the quote route accepts only DfE or gov.uk documents. Needed by: DfE-A3.43.1.2 (absolute zero), lines 6, 63."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"1 to 39: yes.\" This is line 39; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1804,7 +1852,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1822,6 +1870,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:53Z",
             "notes": "citation 1: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 40; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1847,7 +1903,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1865,6 +1921,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:54Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 41; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1890,7 +1954,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1908,6 +1972,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:54Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 42; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1933,7 +2005,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1951,6 +2023,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:55Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 43; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -1976,7 +2056,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1994,6 +2074,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:56Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 44; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2019,7 +2107,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2037,6 +2125,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:57Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 45; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2062,7 +2158,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2080,6 +2176,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:58Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 46; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2105,7 +2209,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2123,6 +2227,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:21:59Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 47; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2148,7 +2260,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2166,6 +2278,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:00Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 48; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2191,7 +2311,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2209,6 +2329,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:01Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 49; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2277,7 +2405,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2295,6 +2423,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:02Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 51; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2320,7 +2456,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2338,6 +2474,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:03Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 52; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2406,7 +2550,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2424,6 +2568,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:05Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 54; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2449,7 +2601,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2467,6 +2619,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:06Z",
             "notes": "citation 1: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 55; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2492,7 +2652,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2510,6 +2670,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:07Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 56; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2535,7 +2703,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2553,6 +2721,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:08Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 57; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2578,7 +2754,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2596,6 +2772,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:09Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 58; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2621,7 +2805,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2639,6 +2823,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:10Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 59; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2664,7 +2856,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2682,6 +2874,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:11Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 60; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2707,7 +2907,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2725,6 +2925,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:11Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 61; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2793,7 +3001,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2811,6 +3019,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:13Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 63; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2836,7 +3052,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2854,6 +3070,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:14Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 64; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2879,7 +3103,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2897,6 +3121,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:15Z",
             "notes": "citation 1: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 65; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2922,7 +3154,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2940,6 +3172,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:16Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 66; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -2965,7 +3205,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -2983,6 +3223,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:17Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 67; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3008,7 +3256,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3026,6 +3274,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:18Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 68; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3051,7 +3307,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3069,6 +3325,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:19Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 69; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3094,7 +3358,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3112,6 +3376,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:20Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 70; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3180,7 +3452,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3198,6 +3470,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:22Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 72; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
@@ -3438,7 +3718,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -3456,6 +3736,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-11T00:22:27Z",
             "notes": "citation 1: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-09",
+            "at": "2026-12-09T17:00:14Z",
+            "notes": "Owner sign-off of the A-Level Physics equation and constants list (docs/drafts/alevel-physics-equations-constants.md, lines 1 to 79), 2026-12-09, 17:00 UTC, in the lead session. The owner wrote: \"40 to 79: yes, with notes on 50, 54, 63, 71, 73, 74, 75, 76, 77 and 79.\" This is line 78; its wording is unchanged since the owner read it. The owner's notes named their equations; the two numbered 54 and 63 in the reply are lines 53 and 62 of the list. The ask question was not part of what the owner read."
           }
         ]
       }
