@@ -158,6 +158,21 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics standard results (S9, lead 2026-12-11):
+  `content/standard-results/alevel-physics.json` holds the 79 lines of that list as data, in
+  the list's order, all `draft`, with no approval written (the lead records the owner's). Each
+  statement is the draft row's own cells under their column headings, and
+  `scripts/content/alevel-physics-results.test.mjs` rebuilds it from the draft, so a wording
+  change in either place fails. Routes: lines 1 to 16 `quote` (DfE A-level document); 17 to 33
+  `quote` (the DfE GCSE equation as stating citation, plus the "build on" paragraph as scope);
+  34 to 39 the six BIPM constants, filed as `definition` because the quote route accepts only
+  DfE or gov.uk documents, cited by location with no quote-check (the BIPM host is not on the
+  quote checker's source list); 40 to 79 `definition`, citing only the DfE bullet that names
+  the topic. Quote check: 73 of 73 quoted lines exact. The `ask` questions are the build
+  session's and were not part of what the owner read. Held, not in the data: G, the
+  permittivity of free space, the electron, proton and neutron masses and the atomic mass unit
+  (no permitted source), the five parked equations and the two flux definitions. The paid
+  "quote states the result" check has not been run.
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
