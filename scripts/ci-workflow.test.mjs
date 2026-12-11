@@ -17,3 +17,23 @@ test('content validation runs the whole-bank exact check (units, equations, shee
   assert.match(content, /run: pnpm content:exact-check\s*$/m);
   assert.doesNotMatch(content, /content:exact-check[^\n]*--write/, 'CI must never rewrite content');
 });
+
+test('the maths engine tests run in parallel, with the timing tests on their own after (G23)', () => {
+  // About 14 minutes one at a time; under 6 across a 4-core runner. The budget tests time real
+  // seconds (stopped within 1-2 s), and one failed once in about 23 runs with twice as many
+  // workers as cores, so they run alone and add to the same coverage report.
+  const python = job('python');
+  const timing = ['tests/test_budget.py', 'tests/test_budget_api.py'];
+  const parallel = python.match(/^ {6}- run: python -m pytest -q -n auto (.*)$/m);
+  assert.ok(parallel, 'one pytest step runs with -n auto');
+  for (const file of timing) assert.ok(parallel[1].includes(`--ignore=${file}`), `skips ${file}`);
+  const alone = python.match(/^ {6}- run: python -m pytest -q --cov-append (.*)$/m);
+  assert.ok(alone, 'a second pytest step adds to the same coverage');
+  assert.deepEqual(alone[1].split(' '), timing);
+  assert.ok(python.indexOf(parallel[0]) < python.indexOf(alone[0]), 'the timing tests run after');
+  const deps = readFileSync(
+    new URL('../services/maths/requirements-dev.txt', import.meta.url),
+    'utf8',
+  );
+  assert.match(deps, /^pytest-xdist==\d+\.\d+\.\d+$/m);
+});
