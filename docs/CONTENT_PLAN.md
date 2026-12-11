@@ -119,7 +119,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
   the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
-  given in the question, never its equation. `solve` takes `real: true` (real roots only),
+  given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
+  `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
+  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -291,6 +293,11 @@ hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a g
 value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
+Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
+four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
+many hexadecimal digits a denary number needs. All list `facts` and need individual human
+approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual
@@ -329,6 +336,13 @@ Items, strand B (complex numbers, B1 to B11): 132 draft items in
 exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
 (`verify.mode: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
 diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
+
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.mode: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)
 

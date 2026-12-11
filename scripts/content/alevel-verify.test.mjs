@@ -666,6 +666,161 @@ test('a fact can be proved by a coordinate geometry check', () => {
   assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
 });
 
+// Sequences and series (services/maths/app/sequences.py): the engine expands, adds up and steps
+// through the sequence itself.
+test('a binomial item sends the expression to expand, never the expansion', () => {
+  const expansion = worked(
+    { method: 'binomial', expression: '(1 + 2x)^8', terms: 3 },
+    { expression: '1 + 16x + 112x^2' },
+  );
+  assert.ok(schemaOk(expansion), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(expansion), [
+    {
+      id: 'w-1',
+      kind: 'binomial',
+      expression: '(1 + 2x)^8',
+      terms: 3,
+      answer: '1 + 16x + 112x^2',
+    },
+  ]);
+  const coefficient = numeric(
+    { method: 'binomial', expression: '(2 + 3x)^5', find: 'coefficient', power: 2 },
+    { value: '720' },
+  );
+  assert.ok(schemaOk(coefficient), JSON.stringify(validators.item.errors));
+  assert.equal(check(coefficient)[0].kind, 'binomial');
+  const approximation = numeric(
+    {
+      method: 'binomial',
+      expression: '(1 + 2x)^(1/2)',
+      find: 'approximation',
+      terms: 3,
+      at: '0.01',
+    },
+    { value: '1.010', decimal_places: 3 },
+  );
+  assert.ok(schemaOk(approximation), JSON.stringify(validators.item.errors));
+  assert.ok(
+    schemaOk(
+      numeric(
+        { method: 'binomial', expression: '(4 - 3x)^(-1)', find: 'valid_below' },
+        { value: '4/3' },
+      ),
+    ),
+  );
+  // A numeric binomial names what it wants; a worked one is the expansion.
+  assert.equal(
+    schemaOk(numeric({ method: 'binomial', expression: '(1 + x)^3' }, { value: '1' })),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'binomial', expression: '(1 + x)^3', find: 'coefficient', power: 1 },
+        { expression: '3' },
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(
+      numeric({ method: 'binomial', expression: '(1 + x)^3', find: 'middle' }, { value: '1' }),
+    ),
+    false,
+  );
+  assert.ok(schemaOk(numeric({ method: 'choose', n: 7, r: 3 }, { value: '35' })));
+  assert.ok(schemaOk(numeric({ method: 'choose', n: 5 }, { value: '120' })));
+  assert.equal(schemaOk(numeric({ method: 'choose', n: '7', r: 3 }, { value: '35' })), false);
+});
+
+test('sequence and series items send the rule, the limits and what to find', () => {
+  const cases = [
+    [{ method: 'sequence', nth_term: '3n + 2', find: 'term', n: 10 }, '32'],
+    [{ method: 'sequence', first: '2', next: '3x - 1', find: 'term', n: 4 }, '41'],
+    [{ method: 'sequence', first: '2', next: '1/(1 - x)', find: 'period' }, '3'],
+    [{ method: 'series_sum', term: '2r + 1', lower: 1, upper: 10 }, '120'],
+    [{ method: 'series_sum', term: '(1/2)^k', index: 'k', lower: 1, upper: 'infinity' }, '1'],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'sum', n: 20 }, '670'],
+    [{ method: 'arithmetic', terms: { 3: '11', 7: '27' }, find: 'difference' }, '4'],
+    [
+      { method: 'arithmetic', first: '5', difference: '3', find: 'number_of_terms', last: '62' },
+      '20',
+    ],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'least_n', sum_above: '100' }, '8'],
+    [{ method: 'geometric', first: '8', ratio: '1/2', find: 'sum_to_infinity' }, '16'],
+    [
+      { method: 'geometric', terms: { 1: '3', 3: '12' }, ratio_sign: 'negative', find: 'ratio' },
+      '-2',
+    ],
+    [{ method: 'geometric', first: '3', ratio: '2', find: 'least_n', term_above: '1000' }, '10'],
+  ];
+  for (const [verify, value] of cases) {
+    const item = numeric(verify, { value });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    const { method, ...fields } = verify;
+    assert.deepEqual(check(item), [{ id: 'n-1', kind: method, ...fields, answer: value }]);
+  }
+  const wrong = [
+    { method: 'sequence', nth_term: '3n', find: 'term', n: 2.5 },
+    { method: 'sequence', nth_term: '3n', find: 'sum', n: 2 },
+    { method: 'sequence', nth_term: '3n', behaviour: 'increasing' },
+    { method: 'series_sum', term: 'r', lower: 1 },
+    { method: 'series_sum', term: 'r', lower: 1, upper: 'lots' },
+    { method: 'arithmetic', first: '5', difference: '3' },
+    { method: 'arithmetic', first: '5', difference: '3', find: 'sum_to_infinity' },
+    { method: 'geometric', first: '5', ratio: '3', find: 'difference' },
+    { method: 'geometric', terms: { 1: '3', 3: '12' }, ratio_sign: 'up', find: 'ratio' },
+  ];
+  for (const verify of wrong) {
+    assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
+  }
+});
+
+test('an nth-term formula is a worked answer, and these methods take no steps', () => {
+  const formulas = [
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'nth_term' }, '3n + 2'],
+    [{ method: 'arithmetic', first: '5', difference: '3', find: 'sum_formula' }, 'n(3n + 7)/2'],
+    [{ method: 'geometric', first: '3', ratio: '2', find: 'nth_term' }, '3*2^(n - 1)'],
+    [{ method: 'binomial', expression: '(2 + 3x)^3' }, '8 + 36x + 54x^2 + 27x^3'],
+  ];
+  for (const [verify, expression] of formulas) {
+    const item = worked(verify, { expression });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    assert.equal(check(item)[0].answer, expression);
+    assert.equal(schemaOk(worked(verify, { expression }, { steps: ['x', 'x'] })), false);
+  }
+  assert.equal(
+    schemaOk(
+      worked(
+        { method: 'arithmetic', first: '5', difference: '3', find: 'sum', n: 3 },
+        { expression: '24' },
+      ),
+    ),
+    false,
+  );
+});
+
+test('a fact can be proved by a sequence check, including how a sequence behaves', () => {
+  const item = numeric(
+    { method: 'sequence', nth_term: '3n + 2', find: 'term', n: 10 },
+    { value: '32' },
+  );
+  item.facts = [
+    {
+      statement: 'The sequence with nth term 3n + 2 is increasing.',
+      ask: 'Is the sequence with nth term 3n + 2 increasing, decreasing or neither?',
+      engine: { kind: 'sequence', nth_term: '3n + 2', behaviour: 'increasing' },
+    },
+  ];
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+});
+
 // Codex review of the train with #493: content checking and live marking must agree.
 test('the answer form is sent with every computed method, and the model answer is put through live marking', () => {
   const item = worked(

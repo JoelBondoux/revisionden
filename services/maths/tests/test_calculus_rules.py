@@ -62,7 +62,8 @@ def test_expression_answers_with_decimals_compare_exactly():
 
 def test_every_a_level_module_reads_expressions_through_the_one_exact_reader():
     """calculus.read is the one reader; no A-Level module may call the parser any other way."""
-    for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py"):
+    for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
+                 "sequences.py"):
         path = APP / name
         if not path.exists():
             continue

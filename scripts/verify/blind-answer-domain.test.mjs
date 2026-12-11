@@ -1,4 +1,4 @@
-// Blind answer for items that opt in to complex mode (workstream S7): the branch itself, tested
+// Blind answer for items that opt in to complex mode or matrices (workstream S7): the branch itself, tested
 // with a stand-in for the maths engine (this folder's tests run without Python). What the real
 // engine says about real answers is tested in scripts/content/blind-answer-engine.test.mjs.
 import { test } from 'node:test';
@@ -152,4 +152,32 @@ test('when the engine says no to an opt-in answer, no other comparison is tried'
       answer,
     );
   }
+});
+
+test('a matrix answer goes to the engine in the matrix domain, and the prompt says how to type it', async () => {
+  const matrix = draftItem('fixture-matrix', undefined, {
+    type: 'worked_maths',
+    prompt: 'Find AB.',
+    answer: { expression: '[[10, -1], [20, -1]]' },
+    verify: {
+      method: 'expression',
+      expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
+      mode: 'matrix',
+    },
+  });
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(matrix, says('[[10, -1], [20, -1]]'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].kind, 'working');
+  assert.equal(asked[0].expected.mode, 'matrix');
+  assert.deepEqual(asked[0].lines, ['[[10, -1], [20, -1]]']);
+  const refused = engine(false);
+  assert.equal(
+    (await runBlindAnswer(matrix, says('[[3, 4], [2, 6]]'), { now: AT, maths: refused.maths }))
+      .result,
+    'fail',
+  );
+  assert.match(blindAnswerPrompt(matrix).prompt, /\[\[1, 2\], \[3, 4\]\]/);
+  assert.doesNotMatch(blindAnswerPrompt(matrix).prompt, /10, -1/);
 });

@@ -1,4 +1,4 @@
-// Blind answer for items that opt in to complex mode (workstream S7), with the REAL maths engine.
+// Blind answer for items that opt in to complex mode or matrices (workstream S7), with the REAL maths engine.
 // It lives in scripts/content because that is the test folder CI runs with Python and SymPy
 // installed; the engine-free tests of the same branch are in scripts/verify/blind-answer-domain.test.mjs. The worked
 // answer is compared by the maths engine exactly as live marking will compare it (one line through
@@ -46,6 +46,30 @@ const exponential = draftItem('fixture-complex-exp', undefined, {
   answer: { expression: 'sqrt(2)e^(i pi/4)' },
   verify: { method: 'expression', expression: '1 + i', mode: 'complex', form: 'exponential' },
 });
+const matrix = draftItem('fixture-matrix', undefined, {
+  type: 'worked_maths',
+  prompt: 'Find AB.',
+  answer: { expression: '[[10, -1], [20, -1]]' },
+  verify: {
+    method: 'expression',
+    expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
+    mode: 'matrix',
+  },
+});
+
+test('a matrix answer is compared entry by entry by the engine, and fails closed', async () => {
+  assert.equal((await run(matrix, '[[10, -1], [20, -1]]')).result, 'pass');
+  assert.equal((await run(matrix, '[[10,-1],[20,-1]]')).result, 'pass');
+  assert.equal((await run(matrix, '[[20/2, -1], [20, -1]]')).result, 'pass');
+  assert.equal((await run(matrix, '[[3, 4], [2, 6]]')).result, 'fail');
+  assert.equal((await run(matrix, '[[10, -1, 0], [20, -1, 0]]')).result, 'fail');
+  assert.equal((await run(matrix, 'rows (10, -1) and (20, -1)')).result, 'fail');
+  assert.equal(
+    (await run(matrix, '[[10, -1], [20, -1]]', { maths: async () => [] })).result,
+    'fail',
+  );
+});
+
 test('a complex answer written another way passes, and a different number fails', async () => {
   for (const answer of ['-1 + 2i', '2i - 1', '-1+2i', '−1 + 2i']) {
     assert.equal((await run(cartesian, answer)).result, 'pass', answer);
@@ -100,11 +124,11 @@ const optIn = readdirSync(BANK, { recursive: true })
     const data = JSON.parse(readFileSync(join(BANK, f), 'utf8'));
     return Array.isArray(data) ? data : [];
   })
-  .filter((i) => i.type === 'worked_maths' && i.verify?.mode === 'complex');
+  .filter((i) => i.type === 'worked_maths' && ['complex', 'matrix'].includes(i.verify?.mode));
 
 test('every opt-in bank item passes with its own key and fails with a wrong one, by the real engine', async () => {
   // The sweep must cover the bank: an empty list would pass without checking anything.
-  assert.ok(optIn.length >= 60, `only ${optIn.length} opt-in items found`);
+  assert.ok(optIn.length >= 71, `only ${optIn.length} opt-in items found`);
   const own = [];
   const wrong = [];
   for (const item of optIn) {
@@ -113,7 +137,9 @@ test('every opt-in bank item passes with its own key and fails with a wrong one,
     // A different value: one root dropped, or the answer with 1 added.
     const other = item.answer.solutions
       ? item.answer.solutions.slice(1).join(', ') || '12345'
-      : `${item.answer.expression} + 1`;
+      : item.verify.mode === 'matrix'
+        ? `2 * ${item.answer.expression}`
+        : `${item.answer.expression} + 1`;
     if ((await run(item, other)).result === 'pass') wrong.push(item.id);
   }
   assert.deepEqual(own, []);
