@@ -787,9 +787,16 @@ def integral(check: dict) -> str | None:
         return (f"{check['answer']} is not the integral of {check['function']} "
                 f"from {check['lower']} to {check['upper']}")
     wrong = f"{check['answer']} is not an integral of {check['function']}"
+    needs_domain = (f"{check['answer']} is not defined everywhere {check['function']} is: "
+                    "state the domain the integral is meant on")
     everywhere = same(differentiate(answer, x), function)
-    if not everywhere and not same_on(differentiate(answer, x), function, x,
-                                      _function_domain(check, x, _stated_domain(check))):
+    domain = _function_domain(check, x, _stated_domain(check))
+    if not everywhere and not same_on(differentiate(answer, x), function, x, domain):
+        # Right on the stretch where the answer exists, and no value on the rest: the item has
+        # to say where it is meant (arcosh(x/4) + c for x > 4), as for ln(x) + c. An answer
+        # that is wrong where it does exist is simply wrong.
+        if _right_where_it_exists(check, differentiate(answer, x), function, x, domain):
+            raise ValueError(needs_domain)
         return wrong
     # The answer must be defined wherever the function is, or the item must say where it is
     # meant: ln(x) + c integrates 1/x only for x > 0.
@@ -797,11 +804,22 @@ def integral(check: dict) -> str | None:
         if not everywhere:
             # Its derivative matched on the stated domain only, and it has no value there.
             return wrong
-        raise ValueError(f"{check['answer']} is not defined everywhere {check['function']} is: "
-                         "state the domain the integral is meant on")
+        raise ValueError(needs_domain)
     if check.get("constant", True) and not _has_constant(answer, function, x):
         return f"{check['answer']} has no constant of integration"
     return None
+
+
+def _right_where_it_exists(check: dict, derived: Expr, function: Expr, x: Symbol, domain) -> bool:
+    """The answer's derivative is the function on the part of the domain where the answer as
+    typed has a value, and that part is a real stretch of the domain (not nothing, not points)."""
+    try:
+        where = domain & written_domain(typed_answer(check), x)
+    except (NotImplementedError, ValueError):
+        return False
+    if where.is_empty is not False or where.is_FiniteSet or where == domain:
+        return False
+    return same_on(derived, function, x, where)
 
 
 def _covers(check: dict, typed: str, function: Expr, answer: Expr, x: Symbol) -> bool:

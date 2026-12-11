@@ -1301,7 +1301,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   where the function is defined (and inside the item's `domain`), so `1/sqrt(x^2 - 1)` is the
   derivative of `arcosh(x)` and `arcosh(x/4) + c` integrates `1/sqrt(x^2 - 16)` on `["4", null]`;
   without a domain that covers only x > 4 the integral is still refused, because arcosh(x/4)
-  does not exist for x < -4. A number with cosh or sinh under a root (`sqrt(cosh(2)^2 - 1)`) is
+  does not exist for x < -4; the refusal asks for the domain ("state the domain the integral is
+  meant on"), in the same words as for `ln(x) + c` against `1/x` (S6, 2026-12-11). A number with cosh or sinh under a root (`sqrt(cosh(2)^2 - 1)`) is
   proved equal to its plain form, so a definite integral may have a limit such as `3*cosh(2)`.
   `derivative_roots` proves the full set of roots of a polynomial in one e^(rx + s) (which covers
   sinh and cosh of one angle), up to degree 12, with or without an interval.
