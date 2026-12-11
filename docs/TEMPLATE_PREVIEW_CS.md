@@ -3521,6 +3521,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work out each call of area separately, then add the two results.
 - Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-d-byref-which-param (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. In this program one parameter of change is byRef and the other is byVal. The output is 14, then 16. Which parameter is byRef?
+
+- **Answer:** extra
+- **Explanation:** If amount were byRef, x would become 14 + 4 = 18 and y would stay 4; if extra were byRef, x would stay 14 and y would become 4 × 4 = 16. The output is 14, then 16, so extra is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In this program one parameter of change is byRef and the other is byVal. The output is 14, then 4. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 10 + 4 = 14 and y would stay 4; if extra were byRef, x would stay 10 and y would become 4 × 3 = 12. The output is 14, then 4, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In this program one parameter of change is byRef and the other is byVal. The output is 5, then 8. Which parameter is byRef?
+
+- **Answer:** extra
+- **Explanation:** If amount were byRef, x would become 5 + 4 = 9 and y would stay 4; if extra were byRef, x would stay 5 and y would become 4 × 2 = 8. The output is 5, then 8, so extra is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In this program one parameter of change is byRef and the other is byVal. The output is 20, then 5. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 15 + 5 = 20 and y would stay 5; if extra were byRef, x would stay 15 and y would become 5 × 2 = 10. The output is 20, then 5, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In this program one parameter of change is byRef and the other is byVal. The output is 23, then 8. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 15 + 8 = 23 and y would stay 8; if extra were byRef, x would stay 15 and y would become 8 × 2 = 16. The output is 23, then 8, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In this program one parameter of change is byRef and the other is byVal. The output is 17, then 3. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 14 + 3 = 17 and y would stay 3; if extra were byRef, x would stay 14 and y would become 3 × 4 = 12. The output is 17, then 3, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In this program one parameter of change is byRef and the other is byVal. The output is 11, then 4. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 7 + 4 = 11 and y would stay 4; if extra were byRef, x would stay 7 and y would become 4 × 4 = 16. The output is 11, then 4, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-missing-arg (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program prints 46. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 1
+- **Explanation:** area(6, k) returns 6 × k and area(8, 5) returns 40, so 6 × k = 46 - 40 = 6, and k = 6 ÷ 6 = 1.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program prints 154. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 17
+- **Explanation:** area(7, k) returns 7 × k and area(7, 5) returns 35, so 7 × k = 154 - 35 = 119, and k = 119 ÷ 7 = 17.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program prints 54. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 3
+- **Explanation:** area(4, k) returns 4 × k and area(6, 7) returns 42, so 4 × k = 54 - 42 = 12, and k = 12 ÷ 4 = 3.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program prints 44. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 18
+- **Explanation:** area(2, k) returns 2 × k and area(2, 4) returns 8, so 2 × k = 44 - 8 = 36, and k = 36 ÷ 2 = 18.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program prints 16. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 2
+- **Explanation:** area(4, k) returns 4 × k and area(2, 4) returns 8, so 4 × k = 16 - 8 = 8, and k = 8 ÷ 4 = 2.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program prints 64. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 10
+- **Explanation:** area(4, k) returns 4 × k and area(8, 3) returns 24, so 4 × k = 64 - 24 = 40, and k = 40 ÷ 4 = 10.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program prints 78. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 11
+- **Explanation:** area(6, k) returns 6 × k and area(4, 3) returns 12, so 6 × k = 78 - 12 = 66, and k = 66 ÷ 6 = 11.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-2-4-c-lmc-arithmetic (alevel-cs-ocr-1-2-4-c, 7 questions)
 
 ### 1. This Little Man Computer program is given the inputs 30 then 32. What does it output?

@@ -209,7 +209,8 @@ RULE_TEMPLATES = {
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
-    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "byref-which-param",
+    "function-missing-arg", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
@@ -439,6 +440,8 @@ LOOK_ALIKE = {
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
+    "cs-byref-which": {"byref-which-param"},
+    "cs-function-missing-arg": {"function-missing-arg"},
     "cs-fp-which-normalised": {"fp-which-normalised"},
     "cs-fp-largest": {"fp-largest-value"},
     "cs-fp-compare": {"fp-compare"},
