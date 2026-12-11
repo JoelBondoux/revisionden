@@ -1446,6 +1446,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+- A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
+  (which variables are local to a procedure), `scope-error-variable` (which variable stops a
+  program because it is out of scope) and `scope-which-changes` (which of three procedures changes
+  a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
+  `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
+  approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

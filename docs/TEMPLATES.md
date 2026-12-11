@@ -398,6 +398,26 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
+6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
+are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
+global of that name, is local to it):
+
+- `scope-local-names` (`cs-scope-local-names`): which variables are local to `tally`, in
+  alphabetical order. Two parameters, a local variable and a second variable that is sometimes
+  declared global at the top. The engine decides each name by running the program with a
+  `print(name)` after the call; the recheck reads the parameters, the assignments and the
+  `global` lines and checks the answer and the explanation's local and global names.
+- `scope-error-variable` (`cs-scope-error-variable`): the program prints `total`, the parameter
+  `num` and the local `extra` in one of six orders; which variable stops it? The engine runs it
+  and reads the name from its "is not defined" error; the recheck takes the first printed name
+  that is not declared global.
+- `scope-which-changes` (`cs-scope-which-changes`): of three procedures (one assigns the global
+  `total`, one has a parameter `total`, one assigns a local `sum`), in one of six orders, which
+  changes the global? The engine calls each in turn and compares `total`; the recheck classifies
+  each procedure from its header and body.
+- Not built: the value on a second call (another trace; it would feel like the final-value form).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items

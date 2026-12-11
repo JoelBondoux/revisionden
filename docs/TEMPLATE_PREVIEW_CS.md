@@ -2756,6 +2756,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work backwards: which calls change the global total, and by how much?
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-2-2-1-c-scope-local-names (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** count, n, q, step
+- **Explanation:** n and q are parameters and step and count are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** extra, p, q
+- **Explanation:** q and p are parameters and extra is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, bonus, m, temp
+- **Explanation:** m and a are parameters and temp and bonus are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, n, step
+- **Explanation:** n and a are parameters and step is first assigned inside tally, so they are local; score and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, part
+- **Explanation:** m and b are parameters and part is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, temp
+- **Explanation:** m and b are parameters and temp is first assigned inside tally, so they are local; bonus and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, extra, level, n
+- **Explanation:** n and b are parameters and extra and level are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-error-variable (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-which-changes (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** nudge
+- **Explanation:** nudge assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; boost changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** grow
+- **Explanation:** grow assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; lift changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** bump
+- **Explanation:** bump assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; bump changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 
 ### 1. What does this program print? Give the two numbers in order, separated by commas.

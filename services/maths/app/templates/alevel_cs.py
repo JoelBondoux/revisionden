@@ -981,6 +981,9 @@ LOOK_ALIKE = {
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),
+    "cs-scope-local-names": ("scope-local-names",),
+    "cs-scope-error-variable": ("scope-error-variable",),
+    "cs-scope-which-changes": ("scope-which-changes",),
 }
 _FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
 TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t
