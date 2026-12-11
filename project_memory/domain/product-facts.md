@@ -176,8 +176,10 @@ Tags: #product #rules #limits #defaults
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
   Owner sign-off (recorded by the lead, 2026-12-11): the owner accepted lines 1 to 79 on
-  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. All
-  46 `definition` lines are `verified` with a `human-approval` check. The 33 `quote` lines
+  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. 44
+  `definition` lines are `verified` with a `human-approval` check. Lines 73 and 75 are back
+  to `draft` with no approval: they say "magnitude" but use signed charges, so the formula as
+  written can be negative (review finding, 2026-12-11); a reworded line needs the owner. The 33 `quote` lines
   stay `draft` until the paid "quote states the result" check, which needs the owner's
   go-ahead.
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):

@@ -823,8 +823,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "electric force and field for point (or spherical) charges in a vacuum"
-- Status: verified
-- Checks passed: quote-check, human-approval
+- Status: draft
+- Checks passed: quote-check
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -845,8 +845,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, GCE AS and A level subject content for biology, chemistry, physics and psychology, Appendix 3, physics, paragraph 45, force fields (page 15)
 - Quote: "electric force and field for point (or spherical) charges in a vacuum"
-- Status: verified
-- Checks passed: quote-check, human-approval
+- Status: draft
+- Checks passed: quote-check
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 

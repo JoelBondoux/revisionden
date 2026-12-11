@@ -91,15 +91,18 @@ test('every result has a question to ask and its own draft line in the record', 
 // equations. Those ten lines were reworded from the notes, and the owner read and accepted the
 // new wording on 2026-12-11. Quote-route lines wait for the "quote states the result" check.
 const REWORDED_AFTER_SIGN_OFF = [50, 53, 62, 71, 73, 74, 75, 76, 77, 79];
+// Lines 73 and 75 say "magnitude" but use signed charges, so the formula as written can be
+// negative (review finding, 2026-12-11). They are back to draft until the owner approves a fix.
+const HELD_FOR_REWORDING = [73, 75];
 
-test('the 46 definitions are approved and verified, each on the wording the owner read; the quoted lines are not', () => {
+test('44 definitions are approved and verified, each on the wording the owner read; lines 73, 75 and the quoted lines are not', () => {
   let approved = 0;
   for (const n of range(1, 79)) {
     const r = line(n);
     const human = r.verification.checks.filter((c) => c.name === 'human-approval');
     assert.equal(r.verification.version, 1, r.id);
     for (const c of r.verification.checks) assert.equal(c.result, 'pass', `${r.id}: ${c.name}`);
-    if (r.route === 'definition') {
+    if (r.route === 'definition' && !HELD_FOR_REWORDING.includes(n)) {
       approved += 1;
       assert.equal(r.verification.status, 'verified', r.id);
       assert.equal(human.length, 1, r.id);
@@ -121,7 +124,7 @@ test('the 46 definitions are approved and verified, each on the wording the owne
       for (const c of r.verification.checks) assert.doesNotMatch(c.tool, /^human:/, r.id);
     }
   }
-  assert.equal(approved, 46);
+  assert.equal(approved, 44);
 });
 
 test('every quoted citation passed the quote check; the BIPM constants have none to check', () => {
