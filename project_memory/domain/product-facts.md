@@ -1305,6 +1305,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   proved equal to its plain form, so a definite integral may have a limit such as `3*cosh(2)`.
   `derivative_roots` proves the full set of roots of a polynomial in one e^(rx + s) (which covers
   sinh and cosh of one angle), up to degree 12, with or without an interval.
+- Improper integrals (S6, 2026-12-11, `calculus._improper_value`). The `integral` check takes
+  `infinity` or `-infinity` (those words only) as a limit, and a function with no value at a
+  limit (`1/sqrt(x)` from 0 to 1). It is accepted only when the function is defined everywhere
+  strictly between the limits, an antiderivative has a finite limit at each end, the engine's own
+  definite integral is exactly that value, and a numeric integral does not disagree. An integral
+  that does not converge (`1/x` from 1 to infinity), or has a gap between its limits (`1/x^2`
+  from -1 to 1), is refused. `infinity` is not an answer and not a number anywhere else.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
