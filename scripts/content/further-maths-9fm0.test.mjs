@@ -170,12 +170,15 @@ const hyperbolic = () =>
 
 test('hyperbolic answers (H) are worked out by the engine from the question, not typed in', () => {
   const worked = hyperbolic().filter((data) => data.type !== 'multiple_choice');
-  assert.ok(worked.length >= 61, `only ${worked.length} engine-worked strand H items`);
+  assert.ok(worked.length >= 67, `only ${worked.length} engine-worked strand H items`);
   for (const data of worked) {
     // Solutions, derivatives and integrals come from the engine's own methods; a number comes
     // from one of those methods or from an expression the engine evaluates.
     if (data.type === 'worked_maths')
-      assert.ok(['solve', 'derivative', 'integral'].includes(data.verify.method), data.id);
+      assert.ok(
+        ['solve', 'derivative', 'derivative_roots', 'integral'].includes(data.verify.method),
+        data.id,
+      );
     else assert.ok(data.verify.method || data.verify.expression, data.id);
     // Real answers only: no complex, matrix or roots mode.
     assert.equal(data.verify.mode, undefined, data.id);

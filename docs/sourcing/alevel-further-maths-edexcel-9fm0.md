@@ -451,30 +451,32 @@ quote); 40 of 40 quotes exact (`pnpm content:quote-check`, 2026-12-11).
 
 ## Items: hyperbolic functions (strand H, H1 to H5)
 
-74 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
-`h5.json`, 2026-12-11), 17 learning points, at least 3 items each, every item with a hint and an
-explanation. Each item quotes its leaf's DfE content statement (H1 to H5); 74 of 74 quotes exact
+80 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
+`h5.json`, 2026-12-11; 74 at first, 6 added the same day once the engine read the arcosh form),
+18 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (H1 to H5); 80 of 80 quotes exact
 (`pnpm content:quote-check`, 2026-12-11). H1 and H5 use the leaf's shortened quote, because the
 typeset maths in those statements does not survive text extraction.
 
 | Topic | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
 | ----- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
 | H1    | 18    | 4               | 5                     | 8                | 5                                    |
-| H2    | 18    | 4               | 10                    | 8                | 0                                    |
+| H2    | 21    | 5               | 13                    | 8                | 0                                    |
 | H3    | 13    | 3               | 0                     | 9                | 4                                    |
 | H4    | 14    | 3               | 4                     | 6                | 4                                    |
-| H5    | 11    | 3               | 7                     | 4                | 0                                    |
-| Total | 74    | 17              | 26                    | 35               | 13                                   |
+| H5    | 14    | 3               | 10                    | 4                | 0                                    |
+| Total | 80    | 18              | 32                    | 35               | 13                                   |
 
-- **61 are worked out by the maths engine**, with no mode (real answers): equations by `solve`
-  with `real` (9), derivatives by `derivative` (5, and 4 gradients at a point), integrals by
-  `integral` (12 indefinite, 8 definite), and 23 numbers the engine evaluates from an expression
+- **67 are worked out by the maths engine**, with no mode (real answers): equations by `solve`
+  with `real` (9), derivatives by `derivative` (5, and 4 gradients at a point), stationary points
+  by `derivative_roots` (3), integrals by `integral` (15 indefinite, 8 definite), and 23 numbers the engine evaluates from an expression
   (for example `cosh(arsinh(4/3))`, or `exp(arsinh(3/4))` for the k in "arsinh(3/4) = ln k"). No
   expression nests more than two real functions, the reader's limit since #724.
-- **Second method.** Every one of the 61 keys was recomputed numerically to 40 digits with a
+- **Second method.** Every one of the first 61 keys was recomputed numerically to 40 digits with a
   separate library (mpmath): values directly, gradients by numerical differentiation, definite
   integrals by quadrature, indefinite integrals by differentiating the key at three points, and
-  each solution set by substitution and a scan for sign changes between -6 and 6. All 61 agree.
+  each solution set by substitution and a scan for sign changes between -6 and 6. All 61 agree. The 6 added items were checked by hand (each derivative and
+  each value of tanh x worked out again) and by the engine.
   A test also changes every keyed answer and checks that the engine refuses it.
 - **Not engine-checked: 13 multiple-choice items (strand H)**, listed for individual review.
   Domains, ranges and features of graphs: H1-0009, H1-0010, H1-0011, H1-0012, H1-0013, H3-0010,
@@ -483,17 +485,19 @@ typeset maths in those statements does not survive text extraction.
 - **Blind answer, adversarial review and fact check: not run.** No model-paid run is made without
   a recorded owner approval and a ledger (lead, 2026-12-11), so these items carry no model
   record at all.
-- **What the engine could not do, and how the items avoid it** (found on 2026-12-11; reported to
-  the lead, not worked around in the engine):
-  - it does not accept `arcosh(x/a) + c` as an integral of 1/√(x^2 - a^2), nor 1/√(x^2 - 1) as
-    the derivative of arcosh x, even on a stated domain; it does accept the logarithm
-    `ln(x + sqrt(x^2 - a^2)) + c` with a domain. So the x^2 - a^2 items are definite integrals
-    with a rounded answer, with both limits above a, and there is no item on differentiating an
-    inverse hyperbolic function;
+- **Engine gaps found on 2026-12-11 and fixed the same day by S6 (#840).** The engine did not
+  accept `arcosh(x/a) + c` as an integral of 1/√(x^2 - a^2), nor 1/√(x^2 - 1) as the derivative
+  of arcosh x, and could not prove it had every stationary point of a hyperbolic function. The
+  first 74 items were written around that. With #840 on `dev`, 6 items were added: three
+  integrals whose answer is arcosh(x/a) + c, on a stated domain (H5-0012 to H5-0014), and three
+  stationary points (H2-0019 to H2-0021).
+- **What the engine still does not do:**
   - an integral whose limit is where the function is undefined (from x = a) is refused, as
     designed;
-  - stationary points of a hyperbolic function (`derivative_roots`) end as "completeness not
-    proved", so there is no such item; gradients at a point are asked instead;
+  - the arcosh form needs the domain stated (x > a); without one the answer is called wrong
+    rather than "state the domain", which is what the logarithm form is told;
+  - there is still no item on differentiating an inverse hyperbolic function: the DfE section H
+    does not name it;
   - an answer asked for "as a logarithm" is checked for its value, not its form, so an equation
     item also accepts, for example, arcosh 2 for ln(2 + √3). The "= ln k, find k" items avoid
     this.
@@ -640,8 +644,7 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
 - Polar coordinates: 8 multiple-choice items for individual review; no sketching item; blind
   answer, adversarial review and fact check not run.
 - Hyperbolic functions: 13 multiple-choice items for individual review; blind answer,
-  adversarial review and fact check not run; the engine does not accept the arcosh form of an
-  integral or derivative.
+  adversarial review and fact check not run.
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.
