@@ -141,10 +141,10 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
-test('every further calculus (E), further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
+test('every further calculus (E), further vectors (F), polar coordinates (G), hyperbolic functions (H) and differential equations (I) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (['E', 'F', 'G', 'H'].includes(strandOf(node.id)))
+    if (['E', 'F', 'G', 'H', 'I'].includes(strandOf(node.id)))
       assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
@@ -206,6 +206,20 @@ test('further calculus answers (E) come from the engine differentiating or integ
   }
 });
 
+const differential = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'I').map(({ data }) => data);
+
+test('first order differential equations (I1 to I3) are checked by substituting the answer', () => {
+  const worked = differential().filter((data) => data.type !== 'multiple_choice');
+  assert.ok(worked.length >= 40, `only ${worked.length} engine-worked strand I items`);
+  for (const data of worked.filter((d) => /-i[123]$/.test(d.topic))) {
+    // The engine substitutes the typed solution into dy/dx = rhs, and checks the given point or
+    // that a general solution has exactly one arbitrary constant.
+    assert.equal(data.type, 'worked_maths', data.id);
+    assert.equal(data.verify.method, 'differential_equation', data.id);
+  }
+});
+
 const polar = () =>
   items.filter(({ data }) => strandOf(data.topic) === 'G').map(({ data }) => data);
 
@@ -223,8 +237,8 @@ test('polar answers (G) are numbers the engine works out, and areas are integrat
   }
 });
 
-test('the engine refuses a wrong answer to every typed calculus, vectors, polar and hyperbolic item', async () => {
-  const wrong = [...calculus(), ...vectors(), ...polar(), ...hyperbolic()]
+test('the engine refuses a wrong answer to every typed calculus, vectors, polar, hyperbolic and differential equations item', async () => {
+  const wrong = [...calculus(), ...vectors(), ...polar(), ...hyperbolic(), ...differential()]
     .filter((data) => data.type !== 'multiple_choice')
     .map((data) => {
       const answer = { ...data.answer };
@@ -273,7 +287,11 @@ test('answers are engine-worked, and typed complex, matrix or roots answers go t
     assert.notEqual(data.type, 'short_answer', data.id);
     // A complex answer or root set, or a matrix, is worked maths in its own mode; a real value
     // stays numeric.
-    if (data.type === 'worked_maths')
+    // An auxiliary equation (strand I) may have complex roots, so its roots are read in complex
+    // mode; every other strand has one mode, or none.
+    if (data.type === 'worked_maths' && strandOf(data.topic) === 'I')
+      assert.ok([undefined, 'complex'].includes(data.verify.mode), data.id);
+    else if (data.type === 'worked_maths')
       assert.equal(data.verify.mode, mode[strandOf(data.topic)], data.id);
     if (data.type === 'multiple_choice' && data.verify) {
       // Every option carries its claims, so the engine proves the key and disproves the rest.
@@ -304,7 +322,7 @@ test('the items the engine cannot work out are multiple choice and listed for re
     }));
   assert.ok(unchecked.every((u) => u.type === 'multiple_choice'));
   // Strand C: only questions about what a fact means are left (conceptual, lead 2026-12-01).
-  const cap = { B: 32, C: 6, G: 8, H: 13 };
+  const cap = { B: 32, C: 6, G: 8, H: 13, I: 21 };
   for (const [strand, most] of Object.entries(cap)) {
     const n = unchecked.filter((u) => u.strand === strand).length;
     assert.ok(n <= most, `${n} strand ${strand} items are not engine-worked`);
@@ -324,6 +342,7 @@ test('the items the engine cannot work out are multiple choice and listed for re
       C: 'Not engine-worked: 6 multiple-choice items',
       G: 'Not engine-checked: 8 multiple-choice items (strand G)',
       H: 'Not engine-checked: 13 multiple-choice items (strand H)',
+      I: 'Not engine-checked: 21 multiple-choice items (strand I)',
     }[strand];
     assert.ok(record.includes(heading), `the sourcing record has no "${heading}" list`);
     const listed = section(heading);
@@ -418,7 +437,7 @@ test('every Further Maths item names the standard results its learning point res
 test('Further Maths standard results are proved by the engine where the route says so, and none is verified yet', () => {
   const { subject, results } = readJson('../../content/standard-results/alevel-further-maths.json');
   assert.equal(subject, 'alevel-further-maths');
-  assert.ok(results.length >= 60, `only ${results.length} results`);
+  assert.ok(results.length >= 67, `only ${results.length} results`);
   for (const r of results) {
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');

@@ -602,6 +602,54 @@ the one it tests. 71 of 71 quotes exact (`pnpm content:quote-check`, 2026-12-11)
   that the angle between a line and a plane is 90° minus the angle with the normal; and the
   distance formulas, each of which the explanation derives or states in words.
 
+## Items: differential equations (strand I, I1 to I9)
+
+65 draft items in `content/items/alevel-further-maths/differential-equations/` (`i1.json` to
+`i9.json`, 2026-12-11), 19 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (I1, I4, I5, I7, I8 and I9 use the
+leaf's shortened quote); 65 of 65 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic                            | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
+| -------------------------------- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
+| I1 integrating factors           | 8     | 2               | 8                     | 0                | 0                                    |
+| I2 general and particular        | 6     | 2               | 6                     | 0                | 0                                    |
+| I3 modelling                     | 6     | 2               | 6                     | 0                | 0                                    |
+| I4 second order, homogeneous     | 8     | 2               | 4                     | 0                | 4                                    |
+| I5 second order, non-homogeneous | 7     | 2               | 0                     | 4                | 3                                    |
+| I6 the discriminant              | 7     | 2               | 0                     | 3                | 4                                    |
+| I7 simple harmonic motion        | 9     | 3               | 0                     | 6                | 3                                    |
+| I8 damped oscillations           | 7     | 2               | 0                     | 3                | 4                                    |
+| I9 coupled equations             | 7     | 2               | 0                     | 4                | 3                                    |
+| Total                            | 65    | 19              | 24                    | 20               | 21                                   |
+
+- **The 20 first order items (I1 to I3) are checked properly by the engine**: it substitutes the
+  typed solution into dy/dx = ... and checks that it passes through the given point, or that a
+  general solution has exactly one arbitrary constant. An integrating factor is asked as the
+  solution of dμ/dx = Pμ that equals 1 at a stated point, so the engine checks that too.
+- **The second order topics (I4 to I9) are only partly engine-checked.** The engine has no check
+  for a second order equation. It solves the auxiliary equation (4 items, one in complex mode),
+  and for 20 numeric items it only evaluates arithmetic this workstream wrote (a coefficient of a
+  particular integral, a critical value from the discriminant, a period, an amplitude; for I9
+  the determinant and trace of the matrix of coefficients, in matrix mode). Their keys rest on
+  the second method below.
+- **Not engine-checked: 21 multiple-choice items (strand I)**, listed for individual review. The
+  general solution of a second order equation: I4-0005, I4-0006, I4-0007, I4-0008, I5-0005,
+  I5-0006, I5-0007, I7-0007, I7-0008, I7-0009. The form of the solution or type of damping from
+  the discriminant: I6-0001, I6-0002, I6-0003, I6-0004, I8-0001, I8-0002, I8-0003, I8-0004.
+  Interpreting or solving a coupled model: I9-0005, I9-0006, I9-0007.
+- **Second method.** The script that wrote the items checked every key with a computer algebra
+  system (SymPy): each first order solution substituted into its equation and its condition;
+  each particular integral substituted into its equation; and for every multiple-choice item
+  about a solution, that the key satisfies the equation (and conditions) and no other option
+  does. Two items have a wrong option that satisfies the equation but is not the general
+  solution because it has too few arbitrary constants (I4-0006, I5-0005); their explanations say
+  so. The four I6 and four I8 classification items were checked by their discriminants.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6): a second order differential
+  equation (general or particular solution); a pair of coupled equations.
+- The 7 standard results these items rest on are in the standard-results file below.
+
 ## Standard results: declared once, and no item leaves draft yet (2026-12-11)
 
 Decision 0009 says an item that rests on a standard result which no cited source states must
@@ -610,9 +658,9 @@ facts the cited DfE quotes name but do not state"). The automated review of #848
 that this lets items skip the fact-check stage. The lead ruled on 2026-12-11:
 
 - **Hold: no A-Level Further Maths item leaves draft until every result it rests on is
-  verified.** All 488 items are draft, and a test keeps them so.
+  verified.** All 553 items (488 when the pass was made, then 65 for strand I) are draft, and a test keeps them so.
 - The results are declared once in `content/standard-results/alevel-further-maths.json` (60
-  results for strands B to H) and each item names the ones it uses in `relies_on`. Which results
+  results for strands B to H, and 7 more for strand I added with its items: 67) and each item names the ones it uses in `relies_on`. Which results
   a learning point uses is recorded in `scripts/content/further-maths-relies.json`; a test fails
   if an item's `relies_on` differs from it, if a learning point is missing from it, or if a
   declared result is used by no item.
@@ -621,8 +669,8 @@ that this lets items skip the fact-check stage. The lead ruled on 2026-12-11:
 | ---------- | ------- | -------------------------------------------------------------------------------------- |
 | engine     | 20      | Proved by the maths engine (`pnpm content:results --engine`); waits for owner sign-off |
 | quote      | 1       | Quote found exactly; the two-run model check of the quote has not been run             |
-| definition | 16      | Each keeps individual approval (decision 0008)                                         |
-| fact-check | 23      | Fact check not run                                                                     |
+| definition | 18      | Each keeps individual approval (decision 0008)                                         |
+| fact-check | 28      | Fact check not run                                                                     |
 
 - An engine proof proves only the check given. Five of the twenty prove one part of a result that
   has several (for example the sum of the roots of a quadratic, where the result also gives the
@@ -668,13 +716,15 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
 
 ## Still open
 
-- **No Further Maths item leaves draft** until the 60 standard results are verified (owner
+- **No Further Maths item leaves draft** until the 67 standard results are verified (owner
   sign-off of the list; the quote and fact-check routes also need checks that cost money).
 
 - Five items wait for a blind answer after their records were withdrawn: B1-0002, B5-0010,
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
+- Differential equations: 21 multiple-choice items for individual review; the engine has no
+  check for a second order equation; blind answer, adversarial review and fact check not run.
 - Further calculus: the 8 improper integrals are not integrated by the engine (no limits);
   blind answer, adversarial review and fact check not run.
 - Further vectors: blind answer, adversarial review and fact check not run; an equation of a

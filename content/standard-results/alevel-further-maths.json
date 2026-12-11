@@ -28,7 +28,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:05Z",
+            "at": "2026-12-11T06:11:30Z",
             "notes": "complex_expression proved: (a + b*i)*(c + d*i); (a*c - b*d) + (a*d + b*c)*i"
           }
         ]
@@ -91,7 +91,7 @@
             "result": "pass",
             "tool": "revisionden-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-11T05:47:17Z",
+            "at": "2026-12-11T06:11:41Z",
             "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
           }
         ]
@@ -166,7 +166,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:06Z",
+            "at": "2026-12-11T06:11:30Z",
             "notes": "complex_expression proved: r*(cos(a) + i*sin(a)) * s*(cos(b) + i*sin(b)); r*s*(cos(a + b) + i*sin(a + b))"
           }
         ]
@@ -260,7 +260,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:07Z",
+            "at": "2026-12-11T06:11:31Z",
             "notes": "complex_expression proved: (e^(i*t) + e^(-i*t))/2; cos(t)"
           }
         ]
@@ -374,7 +374,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:07Z",
+            "at": "2026-12-11T06:11:31Z",
             "notes": "matrix_value proved: [[a, b], [c, d]] * identity(2); [[a, b], [c, d]]"
           }
         ]
@@ -428,7 +428,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:08Z",
+            "at": "2026-12-11T06:11:32Z",
             "notes": "matrix_value proved: [[a, b], [c, d]] * [[1], [0]]; [[a], [c]]"
           }
         ]
@@ -481,7 +481,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:08Z",
+            "at": "2026-12-11T06:11:32Z",
             "notes": "matrix_value proved: [[p, q], [r, s]] * ([[a, b], [c, d]] * [[x], [y]]); ([[p, q], [r, s]] * [[a, b], [c, d]]) * [[x], [y]]"
           }
         ]
@@ -535,7 +535,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:09Z",
+            "at": "2026-12-11T06:11:33Z",
             "notes": "matrix_value proved: det([[a, b], [c, d]]); a*d - b*c"
           }
         ]
@@ -630,7 +630,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:09Z",
+            "at": "2026-12-11T06:11:34Z",
             "notes": "matrix_value proved: det([[a, b], [c, d]]) * inv([[a, b], [c, d]]); [[d, -b], [-c, a]]"
           }
         ]
@@ -663,7 +663,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:10Z",
+            "at": "2026-12-11T06:11:34Z",
             "notes": "matrix_value proved: inv([[a, b], [c, d]] * [[p, q], [r, s]]); inv([[p, q], [r, s]]) * inv([[a, b], [c, d]])"
           }
         ]
@@ -736,7 +736,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:11Z",
+            "at": "2026-12-11T06:11:35Z",
             "notes": "roots_expression proved: roots(a x^2 + b x + c, x, alpha + beta); -b/a"
           }
         ]
@@ -769,7 +769,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:11Z",
+            "at": "2026-12-11T06:11:35Z",
             "notes": "roots_expression proved: roots(a x^3 + b x^2 + c x + d, x, alpha*beta + beta*gamma + gamma*alpha); c/a"
           }
         ]
@@ -802,7 +802,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:12Z",
+            "at": "2026-12-11T06:11:36Z",
             "notes": "roots_expression proved: roots(a x^4 + b x^3 + c x^2 + d x + e, x, alpha*beta*gamma*delta); e/a"
           }
         ]
@@ -933,7 +933,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:12Z",
+            "at": "2026-12-11T06:11:36Z",
             "notes": "derivative proved: arcsin(x); 1/sqrt(1 - x^2)"
           }
         ]
@@ -962,7 +962,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:13Z",
+            "at": "2026-12-11T06:11:37Z",
             "notes": "derivative proved: arccos(x); -1/sqrt(1 - x^2)"
           }
         ]
@@ -991,7 +991,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:14Z",
+            "at": "2026-12-11T06:11:38Z",
             "notes": "derivative proved: arctan(x); 1/(1 + x^2)"
           }
         ]
@@ -1020,7 +1020,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:14Z",
+            "at": "2026-12-11T06:11:38Z",
             "notes": "integral proved: 1/(a^2 + x^2); arctan(x/a)/a + c"
           }
         ]
@@ -1313,7 +1313,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:15Z",
+            "at": "2026-12-11T06:11:39Z",
             "notes": "identity proved: cosh(x)^2 - sinh(x)^2 = 1"
           }
         ]
@@ -1342,7 +1342,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:15Z",
+            "at": "2026-12-11T06:11:39Z",
             "notes": "derivative proved: sinh(x); cosh(x)"
           }
         ]
@@ -1371,7 +1371,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:16Z",
+            "at": "2026-12-11T06:11:40Z",
             "notes": "derivative proved: cosh(x); sinh(x)"
           }
         ]
@@ -1400,7 +1400,7 @@
             "result": "pass",
             "tool": "revisionden-maths-engine",
             "tool_version": "sympy 1.13.3",
-            "at": "2026-12-11T05:47:16Z",
+            "at": "2026-12-11T06:11:40Z",
             "notes": "derivative proved: tanh(x); 1/cosh(x)^2"
           }
         ]
@@ -1462,6 +1462,148 @@
             "tool_version": "S7 declaration pass 2026-12-11",
             "result": "pass",
             "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval). The engine proves particular values of a (those used in the items) but not a general positive a.",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-integrating-factor",
+      "statement": "For dy/dx + P(x)y = Q(x), the integrating factor is e^(∫P(x) dx); multiplying the equation by it makes the left-hand side the derivative of y times the integrating factor.",
+      "ask": "What is the integrating factor for dy/dx + P(x)y = Q(x), and what does multiplying by it do?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-general-and-particular-solutions",
+      "statement": "The general solution of a differential equation contains arbitrary constants (one for a first order equation, two for a second order equation) and gives every solution; a particular solution is the one that also satisfies given conditions, which fix the constants.",
+      "ask": "What is the difference between the general solution and a particular solution of a differential equation?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-auxiliary-equation-solution-forms",
+      "statement": "For y'' + ay' + by = 0 with constants a and b, the auxiliary equation is m² + am + b = 0. Two different real roots p, q give y = Ae^(px) + Be^(qx); a repeated root p gives y = (A + Bx)e^(px); complex roots p ± qi give y = e^(px)(A cos qx + B sin qx). These are the cases of a positive, zero and negative discriminant.",
+      "ask": "What is the general solution of y'' + ay' + by = 0 in terms of the roots of its auxiliary equation?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "statement": "The general solution of y'' + ay' + by = f(x) is the complementary function (the general solution with 0 on the right) plus any particular integral (one solution of the full equation), found by trying a function of the same form as f(x).",
+      "ask": "How is the general solution of y'' + ay' + by = f(x) built up?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-simple-harmonic-motion",
+      "statement": "The equation d²x/dt² = -ω²x (simple harmonic motion) has general solution x = A cos ωt + B sin ωt, which is an oscillation of period 2π/ω and amplitude √(A² + B²); the greatest speed is the amplitude times ω.",
+      "ask": "What is the general solution of the simple harmonic motion equation, and what are its period and amplitude?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-damped-oscillations",
+      "statement": "For x'' + kx' + bx = 0 with k > 0 and b > 0: a negative discriminant of the auxiliary equation is light damping (oscillation with decreasing amplitude), zero is critical damping and positive is heavy damping (no oscillation). With k = 0 the motion is simple harmonic.",
+      "ask": "How does the discriminant of the auxiliary equation classify damped motion?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-coupled-first-order-equations",
+      "statement": "A pair of equations dx/dt = px + qy, dy/dt = rx + sy is solved by differentiating one and eliminating the other variable, which gives d²x/dt² - (p + s) dx/dt + (ps - qr)x = 0.",
+      "ask": "How is a pair of coupled first order linear differential equations reduced to one second order equation?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
             "at": "2026-12-11T06:00:00Z"
           }
         ]

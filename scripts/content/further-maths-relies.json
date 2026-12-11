@@ -260,6 +260,45 @@
   "g3-lp-area-inside-a-whole-curve": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
   "g3-lp-area-of-one-loop": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
   "g3-lp-area-of-a-sector": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+  "i1-lp-find-the-integrating-factor": ["alevel-further-maths-result-integrating-factor"],
+  "i1-lp-solve-with-an-integrating-factor": [
+    "alevel-further-maths-result-integrating-factor",
+    "alevel-further-maths-result-general-and-particular-solutions"
+  ],
+  "i2-lp-particular-solution-of-a-linear-equation": [
+    "alevel-further-maths-result-general-and-particular-solutions",
+    "alevel-further-maths-result-integrating-factor"
+  ],
+  "i2-lp-particular-solution-by-separating-variables": [
+    "alevel-further-maths-result-general-and-particular-solutions"
+  ],
+  "i3-lp-kinematics": ["alevel-further-maths-result-general-and-particular-solutions"],
+  "i3-lp-other-contexts": ["alevel-further-maths-result-general-and-particular-solutions"],
+  "i4-lp-auxiliary-equation": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+  "i4-lp-general-solution": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+  "i5-lp-find-a-particular-integral": [
+    "alevel-further-maths-result-complementary-function-and-particular-integral"
+  ],
+  "i5-lp-complementary-function-plus-particular-integral": [
+    "alevel-further-maths-result-complementary-function-and-particular-integral",
+    "alevel-further-maths-result-auxiliary-equation-solution-forms"
+  ],
+  "i6-lp-form-of-the-solution": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+  "i6-lp-critical-value-of-a-constant": [
+    "alevel-further-maths-result-auxiliary-equation-solution-forms"
+  ],
+  "i7-lp-period": ["alevel-further-maths-result-simple-harmonic-motion"],
+  "i7-lp-amplitude-and-greatest-speed": ["alevel-further-maths-result-simple-harmonic-motion"],
+  "i7-lp-general-solution": ["alevel-further-maths-result-simple-harmonic-motion"],
+  "i8-lp-type-of-damping": [
+    "alevel-further-maths-result-damped-oscillations",
+    "alevel-further-maths-result-auxiliary-equation-solution-forms"
+  ],
+  "i8-lp-critical-damping": ["alevel-further-maths-result-damped-oscillations"],
+  "i9-lp-eliminate-to-a-second-order-equation": [
+    "alevel-further-maths-result-coupled-first-order-equations"
+  ],
+  "i9-lp-interpret-a-model": ["alevel-further-maths-result-coupled-first-order-equations"],
   "h1-lp-exponential-definitions": ["alevel-further-maths-result-hyperbolic-definitions"],
   "h1-lp-cosh-squared-minus-sinh-squared": [
     "alevel-further-maths-result-cosh-squared-minus-sinh-squared",

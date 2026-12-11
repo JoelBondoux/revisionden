@@ -1051,14 +1051,23 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Further Maths standard results (S7, lead ruling 2026-12-11): **no Further Maths item
-  leaves draft until every standard result it rests on is verified.** 60 results for strands B
-  to H are declared once in `content/standard-results/alevel-further-maths.json`, and each of
-  the 488 draft items names the ones it uses in `relies_on` (the map from learning point to
+  leaves draft until every standard result it rests on is verified.** 67 results for strands B
+  to I are declared once in `content/standard-results/alevel-further-maths.json`, and each of
+  the 553 draft items names the ones it uses in `relies_on` (the map from learning point to
   results is `scripts/content/further-maths-relies.json`; a test fails on any item that differs
-  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 16 definition, 23
+  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 18 definition, 28
   fact-check. None is verified: the list has not been signed off by the owner, and the quote and
   fact-check routes need model checks that have not been run (no model-paid run without a
   recorded owner approval).
+- A-Level Further Maths items, differential equations (S7, 2026-12-11): 65 draft items for I1 to
+  I9 in `content/items/alevel-further-maths/differential-equations/`, 19 learning points, each
+  item with a hint and an explanation. The 20 first order items are checked by the maths engine
+  substituting the answer into the equation. The second order topics are only partly
+  engine-checked (the engine has no second order check): 4 auxiliary equations are solved by the
+  engine, 20 numeric answers are arithmetic it evaluates, and 21 multiple-choice items are
+  listed for individual review. Every key was checked with a computer algebra system when
+  written. No blind answer, adversarial review or fact check was run. Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
   `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
   hint and an explanation. For 44 the maths engine differentiates or integrates the function in
