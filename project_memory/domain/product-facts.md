@@ -450,8 +450,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08): 255 draft template items in
-  `content/items/gcse-physics/templated/` from 51 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; sixth batch 2026-12-11): 285 draft template items in
+  `content/items/gcse-physics/templated/` from 57 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,

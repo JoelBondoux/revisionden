@@ -447,4 +447,44 @@ RELATIONS += (
     replace(_BY_SLUG["charge"], slug="charge-decimal", a=_SMALL_CURRENT),
 )
 
-TEMPLATES = [_template(rel, unknown) for rel in RELATIONS for unknown in ("y", "a", "b")]
+# Sixth batch (2026-12-11, lead's go-ahead): the moment of a force, with the distance in tenths
+# of a metre, and specific latent heat in kilojoules per kilogram. No material is named: a named
+# material's specific latent heat is a fact that would need its own source.
+RELATIONS += (
+    Relation(
+        slug="moment", topic="gcse-physics-2-4-1",
+        result="gcse-physics-result-moment",
+        y=Quantity("moment", "N m", "newton metres (N m)", "moment"),
+        a=Quantity("force", "N", "newtons (N)", "force", 5, 60, 5),
+        b=Quantity("distance", "m", "metres (m)", "length", 1, 9, 1, places=1),
+        ask_y=("A force of {a} N acts at right angles to a spanner, {b} m from the pivot. "
+               "Calculate the moment of the force about the pivot."),
+        ask_a=("A force acts at right angles to a spanner, {b} m from the pivot. Its moment "
+               "about the pivot is {y} N m. Calculate the force."),
+        ask_b=("A force of {a} N acts at right angles to a spanner. Its moment about the pivot "
+               "is {y} N m. Calculate the distance of the force from the pivot."),
+    ),
+    Relation(
+        slug="latent-heat", topic="gcse-physics-8-4-2",
+        result="gcse-physics-result-specific-latent-heat",
+        y=Quantity("thermal energy", "kJ", "kilojoules (kJ)", "energy"),
+        a=Quantity("mass", low=2, high=12, **_KG),
+        b=Quantity("specific latent heat", "kJ/kg", "kilojoules per kilogram (kJ/kg)",
+                   "specific_latent_heat", 50, 400, 10),
+        ask_y=("A substance has a specific latent heat of {b} kJ/kg. Calculate the thermal "
+               "energy needed to change the state of {a} kg of the substance, with no change "
+               "in temperature."),
+        ask_a=("A substance has a specific latent heat of {b} kJ/kg. {y} kJ of thermal energy "
+               "changes the state of a sample of the substance, with no change in temperature. "
+               "Calculate the mass of the sample."),
+        ask_b=("{y} kJ of thermal energy changes the state of {a} kg of a substance, with no "
+               "change in temperature. Calculate the specific latent heat of the substance."),
+    ),
+)
+
+# Look-alike families (lead, 2026-12-11): one relation asked three ways reads alike, so its
+# three templates share a family and the app does not serve them back to back.
+_FAMILY = {"moment": "moment-three-ways", "latent-heat": "latent-heat-three-ways"}
+
+TEMPLATES = [replace(_template(rel, unknown), look_alike=_FAMILY.get(rel.slug))
+             for rel in RELATIONS for unknown in ("y", "a", "b")]
