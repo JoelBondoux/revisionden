@@ -226,6 +226,10 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 - Fifth batch (2026-12-11): 12 draft items from 3 templates, atom economy (DfE-C8.7.4), from the
   8 owner-approved balanced equations and the owner-approved relative atomic masses. Three
   equations need rounding; the question says "to 1 decimal place".
+  Reading of the definition (confirmed by the lead, 2026-12-11): the desired product is counted
+  as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
+  methane equation). This is the standard meaning of atom economy and what the approved
+  definition's wording covers; it is why a one-product equation gives 100%.
 
 ## Open
 
