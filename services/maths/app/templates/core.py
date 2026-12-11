@@ -188,6 +188,9 @@ def make_item(template: Template, seed: int, now: str) -> dict:
     if q.get("relies_on"):
         # Shared standard results the item rests on (content/standard-results/), by id.
         item["relies_on"] = list(q["relies_on"])
+    if q.get("relies_on_facts"):
+        # Fact-table rows the item states (content/fact-tables/), by id (S8, 2026-12-11).
+        item["relies_on_facts"] = list(q["relies_on_facts"])
     if template.tags:
         item["tags"] = list(template.tags)
     item["source_ref"] = template.source_ref
