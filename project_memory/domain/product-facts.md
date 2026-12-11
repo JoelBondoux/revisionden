@@ -352,8 +352,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
