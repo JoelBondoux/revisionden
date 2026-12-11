@@ -188,10 +188,12 @@ def make_item(template: Template, seed: int, now: str) -> dict:
     if q.get("relies_on"):
         # Shared standard results the item rests on (content/standard-results/), by id.
         item["relies_on"] = list(q["relies_on"])
+    if q.get("relies_on_facts"):
+        # Fact-table rows the item states (content/fact-tables/), by id (S8, 2026-12-11).
+        item["relies_on_facts"] = list(q["relies_on_facts"])
     if template.tags:
         item["tags"] = list(template.tags)
-    # A question built from one fact-table row names that row after the template's source (S8).
-    item["source_ref"] = q.get("source_ref", template.source_ref)
+    item["source_ref"] = template.source_ref
     item["checked_by"] = ["maths-engine", "author"]
     item["citations"] = [dict(c) for c in template.citations]
     item["template"] = {"id": template.id, "version": template.version, "seed": seed}

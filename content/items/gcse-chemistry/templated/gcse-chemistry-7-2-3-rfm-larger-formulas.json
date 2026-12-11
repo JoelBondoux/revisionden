@@ -6,21 +6,21 @@
     "difficulty": 2,
     "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
     "expected_seconds": 90,
-    "prompt": "The formula of calcium carbonate is CaCO3. Relative atomic masses: Ca = 40, C = 12, O = 16. Calculate the relative formula mass of calcium carbonate.",
-    "answer": { "value": "100" },
-    "verify": { "expression": "1 * 40 + 1 * 12 + 3 * 16" },
+    "prompt": "The formula of methane is CH4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of methane.",
+    "answer": { "value": "16" },
+    "verify": { "expression": "1 * 12 + 4 * 1" },
     "marks": 2,
-    "mark_scheme": ["M1 for 40 + 12 + (3 × 16)", "A1 for 100"],
+    "mark_scheme": ["M1 for 12 + (4 × 1)", "A1 for 16"],
     "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
-    "explanation": "Add the relative atomic masses of all the atoms in CaCO3: 40 + 12 + (3 × 16) = 100.",
+    "explanation": "Add the relative atomic masses of all the atoms in CH4: 12 + (4 × 1) = 16.",
     "relies_on": [
       "gcse-chemistry-result-relative-formula-mass",
-      "gcse-chemistry-result-ar-calcium",
       "gcse-chemistry-result-ar-carbon",
-      "gcse-chemistry-result-ar-oxygen"
+      "gcse-chemistry-result-ar-hydrogen"
     ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-003"],
     "tags": ["calculation", "substitute"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3; fact row gcse-chemistry-fact-3-1-1-010",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -46,7 +46,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-7-2-3-rfm-larger-formulas v1",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -54,7 +54,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -62,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T00:23:23Z",
+          "at": "2026-12-11T01:46:01Z",
           "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -75,21 +75,21 @@
     "difficulty": 2,
     "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
     "expected_seconds": 90,
-    "prompt": "The formula of copper(II) sulfate is CuSO4. Relative atomic masses: Cu = 63.5, S = 32, O = 16. Calculate the relative formula mass of copper(II) sulfate.",
-    "answer": { "value": "159.5" },
-    "verify": { "expression": "1 * (127/2) + 1 * 32 + 4 * 16" },
+    "prompt": "The formula of aluminium oxide is Al2O3. Relative atomic masses: Al = 27, O = 16. Calculate the relative formula mass of aluminium oxide.",
+    "answer": { "value": "102" },
+    "verify": { "expression": "2 * 27 + 3 * 16" },
     "marks": 2,
-    "mark_scheme": ["M1 for 63.5 + 32 + (4 × 16)", "A1 for 159.5"],
+    "mark_scheme": ["M1 for (2 × 27) + (3 × 16)", "A1 for 102"],
     "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
-    "explanation": "Add the relative atomic masses of all the atoms in CuSO4: 63.5 + 32 + (4 × 16) = 159.5.",
+    "explanation": "Add the relative atomic masses of all the atoms in Al2O3: (2 × 27) + (3 × 16) = 102.",
     "relies_on": [
       "gcse-chemistry-result-relative-formula-mass",
-      "gcse-chemistry-result-ar-copper",
-      "gcse-chemistry-result-ar-sulfur",
+      "gcse-chemistry-result-ar-aluminium",
       "gcse-chemistry-result-ar-oxygen"
     ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-016"],
     "tags": ["calculation", "substitute"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3; fact row gcse-chemistry-fact-3-1-1-015",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -115,7 +115,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-7-2-3-rfm-larger-formulas v1",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -123,7 +123,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -131,7 +131,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T00:23:23Z",
+          "at": "2026-12-11T01:46:02Z",
           "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -144,20 +144,21 @@
     "difficulty": 2,
     "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
     "expected_seconds": 90,
-    "prompt": "The formula of aluminium oxide is Al2O3. Relative atomic masses: Al = 27, O = 16. Calculate the relative formula mass of aluminium oxide.",
-    "answer": { "value": "102" },
-    "verify": { "expression": "2 * 27 + 3 * 16" },
+    "prompt": "The formula of ethene is C2H4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of ethene.",
+    "answer": { "value": "28" },
+    "verify": { "expression": "2 * 12 + 4 * 1" },
     "marks": 2,
-    "mark_scheme": ["M1 for (2 × 27) + (3 × 16)", "A1 for 102"],
+    "mark_scheme": ["M1 for (2 × 12) + (4 × 1)", "A1 for 28"],
     "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
-    "explanation": "Add the relative atomic masses of all the atoms in Al2O3: (2 × 27) + (3 × 16) = 102.",
+    "explanation": "Add the relative atomic masses of all the atoms in C2H4: (2 × 12) + (4 × 1) = 28.",
     "relies_on": [
       "gcse-chemistry-result-relative-formula-mass",
-      "gcse-chemistry-result-ar-aluminium",
-      "gcse-chemistry-result-ar-oxygen"
+      "gcse-chemistry-result-ar-carbon",
+      "gcse-chemistry-result-ar-hydrogen"
     ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-017"],
     "tags": ["calculation", "substitute"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3; fact row gcse-chemistry-fact-3-1-1-016",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -183,7 +184,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-7-2-3-rfm-larger-formulas v1",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -191,7 +192,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -199,7 +200,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T00:23:24Z",
+          "at": "2026-12-11T01:46:03Z",
           "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -212,21 +213,22 @@
     "difficulty": 2,
     "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
     "expected_seconds": 90,
-    "prompt": "The formula of sulfuric acid is H2SO4. Relative atomic masses: H = 1, S = 32, O = 16. Calculate the relative formula mass of sulfuric acid.",
-    "answer": { "value": "98" },
-    "verify": { "expression": "2 * 1 + 1 * 32 + 4 * 16" },
+    "prompt": "The formula of calcium carbonate is CaCO3. Relative atomic masses: Ca = 40, C = 12, O = 16. Calculate the relative formula mass of calcium carbonate.",
+    "answer": { "value": "100" },
+    "verify": { "expression": "1 * 40 + 1 * 12 + 3 * 16" },
     "marks": 2,
-    "mark_scheme": ["M1 for (2 × 1) + 32 + (4 × 16)", "A1 for 98"],
+    "mark_scheme": ["M1 for 40 + 12 + (3 × 16)", "A1 for 100"],
     "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
-    "explanation": "Add the relative atomic masses of all the atoms in H2SO4: (2 × 1) + 32 + (4 × 16) = 98.",
+    "explanation": "Add the relative atomic masses of all the atoms in CaCO3: 40 + 12 + (3 × 16) = 100.",
     "relies_on": [
       "gcse-chemistry-result-relative-formula-mass",
-      "gcse-chemistry-result-ar-hydrogen",
-      "gcse-chemistry-result-ar-sulfur",
+      "gcse-chemistry-result-ar-calcium",
+      "gcse-chemistry-result-ar-carbon",
       "gcse-chemistry-result-ar-oxygen"
     ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-010"],
     "tags": ["calculation", "substitute"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3; fact row gcse-chemistry-fact-3-1-1-013",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -252,7 +254,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-7-2-3-rfm-larger-formulas v1",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -260,7 +262,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -268,33 +270,35 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T00:23:25Z",
+          "at": "2026-12-11T01:46:04Z",
           "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
   },
   {
-    "id": "gcse-chemistry-7-2-3-t-rfm-larger-formulas-09",
+    "id": "gcse-chemistry-7-2-3-t-rfm-larger-formulas-05",
     "topic": "gcse-chemistry-7-2-3",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
     "expected_seconds": 90,
-    "prompt": "The formula of ethene is C2H4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of ethene.",
-    "answer": { "value": "28" },
-    "verify": { "expression": "2 * 12 + 4 * 1" },
+    "prompt": "The formula of copper(II) sulfate is CuSO4. Relative atomic masses: Cu = 63.5, S = 32, O = 16. Calculate the relative formula mass of copper(II) sulfate.",
+    "answer": { "value": "159.5" },
+    "verify": { "expression": "1 * (127/2) + 1 * 32 + 4 * 16" },
     "marks": 2,
-    "mark_scheme": ["M1 for (2 × 12) + (4 × 1)", "A1 for 28"],
+    "mark_scheme": ["M1 for 63.5 + 32 + (4 × 16)", "A1 for 159.5"],
     "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
-    "explanation": "Add the relative atomic masses of all the atoms in C2H4: (2 × 12) + (4 × 1) = 28.",
+    "explanation": "Add the relative atomic masses of all the atoms in CuSO4: 63.5 + 32 + (4 × 16) = 159.5.",
     "relies_on": [
       "gcse-chemistry-result-relative-formula-mass",
-      "gcse-chemistry-result-ar-carbon",
-      "gcse-chemistry-result-ar-hydrogen"
+      "gcse-chemistry-result-ar-copper",
+      "gcse-chemistry-result-ar-sulfur",
+      "gcse-chemistry-result-ar-oxygen"
     ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-015"],
     "tags": ["calculation", "substitute"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3; fact row gcse-chemistry-fact-3-1-1-017",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -310,7 +314,7 @@
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
-    "template": { "id": "gcse-chemistry-7-2-3-rfm-larger-formulas", "version": 1, "seed": 9 },
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-larger-formulas", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -320,15 +324,15 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-chemistry-7-2-3-rfm-larger-formulas v1",
-          "at": "2026-12-11T00:22:33Z",
-          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 9) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-larger-formulas (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T00:22:33Z",
+          "at": "2026-12-11T01:45:56Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -336,7 +340,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-11T00:23:26Z",
+          "at": "2026-12-11T01:46:05Z",
           "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

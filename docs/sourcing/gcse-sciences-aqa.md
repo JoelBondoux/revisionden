@@ -219,8 +219,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE-C7.5.1). Same checks pass on all 15.
 - Fourth batch (2026-12-11): 15 draft items from 3 templates, relative formula mass
   (DfE-C7.2.3). Each states one owner-approved formula row word for word and uses only
-  owner-approved relative atomic masses. For the owner: the chlorine result does not name the
-  symbol Cl, so the four rows with chlorine (5, 6, 9, 12) are not asked yet.
+  owner-approved relative atomic masses. The four rows with chlorine are included: the owner
+  approved the chlorine result naming its symbol (Cl) on 2026-12-11.
 
 ## Open
 

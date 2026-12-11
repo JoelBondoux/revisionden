@@ -280,9 +280,25 @@ def _rfm_items(template):
 def test_relative_formula_mass_is_asked_in_three_sets_by_size_of_formula():
     assert [t.id for t in TEMPLATES[13:]] == [
         "gcse-chemistry-7-2-3-rfm-two-atom-formulas",
-        "gcse-chemistry-7-2-3-rfm-small-formulas",
+        "gcse-chemistry-7-2-3-rfm-three-atom-formulas",
         "gcse-chemistry-7-2-3-rfm-larger-formulas",
     ]
+    sizes = {slug: {sum(gcse_chemistry.count_atoms(row.formula).values()) for row in rows}
+             for slug, rows in gcse_chemistry.RFM_ROWS.items()}
+    assert sizes["two-atom-formulas"] == {2} and sizes["three-atom-formulas"] == {3}
+    assert min(sizes["larger-formulas"]) >= 4
+
+
+def test_every_approved_formula_row_can_be_asked():
+    # The chlorine result names its symbol since 2026-12-11 (owner's approval, recorded by the
+    # lead), so the four rows with chlorine are asked too.
+    used = {row.id for rows in gcse_chemistry.RFM_ROWS.values() for row in rows}
+    formulas = {row_id for row_id, row in FACT_ROWS.items()
+                if row["topic"] == "gcse-chemistry-3-1-1" and _usable(row)}
+    assert used == formulas and len(used) == 21
+    three = TEMPLATES[14]
+    prompts = " ".join(item["prompt"] for item in _rfm_items(three))
+    assert "Cl = 35.5" in prompts
     assert {t.learning_point for t in TEMPLATES[13:]} == {"gcse-chemistry-7-2-3-lp-rfm-sum"}
 
 
@@ -292,7 +308,7 @@ def test_every_question_states_one_owner_approved_row_word_for_word(template):
     for item in _rfm_items(template):
         first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"])[0]
         row = statements[first]
-        assert row["id"] in item["source_ref"], "the item names the row it states"
+        assert item["relies_on_facts"] == [row["id"]], "the item names the row it states"
         name = re.fullmatch(r"The formula of (.+) is \S+\.", first).group(1)
         assert item["prompt"].endswith(f" Calculate the relative formula mass of {name}.")
         assert item["verification"]["status"] == "draft"
@@ -315,7 +331,8 @@ def test_every_relative_atomic_mass_shown_is_an_owner_approved_result(template):
         for (symbol, value), result_id in zip(pairs, item["relies_on"][1:]):
             result = RESULTS[result_id]
             assert result["verification"]["status"] == "verified"
-            assert f"({symbol}) is taken as {value}, " in result["statement"]
+            assert re.search(rf"\({symbol}\) is taken as {re.escape(value)}[,.]",
+                             result["statement"])
         formula = re.search(r" is (\S+)\. Relative", item["prompt"]).group(1)
         assert {s for s, _ in pairs} == set(re.findall(r"[A-Z][a-z]?", formula))
         assert ("masses: " in item["prompt"]) == (len(pairs) > 1), "one mass is not 'masses'"
@@ -331,7 +348,7 @@ def test_rfm_items_cite_their_dfe_leaf_and_have_the_content_item_shape(template)
     assert re.fullmatch(DECIMAL, item["answer"]["value"])
     assert "exact" not in item, "a relative formula mass has no unit to check"
     assert "." not in item["verify"]["expression"], "the engine sees fractions, not decimals"
-    assert item["source_ref"].startswith("DfE GCSE chemistry subject content DfE-C7.2.3; fact row ")
+    assert item["source_ref"] == "DfE GCSE chemistry subject content DfE-C7.2.3"
 
 
 @pytest.mark.parametrize("formula, atoms", [
@@ -368,6 +385,8 @@ def test_a_relative_atomic_mass_that_is_not_a_plain_number_is_refused(bad):
 def test_a_result_that_is_not_verified_gives_no_atomic_mass():
     result = dict(RESULTS["gcse-chemistry-result-ar-carbon"])
     assert gcse_chemistry.atomic_mass(result) == ("C", Fraction(12))
+    chlorine = RESULTS["gcse-chemistry-result-ar-chlorine"]
+    assert gcse_chemistry.atomic_mass(chlorine) == ("Cl", Fraction(71, 2))
     with pytest.raises(ValueError):
         gcse_chemistry.atomic_mass({**result, "verification": {"status": "draft"}})
 
@@ -389,12 +408,12 @@ def test_a_row_that_is_not_owner_approved_cannot_be_read():
 def test_the_work_is_bounded():
     assert sum(len(rows) for rows in gcse_chemistry.RFM_ROWS.values()) <= 21
     for rows in gcse_chemistry.RFM_ROWS.values():
-        assert COURSE.count <= len(rows) <= 7
+        assert COURSE.count <= len(rows) <= 8
         for row in rows:
             atoms = gcse_chemistry.count_atoms(row.formula)
             assert len(row.formula) <= 20 and sum(atoms.values()) <= 20
     for template in TEMPLATES[13:]:
-        assert len(template.params) == 1 and len(template.params[0].values()) <= 7
+        assert len(template.params) == 1 and len(template.params[0].values()) <= 8
 
 
 @RFM
@@ -433,3 +452,4 @@ def test_known_relative_formula_masses_come_out_right():
             answers[re.search(r" is (\S+)\. Relative", q["prompt"]).group(1)] = q["answer"]["value"]
     assert answers["H2O"] == "18" and answers["CO2"] == "44"
     assert answers["CuSO4"] == "159.5" and answers["C2H5OH"] == "46"
+    assert answers["HCl"] == "36.5" and answers["MgCl2"] == "95"

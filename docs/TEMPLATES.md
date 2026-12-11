@@ -560,10 +560,11 @@ exact decimals and the independent recheck are the ones physics already uses.
   relative atomic masses from owner-approved results and asks for the exact sum. No name, formula
   or mass is written in the code: `formula_row` reads only a row that is verified, not held and
   approved by the owner, and `atomic_mass` only a verified result that names its element's
-  symbol. Each item names its row in `source_ref` (the item schema has no field for a fact row
-  yet) and relies on the definition and each mass used. 17 of the 21 formula rows can be asked;
-  the four with chlorine wait, because the chlorine result does not name the symbol Cl. The
-  answer has no unit, so there is no units check.
+  symbol. Each item names its row in `relies_on_facts` and relies on the definition and each
+  mass used. The sets are by number of atoms in the formula (two, three, four or more), and all
+  21 formula rows can be drawn; the four with chlorine were added once the owner approved the
+  chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
+  check.
 - Not built yet: atom economy (after the relative formula mass batch is reviewed).
 
 ## Later

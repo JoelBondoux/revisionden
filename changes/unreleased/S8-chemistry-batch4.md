@@ -7,5 +7,5 @@
 
 ### Changed
 
-- A template item may name the fact-table row it states after its source reference
+- A template item can name the fact-table rows it states in `relies_on_facts`
   (`core.make_item`).

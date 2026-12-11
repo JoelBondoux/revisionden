@@ -27,7 +27,8 @@ content/fact-tables/gcse-chemistry.json word for word, and only a row that is ve
 and carries the owner's approval can be read (``formula_row``). Each relative atomic mass is read
 from a verified standard result whose statement names the element's symbol (``atomic_mass``); a
 result that does not name its symbol gives no mass, so a formula with that element cannot be
-asked. The sets below name rows by number only. The answer is the exact sum, checked by the maths
+asked. The sets below name rows by number only, and each item names its row in
+``relies_on_facts``. The answer is the exact sum, checked by the maths
 engine and again by ``recheck``, which reads the formula and the masses back from the question,
 counts the atoms character by character and adds in whole tenths.
 """
@@ -251,17 +252,18 @@ _ROW_ID = "gcse-chemistry-fact-3-1-1-{:03d}"
 _STATEMENT = re.compile(r"The formula of (?P<name>[a-z][a-zI() ]*[a-z]) is (?P<formula>\S+)\.")
 _FORMULA = re.compile(r"(?:[A-Z][a-z]?(?:[1-9][0-9]?)?)+")
 _ATOM = re.compile(r"([A-Z][a-z]?)([1-9][0-9]?)?")
-_MASS = re.compile(r"In GCSE calculations the relative atomic mass of [a-z]+ "
-                   r"\((?P<symbol>[A-Z][a-z]?)\) is taken as (?P<value>[1-9][0-9]*(?:\.[1-9])?), ")
+_MASS = re.compile(r"(?:In GCSE calculations|For GCSE calculations,) the relative atomic mass of "
+                   r"[a-z]+ \((?P<symbol>[A-Z][a-z]?)\) is taken as "
+                   r"(?P<value>[1-9][0-9]*(?:\.[1-9])?)[,.](?: |$)")
 _MAX_FORMULA = 20  # characters in a formula, and atoms in it
 _GIVEN = (" Relative atomic mass: ", " Relative atomic masses: ")  # one element, or more
 _ASK = " Calculate the relative formula mass of {name}."
-# Rows by number, in three sets by size of formula. Row 22 was dropped by the owner; rows 5, 6, 9
-# and 12 need a relative atomic mass whose result does not name the element's symbol.
+# Rows by number, in three sets by the number of atoms in the formula: two, three, four or more.
+# Row 22 was dropped by the owner and is not in the table.
 _RFM_SETS = (
-    ("two-atom-formulas", 1, (19, 20, 21, 8, 11, 14)),
-    ("small-formulas", 2, (1, 2, 3, 4, 7)),
-    ("larger-formulas", 2, (10, 13, 15, 16, 17, 18)),
+    ("two-atom-formulas", 1, (5, 6, 8, 11, 14, 19, 20, 21)),
+    ("three-atom-formulas", 2, (1, 2, 7, 9, 12)),
+    ("larger-formulas", 2, (3, 4, 10, 13, 15, 16, 17, 18)),
 )
 
 
@@ -352,7 +354,6 @@ def _scan(formula: str) -> dict:
 def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
     masses = _masses()
     leaf = _leaf(_RFM_TOPIC)
-    source = f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}"
 
     def write(p: dict) -> dict:
         row = rows[p["row"] - 1]
@@ -376,7 +377,7 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
             "explanation": (f"Add the relative atomic masses of all the atoms in {row.formula}: "
                             f"{sum_} = {answer}."),
             "relies_on": [_RFM_RESULT, *(result for _, _, result, _ in used)],
-            "source_ref": f"{source}; fact row {row.id}",
+            "relies_on_facts": [row.id],
         }
 
     def recheck(p: dict, item: dict) -> list[str]:
@@ -421,7 +422,7 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
         difficulty=difficulty,
         expected_seconds=60 if difficulty == 1 else 90,
         marks=2,
-        source_ref=source,
+        source_ref=f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}",
         citations=({**leaf["citations"][0], "supports": ["question"]},),
         params=(IntParam("row", 1, len(rows)),),
         rules=(),

@@ -384,15 +384,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   more draft items from 3 templates, 80 chemistry items in all: relative formula mass
   (DfE-C7.2.3, both tiers). Each question states one owner-approved formula row word for word
   and gives relative atomic masses from owner-approved results; the code holds no name, formula
-  or mass. An item names its fact row in `source_ref` (there is no item field for a fact row
-  yet). 17 of the 21 formula rows can be asked: rows 5, 6, 9 and 12 contain chlorine, whose
-  result does not name the symbol Cl, so they wait for the owner. Atom economy is not built.
+  or mass. An item names its fact row in `relies_on_facts`. All 21 formula rows can be asked, in
+  sets by number of atoms (two, three, four or more); the four rows with chlorine were added
+  once the owner approved the chlorine result naming its symbol (Cl) on 2026-12-11 (recorded by
+  the lead). Atom economy is not built.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
-  `human-approval` check on each); the relative formula mass templates use 17 of the formula rows (2026-12-11), nothing uses the equations yet. Ethanol is written C2H5OH;
+  `human-approval` check on each); the relative formula mass templates use the 21 formula rows (2026-12-11), nothing uses the equations yet. Ethanol is written C2H5OH;
   marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
   fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
