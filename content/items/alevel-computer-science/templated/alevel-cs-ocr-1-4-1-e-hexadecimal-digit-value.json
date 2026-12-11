@@ -1,0 +1,662 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-01",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number E77, what is the digit E worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "3584" },
+    "verify": { "expression": "14*256" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In E77, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-02",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number FCE, what is the digit F worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "3840" },
+    "verify": { "expression": "15*256" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In FCE, F is in the 256s place and stands for 15, so it is worth 15 × 256 = 3840.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-03",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number D78, what is the digit 7 worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "112" },
+    "verify": { "expression": "7*16" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In D78, 7 is in the 16s place and stands for 7, so it is worth 7 × 16 = 112.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-04",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number E05, what is the digit E worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "3584" },
+    "verify": { "expression": "14*256" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In E05, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-05",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number 9ED, what is the digit 9 worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "2304" },
+    "verify": { "expression": "9*256" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In 9ED, 9 is in the 256s place and stands for 9, so it is worth 9 × 256 = 2304.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-06",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number 54F, what is the digit 4 worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "64" },
+    "verify": { "expression": "4*16" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In 54F, 4 is in the 16s place and stands for 4, so it is worth 4 × 16 = 64.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-07",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digit-value",
+    "expected_seconds": 60,
+    "prompt": "In the hexadecimal number EF0, what is the digit F worth in denary?",
+    "look_alike": "cs-hex-digit-value",
+    "answer": { "value": "240" },
+    "verify": { "expression": "15*16" },
+    "marks": 1,
+    "hint": "Each place is worth 16 times the place to its right: 1, 16, 256.",
+    "explanation": "In EF0, F is in the 16s place and stands for 15, so it is worth 15 × 16 = 240.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  }
+]
