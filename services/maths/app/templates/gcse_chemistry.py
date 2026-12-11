@@ -20,6 +20,16 @@ source: each item cites only its DfE leaf and relies on the owner-approved resul
 is a chemistry fact that needs its own source. A relative formula mass is given as a number and
 has no unit, and the molar gas volume is always 24 dm³, so neither is ever the unknown.
 The third batch (2026-12-10) adds concentration in mol/dm³ in the same way.
+
+The fourth batch (2026-12-11, lead's go-ahead) asks for a relative formula mass. No name, formula
+or relative atomic mass is written in this file: each question states one row of
+content/fact-tables/gcse-chemistry.json word for word, and only a row that is verified, not held
+and carries the owner's approval can be read (``formula_row``). Each relative atomic mass is read
+from a verified standard result whose statement names the element's symbol (``atomic_mass``); a
+result that does not name its symbol gives no mass, so a formula with that element cannot be
+asked. The sets below name rows by number only. The answer is the exact sum, checked by the maths
+engine and again by ``recheck``, which reads the formula and the masses back from the question,
+counts the atoms character by character and adds in whole tenths.
 """
 
 import re
@@ -233,6 +243,197 @@ def _source(rel: Relation, also: tuple) -> Source:
                   (rel.result, *also))
 
 
+_FACTS = _REPO / "content/fact-tables/gcse-chemistry.json"
+_RESULTS = _REPO / "content/standard-results/gcse-chemistry.json"
+_RFM_TOPIC = "gcse-chemistry-7-2-3"
+_RFM_RESULT = "gcse-chemistry-result-relative-formula-mass"
+_ROW_ID = "gcse-chemistry-fact-3-1-1-{:03d}"
+_STATEMENT = re.compile(r"The formula of (?P<name>[a-z][a-zI() ]*[a-z]) is (?P<formula>\S+)\.")
+_FORMULA = re.compile(r"(?:[A-Z][a-z]?(?:[1-9][0-9]?)?)+")
+_ATOM = re.compile(r"([A-Z][a-z]?)([1-9][0-9]?)?")
+_MASS = re.compile(r"In GCSE calculations the relative atomic mass of [a-z]+ "
+                   r"\((?P<symbol>[A-Z][a-z]?)\) is taken as (?P<value>[1-9][0-9]*(?:\.[1-9])?), ")
+_MAX_FORMULA = 20  # characters in a formula, and atoms in it
+_GIVEN = (" Relative atomic mass: ", " Relative atomic masses: ")  # one element, or more
+_ASK = " Calculate the relative formula mass of {name}."
+# Rows by number, in three sets by size of formula. Row 22 was dropped by the owner; rows 5, 6, 9
+# and 12 need a relative atomic mass whose result does not name the element's symbol.
+_RFM_SETS = (
+    ("two-atom-formulas", 1, (19, 20, 21, 8, 11, 14)),
+    ("small-formulas", 2, (1, 2, 3, 4, 7)),
+    ("larger-formulas", 2, (10, 13, 15, 16, 17, 18)),
+)
+
+
+@dataclass(frozen=True)
+class FormulaRow:
+    """One owner-approved formula row: its id, statement, and the name and formula it states."""
+
+    id: str
+    statement: str
+    name: str
+    formula: str
+
+
+def count_atoms(formula: str) -> dict:
+    """Atoms of each element in a formula of plain symbols and counts (no brackets, no charge),
+    in order of first appearance; a repeated element is added up. ValueError otherwise."""
+    if len(formula) > _MAX_FORMULA or not _FORMULA.fullmatch(formula):
+        raise ValueError(f"{formula!r} is not a formula of plain symbols and counts")
+    atoms: dict = {}
+    for symbol, count in _ATOM.findall(formula):
+        atoms[symbol] = atoms.get(symbol, 0) + int(count or 1)
+    if sum(atoms.values()) > _MAX_FORMULA:
+        raise ValueError(f"{formula!r} has more than {_MAX_FORMULA} atoms")
+    return atoms
+
+
+def formula_row(row: dict) -> FormulaRow:
+    """The row, if it is verified, not held, approved by the owner and worded as expected."""
+    approved = any(c["name"] == "human-approval" and c["result"] == "pass"
+                   for c in row["verification"]["checks"])
+    if row["verification"]["status"] != "verified" or row.get("held") is True or not approved:
+        raise ValueError(f"fact row {row['id']} is not an owner-approved row in use")
+    match = _STATEMENT.fullmatch(row["statement"])
+    if not match:
+        raise ValueError(f"fact row {row['id']} is not worded 'The formula of ... is ...'")
+    count_atoms(match["formula"])
+    return FormulaRow(row["id"], row["statement"], match["name"], match["formula"])
+
+
+def atomic_mass(result: dict) -> tuple:
+    """(symbol, relative atomic mass) from a verified result that names its element's symbol."""
+    match = _MASS.match(result["statement"])
+    if result["verification"]["status"] != "verified" or not match:
+        raise ValueError(f"{result['id']} does not give a symbol and a plain value")
+    return match["symbol"], Fraction(match["value"])
+
+
+def _masses() -> dict:
+    """symbol -> (result id, relative atomic mass), for every result that gives one."""
+    masses = {}
+    for result in json.loads(_RESULTS.read_text())["results"]:
+        try:
+            symbol, mass = atomic_mass(result)
+        except ValueError:
+            continue
+        masses[symbol] = (result["id"], mass)
+    return masses
+
+
+def _rows(numbers: tuple) -> tuple:
+    table = {row["id"]: row for row in json.loads(_FACTS.read_text())["rows"]}
+    return tuple(formula_row(table[_ROW_ID.format(n)]) for n in numbers)
+
+
+def _scan(formula: str) -> dict:
+    """The recheck's own atom count: one character at a time, no pattern matching."""
+    atoms: dict = {}
+    symbol, digits = "", ""
+
+    def close():
+        if symbol:
+            atoms[symbol] = atoms.get(symbol, 0) + int(digits or "1")
+
+    for ch in formula:
+        if "A" <= ch <= "Z":
+            close()
+            symbol, digits = ch, ""
+        elif "a" <= ch <= "z" and symbol and not digits:
+            symbol += ch
+        elif "0" <= ch <= "9" and symbol:
+            digits += ch
+        else:
+            raise ValueError(f"unexpected {ch!r} in the formula")
+    close()
+    return atoms
+
+
+def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
+    masses = _masses()
+    leaf = _leaf(_RFM_TOPIC)
+    source = f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}"
+
+    def write(p: dict) -> dict:
+        row = rows[p["row"] - 1]
+        atoms = count_atoms(row.formula)
+        used = [(symbol, count, *masses[symbol]) for symbol, count in atoms.items()]
+        total = sum((count * mass for _, count, _, mass in used), Fraction(0))
+        terms = [f"({count} × {_show(mass)})" if count > 1 else _show(mass)
+                 for _, count, _, mass in used]
+        sum_ = " + ".join(terms) if len(terms) > 1 else terms[0].strip("()")
+        answer = _show(total)
+        given = ", ".join(f"{symbol} = {_show(mass)}" for symbol, _, _, mass in used)
+        return {
+            "prompt": (f"{row.statement}{_GIVEN[len(used) > 1]}{given}."
+                       f"{_ASK.format(name=row.name)}"),
+            "answer": {"value": answer},
+            "verify": {"expression": " + ".join(f"{count} * {_fraction(mass)}"
+                                                for _, count, _, mass in used)},
+            "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
+            "hint": ("Count the atoms of each element in the formula, then add up their "
+                     "relative atomic masses."),
+            "explanation": (f"Add the relative atomic masses of all the atoms in {row.formula}: "
+                            f"{sum_} = {answer}."),
+            "relies_on": [_RFM_RESULT, *(result for _, _, result, _ in used)],
+            "source_ref": f"{source}; fact row {row.id}",
+        }
+
+    def recheck(p: dict, item: dict) -> list[str]:
+        row = rows[p["row"] - 1]
+        heading = _GIVEN[len(_scan(row.formula)) > 1]
+        statement, _, rest = item["prompt"].partition(heading)
+        given, _, _ = rest.partition(". Calculate")
+        if statement != row.statement or statement not in {r.statement for r in _rows(
+                tuple(int(r.id[-3:]) for r in rows))}:
+            return ["the question does not state the approved row word for word"]
+        if not item["prompt"].endswith(_ASK.format(name=row.name)):
+            return ["the question is not in the expected words"]
+        formula = statement.rsplit(" is ", 1)[1][:-1]
+        shown = dict(pair.split(" = ") for pair in given.split(", "))
+        atoms = _scan(formula)
+        errors = []
+        if set(shown) != set(atoms):
+            errors.append("the masses given are not those of the elements in the formula")
+        fresh = _masses()
+        tenths = 0
+        for symbol, count in atoms.items():
+            text = shown.get(symbol, "")
+            if not re.fullmatch(_DECIMAL, text) or Fraction(text) != fresh[symbol][1]:
+                errors.append(f"the mass given for {symbol} is not the approved value")
+                continue
+            tenths += _times(count, _hundredths(Fraction(text), 1))
+        value = item["answer"]["value"]
+        if not re.fullmatch(_DECIMAL, value):
+            return errors + [f"answer {value!r} is not a plain exact decimal"]
+        if not errors and _hundredths(Fraction(value), 1) != tenths:
+            errors.append(f"answer {value!r} is not the sum of the atoms' masses")
+        if "unit" in item["answer"]:
+            errors.append("a relative formula mass has no unit")
+        return errors
+
+    return Template(
+        id=f"{_RFM_TOPIC}-rfm-{slug}",
+        version=1,
+        topic=_RFM_TOPIC,
+        learning_point=f"{_RFM_TOPIC}-lp-rfm-sum",
+        type="numeric",
+        difficulty=difficulty,
+        expected_seconds=60 if difficulty == 1 else 90,
+        marks=2,
+        source_ref=source,
+        citations=({**leaf["citations"][0], "supports": ["question"]},),
+        params=(IntParam("row", 1, len(rows)),),
+        rules=(),
+        write=write,
+        recheck=recheck,
+        tags=("calculation", "substitute"),
+    )
+
+
+RFM_ROWS = {slug: _rows(numbers) for slug, _, numbers in _RFM_SETS}
+
 TEMPLATES = [_template(ask) for ask in _ASKS]
 TEMPLATES += [_relation_template(rel, unknown, _source(rel, also))
               for rel, unknowns, also in _RELATIONS for unknown in unknowns]
+TEMPLATES += [_rfm_template(slug, difficulty, RFM_ROWS[slug]) for slug, difficulty, _ in _RFM_SETS]

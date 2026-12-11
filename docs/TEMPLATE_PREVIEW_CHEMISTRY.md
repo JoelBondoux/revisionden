@@ -547,3 +547,129 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
 - **Marks (2):** M1 for 1.84 ÷ 0.8; A1 for 2.3
 - Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-two-atom-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of oxygen is O2. Relative atomic mass: O = 16. Calculate the relative formula mass of oxygen.
+
+- **Answer:** 32
+- **Explanation:** Add the relative atomic masses of all the atoms in O2: 2 × 16 = 32.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 2 × 16; A1 for 32
+- Seed 1, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of magnesium oxide is MgO. Relative atomic masses: Mg = 24, O = 16. Calculate the relative formula mass of magnesium oxide.
+
+- **Answer:** 40
+- **Explanation:** Add the relative atomic masses of all the atoms in MgO: 24 + 16 = 40.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 24 + 16; A1 for 40
+- Seed 2, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of nitrogen is N2. Relative atomic mass: N = 14. Calculate the relative formula mass of nitrogen.
+
+- **Answer:** 28
+- **Explanation:** Add the relative atomic masses of all the atoms in N2: 2 × 14 = 28.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 2 × 14; A1 for 28
+- Seed 3, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of copper(II) oxide is CuO. Relative atomic masses: Cu = 63.5, O = 16. Calculate the relative formula mass of copper(II) oxide.
+
+- **Answer:** 79.5
+- **Explanation:** Add the relative atomic masses of all the atoms in CuO: 63.5 + 16 = 79.5.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 63.5 + 16; A1 for 79.5
+- Seed 4, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of hydrogen is H2. Relative atomic mass: H = 1. Calculate the relative formula mass of hydrogen.
+
+- **Answer:** 2
+- **Explanation:** Add the relative atomic masses of all the atoms in H2: 2 × 1 = 2.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 2 × 1; A1 for 2
+- Seed 6, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-small-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of sodium hydroxide is NaOH. Relative atomic masses: Na = 23, O = 16, H = 1. Calculate the relative formula mass of sodium hydroxide.
+
+- **Answer:** 40
+- **Explanation:** Add the relative atomic masses of all the atoms in NaOH: 23 + 16 + 1 = 40.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 23 + 16 + 1; A1 for 40
+- Seed 1, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-small-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of methane is CH4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of methane.
+
+- **Answer:** 16
+- **Explanation:** Add the relative atomic masses of all the atoms in CH4: 12 + (4 × 1) = 16.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 12 + (4 × 1); A1 for 16
+- Seed 3, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-small-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of ammonia is NH3. Relative atomic masses: N = 14, H = 1. Calculate the relative formula mass of ammonia.
+
+- **Answer:** 17
+- **Explanation:** Add the relative atomic masses of all the atoms in NH3: 14 + (3 × 1) = 17.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 14 + (3 × 1); A1 for 17
+- Seed 4, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-small-formulas-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of water is H2O. Relative atomic masses: H = 1, O = 16. Calculate the relative formula mass of water.
+
+- **Answer:** 18
+- **Explanation:** Add the relative atomic masses of all the atoms in H2O: (2 × 1) + 16 = 18.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 1) + 16; A1 for 18
+- Seed 6, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-small-formulas-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of carbon dioxide is CO2. Relative atomic masses: C = 12, O = 16. Calculate the relative formula mass of carbon dioxide.
+
+- **Answer:** 44
+- **Explanation:** Add the relative atomic masses of all the atoms in CO2: 12 + (2 × 16) = 44.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 12 + (2 × 16); A1 for 44
+- Seed 7, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-small-formulas-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-larger-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of calcium carbonate is CaCO3. Relative atomic masses: Ca = 40, C = 12, O = 16. Calculate the relative formula mass of calcium carbonate.
+
+- **Answer:** 100
+- **Explanation:** Add the relative atomic masses of all the atoms in CaCO3: 40 + 12 + (3 × 16) = 100.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 40 + 12 + (3 × 16); A1 for 100
+- Seed 1, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of copper(II) sulfate is CuSO4. Relative atomic masses: Cu = 63.5, S = 32, O = 16. Calculate the relative formula mass of copper(II) sulfate.
+
+- **Answer:** 159.5
+- **Explanation:** Add the relative atomic masses of all the atoms in CuSO4: 63.5 + 32 + (4 × 16) = 159.5.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 63.5 + 32 + (4 × 16); A1 for 159.5
+- Seed 2, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of aluminium oxide is Al2O3. Relative atomic masses: Al = 27, O = 16. Calculate the relative formula mass of aluminium oxide.
+
+- **Answer:** 102
+- **Explanation:** Add the relative atomic masses of all the atoms in Al2O3: (2 × 27) + (3 × 16) = 102.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 27) + (3 × 16); A1 for 102
+- Seed 3, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of sulfuric acid is H2SO4. Relative atomic masses: H = 1, S = 32, O = 16. Calculate the relative formula mass of sulfuric acid.
+
+- **Answer:** 98
+- **Explanation:** Add the relative atomic masses of all the atoms in H2SO4: (2 × 1) + 32 + (4 × 16) = 98.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 1) + 32 + (4 × 16); A1 for 98
+- Seed 4, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of ethene is C2H4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of ethene.
+
+- **Answer:** 28
+- **Explanation:** Add the relative atomic masses of all the atoms in C2H4: (2 × 12) + (4 × 1) = 28.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 12) + (4 × 1); A1 for 28
+- Seed 9, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-09`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.

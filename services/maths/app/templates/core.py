@@ -190,7 +190,8 @@ def make_item(template: Template, seed: int, now: str) -> dict:
         item["relies_on"] = list(q["relies_on"])
     if template.tags:
         item["tags"] = list(template.tags)
-    item["source_ref"] = template.source_ref
+    # A question built from one fact-table row names that row after the template's source (S8).
+    item["source_ref"] = q.get("source_ref", template.source_ref)
     item["checked_by"] = ["maths-engine", "author"]
     item["citations"] = [dict(c) for c in template.citations]
     item["template"] = {"id": template.id, "version": template.version, "seed": seed}
