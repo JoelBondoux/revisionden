@@ -1489,6 +1489,8 @@ LOOK_ALIKE = {
     "cs-fp-align": ("fp-align-shift",),
     "cs-fp-precision": ("fp-precision-loss",),
     "cs-fp-denary": ("fp-sum-denary",),
+    "cs-recursion-calls": ("recursion-call-count",),
+    "cs-recursion-missing-base": ("recursion-missing-base",),
     "cs-fp-which-normalised": ("fp-which-normalised",),
     "cs-fp-largest": ("fp-largest-value",),
     "cs-fp-compare": ("fp-compare",),

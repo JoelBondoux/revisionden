@@ -1598,6 +1598,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
   needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
   honest families, so it is a short-lesson candidate for the owner.
+- A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
+  `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
+  `cs-recursion-missing-base`); 14 draft items needing individual approval.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

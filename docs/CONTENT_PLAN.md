@@ -306,6 +306,10 @@ items, which mantissa is normalised, the largest number a format holds, which of
 larger, and the gap to the next larger number. All list `facts` and need individual human
 approval.
 
+Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
+two-branch recursion makes and the base value worked back from the output. All list `facts` and
+need individual human approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual

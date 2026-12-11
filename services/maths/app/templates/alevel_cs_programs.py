@@ -680,6 +680,92 @@ def _check_lmc_bigger(p, item):
     return errors
 
 
+# ---- more forms on 2.2.1 (b) (lead 2026-12-11): each its own family ----
+
+def _tree_program(stop: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {stop} then\n        return 1\n    else\n"
+            f"        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _calls_text(stop: int, n: int) -> tuple[str, str]:
+    counts = {k: 1 for k in range(stop - 1, stop + 1)}
+    for k in range(stop + 1, n + 1):
+        counts[k] = 1 + counts[k - 1] + counts[k - 2]
+    listed = [counts[k] for k in range(stop + 1, n + 1)]
+    return (f"A call with n <= {stop} makes no more calls; any other call makes two more, so "
+            f"the call counts for f({stop + 1}) to f({n}) are {_commas(listed)}, and f({n}) means "
+            f"{counts[n]} calls in all."), str(counts[n])
+
+
+def _write_call_count(p):
+    stop, n = p["stop"], p["n"]
+    program = _tree_program(stop, n)
+    # the engine counts the calls itself: the same program with a global counter added
+    counted = ("global calls = 0\n" + program.replace("function f(n)\n",
+                                                      "function f(n)\n    calls = calls + 1\n"))
+    total = pseudocode.run(counted).variables["calls"]
+    explanation, _ = _calls_text(stop, n)
+    return _short(
+        "How many times is the function f called in total, counting the first call, when this "
+        f"program runs?\n\n{program}",
+        str(total),
+        "Draw the tree of calls: every call above the base case makes two more calls.",
+        explanation)
+
+
+def _check_call_count(p, item):
+    src = _program(item)
+    stop = int(_find(r"^    if n <= (\d+) then$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, total = _calls_text(stop, n)
+    errors = _same(item, total)
+    if item.get("explanation") != explanation:
+        errors.append("the call counts the explanation lists are wrong")
+    return errors
+
+
+def _base_program(m: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= 1 then\n        return start\n    else\n"
+            f"        return n * {m} + f(n - 1)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _base_text(m: int, n: int, out: int) -> tuple[str, str]:
+    add = m * sum(range(2, n + 1))
+    return (f"f(1) returns start, and each f(k) above it adds k × {m}, so f({n}) is start + "
+            f"{m} × ({' + '.join(str(k) for k in range(2, n + 1))}) = start + {add}; "
+            f"{out} - {add} = {out - add}."), str(out - add)
+
+
+def _write_missing_base(p):
+    m, n, start = p["m"], p["n"], p["start"]
+    program = _base_program(m, n)
+    out = int(pseudocode.run(f"global start = {start}\n" + program).output[-1])
+    # the engine finds start by running the program for each candidate
+    starts = [c for c in range(0, 100)
+              if pseudocode.run(f"global start = {c}\n" + program).output == [str(out)]]
+    if starts != [start]:
+        raise ValueError(f"start is not unique: {starts}")
+    explanation, _ = _base_text(m, n, out)
+    return _short(
+        f"This program prints {out}. The global variable start holds a whole number from 0 to "
+        f"99. What is start?\n\n{program}",
+        str(start),
+        "Work out what f adds on its way down to f(1), then take that from the printed number.",
+        explanation)
+
+
+def _check_missing_base(p, item):
+    out = int(_find(r"^This program prints (-?\d+)\.", item["prompt"]).group(1))
+    src = _program(item)
+    m = int(_find(r"^        return n \* (\d+) \+ f\(n - 1\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, start = _base_text(m, n, out)
+    errors = _same(item, start)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's sum or subtraction is wrong")
+    return errors
+
+
 # ---- the templates ----
 
 # ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
@@ -860,6 +946,10 @@ ESTABLISHED = {
                      "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
+    "recursion-call-count": "f is called that many times in all, and the call counts the "
+                            "explanation lists for each n are right.",
+    "recursion-missing-base": "that base value makes the program print the stated number, and "
+                              "the values of f the explanation lists are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -968,6 +1058,13 @@ TEMPLATES = [
        [_p("n", 9, 20), _p("step", 2, 4)],
        [Rule("it prints three to six numbers", lambda p: 3 <= -(-p["n"] // p["step"]) <= 6)],
        facts=(RECURSION_FACT,)),
+    _t("recursion-call-count", "b", "2-2-1", _write_call_count, _check_call_count,
+       [_p("stop", 1, 2), _p("n", 4, 7)],
+       [Rule("at least two levels of calls above the base case", lambda p: p["n"] >= p["stop"] + 2)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-missing-base", "b", "2-2-1", _write_missing_base, _check_missing_base,
+       [_p("m", 2, 5), _p("n", 3, 5), _p("start", 0, 60)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
     _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],

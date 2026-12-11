@@ -3113,6 +3113,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
 - Seed 11, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-11`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-b-recursion-call-count (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 41
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(7) are 3, 5, 9, 15, 25, 41, and f(7) means 41 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 9
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(5) are 3, 5, 9, and f(5) means 9 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 25
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(6) are 3, 5, 9, 15, 25, and f(6) means 25 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 15
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(5) are 3, 5, 9, 15, and f(5) means 15 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 9
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(4) are 3, 5, 9, and f(4) means 9 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 25
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(7) are 3, 5, 9, 15, 25, and f(7) means 25 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 8, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 5
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(4) are 3, 5, and f(4) means 5 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 12, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-12`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-missing-base (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. This program prints 55. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 30
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 5, so f(3) is start + 5 × (2 + 3) = start + 25; 55 - 25 = 30.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program prints 77. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 35
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(5) is start + 3 × (2 + 3 + 4 + 5) = start + 42; 77 - 42 = 35.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program prints 70. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 43
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(4) is start + 3 × (2 + 3 + 4) = start + 27; 70 - 27 = 43.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program prints 13. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 3
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 2, so f(3) is start + 2 × (2 + 3) = start + 10; 13 - 10 = 3.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program prints 30. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 12
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 2, so f(4) is start + 2 × (2 + 3 + 4) = start + 18; 30 - 18 = 12.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program prints 61. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 34
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(4) is start + 3 × (2 + 3 + 4) = start + 27; 61 - 27 = 34.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program prints 50. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 14
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 4, so f(4) is start + 4 × (2 + 3 + 4) = start + 36; 50 - 36 = 14.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
 
 ### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.

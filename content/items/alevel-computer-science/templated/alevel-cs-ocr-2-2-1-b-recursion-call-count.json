@@ -1,0 +1,527 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-01",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 1 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(7))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["41"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(7) are 3, 5, 9, 15, 25, 41, and f(7) means 41 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-02",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 2 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["9"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(5) are 3, 5, 9, and f(5) means 9 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-03",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 1 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(6))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["25"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(6) are 3, 5, 9, 15, 25, and f(6) means 25 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-05",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 1 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["15"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(5) are 3, 5, 9, 15, and f(5) means 15 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-07",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 1 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(4))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["9"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(4) are 3, 5, 9, and f(4) means 9 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-08",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 2 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(7))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["25"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(7) are 3, 5, 9, 15, 25, and f(7) means 25 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 8 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-call-count-12",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-call-count",
+    "expected_seconds": 150,
+    "prompt": "How many times is the function f called in total, counting the first call, when this program runs?",
+    "look_alike": "cs-recursion-calls",
+    "code": "function f(n)\n    if n <= 2 then\n        return 1\n    else\n        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f(4))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["5"] },
+    "marks": 1,
+    "hint": "Draw the tree of calls: every call above the base case makes two more calls.",
+    "explanation": "A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(4) are 3, 5, and f(4) means 5 calls in all.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-call-count", "version": 1, "seed": 12 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-call-count v1",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-call-count (version 1, seed 12) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:00:28Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that f is called that many times in all, and the call counts the explanation lists for each n are right."
+        }
+      ]
+    }
+  }
+]
