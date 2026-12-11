@@ -1308,8 +1308,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Improper integrals (S6, 2026-12-11, `calculus._improper_value`). The `integral` check takes
   `infinity` or `-infinity` (those words only) as a limit, and a function with no value at a
   limit (`1/sqrt(x)` from 0 to 1). It is accepted only when the function is defined everywhere
-  strictly between the limits, an antiderivative has a finite limit at each end, the engine's own
-  definite integral is exactly that value, and a numeric integral does not disagree. An integral
+  strictly between the limits, an antiderivative has a finite limit at each end, that
+  antiderivative is proved valid on the whole stretch (its derivative is exactly the function, it
+  is defined all the way between the limits, and it has no floor, sign or piecewise part that
+  could hide a jump), and a numeric integral does not disagree. SymPy's own definite integral is
+  not asked: for some of these it does not finish. An integral
   that does not converge (`1/x` from 1 to infinity), or has a gap between its limits (`1/x^2`
   from -1 to 1), is refused. `infinity` is not an answer and not a number anywhere else.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
