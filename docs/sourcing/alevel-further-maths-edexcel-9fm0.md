@@ -321,7 +321,8 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
   each time. None was re-run to get a pass. C4-0008 and C8-0005 were reworded after the
   adversarial review (below), so their blind answer was run once on the new wording: C8-0005
   disagreed as before, and C4-0008, which had agreed, now disagrees (the model picked "a line of
-  invariant points", though (x, 0) moves to (2x, 0)).
+  invariant points", though (x, 0) moves to (2x, 0)). C4-0005 was reworded on 2026-12-11 (below)
+  and its blind answer run once on the new wording: it agrees, as before.
 - One exception, recorded so it is not mistaken for a re-roll: on the first run five matrix
   answers (C3-0012, C6-0005, C6-0006, C6-0008, C6-0013) were marked as mismatches although the
   model's matrix was identical to the key. The cause was this workstream switching the working
@@ -334,7 +335,10 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
   they wait for one more review once the next reviewer change is on `dev`: the four 3D items
   (fuller DfE quote), C4-0008 (the question now reads "which statement correctly describes the
   x-axis under this transformation?") and C8-0005 (the option and explanation now state what
-  happens before naming it a triangular prism). On record now: 79 items, 52 pass, 27 fail.
+  happens before naming it a triangular prism). A seventh followed on 2026-12-11 (lead): C4-0005
+  now says what an invariant line is, "(lines that are mapped onto themselves)", the reading the
+  reviewer asked to have stated; its record was removed in the same way and it waits with the six.
+  On record now: 78 items, 52 pass, 26 fail.
   - The 33: C1-0012, C2-0001, C2-0007, C3-0001, C3-0002, C3-0003, C3-0004, C3-0005, C3-0006, C3-0015,
     C3-0016, C3-0017, C3-0018, C4-0003, C4-0005, C4-0006, C4-0007, C4-0008, C5-0001, C5-0008,
     C5-0009, C5-0010, C5-0011, C5-0012, C6-0012, C6-0015, C7-0001, C7-0002, C7-0003, C8-0002,
@@ -355,7 +359,7 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
     statement correctly describes the x-axis"), and C8-0005 (agrees there is no common point and
     the three lines of intersection are parallel, but objects to calling that a triangular
     prism, which is the usual name at this level). These three go to individual review with the
-    reviewer's notes; the two wording points were taken (above), and C4-0005 stays as it is.
+    reviewer's notes; all three wording points were taken (above).
   - As for strand B, declaring engine-proved facts (`matrix_value`) on the items is the way to
     clear the `unsupported_claim` findings.
 - Fact check (step 4b): **not run** (capped). One item lists `facts` and has
