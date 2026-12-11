@@ -417,6 +417,19 @@ ceiling 6). Each asks a different thing and has its own family:
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
 
+More Little Man Computer forms on 1.2.4 (c) (lead 2026-12-11: topics furthest below 10 families
+first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `lmc-machine-code` (`cs-lmc-machine-code`): which number the assembler puts in a mailbox that
+  holds an instruction with an address (`LMC_CODES_FACT`: ADD 1xx, SUB 2xx, STA 3xx, LDA 5xx, BRA
+  6xx, BRZ 7xx, BRP 8xx, INP 901, OUT 902, HLT 000). Three program shapes; the engine's
+  `lmc.assemble` gives the answer and the recheck assembles that mailbox itself.
+- `lmc-mailbox-after` (`cs-lmc-memory`): what a counting loop leaves in `count` or `n` when it
+  halts. The recheck works out the values n takes with a range and checks each one the
+  explanation lists.
+- `lmc-missing-input` (`cs-lmc-missing-input`): given the first input and the output, what was
+  the second input (reversed arithmetic)?
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no

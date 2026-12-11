@@ -1571,6 +1571,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS Little Man Computer forms (S5, 2026-12-11): 1.2.4 (c) has four families, adding
+  `lmc-machine-code`, `lmc-mailbox-after` and `lmc-missing-input`, each its own family
+  (`cs-lmc-machine-code`, `cs-lmc-memory`, `cs-lmc-missing-input`); 21 draft items needing
+  individual approval. LMC machine code: ADD 1xx, SUB 2xx, STA 3xx, LDA 5xx, BRA 6xx, BRZ 7xx,
+  BRP 8xx, INP 901, OUT 902, HLT 000 (`LMC_CODES_FACT`, the engine's `app/cs/lmc.py`).
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

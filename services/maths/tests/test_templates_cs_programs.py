@@ -61,6 +61,12 @@ RECORDS = {
                      "explanation states is right.",
     "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
                   "explanation states are right.",
+    "lmc-machine-code": "the mailbox holds that number once assembled, and the opcode and "
+                        "address the explanation states are right.",
+    "lmc-mailbox-after": "the mailbox holds that value when the program halts, and the values "
+                         "the explanation says it takes are right.",
+    "lmc-missing-input": "that second input makes the program output the stated number, and the "
+                         "working the explanation states is right.",
 }
 
 
@@ -357,3 +363,41 @@ def test_a_wrong_name_in_a_scope_explanation_is_caught(slug):
             it["explanation"] = t[:m.start()] + "totals" + t[m.end():]
             return it
         assert first and _recheck(template, seed, change), seed
+
+
+# Lead 2026-12-11: more forms on 1.2.4 (c), each its own family.
+LMC_FORMS = {"lmc-machine-code": "cs-lmc-machine-code", "lmc-mailbox-after": "cs-lmc-memory",
+             "lmc-missing-input": "cs-lmc-missing-input"}
+
+
+@pytest.mark.parametrize("slug", list(LMC_FORMS))
+def test_each_new_lmc_form_has_its_own_family(slug):
+    assert _template(slug).look_alike == LMC_FORMS[slug]
+
+
+def test_the_machine_code_is_what_the_engine_assembles():
+    from app.cs import lmc
+    for item in generate(_template("lmc-machine-code"), 7, NOW):
+        k = int(re.search(r"into mailbox (\d+)\?", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(lmc.assemble(item["code"])[k])]
+        assert lmc.assemble(item["code"])[k] >= 100  # an instruction with an address
+
+
+def test_the_mailbox_after_is_what_the_engine_leaves():
+    from app.cs import lmc
+    for item in generate(_template("lmc-mailbox-after"), 7, NOW):
+        label = re.search(r"mailbox (\w+) hold when", item["prompt"]).group(1)
+        address = [ln.split()[0] for ln in item["code"].split("\n") if not ln.startswith(" ")]
+        lines = item["code"].split("\n")
+        k = next(i for i, ln in enumerate(lines) if ln.startswith(label + " "))
+        assert item["answer"]["accepted"] == [str(lmc.run(item["code"], []).memory[k])]
+        assert address
+
+
+def test_the_missing_input_makes_the_stated_output():
+    from app.cs import lmc
+    for item in generate(_template("lmc-missing-input"), 7, NOW):
+        first, out = map(int, re.search(r"input (\d+) first, this Little Man Computer program "
+                                        r"outputs (-?\d+)", item["prompt"]).groups())
+        second = int(item["answer"]["accepted"][0])
+        assert lmc.run(item["code"], [first, second]).output == [out]

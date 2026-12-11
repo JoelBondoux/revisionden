@@ -3470,6 +3470,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-1-2-4-c-lmc-machine-code (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 801
+- **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 801
+- **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 809
+- **Explanation:** Mailbox 5 holds BRP showb; BRP is 800 and showb is mailbox 9, so it holds 800 + 9 = 809.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 206
+- **Explanation:** Mailbox 2 holds SUB step; SUB is 200 and step is mailbox 6, so it holds 200 + 6 = 206.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 505
+- **Explanation:** Mailbox 0 holds LDA start; LDA is 500 and start is mailbox 5, so it holds 500 + 5 = 505.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4?
+
+- **Answer:** 208
+- **Explanation:** Mailbox 4 holds SUB extra; SUB is 200 and extra is mailbox 8, so it holds 200 + 8 = 208.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 512
+- **Explanation:** Mailbox 6 holds LDA first; LDA is 500 and first is mailbox 12, so it holds 500 + 12 = 512.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 6
+- **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 12, 9, 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 6 passes count holds 6.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 3
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 7, 1, -5; after it reaches -5, below zero, BRP does not branch, so after 3 passes count holds 3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -2
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 10, 4, -2; after it reaches -2, below zero, BRP does not branch, so after 3 passes n holds -2.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -1
+- **Explanation:** Each pass takes 4 from n and adds 1 to count. n becomes 11, 7, 3, -1; after it reaches -1, below zero, BRP does not branch, so after 4 passes n holds -1.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 3
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 6, 0, -6; after it reaches -6, below zero, BRP does not branch, so after 3 passes count holds 3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 4
+- **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 4 passes count holds 4.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -3
+- **Explanation:** Each pass takes 5 from n and adds 1 to count. n becomes 7, 2, -3; after it reaches -3, below zero, BRP does not branch, so after 3 passes n holds -3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-missing-input (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. Given the input 20 first, this Little Man Computer program outputs 32. What was its second input?
+
+- **Answer:** 19
+- **Explanation:** Its output is the second input + 20 - 7, so the second input is 32 - 20 + 7 = 19.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Given the input 41 first, this Little Man Computer program outputs 69. What was its second input?
+
+- **Answer:** 32
+- **Explanation:** Its output is the second input + 41 - 4, so the second input is 69 - 41 + 4 = 32.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Given the input 19 first, this Little Man Computer program outputs 35. What was its second input?
+
+- **Answer:** 36
+- **Explanation:** Its output is the second input + 19 - 20, so the second input is 35 - 19 + 20 = 36.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Given the input 30 first, this Little Man Computer program outputs 70. What was its second input?
+
+- **Answer:** 41
+- **Explanation:** Its output is the second input + 30 - 1, so the second input is 70 - 30 + 1 = 41.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Given the input 33 first, this Little Man Computer program outputs 32. What was its second input?
+
+- **Answer:** 9
+- **Explanation:** Its output is the second input + 33 - 10, so the second input is 32 - 33 + 10 = 9.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Given the input 10 first, this Little Man Computer program outputs 16. What was its second input?
+
+- **Answer:** 19
+- **Explanation:** Its output is the second input + 10 - 13, so the second input is 16 - 10 + 13 = 19.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Given the input 45 first, this Little Man Computer program outputs 81. What was its second input?
+
+- **Answer:** 39
+- **Explanation:** Its output is the second input + 45 - 3, so the second input is 81 - 45 + 3 = 39.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-2-1-d-fcfs-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
 
 ### 1. Processes A, B, C and D arrive at times 0, 3, 4 and 8 and need 3, 7, 3 and 2 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process D finish?

@@ -133,6 +133,11 @@ LOCAL_FACT = _fact(
     "local to the subroutine: it exists only while the subroutine runs, so the main program "
     "cannot use it.",
     "Can the main program use a variable that was first assigned inside a subroutine?")
+LMC_CODES_FACT = _fact(
+    "In Little Man Computer machine code, ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is "
+    "6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number; INP is 901, OUT is 902 and "
+    "HLT is 000, and a DAT mailbox holds its value.",
+    "In Little Man Computer, what number does each instruction assemble to?")
 BYREF_FACT = _fact(
     "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
     "byVal parameter is a copy, so changing it does not.",
@@ -680,6 +685,129 @@ def _check_lmc_bigger(p, item):
     return errors
 
 
+# ---- more forms on 1.2.4 (c) (lead 2026-12-11): each its own family ----
+
+def _lmc_shape(p) -> str:
+    if p["shape"] == 0:
+        return ("        INP\n        STA first\n        INP\n        ADD first\n"
+                f"        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT {p['c']}")
+    if p["shape"] == 1:
+        return ("        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\n"
+                f"start   DAT {p['c'] + 10}\nstep    DAT {p['c'] % 5 + 2}")
+    return ("        INP\n        STA first\n        INP\n        STA second\n"
+            "        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\n"
+            "showb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT")
+
+
+OPCODES = {"ADD": 100, "SUB": 200, "STA": 300, "LDA": 500, "BRA": 600, "BRZ": 700, "BRP": 800}
+
+
+def _operand_mailboxes(source: str) -> list[int]:
+    lines = source.split("\n")
+    return [k for k, ln in enumerate(lines) if ln.split()[-2:-1] and ln.split()[-2] in OPCODES]
+
+
+def _machine_text(source: str, k: int) -> tuple[str, str]:
+    """The recheck's own assembler for one mailbox: labels are the words at the start of lines."""
+    lines = source.split("\n")
+    labels = {ln.split()[0]: n for n, ln in enumerate(lines) if not ln.startswith(" ")}
+    mnemonic, label = lines[k].split()[-2:]
+    code, address = OPCODES[mnemonic], labels[label]
+    value = code + address
+    return (f"Mailbox {k} holds {mnemonic} {label}; {mnemonic} is {code} and {label} is mailbox "
+            f"{address}, so it holds {code} + {address} = {value}."), str(value)
+
+
+def _machine_prompt(p, source, k) -> str:
+    rule = f" {BRP_RULE}" if "BRP" in source else ""
+    return (f"When this Little Man Computer program is assembled into mailboxes numbered from 0, "
+            f"what number goes into mailbox {k}?{rule}\n\n{source}")
+
+
+def _write_lmc_machine(p):
+    source = _lmc_shape(p)
+    choices = _operand_mailboxes(source)
+    k = choices[p["pick"] % len(choices)]
+    explanation, _ = _machine_text(source, k)
+    return _short(_machine_prompt(p, source, k), str(lmc.assemble(source)[k]),
+                  "Count the lines from 0 to find each label's mailbox, then put the "
+                  "instruction's code in front of it.", explanation)
+
+
+def _check_lmc_machine(p, item):
+    k = int(_find(r"what number goes into mailbox (\d+)\?", item["prompt"]).group(1))
+    explanation, value = _machine_text(_program(item), k)
+    errors = _same(item, value)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's opcode, address or sum is wrong")
+    return errors
+
+
+def _loop_source(start: int, step: int) -> str:
+    return ("loop    LDA n\n        SUB step\n        STA n\n        LDA count\n"
+            "        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\n"
+            f"n       DAT {start}\nstep    DAT {step}\ncount   DAT 0\none     DAT 1")
+
+
+def _loop_text(start: int, step: int, label: str) -> tuple[str, str]:
+    values = list(range(start - step, -step - 1, -step))
+    values = values[:next(i for i, v in enumerate(values) if v < 0) + 1]
+    passes, final = len(values), values[-1]
+    answer = passes if label == "count" else final
+    return (f"Each pass takes {step} from n and adds 1 to count. n becomes {_commas(values)}; "
+            f"after it reaches {final}, below zero, BRP does not branch, so after {passes} passes "
+            f"{label} holds {answer}."), str(answer)
+
+
+def _write_lmc_memory(p):
+    start, step = p["start"], p["step"]
+    label = ("count", "n")[p["which"]]
+    source = _loop_source(start, step)
+    k = source.split("\n").index(next(ln for ln in source.split("\n") if ln.startswith(label + " ")))
+    held = lmc.run(source, []).memory[k]
+    explanation, _ = _loop_text(start, step, label)
+    return _short(
+        f"What does mailbox {label} hold when this Little Man Computer program halts? "
+        f"{BRP_RULE}\n\n{source}",
+        str(held), "Write down n and count after each pass of the loop.", explanation)
+
+
+def _check_lmc_memory(p, item):
+    label = _find(r"What does mailbox (\w+) hold when", item["prompt"]).group(1)
+    src = _program(item)
+    start = int(_find(r"^n       DAT (\d+)$", src).group(1))
+    step = int(_find(r"^step    DAT (\d+)$", src).group(1))
+    explanation, answer = _loop_text(start, step, label)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives n or the pass count are wrong")
+    return errors
+
+
+def _write_lmc_missing(p):
+    a, b, c = p["a"], p["b"], p["c"]
+    source = _lmc_shape({"shape": 0, "c": c})
+    out = _lmc_out(source, [a, b])[-1]
+    return _short(
+        f"Given the input {a} first, this Little Man Computer program outputs {out}. What was "
+        f"its second input?\n\n{source}",
+        str(b), "Work out what the program does with its two inputs, then undo it.",
+        f"Its output is the second input + {a} - {c}, so the second input is {out} - {a} + {c} = "
+        f"{b}.")
+
+
+def _check_lmc_missing(p, item):
+    a, out = map(int, _find(r"input (-?\d+) first, this Little Man Computer program outputs "
+                            r"(-?\d+)\.", item["prompt"]).groups())
+    c = int(_find(r"^extra   DAT (-?\d+)$", _program(item)).group(1))
+    b = out - a + c
+    errors = _same(item, str(b))
+    if item.get("explanation") != (f"Its output is the second input + {a} - {c}, so the second input "
+                                   f"is {out} - {a} + {c} = {b}."):
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
 # ---- the templates ----
 
 # ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
@@ -885,6 +1013,12 @@ ESTABLISHED = {
                      "explanation states is right.",
     "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
                   "explanation states are right.",
+    "lmc-machine-code": "the mailbox holds that number once assembled, and the opcode and "
+                        "address the explanation states are right.",
+    "lmc-mailbox-after": "the mailbox holds that value when the program halts, and the values "
+                         "the explanation says it takes are right.",
+    "lmc-missing-input": "that second input makes the program output the stated number, and the "
+                         "working the explanation states is right.",
 }
 
 
@@ -1009,4 +1143,15 @@ TEMPLATES = [
        [_p("a", 5, 90), _p("b", 5, 90)],
        [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
        facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-machine-code", "c", "1-2-4", _write_lmc_machine, _check_lmc_machine,
+       [_p("shape", 0, 2), _p("pick", 0, 5), _p("c", 1, 20)],
+       facts=(LMC_CODES_FACT,), engine="lmc", difficulty=2, seconds=90),
+    _t("lmc-mailbox-after", "c", "1-2-4", _write_lmc_memory, _check_lmc_memory,
+       [_p("start", 7, 30), _p("step", 2, 6), _p("which", 0, 1)],
+       [Rule("the loop runs three to six times", lambda p: 3 <= p["start"] // p["step"] + 1 <= 6)],
+       facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-missing-input", "c", "1-2-4", _write_lmc_missing, _check_lmc_missing,
+       [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)],
+       [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
+       facts=(LMC_FACT,), engine="lmc"),
 ]
