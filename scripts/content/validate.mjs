@@ -5,6 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -22,6 +23,7 @@ const FOLDERS = {
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
   standardResults: 'standard-results',
+  factTables: 'fact-tables',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -31,10 +33,15 @@ const SCHEMA_FOR = {
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
   standardResults: 'standardResults',
+  factTables: 'factTable',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+// Items whose answer the maths engine works out: the maths types, and multiple choice that carries
+// engine claims for its options (S7, verify.mode: "matrix").
+const engineWorked = (item) =>
+  MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 // Verify methods whose answer is a list of solutions, not one expression.
 const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection', 'trig_solve']);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
@@ -94,6 +101,7 @@ export async function loadContent(root) {
     diagrams: [],
     learnLinks: [],
     standardResults: [],
+    factTables: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -223,6 +231,44 @@ function standardResultErrors(content) {
   return errors;
 }
 
+/**
+ * Items that rely on fact rows (lead 2026-12-11), by row id in relies_on_facts and pinned by
+ * statement hash in verification.relies_on_fact_hashes. A row must exist and must not be held
+ * (no question may use a held row); a stored hash must match the row's current statement, so a
+ * reworded row makes the item stale; and a verified item needs every row verified (a verified row
+ * carries the owner's approval) and pinned.
+ */
+function factRowLinkErrors(content) {
+  const rows = new Map(
+    (content.factTables ?? []).flatMap(({ data }) => (data?.rows ?? []).map((r) => [r.id, r])),
+  );
+  const errors = [];
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const ids = Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [];
+    const hashes = item.verification?.relies_on_fact_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!ids.includes(id)) fail(`stores a hash for fact row ${id}, which it does not rely on`);
+    }
+    for (const id of ids) {
+      const row = rows.get(id);
+      if (!row) {
+        fail(`relies on unknown fact row ${id}`);
+        continue;
+      }
+      if (row.held === true) fail(`relies on fact row ${id}, which is held and may not be used`);
+      if (hashes[id] && hashes[id] !== factHash(row.statement)) {
+        fail(`fact row ${id} has changed since it was checked; re-run the review`);
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (row.verification?.status !== 'verified')
+        fail(`relies on fact row ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for fact row ${id}; re-run the review`);
+    }
+  }
+  return errors;
+}
+
 function* walkTopics(nodes) {
   for (const node of nodes ?? []) {
     yield node;
@@ -272,6 +318,129 @@ function learningPoints(node, file, errors) {
     map.set(point.id, point.tier ?? null);
   }
   return map;
+}
+
+/**
+ * A-Level-only flags (lead, 2026-12-09, for S9's A-Level Physics tree): a leaf or learning point may
+ * be a_level_only only in an A-Level subject's tree; every learning point of an A-Level-only leaf is
+ * A-Level only too (as with higher_only); and a tree with any such flag records where the flags
+ * came from and whether a person has checked them in level_flags.
+ */
+function levelErrors(content) {
+  const errors = [];
+  const levels = new Map(content.subjects.map(({ data }) => [data.id, data.level]));
+  for (const { file, data: tree } of content.topicTrees) {
+    const level = levels.get(tree.subject);
+    const fail = (id, message) => errors.push({ file, id, message });
+    let flagged = false;
+    for (const node of walkTopics(tree.topics)) {
+      const points = node.learning_points ?? [];
+      const marked = [node.a_level_only ? node.id : null]
+        .concat(points.filter((p) => p.a_level_only).map((p) => p.id))
+        .filter(Boolean);
+      if (marked.length) flagged = true;
+      if (marked.length && level !== 'A-Level') {
+        for (const id of marked) {
+          fail(id, `${id} is A-Level only, but ${tree.subject} is a ${level} subject`);
+        }
+      }
+      if (node.a_level_only) {
+        for (const p of points.filter((p) => !p.a_level_only)) {
+          fail(node.id, `${node.id} is A-Level only, so learning point ${p.id} needs a_level_only`);
+        }
+      }
+    }
+    if (flagged && !tree.level_flags) {
+      fail(tree.id, `${tree.id} has A-Level-only topics, so it needs level_flags`);
+    }
+  }
+  return errors;
+}
+
+/** Every topic node with whether it, or an ancestor, is combined only or separate only. */
+function* walkWithFlags(nodes, inherited = { combined: false, separate: false }) {
+  for (const node of nodes) {
+    const flags = {
+      combined: inherited.combined || node.combined_only === true,
+      separate: inherited.separate || node.separate_only === true,
+    };
+    yield { node, flags };
+    if (node.children) yield* walkWithFlags(node.children, flags);
+  }
+}
+
+/**
+ * Combined Science (docs/design/combined-science-schema.md). A subject with draws_on is built
+ * from other subjects' trees and has none of its own; combined_only topics are in Combined
+ * Science but in no separate science, and cite the combined document.
+ */
+function combinedErrors(content) {
+  const errors = [];
+  const subjects = new Map(content.subjects.map(({ file, data }) => [data.id, { file, data }]));
+  const treesBySubject = new Map();
+  for (const { data } of content.topicTrees) {
+    if (!treesBySubject.has(data.subject)) treesBySubject.set(data.subject, new Set());
+    treesBySubject.get(data.subject).add(data.board);
+  }
+  const drawnOn = new Set();
+  for (const { file, data: subject } of content.subjects) {
+    if (!subject.draws_on) continue;
+    const fail = (message) => errors.push({ file, id: subject.id, message });
+    for (const id of subject.draws_on) {
+      drawnOn.add(id);
+      if (id === subject.id) {
+        fail(`${subject.id} may not draw on itself`);
+        continue;
+      }
+      const other = subjects.get(id)?.data;
+      if (!other) {
+        fail(`${subject.id} draws on ${id}, which does not exist`);
+        continue;
+      }
+      if (other.level !== subject.level) {
+        fail(`${id} is ${other.level}, not ${subject.level}`);
+      }
+      if (other.draws_on) fail(`${id} draws on other subjects itself, so it cannot be drawn on`);
+      for (const board of subject.boards) {
+        if (!treesBySubject.get(id)?.has(board.board)) {
+          fail(`${id} has no ${board.board} topic tree`);
+        }
+        const offered = new Set(other.boards.find((b) => b.board === board.board)?.tiers ?? []);
+        for (const tier of board.tiers ?? []) {
+          if (!offered.has(tier)) fail(`tier ${tier} on ${board.board} is not offered by ${id}`);
+        }
+      }
+    }
+  }
+  for (const { file, data: tree } of content.topicTrees) {
+    const fail = (id, message) => errors.push({ file, id, message });
+    if (subjects.get(tree.subject)?.data.draws_on) {
+      fail(tree.id, `${tree.subject} draws on other subjects, so it has no topic tree`);
+    }
+    let hasCombinedOnly = false;
+    for (const { node, flags } of walkWithFlags(tree.topics)) {
+      if (!flags.combined) continue;
+      hasCombinedOnly = true;
+      if (flags.separate) fail(node.id, `${node.id} is both combined only and separate only`);
+      for (const point of node.learning_points ?? []) {
+        if (point.separate_only) {
+          fail(node.id, `learning point ${point.id} is separate only under a combined only topic`);
+        }
+      }
+      const url = tree.combined_specification?.url;
+      if (!node.children && url && !node.citations.some((c) => c.url === url)) {
+        fail(node.id, `${node.id} is combined only, so it needs a citation of ${url}`);
+      }
+    }
+    if (!hasCombinedOnly) continue;
+    if (!drawnOn.has(tree.subject)) {
+      fail(tree.id, `no subject draws on ${tree.subject}, so it can have no combined only topics`);
+    }
+    if (!tree.combined_specification) {
+      fail(tree.id, `${tree.id} has combined only topics, so it needs combined_specification`);
+    }
+  }
+  return errors;
 }
 
 function linkErrors(content) {
@@ -326,6 +495,14 @@ function linkErrors(content) {
     if (topic?.tree.tier_flags === 'provisional' && item.verification?.status === 'verified') {
       fail(`the tier flags of ${topic.tree.id} are provisional, so its items stay draft`);
     }
+    // Lead, 2026-12-09 (S9): A-Level-only flags read from bold text wait for a person's check the
+    // same way.
+    if (
+      topic?.tree.level_flags?.status === 'provisional' &&
+      item.verification?.status === 'verified'
+    ) {
+      fail(`the level flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
     if (declared && !item.learning_point) {
@@ -350,8 +527,13 @@ function linkErrors(content) {
     if (item.type === 'multiple_choice' && item.answer.option >= item.options.length) {
       fail(`answer option ${item.answer.option} is not one of the ${item.options.length} options`);
     }
-    if (MATHS_TYPES.has(item.type) && !item.checked_by.includes('maths-engine')) {
+    if (engineWorked(item) && !item.checked_by.includes('maths-engine')) {
       fail('checked_by must include maths-engine for maths items');
+    }
+    if (item.type === 'multiple_choice' && item.verify) {
+      if (item.verify.options.length !== item.options.length) {
+        fail(`verify.options needs claims for each of the ${item.options.length} options`);
+      }
     }
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
@@ -532,7 +714,7 @@ function requiredChecks(kind, data) {
   // Extended answers have no single answer: blind marking of three exemplars replaces it.
   const blind = data.type === 'extended_answer' ? 'blind-marking' : 'blind-answer';
   const checks = ['grounded-writing', 'quote-check', blind, 'adversarial-review', 'schema'];
-  if (MATHS_TYPES.has(data.type)) checks.push('maths-engine');
+  if (engineWorked(data)) checks.push('maths-engine');
   // Exact checks (scripts/verify/exact) for the facts an item names in its exact block.
   if (data.exact?.quantity) checks.push('units');
   if (data.exact?.chemical_equation) checks.push('chemical-equation');
@@ -733,6 +915,10 @@ function versioned(content) {
   for (const { file, data } of content.standardResults ?? []) {
     for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
   }
+  // So is each fact row, by its row id.
+  for (const { file, data } of content.factTables ?? []) {
+    for (const r of data.rows ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -824,13 +1010,25 @@ export function mathsChecks(items) {
   for (const item of items) {
     // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const roots = item.verify?.mode === 'roots';
     const matrix = item.verify?.mode === 'matrix';
-    if (item.type === 'numeric') {
+    if (item.type === 'multiple_choice' && item.verify) {
+      // The engine must prove the keyed option and prove every other option wrong.
+      const check = { id: item.id, kind: 'matrix_choice' };
+      if (item.verify.where) check.where = item.verify.where;
+      checks.push({ ...check, options: item.verify.options, answer: item.answer.option });
+    } else if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
-        ...(complex || matrix ? { expression: item.verify.expression } : fields),
+        kind: complex
+          ? 'complex_value'
+          : matrix
+            ? 'matrix_value'
+            : roots
+              ? 'roots_value'
+              : (method ?? 'value'),
+        ...(complex || matrix || roots ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -849,6 +1047,25 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (roots) {
+        // Roots of polynomials (S7): the answer is plain notation; an answer with an = sign is an
+        // equation, right when it is the expected polynomial = 0 times any number but 0.
+        checks.push({
+          id: item.id,
+          kind: 'roots_expression',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'roots', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (matrix) {
         checks.push({
           id: item.id,
@@ -1027,9 +1244,13 @@ export async function validateContent(content, { checkMaths, validators = create
   if (errors.length) return errors;
   errors.push(
     ...linkErrors(content),
+    ...combinedErrors(content),
+    ...levelErrors(content),
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
+    ...factTableErrors(content, { citationRuleErrors }),
+    ...factRowLinkErrors(content),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);

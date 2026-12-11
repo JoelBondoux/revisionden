@@ -590,6 +590,210 @@ def _check_define(p, item):
     return ["the sentence is not one the recheck knows"]
 
 
+_ROWS = list(product((0, 1), repeat=3))
+
+
+def _bits(row) -> str:
+    return "".join(map(str, row))
+
+
+def _count_problem(p):
+    perm = list(permutations("ABC"))[p["perm"]]
+    expr = _relabel(PROBLEMS[p["problem"]][0], perm)
+    sentence = _relabel(PROBLEMS[p["problem"]][1], perm)
+    tree = logic.parse(expr)
+    rows = [r for r in _ROWS if logic.evaluate(tree, dict(zip("ABC", r)))]
+    return expr, sentence, rows
+
+
+def _write_define_count(p):
+    expr, sentence, rows = _count_problem(p)
+    listed = ", ".join(_bits(r) for r in rows[:-1]) + " and " + _bits(rows[-1])
+    return {
+        "prompt": f"{sentence} The inputs A, B and C are each 1 or 0. For how many of the 8 "
+                  "combinations of A, B and C is Q equal to 1?",
+        "answer": {"accepted": [str(len(rows))]},
+        "hint": "Write the rule as an expression, then work through the eight rows from 000 to "
+                "111 and count the rows where it is 1.",
+        "explanation": f"Q = {expr}, which is 1 for ABC = {listed}, so Q is 1 for {len(rows)} "
+                       "of the 8 combinations.",
+    }
+
+
+def _check_define_count(p, item):
+    m = _match(r"(.+) The inputs A, B and C are each 1 or 0\. For how many of the 8 combinations "
+               r"of A, B and C is Q equal to 1\?", item["prompt"])
+    wanted = None
+    for perm in permutations("ABC"):
+        for _, sentence, rule in PROBLEMS:
+            if _relabel(sentence, perm) == m.group(1):
+                wanted = [r for r in _ROWS
+                          if rule(*(dict(zip("ABC", r))[x] for x in perm))]
+    if wanted is None:
+        return ["the sentence is not one the recheck knows"]
+    said = re.fullmatch(r"Q = (.+), which is 1 for ABC = (.+), so Q is 1 for (\d+) of the 8 "
+                        r"combinations\.", item.get("explanation", ""))
+    errors = []
+    if item["answer"]["accepted"] != [str(len(wanted))]:
+        errors.append(f"answer {item['answer']['accepted']}, recomputed {len(wanted)}")
+    if not said:
+        return errors + ["the explanation does not give the expression, rows and count"]
+    rows = re.split(r", | and ", said.group(2))
+    if rows != [_bits(r) for r in wanted] or said.group(3) != str(len(wanted)):
+        errors.append(f"the explanation's rows {rows} are not {[_bits(r) for r in wanted]}")
+    if [r for r, v in zip(_ROWS, _column(said.group(1), "ABC")) if v] != wanted:
+        errors.append(f"the explanation's expression {said.group(1)} does not fit the sentence")
+    return errors
+
+
+_GATES = ("AND", "OR", "XOR")
+_GATE_SYMBOL = {"AND": "∧", "OR": "∨", "XOR": "⊕"}
+_GATE_PY = {"AND": lambda x, y: x & y, "OR": lambda x, y: x | y, "XOR": lambda x, y: x ^ y}
+
+
+def _an(gate: str) -> str:
+    return f"an {gate}" if gate[0] in "AEIOUX" else f"a {gate}"
+
+
+def _circuit(g1, g2, notq) -> str:
+    end = "goes through a NOT gate to give Q" if notq else "is Q"
+    return (f"A logic circuit has inputs A, B and C. A and B go into {_an(g1)} gate. The output "
+            f"of the {g1} gate and input C go into {_an(g2)} gate, whose output {end}.")
+
+
+def _gate_working(g1, g2, notq, a, b, c):
+    x = _GATE_PY[g1](a, b)
+    y = _GATE_PY[g2](x, c)
+    q = 1 - y if notq else y
+    text = f"The {g1} gate gives {a} {g1} {b} = {x}; the {g2} gate gives {x} {g2} {c} = {y}"
+    if notq:
+        text += f"; the NOT gate gives NOT {y} = {q}"
+    return text, q
+
+
+def _write_gate_circuit(p):
+    g1, g2, notq = _GATES[p["g1"]], _GATES[p["g2"]], p["notq"]
+    expr = f"(A {_GATE_SYMBOL[g1]} B) {_GATE_SYMBOL[g2]} C"
+    expr = f"¬({expr})" if notq else expr
+    q = logic.evaluate(logic.parse(expr), {"A": p["a"], "B": p["b"], "C": p["c"]})
+    working, _ = _gate_working(g1, g2, notq, p["a"], p["b"], p["c"])
+    return {
+        "prompt": f"{_circuit(g1, g2, notq)} What is Q when A = {p['a']}, B = {p['b']} and C = "
+                  f"{p['c']}?",
+        "answer": {"accepted": [str(q)]},
+        "hint": "Work through the circuit from the inputs: find the first gate's output, then use "
+                "it as an input to the next gate.",
+        "explanation": f"{working}, so Q = {q}.",
+    }
+
+
+def _check_gate_circuit(p, item):
+    m = _match(r"A logic circuit has inputs A, B and C\. A and B go into an? (AND|OR|XOR) gate\. "
+               r"The output of the \1 gate and input C go into an? (AND|OR|XOR) gate, whose "
+               r"output (goes through a NOT gate to give Q|is Q)\. What is Q when A = ([01]), "
+               r"B = ([01]) and C = ([01])\?", item["prompt"])
+    g1, g2, notq = m.group(1), m.group(2), m.group(3) != "is Q"
+    working, q = _gate_working(g1, g2, notq, *(int(m.group(i)) for i in (4, 5, 6)))
+    errors = []
+    if item["answer"]["accepted"] != [str(q)]:
+        errors.append(f"answer {item['answer']['accepted']}, recomputed {q}")
+    if item.get("explanation") != f"{working}, so Q = {q}.":
+        errors.append("the explanation's gate outputs are not the recomputed ones")
+    return errors
+
+
+def _row_text(row) -> str:
+    return f"A = {row[0]}, B = {row[1]}, C = {row[2]}"
+
+
+def _which_row_options(p):
+    expr, sentence, rows = _count_problem(p)
+    zeros = [r for r in _ROWS if r not in rows]
+    if not rows or len(zeros) < 3:
+        raise ValueError("needs a row that makes Q 1 and three that do not")
+    right = rows[p["r"] % len(rows)]
+    wrong = [zeros[(p["w"] + k) % len(zeros)] for k in range(3)]
+    options = [_row_text(r) for r in wrong]
+    options.insert(p["pos"], _row_text(right))
+    return expr, sentence, right, options
+
+
+def _write_which_row(p):
+    expr, sentence, right, options = _which_row_options(p)
+    return {
+        "prompt": f"Which of these rows of inputs makes Q equal to 1? {sentence} The inputs A, B "
+                  "and C are each 1 or 0.",
+        "options": options,
+        "answer": {"option": p["pos"]},
+        "hint": "Try each row in turn against the rule in the sentence.",
+        "explanation": f"Q = {expr}. With {_row_text(right)} it is 1; each other row gives 0.",
+    }
+
+
+def _check_which_row(p, item):
+    m = _match(r"Which of these rows of inputs makes Q equal to 1\? (.+) The inputs A, B and C "
+               r"are each 1 or 0\.", item["prompt"])
+    for perm in permutations("ABC"):
+        for _, sentence, rule in PROBLEMS:
+            if _relabel(sentence, perm) == m.group(1):
+                values = []
+                for option in item["options"]:
+                    row = dict(zip("ABC", (int(v) for v in re.findall(r"= ([01])", option))))
+                    values.append(int(bool(rule(*(row[x] for x in perm)))))
+                if values.count(1) != 1:
+                    return [f"{values.count(1)} options make Q 1, not exactly one"]
+                if values.index(1) != item["answer"]["option"]:
+                    return ["the marked option does not make Q 1"]
+                return []
+    return ["the sentence is not one the recheck knows"]
+
+
+def _find_input_working(g1, g2, notq, a, b):
+    x = _GATE_PY[g1](a, b)
+    qs = []
+    for c in (0, 1):
+        y = _GATE_PY[g2](x, c)
+        qs.append(1 - y if notq else y)
+    parts = "; ".join(f"with C = {c} the {g2} gate gives {x} {g2} {c} = {_GATE_PY[g2](x, c)}"
+                      + (" and the NOT gate makes" if notq else ", so") + f" Q = {qs[c]}"
+                      for c in (0, 1))
+    return (f"With A = {a} and B = {b} the {g1} gate gives {a} {g1} {b} = {x}; {parts}"), qs
+
+
+def _write_find_input(p):
+    g1, g2, notq = _GATES[p["g1"]], _GATES[p["g2"]], p["notq"]
+    expr = f"(A {_GATE_SYMBOL[g1]} B) {_GATE_SYMBOL[g2]} C"
+    expr = f"¬({expr})" if notq else expr
+    tree = logic.parse(expr)
+    c = next(c for c in (0, 1) if logic.evaluate(tree, {"A": p["a"], "B": p["b"], "C": c}))
+    working, _ = _find_input_working(g1, g2, notq, p["a"], p["b"])
+    return {
+        "prompt": f"For which value of C is Q equal to 1, when A = {p['a']} and B = {p['b']}? "
+                  f"{_circuit(g1, g2, notq)}",
+        "answer": {"accepted": [str(c)]},
+        "hint": "Work out the first gate's output, then try each possible value of C in the next "
+                "gate.",
+        "explanation": f"{working}. So Q is 1 only when C = {c}.",
+    }
+
+
+def _check_find_input(p, item):
+    m = _match(r"For which value of C is Q equal to 1, when A = ([01]) and B = ([01])\? A logic "
+               r"circuit has inputs A, B and C\. A and B go into an? (AND|OR|XOR) gate\. The "
+               r"output of the \3 gate and input C go into an? (AND|OR|XOR) gate, whose output "
+               r"(goes through a NOT gate to give Q|is Q)\.", item["prompt"])
+    a, b, g1, g2, notq = int(m.group(1)), int(m.group(2)), m.group(3), m.group(4), m.group(5) != "is Q"
+    working, qs = _find_input_working(g1, g2, notq, a, b)
+    if qs.count(1) != 1:
+        return ["Q is 1 for both values of C, or for neither"]
+    c = qs.index(1)
+    errors = [] if item["answer"]["accepted"] == [str(c)] else [
+        f"answer {item['answer']['accepted']}, recomputed {c}"]
+    if item.get("explanation") != f"{working}. So Q is 1 only when C = {c}.":
+        errors.append("the explanation's gate outputs are not the recomputed ones")
+    return errors
+
+
 # ---- 1.4.3 (e) full adders and D type flip-flops ----
 
 def _write_full_adder(p):
@@ -684,6 +888,11 @@ def _fact(statement: str, ask: str) -> dict:
     return {"statement": statement, "ask": ask}
 
 
+GATES_FACT = _fact(
+    "An AND gate outputs 1 only when both its inputs are 1, an OR gate outputs 1 when at least one "
+    "input is 1, an XOR gate outputs 1 when exactly one input is 1, and a NOT gate outputs the "
+    "opposite of its input.",
+    "What do the AND, OR, XOR and NOT logic gates output?")
 NOTATION = _fact(
     "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive "
     "OR).",
@@ -745,6 +954,14 @@ ESTABLISHED = {
                      "other has the shape of the marked rule.",
     "truth-table": "each bit of the answer is the expression's value on that row, with the rows "
                    "in the stated order.",
+    "define-a-problem-count": "the answer is the number of input rows for which the sentence makes "
+                              "Q 1, and the expression and the rows the explanation gives are "
+                              "right.",
+    "gate-circuit-output": "the answer is the circuit's output for those inputs, and each gate's "
+                           "output the explanation gives is right.",
+    "boolean-which-row": "the marked row, and no other option, makes Q 1 by the sentence's rule.",
+    "gate-find-input": "Q is 1 for the answer's value of C and 0 for the other, and each gate "
+                       "output the explanation gives is right.",
     "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
 }
@@ -753,6 +970,10 @@ METHOD = {slug: _AST for slug in ESTABLISHED}
 VERSION = {"karnaugh-map-three-letters": 4, "karnaugh-map-four-letters": 4, "de-morgan": 3}
 METHOD["name-the-rule"] = f"{_AST}, and the shapes of the two expressions"
 METHOD["full-adder"] = "binary arithmetic"
+METHOD["define-a-problem-count"] = f"the sentence's own rule and {_AST}"
+METHOD["gate-circuit-output"] = "working each gate out in turn with Python's own bit operators"
+METHOD["boolean-which-row"] = "the sentence's own rule, applied to each option's row"
+METHOD["gate-find-input"] = "working each gate out in turn with Python's own bit operators"
 METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"
 
 
@@ -795,6 +1016,15 @@ TEMPLATES = [
     _t("define-a-problem", "a", _write_define, _check_define,
        [IntParam("problem", 0, len(PROBLEMS) - 1), _PERM, _POS],
        [_options_exist(_define_options)], facts=(NOTATION,)),
+    _t("define-a-problem-count", "a", _write_define_count, _check_define_count,
+       [IntParam("problem", 0, len(PROBLEMS) - 1), _PERM],
+       [Rule("Q is 1 on three to six of the eight rows",
+             lambda p: 3 <= len(_count_problem(p)[2]) <= 6)],
+       seconds=120, kind="short_answer", facts=(NOTATION,)),
+    _t("boolean-which-row", "a", _write_which_row, _check_which_row,
+       [IntParam("problem", 0, len(PROBLEMS) - 1), _PERM, IntParam("r", 0, 7),
+        IntParam("w", 0, 7), _POS],
+       [_options_exist(_which_row_options)], seconds=90, facts=(NOTATION,)),
     _t("simplify-expression", "b", _write_simplify, _check_equivalent_to,
        [IntParam("t1", 0, 11), IntParam("t2", 0, 11), IntParam("t3", 0, 11), _POS],
        [Rule("the expression simplifies by at least 3 letters", _simplifies_well),
@@ -820,6 +1050,19 @@ TEMPLATES = [
        [IntParam("shape", 0, len(SHAPES) - 1), IntParam("nots", 0, 7)],
        [Rule("the column is not constant and not just one input", _interesting_column)],
        seconds=150, kind="short_answer", facts=(NOTATION,)),
+    _t("gate-circuit-output", "d", _write_gate_circuit, _check_gate_circuit,
+       [IntParam("g1", 0, 2), IntParam("g2", 0, 2), IntParam("notq", 0, 1), IntParam("a", 0, 1),
+        IntParam("b", 0, 1), IntParam("c", 0, 1)],
+       [Rule("the two gates are different", lambda p: p["g1"] != p["g2"])],
+       seconds=90, kind="short_answer", facts=(GATES_FACT,)),
+    _t("gate-find-input", "d", _write_find_input, _check_find_input,
+       [IntParam("g1", 0, 2), IntParam("g2", 0, 2), IntParam("notq", 0, 1), IntParam("a", 0, 1),
+        IntParam("b", 0, 1)],
+       [Rule("the two gates are different", lambda p: p["g1"] != p["g2"]),
+        Rule("exactly one value of C makes Q 1",
+             lambda p: _find_input_working(_GATES[p["g1"]], _GATES[p["g2"]], p["notq"], p["a"],
+                                           p["b"])[1].count(1) == 1)],
+       seconds=90, kind="short_answer", facts=(GATES_FACT,)),
     _t("full-adder", "e", _write_full_adder, _check_full_adder,
        [IntParam("a", 0, 1), IntParam("b", 0, 1), IntParam("c", 0, 1), IntParam("out", 1, 2)],
        seconds=60, kind="short_answer", facts=(FULL_ADDER,)),

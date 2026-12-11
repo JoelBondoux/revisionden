@@ -47,8 +47,9 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
-    if template.topic == "alevel-cs-ocr-1-2-4-c":
-        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+    if template.topic in ("alevel-cs-ocr-1-2-4-c", "alevel-cs-ocr-1-3-1-b"):
+        # No DfE line covers Little Man Computer (#499) or compression (strand 6a): location
+        # only, approved individually.
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
@@ -190,11 +191,14 @@ def test_committed_cs_items_match_a_fresh_generation():
 RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
-    "normalise-floating-point", "floating-point-addition", "shifts", "masks",
+    "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
+    "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
-    "hexadecimal-to-denary",
-    "define-a-problem", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
+    "hexadecimal-to-denary", "hexadecimal-largest", "hexadecimal-digit-value",
+    "hexadecimal-digits-needed",
+    "define-a-problem", "define-a-problem-count", "boolean-which-row", "gate-circuit-output",
+    "gate-find-input", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
     "name-the-rule", "full-adder", "d-type-flip-flop",
     "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
@@ -202,8 +206,17 @@ RULE_TEMPLATES = {
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
     "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
-    "local-and-global", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
+    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
     "lmc-countdown", "lmc-bigger",
+    # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
+    "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    # Strand 5b (SQL): each item declares how SQL behaves.
+    "and-count", "or-items", "like-items", "join-items", "delete-count",
+    # Strand 6a (compression): each item declares how its coding method works.
+    "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
+    # Strand 6b (linked lists and hash tables): each item declares how its structure works.
+    "list-traverse", "list-insert", "list-delete", "hash-place", "hash-search",
 }
 SOMETIMES = set()
 
@@ -256,8 +269,9 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
-                  "floating-point-to-denary"}
-HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal"}
+                  "floating-point-to-denary", "hexadecimal-digit-value"}
+HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
+               "hexadecimal-missing-addend"}
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -270,6 +284,8 @@ def test_denary_answers_are_marked_by_value_and_hex_in_its_usual_forms(template)
         elif slug in HEX_RESULTS:
             hexa = item["answer"]["accepted"][0]
             assert {f"0x{hexa}", f"0{hexa}"} <= set(item["answer"]["accepted"]), item["id"]
+        elif template.type == "multiple_choice":
+            assert "option" in item["answer"], item["id"]
         elif not template.topic.startswith("alevel-cs-ocr-1-4-3-"):
             assert item["type"] == "short_answer", item["id"]
 
@@ -339,6 +355,8 @@ FP_RECORDS = {
                                 "value the explanation states are right.",
     "floating-point-addition": "the answer is normalised and worth the sum, and the two values and "
                                "their sum that the explanation states are right.",
+    "floating-point-subtraction": "the answer is normalised and worth A - B, and the two values "
+                                  "and their difference that the explanation states are right.",
 }
 
 
@@ -376,6 +394,8 @@ FP_BREAKS = {
                                  r"goes down by (\d+):", r"= (-?\d+), which is"],
     "floating-point-addition": [r"The first number is (-?[\d.]+)",
                                 r"the second is (-?[\d.]+)\.", r"Their sum is (-?[\d.]+)\."],
+    "floating-point-subtraction": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+)\.",
+                                   r"A - B is (-?[\d.]+)\."],
 }
 
 
@@ -386,3 +406,317 @@ def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
     for seed in range(1, 6):
         item = _bump_first(pattern)(make_item(template, seed, NOW))
         assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+# Lead request 2026-12-10 (owner bug: near-identical questions back to back). Templates whose
+# questions read alike, though they sit on different learning points, name one look-alike family,
+# and their items carry it, so the app can spread them (F44).
+LOOK_ALIKE = {
+    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"},
+    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
+                      "round-robin-finish"},
+    "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
+                          "normalise-floating-point", "floating-point-addition",
+                          "floating-point-subtraction"},
+    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
+    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
+    "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
+    "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
+    "cs-dict-coding": {"dict-encode", "dict-decode"},
+    "cs-scope-final-value": {"global-final-value"},
+    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
+    "cs-hash-table": {"hash-place", "hash-search"},
+    "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
+    "cs-hex-largest": {"hexadecimal-largest"},
+    "cs-hex-digit-value": {"hexadecimal-digit-value"},
+    "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
+    "cs-boolean-which-row": {"boolean-which-row"},
+    "cs-gate-find-input": {"gate-find-input"},
+    "cs-scope-start-value": {"scope-start-value"},
+    "cs-scope-local-names": {"scope-local-names"},
+    "cs-scope-error-variable": {"scope-error-variable"},
+    "cs-scope-which-changes": {"scope-which-changes"},
+}
+
+
+def _family_of(slug):
+    return next((f for f, slugs in LOOK_ALIKE.items() if slug in slugs), None)
+
+
+@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+def test_each_template_names_its_look_alike_family_and_its_items_carry_it(template):
+    slug = template.id[len(template.topic) + 1:]
+    family = _family_of(slug)
+    assert template.look_alike == family
+    item = make_item(template, 1, NOW)
+    if family:
+        assert item["look_alike"] == family
+    else:
+        assert "look_alike" not in item
+
+
+def _opening(template):
+    """The first six words with values masked, as F's stemOpening does (packages/core
+    look-alikes, F44): binary of 4+ digits, uppercase hex of 2+ characters, then numbers;
+    lower-cased."""
+    prompt = make_item(template, 1, NOW)["prompt"]
+    masked = re.sub(r"\b[01]{4,}\b", "#", prompt)
+    masked = re.sub(r"\b[0-9A-F]{2,}\b", "#", masked)
+    masked = re.sub(r"\d+", "#", masked).lower()
+    return " ".join(masked.split()[:6])
+
+
+def test_questions_that_open_alike_on_different_learning_points_share_a_family():
+    by_opening = {}
+    for template in TEMPLATES:
+        by_opening.setdefault(_opening(template), []).append(template)
+    for opening, group in by_opening.items():
+        if len({t.learning_point for t in group}) > 1:
+            families = {t.look_alike for t in group}
+            assert len(families) == 1 and None not in families, (opening, [t.id for t in group])
+
+
+# Lead plan 2026-12-10: a second kind of question on each one-kind topic, with its own opening.
+SECOND_KINDS = {
+    "alevel-cs-ocr-1-4-1-e": "hexadecimal-addition",
+    "alevel-cs-ocr-1-4-1-h": "floating-point-subtraction",
+    "alevel-cs-ocr-1-4-3-a": "define-a-problem-count",
+    "alevel-cs-ocr-1-4-3-d": "gate-circuit-output",
+    "alevel-cs-ocr-2-2-1-c": "global-final-value",
+}
+
+
+@pytest.mark.parametrize("topic,slug", list(SECOND_KINDS.items()))
+def test_each_one_kind_topic_has_a_second_kind_with_its_own_opening(topic, slug):
+    on_topic = [t for t in TEMPLATES if t.topic == topic]
+    assert len(on_topic) >= 2 and any(t.id.endswith(slug) for t in on_topic)
+    openings = {_opening(t) for t in on_topic}
+    assert len(openings) == len(on_topic), openings
+
+
+HEX_ADD = next((t for t in TEMPLATES if t.id.endswith("hexadecimal-addition")), None)
+
+
+def test_hexadecimal_addition_adds_two_byte_values_with_a_carry():
+    for item in generate(HEX_ADD, 7, NOW):
+        a, b = re.search(r"^Add the hexadecimal numbers ([0-9A-F]{2}) and ([0-9A-F]{2})\.",
+                         item["prompt"]).groups()
+        total = int(a, 16) + int(b, 16)
+        assert total <= 255 and int(a[1], 16) + int(b[1], 16) >= 16
+        assert item["answer"]["accepted"][0] == format(total, "X")
+
+
+@pytest.mark.parametrize("pattern", [r"^[0-9A-F]{2} is (\d+) and", r"and [0-9A-F]{2} is (\d+) in",
+                                     r"= (\d+), which is"])
+def test_a_wrong_number_in_the_hexadecimal_addition_working_is_caught(pattern):
+    from app.templates.core import cross_check
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(HEX_ADD, seed, NOW))
+        assert cross_check(HEX_ADD, draw_params(HEX_ADD, seed), item), (seed, pattern)
+
+
+def _template(slug):
+    return next(t for t in TEMPLATES if t.id.endswith("-" + slug))
+
+
+def _recheck_with(slug, seed, change):
+    from app.templates.core import cross_check
+    template = _template(slug)
+    return cross_check(template, draw_params(template, seed), change(make_item(template, seed, NOW)))
+
+
+def test_problem_count_answers_how_many_rows_make_q_one():
+    for item in generate(_template("define-a-problem-count"), 7, NOW):
+        rows = re.search(r"which is 1 for ABC = (.+?), so", item["explanation"]).group(1)
+        count = len(re.split(r", | and ", rows))
+        assert item["answer"]["accepted"] == [str(count)] and 3 <= count <= 6
+        assert "8 combinations" in item["prompt"]
+
+
+def _drop_a_row(item):
+    item = dict(item)
+    item["explanation"] = re.sub(r"ABC = ([01]{3}), ", "ABC = ", item["explanation"], count=1)
+    return item
+
+
+def _wrong_count(item):
+    item = dict(item)
+    item["answer"] = {"accepted": [str(int(item["answer"]["accepted"][0]) + 1)]}
+    return item
+
+
+@pytest.mark.parametrize("change", [_drop_a_row, _wrong_count])
+def test_a_wrong_row_list_or_count_is_caught(change):
+    for seed in range(1, 6):
+        assert _recheck_with("define-a-problem-count", seed, change), seed
+
+
+def test_a_gate_circuit_says_which_output_feeds_which_gate():
+    for item in generate(_template("gate-circuit-output"), 7, NOW):
+        prompt = item["prompt"]
+        assert re.search(r"A and B go into an? (AND|OR|XOR) gate\. The output of the \1 gate and "
+                         r"input C go into an? (AND|OR|XOR) gate", prompt), prompt
+        assert re.search(r"What is Q when A = [01], B = [01] and C = [01]\?$", prompt)
+
+
+def _flip_first_gate_result(item):
+    item = dict(item)
+    item["explanation"] = re.sub(r"gives ([01]) ([A-Z]+) ([01]) = ([01])",
+                                 lambda m: f"gives {m[1]} {m[2]} {m[3]} = {1 - int(m[4])}",
+                                 item["explanation"], count=1)
+    return item
+
+
+def _flip_answer(item):
+    item = dict(item)
+    item["answer"] = {"accepted": [str(1 - int(item["answer"]["accepted"][0]))]}
+    return item
+
+
+@pytest.mark.parametrize("change", [_flip_first_gate_result, _flip_answer])
+def test_a_wrong_gate_output_is_caught(change):
+    for seed in range(1, 6):
+        assert _recheck_with("gate-circuit-output", seed, change), seed
+
+
+def test_the_global_final_value_is_what_the_tracer_leaves_in_the_global():
+    from app.cs import pseudocode
+    for item in generate(_template("global-final-value"), 7, NOW):
+        assert item["code_language"] == "pseudocode" and "print" not in item["code"]
+        assert item["prompt"].startswith("After this program runs, what value does the global "
+                                         "variable total hold?")
+        final = pseudocode.run(item["code"]).variables["total"]
+        assert item["answer"]["accepted"] == [str(final)]
+
+
+def _bump_first_number(field):
+    def change(item):
+        item = dict(item)
+        m = re.search(r"\d+", item[field])
+        item[field] = item[field][:m.start()] + str(int(m.group()) + 1) + item[field][m.end():]
+        return item
+    return change
+
+
+@pytest.mark.parametrize("field", ["explanation", "code"])
+def test_a_wrong_global_value_or_changed_program_is_caught(field):
+    for seed in range(1, 6):
+        assert _recheck_with("global-final-value", seed, _bump_first_number(field)), seed
+
+
+# Lead 2026-12-10 (owner: no identically feeling question twice): reversed forms, each its own
+# family and recheck.
+REVERSED = {"hexadecimal-missing-addend": "cs-hex-missing-addend",
+            "boolean-which-row": "cs-boolean-which-row",
+            "gate-find-input": "cs-gate-find-input",
+            "scope-start-value": "cs-scope-start-value"}
+
+
+@pytest.mark.parametrize("slug", list(REVERSED))
+def test_a_reversed_form_has_its_own_family_and_a_wrong_answer_is_caught(slug):
+    template = _template(slug)
+    assert template.look_alike == REVERSED[slug]
+    for seed in range(1, 6):
+        item = make_item(template, seed, NOW)
+        wrong = dict(item)
+        if "option" in item["answer"]:
+            wrong["answer"] = {"option": (item["answer"]["option"] + 1) % len(item["options"])}
+        else:
+            first = item["answer"]["accepted"][0]
+            wrong["answer"] = {"accepted": [first[:-1] + ("1" if first[-1] != "1" else "2")]}
+        assert _recheck_with(slug, seed, lambda _: wrong), seed
+
+
+def test_the_missing_addend_makes_the_total_and_needs_a_borrow():
+    for item in generate(_template("hexadecimal-missing-addend"), 7, NOW):
+        a, total = re.search(r"^([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\?",
+                             item["prompt"]).groups()
+        b = item["answer"]["accepted"][0]
+        assert int(a, 16) + int(b, 16) == int(total, 16) and len(b) == 2
+        assert int(total[1], 16) < int(a[1], 16)
+
+
+def test_which_row_has_exactly_one_row_that_makes_q_one():
+    template = _template("boolean-which-row")
+    for item in generate(template, 7, NOW):
+        assert item["prompt"].startswith("Which of these rows of inputs makes Q equal to 1?")
+        assert len(item["options"]) == 4 and len(set(item["options"])) == 4
+
+
+def test_find_input_asks_only_when_exactly_one_value_of_c_works():
+    for item in generate(_template("gate-find-input"), 7, NOW):
+        assert re.match(r"For which value of C is Q equal to 1, when A = [01] and B = [01]\?",
+                        item["prompt"])
+        assert re.search(r"with C = 0 .+ Q = ([01]); with C = 1 .+ Q = ([01])",
+                         item["explanation"])
+        q0, q1 = re.search(r"with C = 0 .+ Q = ([01]); with C = 1 .+ Q = ([01])",
+                           item["explanation"]).groups()
+        assert {q0, q1} == {"0", "1"}
+
+
+def test_the_start_value_is_the_one_that_makes_total_end_where_the_question_says():
+    from app.cs import pseudocode
+    for item in generate(_template("scope-start-value"), 7, NOW):
+        final = int(re.search(r"equal to (\d+)\.", item["prompt"]).group(1))
+        start = item["answer"]["accepted"][0]
+        code = item["code"].replace("global total = start", f"global total = {start}")
+        assert pseudocode.run(code).variables["total"] == final
+        assert item["code"].startswith("global total = start\n")
+
+
+# Lead 2026-12-10 (owner: shorter lessons, but every honest form built): three more forms on
+# 1.4.1 (e), each a different thing asked, each its own family.
+HEX_FORMS = {"hexadecimal-largest": "cs-hex-largest",
+             "hexadecimal-digit-value": "cs-hex-digit-value",
+             "hexadecimal-digits-needed": "cs-hex-digits-needed"}
+
+
+@pytest.mark.parametrize("slug", list(HEX_FORMS))
+def test_each_new_hexadecimal_form_sits_on_1_4_1_e_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-e" and template.look_alike == HEX_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_largest_hexadecimal_number_is_the_marked_option_and_needs_the_second_digit():
+    for item in generate(_template("hexadecimal-largest"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        assert item["prompt"].endswith(", ".join(item["options"][:-1]) + f" or {item['options'][-1]}?")
+        values = [int(o, 16) for o in item["options"]]
+        assert len(set(values)) == 4 and all(len(o) == 2 for o in item["options"])
+        best = values.index(max(values))
+        assert item["answer"]["option"] == best
+        runner_up = sorted(values)[-2]
+        assert runner_up // 16 == max(values) // 16, item["options"]  # same first digit
+
+
+def test_a_digit_value_is_the_digit_times_its_place_and_the_digit_is_unambiguous():
+    for item in generate(_template("hexadecimal-digit-value"), 7, NOW):
+        text, digit = re.search(r"hexadecimal number ([0-9A-F]{3}), what is the digit ([0-9A-F]) "
+                                r"worth in denary\?", item["prompt"]).groups()
+        assert text.count(digit) == 1 and text.index(digit) < 2 and digit not in "01"
+        place = 16 ** (2 - text.index(digit))
+        assert Fraction(item["answer"]["value"]) == int(digit, 16) * place
+
+
+def test_digits_needed_counts_hexadecimal_digits_not_denary_ones():
+    for item in generate(_template("hexadecimal-digits-needed"), 7, NOW):
+        n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(len(format(n, "X")))]
+        assert len(str(n)) != len(format(n, "X")), n
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("hexadecimal-largest", lambda i: {**i, "explanation": re.sub(r"\d+", lambda m: str(int(m.group()) + 1), i["explanation"], count=1)}),
+    ("hexadecimal-digit-value", lambda i: {**i, "explanation": re.sub(r"= (\d+)\.$", lambda m: f"= {int(m.group(1)) + 1}.", i["explanation"])}),
+    ("hexadecimal-digits-needed", lambda i: {**i, "explanation": re.sub(r"\(([0-9A-F]+) in hexadecimal\)", "(1 in hexadecimal)", i["explanation"])}),
+])
+def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed

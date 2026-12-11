@@ -35,16 +35,16 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 """
 
 from sympy import (
-    Abs, Expr, Interval, Poly, Rational, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi,
+    Abs, Expr, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi,
     simplify, sin, sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, read, real_here,
-    restricted_parts, roots_in, scanned_roots, written_domain, written_here,
+    SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, number_as_written,
+    parts_domain, read, roots_in, scanned_roots, written_domain,
 )
-from app.equivalence import same_value
+from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
 UNITS = ("degrees", "radians")
@@ -59,14 +59,11 @@ def _number(check: dict, name: str) -> Expr:
     text = check[name]
     if not isinstance(text, str):
         raise ValueError(f"{name} must be a number written as text")
-    number = read(text)
-    if number.free_symbols:
-        raise ValueError(f"{name} must be a real number")
+    read(text)                               # the reader's own refusals, in its own words
     try:
-        written_here(text, {}, name)
-        return real_here(number, what=name)
+        return number_as_written(text)       # the engine's one rule: no letter, real in every part
     except ValueError as err:
-        raise ValueError(f"{name} must be a real number") from err
+        raise ValueError(f"{name} must be a real number, with no letter in it") from err
 
 
 def _positive(check: dict, name: str) -> Expr:
@@ -91,7 +88,9 @@ def _in_unit(value: Expr, unit: str) -> Expr:
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
-    if same_value(value, read(check["answer"])):
+    # A number as written, like the givens: no letter in it (6x/x is not 6), and real in every
+    # part (6 + sqrt(-1) - sqrt(-1) is not 6).
+    if same_value(value, number_as_written(check["answer"])):
         return None
     return f"{check['answer']} is not {what}"
 
@@ -253,6 +252,12 @@ def _plain_as_written(text: str, what: str, form: str, waves: int | None = None)
     3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) both read as 3 + 2sin(x), but as written neither
     is defined everywhere, so the engine would be answering for a different function."""
     written = read(text, evaluate=False)
+    # Real in every part as written: a constant that is not real does not cancel away.
+    try:
+        parts_domain([part for part in restricted_parts(written) if not part.free_symbols],
+                     letter("x"), S.Reals, text)
+    except ValueError as err:
+        raise ValueError(f"every number in {what} must be real as written") from err
     hidden = [part for part in restricted_parts(written)
               if part.free_symbols and not isinstance(part, (sin, cos, tan))]
     inside = [part for wave in written.atoms(sin, cos, tan)

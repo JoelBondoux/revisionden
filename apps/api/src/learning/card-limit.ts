@@ -5,8 +5,9 @@
  */
 import { and, eq } from 'drizzle-orm';
 import { WEAK_SPOT_THRESHOLD, cardsLeftToday, localDate, pickTodaysCards } from '@revisionden/core';
-import { enrolments, mastery, type Database } from '@revisionden/db';
+import { mastery, type Database } from '@revisionden/db';
 import { toCard, type Loaded } from './flashcard-store';
+import { studentCourse } from './course-view';
 
 export async function todaysCards(
   db: Database,
@@ -34,14 +35,8 @@ export async function todaysCards(
   const left = cardsLeftToday(reviewedToday, extra);
   const byId = new Map(loaded.map((l) => [l.card.id, l]));
   // F36: study cards fill today's places first; interest cards only take the places left.
-  const interest = new Set(
-    (
-      await db
-        .select({ subjectId: enrolments.subjectId })
-        .from(enrolments)
-        .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'interest')))
-    ).map((e) => e.subjectId),
-  );
+  const course = await studentCourse(db, studentId);
+  const interest = new Set(course.subjectIds.filter((s) => course.kindOf(s) === 'interest'));
   const pick = (group: readonly Loaded[], places: number) =>
     pickTodaysCards(
       group.map((l) => ({

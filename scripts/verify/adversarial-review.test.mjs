@@ -7,6 +7,7 @@ import {
   runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
+  CLAIM_SCOPES,
   MIN_BACKING_WORDS,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
@@ -1094,6 +1095,190 @@ test('the reviewer is told most strategies carry a fact and to put it in fact', 
   assert.match(prompt, /most rely on a fact/);
 });
 
+// Lead, 2026-12-08 (owner approved 2026-12-08; S4 pilot 2, #648): an explicit mode
+// that scopes unsupported_claim to the answer path. In the hint and the explanation a fact is
+// checked for truth by both runs but needs no quote. Default stays today's strict behaviour.
+const inHint = (part, kind = 'unsupported_claim', extra = {}) => ({
+  ...said('fact', { part, description: `Fixture ${kind} in ${part}.` }),
+  kind,
+  ...extra,
+});
+const scoped = async (problems, mode, target = item) =>
+  runAdversarialReview(target, fake({ problems, confidence: 'high' }), {
+    now: AT,
+    claimScope: mode,
+  });
+
+test('the claim scope is strict unless the answer-path mode is asked for', async () => {
+  assert.deepEqual(CLAIM_SCOPES, ['strict', 'answer-path']);
+  for (const mode of [undefined, 'strict']) {
+    const r = await scoped([inHint('explanation')], mode);
+    assert.equal(r.result, 'fail', String(mode));
+  }
+  await assert.rejects(() => scoped([], 'loose'), /claim scope/);
+});
+
+test('in answer-path mode an unquoted fact in the hint or explanation is accepted and recorded', async () => {
+  for (const part of ['hint', 'explanation', 'Explanation, step 2']) {
+    const r = await scoped([inHint(part)], 'answer-path');
+    assert.equal(r.result, 'pass', part);
+    assert.match(
+      r.check.notes,
+      new RegExp(`accepted without a quote \\(${part.replace(/[(),]/g, '.')}\\): Fixture`),
+    );
+  }
+});
+
+test('in answer-path mode the answer path still needs a quote', async () => {
+  for (const part of [
+    'question',
+    'prompt',
+    'answer',
+    'mark_scheme',
+    'steps',
+    'option 0', // the correct option is part of the answer path; a wrong one is not (below)
+    '',
+    undefined,
+  ]) {
+    const r = await scoped([inHint(part)], 'answer-path');
+    assert.equal(r.result, 'fail', String(part));
+  }
+});
+
+// Lead, 2026-12-09 (S4 pilot 3b, #745): a wrong option is not a claim the item makes, so under
+// answer-path a "no source states it" flag on one is not counted. A wrong option that is in fact
+// right, or a false statement about one, still counts.
+const fourOptions = draftItem(
+  'fixture-mc-four',
+  [quoted({ quote: 'fixture quoted words', location: 'page 2', supports: ['question'] })],
+  {
+    type: 'multiple_choice',
+    prompt: 'Fixture question with four options?',
+    options: ['wrong a', 'wrong b', 'wrong c', 'right d'],
+    answer: { option: 3 },
+    explanation: 'Fixture explanation.',
+  },
+);
+
+test('in answer-path mode an unsupported_claim on a wrong option is not counted', async () => {
+  for (const part of ['option 0', 'Option 1', 'options[2]', 'distractor:1', 'distractor 2']) {
+    const r = await scoped([inHint(part)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'pass', part);
+    assert.match(r.check.notes, /not counted: unsupported_claim on a wrong option/, part);
+  }
+});
+
+test('in answer-path mode the correct option, or an option with no number, still needs a quote', async () => {
+  for (const part of ['option 3', 'options', 'option']) {
+    const r = await scoped([inHint(part)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'fail', part);
+  }
+});
+
+test('in answer-path mode a wrong option that is right or false still counts', async () => {
+  for (const kind of ['second_correct_option', 'factual_error', 'ambiguity', 'wording']) {
+    const r = await scoped([inHint('option 1', kind)], 'answer-path', fourOptions);
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('in strict mode an unsupported_claim on a wrong option still counts', async () => {
+  assert.equal((await scoped([inHint('option 1')], 'strict', fourOptions)).result, 'fail');
+});
+
+test('the pilot 3b response on three wrong options passes under answer-path (#745, recorded shape)', async () => {
+  // Modelled on run 2 of gcse-maths-h-p5-0103: three unsupported_claim flags, one per wrong
+  // option, each saying no quoted source states it, backed by nothing.
+  const recorded = [0, 1, 2].map((n) =>
+    inHint(`option ${n}`, 'unsupported_claim', {
+      description: `The statement in option ${n} is not stated by any quoted source.`,
+      backed_by: 'nothing',
+      backed_ref: 0,
+    }),
+  );
+  const r = await scoped(recorded, 'answer-path', fourOptions);
+  assert.equal(r.result, 'pass');
+  assert.equal(r.problems.length, 0);
+});
+
+test('in answer-path mode the prompt says a wrong option is not a claim the item makes', () => {
+  const answerPath = reviewPrompt(fourOptions, { claimScope: 'answer-path' }).system;
+  assert.match(answerPath, /A wrong option is not a claim the item makes/);
+  assert.match(answerPath, /second_correct_option/);
+  assert.doesNotMatch(reviewPrompt(fourOptions).system, /A wrong option is not a claim/);
+});
+
+test('in answer-path mode a false, doubtful or wrong hint is still a fail', async () => {
+  for (const kind of ['factual_error', 'wrong_answer', 'wording', 'ambiguity']) {
+    const r = await scoped([inHint('hint', kind)], 'answer-path');
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('in answer-path mode a named-rule computation in the explanation is accepted, in the steps it is not', async () => {
+  const step = (part) => ({ ...computation('sin = opposite ÷ hypotenuse'), part });
+  assert.equal((await scoped([step('explanation')], 'answer-path')).result, 'pass');
+  assert.equal((await scoped([step('steps')], 'answer-path')).result, 'fail');
+});
+
+test('in answer-path mode either run reporting a false hint fails the two-run review', async () => {
+  const bad = { problems: [inHint('hint', 'factual_error')], confidence: 'high' };
+  const accepted = { problems: [inHint('explanation')], confidence: 'high' };
+  const r = await runReviewTwice(item, draws(accepted, bad), {
+    now: AT,
+    claimScope: 'answer-path',
+  });
+  assert.equal(r.result, 'fail');
+  const both = await runReviewTwice(item, draws(accepted, accepted), {
+    now: AT,
+    claimScope: 'answer-path',
+  });
+  assert.equal(both.result, 'pass');
+  assert.match(both.check.notes, /^2 of 2 runs passed\./);
+  assert.match(both.check.notes, /claim scope answer-path/);
+});
+
+// Lead, 2026-12-08 (stand-in review of #649): in answer-path mode the hint text must not also
+// say a new fact needs a quote (unsupported_claim), or a false hint could be reported as
+// unsupported and then let through. A false statement is a factual_error in every scope.
+test('in answer-path mode the hint prompt never asks for a quote, and a false statement is always factual_error', () => {
+  const withHint = { ...item, hint: 'Fixture hint.' };
+  const strict = reviewPrompt(withHint);
+  const scopedPrompt = reviewPrompt(withHint, { claimScope: 'answer-path' });
+  const hintText = (p) => p.prompt.split('\n').find((line) => line.startsWith('The hint is'));
+  assert.match(hintText(strict), /needs a quoted source like any other \(unsupported_claim\)/);
+  assert.doesNotMatch(hintText(scopedPrompt), /needs a quoted source/);
+  assert.doesNotMatch(hintText(scopedPrompt), /unsupported_claim/);
+  assert.match(
+    hintText(scopedPrompt),
+    /needs no quoted source, but check every fact in it for truth/,
+  );
+  for (const { system } of [strict, scopedPrompt]) {
+    assert.match(
+      system,
+      /A statement you believe false is always a factual_error, never an unsupported_claim, whatever the claim scope and whether or not it has a source\./,
+    );
+  }
+});
+
+test('in answer-path mode the prompt asks for every hint and explanation fact to be checked for truth', () => {
+  const withHint = { ...item, hint: 'Fixture hint.' };
+  const strict = reviewPrompt(withHint);
+  const scopedPrompt = reviewPrompt(withHint, { claimScope: 'answer-path' });
+  assert.match(
+    strict.system,
+    /Report every claim that no quoted source states as unsupported_claim/,
+  );
+  assert.doesNotMatch(scopedPrompt.system, /Report every claim that no quoted source states/);
+  assert.match(
+    scopedPrompt.system,
+    /only for the question, the answer, the mark scheme and the worked steps/,
+  );
+  assert.match(scopedPrompt.system, /check every fact in the hint and the explanation for truth/);
+  assert.match(scopedPrompt.system, /false or doubtful.*factual_error/);
+  assert.match(scopedPrompt.prompt, /check every fact in it for truth/);
+});
+
 // Lead, 2026-12-08 (limit 4): a backing resolves only when the words the reviewer copies from it
 // (backing_quote) are really there, so a pointer at an unrelated fact no longer counts as backed.
 const quoting = (backed_by, backed_ref, backing_quote, extra = {}) => ({
@@ -1221,4 +1406,95 @@ test('the notes record the backing quote, so a person can audit the match', asyn
     r.check.notes,
     /backed by declared_fact 2 \("Vertically opposite angles are equal"\): Fixture claim\./,
   );
+});
+
+// Fact rows (lead 2026-12-11, after #823): the reviewer sees each fact row in the item's
+// relies_on_facts that exists, is verified (owner-approved) and is not held, numbered as declared
+// facts after the standard results. A held, draft or missing row is never shown, so a claim
+// leaning on it stays unbacked.
+const ROW_TEXT = 'Fixture fact row: the fixture compound has formula FX2.';
+const ROW_WORDS = 'the fixture compound has formula FX2';
+const factRow = (id, status = 'verified', held) => ({
+  id,
+  statement: `${ROW_TEXT} (${id})`,
+  ...(held === undefined ? {} : { held }),
+  verification: { status, version: 1, checks: [] },
+});
+const factRows = new Map(
+  [
+    factRow('fixture-fact-ok'),
+    factRow('fixture-fact-draft', 'draft'),
+    factRow('fixture-fact-held', 'draft', true),
+  ].map((r) => [r.id, r]),
+);
+const usingRows = {
+  ...relying,
+  relies_on_facts: [
+    'fixture-fact-draft',
+    'fixture-fact-ok',
+    'fixture-fact-held',
+    'fixture-fact-missing',
+  ],
+};
+
+test('verified, unheld fact rows are numbered after the standard results', () => {
+  const { prompt } = reviewPrompt(usingRows, { standardResults, factRows });
+  assert.match(prompt, /3\. Fixture rule: .*\(standard result fixture-result-c; route: quote\)/);
+  assert.match(
+    prompt,
+    /4\. Fixture fact row: .*\(fixture-fact-ok\) \(fact row fixture-fact-ok; approved by the owner\)/,
+  );
+  assert.doesNotMatch(prompt, /fixture-fact-draft|fixture-fact-held|fixture-fact-missing/);
+});
+
+test('fact rows are shown even with no own facts or standard results', () => {
+  const { prompt } = reviewPrompt({ ...item, relies_on_facts: ['fixture-fact-ok'] }, { factRows });
+  assert.match(
+    prompt,
+    /1\. Fixture fact row: .*\(fact row fixture-fact-ok; approved by the owner\)/,
+  );
+});
+
+test('a fact row the item does not rely on is never shown', () => {
+  const { prompt } = reviewPrompt(item, { factRows });
+  assert.doesNotMatch(prompt, /fact row/);
+});
+
+test('a pointer at a shown fact row resolves and names the row', () => {
+  const at = (ref) =>
+    backing(usingRows, claim('declared_fact', ref, undefined, ROW_WORDS), {
+      standardResults,
+      factRows,
+    });
+  assert.equal(at(4), 'declared_fact 4 (fact row fixture-fact-ok)');
+  assert.equal(at(5), null);
+});
+
+test('a claim backed by a fact row is not counted; the notes name the row', async () => {
+  const r = await runAdversarialReview(
+    usingRows,
+    fake({
+      problems: [claim('declared_fact', 4, undefined, ROW_WORDS)],
+      confidence: 'high',
+      facts_relied_on: [4],
+    }),
+    { now: AT, standardResults, factRows },
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /backed by declared_fact 4 \(fact row fixture-fact-ok\)/);
+  assert.match(r.check.notes, /relied on fact row fixture-fact-ok \(declared fact 4\)/);
+});
+
+test('the two-run review passes the fact rows to both runs', async () => {
+  const backed = {
+    problems: [claim('declared_fact', 4, undefined, ROW_WORDS)],
+    confidence: 'high',
+    facts_relied_on: [],
+  };
+  const r = await runReviewTwice(usingRows, draws(backed, backed), {
+    now: AT,
+    standardResults,
+    factRows,
+  });
+  assert.equal(r.result, 'pass');
 });

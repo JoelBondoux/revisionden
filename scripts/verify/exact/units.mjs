@@ -31,6 +31,8 @@ const QUANTITY_DIMS = {
   power: D(2, 1, -3),
   pressure: D(-1, 1, -2),
   density: D(-3, 1),
+  // S8: a concentration by mass (g/dm³) has the dimension of density, so it comes after it.
+  mass_concentration: D(-3, 1),
   frequency: D(0, 0, -1),
   current: D(0, 0, 0, 1),
   charge: D(0, 0, 1, 1),

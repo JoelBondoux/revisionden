@@ -83,10 +83,6 @@ const cleanCheck = (check) =>
   );
 
 /**
- * A copy of the content with this check replacing any earlier check of the same name. Model
- * output in the check is cleaned of control characters first.
- */
-/**
  * The fixed start of a two-run adversarial review pass (lead ruling 2026-12-01). Code reads this,
  * never the rest of the notes, to tell a two-run pass from an older single-run pass.
  */
@@ -129,11 +125,15 @@ export function isTwoRunPass(check, name) {
 /** True only for an adversarial-review check that passed under the two-run rule. */
 export const isTwoRunReviewPass = (check) => isTwoRunPass(check, 'adversarial-review');
 
+/**
+ * A copy of the content with this check replacing any earlier check of the same name, in the same
+ * place (a new check goes last). Model output in the check is cleaned of control characters first.
+ */
 export function withCheck(data, check) {
   assertWritable(data);
-  const checks = data.verification.checks.filter((c) => c.name !== check.name);
-  return {
-    ...data,
-    verification: { ...data.verification, checks: [...checks, cleanCheck(check)] },
-  };
+  // A rerun replaces the earlier check where it stands, so rewriting a file moves nothing else.
+  const old = data.verification.checks;
+  const at = old.findIndex((c) => c.name === check.name);
+  const checks = at < 0 ? [...old, cleanCheck(check)] : old.with(at, cleanCheck(check));
+  return { ...data, verification: { ...data.verification, checks } };
 }

@@ -32,7 +32,10 @@ Each check has an ``id`` and a ``kind``:
   the A-Level kinds always read it that way.
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
   ``complex_solve``. Only these read ``i`` as the imaginary unit.
-- Matrices (``app/matrices.py``, opt-in): ``matrix_value``. Only this reads square brackets.
+- Matrices (``app/matrices.py``, opt-in): ``matrix_value``, and ``matrix_choice`` for multiple
+  choice (``app/matrix_choice.py``). Only these read square brackets.
+- Roots of polynomials (``app/polynomial_roots.py``, opt-in): ``roots_value`` and
+  ``roots_expression``. Only these read ``roots(p, x, expression)`` and ``transformed(...)``.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -50,9 +53,10 @@ from typing import Callable, TextIO
 from sympy import N, Rational, sstr
 
 from app import (
-    calculus, complex_numbers, coordinate, equation, facts, functions, matrices, partial_fractions,
-    sequences, trigonometry,
+    calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
+    partial_fractions, polynomial_roots, sequences, trigonometry,
 )
+from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
 from app.equivalence import (
     are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
@@ -205,6 +209,23 @@ def _written_as(text: str, form: str, subject: str | None) -> bool:
                               ).final_answer_correct)
 
 
+def _numbers_as_written(check: dict) -> None:
+    """An accepted answer that reads as a number is held to being one as written, whatever the
+    method: each method judges its expressions, and this is the one rule for its numbers."""
+    # A check may have no answer at all: "this sequence is increasing" is proved or it is not.
+    answers = [check["answer"]] if "answer" in check else check.get("solutions", [])
+    for answer in answers:
+        text = without_subject(answer, check.get("subject")) or answer
+        if not isinstance(text, str) or "=" in text:
+            continue                    # an equation (a line, a curve) is not a number
+        try:
+            reads_as_a_number = not calculus.read(text).free_symbols
+        except ValueError:
+            continue                    # not something this reader reads: the method judged it
+        if reads_as_a_number:
+            calculus.number_as_written(text)
+
+
 def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
     """An A-Level check that also holds the answer to the form the item asks for.
 
@@ -216,6 +237,8 @@ def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], s
         if form is not None and (form not in WRITTEN_FORMS or kind == "partial_fractions"):
             raise ValueError(f"the form {form!r} cannot be enforced for {kind}")
         error = work(check)
+        if error is None:
+            _numbers_as_written(check)
         if error is not None or form is None:
             return error
         answers = check["solutions"] if "answer" not in check else [check["answer"]]
@@ -245,6 +268,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
         if not any(key in check for key in ROUNDING):
             return exact(check)
         value = COMPUTED_VALUES[kind](check)
+        calculus.number_as_written(check["answer"])
         tolerance = check.get("tolerance")
         if "decimal_places" in check or "significant_figures" in check:
             ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
@@ -283,6 +307,8 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **equation.KINDS,
     **complex_numbers.KINDS,
     **matrices.KINDS,
+    **matrix_choice.KINDS,
+    **polynomial_roots.KINDS,
 }
 
 
@@ -307,13 +333,38 @@ def run_checks(checks: list[dict]) -> list[dict]:
     return [run_check(check) for check in checks]
 
 
-def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
+# The budget for one content check (app/budget.py). The slowest check in the content today takes
+# 0.09 s and the slowest A-Level check in the engine's own tests about 2 s, so 20 s is ten times
+# the slowest honest check; 256 MB is five times what the engine holds once loaded.
+CHECK_SECONDS = 20
+CHECK_MEGABYTES = 256
+
+
+def run_checks_within(budget: Budget, checks: list[dict]) -> list[dict]:
+    """Every check, each in the budget's worker. A check stopped for going over is a distinct
+    outcome and never a pass: the item fails loudly and the checks after it still run."""
+    results = []
+    for check in checks:
+        try:
+            results.append(budget.run("check", check))
+        except OverBudget as err:
+            results.append({"id": check.get("id") if isinstance(check, dict) else None,
+                            "ok": False, "error": str(err), "outcome": "over_budget"})
+    return results
+
+
+def main(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout,
+         budget: Budget | None = None) -> int:
     try:
         checks = json.load(stdin)["checks"]
     except (json.JSONDecodeError, KeyError, TypeError) as err:
         json.dump({"error": f"expected {{\"checks\": [...]}} on stdin: {err}"}, stdout)
         return 2
-    json.dump({"results": run_checks(checks)}, stdout)
+    budget = budget or budget_from_environment(CHECK_SECONDS, CHECK_MEGABYTES, start="fork")
+    try:
+        json.dump({"results": run_checks_within(budget, checks)}, stdout)
+    finally:
+        budget.close()
     return 0
 
 

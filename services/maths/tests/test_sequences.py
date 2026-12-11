@@ -504,6 +504,35 @@ def test_work_that_grows_without_limit_is_refused_before_it_runs_away():
     assert _run("sequence", first="2", next="1/(1 - x)", find="period", answer="3")["ok"]
 
 
+TOWER_X, TOWER_N, TOWER_R = ("((((%s + 1)^50)^50)^50)^50" % letter for letter in "xnr")
+TOWER = "((((3^50)^50)^50)^50)^50"
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("binomial", {"expression": TOWER_X, "answer": "1"}),
+    ("binomial", {"expression": "(2 + 3x)^3", "answer": TOWER_X}),
+    ("binomial", {"expression": "(1 + 2x)^8", "terms": 3, "answer": "1 + 16x + (((x^50)^50)^50)^50"}),
+    ("choose", {"n": 7, "r": 3, "answer": TOWER}),
+    ("sequence", {"nth_term": TOWER_N, "find": "term", "n": 10, "answer": "32"}),
+    ("sequence", {"nth_term": "3n + 2", "find": "term", "n": 10, "answer": TOWER}),
+    ("sequence", {"first": "2", "next": TOWER_X, "find": "term", "n": 3, "answer": "2"}),
+    ("series_sum", {"term": TOWER_R, "lower": 1, "upper": 10, "answer": "120"}),
+    ("series_sum", {"term": "2r + 1", "lower": 1, "upper": 10, "answer": TOWER}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "nth_term", "answer": TOWER_N}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "sum_formula", "answer": TOWER_N}),
+    ("arithmetic", {"first": TOWER, "difference": "3", "find": "term", "n": 4, "answer": "14"}),
+    ("geometric", {"first": "3", "ratio": "2", "find": "nth_term", "answer": TOWER_N}),
+    ("geometric", {"first": TOWER, "ratio": "2", "find": "term", "n": 6, "answer": "96"}),
+    ("geometric", {"first": "3", "ratio": TOWER, "find": "term", "n": 6, "answer": "96"}),
+])
+def test_an_oversized_input_to_any_sequences_check_is_refused_by_the_reader(kind, check):
+    """What bounds the work of reading: the shared reader (#724). A tower of powers keeps every
+    written exponent within the limit; before the reader counted them together, 20 of the 23
+    shapes tried across the sequences and trigonometry checks ran out of memory or did not
+    finish. Each is now refused before anything is built."""
+    assert "Exponents larger than 50" in error(kind, **check)
+
+
 def test_increasing_is_proved_for_every_n_or_refused_never_read_off_a_few_terms():
     import time
     start = time.monotonic()
@@ -557,8 +586,9 @@ def test_a_binomial_answer_must_be_defined_wherever_the_expansion_is():
     series = {"expression": "(1 + x)^(-1)", "terms": 3}
     assert ok("binomial", **series, answer="1 - x + x^2")
     assert "not defined everywhere" in wrong("binomial", **series, answer="1 - x + x^3/x")
-    # Not defined only outside where the expansion is valid (|x| < 1): still the expansion.
-    assert ok("binomial", **series, answer="1 - x + x^2*(x - 2)/(x - 2)")
+    # Not defined only outside where the expansion is valid (|x| < 1): defined where it has to
+    # be, so it is not refused for that. It is refused for not being expanded.
+    assert "not expanded" in wrong("binomial", **series, answer="1 - x + x^2*(x - 2)/(x - 2)")
 
 
 def test_a_binomial_expression_must_have_the_form_as_written():
@@ -582,3 +612,248 @@ def test_an_nth_term_answer_must_be_defined_at_every_term():
     assert "not defined" in wrong("geometric", **powers, answer="2*3^(n - 1)*(n - 2)/(n - 2)")
     assert "not defined" in wrong("arithmetic", first="3", difference="4", find="sum_formula",
                                   answer="n(2n + 1)*(n - 3)/(n - 3)")
+
+
+def test_a_formula_is_judged_at_the_whole_numbers_where_it_is_used_and_nowhere_else():
+    """Codex on #529. A sequence lives at n = 1, 2, 3, ...: a formula that fails between two
+    terms (at n = 1.5) is still the formula, and a negative ratio to a whole power is defined
+    although (-3)^x is not for real x. These correct answers were marked wrong."""
+    line = {"first": "3", "difference": "4", "find": "nth_term"}
+    assert ok("arithmetic", **line, answer="(4n - 1)*(2n - 3)/(2n - 3)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0/(n - pi)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0*ln(n - 1/2)")
+    assert ok("arithmetic", **line, answer="4n - 1 + 0*tan(n*pi/3)")
+    assert ok("geometric", first="2", ratio="-3", find="nth_term", answer="2*(-3)^(n - 1)")
+    assert ok("geometric", first="2", ratio="3", find="nth_term",
+              answer="2*3^(n - 1)*(2n - 3)/(2n - 3)")
+    assert ok("arithmetic", first="3", difference="4", find="sum_formula",
+              answer="n(2n + 1)*(2n - 5)/(2n - 5)")
+    # Still wrong: not defined at a term, however far along.
+    for answer in ("4n - 1 + 0/(n - 200)", "4n - 1 + 0*tan(n*pi/2)", "4n - 1 + 0*sqrt(10 - n)",
+                   "4n - 1 + 0*(-3)^(n/2)", "4n - 1 + 0/(n^2 - 5n + 6)"):
+        assert "not defined" in wrong("arithmetic", **line, answer=answer), answer
+    assert _run("sequence", nth_term="n*(2n - 3)/(2n - 3)", behaviour="increasing")["ok"]
+    assert "not defined" in _refused("sequence", nth_term="n + 0/(n - 500)",
+                                     behaviour="increasing")
+
+
+def test_a_period_is_only_claimed_for_a_formula_defined_at_every_term():
+    """Codex on #529: (-1)^n + 0/(n - 200) repeats in every term looked at and its simplified
+    form repeats for every n, but it has no 200th term. The written formula must be defined at
+    every n before "it repeats for ever" is claimed."""
+    holed = "(-1)^n + 0/(n - 200)"
+    assert "not defined at every term" in _refused("sequence", nth_term=holed, find="period",
+                                                   answer="2")
+    assert not _run("sequence", nth_term=holed, behaviour="periodic")["ok"]
+    assert "not defined at every term" in _refused(
+        "sequence", nth_term="sin(n*pi/2) + 0*tan(n*pi/400)", find="period", answer="4")
+    assert ok("sequence", nth_term="(-1)^n", find="period", answer="2")
+    assert ok("sequence", nth_term="(-1)^n*(2n - 3)/(2n - 3)", find="period", answer="2")
+    assert ok("sequence", nth_term="sin(n*pi/2)", find="period", answer="4")
+    assert ok("sequence", nth_term="tan(n*pi/3)", find="period", answer="3")
+    assert _run("sequence", nth_term="(-1)^n", behaviour="periodic")["ok"]
+
+
+def test_a_sum_to_infinity_needs_every_term_to_exist():
+    """Codex on #529: the ratio of (1/2)^r (r - 3)/(r - 3) simplifies to 1/2 and its first term
+    exists, so the sum to infinity was given as 1. Its third term does not exist."""
+    holed = "(1/2)^r*(r - 3)/(r - 3)"
+    assert "not defined at every term" in _refused("series_sum", term=holed, lower=1,
+                                                   upper="infinity", answer="1")
+    assert ok("series_sum", term=holed, lower=4, upper="infinity", answer="1/8")
+    assert ok("series_sum", term="(1/2)^r*(2r - 3)/(2r - 3)", lower=1, upper="infinity",
+              answer="1")
+    assert ok("series_sum", term="(-1/2)^r", lower=0, upper="infinity", answer="2/3")
+    assert ok("series_sum", term="3*(1/2)^r", lower=1, upper="infinity", answer="3")
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("choose", {"n": 5, "answer": "120 + sqrt(-1) - sqrt(-1)"}),
+    ("binomial", {"expression": "(1 + 2x)^3", "find": "coefficient", "power": 2,
+                  "answer": "12 + sqrt(-1) - sqrt(-1)"}),
+    ("sequence", {"nth_term": "3n + 2", "find": "term", "n": 10,
+                  "answer": "32 + sqrt(-1) - sqrt(-1)"}),
+    ("sequence", {"first": "2", "next": "1/(1 - x)", "find": "period",
+                  "answer": "3 + 0*sqrt(-2)"}),
+    ("series_sum", {"term": "2r + 1", "lower": 1, "upper": 10,
+                    "answer": "120 + ln(-1) - ln(-1)"}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "term", "n": 4,
+                    "answer": "14 + 0*sqrt(-2)"}),
+    ("geometric", {"first": "3", "ratio": "2", "find": "term", "n": 6,
+                   "answer": "96 + sqrt(-1)^2 + 1"}),
+    ("geometric", {"first": "3", "ratio": "1/2", "find": "sum_to_infinity",
+                   "answer": "6 + sqrt(-1) - sqrt(-1)"}),
+])
+def test_a_numeric_answer_is_real_in_every_part_as_written(kind, check):
+    """Codex on #529: 120 + sqrt(-1) - sqrt(-1) reads as 120, so it was accepted as 5!. The
+    givens were already held to "real in every part as written"; the answer was not."""
+    assert "not defined in the real numbers" in _refused(kind, **check)
+    plain = {**check, "answer": check["answer"].split(" + ")[0]}
+    assert _run(kind, **plain)["ok"], plain
+
+
+def test_a_binomial_is_read_from_its_written_bracket_and_power():
+    """Codex on #529, twice. (1 + x)^1 is worked out to 1 + x as it is read, so it was refused
+    as "not a power"; and a non-real constant that cancels inside the bracket was accepted,
+    because only parts with x in them were looked at as written."""
+    assert ok("binomial", expression="(1 + x)^1", answer="1 + x")
+    assert ok("binomial", expression="(2 + 3x)^1", answer="2 + 3x")
+    assert ok("binomial", expression="(2 + 3x)^1", find="coefficient", power=1, answer="3")
+    assert "not zero" in error("binomial", expression="(1 + x)^0", answer="1")
+    cube = {"find": "coefficient", "power": 2}
+    assert ok("binomial", expression="(1 + x)^3", **cube, answer="3")
+    for expression in ("(1 + x + sqrt(-1) - sqrt(-1))^3", "(1 + (1 + sqrt(-1) - sqrt(-1))x)^3",
+                       "(1 + x + 0*ln(-1))^3", "(1 + x)^(3 + 0*ln(-1))",
+                       "(1 + x + sqrt(-2)^2 + 2)^3"):
+        message = error("binomial", expression=expression, **cube, answer="3")
+        assert "real" in message, (expression, message)
+    # Real surds and fractions in the bracket are still read.
+    assert ok("binomial", expression="(sqrt(4) + x/2)^2", answer="4 + 2x + x^2/4")
+    assert ok("binomial", expression="(1 + x)^(6/2)", **cube, answer="3")
+
+
+def test_the_written_power_of_a_binomial_has_no_letter_and_nested_powers_keep_their_branch():
+    """Codex on #529, on the fix above. (1 + x)^(2 + 0/x) works out to a power of 2 but is not
+    defined at 0, where the expansion is made. And sqrt((x - 1)^2) is |x - 1|, not x - 1:
+    multiplying the two exponents together is only right when the outer one is whole."""
+    for expression in ("(1 + x)^(2 + 0/x)", "(1 + x)^(2 + x - x)", "(1 + x)^(2*x/x)",
+                       "(1 + x)^(2 + 0*ln(x))"):
+        message = error("binomial", expression=expression, answer="1 + 2x + x^2")
+        assert "form" in message, (expression, message)
+    for expression in ("sqrt((x - 1)^2)", "((x - 1)^2)^(1/2)", "((1 + x)^2)^(3/2)",
+                       "((x - 1)^4)^(1/4)", "1/sqrt((1 + x)^2)"):
+        message = error("binomial", expression=expression, find="coefficient", power=0,
+                        answer="1")
+        assert "form" in message, (expression, message)
+    # A whole outer power is exact, whatever its sign.
+    assert ok("binomial", expression="1/(1 - 3x)^2", terms=3, answer="1 + 6x + 27x^2")
+    assert ok("binomial", expression="((1 + x)^2)^3", find="coefficient", power=1, answer="6")
+    assert ok("binomial", expression="((1 + x)^2)^(-1)", terms=2, answer="1 - 2x")
+
+
+# --- own adversarial review (2026-12-10), after four rounds of Codex on #529 -------------------
+
+@pytest.mark.parametrize("kind, check", [
+    ("arithmetic", {"first": "x/x", "difference": "2", "find": "term", "n": 3, "answer": "5"}),
+    ("arithmetic", {"first": "1", "difference": "2 + 0*ln(x)", "find": "term", "n": 3,
+                    "answer": "5"}),
+    ("arithmetic", {"first": "5", "difference": "3", "find": "least_n", "term_above": "100x/x",
+                    "answer": "33"}),
+    ("geometric", {"terms": {"3": "x/x", "5": "4 + 0/x"}, "ratio_sign": "positive",
+                   "find": "ratio", "answer": "2"}),
+    ("sequence", {"first": "2x/x", "next": "1/(1 - x)", "find": "period", "answer": "3"}),
+    ("choose", {"n": 7, "r": 3, "answer": "35 + 0/x"}),
+    ("choose", {"n": 7, "r": 3, "answer": "35x/x"}),
+    ("choose", {"n": 7, "r": 3, "answer": "35 + 0*ln(x)"}),
+    ("binomial", {"expression": "(1 + 2x)^(-1)", "find": "valid_below", "answer": "x/(2x)"}),
+    ("series_sum", {"term": "2r + 1", "lower": 1, "upper": 10, "answer": "120n/n"}),
+    ("geometric", {"first": "8", "ratio": "1/2", "find": "sum_to_infinity", "answer": "16 + 0/n"}),
+])
+def test_a_number_has_no_letter_in_it_as_written(kind, check):
+    """x/x reads as 1 and 35 + 0/x as 35, so a letter that cancels got through every field that
+    should hold a number, givens and answers alike."""
+    assert "number" in _refused(kind, **check)
+
+
+def test_a_formula_answer_holds_only_its_own_letter_as_written():
+    line = {"first": "5", "difference": "3", "find": "nth_term"}
+    assert ok("arithmetic", **line, answer="3n + 2")
+    assert not ok("arithmetic", **line, answer="3n + 2 + 0/x")
+    assert not ok("arithmetic", **line, answer="(3n + 2)*k/k")
+    assert not ok("geometric", first="3", ratio="2", find="nth_term", answer="3*2^(n - 1)*x/x")
+    assert not ok("binomial", expression="(1 + 2x)^3", answer="1 + 6x + 12x^2 + 8x^3 + 0/n")
+
+
+@pytest.mark.parametrize("holed", ["0*0^(n - 5)", "0*(3 - n)^(1/3)", "0*0^(500 - n)",
+                                   "0*(500 - n)^(1/3)", "0*(7 - 2n)^(3/5)", "0/0^(n - 2)"])
+def test_a_zero_base_and_a_root_of_a_negative_are_not_defined_at_a_term(holed):
+    """0^(n - 5) divides by zero for n below 5, and the engine's own term-by-term rule refuses a
+    fractional power of a negative number. The every-term check passed both."""
+    line = {"first": "5", "difference": "3", "find": "nth_term"}
+    assert "not defined" in wrong("arithmetic", **line, answer="3n + 2 + " + holed)
+    assert "not defined" in _refused(
+        "sequence", nth_term="(-1)^n + " + holed, find="period", answer="2")
+    assert not _run("sequence", nth_term="n + " + holed, behaviour="increasing")["ok"]
+    assert "not defined" in _refused(
+        "series_sum", term="(1/2)^r + " + holed.replace("n", "r"), lower=1, upper="infinity",
+        answer="1")
+    # Defined at every term: a root of something never negative, and 0 to a positive power.
+    assert ok("arithmetic", **line, answer="3n + 2 + 0*(n + 3)^(1/3)")
+    assert ok("arithmetic", **line, answer="3n + 2 + 0*0^n")
+    assert ok("arithmetic", **line, answer="3n + 2 + 0*sqrt(n - 1)")
+
+
+def test_a_binomial_expansion_answer_must_be_expanded():
+    """The question is "expand": the bracket handed back is not an answer to it."""
+    cube = {"expression": "(1 + 2x)^3"}
+    assert ok("binomial", **cube, answer="1 + 6x + 12x^2 + 8x^3")
+    assert ok("binomial", **cube, answer="8x^3 + 12x^2 + 6x + 1")
+    for answer in ("(1 + 2x)^3", "(1 + 2x)(1 + 4x + 4x^2)", "(1 + 2x)^2 + 2x(1 + 2x)^2",
+                   "1 + 2x(3 + 6x + 4x^2)"):
+        assert "not expanded" in wrong("binomial", **cube, answer=answer), answer
+    assert "not expanded" in wrong("binomial", expression="(1 + x)^(-1)", terms=3,
+                                   answer="1 - x(1 - x)")
+    # Coefficients may be written as fractions or surds.
+    assert ok("binomial", expression="sqrt(1 + x)", terms=3, answer="1 + x/2 - x^2/8")
+    assert ok("binomial", expression="(2 + x/2)^2", answer="4 + 2x + x^2/4")
+
+
+def test_a_root_of_a_bracket_to_a_power_is_a_binomial_when_the_bracket_is_positive():
+    """1/sqrt(1 + x) is as ordinary as (1 + x)^(-1/2) and was refused. Near 0 a bracket with a
+    positive constant is positive, so its powers multiply. sqrt((1 + x)^2) is still refused:
+    it is |1 + x|, and its power works out whole."""
+    assert ok("binomial", expression="1/sqrt(1 + x)", find="coefficient", power=1, answer="-1/2")
+    assert ok("binomial", expression="1/sqrt(4 - x)", terms=2, answer="1/2 + x/16")
+    assert ok("binomial", expression="1/(1 + x)^(1/2)", terms=2, answer="1 - x/2")
+    assert ok("binomial", expression="sqrt(1 + x)^3", terms=2, answer="1 + 3x/2")
+    assert ok("binomial", expression="1/sqrt(1 + 2x)", find="valid_below", answer="1/2")
+    for expression in ("sqrt((1 + x)^2)", "1/sqrt((1 + x)^2)", "sqrt(1 + x)^2",
+                       "1/sqrt(x - 4)", "sqrt((x - 1)^2)", "1/sqrt(1 + x^2/x)"):
+        assert "form" in error("binomial", expression=expression, find="coefficient", power=0,
+                               answer="1"), expression
+
+
+def test_neither_is_judged_from_the_term_the_question_starts_at():
+    """n^2 - 6n falls and then rises, but from its 4th term it only rises."""
+    rule = {"nth_term": "n^2 - 6n", "behaviour": "neither"}
+    assert _run("sequence", **rule)["ok"]
+    assert not _run("sequence", **rule, from_term=4)["ok"]
+    assert _run("sequence", nth_term="n^2 - 6n", behaviour="increasing", from_term=3)["ok"]
+
+
+def test_an_arithmetic_formula_is_compared_at_the_terms_as_a_geometric_one_is():
+    line = {"first": "5", "difference": "3", "find": "nth_term"}
+    assert ok("arithmetic", **line, answer="3n + 2 + sin(pi*n)")
+    assert ok("arithmetic", **line, answer="abs(3n + 2)")
+    assert ok("geometric", first="3", ratio="2", find="nth_term", answer="3*2^(n - 1) + sin(pi*n)")
+    assert not ok("arithmetic", **line, answer="3n + 2 + sin(pi*n/2)")
+    assert not ok("arithmetic", **line, answer="3n + 1")
+    assert ok("arithmetic", first="5", difference="3", find="sum_formula",
+              answer="n(3n + 7)/2 + sin(pi*n)")
+
+
+def test_bad_input_is_an_error_of_the_check_not_a_wrong_answer():
+    assert "formula in n" in _refused("sequence", nth_term="k", behaviour="periodic")
+    assert _run("arithmetic", terms={3: "11", 7: "27"}, find="first", answer="3")["ok"]
+    assert _run("geometric", terms={2: "6", 3: "12"}, find="first", answer="3")["ok"]
+    assert _run("arithmetic", terms={"3": "11", "7": "27"}, find="first", answer="3")["ok"]
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("sequence", {"nth_term": "(-1)^n + 0/x", "find": "period", "answer": "2"}),
+    ("sequence", {"nth_term": "3n + 2 + 0/x", "find": "term", "n": 4, "answer": "14"}),
+    ("sequence", {"nth_term": "(3n + 2)*k/k", "behaviour": "increasing"}),
+    ("sequence", {"first": "2", "next": "1/(1 - x) + 0/n", "find": "period", "answer": "3"}),
+    ("sequence", {"first": "2", "next": "(x + 3)*k/k", "find": "term", "n": 3, "answer": "8"}),
+    ("series_sum", {"term": "2r + 1 + 0/x", "lower": 1, "upper": 10, "answer": "120"}),
+    ("series_sum", {"term": "(1/2)^r*k/k", "lower": 1, "upper": "infinity", "answer": "1"}),
+    ("binomial", {"expression": "(1 + 2x + 0/n)^3", "find": "coefficient", "power": 1,
+                  "answer": "6"}),
+    ("binomial", {"expression": "(1 + 2x*k/k)^3", "find": "coefficient", "power": 1,
+                  "answer": "6"}),
+])
+def test_a_given_formula_holds_only_its_own_letter_as_written(kind, check):
+    """Codex on #529: (-1)^n + 0/x reads as (-1)^n, so the "in n only" guard never saw the x.
+    The same for a recurrence's rule, a sum's term and a binomial's bracket."""
+    message = _refused(kind, **check)
+    assert "only" in message or "form" in message, message

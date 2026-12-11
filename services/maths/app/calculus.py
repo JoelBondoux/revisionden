@@ -115,7 +115,56 @@ def piece_domain(piece: Expr, x: Symbol, within=S.Reals):
         for inside in (base.args[0] for base in bases if isinstance(base, Abs)):
             domain = domain & (piece_domain(inside, x, within) - solveset(inside, x, within))
         return domain
-    return continuous_domain(piece, x, within)
+    domain = continuous_domain(piece, x, within)
+    if piece.is_Pow:
+        # SymPy calls x^(1/3) and 0^x continuous everywhere. Point by point (``real_here``) a
+        # fractional power of a negative number has no real value here, and nor has 0 to a
+        # negative power; a domain must not say otherwise.
+        base, exponent = piece.args
+        if exponent.is_number and exponent.is_integer is False:
+            domain = domain & _not_negative(base, x, within)
+        if base.is_zero:
+            domain = domain & _not_negative(exponent, x, within)
+    return domain
+
+
+MAX_PERIODS = 200
+
+
+def _shifted(points, by: Expr):
+    if isinstance(points, Union):
+        return Union(*[_shifted(piece, by) for piece in points.args])
+    if isinstance(points, Interval):
+        return Interval(points.start + by, points.end + by, points.left_open, points.right_open)
+    if isinstance(points, FiniteSet):
+        return FiniteSet(*[point + by for point in points])
+    if points is S.EmptySet:
+        return points
+    raise NotImplementedError("cannot describe where this is not negative")
+
+
+def _not_negative(expr: Expr, x: Symbol, within):
+    """Where an expression is not negative, inside ``within``.
+
+    SymPy solves an inequality in something periodic for one period only: sin(x) >= 0 comes back
+    as [0, pi] whatever interval is asked about. So the one period is laid end to end across
+    ``within``. Over all the reals that set cannot be written down here, and it is not decided
+    (NotImplementedError): never a guess.
+    """
+    period = periodicity(expr, x) if x in expr.free_symbols else None
+    if period is None or period == 0:
+        return solveset(expr >= 0, x, within)
+    once = solveset(expr >= 0, x, S.Reals)
+    if once is S.Reals or once is S.EmptySet:        # never negative, or always: 2 + sin(x)
+        return within if once is S.Reals else once
+    if not once.is_subset(Interval(0, period)):
+        raise NotImplementedError("cannot describe where this is not negative")
+    if not (within.inf.is_finite and within.sup.is_finite):
+        raise NotImplementedError("where a periodic power is defined, over all the reals")
+    first, last = floor(within.inf / period), ceiling(within.sup / period)
+    if last - first > MAX_PERIODS:
+        raise NotImplementedError("too many periods to lay end to end")
+    return Union(*[_shifted(once, k * period) for k in range(int(first), int(last) + 1)]) & within
 
 
 def parts_domain(parts, x: Symbol, within, what: str):
@@ -169,6 +218,18 @@ def typed_answer(check: dict) -> str:
     """The answer as typed, past ``<subject> =`` when the check declares that subject."""
     text = check["answer"]
     return text.partition("=")[2] if check.get("subject") and "=" in text else text
+
+
+def number_as_written(text) -> Expr:
+    """Something that reads as a number is a number as written, or this raises: no letter in it
+    (2x/x is not 2, 3 + 0/k is not 3) and real in every part (3 + sqrt(-1) - sqrt(-1) is not 3).
+    The one rule for a number in every method: a point, a limit or a radius it is given, and an
+    answer that is a number, with or without rounding. Returns the number."""
+    text = str(text)
+    if read(text, evaluate=False).free_symbols:
+        raise ValueError(f"{text} must be a number, with no letter in it")
+    written_here(text, {}, text)
+    return read(text)
 
 
 def defined_wherever(typed: str, x: Symbol, where_in, periodic=()) -> bool:
@@ -499,6 +560,13 @@ def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
     return found, unproved
 
 
+def worked_out(part: Expr) -> Expr:
+    """A part read as written (evaluate=False), worked out from the inside."""
+    if not part.args:
+        return part
+    return part.func(*[worked_out(argument) for argument in part.args])
+
+
 def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
     """The expression's value, accepted only when every part of it is real and finite there.
 
@@ -511,6 +579,10 @@ def real_here(expr: Expr, values: dict | None = None, what: str = "the expressio
         value = part.subs(values)
         if value.free_symbols:
             continue
+        # Only a worked-out value is asked whether it is real. Asked of a part still as written,
+        # SymPy raises instead of answering for an unevaluated -1*0 (the 0 in y - 0), and only
+        # under some hash seeds, so the same check passed or failed from run to run.
+        value = worked_out(value)
         if value.has(zoo, nan, oo, -oo) or value.is_real is not True:
             where = ", ".join(f"{letter} = {number}" for letter, number in values.items())
             raise ValueError(f"{what} is not defined in the real numbers at {where}")
@@ -527,7 +599,15 @@ def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
     """The expression's value at a point, or an error when it is not defined there."""
     if point.free_symbols:
         raise ValueError(f"{what} is not defined at {x} = {point}: the point must be a number")
-    domain = piece_domain(expr, x) if written is None else written_domain(written, x)
+    def domain_in(within):
+        return piece_domain(expr, x, within) if written is None else written_domain(
+            written, x, within)
+    try:
+        domain = domain_in(S.Reals)
+    except NotImplementedError:
+        # A periodic power's domain cannot be written down over all the reals. One point is
+        # asked about, so it is asked inside an interval round that point.
+        domain = domain_in(Interval(point - Rational(1, 100), point + Rational(1, 100)))
     if domain.contains(point) is not S.true:
         raise ValueError(f"{what} is not defined at {x} = {point}")
     if written is not None:
@@ -551,7 +631,7 @@ def derivative_value(check: dict) -> Expr:
     x = variable_of(check)
     if "at" not in check:
         raise ValueError("a derivative compared as a number needs at")
-    function, point = read(check["function"]), read(check["at"])
+    function, point = read(check["function"]), number_as_written(check["at"])
     value_at(function, x, point, written=check["function"])
     return value_at(differentiate(function, x, _order(check)), x, point, "the derivative")
 
@@ -571,8 +651,11 @@ def integral_value(check: dict) -> Expr:
     x = variable_of(check)
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
-    function, lower, upper = read(check["function"]), read(check["lower"]), read(check["upper"])
-    if Interval(Min(lower, upper), Max(lower, upper)).is_subset(written_domain(check["function"], x)) is not True:
+    function, lower, upper = read(check["function"]), number_as_written(check["lower"]), number_as_written(check["upper"])
+    between = Interval(Min(lower, upper), Max(lower, upper))
+    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
+    # written down inside an interval and not over all the reals.
+    if between.is_subset(written_domain(check["function"], x, between)) is not True:
         raise ValueError(f"{check['function']} is not defined all the way from "
                          f"{check['lower']} to {check['upper']}")
     # What bounds the work: integrating by parts once per power. High powers of x times sin, e^x
@@ -706,7 +789,7 @@ def tangent(check: dict) -> str | None:
     """The answer is the tangent (or, with ``normal``, the normal) at ``at``, as y = this."""
     x = variable_of(check)
     function = read(check["function"])
-    point = read(check["at"])
+    point = number_as_written(check["at"])
     height = value_at(function, x, point, written=check["function"])
     gradient = value_at(differentiate(function, x), x, point, "the gradient")
     name = "tangent"
@@ -733,7 +816,7 @@ def implicit_value(check: dict) -> Expr:
     slope = idiff(curve, y, x)
     if "point" not in check:
         return slope
-    at = dict(zip((x, y), (read(v) for v in check["point"])))
+    at = dict(zip((x, y), (number_as_written(v) for v in check["point"])))
     if not all(v.is_real for v in at.values()):
         raise ValueError("the point must be two real numbers")
     # Each side must be real there on its own: ln(-1) = ln(-1) is not a point of ln(x) = ln(y).
@@ -782,7 +865,7 @@ def parametric_value(check: dict) -> Expr:
     across, up = differentiate(x_of, t), differentiate(y_of, t)
     if "at" not in check:
         return up / across
-    point = read(check["at"])
+    point = number_as_written(check["at"])
     value_at(x_of, t, point, "x", written=check["x"])
     value_at(y_of, t, point, "y", written=check["y"])
     run, rise = value_at(across, t, point, "dx/dt"), value_at(up, t, point, "dy/dt")

@@ -67,6 +67,12 @@ pnpm content:templates   # writes content/items/gcse-maths-higher/templated/*.js
 content:quote-check --only <id> --write`, `pnpm content:model-check --blind gemini --review
 gemini --only <id> --write`, `pnpm content:validate`, then the owner's review queue
   (`docs/REVIEW_GUIDE.md`).
+- A clean rebuild leaves no diff (S4, lead 2026-12-10). The build writes compact JSON and the
+  prettier step lays it out exactly as the content tools write JSON when they record a check
+  (`scripts/verify/content-files.mjs`, prettier over `JSON.stringify`), so neither side rewrites
+  the other's layout. `pnpm test:scripts` fails, naming the file, if a template file drifts from
+  that layout; pytest fails if any course's preview (`docs/TEMPLATE_PREVIEW*.md`) is out of date
+  with its items.
 - A rebuild keeps the review record (`verification`, `checked_by`) of every item whose content
   is unchanged, so pipeline results survive. A changed item gets a new draft version and must go
   through the pipeline again.
@@ -256,6 +262,211 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
+
+`app/templates/alevel_cs_scheduling.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.2.1 (d): first come first served (when a process finishes), shortest job first (the
+finishing order with every process waiting from time 0, and when a process finishes with staggered
+arrivals), shortest remaining time and round robin (when a process finishes).
+
+- The CS engine (`app/cs/scheduling.py`) works out each schedule for the answer. Each `recheck`
+  checks the question is the one its parameters draw, reads the processes back from the question
+  and works the schedule out by its own second method (a closed formula for first come first
+  served, event-to-event jumps for shortest remaining time, one time unit at a time round the
+  remaining processes for round robin), then checks the answer, every stretch of processor time
+  the explanation lists and its final clause. The cross-check caught a recheck bug while the
+  templates were written (round robin skipped the next process after one finished), so the engine
+  and the recheck do disagree when either is wrong.
+- Every question states what it depends on: no time to switch between processes; for shortest job
+  first, that a process runs to the end once it starts; for shortest remaining time, that a shorter
+  arrival interrupts; for round robin, the time quantum, that all processes arrive at time 0 in
+  the listed order, that a process that still needs time joins the back of the queue and that a
+  process gives up the processor as soon as it finishes. Parameters are drawn so that no tie ever
+  decides a schedule (distinct needs; `srt_has_tie` for shortest remaining time).
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items the way each statement rules out (a wrong answer or order, a wrong stretch, a
+  changed need in the question) and expect the recheck to fail.
+- Every item declares how its algorithm works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the need for and functions of
+  systems software" (paragraph 4, page 2), the line the topic tree already quotes for 1.2.1.
+- No model checks yet (no live model calls in this change).
+
+## A-Level Computer Science, strand 5b: SQL (S5, 2026-12-09)
+
+`app/templates/alevel_cs_sql.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items each, for
+1.3.2 (d): `and-count` (how many rows a SELECT with AND returns); `or-items`, `like-items` (a `%` wildcard)
+and `join-items` (an INNER JOIN), which list the items in table order; and `delete-count` (how
+many rows a DELETE leaves).
+
+- The query is in the item's `code` with `code_language` `sql` (lead ruling 2026-12-09; schema
+  #729), and the table is one sentence of the question. The tables hold stock items and towns,
+  never people. A list answer gives the items in the order their rows are listed, and the question
+  says so.
+- The CS engine's SQL runner (`app/cs/sql.py`) is Python's built-in sqlite3, in memory, on tables
+  built for the question: no file, network or extension; an authorizer allows only reading the
+  question's tables (and, for a DELETE, deleting from the one named table); one statement only;
+  rows come back in the first table's listed order. Each `recheck` checks the question and query
+  are the ones its parameters draw, reads the table and the query back and filters the rows with
+  its own Python, then checks the answer, every row the explanation names and its last clause.
+- Parameters are drawn so each condition matters (AND: each part alone picks more rows; OR: each
+  part picks its own rows) and a list has two or three items.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer or order, a wrong row named, a changed query) and expect the
+  recheck to fail.
+- Every item declares how SQL behaves in `facts` (decision 0009) and needs individual approval.
+  Citations: the leaf's OCR location and the DfE line on databases (paragraph 5, page 2), the line
+  the topic tree already quotes for 1.3.2. No model checks yet (no live model calls).
+- Display: the app shows the query as an "SQL query" code block and reads it aloud (core's
+  `ProgramLanguageSchema`, which the API's content sync and flashcards route use; F41, W37).
+
+## A-Level Computer Science, strand 6a: compression (S5, 2026-12-10)
+
+`app/templates/alevel_cs_compression.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.3.1 (b): `rle-encode` and `rle-decode` (run length encoding of a text in the letters A
+to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict-decode`
+(dictionary coding of a six-word text with a five-word dictionary).
+
+- Every question states its convention: a run is written as its length followed by its character,
+  so XXX becomes 3X (runs of 1 to 6, so a count is one digit); for sizes, one byte for each
+  character of the text and for each count and character of the encoded form; dictionary numbers
+  count from 1. Parameters are drawn so that neighbouring runs use different letters, encoding
+  saves at least one byte, and a text uses at least four of the dictionary's words.
+- The CS engine (`app/cs/compression.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the text, code or dictionary back from the question and works
+  the answer out by a second method (regular expressions for runs and pairs, a lookup built from
+  the dictionary sentence), then checks the answer, the working the explanation gives and its
+  final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong run, pair, size or dictionary number in the working,
+  a changed question) and expect the recheck to fail.
+- Every item declares how its coding method works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
+  content line or annex topic covers compression. No model checks yet (no live model calls).
+
+## Look-alike families (S5, 2026-12-10)
+
+A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
+item as `look_alike` (item schema: optional kebab-case string, at most 40 characters). Templates
+whose questions read alike although they sit on different learning points share a family, so the
+app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
+
+- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+  `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
+  `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
+  `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
+  templates on different learning points open with the same six words without sharing a family;
+  it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
+  numbers) and lower-cases.
+- The family only steers serving, so a rebuild that adds or changes it keeps each item's review
+  record and version (`build.SERVING_KEYS`).
+
+## A-Level Computer Science: a second kind of question on one-kind topics (S5, 2026-12-10)
+
+Lead plan 2026-12-10 (owner bug: alike questions back to back). Five topics had only one kind of
+question; each gains a second that changes the task and the opening, not only the numbers. Existing
+stems are not reworded (that would restart their review records); only new templates vary.
+
+- 1.4.1 (e) `hexadecimal-addition` (`alevel_cs.py`): "Add the hexadecimal numbers 24 and 6F." Two
+  two-digit numbers whose right-hand column carries, sum at most FF. The recheck adds column by
+  column with its own carry and checks both denary values and the sum the explanation gives.
+- 1.4.1 (h) `floating-point-subtraction` (`alevel_cs.py`): "Work out A - B, where A has mantissa
+  …", the format sentence after the task; the exponents differ. Family `cs-floating-point`. Engine
+  record and broken-intermediate tests as for addition.
+- 1.4.3 (a) `define-a-problem-count` (`alevel_cs_boolean.py`): the problem sentence first, then
+  "For how many of the 8 combinations of A, B and C is Q equal to 1?" (3 to 6). The recheck finds
+  the sentence's own rule and checks the count, the rows listed and the expression stated.
+- 1.4.3 (d) `gate-circuit-output` (`alevel_cs_boolean.py`): a circuit in one unambiguous sentence
+  ("A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose
+  output is Q", sometimes through a NOT gate), then Q for given inputs. The recheck works each gate
+  with Python's bit operators and checks every gate output the explanation gives.
+- 2.2.1 (c) `global-final-value` (`alevel_cs_programs.py`): "After this program runs, what value
+  does the global variable total hold?" A procedure adds to the global, another has a parameter
+  named total; no print. Its own family, `cs-scope-final-value` (lead 2026-12-10: the final value
+  is a different thing asked from `local-and-global`'s output, so they do not feel identical).
+
+Reversed forms (owner 2026-12-10: no identically feeling question twice; a kind may recur in a
+different form). Each is a new template with its own look-alike family and recheck:
+
+- `hexadecimal-missing-addend` (`cs-hex-missing-addend`): "4B plus which hexadecimal number makes
+  67?" The right-hand column borrows; the recheck subtracts column by column with its own borrow.
+- `boolean-which-row` (`cs-boolean-which-row`): "Which of these rows of inputs makes Q equal to
+  1?" then the problem sentence; four rows, exactly one makes Q 1 by the sentence's own rule.
+- `gate-find-input` (`cs-gate-find-input`): "For which value of C is Q equal to 1, when A = 1 and
+  B = 0?" then the circuit sentence; drawn only when exactly one value of C works.
+- `scope-start-value` (`cs-scope-start-value`): the program starts `global total = start` and the
+  question gives the final total; the engine finds the start by running the program for each
+  candidate (it must be unique) and the recheck works it out by subtracting the additions.
+- No reversed form for floating point subtraction (it does not reverse cleanly).
+
+More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
+ceiling 6). Each asks a different thing and has its own family:
+
+- `hexadecimal-largest` (`cs-hex-largest`, multiple choice): "Which of these hexadecimal numbers
+  has the largest value: B6, 73, C1 or C6?" The top two share a first digit, so the second digit
+  decides. The recheck reads the numbers back from the question, checks they are the options,
+  works out each value with its own place-value sum and checks the marked option and the denary
+  values the explanation gives.
+- `hexadecimal-digit-value` (`cs-hex-digit-value`, numeric): "In the hexadecimal number E77, what
+  is the digit E worth in denary?" The digit appears once and is in the 16s or 256s place; never 0,
+  or 1 (its worth would be a place value the hint names). The recheck works out the place and the
+  product and checks the explanation's working.
+- `hexadecimal-digits-needed` (`cs-hex-digits-needed`): "How many hexadecimal digits are needed to
+  write the denary number 2784?" The count (2 to 4) never equals the number of denary digits. The
+  recheck converts by repeated division and checks the capacities and the hexadecimal form the
+  explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
+- Not built (they do not ask a different thing): converting to or from binary or denary (that is
+  1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
+6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
+are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
+global of that name, is local to it):
+
+- `scope-local-names` (`cs-scope-local-names`): which variables are local to `tally`, in
+  alphabetical order. Two parameters, a local variable and a second variable that is sometimes
+  declared global at the top. The engine decides each name by running the program with a
+  `print(name)` after the call; the recheck reads the parameters, the assignments and the
+  `global` lines and checks the answer and the explanation's local and global names.
+- `scope-error-variable` (`cs-scope-error-variable`): the program prints `total`, the parameter
+  `num` and the local `extra` in one of six orders; which variable stops it? The engine runs it
+  and reads the name from its "is not defined" error; the recheck takes the first printed name
+  that is not declared global.
+- `scope-which-changes` (`cs-scope-which-changes`): of three procedures (one assigns the global
+  `total`, one has a parameter `total`, one assigns a local `sum`), in one of six orders, which
+  changes the global? The engine calls each in turn and compares `total`; the recheck classifies
+  each procedure from its header and body.
+- Not built: the value on a second call (another trace; it would feel like the final-value form).
+
+## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
+
+`app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.4.2 (c): `list-traverse` (the items in list order), `list-insert` (a pointer after an
+item is added in order), `list-delete` (a pointer after an item is removed), `hash-place` (where a
+key ends up) and `hash-search` (how many places a search examines).
+
+- Every question states its conventions. A linked list is a table of 8 places; the question lists
+  each used place's data and pointer in place order, gives the start pointer and says null ends
+  the list; insert and delete questions say the items are kept in alphabetical order, and insert
+  questions say a new item goes in the lowest-numbered free place. A hash table has 7 or 11 places,
+  each key goes in place key MOD size, and a key whose place is taken goes in the next free place,
+  wrapping from the last place to place 0. Words are short animal names; keys are 10 to 99.
+- Parameters are drawn so that a traversal order is neither alphabetical nor place order, an
+  inserted item goes between two others, a deleted item is never the first, and a hash question's
+  key meets at least one taken place.
+- The CS engine (`app/cs/structures.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the table back from the question and works the answer out by
+  a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each
+  key), then checks the answer, the working the explanation gives and its final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong number in the working, a changed pointer, start or
+  key) and expect the recheck to fail.
+- Every item declares how its structure works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the concept of data type,
+  including primitive data types and complex data structures" (paragraph 4, PDF page 1), the line
+  the topic tree quotes for 1.4.2 (b). No model checks yet (no live model calls).
+- Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
+  hash questions (`cs-hash-table`).
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -265,8 +476,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 14 relations, 42
-  templates, 210 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
+  templates, 255 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -287,16 +498,29 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
   | energy transferred = charge flow × potential difference | `gcse-physics-6-6-1` | both |
 
-  Batches 1 to 4, all 2026-12-08: four, five, four and one relations.
+  | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
+  | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
+  | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  Batches 1 to 4 and the decimals batch, all 2026-12-08.
+
+- **One decimal place (decimals batch).** A `Quantity` with `places=1` takes its values in
+  tenths (never a whole number, so nothing is shown as 3.0). Values are exact fractions
+  everywhere: no floats, no rounding, and the engine expression is written in fractions
+  (`(7/10) * 20`). An answer must be exact and end within two decimal places, written with a
+  leading digit and no trailing zero (0.7, 62.9, 1.25); anything else is refused. The recheck
+  works in whole tenths and hundredths. Decimal relations are one difficulty step harder (2 for
+  substitute, 3 for rearrange).
 
 - **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
   is marked `quotient`: the numbers are still a, b and their product y, but the explanation
   starts from the DfE's line, finding a is the substitution, and y and b are the
   rearrangements.
 
-- **Whole numbers, SI units, no rounding.** Every parameter is a whole number of at least 1, and
-  y is their product, so every answer is an exact whole number and nothing divides by zero.
-  Unit conversions, decimals and rounding (the design below) are not built yet.
+- **Exact values, SI units, no rounding.** Every parameter is a whole number of at least 1 (of
+  units, or of tenths for a one-decimal quantity), and y is the product, so every answer is
+  exact and nothing divides by zero. Unit conversions and rounding (the design below) are not
+  built yet.
 - **Sources.** Each item cites its topic leaf's DfE bullet (supports the question) and the DfE
   Appendix 1 equation (supports the answer), both copied from the tree and from
   `content/standard-results/gcse-physics.json`, never typed in the template. It names that
@@ -307,6 +531,51 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   (`exact.quantity`, `pnpm content:exact-check`).
 - Every question says which unit to answer in, and a guard test fails if one does not.
 - `core.make_item` now copies a template's `relies_on` and `exact` onto the item.
+
+## GCSE Chemistry, percentage yield (S8, 2026-12-08)
+
+`app/templates/gcse_chemistry.py`, course `gcse-chemistry`
+(`python -m app.templates.build --course gcse-chemistry`, part of `pnpm content:templates`), into
+`content/items/gcse-chemistry/templated/`; preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
+
+- percentage yield = actual yield ÷ theoretical yield × 100 (DfE-C8.7.1, a separate-science
+  leaf), asked three ways: 3 templates, 15 draft items.
+- The DfE states no chemistry formulas, so the formula is a **definition** standard result
+  (`gcse-chemistry-result-percentage-yield`), signed off by the owner on 2026-12-08. Each item
+  names it in `relies_on` and cites only its DfE leaf.
+- Parameters: a whole-number percentage from 10 to 95 in fives, and a theoretical yield from 4
+  to 200 g in fours, so the actual yield is exact to one decimal place and never above the
+  theoretical yield. Exact fractions, no rounding, as in physics.
+- The answer for a percentage has the unit `%` and `exact.quantity: "ratio"`.
+- `recheck` reads the numbers back and confirms percentage × theoretical = 100 × actual in whole
+  tenths of a gram, by repeated addition.
+
+### Second batch (S8, 2026-12-10): concentration, moles and gas volume
+
+Seven more templates, 35 draft items, in the same file and folder. They reuse the physics relation
+template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
+exact decimals and the independent recheck are the ones physics already uses.
+
+| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+
+- No substance is named and no formula is shown: a compound's name, formula or equation is a
+  chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
+  The questions say "a substance", "a solute" and "a gas", and a relative formula mass is given
+  as a number.
+- A relative formula mass has no unit and the molar gas volume is the constant 24 dm³, so neither
+  is ever the unknown; that is why two of the relations are asked two ways, not three.
+- Volumes are in dm³ only, so no unit is converted. Amounts and volumes have one decimal place.
+- The units checker gained `mass_concentration` (g/dm³; the dimension of density).
+- Third batch (2026-12-10): concentration = amount of solute ÷ volume of solution in mol/dm³
+  (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
+  on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
+  (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
+- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
+  to approve a list of formulas and equations).
 
 ## Later
 

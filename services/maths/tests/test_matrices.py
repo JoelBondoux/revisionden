@@ -4,7 +4,7 @@ import pytest
 
 from app.content_check import run_check
 from app.equivalence import parse
-from app.matrices import evaluate, matrix_equal
+from app.matrices import NotDefined, evaluate, matrix_equal
 from app.working import check_working
 
 A = "[[1, 2], [3, 4]]"
@@ -256,8 +256,11 @@ def test_the_bound_is_on_the_value_not_on_how_it_is_written():
 
 @pytest.mark.parametrize("text", ["[[1/0, 1]]", "[[0/0]]", "0^-1 [[1]]", "det([[1/0, 1], [1, 1]])"])
 def test_a_value_that_is_not_a_number_is_never_equal_to_anything_even_itself(text):
-    assert not matrix_equal(text, text)
-    assert check_working([text], {"mode": "matrix", "expression": text}).final_answer_correct is False
+    # It is refused as having no value, like the inverse of a singular matrix: never a right answer.
+    with pytest.raises(NotDefined):
+        matrix_equal(text, text)
+    with pytest.raises(NotDefined):
+        check_working([text], {"mode": "matrix", "expression": text})
 
 
 def test_an_inverse_with_letters_is_refused_only_when_the_determinant_is_proved_zero():
@@ -321,3 +324,37 @@ def test_an_entry_may_use_every_character_the_ordinary_reader_reads(written, sam
 def test_bars_outside_an_entry_and_characters_no_reader_takes_are_refused_not_guessed(text):
     with pytest.raises(ValueError):
         evaluate(text)
+
+
+NOT_NUMBERS = ["0^-1", "0^-2", "(1 - 1)^-1", "(x - x)^-1", "1/0", "0/0", "log(0)", "tan(pi/2)"]
+
+
+@pytest.mark.parametrize("bad", NOT_NUMBERS)
+@pytest.mark.parametrize("around", [
+    "[[{}]]", "[[{}, 1], [1, 1]]", "rank([[{}]])", "rank([[{}, 1], [1, 1]])", "det([[{}]])", "inv([[{}]])",
+    "[[{}]] * [[0]]", "[[{}]]^-1", "[[{}]]^2", "[[{}]]^T", "entry([[{}, 5]], 1, 2)", "[[{}]] - [[{}]]",
+    "0 * [[{}]]", "[[({})^-1]]",
+])
+def test_an_entry_that_is_not_a_number_makes_the_whole_expression_undefined_at_any_step(bad, around):
+    # 1/0 is not a value. No later step may swallow it: rank, an inverse, a product with 0 or an entry
+    # picked from elsewhere in the matrix would otherwise turn an undefined matrix into a valid one.
+    with pytest.raises(NotDefined):
+        evaluate(around.format(bad, bad))
+
+
+@pytest.mark.parametrize("text", [
+    "0^-1", "0^-2", "(1 - 1)^-1", "(x - x)^-1", "0^-1 * 0", "(0^-1)^-1", "det([[1, 2], [2, 4]])^-1",
+    "[[1, 0], [0, 1]] * 0^-1", "0^-1 [[1, 0], [0, 1]]", "[[1, 2], [3, 4]] + 0^-1 [[1, 0], [0, 1]]",
+    "rank(0^-1 [[1, 0], [0, 1]])", "inv(0^-1 [[1, 0], [0, 1]])",
+])
+def test_a_number_outside_a_matrix_that_is_not_a_number_is_undefined_too(text):
+    with pytest.raises(NotDefined):
+        evaluate(text)
+
+
+@pytest.mark.parametrize("text,same", [
+    ("0^0 [[1]]", "[[1]]"), ("2^-1 [[2]]", "[[1]]"), ("[[x^-1]]", "[[1/x]]"), ("[[0^2]]", "[[0]]"),
+    ("(1/2)^-2 [[1]]", "[[4]]"),
+])
+def test_a_defined_power_is_still_read(text, same):
+    assert matrix_equal(text, same)
