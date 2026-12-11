@@ -561,6 +561,12 @@ def small_angle_approximation(check: dict) -> Expr:
         if multiple.free_symbols or multiple.is_real is not True or multiple == 0:
             raise ValueError(f"each angle must be a multiple of {x}")
         swaps[wave] = 1 - angle**2 / 2 if wave.func == cos else angle
+    # ... and a multiple of the letter as written: sin(x + pi) is worked out to -sin(x), whose
+    # angle is a multiple, but the angle the item wrote is x + pi.
+    for wave in read(check["expression"], evaluate=False).atoms(*TRIG):
+        multiple = cancel(worked_out(wave.args[0]) / x)
+        if multiple.free_symbols or multiple.is_real is not True or multiple == 0:
+            raise ValueError(f"each angle must be a multiple of {x} as written")
     result = cancel(together(expression.subs(swaps)))
     if result.has(zoo, nan, oo, -oo):
         raise ValueError("the approximation is not defined")

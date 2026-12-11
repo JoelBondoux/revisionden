@@ -534,3 +534,32 @@ def test_the_scan_counts_a_run_of_zero_readings_once_and_still_sees_separate_roo
     assert len(scanned_roots(x**2 - 0.01, x, -1.0, 1.0)) == 2         # ordinary crossings
     assert len(scanned_roots(x**2, x, -1.0, 1.0)) == 1                # a touch
     assert len(scanned_roots((x - 0.001) * (x + 0.001), x, -1.0, 1.0)) == 2   # close, not flat
+
+
+def test_separate_roots_at_neighbouring_scan_points_stay_separate():
+    """Found in review of the flat-root fix: 0 and 0.1 degrees are neighbouring scan points and
+    both are exact roots of sin(x) sin(x - 0.1). They are two roots, not one flat one: between
+    them the curve is not zero."""
+    assert ok("trig_solve", equation="sin(x)*sin(x - 0.1) = 0", **DEGREES,
+              solutions=["0", "0.1", "180", "180.1", "360"])
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x)*sin(x - 0.1) = 0",
+                          **DEGREES, "solutions": ["0", "180", "360"]})["ok"]
+    from app.calculus import letter, scanned_roots
+    x = letter("x")
+    step = 2.0 / 3600
+    # (Scaled so that the dip between the two roots is deeper than the scan's own threshold for
+    # "touches zero", 1e-7: closer or shallower than that is beyond what a scan can tell apart.)
+    assert len(scanned_roots(1000 * x * (x - step), x, -1.0, 1.0)) == 2        # both on scan points
+    assert len(scanned_roots(1000 * x * (x - 3 * step / 2), x, -1.0, 1.0)) == 2    # one between
+    assert len(scanned_roots(x**6 * (x - step), x, -1.0, 1.0)) == 1       # inside one flat stretch
+    assert len(scanned_roots(x**6 * (x - 0.5)**6, x, -1.0, 1.0)) == 2
+
+
+@pytest.mark.parametrize("expression, answer", [
+    ("sin(x + pi)", "-x"), ("cos(x + pi/2)", "-x"), ("sin(pi - x)", "x"), ("tan(x + pi)", "x"),
+    ("sin(2x + pi)", "-2x"), ("cos(x - pi)", "-1 + x^2/2"),
+])
+def test_a_shifted_angle_is_not_a_multiple_of_the_letter_as_written(expression, answer):
+    """Found in review: sin(x + pi) is worked out to -sin(x), whose angle is a multiple of x. As
+    written the angle is x + pi, and only multiples of the letter are approximated."""
+    assert "as written" in error("small_angle", expression=expression, answer=answer)

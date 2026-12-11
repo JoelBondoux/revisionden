@@ -298,43 +298,50 @@ def scanned_roots(expr: Expr, x: Symbol, low: float, high: float) -> list[float]
     report means its set is incomplete. A scan can show a failure; it never proves a pass.
 
     Near a root of a high power (sin(x)^6) the curve is so flat that several scan points in a row
-    read as zero. Such a run is one root, not one per point, and a crossing found inside the run
-    (or within a step of it) is that same root: closer than a step is beyond what a scan sees.
+    read as zero. Two readings are the same root when the curve also reads zero half way between
+    them (or they are closer than a tenth of a step); two separate roots, even on neighbouring
+    scan points, have a curve that leaves zero in between.
     """
     function = lambdify(x, expr, "math")
     slope = lambdify(x, diff(expr, x), "math")
     step = (high - low) / SCAN
-    found: list[float] = []
-    runs: list[list] = []          # [first index, last index, best point, its reading]
+    seen: list[float] = []
 
-    def add(root):
+    def zero_at(point: float) -> bool:
+        value = _scan_value(function, point)
+        return value is not None and abs(value) < 1e-12
+
+    def add(root, limit: float):
         if root is None:
             return
         value = _scan_value(function, root)
-        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in found):
-            found.append(root)
+        if value is not None and abs(value) < limit:
+            seen.append(root)
     for k in range(SCAN + 1):
         a = low + k * step
         f_a = _scan_value(function, a)
         if f_a is not None and abs(f_a) < 1e-12:
-            if runs and runs[-1][1] == k - 1:
-                runs[-1][1] = k
-                if abs(f_a) < runs[-1][3]:
-                    runs[-1][2:] = [a, abs(f_a)]
-            else:
-                runs.append([k, k, a, abs(f_a)])
+            seen.append(a)
         if k == SCAN:
             break
         b = a + step
         f_b = _scan_value(function, b)
         g_a, g_b = _scan_value(slope, a), _scan_value(slope, b)
         if f_a is not None and f_b is not None and (f_a < 0) != (f_b < 0):
-            add(_bisect(function, a, b))
+            add(_bisect(function, a, b), 1e-7)
+        # A turning point is a root only when the curve reads zero there: a shallow dip between
+        # two flat roots (x^6 (x - 1/2)^6 at 1/4) is small, and is not a root.
         if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
-            add(_bisect(slope, a, b))
-    spans = [(low + (first - 1) * step, low + (last + 1) * step) for first, last, _, _ in runs]
-    apart = [root for root in found if not any(start <= root <= end for start, end in spans)]
-    return sorted(apart + [best for _, _, best, _ in runs])
+            add(_bisect(slope, a, b), 1e-12)
+    groups: list[list[float]] = []
+    for point in sorted(seen):
+        if groups and (point - groups[-1][-1] <= step / 10
+                       or zero_at((point + groups[-1][-1]) / 2)):
+            groups[-1].append(point)
+        else:
+            groups.append([point])
+    return [min(group, key=lambda point: abs(_scan_value(function, point) or 0.0))
+            for group in groups]
 
 
 def breaks_in(expr: Expr, x: Symbol, domain):
