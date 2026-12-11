@@ -33,7 +33,15 @@ RECORDS = {
                   "names for each is right.",
     "delete-count": "that many rows are left, and the rows the explanation names as deleted are "
                     "the ones that meet the condition.",
+    "sql-which-condition": "exactly one listed condition returns the stated items, it is the "
+                           "letter given, and the rows the explanation names for each condition "
+                           "are right.",
+    "sql-join-town": "only that town's supplier gives the stated items, and the supplier the "
+                     "explanation names is right.",
 }
+# Reversed forms (lead 2026-12-11): the question gives the result and asks for part of the query,
+# so the code holds a placeholder and is not run as it stands.
+REVERSED = {"sql-which-condition": "cs-sql-which-condition", "sql-join-town": "cs-sql-join-town"}
 
 
 def _slug(template):
@@ -44,7 +52,7 @@ def _recheck(template, seed, change):
     return cross_check(template, draw_params(template, seed), change(make_item(template, seed, NOW)))
 
 
-def test_sql_has_its_five_templates_and_about_thirty_five_items():
+def test_sql_has_its_templates_and_about_thirty_five_items():
     assert {_slug(t) for t in SQL} == set(RECORDS)
     assert len(SQL) * build.COURSES["alevel-cs"].count >= 35
 
@@ -89,7 +97,8 @@ def test_each_engine_record_says_exactly_what_its_recheck_established(template):
         assert engine["notes"].endswith("The recheck established that " + RECORDS[_slug(template)])
 
 
-@pytest.mark.parametrize("template", SQL, ids=lambda t: t.id)
+@pytest.mark.parametrize("template", [t for t in SQL if _slug(t) not in REVERSED],
+                         ids=lambda t: t.id)
 def test_the_answer_matches_sqlite_on_the_table_in_the_question(template):
     for item in generate(template, 7, NOW):
         tables = parse_tables(item["prompt"])
@@ -130,7 +139,8 @@ def _wrong_row_named(item):
     items = [r[1] for r in tables[0].rows]
     text = item["explanation"]
     named = [i for i in items if re.search(rf"\b{i}\b", text)]
-    other = next(i for i in items if i not in named)
+    # an explanation that names every row (one per condition) swaps in another named row
+    other = next((i for i in items if i not in named), None) or named[1]
     item["explanation"] = re.sub(rf"\b{named[0]}\b", other, text, count=1)
     return item
 
@@ -155,7 +165,8 @@ def _changed_number(item):
     return item
 
 
-@pytest.mark.parametrize("template", SQL, ids=lambda t: t.id)
+@pytest.mark.parametrize("template", [t for t in SQL if _slug(t) not in REVERSED],
+                         ids=lambda t: t.id)
 def test_a_query_that_disagrees_with_its_answer_is_caught(template):
     for seed in range(1, 8):
         assert _recheck(template, seed, _changed_number), seed
@@ -174,3 +185,53 @@ def test_the_tables_hold_no_people():
         for item in generate(template, 7, NOW):
             for table in parse_tables(item["prompt"]):
                 assert table.name in ("Product", "Supplier")
+
+
+def _reversed(slug):
+    return next(t for t in SQL if _slug(t) == slug)
+
+
+@pytest.mark.parametrize("slug", list(REVERSED))
+def test_each_reversed_form_has_its_own_family(slug):
+    assert _reversed(slug).look_alike == REVERSED[slug]
+
+
+def _stated(prompt):
+    return re.search(r"return(?:s)? exactly (.+?)[?.] ", prompt).group(1)
+
+
+def test_exactly_one_listed_condition_gives_the_stated_items():
+    letters = set()
+    for item in generate(_reversed("sql-which-condition"), 7, NOW):
+        tables = parse_tables(item["prompt"])
+        options = dict(re.findall(r"([ABCD]): (.+?)[;.](?= [ABCD]:| Table)", item["prompt"]))
+        stated = re.split(r", | and ", _stated(item["prompt"]))
+        hits = [k for k, cond in sorted(options.items())
+                if [r[0] for r in sql.select(tables, f"SELECT Item FROM Product WHERE {cond};")]
+                == stated]
+        assert hits == item["answer"]["accepted"], (options, stated)
+        letters.add(hits[0])
+    assert len(letters) >= 2
+
+
+def test_only_the_answer_town_gives_the_stated_items():
+    for item in generate(_reversed("sql-join-town"), 7, NOW):
+        tables = parse_tables(item["prompt"])
+        stated = re.split(r", | and ", _stated(item["prompt"]))
+        towns = [t for _, t in tables[1].rows
+                 if [r[0] for r in sql.select(tables, item["code"].replace("?", t))] == stated]
+        assert towns == item["answer"]["accepted"]
+
+
+@pytest.mark.parametrize("slug", list(REVERSED))
+def test_a_changed_stated_result_is_caught(slug):
+    template = _reversed(slug)
+    for seed in range(1, 8):
+        def change(item):
+            item = dict(item)
+            items = [r[1] for r in parse_tables(item["prompt"])[0].rows]
+            stated = _stated(item["prompt"])
+            other = next(i for i in items if i not in stated)
+            item["prompt"] = item["prompt"].replace(f"exactly {stated}", f"exactly {other}", 1)
+            return item
+        assert _recheck(template, seed, change), seed

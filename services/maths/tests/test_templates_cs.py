@@ -217,6 +217,7 @@ RULE_TEMPLATES = {
     "srt-running-at",
     # Strand 5b (SQL): each item declares how SQL behaves.
     "and-count", "or-items", "like-items", "join-items", "delete-count",
+    "sql-which-condition", "sql-join-town",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
     # Strand 6b (linked lists and hash tables): each item declares how its structure works.
@@ -450,6 +451,8 @@ LOOK_ALIKE = {
     "cs-sched-saving": {"sched-sjf-saving"},
     "cs-sched-switches": {"rr-switches"},
     "cs-sched-running-at": {"srt-running-at"},
+    "cs-sql-which-condition": {"sql-which-condition"},
+    "cs-sql-join-town": {"sql-join-town"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},
