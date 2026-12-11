@@ -1553,6 +1553,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
+  adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
+  bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
+  (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
+  needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
+  honest families, so it is a short-lesson candidate for the owner.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

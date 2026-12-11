@@ -1,0 +1,520 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-01",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01111101 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.00390625" },
+    "verify": { "expression": "1/128 * 2^(-1)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01111101 is 01111110; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-02",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01010100 and exponent 0001 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.015625" },
+    "verify": { "expression": "1/128 * 2^(1)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01010100 is 01010101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-03",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01111011 and exponent 0101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.25" },
+    "verify": { "expression": "1/128 * 2^(5)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01111011 is 01111100; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-04",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01100100 and exponent 0010 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.03125" },
+    "verify": { "expression": "1/128 * 2^(2)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01100100 is 01100101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-05",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01110001 and exponent 0000 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.0078125" },
+    "verify": { "expression": "1/128 * 2^(0)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01110001 is 01110010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-06",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01000111 and exponent 1101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.0009765625" },
+    "verify": { "expression": "1/128 * 2^(-3)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01000111 is 01001000; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-07",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-precision-gap",
+    "expected_seconds": 150,
+    "prompt": "What is the difference between the number with mantissa 01001001 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-gap",
+    "answer": { "value": "0.00390625" },
+    "verify": { "expression": "1/128 * 2^(-1)" },
+    "marks": 1,
+    "hint": "The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.",
+    "explanation": "The next larger mantissa after 01001001 is 01001010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-precision-gap", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-precision-gap v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-precision-gap (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the last mantissa bit's worth after the exponent is applied, and the exponent and gap the explanation states are right."
+        }
+      ]
+    }
+  }
+]

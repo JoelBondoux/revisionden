@@ -417,6 +417,23 @@ ceiling 6). Each asks a different thing and has its own family:
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
 
+More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
+10 families first). Each has its own family and records what its recheck established
+(`FORM_ESTABLISHED`, version 1):
+
+- `fp-which-normalised` (`cs-fp-which-normalised`, multiple choice): which one of four listed
+  mantissas is normalised? The other three start 00 or 11. The recheck reads the mantissas back,
+  checks exactly one has first two bits that differ, and checks the first two bits the
+  explanation gives for each.
+- `fp-largest-value` (`cs-fp-largest`, numeric): the largest positive number a format can hold,
+  for mantissas of 5 to 8 bits and exponents of 3 to 5 bits (`_fp_format`). The engine decodes
+  0 then ones for both; the recheck works out (1 - 2^-(m-1)) x 2^(2^(e-1) - 1) itself.
+- `fp-compare` (`cs-fp-compare`): which of A and B is larger, drawn so the larger mantissa is the
+  smaller number (the exponents decide).
+- `fp-precision-gap` (`cs-fp-gap`, numeric): the difference between a number and the next larger
+  one with the same exponent (the last mantissa bit's worth, 1/128 x 2^e). The explanation names
+  the next mantissa, so a changed question mantissa is caught.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no

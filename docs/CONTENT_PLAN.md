@@ -299,6 +299,11 @@ four hexadecimal numbers is largest (multiple choice), what one digit is worth i
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
 
+Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
+items, which mantissa is normalised, the largest number a format holds, which of two numbers is
+larger, and the gap to the next larger number. All list `facts` and need individual human
+approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual

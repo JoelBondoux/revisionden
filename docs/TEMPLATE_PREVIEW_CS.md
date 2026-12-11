@@ -1226,6 +1226,210 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work out each number's value from its mantissa and exponent, then add.
 - Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-g-fp-which-normalised (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. Which one of these mantissas is normalised: 10000101, 11110110, 00010111 or 00100010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **10000101** | 11110110 | 00010111 | 00100010
+- **Explanation:** A normalised mantissa's first two bits differ. 10000101 starts 10, so it is normalised; 11110110 starts 11, 00010111 starts 00 and 00100010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which one of these mantissas is normalised: 11100000, 01110111, 00101111 or 11011110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 11100000 | **01110111** | 00101111 | 11011110
+- **Explanation:** A normalised mantissa's first two bits differ. 01110111 starts 01, so it is normalised; 11100000 starts 11, 00101111 starts 00 and 11011110 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which one of these mantissas is normalised: 01101111, 11010010, 00001100 or 11101001? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **01101111** | 11010010 | 00001100 | 11101001
+- **Explanation:** A normalised mantissa's first two bits differ. 01101111 starts 01, so it is normalised; 11010010 starts 11, 00001100 starts 00 and 11101001 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which one of these mantissas is normalised: 00001000, 11001101, 00111000 or 01100000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00001000 | 11001101 | 00111000 | **01100000**
+- **Explanation:** A normalised mantissa's first two bits differ. 01100000 starts 01, so it is normalised; 00001000 starts 00, 11001101 starts 11 and 00111000 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which one of these mantissas is normalised: 01100010, 00000101, 11110010 or 00101010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **01100010** | 00000101 | 11110010 | 00101010
+- **Explanation:** A normalised mantissa's first two bits differ. 01100010 starts 01, so it is normalised; 00000101 starts 00, 11110010 starts 11 and 00101010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which one of these mantissas is normalised: 11101100, 01100101, 11101111 or 00010010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 11101100 | **01100101** | 11101111 | 00010010
+- **Explanation:** A normalised mantissa's first two bits differ. 01100101 starts 01, so it is normalised; 11101100 starts 11, 11101111 starts 11 and 00010010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which one of these mantissas is normalised: 10001001, 00001100, 00111100 or 11001011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **10001001** | 00001100 | 00111100 | 11001011
+- **Explanation:** A normalised mantissa's first two bits differ. 10001001 starts 10, so it is normalised; 00001100 starts 00, 00111100 starts 00 and 11001011 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-largest-value (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.875
+- **Explanation:** The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 011, worth 3, so the largest number is 0.984375 × 2^3 = 7.875.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 30720
+- **Explanation:** The largest mantissa is 01111, worth 0.9375, and the largest exponent is 01111, worth 15, so the largest number is 0.9375 × 2^15 = 30720.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 124
+- **Explanation:** The largest mantissa is 011111, worth 0.96875, and the largest exponent is 0111, worth 7, so the largest number is 0.96875 × 2^7 = 124.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 32256
+- **Explanation:** The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 01111, worth 15, so the largest number is 0.984375 × 2^15 = 32256.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 127
+- **Explanation:** The largest mantissa is 01111111, worth 0.9921875, and the largest exponent is 0111, worth 7, so the largest number is 0.9921875 × 2^7 = 127.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.75
+- **Explanation:** The largest mantissa is 011111, worth 0.96875, and the largest exponent is 011, worth 3, so the largest number is 0.96875 × 2^3 = 7.75.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 8, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.5
+- **Explanation:** The largest mantissa is 01111, worth 0.9375, and the largest exponent is 011, worth 3, so the largest number is 0.9375 × 2^3 = 7.5.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 9, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-09`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-compare (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10111010 and exponent 0100? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is -1.53125 and B is -8.75, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which is larger, A or B, where A has mantissa 01111100 and exponent 1110, and B has mantissa 01110111 and exponent 1111? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is 0.2421875 and B is 0.46484375, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which is larger, A or B, where A has mantissa 01111111 and exponent 0000, and B has mantissa 01100011 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is 0.9921875 and B is 6.1875, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which is larger, A or B, where A has mantissa 10100011 and exponent 0100, and B has mantissa 10010100 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is -11.625 and B is -6.75, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which is larger, A or B, where A has mantissa 01001001 and exponent 0011, and B has mantissa 01001110 and exponent 0000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is 4.5625 and B is 0.609375, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10101000 and exponent 0010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is -1.53125 and B is -2.75, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which is larger, A or B, where A has mantissa 10111000 and exponent 0011, and B has mantissa 10101011 and exponent 1110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is -4.5 and B is -0.166015625, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-precision-gap (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. What is the difference between the number with mantissa 01111101 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.00390625
+- **Explanation:** The next larger mantissa after 01111101 is 01111110; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the difference between the number with mantissa 01010100 and exponent 0001 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.015625
+- **Explanation:** The next larger mantissa after 01010100 is 01010101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the difference between the number with mantissa 01111011 and exponent 0101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.25
+- **Explanation:** The next larger mantissa after 01111011 is 01111100; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the difference between the number with mantissa 01100100 and exponent 0010 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.03125
+- **Explanation:** The next larger mantissa after 01100100 is 01100101; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the difference between the number with mantissa 01110001 and exponent 0000 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.0078125
+- **Explanation:** The next larger mantissa after 01110001 is 01110010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the difference between the number with mantissa 01000111 and exponent 1101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.0009765625
+- **Explanation:** The next larger mantissa after 01000111 is 01001000; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the difference between the number with mantissa 01001001 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.00390625
+- **Explanation:** The next larger mantissa after 01001001 is 01001010; they differ by the last bit, worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa differs only in its last bit; work out what that bit is worth after the exponent moves the binary point.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
