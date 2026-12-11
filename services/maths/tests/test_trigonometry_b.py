@@ -441,3 +441,52 @@ def test_a_small_angle_expression_with_high_powers_is_refused_before_any_work():
     assert "too large" in error("small_angle", expression=heavy, answer="1")
     assert ok("small_angle", expression="(sin(2x) + cos(3x))^12", answer="(2x + 1 - 9x^2/2)^12")
     assert "too large" in error("small_angle", expression="sin(x)^13", answer="x^13")
+
+
+DEGREES = {"interval": ["0", "360"], "unit": "degrees"}
+
+
+def test_in_degrees_an_angle_is_converted_before_any_identity_is_used():
+    """Found in review: sin(x + pi) in degrees is the sine of (x + 3.14...) degrees. Worked out
+    first, it became -sin(x), and 0, 180, 360 were accepted as its solutions."""
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x + pi) = 0",
+                          **DEGREES, "solutions": ["0", "180", "360"]})["ok"]
+    assert ok("trig_solve", equation="sin(x + pi) = 0", **DEGREES,
+              solutions=["180 - pi", "360 - pi"])
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": "cos(x + pi/2) = 0",
+                          **DEGREES, "solutions": ["0", "180", "360"]})["ok"]
+    assert ok("trig_solve", equation="cos(x + pi/2) = 0", **DEGREES,
+              solutions=["90 - pi/2", "270 - pi/2"])
+    # A shift written in degrees is a shift in degrees.
+    assert ok("trig_solve", equation="sin(x + 180) = 0", **DEGREES, solutions=["0", "180", "360"])
+    assert ok("trig_solve", equation="cos(x - 90) = 1/2", **DEGREES, solutions=["30", "150"])
+    # In radians the same text is the identity it looks like.
+    assert ok("trig_solve", equation="sin(x + pi) = 0", interval=["0", "2pi"], unit="radians",
+              solutions=["0", "pi", "2pi"])
+    assert ok("trig_solve", equation="tan(x + pi/2) = 1", interval=["0", "2pi"], unit="radians",
+              solutions=["3pi/4", "7pi/4"])
+
+
+def test_in_degrees_a_solution_is_checked_against_the_equation_as_written_in_degrees():
+    # 1/sin(x + pi) is not defined at 180 - pi degrees, which read in radians looked like 0.
+    assert ok("trig_solve", equation="tan(x - 90) = 0", **DEGREES, solutions=["90", "270"])
+    assert not run_check({"id": "t", "kind": "trig_solve",
+                          "equation": "cos(x + pi)/sin(x + pi) = 0", **DEGREES,
+                          "solutions": ["90", "270"]})["ok"]
+
+
+def test_a_root_just_inside_an_open_end_is_kept():
+    """Found in review: with open ends, a scanned root close to an end was dropped whether or
+    not the end itself was a root, so a correct answer was refused."""
+    assert ok("trig_solve", equation="sin(x) = 1/2", interval=["29.999", "360"], ends="open",
+              unit="degrees", solutions=["30", "150"])
+    assert ok("trig_solve", equation="sin(x) = 1/2", interval=["0", "150.001"], ends="open",
+              unit="degrees", solutions=["30", "150"])
+    # The end itself, when it is a root, is still left out of an open interval.
+    assert ok("trig_solve", equation="sin(x) = 1/2", interval=["30", "360"], ends="open",
+              unit="degrees", solutions=["150"])
+    assert ok("trig_solve", equation="sin(x) = 0", interval=["0", "360"], ends="open",
+              unit="degrees", solutions=["180"])
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x) = 1/2",
+                          "interval": ["30", "360"], "ends": "open", "unit": "degrees",
+                          "solutions": ["30", "150"]})["ok"]

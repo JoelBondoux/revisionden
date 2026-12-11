@@ -35,8 +35,8 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 """
 
 from sympy import (
-    Abs, Expr, Function, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, nan,
-    oo, pi, preorder_traversal, simplify, sin, sqrt, tan, together, zoo,
+    Abs, Expr, Function, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, cot,
+    nan, oo, pi, preorder_traversal, simplify, sin, sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
@@ -337,12 +337,19 @@ def _letter(check: dict) -> Symbol:
     return letter(name)
 
 
-def _in_radians(expr: Expr, unit: str) -> Expr:
-    """The expression with every angle turned into radians, when the item works in degrees."""
-    if unit == "radians":
-        return expr
-    return expr.replace(lambda part: isinstance(part, TRIG),
-                        lambda part: part.func(part.args[0] * pi / 180))
+def _worked_in_radians(tree: Expr, unit: str) -> Expr:
+    """A tree as written, worked out from the inside with every angle turned into radians FIRST.
+
+    In degrees sin(x + pi) is the sine of (x + 3.14...) degrees. Worked out before the angle is
+    converted, SymPy uses the radian identity and makes it -sin(x), a different equation.
+    A cotangent that working out produces (tan(x + pi/2)) is written as cos over sin.
+    """
+    if not tree.args:
+        return tree
+    parts = [_worked_in_radians(part, unit) for part in tree.args]
+    if isinstance(tree, TRIG) and unit == "degrees":
+        parts = [parts[0] * pi / 180]
+    return tree.func(*parts).replace(cot, lambda angle: cos(angle) / sin(angle))
 
 
 def trig_solutions(check: dict) -> list[Expr]:
@@ -360,13 +367,17 @@ def _solutions(check: dict):
     if not isinstance(text, str) or text.count("=") != 1:
         raise ValueError("equation must have exactly one = sign")
     left, _, right = text.partition("=")
-    equation = read(left) - read(right)
-    if not equation.free_symbols <= {x} or not equation.has(*TRIG):
+    read(left), read(right)                      # the reader's own refusals, in its own words
+    # The equation in radians, from what is written: angles are converted before anything is
+    # worked out, so no radian identity is used on an angle given in degrees.
+    in_radians = (_worked_in_radians(read(left, evaluate=False), unit)
+                  - _worked_in_radians(read(right, evaluate=False), unit))
+    if not in_radians.free_symbols <= {x} or not in_radians.has(*TRIG):
         raise ValueError(f"equation must be a trigonometric equation in {x} only")
-    stand_ins = {wave: Symbol(f"w{n}_") for n, wave in enumerate(equation.atoms(*TRIG))}
-    if unit == "degrees" and x in equation.subs(stand_ins).free_symbols:
+    stand_ins = {wave: Symbol(f"w{n}_") for n, wave in enumerate(in_radians.atoms(*TRIG))}
+    if unit == "degrees" and x in in_radians.subs(stand_ins).free_symbols:
         raise ValueError("with degrees, the unknown may only appear inside sin, cos and tan")
-    if same_value(equation, read("0")):
+    if same_value(in_radians, read("0")):
         raise ValueError("the equation is true for every value, so it has no set of solutions")
     ends = check.get("interval")
     if not isinstance(ends, list) or len(ends) != 2:
@@ -378,7 +389,6 @@ def _solutions(check: dict):
         raise ValueError("ends must be closed, open, left_open or right_open")
     left_open, right_open = ENDS[check.get("ends", "closed")]
     span = Interval(low, high, left_open, right_open)
-    in_radians = _in_radians(equation, unit)
     # What bounds the work, refused before any solving: every angle is a multiple of the unknown
     # plus a constant; the interval holds only so many turns of any wave (each turn is a few
     # solutions, and the scan must be fine enough to see them all); and powers stay small.
@@ -406,8 +416,8 @@ def _solutions(check: dict):
         raise ValueError("the engine could not solve this equation completely on the "
                          f"interval: {err}") from err
     # A solution must satisfy the equation as written: every part real and finite there.
-    parts = [_in_radians(piece, unit) for side in (left, right)
-             for piece in restricted_parts(read(side, evaluate=False))]
+    parts = [_worked_in_radians(piece, unit) for side in (left, right)
+             for piece in _restricted_as_written(read(side, evaluate=False))]
     kept = []
     for solution in found:
         values = [part.subs(x, solution) for part in parts]
@@ -416,9 +426,15 @@ def _solutions(check: dict):
     # Cross-check by scanning: the exact set must be the whole set, or it is an error.
     low_f, high_f = float(low), float(high)
     tolerance = (high_f - low_f) / SCAN
+    # An open end that is itself a root is left out, and so is its trace in the scan. A root
+    # that is merely close to an open end is inside the interval and stays.
+    def root_at(end: Expr) -> bool:
+        value = in_radians.subs(x, end)
+        return not value.has(zoo, nan, oo, -oo) and same_value(value, read("0"))
+    drop_low, drop_high = left_open and root_at(low), right_open and root_at(high)
     scanned = [root for root in scanned_roots(in_radians, x, low_f, high_f)
-               if not (left_open and abs(root - low_f) < tolerance / 10)
-               and not (right_open and abs(root - high_f) < tolerance / 10)]
+               if not (drop_low and abs(root - low_f) < tolerance / 10)
+               and not (drop_high and abs(root - high_f) < tolerance / 10)]
     exact = [float(solution) for solution in kept]
     if len(scanned) != len(exact) or any(
             min((abs(root - value) for value in exact), default=1) > tolerance for root in scanned):
