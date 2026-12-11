@@ -17,6 +17,7 @@
     "marks": 1,
     "explanation": "Substitute θ = π/3: r = 1 + 2 cos(π/3) = 1 + 2 × 1/2 = 2.",
     "hint": "Substitute the angle into the equation. Work out the angle inside the sine or cosine first.",
+    "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -90,6 +91,7 @@
     "marks": 1,
     "explanation": "Substitute θ = π/4: r = 3 sin(π/2) = 3 × 1 = 3.",
     "hint": "Substitute the angle into the equation. Work out the angle inside the sine or cosine first.",
+    "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -163,6 +165,7 @@
     "marks": 1,
     "explanation": "Substitute θ = π: r = 2(1 + cos π) = 2(1 - 1) = 0.",
     "hint": "Substitute the angle into the equation. Work out the angle inside the sine or cosine first.",
+    "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -236,6 +239,7 @@
     "marks": 1,
     "explanation": "Substitute θ = 3π/2: r = 3 + 2 sin(3π/2) = 3 + 2 × (-1) = 1.",
     "hint": "Substitute the angle into the equation. Work out the angle inside the sine or cosine first.",
+    "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -309,6 +313,7 @@
     "marks": 1,
     "explanation": "Substitute θ = π/9: r = 4 cos(π/3) = 4 × 1/2 = 2.",
     "hint": "Substitute the angle into the equation. Work out the angle inside the sine or cosine first.",
+    "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -387,6 +392,7 @@
     ],
     "explanation": "r = 0 when cos θ = -1/2. The smallest positive angle with this cosine is 2π/3, so k = 2/3.",
     "hint": "Set r = 0 and solve the trigonometric equation for the smallest positive θ.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -465,6 +471,7 @@
     ],
     "explanation": "r = 0 when sin θ = 1/2. The smallest positive angle with this sine is π/6, so k = 1/6.",
     "hint": "Set r = 0 and solve the trigonometric equation for the smallest positive θ.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -543,6 +550,7 @@
     ],
     "explanation": "r = 0 when cos θ = √3/2. The smallest positive angle with this cosine is π/6, so k = 1/6.",
     "hint": "Set r = 0 and solve the trigonometric equation for the smallest positive θ.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -621,6 +629,7 @@
     ],
     "explanation": "r = 0 when sin θ = -1/√2. Sine is negative in the third and fourth quadrants; the smallest positive angle is π + π/4 = 5π/4, so k = 5/4.",
     "hint": "Set r = 0 and solve the trigonometric equation for the smallest positive θ.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -696,6 +705,7 @@
     "marks": 1,
     "explanation": "r is the distance from the pole. r = 5 for every θ means every point is 5 units from the pole, in every direction: a circle with centre the pole and radius 5.",
     "hint": "r is the distance from the pole. What shape has every point the same distance from one point?",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -763,6 +773,7 @@
     "marks": 1,
     "explanation": "θ is the angle measured from the initial line. θ = π/4 with any r ≥ 0 gives every point in that one direction from the pole: a half-line starting at the pole.",
     "hint": "θ fixes the direction from the pole; r can be any distance.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -830,6 +841,7 @@
     "marks": 1,
     "explanation": "At θ = 0, r = 0, so the curve starts at the pole. As θ increases r increases steadily, so each turn is further from the pole than the last: a spiral. It does not close up, because r keeps growing.",
     "hint": "What happens to the distance from the pole as the angle increases?",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -897,6 +909,7 @@
     "marks": 1,
     "explanation": "At θ = π, cos θ = -1, so r = 0 and the curve passes through the pole. cos(-θ) = cos θ, so the points at θ and -θ have the same r: the curve is symmetrical about the initial line. r is largest (4) at θ = 0 and is never negative because 1 + cos θ ≥ 0.",
     "hint": "Work out r at θ = 0 and θ = π, and compare r at θ and at -θ.",
+    "relies_on": ["alevel-further-maths-result-polar-curves"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G2 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

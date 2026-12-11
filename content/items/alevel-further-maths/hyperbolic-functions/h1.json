@@ -17,6 +17,7 @@
     "marks": 1,
     "explanation": "e^(ln 2) = 2 and e^(-ln 2) = 1/2. So cosh(ln 2) = (e^(ln 2) + e^(-ln 2))/2 = (2 + 1/2)/2 = 5/4.",
     "hint": "Write cosh x using e^x and e^-x, then use e^(ln 2) = 2.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -90,6 +91,7 @@
     "marks": 1,
     "explanation": "e^(ln 3) = 3 and e^(-ln 3) = 1/3. So sinh(ln 3) = (e^(ln 3) - e^(-ln 3))/2 = (3 - 1/3)/2 = 4/3.",
     "hint": "Write sinh x using e^x and e^-x, then use e^(ln 3) = 3.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -163,6 +165,7 @@
     "marks": 1,
     "explanation": "e^(ln 3) = 3 and e^(-ln 3) = 1/3. So tanh(ln 3) = (e^(ln 3) - e^(-ln 3))/(e^(ln 3) + e^(-ln 3)) = (3 - 1/3)/(3 + 1/3) = (8/3)/(10/3) = 4/5.",
     "hint": "Write tanh x using e^x and e^-x, then use e^(ln 3) = 3.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -236,6 +239,7 @@
     "marks": 1,
     "explanation": "e^(ln 5) = 5 and e^(-ln 5) = 1/5. So cosh(ln 5) = (e^(ln 5) + e^(-ln 5))/2 = (5 + 1/5)/2 = 13/5.",
     "hint": "Write cosh x using e^x and e^-x, then use e^(ln 5) = 5.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -308,6 +312,10 @@
     "marks": 1,
     "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So cosh^2 x = 1 + (3/4)^2 = 25/16. cosh x is never negative, so cosh x = 5/4.",
     "hint": "Use the link between cosh^2 x and sinh^2 x that follows from the definitions.",
+    "relies_on": [
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -380,6 +388,10 @@
     "marks": 1,
     "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So sinh^2 x = (13/5)^2 - 1 = 144/25 and sinh x = ±12/5. For x > 0, e^x > e^-x, so sinh x is positive: sinh x = 12/5.",
     "hint": "Find sinh^2 x first, then decide the sign from x > 0.",
+    "relies_on": [
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -456,6 +468,10 @@
     ],
     "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So cosh^2 x = 1 + (5/12)^2 = 169/144 and cosh x = 13/12 (cosh x is never negative). Then tanh x = sinh x / cosh x = (5/12)/(13/12) = 5/13.",
     "hint": "Find cosh x first, then use tanh x = sinh x / cosh x.",
+    "relies_on": [
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -528,6 +544,10 @@
     "marks": 1,
     "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So sinh^2 x = (5/3)^2 - 1 = 16/9 and sinh x = ±4/3. For x < 0, e^x < e^-x, so sinh x is negative: sinh x = -4/3.",
     "hint": "Find sinh^2 x first, then decide the sign from x < 0.",
+    "relies_on": [
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -598,6 +618,7 @@
     "marks": 1,
     "explanation": "cosh x = (e^x + e^-x)/2. At x = 0 this is 1. For any other x, e^x + e^-x is greater than 2 (because (e^(x/2) - e^(-x/2))^2 > 0), so cosh x > 1. As x gets large, cosh x grows without limit. The range is f(x) ≥ 1.",
     "hint": "Find cosh 0, then think about whether cosh x can be smaller than that.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -660,6 +681,7 @@
     "marks": 1,
     "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). The top is always smaller in size than the bottom, so tanh x lies strictly between -1 and 1. As x gets large tanh x gets close to 1, and as x gets large and negative it gets close to -1, without reaching either. The range is -1 < g(x) < 1.",
     "hint": "Write tanh x using its exponential definition, then compare the size of the top and the bottom.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -727,6 +749,7 @@
     "marks": 1,
     "explanation": "sinh 0 = (1 - 1)/2 = 0, so the graph passes through the origin. sinh(-x) = (e^-x - e^x)/2 = -sinh x, so the graph has rotational symmetry of order 2 about the origin. It increases for all x, so it has no turning point and no asymptote.",
     "hint": "Work out sinh 0 and compare sinh(-x) with sinh x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -789,6 +812,7 @@
     "marks": 1,
     "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). As x gets large, e^-x becomes very small, so tanh x approaches e^x/e^x = 1. As x gets large and negative, e^x becomes very small, so tanh x approaches -e^-x/e^-x = -1. The asymptotes are y = 1 and y = -1.",
     "hint": "Write tanh x using its exponential definition. What happens to it when x is very large, and when x is very large and negative?",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -851,6 +875,7 @@
     "marks": 1,
     "explanation": "cosh x = (e^x + e^-x)/2. At x = 0 this is (1 + 1)/2 = 1. For any other x, e^x + e^-x is greater than 2, so cosh x > 1. The least value is 1, at x = 0: the minimum point is (0, 1).",
     "hint": "Find cosh 0. Can cosh x be smaller than that?",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -923,6 +948,7 @@
     ],
     "explanation": "Write sinh x = (e^x - e^-x)/2, so e^x - e^-x = 3/2. Multiply by 2e^x: 2e^(2x) - 3e^x - 2 = 0, which factorises as (2e^x + 1)(e^x - 2) = 0. e^x is always positive, so e^x = 2 and x = ln 2.",
     "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1003,6 +1029,7 @@
     ],
     "explanation": "Write cosh x = (e^x + e^-x)/2, so e^x + e^-x = 5/2. Multiply by 2e^x: 2e^(2x) - 5e^x + 2 = 0, which factorises as (2e^x - 1)(e^x - 2) = 0. So e^x = 2 or e^x = 1/2, giving x = ln 2 or x = ln(1/2) = -ln 2.",
     "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1083,6 +1110,7 @@
     ],
     "explanation": "Use the definitions: 3(e^x - e^-x)/2 - (e^x + e^-x)/2 = 1, which simplifies to e^x - 2e^-x = 1. Multiply by e^x: e^(2x) - e^x - 2 = 0, so (e^x - 2)(e^x + 1) = 0. e^x is always positive, so e^x = 2 and x = ln 2.",
     "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1163,6 +1191,7 @@
     ],
     "explanation": "Use the definitions: (e^x + e^-x) + (e^x - e^-x)/2 = 2, which simplifies to 3e^x + e^-x = 4. Multiply by e^x: 3e^(2x) - 4e^x + 1 = 0, so (3e^x - 1)(e^x - 1) = 0. So e^x = 1 or e^x = 1/3, giving x = 0 or x = ln(1/3) = -ln 3.",
     "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1243,6 +1272,7 @@
     ],
     "explanation": "Write tanh x = (e^x - e^-x)/(e^x + e^-x) = (e^(2x) - 1)/(e^(2x) + 1). Then 5(e^(2x) - 1) = 3(e^(2x) + 1), so 2e^(2x) = 8 and e^(2x) = 4. So 2x = ln 4 and x = (1/2) ln 4 = ln 2.",
     "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "relies_on": ["alevel-further-maths-result-hyperbolic-definitions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

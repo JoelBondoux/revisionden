@@ -21,6 +21,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 3"],
     "explanation": "The mean value of f over a ≤ x ≤ b is the integral of f from a to b divided by b - a. The integral of x² from 0 to 3 is 9. Divide by 3 - 0: the mean value is 3.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -98,6 +99,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 17"],
     "explanation": "The mean value of f over a ≤ x ≤ b is the integral of f from a to b divided by b - a. The integral of 3x² + 2x from 1 to 3 is [x³ + x²] = 36 - 2 = 34. Divide by 3 - 1: the mean value is 17.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -175,6 +177,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 2"],
     "explanation": "The mean value of f over a ≤ x ≤ b is the integral of f from a to b divided by b - a. The integral of √x from 0 to 9 is (2/3) × 27 = 18. Divide by 9 - 0: the mean value is 2.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -252,6 +255,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 1/4"],
     "explanation": "The mean value of f over a ≤ x ≤ b is the integral of f from a to b divided by b - a. The integral of 1/x² from 1 to 4 is [-1/x] = -1/4 + 1 = 3/4. Divide by 4 - 1: the mean value is 1/4.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -330,6 +334,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 2"],
     "explanation": "The integral of sin x from 0 to π is [-cos x] = 1 + 1 = 2. Divide by π - 0: the mean value is 2/π, so k = 2.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -408,6 +413,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 2"],
     "explanation": "The integral of cos 2x from 0 to π/4 is [(1/2) sin 2x] = 1/2. Divide by π/4: the mean value is (1/2) × (4/π) = 2/π, so k = 2.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -486,6 +492,7 @@
     "mark_scheme": ["M1 for integrating correctly", "A1 for 2.16"],
     "explanation": "The integral of e^x from 0 to ln 4 is 4 - 1 = 3. Divide by ln 4: the mean value is 3/ln 4 = 2.164..., which is 2.16 to 3 significant figures.",
     "hint": "Mean value = (1/(b - a)) × the integral of f(x) from a to b.",
+    "relies_on": ["alevel-further-maths-result-mean-value-of-a-function"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E3 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

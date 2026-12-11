@@ -21,6 +21,7 @@
     ],
     "explanation": "Replace the upper limit by t: the integral of 1/x² from 1 to t is [-1/x] from 1 to t = 1 - 1/t. As t tends to infinity, 1/t tends to 0, so the value is 1.",
     "hint": "Integrate up to t instead of infinity, then let t tend to infinity.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -99,6 +100,7 @@
     ],
     "explanation": "Replace the upper limit by t: the integral of e^(-2x) from 0 to t is [-(1/2)e^(-2x)] from 0 to t = 1/2 - (1/2)e^(-2t). As t tends to infinity, e^(-2t) tends to 0, so the value is 1/2.",
     "hint": "Integrate up to t instead of infinity, then let t tend to infinity.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -177,6 +179,7 @@
     ],
     "explanation": "Replace the upper limit by t: the integral of 4/x³ from 2 to t is [-2/x²] from 2 to t = 1/2 - 2/t². As t tends to infinity, 2/t² tends to 0, so the value is 1/2.",
     "hint": "Integrate up to t instead of infinity, then let t tend to infinity.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -254,6 +257,7 @@
     ],
     "explanation": "Replace the upper limit by t: the integral of 3/x⁴ from 1 to t is [-1/x³] from 1 to t = 1 - 1/t³. As t tends to infinity, 1/t³ tends to 0, so the value is 1.",
     "hint": "Integrate up to t instead of infinity, then let t tend to infinity.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -331,6 +335,7 @@
     ],
     "explanation": "Replace the lower limit by t: the integral of 1/√x from t to 4 is [2√x] from t to 4 = 4 - 2√t. As t tends to 0, 2√t tends to 0, so the value is 4.",
     "hint": "Integrate from t instead of 0, then let t tend to 0.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -408,6 +413,7 @@
     ],
     "explanation": "Replace the lower limit by t: the integral of 1/√x from t to 9 is [2√x] from t to 9 = 6 - 2√t. As t tends to 0, 2√t tends to 0, so the value is 6.",
     "hint": "Integrate from t instead of 0, then let t tend to 0.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -485,6 +491,7 @@
     ],
     "explanation": "Replace the lower limit by t: the integral of 1/√(x - 1) from t to 5 is [2√(x - 1)] from t to 5 = 4 - 2√(t - 1). As t tends to 1, √(t - 1) tends to 0, so the value is 4.",
     "hint": "Integrate from t instead of 1, then let t tend to 1.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -562,6 +569,7 @@
     ],
     "explanation": "Replace the upper limit by t: the integral of 1/√(4 - x) from 0 to t is [-2√(4 - x)] from 0 to t = 4 - 2√(4 - t). As t tends to 4, √(4 - t) tends to 0, so the value is 4.",
     "hint": "Integrate up to t instead of 4, then let t tend to 4.",
+    "relies_on": ["alevel-further-maths-result-improper-integral"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E1 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

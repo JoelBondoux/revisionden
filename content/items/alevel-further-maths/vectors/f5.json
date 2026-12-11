@@ -19,6 +19,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 5"],
     "explanation": "A point on l is (1 + λ, λ, 2 - λ). Substitute into the plane: 5 + λ = 10, so λ = 5.",
     "hint": "Write x, y and z in terms of λ and substitute them into the equation of the plane.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -93,6 +97,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 5", "A1 for 6"],
     "explanation": "A point on l is (1 + λ, λ, 2 - λ). Substitute into the plane: 5 + λ = 10, so λ = 5. The point is (1, 0, 2) + 5(1, 1, -1) = (6, 5, -3), so the x-coordinate is 6.",
     "hint": "Find λ by substituting the line into the plane, then put λ back into the line.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -168,6 +176,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 3"],
     "explanation": "A point on l is (2 + λ, 1 - λ, 2λ). Substitute into the plane: 5 + 3λ = 14, so λ = 3.",
     "hint": "Write x, y and z in terms of λ and substitute them into the equation of the plane.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -242,6 +254,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 3", "A1 for 6"],
     "explanation": "A point on l is (2 + λ, 1 - λ, 2λ). Substitute into the plane: 5 + 3λ = 14, so λ = 3. The point is (2, 1, 0) + 3(1, -1, 2) = (5, -2, 6), so the z-coordinate is 6.",
     "hint": "Find λ by substituting the line into the plane, then put λ back into the line.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -317,6 +333,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 3"],
     "explanation": "A point on l is (2λ, 3 + λ, 1 + λ). Substitute into the plane: 4λ = 12, so λ = 3.",
     "hint": "Write x, y and z in terms of λ and substitute them into the equation of the plane.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -391,6 +411,10 @@
     "mark_scheme": ["M1 for substituting the line into the plane", "A1 for λ = 3", "A1 for 6"],
     "explanation": "A point on l is (2λ, 3 + λ, 1 + λ). Substitute into the plane: 4λ = 12, so λ = 3. The point is (0, 3, 1) + 3(2, 1, 1) = (6, 6, 4), so the y-coordinate is 6.",
     "hint": "Find λ by substituting the line into the plane, then put λ back into the line.",
+    "relies_on": [
+      "alevel-further-maths-result-line-meets-plane",
+      "alevel-further-maths-result-vector-equation-of-a-line"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -464,6 +488,7 @@
     "mark_scheme": ["M1 for |n · p - d| and the magnitude of the normal", "A1 for 3"],
     "explanation": "The distance from (a, b, c) to the plane n1 x + n2 y + n3 z = d is |n1 a + n2 b + n3 c - d| divided by the magnitude of the normal. Here the top is |18 - 9| = 9 and the magnitude of (2, -1, 2) is 3, so the distance is 3.",
     "hint": "Substitute the point into the left-hand side of the plane, subtract the right-hand side, take the size, and divide by the magnitude of the normal.",
+    "relies_on": ["alevel-further-maths-result-distance-from-a-point-to-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -537,6 +562,7 @@
     "mark_scheme": ["M1 for |n · p - d| and the magnitude of the normal", "A1 for 2"],
     "explanation": "The distance from (a, b, c) to the plane n1 x + n2 y + n3 z = d is |n1 a + n2 b + n3 c - d| divided by the magnitude of the normal. Here the top is |9 - 3| = 6 and the magnitude of (1, 2, 2) is 3, so the distance is 2.",
     "hint": "Substitute the point into the left-hand side of the plane, subtract the right-hand side, take the size, and divide by the magnitude of the normal.",
+    "relies_on": ["alevel-further-maths-result-distance-from-a-point-to-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -610,6 +636,7 @@
     "mark_scheme": ["M1 for |n · p - d| and the magnitude of the normal", "A1 for 2"],
     "explanation": "The distance from (a, b, c) to the plane n1 x + n2 y + n3 z = d is |n1 a + n2 b + n3 c - d| divided by the magnitude of the normal. Here the top is |0 - 14| = 14 and the magnitude of (2, 3, 6) is 7, so the distance is 2.",
     "hint": "Substitute the point into the left-hand side of the plane, subtract the right-hand side, take the size, and divide by the magnitude of the normal.",
+    "relies_on": ["alevel-further-maths-result-distance-from-a-point-to-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -683,6 +710,7 @@
     "mark_scheme": ["M1 for |n · p - d| and the magnitude of the normal", "A1 for 5"],
     "explanation": "The distance from (a, b, c) to the plane n1 x + n2 y + n3 z = d is |n1 a + n2 b + n3 c - d| divided by the magnitude of the normal. Here the top is |26 - 1| = 25 and the magnitude of (4, 0, 3) is 5, so the distance is 5.",
     "hint": "Substitute the point into the left-hand side of the plane, subtract the right-hand side, take the size, and divide by the magnitude of the normal.",
+    "relies_on": ["alevel-further-maths-result-distance-from-a-point-to-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -761,6 +789,7 @@
     ],
     "explanation": "Let A be the point (1, 0, 0) on the line and let F be the foot of the perpendicular from P. AP = (4, 2, 5). F is the point where PF is perpendicular to the direction (1, 2, 2): λ = (AP · d)/(d · d) = 18/9 = 2, so F is (3, 4, 4). Then PF = (2, -2, 1), with magnitude √9 = 3.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
+    "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -839,6 +868,7 @@
     ],
     "explanation": "Let A be the point (0, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (4, 5, -2). F is the point where PF is perpendicular to the direction (2, 1, 2): λ = (AP · d)/(d · d) = 9/9 = 1, so F is (2, 2, 3). Then PF = (2, 4, -4), with magnitude √36 = 6.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
+    "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -917,6 +947,7 @@
     ],
     "explanation": "Let A be the point (1, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (5, 3, 4). F is the point where PF is perpendicular to the direction (0, 3, 4): λ = (AP · d)/(d · d) = 25/25 = 1, so F is (1, 4, 5). Then PF = (5, 0, 0), with magnitude √25 = 5.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
+    "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1016,6 +1047,10 @@
     "marks": 1,
     "explanation": "(1, 1, -1) · (1, 0, 1) = 0 and (1, 1, -1) · (0, 1, 1) = 0, so (1, 1, -1) is perpendicular to both directions. Each other option has a scalar product with one of the directions that is not 0.",
     "hint": "Work out the scalar product of each option with both direction vectors.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1115,6 +1150,10 @@
     "marks": 1,
     "explanation": "(2, -1, 1) · (1, 2, 0) = 0 and (2, -1, 1) · (0, 1, 1) = 0, so (2, -1, 1) is perpendicular to both directions. Each other option has a scalar product with one of the directions that is not 0.",
     "hint": "Work out the scalar product of each option with both direction vectors.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1193,6 +1232,10 @@
     ],
     "explanation": "Take a point on each line: (0, 0, 0) and (3, 3, 0). The vector between them is (3, 3, 0). The shortest distance is the size of the component of this vector along the common perpendicular (1, 1, -1): |(3, 3, 0) · (1, 1, -1)| divided by the magnitude of (1, 1, -1), which is 6/√3 = 3.46.",
     "hint": "Take the vector joining a point on each line and find the size of its component along the common perpendicular.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1271,6 +1314,10 @@
     ],
     "explanation": "Take a point on each line: (1, 0, 2) and (4, 1, 6). The vector between them is (3, 1, 4). The shortest distance is the size of the component of this vector along the common perpendicular (2, -1, 1): |(3, 1, 4) · (2, -1, 1)| divided by the magnitude of (2, -1, 1), which is 9/√6 = 3.67.",
     "hint": "Take the vector joining a point on each line and find the size of its component along the common perpendicular.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1348,6 +1395,10 @@
     ],
     "explanation": "Take a point on each line: (1, 2, 0) and (0, 0, 4). The vector between them is (-1, -2, 4). The shortest distance is the size of the component of this vector along the common perpendicular (0, 0, 1): |(-1, -2, 4) · (0, 0, 1)| divided by the magnitude of (0, 0, 1), which is 4/1 = 4.",
     "hint": "Take the vector joining a point on each line and find the size of its component along the common perpendicular.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1426,6 +1477,10 @@
     ],
     "explanation": "The distance between parallel lines is the distance from any point on one line to the other line. Take A(1, 0, 0) on l1 and B(5, 2, 5) on l2: AB = (4, 2, 5). The component of AB along the direction (1, 2, 2) is 18/3, so the square of the distance is 45 - 18²/9 = 9 and the distance is 3.",
     "hint": "Pick a point on each line. Remove from the vector joining them the part that runs along the lines.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1504,6 +1559,10 @@
     ],
     "explanation": "The distance between parallel lines is the distance from any point on one line to the other line. Take A(0, 1, 1) on l1 and B(4, 6, -1) on l2: AB = (4, 5, -2). The component of AB along the direction (2, 1, 2) is 9/3, so the square of the distance is 45 - 9²/9 = 36 and the distance is 6.",
     "hint": "Pick a point on each line. Remove from the vector joining them the part that runs along the lines.",
+    "relies_on": [
+      "alevel-further-maths-result-shortest-distances-with-lines",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

@@ -386,3 +386,50 @@ test('the blind-answer instructions never hand the model the keyed answer of an 
   }
   assert.deepEqual(given, []);
 });
+
+// Declaration pass (lead ruling 2026-12-11, decision 0009): a standard result an item rests on is
+// declared once in content/standard-results/alevel-further-maths.json and named in relies_on.
+// Which results a learning point uses is recorded in further-maths-relies.json.
+const here = dirname(fileURLToPath(import.meta.url));
+const readJson = (path) => JSON.parse(readFileSync(join(here, path), 'utf8'));
+
+test('every Further Maths item names the standard results its learning point rests on', () => {
+  const relies = readJson('further-maths-relies.json');
+  const results = readJson('../../content/standard-results/alevel-further-maths.json').results;
+  const known = new Set(results.map((r) => r.id));
+  const used = new Set();
+  for (const { data } of items) {
+    const point = data.learning_point.replace('alevel-fm-core-', '');
+    // A new learning point must say which results it rests on before its items can be written.
+    assert.ok(relies[point], `${point} is not in further-maths-relies.json`);
+    assert.deepEqual(data.relies_on, relies[point], data.id);
+    for (const id of data.relies_on) {
+      assert.ok(known.has(id), `${data.id} relies on unknown result ${id}`);
+      used.add(id);
+    }
+  }
+  // Nothing is declared that no item uses.
+  assert.deepEqual(
+    results.map((r) => r.id).filter((id) => !used.has(id)),
+    [],
+  );
+});
+
+test('Further Maths standard results are proved by the engine where the route says so, and none is verified yet', () => {
+  const { subject, results } = readJson('../../content/standard-results/alevel-further-maths.json');
+  assert.equal(subject, 'alevel-further-maths');
+  assert.ok(results.length >= 60, `only ${results.length} results`);
+  for (const r of results) {
+    const passed = (name) =>
+      r.verification.checks.some((c) => c.name === name && c.result === 'pass');
+    if (r.route === 'engine') assert.ok(passed('maths-engine'), `${r.id} has no engine proof`);
+    if (r.route === 'quote') assert.ok(passed('quote-check'), `${r.id} has no quote check`);
+    if (r.route === 'definition') assert.equal(r.needs_human_approval, true, r.id);
+    // The owner has not signed the list, and no model check has been run.
+    assert.equal(r.verification.status, 'draft', r.id);
+    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    // Pearson is never quoted.
+    for (const c of r.citations ?? [])
+      assert.match(c.url, /^https:\/\/assets\.publishing\.service\.gov\.uk\//);
+  }
+});

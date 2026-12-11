@@ -17,6 +17,7 @@
     "marks": 1,
     "explanation": "Multiply matching components and add: 1 × 2 + 2 × (-1) + 3 × 4 = 12.",
     "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -90,6 +91,7 @@
     "marks": 1,
     "explanation": "Multiply matching components and add: 3 × 1 + 0 × 5 + (-2) × 2 = -1.",
     "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -163,6 +165,7 @@
     "marks": 1,
     "explanation": "Multiply matching components and add: (-2) × 3 + 4 × 2 + 1 × (-5) = -3.",
     "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -241,6 +244,10 @@
     ],
     "explanation": "The scalar product of (1, 2, 2) and (2, 3, 6) is 20. Their magnitudes are 3 and 7. cos θ = |20|/(3 × 7) = 0.9524, so θ = 17.75°, which is 17.8° to 1 decimal place.",
     "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -319,6 +326,10 @@
     ],
     "explanation": "The scalar product of (1, 2, -2) and (3, 0, 4) is -5. Their magnitudes are 3 and 5. cos θ = |-5|/(3 × 5) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
     "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -397,6 +408,10 @@
     ],
     "explanation": "The scalar product of (1, 0, 1) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
     "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -475,6 +490,10 @@
     ],
     "explanation": "The scalar product of (2, -1, 2) and (1, 2, 2) is 4. Their magnitudes are 3 and 3. cos θ = |4|/(3 × 3) = 0.4444, so θ = 63.61°, which is 63.6° to 1 decimal place.",
     "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -553,6 +572,10 @@
     ],
     "explanation": "The scalar product of (1, 1, 0) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
     "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -631,6 +654,10 @@
     ],
     "explanation": "The scalar product of (1, 1, 1) and (1, -1, 1) is 1. Their magnitudes are √3 and √3. cos θ = |1|/(√3 × √3) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
     "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -709,6 +736,10 @@
     ],
     "explanation": "The scalar product of (1, 2, 2) and (2, 1, 2) is 8. Their magnitudes are 3 and 3. The angle between the line and the normal to the plane has cosine |8|/(3 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.8889) = 62.73°, which is 62.7° to 1 decimal place.",
     "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -787,6 +818,10 @@
     ],
     "explanation": "The scalar product of (1, 0, 1) and (0, 0, 1) is 1. Their magnitudes are √2 and 1. The angle between the line and the normal to the plane has cosine |1|/(√2 × 1). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.7071) = 45.00°, which is 45.0° to 1 decimal place.",
     "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -865,6 +900,10 @@
     ],
     "explanation": "The scalar product of (2, 3, 6) and (1, 2, 2) is 20. Their magnitudes are 7 and 3. The angle between the line and the normal to the plane has cosine |20|/(7 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.9524) = 72.25°, which is 72.2° to 1 decimal place.",
     "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

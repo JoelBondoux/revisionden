@@ -16,6 +16,10 @@
     "marks": 1,
     "explanation": "When complex numbers are multiplied, their moduli multiply (and their arguments add). |z| = 3 and |w| = 4, so |zw| = 3 × 4 = 12.",
     "hint": "When you multiply two complex numbers, what happens to their moduli?",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -107,6 +111,10 @@
     "marks": 1,
     "explanation": "Multiply the moduli: 2 × 5 = 10. Add the arguments: π/6 + π/3 = π/2. So zw = 10(cos(π/2) + i sin(π/2)).",
     "hint": "To multiply in modulus-argument form, do one thing to the moduli and a different thing to the arguments.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -197,6 +205,10 @@
     "marks": 1,
     "explanation": "Arguments add when you multiply: 2π/3 + π/2 = 7π/6. That is more than π, so subtract 2π: 7π/6 - 2π = -5π/6.",
     "hint": "Add the arguments. If the total is more than π, take off a full turn to bring it into the principal range.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -288,6 +300,10 @@
     "marks": 1,
     "explanation": "Multiply the moduli: 2 × 3 = 6. Add the arguments: π/4 + π/4 = π/2. So zw = 6(cos(π/2) + i sin(π/2)) = 6(0 + i) = 6i.",
     "hint": "Multiply the moduli and add the arguments first. Then work out the cosine and sine exactly.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -376,6 +392,10 @@
     "marks": 1,
     "explanation": "When complex numbers are divided, their moduli divide (and their arguments subtract). |z| = 12 and |w| = 3, so |z/w| = 12/3 = 4.",
     "hint": "When you divide two complex numbers, what happens to their moduli?",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -467,6 +487,10 @@
     "marks": 1,
     "explanation": "Divide the moduli: 8/2 = 4. Subtract the arguments: 5π/6 - π/3 = 5π/6 - 2π/6 = 3π/6 = π/2. So z/w = 4(cos(π/2) + i sin(π/2)).",
     "hint": "To divide in modulus-argument form, do one thing to the moduli and a different thing to the arguments.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -557,6 +581,10 @@
     "marks": 1,
     "explanation": "Arguments subtract when you divide: π/4 - 5π/6 = 3π/12 - 10π/12 = -7π/12. This is already between -π and π.",
     "hint": "When you divide, subtract the argument of the bottom from the argument of the top. Use a common denominator.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -648,6 +676,10 @@
     "marks": 1,
     "explanation": "Divide the moduli: 6/2 = 3. Subtract the arguments: π - π/2 = π/2. So z/w = 3(cos(π/2) + i sin(π/2)) = 3(0 + i) = 3i.",
     "hint": "Divide the moduli and subtract the arguments first. Then work out the cosine and sine exactly.",
+    "relies_on": [
+      "alevel-further-maths-result-modulus-argument-product",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

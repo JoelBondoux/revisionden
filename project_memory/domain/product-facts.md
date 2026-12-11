@@ -1050,6 +1050,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths standard results (S7, lead ruling 2026-12-11): **no Further Maths item
+  leaves draft until every standard result it rests on is verified.** 60 results for strands B
+  to H are declared once in `content/standard-results/alevel-further-maths.json`, and each of
+  the 488 draft items names the ones it uses in `relies_on` (the map from learning point to
+  results is `scripts/content/further-maths-relies.json`; a test fails on any item that differs
+  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 16 definition, 23
+  fact-check. None is verified: the list has not been signed off by the owner, and the quote and
+  fact-check routes need model checks that have not been run (no model-paid run without a
+  recorded owner approval).
 - A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
   `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
   hint and an explanation. For 44 the maths engine differentiates or integrates the function in

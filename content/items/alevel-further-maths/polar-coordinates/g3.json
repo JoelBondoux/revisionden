@@ -27,6 +27,7 @@
     ],
     "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 4 + 4 cos θ + cos² θ, and cos² θ = (1 + cos 2θ)/2. Over a full turn cos θ and cos 2θ integrate to 0, so the integral of r² is 4(2π) + (1/2)(2π) = 9π. Half of this is 9π/2, so k = 9/2.",
     "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -110,6 +111,7 @@
     ],
     "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 1 + 2 sin θ + sin² θ, and sin² θ = (1 - cos 2θ)/2. Over a full turn sin θ and cos 2θ integrate to 0, so the integral of r² is 2π + (1/2)(2π) = 3π. Half of this is 3π/2, so k = 3/2.",
     "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use sin² θ = (1 - cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -193,6 +195,7 @@
     ],
     "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 4(1 + 2 cos θ + cos² θ), and cos² θ = (1 + cos 2θ)/2. Over a full turn cos θ and cos 2θ integrate to 0, so the integral of r² is 4(2π + π) = 12π. Half of this is 6π, so k = 6.",
     "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -276,6 +279,7 @@
     ],
     "explanation": "Area = (1/2)∫ 16 cos² θ dθ from -π/2 to π/2 = 8∫ (1 + cos 2θ)/2 dθ = 4[θ + (1/2) sin 2θ] between the limits = 4(π/2 + π/2) = 4π. So k = 4. (This agrees with a circle of radius 2.)",
     "hint": "Use area = (1/2)∫ r² dθ and cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -359,6 +363,7 @@
     ],
     "explanation": "Area = (1/2)∫ 9 sin² 2θ dθ from 0 to π/2. sin² 2θ = (1 - cos 4θ)/2, so this is (9/4)[θ - (1/4) sin 4θ] from 0 to π/2 = (9/4)(π/2) = 9π/8. So k = 9/8.",
     "hint": "Use area = (1/2)∫ r² dθ and sin² 2θ = (1 - cos 4θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -442,6 +447,7 @@
     ],
     "explanation": "Area = (1/2)∫ 4 cos² 3θ dθ from -π/6 to π/6. cos² 3θ = (1 + cos 6θ)/2, so this is [θ + (1/6) sin 6θ] from -π/6 to π/6 = π/6 + π/6 = π/3. So k = 1/3.",
     "hint": "Use area = (1/2)∫ r² dθ and cos² 3θ = (1 + cos 6θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -525,6 +531,7 @@
     ],
     "explanation": "Area = (1/2)∫ 16 sin² 3θ dθ from 0 to π/3. sin² 3θ = (1 - cos 6θ)/2, so this is 4[θ - (1/6) sin 6θ] from 0 to π/3 = 4π/3. So k = 4/3.",
     "hint": "Use area = (1/2)∫ r² dθ and sin² 3θ = (1 - cos 6θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -608,6 +615,7 @@
     ],
     "explanation": "Area = (1/2)∫ 4θ² dθ from 0 to π = 2[θ³/3] from 0 to π = 2π³/3. So k = 2/3.",
     "hint": "Use area = (1/2)∫ r² dθ with r² = 4θ².",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -691,6 +699,7 @@
     ],
     "explanation": "Area = (1/2)∫ 9θ² dθ from 0 to π/2 = (9/2)[θ³/3] from 0 to π/2 = (3/2)(π³/8) = 3π³/16. So k = 3/16.",
     "hint": "Use area = (1/2)∫ r² dθ with r² = 9θ².",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -774,6 +783,7 @@
     ],
     "explanation": "Area = (1/2)∫ (4 + 4 cos θ + cos² θ) dθ from 0 to π/2. With cos² θ = (1 + cos 2θ)/2 this is (1/2)[4θ + 4 sin θ + θ/2 + (1/4) sin 2θ] from 0 to π/2 = (1/2)(2π + 4 + π/4) = 9π/8 + 2 = 5.534..., which is 5.53 to 3 significant figures.",
     "hint": "Use area = (1/2)∫ r² dθ between θ = 0 and θ = π/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -857,6 +867,7 @@
     ],
     "explanation": "Area = (1/2)∫ (1 + 2 sin θ + sin² θ) dθ from 0 to π/2. With sin² θ = (1 - cos 2θ)/2 this is (1/2)[θ - 2 cos θ + θ/2 - (1/4) sin 2θ] from 0 to π/2 = (1/2)(3π/4 + 2) = 3π/8 + 1 = 2.178..., which is 2.18 to 3 significant figures.",
     "hint": "Use area = (1/2)∫ r² dθ between θ = 0 and θ = π/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

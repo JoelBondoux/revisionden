@@ -24,6 +24,7 @@
     ],
     "explanation": "Write it as A/x + (Bx + C)/(x² + 4). Then 3x² + x + 4 = A(x² + 4) + (Bx + C)x. x = 0 gives A = 1; comparing x² terms gives B = 2 and x terms gives C = 1. So the integrand is 1/x + 2x/(x² + 4) + 1/(x² + 4), which integrates to ln x + ln(x² + 4) + (1/2) arctan(x/2) + c.",
     "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -104,6 +105,7 @@
     ],
     "explanation": "Write it as A/(x - 1) + (Bx + C)/(x² + 4). Then x + 4 = A(x² + 4) + (Bx + C)(x - 1). x = 1 gives A = 1; comparing x² terms gives B = -1 and constants gives C = 0. So the integrand is 1/(x - 1) - x/(x² + 4), which integrates to ln(x - 1) - (1/2) ln(x² + 4) + c.",
     "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -184,6 +186,7 @@
     ],
     "explanation": "Write it as A/x + (Bx + C)/(x² + 9). Then 2x² + 9 = A(x² + 9) + (Bx + C)x. x = 0 gives A = 1; comparing x² terms gives B = 1 and x terms gives C = 0. So the integrand is 1/x + x/(x² + 9), which integrates to ln x + (1/2) ln(x² + 9) + c.",
     "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -264,6 +267,7 @@
     ],
     "explanation": "Write it as A/(x + 1) + (Bx + C)/(x² + 4). Then 5 = A(x² + 4) + (Bx + C)(x + 1). x = -1 gives A = 1; comparing x² terms gives B = -1 and constants gives C = 1. So the integrand is 1/(x + 1) - x/(x² + 4) + 1/(x² + 4), which integrates to ln(x + 1) - (1/2) ln(x² + 4) + (1/2) arctan(x/2) + c.",
     "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -346,6 +350,7 @@
     ],
     "explanation": "The integral is [ln(x - 1) - (1/2) ln(x² + 4)] from 2 to 4 = (ln 3 - (1/2) ln 20) - (0 - (1/2) ln 8) = 0.6405..., which is 0.640 to 3 significant figures.",
     "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -428,6 +433,7 @@
     ],
     "explanation": "The integral is [ln x + (1/2) ln(x² + 9)] from 1 to 3 = (ln 3 + (1/2) ln 18) - (1/2) ln 10 = 1.3925..., which is 1.39 to 3 significant figures.",
     "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -510,6 +516,7 @@
     ],
     "explanation": "The integral is [ln x + ln(x² + 4) + (1/2) arctan(x/2)] from 1 to 2 = (ln 2 + ln 8 + π/8) - (ln 5 + (1/2) arctan(1/2)) = 1.3239..., which is 1.32 to 3 significant figures.",
     "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

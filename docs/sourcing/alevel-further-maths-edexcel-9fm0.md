@@ -602,6 +602,41 @@ the one it tests. 71 of 71 quotes exact (`pnpm content:quote-check`, 2026-12-11)
   that the angle between a line and a plane is 90° minus the angle with the normal; and the
   distance formulas, each of which the explanation derives or states in words.
 
+## Standard results: declared once, and no item leaves draft yet (2026-12-11)
+
+Decision 0009 says an item that rests on a standard result which no cited source states must
+declare it. Until now each strand only listed its undeclared results in this record ("Standard
+facts the cited DfE quotes name but do not state"). The automated review of #848 pointed out
+that this lets items skip the fact-check stage. The lead ruled on 2026-12-11:
+
+- **Hold: no A-Level Further Maths item leaves draft until every result it rests on is
+  verified.** All 488 items are draft, and a test keeps them so.
+- The results are declared once in `content/standard-results/alevel-further-maths.json` (60
+  results for strands B to H) and each item names the ones it uses in `relies_on`. Which results
+  a learning point uses is recorded in `scripts/content/further-maths-relies.json`; a test fails
+  if an item's `relies_on` differs from it, if a learning point is missing from it, or if a
+  declared result is used by no item.
+
+| Route      | Results | State                                                                                  |
+| ---------- | ------- | -------------------------------------------------------------------------------------- |
+| engine     | 20      | Proved by the maths engine (`pnpm content:results --engine`); waits for owner sign-off |
+| quote      | 1       | Quote found exactly; the two-run model check of the quote has not been run             |
+| definition | 16      | Each keeps individual approval (decision 0008)                                         |
+| fact-check | 23      | Fact check not run                                                                     |
+
+- An engine proof proves only the check given. Five of the twenty prove one part of a result that
+  has several (for example the sum of the roots of a quadratic, where the result also gives the
+  product); each record says which part, and the owner's sign-off judges whether that is enough.
+- Three results are fact-check rather than engine because the engine proves them only for
+  particular numbers, not a general positive a (the arcsin and inverse hyperbolic integrals) or
+  not in a letter (the logarithmic forms).
+- One result (the nth roots form a regular n-gon) is stated by DfE B10, but its n is typeset and
+  the quote check finds only a near match, so it is on the fact-check route.
+- **Nothing here is verified.** No model-paid check was run (the quote check and the engine are
+  free). Every result is draft, and the list has not gone to the owner for sign-off; the lead
+  takes it.
+- Two items also keep the per-item `facts` they already had (B8-0005 and C6-0004).
+
 ## Blind-answer examples that were keyed answers (found 2026-12-11)
 
 The blind-answer step tells the model how to type an answer in complex, matrix or roots mode, with
@@ -632,6 +667,9 @@ key, and every item was validated again afterwards. Check records written before
 the wording of the day ("verify.domain: ...") in their notes: they record what was run then.
 
 ## Still open
+
+- **No Further Maths item leaves draft** until the 60 standard results are verified (owner
+  sign-off of the list; the quote and fact-check routes also need checks that cost money).
 
 - Five items wait for a blind answer after their records were withdrawn: B1-0002, B5-0010,
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).

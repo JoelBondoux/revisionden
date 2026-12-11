@@ -18,6 +18,10 @@
     "marks": 1,
     "explanation": "A plane with normal vector (2, -1, 2) has equation 2x - y + 2z = d. The point (1, 2, 3) lies in the plane, so d = 2 × 1 + (-1) × 2 + 2 × 3 = 6.",
     "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -92,6 +96,10 @@
     "marks": 1,
     "explanation": "A plane with normal vector (1, 3, 2) has equation x + 3y + 2z = d. The point (4, 0, -1) lies in the plane, so d = 1 × 4 + 3 × 0 + 2 × (-1) = 2.",
     "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -166,6 +174,10 @@
     "marks": 1,
     "explanation": "A plane with normal vector (3, 1, -4) has equation 3x + y - 4z = d. The point (2, -3, 1) lies in the plane, so d = 3 × 2 + 1 × (-3) + (-4) × 1 = -1.",
     "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -240,6 +252,10 @@
     "marks": 1,
     "explanation": "A plane with normal vector (5, -2, 1) has equation 5x - 2y + z = d. The point (0, 5, 2) lies in the plane, so d = 5 × 0 + (-2) × 5 + 1 × 2 = -8.",
     "hint": "The coefficients of x, y and z are the components of the normal. Substitute the point to find d.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -322,6 +338,7 @@
     "marks": 1,
     "explanation": "Substitute each point into the left-hand side. For (1, 2, 3): 2 × 1 + (-1) × 2 + 2 × 3 = 6, which equals 6, so this point lies in the plane. The others give 4, 9, 8, so they do not.",
     "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "relies_on": ["alevel-further-maths-result-equation-of-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -404,6 +421,7 @@
     "marks": 1,
     "explanation": "Substitute each point into the left-hand side. For (2, 1, 1): 1 × 2 + 3 × 1 + 2 × 1 = 7, which equals 7, so this point lies in the plane. The others give 6, 14, 8, so they do not.",
     "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "relies_on": ["alevel-further-maths-result-equation-of-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -486,6 +504,7 @@
     "marks": 1,
     "explanation": "Substitute each point into the left-hand side. For (2, 3, 1): 3 × 2 + 1 × 3 + (-4) × 1 = 5, which equals 5, so this point lies in the plane. The others give 1, 26, 13, so they do not.",
     "hint": "A point lies in the plane when its coordinates satisfy the equation.",
+    "relies_on": ["alevel-further-maths-result-equation-of-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -559,6 +578,7 @@
     "marks": 1,
     "explanation": "Substitute the point into the equation. The known coordinates give 10, so 10 - p = 6 and p = 4.",
     "hint": "Substitute the coordinates into the equation of the plane and solve for p.",
+    "relies_on": ["alevel-further-maths-result-equation-of-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -632,6 +652,7 @@
     "marks": 1,
     "explanation": "Substitute the point into the equation. The known coordinates give 4, so 4 + p = 7 and p = 3.",
     "hint": "Substitute the coordinates into the equation of the plane and solve for p.",
+    "relies_on": ["alevel-further-maths-result-equation-of-a-plane"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -731,6 +752,10 @@
     "marks": 1,
     "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (1, -1, 1) · (1, 1, 0) = 0 and (1, -1, 1) · (0, 1, 1) = 0, so (1, -1, 1) is a normal to the plane. Each other option has a scalar product with (1, 1, 0) or (0, 1, 1) that is not 0.",
     "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -830,6 +855,10 @@
     "marks": 1,
     "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (2, 1, -1) · (1, 0, 2) = 0 and (2, 1, -1) · (0, 1, 1) = 0, so (2, 1, -1) is a normal to the plane. Each other option has a scalar product with (1, 0, 2) or (0, 1, 1) that is not 0.",
     "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -929,6 +958,10 @@
     "marks": 1,
     "explanation": "A vector is perpendicular to the plane when it is perpendicular to both direction vectors in the plane. (3, -6, -1) · (2, 1, 0) = 0 and (3, -6, -1) · (1, 0, 3) = 0, so (3, -6, -1) is a normal to the plane. Each other option has a scalar product with (2, 1, 0) or (1, 0, 3) that is not 0.",
     "hint": "A normal to the plane is perpendicular to both vectors that λ and μ multiply.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1002,6 +1035,10 @@
     "marks": 1,
     "explanation": "r = (1, 0, 0) + 2(1, 1, 0) + (-1)(0, 1, 1) = (3, 1, -1). The y-coordinate is 1.",
     "hint": "Multiply each direction vector by its parameter and add everything to the fixed point.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1075,6 +1112,10 @@
     "marks": 1,
     "explanation": "r = (2, 1, 3) + (-1)(1, 0, 2) + 3(0, 1, 1) = (1, 4, 4). The z-coordinate is 4.",
     "hint": "Multiply each direction vector by its parameter and add everything to the fixed point.",
+    "relies_on": [
+      "alevel-further-maths-result-equation-of-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F2 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

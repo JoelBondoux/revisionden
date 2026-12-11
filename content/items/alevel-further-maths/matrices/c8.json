@@ -17,6 +17,10 @@
     "marks": 1,
     "explanation": "When det M is not 0, M has an inverse and v = M^-1 b is the one and only solution. A single solution (x, y, z) is a single point, so the three planes meet at exactly one point.",
     "hint": "When the determinant is not 0, M has an inverse. How many solutions does multiplying b by that inverse give?",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -98,6 +102,10 @@
     "marks": 1,
     "explanation": "When det M = 0 the planes do not meet at a single point. Either they have no point in common (no solution: the equations are inconsistent), or they share a whole line or plane of points (infinitely many solutions).",
     "hint": "With det M = 0 there is no inverse, so the planes cannot meet at a single point. What other arrangements of three planes are there?",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -193,6 +201,10 @@
     "marks": 1,
     "explanation": "The first two equations have the same left-hand side but different right-hand sides, so they are parallel planes that never meet. No point can satisfy both, so the three equations have no solution.",
     "hint": "Compare the first two equations. Can x + y + z equal two different numbers at once?",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -296,6 +308,10 @@
     "marks": 1,
     "explanation": "The second equation is the first multiplied by 2, so they are the same plane. The third plane, x = y, cuts that plane in a line. Every point on the line is a solution, so there are infinitely many.",
     "hint": "Compare the first two equations. Is one of them just a multiple of the other?",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -401,6 +417,10 @@
     "marks": 1,
     "explanation": "Subtracting the second equation from the first gives x - z = 0, but the third says x - z = 1. That is a contradiction, so no point lies on all three planes. No two are parallel, so each pair meets in a line, and the three lines are parallel to one another. This arrangement is called a triangular prism.",
     "hint": "Subtract the second equation from the first and compare the result with the third equation.",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -500,6 +520,10 @@
     "marks": 1,
     "explanation": "Subtracting the second equation from the first gives x - z = 0, which is exactly the third equation. So the third plane contains the line where the first two meet. All three planes pass through that one line (a sheaf), and every point on it is a solution.",
     "hint": "Subtract the second equation from the first and compare the result with the third equation.",
+    "relies_on": [
+      "alevel-further-maths-result-three-planes",
+      "alevel-further-maths-result-singular-matrix"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
