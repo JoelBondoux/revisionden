@@ -1606,7 +1606,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
   templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
   `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
-  `alevel_cs.LOOK_ALIKE`; a test fails
+  `alevel_cs.LOOK_ALIKE`, which merges each topic module's own `LOOK_ALIKE` (grouped by topic,
+  S5 2026-12-11) with `alevel_cs.OWN_LOOK_ALIKE`; a test fails
   if two templates on different learning points open with the same six words without sharing one.
 - A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
   question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1

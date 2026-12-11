@@ -1463,55 +1463,36 @@ TEMPLATES += alevel_cs_structures.TEMPLATES
 # Look-alike families (lead request 2026-12-10, owner bug: near-identical questions back to back).
 # These templates sit on different learning points but their questions read alike (the same stem,
 # a different task), so each family is spread by the app as if it were one learning point.
-LOOK_ALIKE = {
-    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
-                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
-                       "recursive-countdown", "by-ref-and-by-val"),
-    "cs-scheduling": ("fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
-                      "round-robin-finish"),
+OWN_LOOK_ALIKE = {
+    # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"),
-    "cs-sql-product": ("and-count", "or-items", "like-items", "join-items", "delete-count"),
-    "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
-    "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
-    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
-    "cs-rle": ("rle-encode", "rle-decode", "rle-saving"),
-    "cs-dict-coding": ("dict-encode", "dict-decode"),
-    "cs-scope-final-value": ("global-final-value",),
-    "cs-linked-list": ("list-traverse", "list-insert", "list-delete"),
-    "cs-hash-table": ("hash-place", "hash-search"),
-    # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
+
+    # 1.4.1 (e)
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
     "cs-hex-largest": ("hexadecimal-largest",),
     "cs-hex-digit-value": ("hexadecimal-digit-value",),
     "cs-hex-digits-needed": ("hexadecimal-digits-needed",),
-    "cs-fp-align": ("fp-align-shift",),
-    "cs-fp-precision": ("fp-precision-loss",),
-    "cs-fp-denary": ("fp-sum-denary",),
-    "cs-recursion-calls": ("recursion-call-count",),
-    "cs-recursion-missing-base": ("recursion-missing-base",),
+
+    # 1.4.1 (g)
     "cs-fp-which-normalised": ("fp-which-normalised",),
     "cs-fp-largest": ("fp-largest-value",),
     "cs-fp-compare": ("fp-compare",),
     "cs-fp-gap": ("fp-precision-gap",),
-    "cs-sched-waiting": ("sched-waiting",),
-    "cs-sched-which": ("sched-which-algorithm",),
-    "cs-sched-saving": ("sched-sjf-saving",),
-    "cs-sched-switches": ("rr-switches",),
-    "cs-sched-running-at": ("srt-running-at",),
-    "cs-sql-which-condition": ("sql-which-condition",),
-    "cs-sql-join-town": ("sql-join-town",),
-    "cs-lmc-machine-code": ("lmc-machine-code",),
-    "cs-lmc-memory": ("lmc-mailbox-after",),
-    "cs-lmc-missing-input": ("lmc-missing-input",),
-    "cs-boolean-which-row": ("boolean-which-row",),
-    "cs-gate-find-input": ("gate-find-input",),
-    "cs-scope-start-value": ("scope-start-value",),
-    "cs-scope-local-names": ("scope-local-names",),
-    "cs-scope-error-variable": ("scope-error-variable",),
-    "cs-scope-which-changes": ("scope-which-changes",),
+
+    # 1.4.1 (h)
+    "cs-fp-align": ("fp-align-shift",),
+    "cs-fp-precision": ("fp-precision-loss",),
+    "cs-fp-denary": ("fp-sum-denary",),
 }
+
+# Each topic module declares its own families; no family may be declared twice.
+LOOK_ALIKE = dict(OWN_LOOK_ALIKE)
+for _module in (alevel_cs_boolean, alevel_cs_tracing, alevel_cs_programs, alevel_cs_scheduling,
+                alevel_cs_sql, alevel_cs_compression, alevel_cs_structures):
+    assert not set(_module.LOOK_ALIKE) & set(LOOK_ALIKE), "a look-alike family is declared twice"
+    LOOK_ALIKE.update(_module.LOOK_ALIKE)
 _FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
 TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t
              for t in TEMPLATES]

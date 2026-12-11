@@ -1252,3 +1252,29 @@ TEMPLATES = [
        [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
        facts=(LMC_FACT,), engine="lmc"),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
+    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"),
+
+    # 1.2.4 (c)
+    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
+    "cs-lmc-machine-code": ("lmc-machine-code",),
+    "cs-lmc-memory": ("lmc-mailbox-after",),
+    "cs-lmc-missing-input": ("lmc-missing-input",),
+
+    # 2.2.1 (b)
+    "cs-recursion-calls": ("recursion-call-count",),
+    "cs-recursion-missing-base": ("recursion-missing-base",),
+
+    # 2.2.1 (c)
+    "cs-scope-final-value": ("global-final-value",),
+    "cs-scope-start-value": ("scope-start-value",),
+    "cs-scope-local-names": ("scope-local-names",),
+    "cs-scope-error-variable": ("scope-error-variable",),
+    "cs-scope-which-changes": ("scope-which-changes",),
+}
