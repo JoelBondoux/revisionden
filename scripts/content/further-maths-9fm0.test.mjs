@@ -140,6 +140,51 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
+test('every hyperbolic functions (H) topic has items', () => {
+  const covered = new Set(items.map(({ data }) => data.topic));
+  for (const { node } of treeLeaves) {
+    if (strandOf(node.id) === 'H') assert.ok(covered.has(node.id), `${node.id} has no items`);
+  }
+});
+
+const hyperbolic = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'H').map(({ data }) => data);
+
+test('hyperbolic answers (H) are worked out by the engine from the question, not typed in', () => {
+  const worked = hyperbolic().filter((data) => data.type !== 'multiple_choice');
+  assert.ok(worked.length >= 61, `only ${worked.length} engine-worked strand H items`);
+  for (const data of worked) {
+    // Solutions, derivatives and integrals come from the engine's own methods; a number comes
+    // from one of those methods or from an expression the engine evaluates.
+    if (data.type === 'worked_maths')
+      assert.ok(['solve', 'derivative', 'integral'].includes(data.verify.method), data.id);
+    else assert.ok(data.verify.method || data.verify.expression, data.id);
+    // Real answers only: no complex, matrix or roots mode.
+    assert.equal(data.verify.mode, undefined, data.id);
+  }
+});
+
+test('the engine refuses a wrong answer to every engine-worked hyperbolic item', async () => {
+  const wrong = hyperbolic()
+    .filter((data) => data.type !== 'multiple_choice')
+    .map((data) => {
+      const answer = { ...data.answer };
+      if (answer.value !== undefined) answer.value = `${answer.value} + 1/8`;
+      if (answer.expression !== undefined) answer.expression = `2*(${answer.expression})`;
+      if (answer.solutions !== undefined) answer.solutions = answer.solutions.slice(1).concat('7');
+      // A changed number is no longer in the form or rounding the question asked for.
+      for (const key of ['form', 'significant_figures']) delete answer[key];
+      return { ...data, answer };
+    });
+  const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });
+  const results = await check(mathsChecks(wrong));
+  assert.equal(results.length, wrong.length);
+  assert.deepEqual(
+    results.filter((result) => result.ok).map((result) => result.id),
+    [],
+  );
+});
+
 test('roots of polynomials (D1, D2) are all worked out by the engine from the coefficients', () => {
   const roots = items.filter(({ data }) => strandOf(data.topic) === 'D').map(({ data }) => data);
   assert.ok(roots.length >= 28, `only ${roots.length} strand D items`);
@@ -200,7 +245,7 @@ test('the items the engine cannot work out are multiple choice and listed for re
     }));
   assert.ok(unchecked.every((u) => u.type === 'multiple_choice'));
   // Strand C: only questions about what a fact means are left (conceptual, lead 2026-12-01).
-  const cap = { B: 32, C: 6 };
+  const cap = { B: 32, C: 6, H: 13 };
   for (const [strand, most] of Object.entries(cap)) {
     const n = unchecked.filter((u) => u.strand === strand).length;
     assert.ok(n <= most, `${n} strand ${strand} items are not engine-worked`);
@@ -215,9 +260,13 @@ test('the items the engine cannot work out are multiple choice and listed for re
   );
   const section = (heading) => record.slice(record.indexOf(heading));
   for (const { id, strand } of unchecked) {
-    const listed = section(
-      strand === 'C' ? 'Not engine-worked: 6 multiple-choice items' : 'Not engine-checked: 32',
-    );
+    const heading = {
+      B: 'Not engine-checked: 32',
+      C: 'Not engine-worked: 6 multiple-choice items',
+      H: 'Not engine-checked: 13 multiple-choice items (strand H)',
+    }[strand];
+    assert.ok(record.includes(heading), `the sourcing record has no "${heading}" list`);
+    const listed = section(heading);
     assert.ok(
       listed.includes(id),
       `${id} is not listed in the sourcing record as not engine-worked`,

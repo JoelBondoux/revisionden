@@ -401,6 +401,60 @@ engine.
   the roots -b/a, sum of products of pairs c/a, and so on with alternating signs), and that
   substituting x = (w - c)/m gives the equation whose roots are m x + c.
 
+## Items: hyperbolic functions (strand H, H1 to H5)
+
+74 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
+`h5.json`, 2026-12-11), 17 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (H1 to H5); 74 of 74 quotes exact
+(`pnpm content:quote-check`, 2026-12-11). H1 and H5 use the leaf's shortened quote, because the
+typeset maths in those statements does not survive text extraction.
+
+| Topic | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
+| ----- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
+| H1    | 18    | 4               | 5                     | 8                | 5                                    |
+| H2    | 18    | 4               | 10                    | 8                | 0                                    |
+| H3    | 13    | 3               | 0                     | 9                | 4                                    |
+| H4    | 14    | 3               | 4                     | 6                | 4                                    |
+| H5    | 11    | 3               | 7                     | 4                | 0                                    |
+| Total | 74    | 17              | 26                    | 35               | 13                                   |
+
+- **61 are worked out by the maths engine**, with no mode (real answers): equations by `solve`
+  with `real` (9), derivatives by `derivative` (5, and 4 gradients at a point), integrals by
+  `integral` (12 indefinite, 8 definite), and 23 numbers the engine evaluates from an expression
+  (for example `cosh(arsinh(4/3))`, or `exp(arsinh(3/4))` for the k in "arsinh(3/4) = ln k"). No
+  expression nests more than two real functions, the reader's limit since #724.
+- **Second method.** Every one of the 61 keys was recomputed numerically to 40 digits with a
+  separate library (mpmath): values directly, gradients by numerical differentiation, definite
+  integrals by quadrature, indefinite integrals by differentiating the key at three points, and
+  each solution set by substitution and a scan for sign changes between -6 and 6. All 61 agree.
+  A test also changes every keyed answer and checks that the engine refuses it.
+- **Not engine-checked: 13 multiple-choice items (strand H)**, listed for individual review.
+  Domains, ranges and features of graphs: H1-0009, H1-0010, H1-0011, H1-0012, H1-0013, H3-0010,
+  H3-0011, H3-0012, H3-0013. The logarithmic form in a letter and its derivation, which the
+  engine does not recognise: H4-0011, H4-0012, H4-0013, H4-0014.
+- **Blind answer, adversarial review and fact check: not run.** No model-paid run is made without
+  a recorded owner approval and a ledger (lead, 2026-12-11), so these items carry no model
+  record at all.
+- **What the engine could not do, and how the items avoid it** (found on 2026-12-11; reported to
+  the lead, not worked around in the engine):
+  - it does not accept `arcosh(x/a) + c` as an integral of 1/√(x^2 - a^2), nor 1/√(x^2 - 1) as
+    the derivative of arcosh x, even on a stated domain; it does accept the logarithm
+    `ln(x + sqrt(x^2 - a^2)) + c` with a domain. So the x^2 - a^2 items are definite integrals
+    with a rounded answer, with both limits above a, and there is no item on differentiating an
+    inverse hyperbolic function;
+  - an integral whose limit is where the function is undefined (from x = a) is refused, as
+    designed;
+  - stationary points of a hyperbolic function (`derivative_roots`) end as "completeness not
+    proved", so there is no such item; gradients at a point are asked instead;
+  - an answer asked for "as a logarithm" is checked for its value, not its form, so an equation
+    item also accepts, for example, arcosh 2 for ln(2 + √3). The "= ln k, find k" items avoid
+    this.
+- **Standard facts the cited DfE quotes name but do not state**: the exponential definitions of
+  sinh, cosh and tanh (the H1 statement names them; the formulas are typeset and cannot be
+  quoted); cosh^2 x - sinh^2 x = 1 and the double-angle results, each derived from the
+  definitions in the item's explanation; the derivatives and integrals of sinh and cosh; the three
+  logarithmic forms; and the standard integrals arsinh(x/a) and arcosh(x/a).
+
 ## The mode field was renamed (2026-12-08)
 
 Items now switch the maths engine's mode with `verify.mode` (`complex`, `matrix`, `roots`); it was
@@ -412,6 +466,9 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
 
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
+- Hyperbolic functions: 13 multiple-choice items for individual review; blind answer,
+  adversarial review and fact check not run; the engine does not accept the arcosh form of an
+  integral or derivative.
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.

@@ -1,0 +1,871 @@
+[
+  {
+    "id": "alevel-fm-h5-0001",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-plus-a-squared",
+    "expected_seconds": 150,
+    "prompt": "Find the integral of 1/√(x^2 + 9) with respect to x.",
+    "answer": {
+      "expression": "arsinh(x/3) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 + 9)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a sinh substitution, or for recognising the arsinh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 3 sinh u, so dx = 3 cosh u du and √(x^2 + 9) = √(9 sinh^2 u + 9) = 3 cosh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arsinh(x/3) + c.",
+    "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/3) + c gives 1/√(x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:08Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0002",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-plus-a-squared",
+    "expected_seconds": 150,
+    "prompt": "Find the integral of 1/√(x^2 + 25) with respect to x.",
+    "answer": {
+      "expression": "arsinh(x/5) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 + 25)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a sinh substitution, or for recognising the arsinh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 5 sinh u, so dx = 5 cosh u du and √(x^2 + 25) = 5 cosh u. The integral becomes the integral of 1 du = u + c = arsinh(x/5) + c.",
+    "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/5) + c gives 1/√(x^2 + 25). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:09Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0003",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-plus-a-squared",
+    "expected_seconds": 150,
+    "prompt": "Find the integral of 1/√(4x^2 + 9) with respect to x.",
+    "answer": {
+      "expression": "arsinh(2*x/3)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(4*x^2 + 9)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a sinh substitution, or for recognising the arsinh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute 2x = 3 sinh u, so dx = (3/2) cosh u du and √(4x^2 + 9) = 3 cosh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arsinh(2x/3) + c.",
+    "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(2*x/3)/2 + c gives 1/√(4x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:10Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0004",
+    "topic": "alevel-fm-core-h5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-plus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the value of the integral of 1/√(x^2 + 9) with respect to x, from x = 0 to x = 4. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "1.10",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 + 9)",
+      "variable": "x",
+      "lower": "0",
+      "upper": "4"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for arsinh(x/3)", "M1 for arsinh(4/3) = ln 3", "A1 for 1.10"],
+    "explanation": "The integral is arsinh(x/3). At x = 4 this is arsinh(4/3) = ln(4/3 + 5/3) = ln 3, and at x = 0 it is 0. ln 3 = 1.0986..., which is 1.10 to 3 significant figures.",
+    "hint": "The integral of 1/√(x^2 + a^2) is arsinh(x/a). Use the logarithmic form to evaluate it.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). arsinh(4/3) - arsinh(0) = ln 3 = 1.0986..., 1.10 to 3 significant figures. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:12Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0005",
+    "topic": "alevel-fm-core-h5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the value of the integral of 1/√(x^2 - 16) with respect to x, from x = 5 to x = 8. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "0.624",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 16)",
+      "variable": "x",
+      "lower": "5",
+      "upper": "8"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for arcosh(x/4)", "M1 for substituting both limits", "A1 for 0.624"],
+    "explanation": "The integral is arcosh(x/4). At x = 8 this is arcosh 2 = ln(2 + √3), and at x = 5 it is arcosh(5/4) = ln(5/4 + 3/4) = ln 2. The value is ln(2 + √3) - ln 2 = 0.6238..., which is 0.624 to 3 significant figures.",
+    "hint": "Substitute x = 4 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). arcosh(8/4) - arcosh(5/4) rounds to 0.624. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:13Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0006",
+    "topic": "alevel-fm-core-h5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the value of the integral of 1/√(x^2 - 9) with respect to x, from x = 5 to x = 15. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "1.19",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 9)",
+      "variable": "x",
+      "lower": "5",
+      "upper": "15"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for arcosh(x/3)", "M1 for substituting both limits", "A1 for 1.19"],
+    "explanation": "The integral is arcosh(x/3). At x = 15 this is arcosh 5 = ln(5 + √24), and at x = 5 it is arcosh(5/3) = ln(5/3 + 4/3) = ln 3. The value is ln(5 + √24) - ln 3 = 1.1938..., which is 1.19 to 3 significant figures.",
+    "hint": "Substitute x = 3 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). arcosh(15/3) - arcosh(5/3) rounds to 1.19. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:14Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0007",
+    "topic": "alevel-fm-core-h5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the value of the integral of 1/√(x^2 - 4) with respect to x, from x = 3 to x = 6. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "0.800",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 4)",
+      "variable": "x",
+      "lower": "3",
+      "upper": "6"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for arcosh(x/2)", "M1 for substituting both limits", "A1 for 0.800"],
+    "explanation": "The integral is arcosh(x/2). At x = 6 this is arcosh 3 = ln(3 + √8), and at x = 3 it is arcosh(3/2) = ln(3/2 + √5/2). The value is ln(3 + √8) - ln((3 + √5)/2) = 0.8003..., which is 0.800 to 3 significant figures.",
+    "hint": "Substitute x = 2 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). arcosh(6/2) - arcosh(3/2) rounds to 0.800. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:15Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0008",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-choose-a-substitution",
+    "expected_seconds": 240,
+    "prompt": "Use a suitable hyperbolic substitution to find the integral of 1/√(x^2 + 2x + 5) with respect to x.",
+    "answer": {
+      "expression": "arsinh((x + 1)/2) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 + 2*x + 5)",
+      "variable": "x"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a suitable substitution (after completing the square if needed)",
+      "M1 for the integral written fully in terms of u",
+      "M1 for integrating and returning to x",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Complete the square: x^2 + 2x + 5 = (x + 1)^2 + 4. Substitute x + 1 = 2 sinh u, so dx = 2 cosh u du and the square root is 2 cosh u. The integral becomes the integral of 1 du = u + c = arsinh((x + 1)/2) + c.",
+    "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh((x + 1)/2) + c gives 1/√(x^2 + 2x + 5). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:16Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0009",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-choose-a-substitution",
+    "expected_seconds": 240,
+    "prompt": "Use a suitable hyperbolic substitution to find the integral of 1/√(x^2 + 4x + 13) with respect to x.",
+    "answer": {
+      "expression": "arsinh((x + 2)/3) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 + 4*x + 13)",
+      "variable": "x"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a suitable substitution (after completing the square if needed)",
+      "M1 for the integral written fully in terms of u",
+      "M1 for integrating and returning to x",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Complete the square: x^2 + 4x + 13 = (x + 2)^2 + 9. Substitute x + 2 = 3 sinh u, so dx = 3 cosh u du and the square root is 3 cosh u. The integral becomes the integral of 1 du = u + c = arsinh((x + 2)/3) + c.",
+    "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh((x + 2)/3) + c gives 1/√(x^2 + 4x + 13). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:17Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0010",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-h5-lp-choose-a-substitution",
+    "expected_seconds": 240,
+    "prompt": "Use a suitable hyperbolic substitution to find the integral of √(x^2 + 1) with respect to x.",
+    "answer": {
+      "expression": "x*sqrt(x^2 + 1)/2 + arsinh(x)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "sqrt(x^2 + 1)",
+      "variable": "x"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a suitable substitution (after completing the square if needed)",
+      "M1 for the integral written fully in terms of u",
+      "M1 for integrating and returning to x",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = sinh u, so dx = cosh u du and √(x^2 + 1) = cosh u. The integral becomes the integral of cosh^2 u du. From the definitions, cosh^2 u = (cosh 2u + 1)/2, so this is (1/4) sinh 2u + u/2 + c. Also from the definitions, sinh 2u = 2 sinh u cosh u = 2x√(x^2 + 1). The answer is (1/2) x√(x^2 + 1) + (1/2) arsinh x + c.",
+    "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating x*sqrt(x^2 + 1)/2 + arsinh(x)/2 + c gives √(x^2 + 1). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:19Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0011",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-h5-lp-choose-a-substitution",
+    "expected_seconds": 240,
+    "prompt": "Use a suitable hyperbolic substitution to find the integral of √(x^2 + 4) with respect to x.",
+    "answer": {
+      "expression": "x*sqrt(x^2 + 4)/2 + 2*arsinh(x/2) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "sqrt(x^2 + 4)",
+      "variable": "x"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for a suitable substitution (after completing the square if needed)",
+      "M1 for the integral written fully in terms of u",
+      "M1 for integrating and returning to x",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 2 sinh u, so dx = 2 cosh u du and √(x^2 + 4) = 2 cosh u. The integral becomes the integral of 4 cosh^2 u du. From the definitions, cosh^2 u = (cosh 2u + 1)/2, so this is sinh 2u + 2u + c. Also from the definitions, sinh 2u = 2 sinh u cosh u = 2 (x/2) (√(x^2 + 4)/2). The answer is (1/2) x√(x^2 + 4) + 2 arsinh(x/2) + c.",
+    "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating x*sqrt(x^2 + 4)/2 + 2*arsinh(x/2) + c gives √(x^2 + 4). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:45:20Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  }
+]

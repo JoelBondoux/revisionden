@@ -1,0 +1,1301 @@
+[
+  {
+    "id": "alevel-fm-h1-0001",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-exponential-definitions",
+    "expected_seconds": 60,
+    "prompt": "Use the definition of cosh x in terms of e^x to find the exact value of cosh(ln 2). Give your answer as a fraction.",
+    "answer": {
+      "value": "5/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "(exp(ln(2)) + exp(-ln(2)))/2"
+    },
+    "marks": 1,
+    "explanation": "e^(ln 2) = 2 and e^(-ln 2) = 1/2. So cosh(ln 2) = (e^(ln 2) + e^(-ln 2))/2 = (2 + 1/2)/2 = 5/4.",
+    "hint": "Write cosh x using e^x and e^-x, then use e^(ln 2) = 2.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). The exponential definition of cosh x evaluated at ln 2 gives 5/4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:51Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0002",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-exponential-definitions",
+    "expected_seconds": 60,
+    "prompt": "Use the definition of sinh x in terms of e^x to find the exact value of sinh(ln 3). Give your answer as a fraction.",
+    "answer": {
+      "value": "4/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "(exp(ln(3)) - exp(-ln(3)))/2"
+    },
+    "marks": 1,
+    "explanation": "e^(ln 3) = 3 and e^(-ln 3) = 1/3. So sinh(ln 3) = (e^(ln 3) - e^(-ln 3))/2 = (3 - 1/3)/2 = 4/3.",
+    "hint": "Write sinh x using e^x and e^-x, then use e^(ln 3) = 3.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). The exponential definition of sinh x evaluated at ln 3 gives 4/3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:52Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0003",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-exponential-definitions",
+    "expected_seconds": 60,
+    "prompt": "Use the definition of tanh x in terms of e^x to find the exact value of tanh(ln 3). Give your answer as a fraction.",
+    "answer": {
+      "value": "4/5",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "(exp(ln(3)) - exp(-ln(3)))/(exp(ln(3)) + exp(-ln(3)))"
+    },
+    "marks": 1,
+    "explanation": "e^(ln 3) = 3 and e^(-ln 3) = 1/3. So tanh(ln 3) = (e^(ln 3) - e^(-ln 3))/(e^(ln 3) + e^(-ln 3)) = (3 - 1/3)/(3 + 1/3) = (8/3)/(10/3) = 4/5.",
+    "hint": "Write tanh x using e^x and e^-x, then use e^(ln 3) = 3.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). The exponential definition of tanh x evaluated at ln 3 gives 4/5. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:54Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0004",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-exponential-definitions",
+    "expected_seconds": 60,
+    "prompt": "Use the definition of cosh x in terms of e^x to find the exact value of cosh(ln 5). Give your answer as a fraction.",
+    "answer": {
+      "value": "13/5",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "(exp(ln(5)) + exp(-ln(5)))/2"
+    },
+    "marks": 1,
+    "explanation": "e^(ln 5) = 5 and e^(-ln 5) = 1/5. So cosh(ln 5) = (e^(ln 5) + e^(-ln 5))/2 = (5 + 1/5)/2 = 13/5.",
+    "hint": "Write cosh x using e^x and e^-x, then use e^(ln 5) = 5.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). The exponential definition of cosh x evaluated at ln 5 gives 13/5. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:55Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0005",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-cosh-squared-minus-sinh-squared",
+    "expected_seconds": 75,
+    "prompt": "Given that sinh x = 3/4, find the exact value of cosh x.",
+    "answer": {
+      "value": "5/4"
+    },
+    "verify": {
+      "expression": "sqrt(1 + (3/4)^2)"
+    },
+    "marks": 1,
+    "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So cosh^2 x = 1 + (3/4)^2 = 25/16. cosh x is never negative, so cosh x = 5/4.",
+    "hint": "Use the link between cosh^2 x and sinh^2 x that follows from the definitions.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). cosh^2 x = 1 + sinh^2 x = 25/16 and cosh x is positive, so cosh x = 5/4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:56Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0006",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-cosh-squared-minus-sinh-squared",
+    "expected_seconds": 75,
+    "prompt": "Given that cosh x = 13/5 and x > 0, find the exact value of sinh x.",
+    "answer": {
+      "value": "12/5"
+    },
+    "verify": {
+      "expression": "sqrt((13/5)^2 - 1)"
+    },
+    "marks": 1,
+    "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So sinh^2 x = (13/5)^2 - 1 = 144/25 and sinh x = ±12/5. For x > 0, e^x > e^-x, so sinh x is positive: sinh x = 12/5.",
+    "hint": "Find sinh^2 x first, then decide the sign from x > 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). sinh^2 x = cosh^2 x - 1 = 144/25 and sinh x > 0 for x > 0, so sinh x = 12/5. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:57Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0007",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-cosh-squared-minus-sinh-squared",
+    "expected_seconds": 90,
+    "prompt": "Given that sinh x = 5/12, find the exact value of tanh x.",
+    "answer": {
+      "value": "5/13"
+    },
+    "verify": {
+      "expression": "(5/12)/sqrt(1 + (5/12)^2)"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for cosh^2 x = 1 + (5/12)^2, giving cosh x = 13/12",
+      "A1 for tanh x = 5/13"
+    ],
+    "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So cosh^2 x = 1 + (5/12)^2 = 169/144 and cosh x = 13/12 (cosh x is never negative). Then tanh x = sinh x / cosh x = (5/12)/(13/12) = 5/13.",
+    "hint": "Find cosh x first, then use tanh x = sinh x / cosh x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). cosh x = 13/12, so tanh x = (5/12)/(13/12) = 5/13. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:43:58Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0008",
+    "topic": "alevel-fm-core-h1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-cosh-squared-minus-sinh-squared",
+    "expected_seconds": 75,
+    "prompt": "Given that cosh x = 5/3 and x < 0, find the exact value of sinh x.",
+    "answer": {
+      "value": "-4/3"
+    },
+    "verify": {
+      "expression": "-sqrt((5/3)^2 - 1)"
+    },
+    "marks": 1,
+    "explanation": "From the definitions, cosh^2 x - sinh^2 x = 1 (multiply out ((e^x + e^-x)/2)^2 - ((e^x - e^-x)/2)^2: the squares cancel and 1/2 + 1/2 is left). So sinh^2 x = (5/3)^2 - 1 = 16/9 and sinh x = ±4/3. For x < 0, e^x < e^-x, so sinh x is negative: sinh x = -4/3.",
+    "hint": "Find sinh^2 x first, then decide the sign from x < 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). sinh^2 x = cosh^2 x - 1 = 16/9 and sinh x < 0 for x < 0, so sinh x = -4/3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:00Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0009",
+    "topic": "alevel-fm-core-h1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-domains-ranges-and-graphs",
+    "expected_seconds": 45,
+    "prompt": "The function f is given by f(x) = cosh x for all real x. What is the range of f?",
+    "options": ["All real numbers", "f(x) ≥ 0", "f(x) ≥ 1", "-1 < f(x) < 1"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "cosh x = (e^x + e^-x)/2. At x = 0 this is 1. For any other x, e^x + e^-x is greater than 2 (because (e^(x/2) - e^(-x/2))^2 > 0), so cosh x > 1. As x gets large, cosh x grows without limit. The range is f(x) ≥ 1.",
+    "hint": "Find cosh 0, then think about whether cosh x can be smaller than that.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). cosh 0 = 1 is the least value (e^x + e^-x ≥ 2 for all real x) and cosh x is unbounded above. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:01Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0010",
+    "topic": "alevel-fm-core-h1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-domains-ranges-and-graphs",
+    "expected_seconds": 45,
+    "prompt": "The function g is given by g(x) = tanh x for all real x. What is the range of g?",
+    "options": ["All real numbers", "g(x) ≥ 1", "-1 ≤ g(x) ≤ 1", "-1 < g(x) < 1"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). The top is always smaller in size than the bottom, so tanh x lies strictly between -1 and 1. As x gets large tanh x gets close to 1, and as x gets large and negative it gets close to -1, without reaching either. The range is -1 < g(x) < 1.",
+    "hint": "Compare the size of the top and bottom of (e^x - e^-x)/(e^x + e^-x).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). |e^x - e^-x| < e^x + e^-x for all real x, and tanh x tends to 1 and -1, so the range is the open interval from -1 to 1. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:02Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0011",
+    "topic": "alevel-fm-core-h1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-domains-ranges-and-graphs",
+    "expected_seconds": 45,
+    "prompt": "Which statement describes the graph of y = sinh x?",
+    "options": [
+      "It passes through the origin and has rotational symmetry about the origin",
+      "It has a minimum point at (0, 1) and is symmetrical about the y-axis",
+      "It has horizontal asymptotes y = 1 and y = -1",
+      "It crosses the x-axis at two points"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "sinh 0 = (1 - 1)/2 = 0, so the graph passes through the origin. sinh(-x) = (e^-x - e^x)/2 = -sinh x, so the graph has rotational symmetry of order 2 about the origin. It increases for all x, so it has no turning point and no asymptote.",
+    "hint": "Work out sinh 0 and compare sinh(-x) with sinh x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). sinh 0 = 0 and sinh(-x) = -sinh x. The other options describe cosh (minimum at (0, 1), symmetric about the y-axis) and tanh (asymptotes y = ±1); sinh x = 0 only at x = 0. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:03Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0012",
+    "topic": "alevel-fm-core-h1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-domains-ranges-and-graphs",
+    "expected_seconds": 45,
+    "prompt": "Which lines are asymptotes of the graph of y = tanh x?",
+    "options": ["x = 1 and x = -1", "y = 1 and y = -1", "y = 0 only", "It has no asymptotes"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "tanh x = (e^x - e^-x)/(e^x + e^-x). As x gets large, e^-x becomes very small, so tanh x approaches e^x/e^x = 1. As x gets large and negative, e^x becomes very small, so tanh x approaches -e^-x/e^-x = -1. The asymptotes are y = 1 and y = -1.",
+    "hint": "Think about what happens to e^-x when x is large, and to e^x when x is large and negative.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). tanh x tends to 1 as x tends to infinity and to -1 as x tends to minus infinity; it is defined for every real x, so there is no vertical asymptote. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:05Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0013",
+    "topic": "alevel-fm-core-h1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h1-lp-domains-ranges-and-graphs",
+    "expected_seconds": 45,
+    "prompt": "What are the coordinates of the minimum point of the graph of y = cosh x?",
+    "options": ["(0, 0)", "(1, 0)", "(0, 1/2)", "(0, 1)"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "cosh x = (e^x + e^-x)/2. At x = 0 this is (1 + 1)/2 = 1. For any other x, e^x + e^-x is greater than 2, so cosh x > 1. The least value is 1, at x = 0: the minimum point is (0, 1).",
+    "hint": "Find cosh 0. Can cosh x be smaller than that?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). cosh 0 = 1 and cosh x > 1 for every other real x, so the minimum point is (0, 1). The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:06Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0014",
+    "topic": "alevel-fm-core-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-equations-with-exponentials",
+    "expected_seconds": 150,
+    "prompt": "Solve sinh x = 3/4. Give each answer as an exact natural logarithm where it is not 0.",
+    "answer": {
+      "solutions": ["ln(2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "sinh(x) = 3/4",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for writing the equation in terms of e^x and e^-x",
+      "M1 for a quadratic in e^x and solving it",
+      "A1 for the exact solution or solutions, with no extra ones"
+    ],
+    "explanation": "Write sinh x = (e^x - e^-x)/2, so e^x - e^-x = 3/2. Multiply by 2e^x: 2e^(2x) - 3e^x - 2 = 0, which factorises as (2e^x + 1)(e^x - 2) = 0. e^x is always positive, so e^x = 2 and x = ln 2.",
+    "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). Substituting the exponential definitions gives a quadratic in e^x whose positive roots give ln(2). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:07Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0015",
+    "topic": "alevel-fm-core-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-equations-with-exponentials",
+    "expected_seconds": 150,
+    "prompt": "Solve cosh x = 5/4. Give each answer as an exact natural logarithm where it is not 0.",
+    "answer": {
+      "solutions": ["ln(2)", "-ln(2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "cosh(x) = 5/4",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for writing the equation in terms of e^x and e^-x",
+      "M1 for a quadratic in e^x and solving it",
+      "A1 for the exact solution or solutions, with no extra ones"
+    ],
+    "explanation": "Write cosh x = (e^x + e^-x)/2, so e^x + e^-x = 5/2. Multiply by 2e^x: 2e^(2x) - 5e^x + 2 = 0, which factorises as (2e^x - 1)(e^x - 2) = 0. So e^x = 2 or e^x = 1/2, giving x = ln 2 or x = ln(1/2) = -ln 2.",
+    "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). Substituting the exponential definitions gives a quadratic in e^x whose positive roots give ln(2), -ln(2). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:08Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0016",
+    "topic": "alevel-fm-core-h1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h1-lp-equations-with-exponentials",
+    "expected_seconds": 150,
+    "prompt": "Solve 3 sinh x - cosh x = 1. Give each answer as an exact natural logarithm where it is not 0.",
+    "answer": {
+      "solutions": ["ln(2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3*sinh(x) - cosh(x) = 1",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for writing the equation in terms of e^x and e^-x",
+      "M1 for a quadratic in e^x and solving it",
+      "A1 for the exact solution or solutions, with no extra ones"
+    ],
+    "explanation": "Use the definitions: 3(e^x - e^-x)/2 - (e^x + e^-x)/2 = 1, which simplifies to e^x - 2e^-x = 1. Multiply by e^x: e^(2x) - e^x - 2 = 0, so (e^x - 2)(e^x + 1) = 0. e^x is always positive, so e^x = 2 and x = ln 2.",
+    "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). Substituting the exponential definitions gives a quadratic in e^x whose positive roots give ln(2). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:10Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0017",
+    "topic": "alevel-fm-core-h1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h1-lp-equations-with-exponentials",
+    "expected_seconds": 150,
+    "prompt": "Solve 2 cosh x + sinh x = 2. Give each answer as an exact natural logarithm where it is not 0.",
+    "answer": {
+      "solutions": ["0", "-ln(3)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2*cosh(x) + sinh(x) = 2",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for writing the equation in terms of e^x and e^-x",
+      "M1 for a quadratic in e^x and solving it",
+      "A1 for the exact solution or solutions, with no extra ones"
+    ],
+    "explanation": "Use the definitions: (e^x + e^-x) + (e^x - e^-x)/2 = 2, which simplifies to 3e^x + e^-x = 4. Multiply by e^x: 3e^(2x) - 4e^x + 1 = 0, so (3e^x - 1)(e^x - 1) = 0. So e^x = 1 or e^x = 1/3, giving x = 0 or x = ln(1/3) = -ln 3.",
+    "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). Substituting the exponential definitions gives a quadratic in e^x whose positive roots give 0, -ln(3). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:11Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h1-0018",
+    "topic": "alevel-fm-core-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h1-lp-equations-with-exponentials",
+    "expected_seconds": 150,
+    "prompt": "Solve tanh x = 3/5. Give each answer as an exact natural logarithm where it is not 0.",
+    "answer": {
+      "solutions": ["ln(2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "tanh(x) = 3/5",
+      "variable": "x",
+      "real": true
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for writing the equation in terms of e^x and e^-x",
+      "M1 for a quadratic in e^x and solving it",
+      "A1 for the exact solution or solutions, with no extra ones"
+    ],
+    "explanation": "Write tanh x = (e^x - e^-x)/(e^x + e^-x) = (e^(2x) - 1)/(e^(2x) + 1). Then 5(e^(2x) - 1) = 3(e^(2x) + 1), so 2e^(2x) = 8 and e^(2x) = 4. So 2x = ln 4 and x = (1/2) ln 4 = ln 2.",
+    "hint": "Replace each hyperbolic function by its definition in e^x and e^-x, then multiply through by e^x to get a quadratic in e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H1 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+        "quote": "including their domains and ranges, and be able to sketch their graphs",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H1). Substituting the exponential definitions gives a quadratic in e^x whose positive roots give ln(2). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:12Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (solve)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  }
+]

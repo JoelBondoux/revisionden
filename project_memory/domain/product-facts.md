@@ -1016,6 +1016,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only): 20 agree, 8 do not (model arithmetic slips, listed in the sourcing record). Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
+  with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
+  integrals and numbers; real answers, no mode) and each key was recomputed numerically by a
+  second method; 13 multiple-choice items (domains, ranges, graphs and the logarithmic forms in
+  a letter) are listed for individual review. No blind answer, adversarial review or fact check
+  was run: no model-paid run is made without a recorded owner approval and a ledger (lead,
+  2026-12-11). The engine does not accept the arcosh form of an integral or derivative, so no
+  item asks for one. Detail: `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
