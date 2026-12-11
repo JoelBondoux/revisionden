@@ -1042,6 +1042,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, further vectors (S7, 2026-12-11): 71 draft items for F1 to F5 in
+  `content/items/alevel-further-maths/vectors/`, 16 learning points, each item with a hint and an
+  explanation. All 71 are worked out by the maths engine: 23 numbers in matrix mode (a vector is
+  a column matrix), 30 numbers from an expression built from the question's own numbers (angles,
+  distances) and 18 multiple-choice items whose key the engine proves and whose other options it
+  disproves. Every key was also worked out with exact fractions when the item was written. No
+  blind answer, adversarial review or fact check was run (no model-paid run without a recorded
+  owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
+  those questions ask for a number or are multiple choice. Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
   in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
   with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
