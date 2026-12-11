@@ -603,7 +603,19 @@ exact decimals and the independent recheck are the ones physics already uses.
   21 formula rows can be drawn; the four with chlorine were added once the owner approved the
   chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
   check.
-- Not built yet: atom economy (after the relative formula mass batch is reviewed).
+- Fifth batch (2026-12-11): atom economy (DfE-C8.7.4, a separate-science leaf): 3 templates, 12
+  draft items. Each question states one owner-approved balanced equation row word for word
+  (`equation_row`; all 8 rows are used, named in `relies_on_facts`), names one product as the
+  desired product by its formula and gives the relative atomic masses. The desired product is
+  counted as many times as the equation shows, like each reactant. Three sets: one product
+  (always 100%; 3 items, the easy level, their own look-alike family `atom-economy-one-product`,
+  with a hint that says why without giving the number), two products with whole-number answers (4 items), and two products
+  rounded "to 1 decimal place", said in the question and recorded as `decimal_places` (5 of 6
+  questions). Rounding is exact: the engine checks the fraction and its half-up rounding, the
+  recheck confirms by whole-number comparison that the answer is within half a step, and no
+  answer sits on a boundary. The exact checkers also confirm that each equation balances
+  (`exact.chemical_equation`). A template may now set `count` when it has fewer different
+  questions than its course asks for.
 
 ## Later
 

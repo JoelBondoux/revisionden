@@ -409,13 +409,21 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   or mass. An item names its fact row in `relies_on_facts`. All 21 formula rows can be asked, in
   sets by number of atoms (two, three, four or more); the four rows with chlorine were added
   once the owner approved the chlorine result naming its symbol (Cl) on 2026-12-11 (recorded by
-  the lead). Atom economy is not built.
+  the lead).
+  Fifth batch (2026-12-11, lead's go-ahead): 12 more draft items from 3 templates, 92 chemistry
+  items in all: atom economy (DfE-C8.7.4, separate science only). Each question states one of
+  the 8 owner-approved balanced equations word for word and names the desired product by its
+  formula; the desired product is counted as many times as the equation shows. One-product
+  equations always give 100% (3 items, the easy level, look-alike family
+  `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
+  so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
+  exactly, none on a rounding boundary). A template can set its own `count` of items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
-  `human-approval` check on each); the relative formula mass templates use the 21 formula rows (2026-12-11), nothing uses the equations yet. Ethanol is written C2H5OH;
+  `human-approval` check on each); the relative formula mass templates use the 21 formula rows and the atom economy templates the 8 equations (2026-12-11). Ethanol is written C2H5OH;
   marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
   fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
