@@ -15,18 +15,35 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   x is measured in. ``find``: ``period``, ``amplitude``, ``maximum`` or ``minimum`` (the last three
   not for tan). Anything that is not one plain wave is an error, and it must be one as written:
   3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) are errors.
+- ``trig_solve``: ``equation`` in one letter, ``interval`` ([lower, upper]) and ``unit``; optional
+  ``ends`` (``closed``, the default, ``open``, ``left_open``, ``right_open``) and
+  ``decimal_places`` or ``significant_figures``. ``solutions`` must be exactly the solutions in
+  the interval. Each must satisfy the equation as written; the exact set is cross-checked against
+  a fine numeric scan, and a mismatch is an error. A rounded solution within rounding of an end
+  is an error unless ``ends`` is stated.
+- ``harmonic_form``: ``expression`` a cos x + b sin x (plus a constant), the ``target`` form
+  (``cos_minus`` for R cos(x - alpha), ``cos_plus``, ``sin_plus``, ``sin_minus``) and ``unit``.
+  ``find``: ``R``, ``alpha`` (between 0 and a right angle, else an error), ``maximum``, ``minimum``.
+  The expression must have that form as written: 3cos(x) + 4sin(x) + 0/x is an error.
+- ``small_angle``: ``expression`` in sin, cos and tan of multiples of x. The engine replaces
+  sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; the answer is the result. Each angle must
+  be a multiple of x as written, and the answer as written must be defined wherever the
+  expression is for small angles (within 0.1 of zero): 2x^3/x is not 2x^2.
 - ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
   of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
   must be more than zero and at most a full turn.
 """
 
 from sympy import (
-    Abs, Expr, Function, Poly, S, Symbol, acos, asin, cos, pi, preorder_traversal, simplify, sin,
-    sqrt, tan,
+    Abs, Expr, Function, Interval, Poly, Rational, S, Symbol, acos, asin, atan, cancel, cos, cot,
+    nan, oo, pi, preorder_traversal, simplify, sin, sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, number_as_written, parts_domain, read, worked_out
+from app.calculus import (
+    SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, number_as_written,
+    parts_domain, read, roots_in, scanned_roots, worked_out, written_domain,
+)
 from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -70,10 +87,12 @@ def _in_unit(value: Expr, unit: str) -> Expr:
     return simplify(value * 180 / pi) if unit == "degrees" else simplify(value)
 
 
-def _compare(check: dict, value: Expr, what: str) -> str | None:
+def _compare(check: dict, value: Expr, what: str, number: bool = True) -> str | None:
     # A number as written, like the givens: no letter in it (6x/x is not 6), and real in every
-    # part (6 + sqrt(-1) - sqrt(-1) is not 6).
-    if same_value(value, number_as_written(check["answer"])):
+    # part (6 + sqrt(-1) - sqrt(-1) is not 6). An answer that is an expression in the letter
+    # (a small-angle approximation) is read as one; where it is defined is its method's check.
+    answer = number_as_written(check["answer"]) if number else read(check["answer"])
+    if same_value(value, answer):
         return None
     return f"{check['answer']} is not {what}"
 
@@ -302,5 +321,295 @@ def trig_graph(check: dict) -> str | None:
     return _compare(check, trig_graph_value(check), f"the {check['find']} of the graph")
 
 
-KINDS = {"triangle": triangle, "sector": sector, "trig_graph": trig_graph}
-VALUES = {"triangle": triangle_value, "sector": sector_value, "trig_graph": trig_graph_value}
+# --- trigonometric equations in an interval ---------------------------------------------------
+
+TRIG = (sin, cos, tan)
+MAX_TURNS = 12          # of any one wave across the interval
+MAX_WAVE_POWER = 6
+ENDS = {"closed": (False, False), "open": (True, True), "left_open": (True, False),
+        "right_open": (False, True)}
+
+
+def _letter(check: dict) -> Symbol:
+    name = check.get("variable", "x")
+    if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name == "e":
+        raise ValueError("variable must be one letter, not e")
+    return letter(name)
+
+
+def _worked_in_radians(tree: Expr, unit: str) -> Expr:
+    """A tree as written, worked out from the inside with every angle turned into radians FIRST.
+
+    In degrees sin(x + pi) is the sine of (x + 3.14...) degrees. Worked out before the angle is
+    converted, SymPy uses the radian identity and makes it -sin(x), a different equation.
+    A cotangent that working out produces (tan(x + pi/2)) is written as cos over sin.
+    """
+    if not tree.args:
+        return tree
+    parts = [_worked_in_radians(part, unit) for part in tree.args]
+    if isinstance(tree, TRIG) and unit == "degrees":
+        parts = [parts[0] * pi / 180]
+    return tree.func(*parts).replace(cot, lambda angle: cos(angle) / sin(angle))
+
+
+def trig_solutions(check: dict) -> list[Expr]:
+    """Exactly the solutions of the equation in the interval, proved complete or an error."""
+    solutions, gap = _solutions(check)
+    if gap is not None:
+        raise gap
+    return solutions
+
+
+def _solutions(check: dict):
+    """(the solutions found, None when they are proved to be all of them, else why not)."""
+    unit, x = _unit(check), _letter(check)
+    text = check["equation"]
+    if not isinstance(text, str) or text.count("=") != 1:
+        raise ValueError("equation must have exactly one = sign")
+    left, _, right = text.partition("=")
+    read(left), read(right)                      # the reader's own refusals, in its own words
+    # The equation in radians, from what is written: angles are converted before anything is
+    # worked out, so no radian identity is used on an angle given in degrees.
+    in_radians = (_worked_in_radians(read(left, evaluate=False), unit)
+                  - _worked_in_radians(read(right, evaluate=False), unit))
+    if not in_radians.free_symbols <= {x} or not in_radians.has(*TRIG):
+        raise ValueError(f"equation must be a trigonometric equation in {x} only")
+    stand_ins = {wave: Symbol(f"w{n}_") for n, wave in enumerate(in_radians.atoms(*TRIG))}
+    if unit == "degrees" and x in in_radians.subs(stand_ins).free_symbols:
+        raise ValueError("with degrees, the unknown may only appear inside sin, cos and tan")
+    if same_value(in_radians, read("0")):
+        raise ValueError("the equation is true for every value, so it has no set of solutions")
+    ends = check.get("interval")
+    if not isinstance(ends, list) or len(ends) != 2:
+        raise ValueError("interval must be two ends: [lower, upper]")
+    low, high = (_number({"end": end}, "end") for end in ends)
+    if not _is(low < high):
+        raise ValueError("interval must run from a lower end to a higher end")
+    if check.get("ends", "closed") not in ENDS:
+        raise ValueError("ends must be closed, open, left_open or right_open")
+    left_open, right_open = ENDS[check.get("ends", "closed")]
+    span = Interval(low, high, left_open, right_open)
+    # What bounds the work, refused before any solving: every angle is a multiple of the unknown
+    # plus a constant; the interval holds only so many turns of any wave (each turn is a few
+    # solutions, and the scan must be fine enough to see them all); and powers stay small.
+    for wave in in_radians.atoms(*TRIG):
+        try:
+            inside = Poly(wave.args[0], x)
+        except BasePolynomialError as err:
+            raise ValueError(f"each angle must be a multiple of {x} plus a constant") from err
+        if inside.degree() != 1:
+            raise ValueError(f"each angle must be a multiple of {x} plus a constant")
+        turns = Abs(inside.all_coeffs()[0]) * (high - low) / (2 * pi)
+        if not _is(turns <= MAX_TURNS):
+            raise ValueError(f"too many turns of {wave.func.__name__} in the interval to solve: "
+                             f"more than {MAX_TURNS}")
+    if highest_power(in_radians) > MAX_WAVE_POWER:
+        raise ValueError(f"the equation is too large to solve: powers above {MAX_WAVE_POWER}")
+    # Every root on the interval, by the one root finder (calculus.roots_in): factor by factor,
+    # (2 sin x + 1)(sin x - 1) = 0 is two plain equations, each checked against the scan.
+    gap = None
+    try:
+        found = roots_in(in_radians, x, span)
+    except CompletenessNotProved as not_proved:
+        gap, found = not_proved, not_proved.roots
+    except ValueError as err:
+        raise ValueError("the engine could not solve this equation completely on the "
+                         f"interval: {err}") from err
+    # A solution must satisfy the equation as written: every part real and finite there.
+    parts = [_worked_in_radians(piece, unit) for side in (left, right)
+             for piece in _restricted_as_written(read(side, evaluate=False))]
+    kept, ruled_out = [], []
+    for solution in found:
+        values = [part.subs(x, solution) for part in parts]
+        if all(value.is_real is not False and not value.has(zoo, nan, oo, -oo) for value in values):
+            kept.append(simplify(solution))
+        else:
+            ruled_out.append(float(solution))
+    # Cross-check by scanning: the exact set must be the whole set, or it is an error.
+    low_f, high_f = float(low), float(high)
+    tolerance = (high_f - low_f) / SCAN
+    # An open end that is itself a root is left out, and so is its trace in the scan. A root
+    # that is merely close to an open end is inside the interval and stays.
+    def root_at(end: Expr) -> bool:
+        value = in_radians.subs(x, end)
+        return not value.has(zoo, nan, oo, -oo) and same_value(value, read("0"))
+    drop_low, drop_high = left_open and root_at(low), right_open and root_at(high)
+    # A value ruled out as written (sin(2x) sin(x)/sin(x) at 0) is still a root of the worked-out
+    # equation the scan reads: the scan's trace of it is not a missing solution.
+    scanned = [root for root in scanned_roots(in_radians, x, low_f, high_f)
+               if not (drop_low and abs(root - low_f) < tolerance / 10)
+               and not (drop_high and abs(root - high_f) < tolerance / 10)
+               and not any(abs(root - value) < tolerance / 10 for value in ruled_out)]
+    exact = [float(solution) for solution in kept]
+    if len(scanned) != len(exact) or any(
+            min((abs(root - value) for value in exact), default=1) > tolerance for root in scanned):
+        raise ValueError("could not prove that the set of solutions is complete on the interval")
+    return sorted(kept, key=float), gap
+
+
+def _near_an_end(check: dict, solutions: list[Expr], steps: list) -> bool:
+    low, high = (float(_number({"end": end}, "end")) for end in check["interval"])
+    return any(abs(float(s) - low) < step or abs(float(s) - high) < step
+               for s, step in zip(solutions, steps))
+
+
+def trig_solve(check: dict) -> str | None:
+    solutions, gap = _solutions(check)
+    given = [read(text) for text in check["solutions"]]
+    wrong = f"{check['solutions']} are not the solutions of {check['equation']} in the interval"
+    rounding = [key for key in ("decimal_places", "significant_figures") if key in check]
+    if len(rounding) > 1:
+        raise ValueError("give decimal_places or significant_figures, not both")
+    if not rounding:
+        if len(given) == len(solutions) and all(
+                any(same_value(g, s) for s in solutions) for g in given) and all(
+                any(same_value(s, g) for g in given) for s in solutions):
+            return _certified(gap)
+        return wrong
+    from app.content_check import _exact_decimal, _rounded     # the one rounding rule
+
+    rounded = [_rounded(solution, check) for solution in solutions]
+    steps = [abs(float(r.as_tuple().exponent and 10 ** r.as_tuple().exponent or 1)) for r in rounded]
+    if "ends" not in check and _near_an_end(check, solutions, steps):
+        raise ValueError("a solution is within rounding of an end of the interval: say with "
+                         "ends whether the ends are included")
+    if sorted(rounded) == sorted(_exact_decimal(g) for g in given):
+        return _certified(gap)
+    return wrong
+
+
+def _certified(gap) -> None:
+    """The answers match every solution found: a pass only when that set is proved complete."""
+    if gap is not None:
+        raise gap
+    return None
+
+
+# --- a cos x + b sin x as R cos(x - alpha) ----------------------------------------------------
+
+TARGETS = {
+    # target: (sign of the cos coefficient, sign of the sin coefficient, alpha from (p, q))
+    "cos_minus": (1, 1, lambda p, q: atan(q / p)),       # R cos(x - alpha)
+    "cos_plus": (1, -1, lambda p, q: atan(-q / p)),      # R cos(x + alpha)
+    "sin_plus": (1, 1, lambda p, q: atan(p / q)),        # R sin(x + alpha)
+    "sin_minus": (-1, 1, lambda p, q: atan(-p / q)),     # R sin(x - alpha)
+}
+
+
+def harmonic_form_value(check: dict) -> Expr:
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in ("R", "alpha", "maximum", "minimum"):
+        raise ValueError("find must be R, alpha, maximum or minimum")
+    if check.get("target") not in TARGETS:
+        raise ValueError("target must be cos_minus, cos_plus, sin_plus or sin_minus")
+    x = _letter(check)
+    expression = read(check["expression"])
+    if not expression.atoms(*TRIG) == {cos(x), sin(x)}:
+        raise ValueError(f"expression must have the form a cos({x}) + b sin({x})")
+    written = read(check["expression"], evaluate=False)
+    if written.atoms(*TRIG) != {cos(x), sin(x)}:           # 0*tan(x) is still written there
+        raise ValueError(f"expression must have the form a cos({x}) + b sin({x}) as written")
+    _plain_as_written(check["expression"], "expression", f"a cos({x}) + b sin({x})")
+    c, s_ = Symbol("c_"), Symbol("s_")
+    try:
+        poly = Poly(expression.subs({cos(x): c, sin(x): s_}), c, s_)
+    except BasePolynomialError as err:
+        raise ValueError("expression must have the form a cos(x) + b sin(x)") from err
+    p, q, constant = poly.coeff_monomial(c), poly.coeff_monomial(s_), poly.coeff_monomial(1)
+    if poly.total_degree() != 1 or any(v.free_symbols or v.is_real is not True
+                                       for v in (p, q, constant)):
+        raise ValueError("expression must have the form a cos(x) + b sin(x), with numbers a and b")
+    sign_p, sign_q, alpha_of = TARGETS[check["target"]]
+    if not (_is(p * sign_p > 0) and _is(q * sign_q > 0)):
+        raise ValueError("this target does not give alpha between 0 and a right angle for "
+                         "this expression: choose the one that does")
+    size = sqrt(p**2 + q**2)
+    answers = {"R": size, "alpha": _in_unit(alpha_of(p, q), unit), "maximum": constant + size,
+               "minimum": constant - size}
+    return simplify(answers[find])
+
+
+def harmonic_form(check: dict) -> str | None:
+    return _compare(check, harmonic_form_value(check), f"{check['find']} for this form")
+
+
+# --- small-angle approximations ---------------------------------------------------------------
+
+MAX_SMALL_POWER = 12
+
+
+def small_angle_approximation(check: dict) -> Expr:
+    """The expression with sin kx and tan kx replaced by kx, and cos kx by 1 - (kx)^2/2."""
+    x = _letter(check)
+    expression = read(check["expression"])
+    waves = expression.atoms(*TRIG)
+    if not expression.free_symbols <= {x} or not waves:
+        raise ValueError(f"expression must contain sin, cos or tan of a multiple of {x}")
+    # What bounds the work: the powers multiplied out once the waves are replaced.
+    if highest_power(expression) > MAX_SMALL_POWER:
+        raise ValueError(f"the expression is too large to approximate: powers above "
+                         f"{MAX_SMALL_POWER}")
+    # Each angle a multiple of the letter as written: sin(x^2/x) reads as sin(x) but is not it.
+    for wave in read(check["expression"], evaluate=False).atoms(*TRIG):
+        if any(part.free_symbols for part in restricted_parts(wave.args[0])):
+            raise ValueError(f"each angle must be a multiple of {x} as written")
+    swaps = {}
+    for wave in waves:
+        angle = wave.args[0]
+        multiple = cancel(angle / x)
+        if multiple.free_symbols or multiple.is_real is not True or multiple == 0:
+            raise ValueError(f"each angle must be a multiple of {x}")
+        swaps[wave] = 1 - angle**2 / 2 if wave.func == cos else angle
+    # ... and a multiple of the letter as written: sin(x + pi) is worked out to -sin(x), whose
+    # angle is a multiple, but the angle the item wrote is x + pi.
+    for wave in read(check["expression"], evaluate=False).atoms(*TRIG):
+        multiple = cancel(worked_out(wave.args[0]) / x)
+        if multiple.free_symbols or multiple.is_real is not True or multiple == 0:
+            raise ValueError(f"each angle must be a multiple of {x} as written")
+    result = cancel(together(expression.subs(swaps)))
+    if result.has(zoo, nan, oo, -oo):
+        raise ValueError("the approximation is not defined")
+    return result
+
+
+def small_angle_value(check: dict) -> Expr:
+    value = small_angle_approximation(check)
+    if value.free_symbols:
+        raise ValueError("the approximation is not a number, so it cannot be rounded")
+    return value
+
+
+SMALL = Interval.open(-Rational(1, 10), Rational(1, 10))     # "small": within 0.1 of zero
+
+
+def small_angle(check: dict) -> str | None:
+    wrong = _compare(check, small_angle_approximation(check), "the small-angle approximation",
+                     number=False)
+    if wrong is not None:
+        return wrong
+    # The answer as written is defined wherever the expression is, for small angles: 2x^3/x is
+    # not 2x^2. Where the expression itself is not defined (sin(3x)/x at 0) nothing is asked.
+    x = _letter(check)
+    if not defined_wherever(
+            check["answer"], x,
+            lambda window: written_domain(check["expression"], x, SMALL.intersect(window))):
+        return f"{check['answer']} is not defined everywhere the expression is"
+    return None
+
+
+KINDS = {
+    "triangle": triangle,
+    "sector": sector,
+    "trig_graph": trig_graph,
+    "trig_solve": trig_solve,
+    "harmonic_form": harmonic_form,
+    "small_angle": small_angle,
+}
+VALUES = {
+    "triangle": triangle_value,
+    "sector": sector_value,
+    "trig_graph": trig_graph_value,
+    "harmonic_form": harmonic_form_value,
+    "small_angle": small_angle_value,
+}

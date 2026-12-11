@@ -24,7 +24,8 @@ Each check has an ``id`` and a ``kind``:
   question; a number asked of one (``find``) takes rounding as ``value`` does.
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
-- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector``, ``trig_graph``,
+  ``trig_solve``, ``harmonic_form`` and ``small_angle``.
 - ``equation``: ``expected`` and ``given``, each one equation; they must define the same
   relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
