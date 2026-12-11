@@ -322,7 +322,10 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
   adversarial review (below), so their blind answer was run once on the new wording: C8-0005
   disagreed as before, and C4-0008, which had agreed, now disagrees (the model picked "a line of
   invariant points", though (x, 0) moves to (2x, 0)). C4-0005 was reworded on 2026-12-11 (below)
-  and its blind answer run once on the new wording: it agrees, as before.
+  and its blind answer run once on the new wording: it agrees, as before. That one call
+  (2026-12-11T00:03Z) was unbudgeted: no owner approval was recorded for it and it has no ledger
+  entry; its cost is estimated at under $0.01, not measured. From now on any model call uses
+  `--ledger` and a recorded owner approval (lead, 2026-12-11).
 - One exception, recorded so it is not mistaken for a re-roll: on the first run five matrix
   answers (C3-0012, C6-0005, C6-0006, C6-0008, C6-0013) were marked as mismatches although the
   model's matrix was identical to the key. The cause was this workstream switching the working
