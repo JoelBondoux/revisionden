@@ -1052,6 +1052,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
   those questions ask for a number or are multiple choice. Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, polar coordinates (S7, 2026-12-11): 40 draft items for G1 to G3
+  in `content/items/alevel-further-maths/polar-coordinates/`, 9 learning points, each item with a
+  hint and an explanation. 32 are worked out by the maths engine (conversions, values of r, and
+  11 areas that the engine integrates itself from half of r squared); 8 multiple-choice items
+  (converting an equation, recognising a curve) are listed for individual review. There is no
+  sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
+  fact check was run (no model-paid run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
   in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
   with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,

@@ -141,10 +141,10 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
-test('every further vectors (F) and hyperbolic functions (H) topic has items', () => {
+test('every further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (['F', 'H'].includes(strandOf(node.id)))
+    if (['F', 'G', 'H'].includes(strandOf(node.id)))
       assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
@@ -182,8 +182,25 @@ test('hyperbolic answers (H) are worked out by the engine from the question, not
   }
 });
 
-test('the engine refuses a wrong answer to every typed vectors and hyperbolic item', async () => {
-  const wrong = [...vectors(), ...hyperbolic()]
+const polar = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'G').map(({ data }) => data);
+
+test('polar answers (G) are numbers the engine works out, and areas are integrated by the engine', () => {
+  const worked = polar().filter((data) => data.type !== 'multiple_choice');
+  assert.ok(worked.length >= 32, `only ${worked.length} engine-worked strand G items`);
+  for (const data of worked) {
+    assert.equal(data.type, 'numeric', data.id);
+    assert.equal(data.verify.mode, undefined, data.id);
+  }
+  // An area is half the integral of r squared: the engine integrates, no antiderivative is typed.
+  for (const data of worked.filter((d) => d.topic === 'alevel-fm-core-g3')) {
+    assert.equal(data.verify.method, 'integral', data.id);
+    assert.match(data.verify.function, /^\(1\/2\)\*\(.+\)\^2/, data.id);
+  }
+});
+
+test('the engine refuses a wrong answer to every typed vectors, polar and hyperbolic item', async () => {
+  const wrong = [...vectors(), ...polar(), ...hyperbolic()]
     .filter((data) => data.type !== 'multiple_choice')
     .map((data) => {
       const answer = { ...data.answer };
@@ -263,7 +280,7 @@ test('the items the engine cannot work out are multiple choice and listed for re
     }));
   assert.ok(unchecked.every((u) => u.type === 'multiple_choice'));
   // Strand C: only questions about what a fact means are left (conceptual, lead 2026-12-01).
-  const cap = { B: 32, C: 6, H: 13 };
+  const cap = { B: 32, C: 6, G: 8, H: 13 };
   for (const [strand, most] of Object.entries(cap)) {
     const n = unchecked.filter((u) => u.strand === strand).length;
     assert.ok(n <= most, `${n} strand ${strand} items are not engine-worked`);
@@ -281,6 +298,7 @@ test('the items the engine cannot work out are multiple choice and listed for re
     const heading = {
       B: 'Not engine-checked: 32',
       C: 'Not engine-worked: 6 multiple-choice items',
+      G: 'Not engine-checked: 8 multiple-choice items (strand G)',
       H: 'Not engine-checked: 13 multiple-choice items (strand H)',
     }[strand];
     assert.ok(record.includes(heading), `the sourcing record has no "${heading}" list`);
