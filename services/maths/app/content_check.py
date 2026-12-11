@@ -210,7 +210,8 @@ def _written_as(text: str, form: str, subject: str | None) -> bool:
 def _numbers_as_written(check: dict) -> None:
     """An accepted answer that reads as a number is held to being one as written, whatever the
     method: each method judges its expressions, and this is the one rule for its numbers."""
-    answers = check["solutions"] if "answer" not in check else [check["answer"]]
+    # A check may have no answer at all: "this sequence is increasing" is proved or it is not.
+    answers = [check["answer"]] if "answer" in check else check.get("solutions", [])
     for answer in answers:
         text = without_subject(answer, check.get("subject")) or answer
         if not isinstance(text, str) or "=" in text:

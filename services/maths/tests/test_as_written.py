@@ -27,7 +27,15 @@ NUMERIC = [
     ("circle", {"equation": "(x - 2.675)^2 + y^2 = 1", "find": "centre_x"}),
     ("circle_tangent", {"centre": [0, 0], "through": [-2.675, 1], "at": [-2.675, 1],
                         "find": "gradient"}),
+    # Sequences and series (#529).
+    ("binomial", {"expression": "(1 + 2.675x)^1", "find": "coefficient", "power": 1}),
+    ("sequence", {"nth_term": "2.675n", "find": "term", "n": 1}),
+    ("series_sum", {"term": "2.675r", "lower": 1, "upper": 1}),
+    ("arithmetic", {"first": "2.675", "difference": "3", "find": "term", "n": 1}),
+    ("geometric", {"first": "2.675", "ratio": "3", "find": "term", "n": 1}),
 ]
+# A method whose answer is always a whole number, so it cannot share the 2.675 above.
+WHOLE = [("choose", {"n": 7, "r": 3}, "35")]
 NOT_A_NUMBER_AS_WRITTEN = [
     " + sqrt(-1) - sqrt(-1)", " + 0*ln(-1)", " + sqrt(-2)^2 + 2",       # a part that is not real
     " + 0*abs(sqrt(-4))", " + abs(sqrt(-4)) - 2", " + 0*|ln(-1)|",      # hidden by a modulus
@@ -40,7 +48,7 @@ def _result(kind: str, check: dict, answer: str, **more) -> dict:
 
 
 def test_the_sweep_covers_every_method_that_compares_a_number():
-    assert {kind for kind, _ in NUMERIC} == set(COMPUTED_VALUES)
+    assert {kind for kind, _ in NUMERIC} | {kind for kind, _, _ in WHOLE} == set(COMPUTED_VALUES)
     assert set(COMPUTED_VALUES) <= set(A_LEVEL)
 
 
@@ -65,6 +73,25 @@ def test_rounding_or_a_tolerance_does_not_skip_the_as_written_rule(kind, check, 
     assert not result["ok"] and result["error"].startswith("could not check"), result
 
 
+@pytest.mark.parametrize("rounding", [{}, {"decimal_places": 0}, {"significant_figures": 2},
+                                      {"tolerance": 0.01}])
+@pytest.mark.parametrize("extra", NOT_A_NUMBER_AS_WRITTEN)
+@pytest.mark.parametrize("kind, check, answer", WHOLE)
+def test_a_whole_number_answer_is_held_to_the_same_rule(kind, check, answer, extra, rounding):
+    assert _result(kind, check, answer, **rounding)["ok"]
+    result = _result(kind, check, answer + extra, **rounding)
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+
+
+def test_a_check_with_no_answer_is_left_to_its_method():
+    """Found by CI on the merge with #529: "this sequence is increasing" has no answer to hold
+    to the rule, and looking for one was an error."""
+    assert run_check({"id": "w", "kind": "sequence", "nth_term": "(n + 1)/(n + 2)",
+                      "behaviour": "increasing"})["ok"]
+    assert run_check({"id": "w", "kind": "sequence", "nth_term": "(-1)^n",
+                      "behaviour": "periodic"})["ok"]
+
+
 def test_an_answer_with_a_letter_that_stays_is_still_an_expression():
     """The rule is for answers that read as a number. An expression keeps its own rules."""
     assert run_check({"id": "w", "kind": "derivative", "function": "x^2", "answer": "2x"})["ok"]
@@ -76,7 +103,8 @@ def test_an_answer_with_a_letter_that_stays_is_still_an_expression():
                       "answer": "x^2 + c"})["ok"]
 
 
-NUMBER_FIELDS = ("at", "lower", "upper", "point", "through", "gradient", "centre", "radius")
+NUMBER_FIELDS = ("at", "lower", "upper", "point", "through", "gradient", "centre", "radius",
+                 "first", "difference", "ratio")
 
 
 def _with_each_number_changed(check: dict, extra: str):
@@ -93,8 +121,8 @@ def _with_each_number_changed(check: dict, extra: str):
 
 @pytest.mark.parametrize("extra", [" + sqrt(-1) - sqrt(-1)", " + 0*abs(sqrt(-4))", " + 0/k",
                                    " + 0*ln(k)", "*k/k"])
-@pytest.mark.parametrize("kind, check", [pair for pair in NUMERIC if "equation" not in pair[1]
-                                         or "point" in pair[1]])
+@pytest.mark.parametrize("kind, check", [pair for pair in NUMERIC
+                                         if any(field in pair[1] for field in NUMBER_FIELDS)])
 def test_a_given_that_is_a_number_is_a_number_as_written(kind, check, extra):
     """A point, a limit, a gradient, a centre, a radius: 1 + 0/k reads as 1 and was taken as 1
     by every method here."""
