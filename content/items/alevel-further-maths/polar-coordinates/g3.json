@@ -1,0 +1,926 @@
+[
+  {
+    "id": "alevel-fm-g3-0001",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-inside-a-whole-curve",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 2 + cos θ for 0 ≤ θ < 2π. The area enclosed by the curve is kπ. Find the value of k.",
+    "answer": {
+      "value": "9/2",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(2 + cos(t))^2/pi",
+      "variable": "t",
+      "lower": "0",
+      "upper": "2*pi"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 9/2"
+    ],
+    "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 4 + 4 cos θ + cos² θ, and cos² θ = (1 + cos 2θ)/2. Over a full turn cos θ and cos 2θ integrate to 0, so the integral of r² is 4(2π) + (1/2)(2π) = 9π. Half of this is 9π/2, so k = 9/2.",
+    "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 14.1371669412. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:13Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0002",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-inside-a-whole-curve",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 1 + sin θ for 0 ≤ θ < 2π. The area enclosed by the curve is kπ. Find the value of k.",
+    "answer": {
+      "value": "3/2",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(1 + sin(t))^2/pi",
+      "variable": "t",
+      "lower": "0",
+      "upper": "2*pi"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 3/2"
+    ],
+    "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 1 + 2 sin θ + sin² θ, and sin² θ = (1 - cos 2θ)/2. Over a full turn sin θ and cos 2θ integrate to 0, so the integral of r² is 2π + (1/2)(2π) = 3π. Half of this is 3π/2, so k = 3/2.",
+    "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use sin² θ = (1 - cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 4.71238898038. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:14Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0003",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-inside-a-whole-curve",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 2(1 + cos θ) for 0 ≤ θ < 2π. The area enclosed by the curve is kπ. Find the value of k.",
+    "answer": {
+      "value": "6",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(2*(1 + cos(t)))^2/pi",
+      "variable": "t",
+      "lower": "0",
+      "upper": "2*pi"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 6"
+    ],
+    "explanation": "Area = (1/2)∫ r² dθ from 0 to 2π. r² = 4(1 + 2 cos θ + cos² θ), and cos² θ = (1 + cos 2θ)/2. Over a full turn cos θ and cos 2θ integrate to 0, so the integral of r² is 4(2π + π) = 12π. Half of this is 6π, so k = 6.",
+    "hint": "Use area = (1/2)∫ r² dθ. Expand the square and use cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 18.8495559215. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:16Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0004",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-g3-lp-area-inside-a-whole-curve",
+    "expected_seconds": 240,
+    "prompt": "A circle has polar equation r = 4 cos θ for -π/2 ≤ θ ≤ π/2. Use integration to show that the area of the circle is kπ, and find the value of k.",
+    "answer": {
+      "value": "4",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(4*cos(t))^2/pi",
+      "variable": "t",
+      "lower": "-pi/2",
+      "upper": "pi/2"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 4"
+    ],
+    "explanation": "Area = (1/2)∫ 16 cos² θ dθ from -π/2 to π/2 = 8∫ (1 + cos 2θ)/2 dθ = 4[θ + (1/2) sin 2θ] between the limits = 4(π/2 + π/2) = 4π. So k = 4. (This agrees with a circle of radius 2.)",
+    "hint": "Use area = (1/2)∫ r² dθ and cos² θ = (1 + cos 2θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 12.5663706144. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:17Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0005",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-one-loop",
+    "expected_seconds": 240,
+    "prompt": "One loop of the curve with polar equation r = 3 sin 2θ is traced for 0 ≤ θ ≤ π/2. The area of this loop is kπ. Find the value of k.",
+    "answer": {
+      "value": "9/8",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(3*sin(2*t))^2/pi",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi/2"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 9/8"
+    ],
+    "explanation": "Area = (1/2)∫ 9 sin² 2θ dθ from 0 to π/2. sin² 2θ = (1 - cos 4θ)/2, so this is (9/4)[θ - (1/4) sin 4θ] from 0 to π/2 = (9/4)(π/2) = 9π/8. So k = 9/8.",
+    "hint": "Use area = (1/2)∫ r² dθ and sin² 2θ = (1 - cos 4θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 3.53429173529. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:18Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0006",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-one-loop",
+    "expected_seconds": 240,
+    "prompt": "One loop of the curve with polar equation r = 2 cos 3θ is traced for -π/6 ≤ θ ≤ π/6. The area of this loop is kπ. Find the value of k.",
+    "answer": {
+      "value": "1/3",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(2*cos(3*t))^2/pi",
+      "variable": "t",
+      "lower": "-pi/6",
+      "upper": "pi/6"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 1/3"
+    ],
+    "explanation": "Area = (1/2)∫ 4 cos² 3θ dθ from -π/6 to π/6. cos² 3θ = (1 + cos 6θ)/2, so this is [θ + (1/6) sin 6θ] from -π/6 to π/6 = π/6 + π/6 = π/3. So k = 1/3.",
+    "hint": "Use area = (1/2)∫ r² dθ and cos² 3θ = (1 + cos 6θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 1.0471975512. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:20Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0007",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-one-loop",
+    "expected_seconds": 240,
+    "prompt": "One loop of the curve with polar equation r = 4 sin 3θ is traced for 0 ≤ θ ≤ π/3. The area of this loop is kπ. Find the value of k.",
+    "answer": {
+      "value": "4/3",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(4*sin(3*t))^2/pi",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi/3"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 4/3"
+    ],
+    "explanation": "Area = (1/2)∫ 16 sin² 3θ dθ from 0 to π/3. sin² 3θ = (1 - cos 6θ)/2, so this is 4[θ - (1/6) sin 6θ] from 0 to π/3 = 4π/3. So k = 4/3.",
+    "hint": "Use area = (1/2)∫ r² dθ and sin² 3θ = (1 - cos 6θ)/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 4.18879020479. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:21Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0008",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 2θ for 0 ≤ θ ≤ π. The area of the region bounded by the curve and the half-line θ = π is kπ³. Find the value of k.",
+    "answer": {
+      "value": "2/3",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(2*t)^2/pi^3",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 2/3"
+    ],
+    "explanation": "Area = (1/2)∫ 4θ² dθ from 0 to π = 2[θ³/3] from 0 to π = 2π³/3. So k = 2/3.",
+    "hint": "Use area = (1/2)∫ r² dθ with r² = 4θ².",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 20.6708511202. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:22Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0009",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 3θ for 0 ≤ θ ≤ π/2. The area of the region bounded by the curve and the half-line θ = π/2 is kπ³. Find the value of k.",
+    "answer": {
+      "value": "3/16",
+      "subject": "k"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(3*t)^2/pi^3",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi/2"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 3/16"
+    ],
+    "explanation": "Area = (1/2)∫ 9θ² dθ from 0 to π/2 = (9/2)[θ³/3] from 0 to π/2 = (3/2)(π³/8) = 3π³/16. So k = 3/16.",
+    "hint": "Use area = (1/2)∫ r² dθ with r² = 9θ².",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 5.81367687756. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:24Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0010",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 2 + cos θ. Find the area of the region bounded by the curve, the initial line and the half-line θ = π/2. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "5.53",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(2 + cos(t))^2",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi/2"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 5.53"
+    ],
+    "explanation": "Area = (1/2)∫ (4 + 4 cos θ + cos² θ) dθ from 0 to π/2. With cos² θ = (1 + cos 2θ)/2 this is (1/2)[4θ + 4 sin θ + θ/2 + (1/4) sin 2θ] from 0 to π/2 = (1/2)(2π + 4 + π/4) = 9π/8 + 2 = 5.534..., which is 5.53 to 3 significant figures.",
+    "hint": "Use area = (1/2)∫ r² dθ between θ = 0 and θ = π/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 5.53429173529. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:25Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-g3-0011",
+    "topic": "alevel-fm-core-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
+    "expected_seconds": 240,
+    "prompt": "A curve has polar equation r = 1 + sin θ. Find the area of the region bounded by the curve, the initial line and the half-line θ = π/2. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "2.18",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(1/2)*(1 + sin(t))^2",
+      "variable": "t",
+      "lower": "0",
+      "upper": "pi/2"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for half the integral of r squared with the correct limits",
+      "M1 for a correct method to integrate (an identity for a squared sine or cosine where needed)",
+      "A1 for a correct integral",
+      "A1 for 2.18"
+    ],
+    "explanation": "Area = (1/2)∫ (1 + 2 sin θ + sin² θ) dθ from 0 to π/2. With sin² θ = (1 - cos 2θ)/2 this is (1/2)[θ - 2 cos θ + θ/2 - (1/4) sin 2θ] from 0 to π/2 = (1/2)(3π/4 + 2) = 3π/8 + 1 = 2.178..., which is 2.18 to 3 significant figures.",
+    "hint": "Use area = (1/2)∫ r² dθ between θ = 0 and θ = π/2.",
+    "relies_on": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G3 (Polar coordinates); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+        "quote": "Find the area enclosed by a polar curve",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 2.1780972451. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:11:26Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:11:27Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:11:27Z"
+        }
+      ]
+    }
+  }
+]

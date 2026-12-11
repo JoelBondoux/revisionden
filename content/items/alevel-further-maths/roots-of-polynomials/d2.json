@@ -17,6 +17,7 @@
     "marks": 2,
     "explanation": "Let w = 2x, so x = w/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 4w² + 20w − 56 = 0.",
     "hint": "Let w = 2x, so x = w/2. Put w/2 in place of x in the equation.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -98,6 +99,7 @@
     "marks": 2,
     "explanation": "Let w = 3x, so x = w/3. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 12w² − 9w + 54 = 0.",
     "hint": "Let w = 3x, so x = w/3. Put w/3 in place of x, then multiply through by 27.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -179,6 +181,7 @@
     "marks": 2,
     "explanation": "Let w = 2x, so x = w/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w⁴ − 6w³ + 16w − 80 = 0.",
     "hint": "Let w = 2x, so x = w/2. Put w/2 in place of x, then multiply through by 16.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -260,6 +263,7 @@
     "marks": 2,
     "explanation": "Let w = x + 1, so x = w - 1. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 5w² + 12w − 15 = 0.",
     "hint": "Let w = x + 1, so x = w - 1. Put (w - 1) in place of x and multiply out.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -341,6 +345,7 @@
     "marks": 2,
     "explanation": "Let w = x - 2, so x = w + 2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 9w² + 20w + 14 = 0.",
     "hint": "Let w = x - 2, so x = w + 2. Put (w + 2) in place of x and multiply out.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -425,6 +430,7 @@
     "marks": 2,
     "explanation": "Let w = x + 1, so x = w - 1. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w⁴ − 6w³ + 11w² − 5w + 4 = 0.",
     "hint": "Let w = x + 1, so x = w - 1. Put (w - 1) in place of x and multiply out each power.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -506,6 +512,7 @@
     "marks": 2,
     "explanation": "Let w = 2x + 1, so x = (w - 1)/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 7w² + 31w − 81 = 0.",
     "hint": "Let w = 2x + 1, so x = (w - 1)/2. Put this in place of x, then multiply through by 8.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -587,6 +594,7 @@
     "marks": 2,
     "explanation": "Let w = 3x - 1, so x = (w + 1)/3. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 6w² − 18w + 85 = 0.",
     "hint": "Let w = 3x - 1, so x = (w + 1)/3. Put this in place of x, then multiply through by 27.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -668,6 +676,7 @@
     "marks": 2,
     "explanation": "Let w = 2x - 3, so x = (w + 3)/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 3w² − w + 3 = 0.",
     "hint": "Let w = 2x - 3, so x = (w + 3)/2. Put this in place of x, then multiply through by 8.",
+    "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D2 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

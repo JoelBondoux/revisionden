@@ -31,6 +31,10 @@
     "marks": 1,
     "explanation": "The identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0) and (0, 1). Multiplying by it leaves a matrix unchanged.",
     "hint": "The identity matrix leaves any matrix unchanged when you multiply by it. It has 1s down one diagonal and 0s elsewhere.",
+    "relies_on": [
+      "alevel-further-maths-result-identity-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -141,6 +145,10 @@
     "marks": 1,
     "explanation": "Multiplying by the identity matrix leaves a matrix unchanged, just as multiplying a number by 1 does. So AI = A (and IA = A too).",
     "hint": "The identity matrix does for matrix multiplication what the number 1 does for ordinary multiplication.",
+    "relies_on": [
+      "alevel-further-maths-result-identity-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -242,6 +250,10 @@
     "marks": 1,
     "explanation": "Row 2 of I is (0, 1) and column 1 of A is (3, -2), so the entry is 0 × 3 + 1 × (-2) = -2. This is just the row 2, column 1 entry of A, because IA = A.",
     "hint": "You can multiply row 2 of I by column 1 of A. Or think about what multiplying by I does to A.",
+    "relies_on": [
+      "alevel-further-maths-result-identity-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -357,6 +369,10 @@
     "marks": 1,
     "explanation": "The 3 × 3 identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0, 0), (0, 1, 0) and (0, 0, 1).",
     "hint": "It has the same pattern as the 2 × 2 identity matrix: 1s down the leading diagonal and 0s elsewhere.",
+    "relies_on": [
+      "alevel-further-maths-result-identity-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -467,6 +483,10 @@
     "marks": 1,
     "explanation": "Every entry of the zero matrix is 0, and matrices are added entry by entry. Adding 0 to each entry of A changes nothing, so A + 0 = A.",
     "hint": "Every entry of the zero matrix is 0. What happens when you add 0 to each entry of A?",
+    "relies_on": [
+      "alevel-further-maths-result-zero-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -577,6 +597,10 @@
     "marks": 1,
     "explanation": "Each entry of the product is a row of A times a column of the zero matrix. Every term is something times 0, so every entry is 0: the product is the zero matrix.",
     "hint": "Each entry of the product is a row of A times a column whose entries are all 0. What does every term come to?",
+    "relies_on": [
+      "alevel-further-maths-result-zero-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -693,6 +717,10 @@
     "marks": 1,
     "explanation": "Row 1 of A: 2 × 2 + 4 × (-1) = 0 and 2 × (-4) + 4 × 2 = 0. Row 2 of A: 1 × 2 + 2 × (-1) = 0 and 1 × (-4) + 2 × 2 = 0. So AB is the zero matrix, although neither A nor B is zero.",
     "hint": "Work out AB row by column. With matrices, a product can be zero in a way that never happens with ordinary numbers.",
+    "relies_on": [
+      "alevel-further-maths-result-zero-matrix",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

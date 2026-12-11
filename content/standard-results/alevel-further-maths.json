@@ -1,0 +1,1471 @@
+{
+  "subject": "alevel-further-maths",
+  "results": [
+    {
+      "id": "alevel-further-maths-result-complex-multiplication",
+      "statement": "With i² = -1, (a + bi)(c + di) = (ac - bd) + (ad + bc)i for real a, b, c and d.",
+      "ask": "How do you multiply two complex numbers a + bi and c + di?",
+      "route": "engine",
+      "engine": {
+        "kind": "complex_expression",
+        "expression": "(a + b*i)*(c + d*i)",
+        "answer": "(a*c - b*d) + (a*d + b*c)*i"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:05Z",
+            "notes": "complex_expression proved: (a + b*i)*(c + d*i); (a*c - b*d) + (a*d + b*c)*i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-complex-conjugate",
+      "statement": "The complex conjugate of z = a + bi (a, b real) is z* = a - bi.",
+      "ask": "What is the complex conjugate of a + bi?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-conjugate-root-pairs",
+      "statement": "Non-real roots of a polynomial equation with real coefficients occur in conjugate pairs.",
+      "ask": "What can you say about the non-real roots of a polynomial equation whose coefficients are all real?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Further mathematics AS and A level content",
+          "document_ref": "DFE-00707-2014 (April 2016)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+          "location": "Detailed content statements, section B (Complex numbers), content statement B3 (page 7)",
+          "quote": "non-real roots of polynomial equations with real coefficients occur in conjugate pairs",
+          "retrieved_at": "2026-12-11",
+          "supports": ["answer"],
+          "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route quote. The DfE subject content states it; the two-run model check of the quote has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-11T05:47:17Z",
+            "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-argand-diagram",
+      "statement": "On an Argand diagram the complex number a + bi (a, b real) is the point (a, b); the distance between the points for z and w is |z - w|.",
+      "ask": "How is a complex number shown on an Argand diagram, and what is the distance between two of them?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-modulus-and-argument",
+      "statement": "For z = a + bi (a, b real), the modulus is |z| = √(a² + b²) and the principal argument is the angle θ with -π < θ ≤ π from the positive real axis to the line from 0 to z; then z = |z|(cos θ + i sin θ).",
+      "ask": "What are the modulus and the principal argument of a complex number, and how do they give its modulus-argument form?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-modulus-argument-product",
+      "statement": "r(cos a + i sin a) × s(cos b + i sin b) = rs(cos(a + b) + i sin(a + b)): when complex numbers are multiplied, moduli multiply and arguments add; when divided, moduli divide and arguments subtract.",
+      "ask": "What happens to the moduli and the arguments when two complex numbers are multiplied or divided?",
+      "route": "engine",
+      "engine": {
+        "kind": "complex_expression",
+        "expression": "r*(cos(a) + i*sin(a)) * s*(cos(b) + i*sin(b))",
+        "answer": "r*s*(cos(a + b) + i*sin(a + b))"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check proves the product; the quotient follows by dividing.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:06Z",
+            "notes": "complex_expression proved: r*(cos(a) + i*sin(a)) * s*(cos(b) + i*sin(b)); r*s*(cos(a + b) + i*sin(a + b))"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "statement": "|z - a| = r is the circle with centre a and radius r (|z - a| < r its inside, |z - a| > r its outside); arg(z - a) = θ is the half-line from a, not including a, at angle θ to the positive real direction.",
+      "ask": "What sets of points do |z - a| = r and arg(z - a) = θ describe in the Argand diagram?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-de-moivre",
+      "statement": "De Moivre's theorem: (r(cos θ + i sin θ))^n = r^n (cos nθ + i sin nθ) for every whole number n.",
+      "ask": "State de Moivre's theorem.",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-euler-form",
+      "statement": "e^(iθ) = cos θ + i sin θ, so a complex number with modulus r and argument θ is z = r e^(iθ).",
+      "ask": "How is e^(iθ) defined for real θ?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-cos-and-sin-from-exponentials",
+      "statement": "cos θ = (e^(iθ) + e^(-iθ))/2 and sin θ = (e^(iθ) - e^(-iθ))/(2i).",
+      "ask": "How can cos θ and sin θ be written using e^(iθ) and e^(-iθ)?",
+      "route": "engine",
+      "engine": {
+        "kind": "complex_expression",
+        "expression": "(e^(i*t) + e^(-i*t))/2",
+        "answer": "cos(t)"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check proves the cosine form; the sine form is the same subtraction.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:07Z",
+            "notes": "complex_expression proved: (e^(i*t) + e^(-i*t))/2; cos(t)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-nth-roots-form-a-regular-polygon",
+      "statement": "A non-zero complex number has n distinct nth roots, and they form the vertices of a regular n-gon in the Argand diagram.",
+      "ask": "How many nth roots does a non-zero complex number have, and how are they arranged in the Argand diagram?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval). The DfE statement B10 says this, but its n is typeset and the quote check finds only a near match, so it cannot stand on the quote route.",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-nth-roots-formula",
+      "statement": "The nth roots of r e^(iθ) (r > 0) are r^(1/n) e^(i(θ + 2kπ)/n) for k = 0, 1, ..., n - 1.",
+      "ask": "What are the nth roots of the complex number r e^(iθ)?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-roots-of-unity-sum-to-zero",
+      "statement": "For n ≥ 2 the n nth roots of unity are 1, ω, ω², ..., ω^(n-1) with ω = e^(2πi/n), and their sum is 0.",
+      "ask": "What is the sum of the nth roots of unity?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-matrix-arithmetic",
+      "statement": "Matrices of the same size are added entry by entry; a matrix is multiplied by a number entry by entry; AB is defined when A has as many columns as B has rows, and its entry in row i, column j is the sum of products of row i of A with column j of B.",
+      "ask": "How are matrices added, multiplied by a number and multiplied together, and when is a product defined?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-identity-matrix",
+      "statement": "For a square matrix A and the identity matrix I of the same size, AI = IA = A.",
+      "ask": "What happens when a square matrix is multiplied by the identity matrix?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "[[a, b], [c, d]] * identity(2)",
+        "answer": "[[a, b], [c, d]]"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. Proved for a general 2 by 2 matrix.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:07Z",
+            "notes": "matrix_value proved: [[a, b], [c, d]] * identity(2); [[a, b], [c, d]]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-zero-matrix",
+      "statement": "The zero matrix has every entry 0: A + 0 = A, and A0 = 0 when the product is defined.",
+      "ask": "What is the zero matrix and what does adding it or multiplying by it do?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+      "statement": "The columns of a transformation matrix are the images of the unit vectors: the matrix with rows (a, b) and (c, d) maps (1, 0) to (a, c) and (0, 1) to (b, d).",
+      "ask": "What do the columns of a 2 by 2 transformation matrix tell you?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "[[a, b], [c, d]] * [[1], [0]]",
+        "answer": "[[a], [c]]"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:08Z",
+            "notes": "matrix_value proved: [[a, b], [c, d]] * [[1], [0]]; [[a], [c]]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-standard-transformation-matrices",
+      "statement": "Rotation anticlockwise through θ about the origin has matrix with rows (cos θ, -sin θ) and (sin θ, cos θ); reflection in the x-axis has rows (1, 0), (0, -1); in the y-axis (-1, 0), (0, 1); in y = x (0, 1), (1, 0); in y = -x (0, -1), (-1, 0); enlargement factor k about the origin has rows (k, 0), (0, k). In three dimensions a rotation about a coordinate axis or a reflection in x = 0, y = 0 or z = 0 leaves the matching coordinate unchanged or reverses its sign.",
+      "ask": "What are the matrices of the standard rotations, reflections and enlargements about the origin?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-successive-transformations",
+      "statement": "The transformation with matrix A followed by the transformation with matrix B has matrix BA.",
+      "ask": "Which matrix represents one transformation followed by another?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "[[p, q], [r, s]] * ([[a, b], [c, d]] * [[x], [y]])",
+        "answer": "([[p, q], [r, s]] * [[a, b], [c, d]]) * [[x], [y]]"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. Proved for general 2 by 2 matrices acting on a general point.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:08Z",
+            "notes": "matrix_value proved: [[p, q], [r, s]] * ([[a, b], [c, d]] * [[x], [y]]); ([[p, q], [r, s]] * [[a, b], [c, d]]) * [[x], [y]]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-invariant-points-and-lines",
+      "statement": "A point is invariant under a transformation when it is mapped to itself (Mx = x). A line is an invariant line when every point on it is mapped to a point on the same line; its points need not stay where they are. If they all do, it is a line of invariant points.",
+      "ask": "What are an invariant point, an invariant line and a line of invariant points of a transformation?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-determinant-2-by-2",
+      "statement": "The determinant of the matrix with rows (a, b) and (c, d) is ad - bc.",
+      "ask": "What is the determinant of a 2 by 2 matrix?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "det([[a, b], [c, d]])",
+        "answer": "a*d - b*c"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:09Z",
+            "notes": "matrix_value proved: det([[a, b], [c, d]]); a*d - b*c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-determinant-3-by-3",
+      "statement": "The determinant of a 3 by 3 matrix is found by expanding along a row or column: each entry times the determinant of the 2 by 2 matrix left when its row and column are removed, with signs + - + along the first row.",
+      "ask": "How is the determinant of a 3 by 3 matrix calculated?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-determinant-as-scale-factor",
+      "statement": "The size of the determinant of a transformation matrix is the area scale factor (2 by 2) or volume scale factor (3 by 3); a negative determinant means orientation is reversed, and a determinant of 0 means the image has no area (or volume).",
+      "ask": "What does the determinant of a transformation matrix tell you about areas, volumes and orientation?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-singular-matrix",
+      "statement": "A square matrix is singular when its determinant is 0; a singular matrix has no inverse, and a non-singular matrix has exactly one.",
+      "ask": "What does it mean for a square matrix to be singular, in terms of its determinant and its inverse?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-inverse-2-by-2",
+      "statement": "When ad - bc ≠ 0, the inverse of the matrix with rows (a, b) and (c, d) is 1/(ad - bc) times the matrix with rows (d, -b) and (-c, a).",
+      "ask": "What is the inverse of a 2 by 2 matrix?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "det([[a, b], [c, d]]) * inv([[a, b], [c, d]])",
+        "answer": "[[d, -b], [-c, a]]"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check holds wherever the inverse exists.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:09Z",
+            "notes": "matrix_value proved: det([[a, b], [c, d]]) * inv([[a, b], [c, d]]); [[d, -b], [-c, a]]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-inverse-of-a-product",
+      "statement": "For non-singular square matrices of the same size, (AB)^-1 = B^-1 A^-1, and A A^-1 = A^-1 A = I.",
+      "ask": "What is the inverse of a product of two non-singular matrices?",
+      "route": "engine",
+      "engine": {
+        "kind": "matrix_value",
+        "expression": "inv([[a, b], [c, d]] * [[p, q], [r, s]])",
+        "answer": "inv([[p, q], [r, s]]) * inv([[a, b], [c, d]])"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. Proved for general 2 by 2 matrices, wherever the inverses exist.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:10Z",
+            "notes": "matrix_value proved: inv([[a, b], [c, d]] * [[p, q], [r, s]]); inv([[p, q], [r, s]]) * inv([[a, b], [c, d]])"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-solving-with-the-inverse-matrix",
+      "statement": "Simultaneous linear equations can be written Mv = b; when M is non-singular the only solution is v = M^-1 b.",
+      "ask": "How does the inverse matrix solve a set of simultaneous linear equations written as Mv = b?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-three-planes",
+      "statement": "Three linear equations in x, y, z are three planes. If the matrix of coefficients is non-singular they meet at exactly one point. If it is singular there is either no common point (for example two parallel planes, or three planes forming a triangular prism) or infinitely many (a common line, a sheaf, or the same plane).",
+      "ask": "What are the possible ways three planes can meet, and how does the matrix of coefficients decide between them?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-roots-of-a-quadratic",
+      "statement": "If ax² + bx + c = 0 has roots α and β, then α + β = -b/a and αβ = c/a.",
+      "ask": "How are the sum and product of the roots of a quadratic related to its coefficients?",
+      "route": "engine",
+      "engine": {
+        "kind": "roots_expression",
+        "expression": "roots(a x^2 + b x + c, x, alpha + beta)",
+        "answer": "-b/a"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check proves the sum; the engine proves the product the same way.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:11Z",
+            "notes": "roots_expression proved: roots(a x^2 + b x + c, x, alpha + beta); -b/a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-roots-of-a-cubic",
+      "statement": "If ax³ + bx² + cx + d = 0 has roots α, β, γ, then α + β + γ = -b/a, αβ + βγ + γα = c/a and αβγ = -d/a.",
+      "ask": "How are the roots of a cubic related to its coefficients?",
+      "route": "engine",
+      "engine": {
+        "kind": "roots_expression",
+        "expression": "roots(a x^3 + b x^2 + c x + d, x, alpha*beta + beta*gamma + gamma*alpha)",
+        "answer": "c/a"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check proves the sum of products in pairs; the other two are proved the same way.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:11Z",
+            "notes": "roots_expression proved: roots(a x^3 + b x^2 + c x + d, x, alpha*beta + beta*gamma + gamma*alpha); c/a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-roots-of-a-quartic",
+      "statement": "If ax⁴ + bx³ + cx² + dx + e = 0 has roots α, β, γ, δ, then the sum of the roots is -b/a, the sum of products in pairs is c/a, the sum of products in threes is -d/a and the product of all four is e/a.",
+      "ask": "How are the roots of a quartic related to its coefficients?",
+      "route": "engine",
+      "engine": {
+        "kind": "roots_expression",
+        "expression": "roots(a x^4 + b x^3 + c x^2 + d x + e, x, alpha*beta*gamma*delta)",
+        "answer": "e/a"
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result. The check proves the product; the other relations are proved the same way.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:12Z",
+            "notes": "roots_expression proved: roots(a x^4 + b x^3 + c x^2 + d x + e, x, alpha*beta*gamma*delta); e/a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-equation-with-transformed-roots",
+      "statement": "If a polynomial equation in x has roots α, β, ..., the equation whose roots are mα + c, mβ + c, ... (m ≠ 0) is found by substituting x = (w - c)/m.",
+      "ask": "How do you form the polynomial equation whose roots are a linear change of the roots of a given equation?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-improper-integral",
+      "statement": "An improper integral is the limit of ordinary integrals: over an infinite range, the limit as the upper limit t tends to infinity; where the integrand is undefined at a limit, the limit as t tends to that value. It has a value only if the limit exists.",
+      "ask": "How is an improper integral defined?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-volume-of-revolution-about-the-x-axis",
+      "statement": "The volume when the region under y = f(x) between x = a and x = b is rotated through 2π about the x-axis is π∫ y² dx from a to b.",
+      "ask": "What is the formula for a volume of revolution about the x-axis?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-volume-of-revolution-about-the-y-axis",
+      "statement": "The volume when the region between a curve, the y-axis and y = c, y = d is rotated through 2π about the y-axis is π∫ x² dy from c to d.",
+      "ask": "What is the formula for a volume of revolution about the y-axis?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-mean-value-of-a-function",
+      "statement": "The mean value of f over the interval a ≤ x ≤ b is (1/(b - a)) ∫ f(x) dx from a to b.",
+      "ask": "How is the mean value of a function over an interval defined?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-arcsin",
+      "statement": "The derivative of arcsin x is 1/√(1 - x²), for -1 < x < 1.",
+      "ask": "What is the derivative of arcsin x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "arcsin(x)", "answer": "1/sqrt(1 - x^2)" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:12Z",
+            "notes": "derivative proved: arcsin(x); 1/sqrt(1 - x^2)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-arccos",
+      "statement": "The derivative of arccos x is -1/√(1 - x²), for -1 < x < 1.",
+      "ask": "What is the derivative of arccos x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "arccos(x)", "answer": "-1/sqrt(1 - x^2)" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:13Z",
+            "notes": "derivative proved: arccos(x); -1/sqrt(1 - x^2)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-arctan",
+      "statement": "The derivative of arctan x is 1/(1 + x²).",
+      "ask": "What is the derivative of arctan x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "arctan(x)", "answer": "1/(1 + x^2)" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:14Z",
+            "notes": "derivative proved: arctan(x); 1/(1 + x^2)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-integral-giving-arctan",
+      "statement": "For a ≠ 0, the integral of 1/(a² + x²) is (1/a) arctan(x/a) + c.",
+      "ask": "What is the integral of 1/(a² + x²)?",
+      "route": "engine",
+      "engine": { "kind": "integral", "function": "1/(a^2 + x^2)", "answer": "arctan(x/a)/a + c" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:14Z",
+            "notes": "integral proved: 1/(a^2 + x^2); arctan(x/a)/a + c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-integral-giving-arcsin",
+      "statement": "For a > 0 and -a < x < a, the integral of 1/√(a² - x²) is arcsin(x/a) + c.",
+      "ask": "What is the integral of 1/√(a² - x²)?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval). The engine proves particular values of a (it is used for a = 2, 3 and 5 in the items) but not a general positive a.",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-vector-equation-of-a-line",
+      "statement": "The line through the point with position vector a in the direction d is r = a + λd. With a = (a1, a2, a3) and d = (d1, d2, d3), all di non-zero, its Cartesian form is (x - a1)/d1 = (y - a2)/d2 = (z - a3)/d3. The line through points A and B has direction b - a.",
+      "ask": "What are the vector and Cartesian forms of the equation of a straight line in three dimensions?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-equation-of-a-plane",
+      "statement": "The plane through the point with position vector a with normal n is r · n = a · n; with n = (n1, n2, n3) this is n1 x + n2 y + n3 z = d, so the coefficients of x, y, z are a normal vector. The plane through a containing directions b and c is r = a + λb + μc, and a normal is perpendicular to both b and c.",
+      "ask": "What are the vector and Cartesian forms of the equation of a plane, and how is a normal read from the Cartesian form?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-scalar-product-in-components",
+      "statement": "The scalar product of (a1, a2, a3) and (b1, b2, b3) is a1 b1 + a2 b2 + a3 b3.",
+      "ask": "How is the scalar product of two vectors worked out from their components?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-scalar-product-and-angle",
+      "statement": "a · b = |a||b| cos θ, where θ is the angle between the vectors; so non-zero vectors are perpendicular exactly when a · b = 0. The acute angle between two lines (or two planes) comes from the modulus of the scalar product of their directions (or normals).",
+      "ask": "How is the scalar product of two vectors related to the angle between them?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "statement": "The angle between a line and a plane is 90° minus the angle between the line and the normal to the plane, so sin of it is |d · n|/(|d||n|).",
+      "ask": "How do you find the angle between a line and a plane?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-line-meets-plane",
+      "statement": "A line r = a + λd meets a plane where its general point satisfies the plane's equation; if d · n ≠ 0 there is exactly one such λ.",
+      "ask": "How do you find where a line meets a plane?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-distance-from-a-point-to-a-plane",
+      "statement": "The perpendicular distance from the point (p, q, r) to the plane n1 x + n2 y + n3 z = d is |n1 p + n2 q + n3 r - d|/√(n1² + n2² + n3²).",
+      "ask": "What is the perpendicular distance from a point to a plane?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-shortest-distances-with-lines",
+      "statement": "The shortest distance from a point to a line is along the perpendicular from the point to the line. The shortest distance between two skew lines is the size of the component, along a vector perpendicular to both lines, of any vector joining a point on one to a point on the other. The distance between parallel lines is the distance from any point on one to the other.",
+      "ask": "How are the shortest distances from a point to a line and between two lines found?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-polar-and-cartesian-coordinates",
+      "statement": "The point with polar coordinates (r, θ) has Cartesian coordinates x = r cos θ and y = r sin θ, so r² = x² + y² and, for x ≠ 0, tan θ = y/x (with θ in the quadrant of the point).",
+      "ask": "How are polar coordinates (r, θ) related to Cartesian coordinates (x, y)?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-area-enclosed-by-a-polar-curve",
+      "statement": "The area of the region bounded by the polar curve r = f(θ) and the half-lines θ = α and θ = β is (1/2)∫ r² dθ from α to β.",
+      "ask": "What is the formula for the area enclosed by a polar curve between two half-lines?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-polar-curves",
+      "statement": "In polar coordinates r = a is a circle with centre the pole and radius a; θ = α (r ≥ 0) is a half-line from the pole; r = kθ is a spiral; a curve r = f(θ) passes through the pole where f(θ) = 0 and is symmetrical about the initial line when f(-θ) = f(θ).",
+      "ask": "What curves do r = a, θ = α and r = kθ describe, and how do you tell where a polar curve meets the pole?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-hyperbolic-definitions",
+      "statement": "sinh x = (e^x - e^-x)/2, cosh x = (e^x + e^-x)/2 and tanh x = sinh x / cosh x, for all real x. cosh x ≥ 1, -1 < tanh x < 1 and sinh x takes every real value.",
+      "ask": "How are sinh x, cosh x and tanh x defined, and what are their ranges?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+      "statement": "cosh² x - sinh² x = 1 for all x.",
+      "ask": "What identity links cosh² x and sinh² x?",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "cosh(x)^2 - sinh(x)^2 = 1" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:15Z",
+            "notes": "identity proved: cosh(x)^2 - sinh(x)^2 = 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-sinh",
+      "statement": "The derivative of sinh x is cosh x, so the integral of cosh x is sinh x + c.",
+      "ask": "What is the derivative of sinh x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "sinh(x)", "answer": "cosh(x)" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:15Z",
+            "notes": "derivative proved: sinh(x); cosh(x)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-cosh",
+      "statement": "The derivative of cosh x is sinh x (no change of sign), so the integral of sinh x is cosh x + c.",
+      "ask": "What is the derivative of cosh x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "cosh(x)", "answer": "sinh(x)" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:16Z",
+            "notes": "derivative proved: cosh(x); sinh(x)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-derivative-of-tanh",
+      "statement": "The derivative of tanh x is sech² x = 1/cosh² x.",
+      "ask": "What is the derivative of tanh x?",
+      "route": "engine",
+      "engine": { "kind": "derivative", "function": "tanh(x)", "answer": "1/cosh(x)^2" },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route engine. The maths engine proves the check given; the owner's sign-off judges that the check captures the result.",
+            "at": "2026-12-11T06:00:00Z"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-11T05:47:16Z",
+            "notes": "derivative proved: tanh(x); 1/cosh(x)^2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "statement": "arsinh is the inverse of sinh (domain all real x). arcosh is the inverse of cosh restricted to x ≥ 0 (domain x ≥ 1, range arcosh x ≥ 0). artanh is the inverse of tanh (domain -1 < x < 1).",
+      "ask": "How are arsinh, arcosh and artanh defined, and what are their domains and ranges?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route definition. A definition, approved individually (decision 0008).",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+      "statement": "arsinh x = ln(x + √(x² + 1)); arcosh x = ln(x + √(x² - 1)) for x ≥ 1; artanh x = (1/2) ln((1 + x)/(1 - x)) for -1 < x < 1.",
+      "ask": "What are the logarithmic forms of arsinh x, arcosh x and artanh x?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval). The engine checks these at numbers, not in a letter.",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "statement": "For a > 0, the integral of 1/√(x² + a²) is arsinh(x/a) + c, and for x > a the integral of 1/√(x² - a²) is arcosh(x/a) + c.",
+      "ask": "What are the integrals of 1/√(x² + a²) and 1/√(x² - a²)?",
+      "route": "fact-check",
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "tool": "anthropic:content-session",
+            "tool_version": "S7 declaration pass 2026-12-11",
+            "result": "pass",
+            "notes": "Declaration pass for A-Level Further Maths (lead ruling 2026-12-11). Route fact-check. A standard result the DfE text names but does not state, and the engine cannot prove in general. The fact check has not been run (no paid run without a recorded owner approval). The engine proves particular values of a (those used in the items) but not a general positive a.",
+            "at": "2026-12-11T06:00:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}

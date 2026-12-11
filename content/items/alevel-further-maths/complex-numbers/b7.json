@@ -19,6 +19,10 @@
     "marks": 1,
     "explanation": "|z - 3 - 2i| = |z - (3 + 2i)| is the distance from z to the point 3 + 2i. The points whose distance from (3, 2) is 5 form a circle, centre (3, 2), radius 5.",
     "hint": "Write the equation as |z - a| = r. Then |z - a| is the distance from z to the point a.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-argand-diagram"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -114,6 +118,10 @@
     "marks": 1,
     "explanation": "|z + 1 - 4i| = |z - (-1 + 4i)|, the distance from z to the point -1 + 4i. So the locus is a circle, centre (-1, 4), radius 2.",
     "hint": "Rewrite the equation as |z - a| = r first. Take care with the signs when you find a.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-argand-diagram"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -209,6 +217,10 @@
     "marks": 1,
     "explanation": "With z = x + iy, z - 2i = x + i(y - 2), so |z - 2i| = √(x^2 + (y - 2)^2). Setting this equal to 3 and squaring gives x^2 + (y - 2)^2 = 9.",
     "hint": "Put z = x + iy, write down the modulus using Pythagoras, then square both sides.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-argand-diagram"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -303,6 +315,10 @@
     "mark_scheme": ["M1 for centre (4, -3) or |-4 + 3i|", "A1 for 5"],
     "explanation": "|z - 4 + 3i| = |z - (4 - 3i)|, so the centre is (4, -3). The origin is on the circle, so r is the distance from (4, -3) to (0, 0): √(4^2 + 3^2) = √25 = 5.",
     "hint": "Find the centre of the circle. The radius is the distance from the centre to any point on the circle, including the origin.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-argand-diagram"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -408,6 +424,10 @@
     ],
     "explanation": "The centre is (6, 8), which is √(6^2 + 8^2) = 10 from the origin, and the radius is 4. The furthest point of the circle from the origin is on the line through the origin and the centre, on the far side: 10 + 4 = 14.",
     "hint": "|z| is the distance from the origin. Sketch the circle and the line from the origin through its centre. Where on the circle is furthest from the origin?",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-argand-diagram"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -511,6 +531,7 @@
     "marks": 1,
     "explanation": "|z - 1| is the distance from z to the point (1, 0). The points more than 2 away from (1, 0) are those outside the circle with centre (1, 0) and radius 2.",
     "hint": "|z - 1| is the distance from z to the point 1. What does it mean for that distance to be more than 2?",
+    "relies_on": ["alevel-further-maths-result-loci-in-the-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -606,6 +627,7 @@
     "marks": 1,
     "explanation": "|z + 2i| = |z - (-2i)| is the distance from z to the point (0, -2). The points at most 3 away from (0, -2) are those on or inside the circle with centre (0, -2) and radius 3.",
     "hint": "Rewrite |z + 2i| as |z - a| to find the centre. Then think about what 'distance at most 3' means.",
+    "relies_on": ["alevel-further-maths-result-loci-in-the-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -701,6 +723,7 @@
     "marks": 1,
     "explanation": "(3 + 4i) - (1 + i) = 2 + 3i, and |2 + 3i| = √(4 + 9) = √13, which is about 3.61. That is less than 4, so the point is in the region.",
     "hint": "The region is all points less than 4 away from 1 + i. Find the distance from 3 + 4i to 1 + i.",
+    "relies_on": ["alevel-further-maths-result-loci-in-the-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -796,6 +819,10 @@
     "marks": 1,
     "explanation": "z - 2 is the step from the point (2, 0) to z. Its argument is π/4, so z lies in the direction π/4 from (2, 0). That gives a half-line starting at (2, 0), not a full line: points on the other side have argument -3π/4.",
     "hint": "z - 2 is the step from the point 2 to z. The equation fixes the direction of that step, not its length.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -886,6 +913,10 @@
     "marks": 1,
     "explanation": "z + 1 - i = z - (-1 + i), so the half-line starts at the point -1 + i, which is (-1, 1).",
     "hint": "Rewrite z + 1 - i as z - a. The half-line starts at the point a.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -976,6 +1007,10 @@
     "marks": 1,
     "explanation": "For z = 3 + 2i, z - 1 = 2 + 2i, which has argument π/4. The others fail: -1 - 2i gives -2 - 2i (argument -3π/4), 1 + 2i gives 2i (argument π/2), and 2 + 2i gives 1 + 2i (argument about 1.11).",
     "hint": "For each point, work out z - 1 and check whether its argument is π/4 (real and imaginary parts equal and positive).",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -1071,6 +1106,10 @@
     "marks": 1,
     "explanation": "For z = x + iy, an argument of π/4 needs y/x = tan(π/4) = 1, so y = x. But points with x < 0 on that line have argument -3π/4, and the origin has no argument. So the locus is y = x for x > 0 only.",
     "hint": "Put z = x + iy. An argument of π/4 means tan θ = 1, but check which part of the line really has that argument.",
+    "relies_on": [
+      "alevel-further-maths-result-loci-in-the-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

@@ -21,6 +21,10 @@
     ],
     "explanation": "1 + i = √2(cos(π/4) + i sin(π/4)). By de Moivre's theorem, (1 + i)^8 = (√2)^8 (cos 2π + i sin 2π) = 16 × (1 + 0i) = 16.",
     "hint": "Write 1 + i in modulus-argument form. Then raise the modulus to the power and multiply the argument by the power.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -114,6 +118,10 @@
     ],
     "explanation": "√3 + i = 2(cos(π/6) + i sin(π/6)). By de Moivre's theorem, (√3 + i)^6 = 2^6 (cos π + i sin π) = 64 × (-1 + 0i) = -64.",
     "hint": "Write √3 + i in modulus-argument form. Then raise the modulus to the power and multiply the argument by the power.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -205,6 +213,10 @@
     "marks": 1,
     "explanation": "By de Moivre's theorem the angle is multiplied by 4: (cos(π/12) + i sin(π/12))^4 = cos(π/3) + i sin(π/3) = 1/2 + (√3/2)i.",
     "hint": "De Moivre's theorem says what happens to the angle when cos θ + i sin θ is raised to a power. Then use exact values.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -301,6 +313,10 @@
     ],
     "explanation": "1 - i = √2(cos(-π/4) + i sin(-π/4)). By de Moivre's theorem, (1 - i)^6 = (√2)^6 (cos(-3π/2) + i sin(-3π/2)) = 8 × (0 + i) = 8i.",
     "hint": "Write 1 - i in modulus-argument form (the argument is negative). Raise the modulus to the power and multiply the argument by the power.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -392,6 +408,10 @@
     "marks": 1,
     "explanation": "Multiplying by cos θ + i sin θ adds θ to the argument and leaves the modulus as 1. Doing it n times gives argument nθ, so (cos θ + i sin θ)^n = cos nθ + i sin nθ.",
     "hint": "Think about what happens to the argument each time you multiply by cos θ + i sin θ.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "facts": [
@@ -477,6 +497,7 @@
     "marks": 1,
     "explanation": "cos 3θ is the real part of (cos θ + i sin θ)^3. Writing c = cos θ and s = sin θ, the real part is c^3 - 3cs^2. With s^2 = 1 - c^2 this is c^3 - 3c(1 - c^2) = 4c^3 - 3c.",
     "hint": "Expand (cos θ + i sin θ)^3 with the binomial expansion and take the real part. Then replace sin^2 θ using sin^2 θ = 1 - cos^2 θ.",
+    "relies_on": ["alevel-further-maths-result-de-moivre"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -555,6 +576,7 @@
     "marks": 1,
     "explanation": "sin 3θ is the imaginary part of (cos θ + i sin θ)^3. Writing c = cos θ and s = sin θ, the imaginary part is 3c^2 s - s^3. With c^2 = 1 - s^2 this is 3s(1 - s^2) - s^3 = 3s - 4s^3.",
     "hint": "Expand (cos θ + i sin θ)^3 with the binomial expansion and take the imaginary part. Then replace cos^2 θ using cos^2 θ = 1 - sin^2 θ.",
+    "relies_on": ["alevel-further-maths-result-de-moivre"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -638,6 +660,7 @@
     "marks": 1,
     "explanation": "cos 4θ is the real part of (cos θ + i sin θ)^4. Writing c = cos θ and s = sin θ, the real part is c^4 - 6c^2 s^2 + s^4. With s^2 = 1 - c^2 this is c^4 - 6c^2(1 - c^2) + (1 - c^2)^2 = 8c^4 - 8c^2 + 1.",
     "hint": "Expand (cos θ + i sin θ)^4 with the binomial expansion and take the real part. Then replace sin^2 θ with 1 - cos^2 θ.",
+    "relies_on": ["alevel-further-maths-result-de-moivre"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -725,6 +748,7 @@
     ],
     "explanation": "Writing c = cos θ and s = sin θ, the real part of (c + is)^5 is c^5 - 10c^3 s^2 + 5c s^4. With s^2 = 1 - c^2: c^5 - 10c^3(1 - c^2) + 5c(1 - c^2)^2 = 16c^5 - 20c^3 + 5c. So a = -20.",
     "hint": "Take the real part of (cos θ + i sin θ)^5, replace sin^2 θ with 1 - cos^2 θ, and collect the cos^3 θ terms.",
+    "relies_on": ["alevel-further-maths-result-de-moivre"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -811,6 +835,10 @@
     "marks": 1,
     "explanation": "C + iS = 1 + (cos θ + i sin θ) + (cos 2θ + i sin 2θ) + ... By de Moivre's theorem, cos kθ + i sin kθ = (cos θ + i sin θ)^k, so each term is the one before multiplied by cos θ + i sin θ.",
     "hint": "Pair up each cosine with the matching sine: cos kθ + i sin kθ. Use de Moivre's theorem to write that as a power.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -889,6 +917,10 @@
     "marks": 1,
     "explanation": "The series is geometric with first term 1, common ratio w and n terms (the powers run from 0 to n - 1). The sum of a geometric series is a(r^n - 1)/(r - 1), which gives (w^n - 1)/(w - 1).",
     "hint": "It is a geometric series with first term 1. How many terms are there, and what is the common ratio?",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -967,6 +999,10 @@
     "marks": 1,
     "explanation": "The first term is 1 and the common ratio is w/2. Its size is 1/2, which is less than 1, so the series converges to 1/(1 - w/2). Multiplying top and bottom by 2 gives 2/(2 - w).",
     "hint": "Find the first term and the common ratio, then use the sum to infinity formula a/(1 - r). Tidy up the fraction.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -1052,6 +1088,10 @@
     ],
     "explanation": "When θ = π/2, w = i, so the sum is the real part of 2/(2 - i). Multiply top and bottom by 2 + i: 2(2 + i)/5 = 4/5 + (2/5)i. The real part is 4/5 = 0.8.",
     "hint": "When θ = π/2, w = i. Put that into 2/(2 - w), make the bottom real, and take the real part.",
+    "relies_on": [
+      "alevel-further-maths-result-de-moivre",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

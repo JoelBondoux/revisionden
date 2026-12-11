@@ -23,6 +23,10 @@
     ],
     "explanation": "Substitute x = 3 sinh u, so dx = 3 cosh u du and √(x^2 + 9) = √(9 sinh^2 u + 9) = 3 cosh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arsinh(x/3) + c.",
     "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -102,6 +106,10 @@
     ],
     "explanation": "Substitute x = 5 sinh u, so dx = 5 cosh u du and √(x^2 + 25) = 5 cosh u. The integral becomes the integral of 1 du = u + c = arsinh(x/5) + c.",
     "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -181,6 +189,10 @@
     ],
     "explanation": "Substitute 2x = 3 sinh u, so dx = (3/2) cosh u du and √(4x^2 + 9) = 3 cosh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arsinh(2x/3) + c.",
     "hint": "A substitution with sinh turns x^2 + a^2 into a multiple of cosh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -259,6 +271,10 @@
     "mark_scheme": ["M1 for arsinh(x/3)", "M1 for arsinh(4/3) = ln 3", "A1 for 1.10"],
     "explanation": "The integral is arsinh(x/3). At x = 4 this is arsinh(4/3) = ln(4/3 + 5/3) = ln 3, and at x = 0 it is 0. ln 3 = 1.0986..., which is 1.10 to 3 significant figures.",
     "hint": "The integral of 1/√(x^2 + a^2) is arsinh(x/a). Use the logarithmic form to evaluate it.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -337,6 +353,10 @@
     "mark_scheme": ["M1 for arcosh(x/4)", "M1 for substituting both limits", "A1 for 0.624"],
     "explanation": "The integral is arcosh(x/4). At x = 8 this is arcosh 2 = ln(2 + √3), and at x = 5 it is arcosh(5/4) = ln(5/4 + 3/4) = ln 2. The value is ln(2 + √3) - ln 2 = 0.6238..., which is 0.624 to 3 significant figures.",
     "hint": "Substitute x = 4 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -415,6 +435,10 @@
     "mark_scheme": ["M1 for arcosh(x/3)", "M1 for substituting both limits", "A1 for 1.19"],
     "explanation": "The integral is arcosh(x/3). At x = 15 this is arcosh 5 = ln(5 + √24), and at x = 5 it is arcosh(5/3) = ln(5/3 + 4/3) = ln 3. The value is ln(5 + √24) - ln 3 = 1.1938..., which is 1.19 to 3 significant figures.",
     "hint": "Substitute x = 3 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -493,6 +517,10 @@
     "mark_scheme": ["M1 for arcosh(x/2)", "M1 for substituting both limits", "A1 for 0.800"],
     "explanation": "The integral is arcosh(x/2). At x = 6 this is arcosh 3 = ln(3 + √8), and at x = 3 it is arcosh(3/2) = ln(3/2 + √5/2). The value is ln(3 + √8) - ln((3 + √5)/2) = 0.8003..., which is 0.800 to 3 significant figures.",
     "hint": "Substitute x = 2 cosh u, or use the standard result: the integral of 1/√(x^2 - a^2) is arcosh(x/a). Then use the logarithmic form.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -573,6 +601,10 @@
     ],
     "explanation": "Complete the square: x^2 + 2x + 5 = (x + 1)^2 + 4. Substitute x + 1 = 2 sinh u, so dx = 2 cosh u du and the square root is 2 cosh u. The integral becomes the integral of 1 du = u + c = arsinh((x + 1)/2) + c.",
     "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -653,6 +685,10 @@
     ],
     "explanation": "Complete the square: x^2 + 4x + 13 = (x + 2)^2 + 9. Substitute x + 2 = 3 sinh u, so dx = 3 cosh u du and the square root is 3 cosh u. The integral becomes the integral of 1 du = u + c = arsinh((x + 2)/3) + c.",
     "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -733,6 +769,10 @@
     ],
     "explanation": "Substitute x = sinh u, so dx = cosh u du and √(x^2 + 1) = cosh u. The integral becomes the integral of cosh^2 u du. From the definitions, cosh^2 u = (cosh 2u + 1)/2, so this is (1/4) sinh 2u + u/2 + c. Also from the definitions, sinh 2u = 2 sinh u cosh u = 2x√(x^2 + 1). The answer is (1/2) x√(x^2 + 1) + (1/2) arsinh x + c.",
     "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -813,6 +853,10 @@
     ],
     "explanation": "Substitute x = 2 sinh u, so dx = 2 cosh u du and √(x^2 + 4) = 2 cosh u. The integral becomes the integral of 4 cosh^2 u du. From the definitions, cosh^2 u = (cosh 2u + 1)/2, so this is sinh 2u + 2u + c. Also from the definitions, sinh 2u = 2 sinh u cosh u = 2 (x/2) (√(x^2 + 4)/2). The answer is (1/2) x√(x^2 + 4) + 2 arsinh(x/2) + c.",
     "hint": "Complete the square if there is an x term. Then choose a sinh substitution so that the square root becomes a multiple of cosh u.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -864,6 +908,258 @@
           "result": "pass",
           "notes": "pnpm content:validate: answer checked (integral)",
           "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0012",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(x^2 - 16) with respect to x, for x > 4.",
+    "answer": {
+      "expression": "arcosh(x/4) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 16)",
+      "variable": "x",
+      "domain": ["4", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 4 cosh u, so dx = 4 sinh u du and √(x^2 - 16) = √(16 cosh^2 u - 16) = 4 sinh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arcosh(x/4) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/4) + c gives 1/√(x^2 - 16) for x > 4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:09Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0013",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(x^2 - 9) with respect to x, for x > 3.",
+    "answer": {
+      "expression": "arcosh(x/3) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 9)",
+      "variable": "x",
+      "domain": ["3", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 3 cosh u, so dx = 3 sinh u du and √(x^2 - 9) = 3 sinh u. The integral becomes the integral of 1 du = u + c = arcosh(x/3) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/3) + c gives 1/√(x^2 - 9) for x > 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:10Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0014",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(4x^2 - 25) with respect to x, for x > 5/2.",
+    "answer": {
+      "expression": "arcosh(2*x/5)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(4*x^2 - 25)",
+      "variable": "x",
+      "domain": ["5/2", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute 2x = 5 cosh u, so dx = (5/2) sinh u du and √(4x^2 - 25) = 5 sinh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arcosh(2x/5) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(2*x/5)/2 + c gives 1/√(4x^2 - 25) for x > 5/2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:12Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
         }
       ]
     }
