@@ -398,6 +398,45 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
+ceiling 6). Each asks a different thing and has its own family:
+
+- `hexadecimal-largest` (`cs-hex-largest`, multiple choice): "Which of these hexadecimal numbers
+  has the largest value: B6, 73, C1 or C6?" The top two share a first digit, so the second digit
+  decides. The recheck reads the numbers back from the question, checks they are the options,
+  works out each value with its own place-value sum and checks the marked option and the denary
+  values the explanation gives.
+- `hexadecimal-digit-value` (`cs-hex-digit-value`, numeric): "In the hexadecimal number E77, what
+  is the digit E worth in denary?" The digit appears once and is in the 16s or 256s place; never 0,
+  or 1 (its worth would be a place value the hint names). The recheck works out the place and the
+  product and checks the explanation's working.
+- `hexadecimal-digits-needed` (`cs-hex-digits-needed`): "How many hexadecimal digits are needed to
+  write the denary number 2784?" The count (2 to 4) never equals the number of denary digits. The
+  recheck converts by repeated division and checks the capacities and the hexadecimal form the
+  explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
+- Not built (they do not ask a different thing): converting to or from binary or denary (that is
+  1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
+6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
+are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
+global of that name, is local to it):
+
+- `scope-local-names` (`cs-scope-local-names`): which variables are local to `tally`, in
+  alphabetical order. Two parameters, a local variable and a second variable that is sometimes
+  declared global at the top. The engine decides each name by running the program with a
+  `print(name)` after the call; the recheck reads the parameters, the assignments and the
+  `global` lines and checks the answer and the explanation's local and global names.
+- `scope-error-variable` (`cs-scope-error-variable`): the program prints `total`, the parameter
+  `num` and the local `extra` in one of six orders; which variable stops it? The engine runs it
+  and reads the name from its "is not defined" error; the recheck takes the first printed name
+  that is not declared global.
+- `scope-which-changes` (`cs-scope-which-changes`): of three procedures (one assigns the global
+  `total`, one has a parameter `total`, one assigns a local `sum`), in one of six orders, which
+  changes the global? The engine calls each in turn and compares `total`; the recheck classifies
+  each procedure from its header and body.
+- Not built: the value on a second call (another trace; it would feel like the final-value form).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items

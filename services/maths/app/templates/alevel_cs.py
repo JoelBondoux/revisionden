@@ -14,6 +14,7 @@ open.
 
 import dataclasses
 import re
+from itertools import permutations
 from decimal import Decimal
 from fractions import Fraction
 
@@ -418,6 +419,128 @@ def _check_hex_missing(p, item):
     if (g[0], g[2], g[7]) != (total, a, b) or [int(x) for x in (g[1], g[3], g[4], g[5], g[6])] != [
             vt, va, vt, va, vt - va]:
         errors.append("the explanation's denary values or difference are wrong")
+    return errors
+
+
+# ---- more forms on 1.4.1 (e) (lead 2026-12-10): each asks a different thing ----
+
+def _largest_options(p) -> list[int]:
+    """Four 2-digit values: the largest and the next share their first digit, so the second
+    digit decides; the other two are smaller. ``order`` picks one of the 24 arrangements."""
+    top, runner = p["hi"] * 16 + max(p["l1"], p["l2"]), p["hi"] * 16 + min(p["l1"], p["l2"])
+    return list(list(permutations([top, runner, p["o1"], p["o2"]]))[p["order"]])
+
+
+def _write_hex_largest(p):
+    values = _largest_options(p)
+    texts = [bases.to_hex(v) for v in values]
+    best = values.index(max(values))
+    return {
+        "prompt": f"Which of these hexadecimal numbers has the largest value: "
+                  f"{', '.join(texts[:-1])} or {texts[-1]}?",
+        "options": texts,
+        "answer": {"option": best},
+        "hint": "Compare the left-hand digits first, then the right-hand digits; A to F are worth "
+                "more than 9.",
+        "explanation": f"In denary they are {_list([str(v) for v in values])}, so {texts[best]} "
+                       "is the largest.",
+    } | _facts(ALL_LETTERS)
+
+
+def _check_hex_largest(p, item):
+    listed = _match(r"Which of these hexadecimal numbers has the largest value: ([0-9A-F]{2}), "
+                    r"([0-9A-F]{2}), ([0-9A-F]{2}) or ([0-9A-F]{2})\?", item["prompt"]).groups()
+    options = item["options"]
+    if list(listed) != options:
+        return ["the options are not the numbers the question lists"]
+    values = [_hex_value(o) for o in options]
+    if len(set(values)) != len(values):
+        return ["two options have the same value"]
+    errors = []
+    if item["answer"]["option"] != values.index(max(values)):
+        errors.append("the marked option is not the largest")
+    said = _explained(item, r"^In denary they are (.+), so ([0-9A-F]+) is the largest\.$")
+    if not said or [int(x) for x in re.split(r", | and ", said.group(1))] != values \
+            or said.group(2) != options[values.index(max(values))]:
+        errors.append("the explanation's denary values or choice are wrong")
+    return errors
+
+
+def _write_hex_digit_value(p):
+    text = bases.to_hex(p["n"])
+    digit = text[p["pos"]]
+    place = 16 ** (len(text) - 1 - p["pos"])
+    value = int(digit, 16)
+    return _numeric(
+        f"In the hexadecimal number {text}, what is the digit {digit} worth in denary?",
+        str(value * place), f"{value}*{place}",
+        "Each place is worth 16 times the place to its right: 1, 16, 256.",
+        f"In {text}, {digit} is in the {place}s place and stands for {value}, so it is worth "
+        f"{value} × {place} = {value * place}.") | _facts([HEX_PLACES] + _letters(text))
+
+
+def _check_hex_digit_value(p, item):
+    text, digit = _match(r"In the hexadecimal number ([0-9A-F]{3}), what is the digit ([0-9A-F]) "
+                         r"worth in denary\?", item["prompt"]).groups()
+    if text.count(digit) != 1:
+        return [f"the digit {digit} appears {text.count(digit)} times in {text}"]
+    place = 16 ** (len(text) - 1 - text.index(digit))
+    worth = _HEX.index(digit) * place
+    errors = _answer_errors(item, str(worth))
+    said = _explained(item, r"^In ([0-9A-F]+), ([0-9A-F]) is in the (\d+)s place and stands for "
+                            r"(\d+), so it is worth (\d+) × (\d+) = (\d+)\.$")
+    if not said or said.groups() != (text, digit, str(place), str(_HEX.index(digit)),
+                                     str(_HEX.index(digit)), str(place), str(worth)):
+        errors.append("the explanation's place, digit value or product is wrong")
+    return errors
+
+
+def _capacity(digits: int) -> dict:
+    """k hexadecimal digits reach F...F, which is 16^k - 1: proved for this k by the engine."""
+    text = "F" * digits
+    value = str(16 ** digits - 1)
+    return {
+        "statement": f"The largest number {_plural(digits, 'hexadecimal digit')} can write is "
+                     f"{text}, which is {value} in denary.",
+        "ask": f"What is the largest number {_plural(digits, 'hexadecimal digit')} can write, in "
+               "denary?",
+        "engine": {"kind": "cs_base", "value": text, "from_base": 16, "to_base": 10,
+                   "result": value},
+    }
+
+
+def _needed_n(p) -> int:
+    """A number that needs exactly ``k`` hexadecimal digits, from ``r``."""
+    low, high = 16 ** (p["k"] - 1), 16 ** p["k"]
+    return low + p["r"] % (high - low)
+
+
+def _write_hex_digits_needed(p):
+    n = _needed_n(p)
+    text = bases.to_hex(n)
+    k = len(text)
+    return _short(
+        f"How many hexadecimal digits are needed to write the denary number {n}?",
+        [str(k)],
+        "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+        f"{_plural(k - 1, 'hexadecimal digit')} {'reaches' if k == 2 else 'reach'} only "
+        f"{16 ** (k - 1) - 1} and {k} reach "
+        f"{16 ** k - 1}, so {n} needs {k} ({text} in hexadecimal).") | _facts(
+            [_capacity(d) for d in sorted({1, 2, 3, k - 1, k})] + [_letter_value("F")]
+            + [f for f in _letters(text) if f["engine"]["value"] != "F"])
+
+
+def _check_hex_digits_needed(p, item):
+    n = int(_match(r"How many hexadecimal digits are needed to write the denary number (\d+)\?",
+                   item["prompt"]).group(1))
+    text = _by_division(n, 16)
+    k = len(text)
+    errors = _answer_errors(item, str(k))
+    said = _explained(item, r"^(\d+) hexadecimal (?:digit reaches|digits reach) only (\d+) and (\d+) reach (\d+), so "
+                            r"(\d+) needs (\d+) \(([0-9A-F]+) in hexadecimal\)\.$")
+    expected = (str(k - 1), str(16 ** (k - 1) - 1), str(k), str(16 ** k - 1), str(n), str(k), text)
+    if not said or said.groups() != expected:
+        errors.append("the explanation's capacities, count or hexadecimal form is wrong")
     return errors
 
 
@@ -892,6 +1015,28 @@ TEMPLATES = [
              lambda p: any(c in "ABCDEF" for c in format(p["a"], "X") + format(p["b"], "X")
                            + format(p["a"] + p["b"], "X")))],
        difficulty=3, seconds=120, facts=ALL_LETTERS),
+    _t("hexadecimal-largest", "e", _write_hex_largest, _check_hex_largest,
+       [IntParam("hi", 2, 15), IntParam("l1", 0, 15), IntParam("l2", 0, 15),
+        IntParam("o1", 16, 255), IntParam("o2", 16, 255), IntParam("order", 0, 23)],
+       [Rule("the two largest differ in their second digit", lambda p: p["l1"] != p["l2"]),
+        Rule("the other two are smaller and different",
+             lambda p: p["o1"] < p["hi"] * 16 and p["o2"] < p["hi"] * 16 and p["o1"] != p["o2"]),
+        Rule("a letter appears in an option",
+             lambda p: any(c in "ABCDEF" for v in _largest_options(p) for c in format(v, "X")))],
+       difficulty=1, seconds=45, facts=ALL_LETTERS, kind="multiple_choice"),
+    _t("hexadecimal-digit-value", "e", _write_hex_digit_value, _check_hex_digit_value,
+       [IntParam("n", 256, 4095), IntParam("pos", 0, 1)],
+       [Rule("the digit asked about appears once and is not 0 or 1 (1 would be worth a place "
+             "value the hint names)",
+             lambda p: format(p["n"], "X").count(format(p["n"], "X")[p["pos"]]) == 1
+             and format(p["n"], "X")[p["pos"]] not in "01"),
+        Rule("a letter appears in the number", lambda p: any(c in "ABCDEF" for c in format(p["n"], "X")))],
+       difficulty=2, seconds=60, kind="numeric"),
+    _t("hexadecimal-digits-needed", "e", _write_hex_digits_needed, _check_hex_digits_needed,
+       [IntParam("k", 2, 4), IntParam("r", 0, 61439)],
+       [Rule("the count differs from the number of denary digits",
+             lambda p: len(str(_needed_n(p))) != p["k"])],
+       difficulty=2, seconds=60),
     _t("hexadecimal-to-binary", "f", _write_hex_bin, _check_hex_bin, [IntParam("n", 16, 255)]),
     _t("binary-to-hexadecimal", "f", _write_bin_hex, _check_bin_hex, [IntParam("n", 16, 255)]),
     _t("hexadecimal-to-denary", "f", _write_hex_den, _check_hex_den, [IntParam("n", 16, 4095)],
@@ -978,9 +1123,15 @@ LOOK_ALIKE = {
     "cs-hash-table": ("hash-place", "hash-search"),
     # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
+    "cs-hex-largest": ("hexadecimal-largest",),
+    "cs-hex-digit-value": ("hexadecimal-digit-value",),
+    "cs-hex-digits-needed": ("hexadecimal-digits-needed",),
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),
+    "cs-scope-local-names": ("scope-local-names",),
+    "cs-scope-error-variable": ("scope-error-variable",),
+    "cs-scope-which-changes": ("scope-which-changes",),
 }
 _FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
 TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t

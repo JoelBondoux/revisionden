@@ -293,6 +293,16 @@ hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a g
 value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
+Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
+four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
+many hexadecimal digits a denary number needs. All list `facts` and need individual human
+approval.
+
+Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
+variables are local to a procedure, which variable stops a program because it is out of scope,
+and which of three procedures changes a global variable. All list `facts` and need individual
+human approval.
+
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
 software". All 35 list `facts` and need individual human approval.

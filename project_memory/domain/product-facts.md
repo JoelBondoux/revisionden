@@ -352,8 +352,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
@@ -1003,8 +1003,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   how planes meet); the engine cannot derive those, and they are listed in the sourcing record
   for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
   each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
-  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
-  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 7 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
@@ -1511,6 +1511,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+  Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
+  (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
+  `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
+  first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
+  `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
+  as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
+  `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
+  (which variables are local to a procedure), `scope-error-variable` (which variable stops a
+  program because it is out of scope) and `scope-which-changes` (which of three procedures changes
+  a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
+  `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
+  approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1550,6 +1564,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
   `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
   wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Items that rely on fact rows (S4, lead 2026-12-11): `relies_on_facts` (fact-row ids) with
+  `verification.relies_on_fact_hashes` (row id to SHA-256 of the statement, as `statement_sha256`).
+  The validator refuses an unknown or held row (even on a draft item), a hash for an unlisted row
+  and a stale hash (reworded row); a verified item needs every row verified (owner-approved, not
+  held) and pinned. The reviewer sees each verified, unheld row as a numbered declared fact
+  ("fact row <id>; approved by the owner"), and a two-run review pass writes
+  `relies_on_fact_hashes` for the shown rows only. `docs/VERIFICATION.md` section 3.
 - Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,

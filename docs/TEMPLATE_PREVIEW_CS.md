@@ -512,6 +512,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-e-hexadecimal-largest (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Which of these hexadecimal numbers has the largest value: B6, 73, C1 or C6?
+
+- **Answer:** B6 | 73 | C1 | **C6**
+- **Explanation:** In denary they are 182, 115, 193 and 198, so C6 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these hexadecimal numbers has the largest value: DB, 85, CA or D8?
+
+- **Answer:** **DB** | 85 | CA | D8
+- **Explanation:** In denary they are 219, 133, 202 and 216, so DB is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these hexadecimal numbers has the largest value: E6, 5F, 69 or E8?
+
+- **Answer:** E6 | 5F | 69 | **E8**
+- **Explanation:** In denary they are 230, 95, 105 and 232, so E8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these hexadecimal numbers has the largest value: 91, B3, 34 or B8?
+
+- **Answer:** 91 | B3 | 34 | **B8**
+- **Explanation:** In denary they are 145, 179, 52 and 184, so B8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these hexadecimal numbers has the largest value: 97, C2, 98 or C5?
+
+- **Answer:** 97 | C2 | 98 | **C5**
+- **Explanation:** In denary they are 151, 194, 152 and 197, so C5 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these hexadecimal numbers has the largest value: 78, 2F, 6D or 7C?
+
+- **Answer:** 78 | 2F | 6D | **7C**
+- **Explanation:** In denary they are 120, 47, 109 and 124, so 7C is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these hexadecimal numbers has the largest value: C8, 34, 90 or C1?
+
+- **Answer:** **C8** | 34 | 90 | C1
+- **Explanation:** In denary they are 200, 52, 144 and 193, so C8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. In the hexadecimal number E77, what is the digit E worth in denary?
+
+- **Answer:** 3584
+- **Explanation:** In E77, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In the hexadecimal number FCE, what is the digit F worth in denary?
+
+- **Answer:** 3840
+- **Explanation:** In FCE, F is in the 256s place and stands for 15, so it is worth 15 × 256 = 3840.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In the hexadecimal number D78, what is the digit 7 worth in denary?
+
+- **Answer:** 112
+- **Explanation:** In D78, 7 is in the 16s place and stands for 7, so it is worth 7 × 16 = 112.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In the hexadecimal number E05, what is the digit E worth in denary?
+
+- **Answer:** 3584
+- **Explanation:** In E05, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In the hexadecimal number 9ED, what is the digit 9 worth in denary?
+
+- **Answer:** 2304
+- **Explanation:** In 9ED, 9 is in the 256s place and stands for 9, so it is worth 9 × 256 = 2304.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In the hexadecimal number 54F, what is the digit 4 worth in denary?
+
+- **Answer:** 64
+- **Explanation:** In 54F, 4 is in the 16s place and stands for 4, so it is worth 4 × 16 = 64.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In the hexadecimal number EF0, what is the digit F worth in denary?
+
+- **Answer:** 240
+- **Explanation:** In EF0, F is in the 16s place and stands for 15, so it is worth 15 × 16 = 240.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. How many hexadecimal digits are needed to write the denary number 16666?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 16666 needs 4 (411A in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many hexadecimal digits are needed to write the denary number 2784?
+
+- **Answer:** 3
+- **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 2784 needs 3 (AE0 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many hexadecimal digits are needed to write the denary number 19465?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 19465 needs 4 (4C09 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many hexadecimal digits are needed to write the denary number 32911?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 32911 needs 4 (808F in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many hexadecimal digits are needed to write the denary number 3675?
+
+- **Answer:** 3
+- **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 3675 needs 3 (E5B in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many hexadecimal digits are needed to write the denary number 41280?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 41280 needs 4 (A140 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many hexadecimal digits are needed to write the denary number 51575?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 51575 needs 4 (C977 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
 
 ### 1. Write the hexadecimal number BA as an 8-bit binary number.
@@ -2755,6 +2908,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Only addOn changes the global total: it adds 4 and then 3, 7 in all, while scale changes only its own parameter, so start = 11 - 7 = 4.
 - **Hint:** Work backwards: which calls change the global total, and by how much?
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-local-names (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** count, n, q, step
+- **Explanation:** n and q are parameters and step and count are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** extra, p, q
+- **Explanation:** q and p are parameters and extra is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, bonus, m, temp
+- **Explanation:** m and a are parameters and temp and bonus are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, n, step
+- **Explanation:** n and a are parameters and step is first assigned inside tally, so they are local; score and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, part
+- **Explanation:** m and b are parameters and part is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, temp
+- **Explanation:** m and b are parameters and temp is first assigned inside tally, so they are local; bonus and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, extra, level, n
+- **Explanation:** n and b are parameters and extra and level are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-error-variable (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-which-changes (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** nudge
+- **Explanation:** nudge assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; boost changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** grow
+- **Explanation:** grow assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; lift changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** bump
+- **Explanation:** bump assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; bump changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 
