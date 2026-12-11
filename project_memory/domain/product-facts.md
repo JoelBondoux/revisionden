@@ -413,7 +413,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Fifth batch (2026-12-11, lead's go-ahead): 12 more draft items from 3 templates, 92 chemistry
   items in all: atom economy (DfE-C8.7.4, separate science only). Each question states one of
   the 8 owner-approved balanced equations word for word and names the desired product by its
-  formula; the desired product is counted as many times as the equation shows. One-product
+  formula; the desired product is counted as many times as the equation shows (reading
+  confirmed by the lead on 2026-12-11 and recorded in `docs/sourcing/gcse-sciences-aqa.md`). One-product
   equations always give 100% (3 items, the easy level, look-alike family
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
