@@ -1,0 +1,5 @@
+### Fixed
+
+- S6 (maths engine, calculus with hyperbolic functions; three gaps reported by S7). A derivative or an integral is now compared where the function is defined, and inside the item's `domain`: `1/sqrt(x^2 - 1)` is accepted as the derivative of `arcosh(x)`, and `arcosh(x/4) + c` as an integral of `1/sqrt(x^2 - 16)` on `["4", null]` (SymPy's own form of that derivative equals it only for x > 1, so "equal everywhere" could never be proved). Outside that domain the answer is still refused.
+- S6 (maths engine, the one rule for "the same value"): a number with cosh or sinh under a root is proved equal to its plain form (`sqrt(cosh(2)^2 - 1)` is `sinh(2)`), so a definite integral with a limit such as `3*cosh(2)` can be checked. The proof is exact: written in e, factorised under the root.
+- S6 (maths engine, `derivative_roots`): every root of a polynomial in one e^(rx + s) is proved by algebra, which covers sinh and cosh of one angle (`5*cosh(x) - 3*sinh(x)` has its one stationary point at `ln(2)`), with or without an interval, up to degree 12. Before, these ended "completeness not proved" or asked for an interval.
