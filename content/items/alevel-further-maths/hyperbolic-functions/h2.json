@@ -1374,5 +1374,242 @@
         }
       ]
     }
+  },
+  {
+    "id": "alevel-fm-h2-0019",
+    "topic": "alevel-fm-core-h2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h2-lp-stationary-points",
+    "expected_seconds": 180,
+    "prompt": "A curve has equation y = 5 cosh x - 3 sinh x. Find the exact x-coordinate of its stationary point, giving your answer as a natural logarithm.",
+    "answer": {
+      "solutions": ["ln(2)"]
+    },
+    "verify": {
+      "method": "derivative_roots",
+      "function": "5*cosh(x) - 3*sinh(x)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct derivative set equal to 0",
+      "M1 for a value of tanh x",
+      "A1 for x = ln 2"
+    ],
+    "explanation": "dy/dx = 5 sinh x - 3 cosh x. This is 0 when tanh x = 3/5. Using artanh k = (1/2) ln((1 + k)/(1 - k)): x = (1/2) ln((8/5)/(2/5)) = (1/2) ln 4 = ln 2.",
+    "hint": "Differentiate and set the derivative to 0. Divide by cosh x to get an equation in tanh x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H2 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H2 (page 9)",
+        "quote": "Differentiate and integrate hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H2). The derivative is 0 only at x = ln 2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:06Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (derivative_roots)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h2-0020",
+    "topic": "alevel-fm-core-h2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h2-lp-stationary-points",
+    "expected_seconds": 180,
+    "prompt": "A curve has equation y = 13 cosh x - 5 sinh x. Find the exact x-coordinate of its stationary point, giving your answer as a natural logarithm.",
+    "answer": {
+      "solutions": ["ln(3/2)"]
+    },
+    "verify": {
+      "method": "derivative_roots",
+      "function": "13*cosh(x) - 5*sinh(x)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct derivative set equal to 0",
+      "M1 for a value of tanh x",
+      "A1 for x = ln(3/2)"
+    ],
+    "explanation": "dy/dx = 13 sinh x - 5 cosh x. This is 0 when tanh x = 5/13. Using artanh k = (1/2) ln((1 + k)/(1 - k)): x = (1/2) ln((18/13)/(8/13)) = (1/2) ln(9/4) = ln(3/2).",
+    "hint": "Differentiate and set the derivative to 0. Divide by cosh x to get an equation in tanh x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H2 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H2 (page 9)",
+        "quote": "Differentiate and integrate hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H2). The derivative is 0 only at x = ln(3/2). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:07Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (derivative_roots)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h2-0021",
+    "topic": "alevel-fm-core-h2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h2-lp-stationary-points",
+    "expected_seconds": 180,
+    "prompt": "A curve has equation y = 2 cosh x - sinh x. Find the exact x-coordinate of its stationary point, giving your answer as a natural logarithm.",
+    "answer": {
+      "solutions": ["ln(3)/2"]
+    },
+    "verify": {
+      "method": "derivative_roots",
+      "function": "2*cosh(x) - sinh(x)",
+      "variable": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct derivative set equal to 0",
+      "M1 for a value of tanh x",
+      "A1 for x = (1/2) ln 3"
+    ],
+    "explanation": "dy/dx = 2 sinh x - cosh x. This is 0 when tanh x = 1/2. Using artanh k = (1/2) ln((1 + k)/(1 - k)): x = (1/2) ln((3/2)/(1/2)) = (1/2) ln 3.",
+    "hint": "Differentiate and set the derivative to 0. Divide by cosh x to get an equation in tanh x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H2 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H2 (page 9)",
+        "quote": "Differentiate and integrate hyperbolic functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H2). The derivative is 0 only at x = (1/2) ln 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:08Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (derivative_roots)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
   }
 ]
