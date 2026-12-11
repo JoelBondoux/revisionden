@@ -69,6 +69,8 @@ pnpm test:coverage   # with coverage gates
 pnpm test:scripts    # repo scripts, scripts/verify and the evals harness (fakes only)
 UPDATE_SNAPSHOTS=1 node --test scripts/verify/audit.test.mjs   # refresh the audit snapshot
 cd services/maths && pip install -r requirements-dev.txt && python -m pytest -q
+cd services/maths && python -m pytest -q -n auto   # in parallel, one worker per core (pytest-xdist)
+# CI runs the tests that time themselves alone afterwards: scripts/maths-timed-tests.py lists them
 pnpm --filter @revisionden/web build && pnpm --filter @revisionden/e2e e2e   # end-to-end + axe
 E2E_BASE_URL=https://dev.revisionden.com pnpm --filter @revisionden/e2e e2e  # against a live site
 E2E_BASE_URL=https://staging.revisionden.com pnpm --filter @revisionden/e2e smoke  # deployed smoke
@@ -126,7 +128,7 @@ Ubuntu mirror, so the retry does not wait on the same slow host. The mirror step
 regional EC2 mirror that AWS-hosted runners list (24 kB/s on #691) with the Azure mirror up front (G18).
 Every job in every workflow has a `timeout-minutes` of about twice its usual run, so a hung step
 fails in minutes rather than holding a runner for GitHub's 6-hour default; the TypeScript test job
-stops at 30 minutes (usually 13-17), the maths engine tests at 20 (usually 5-7) and
+stops at 30 minutes (usually 13-17), the maths engine tests at 30 (12-15 one at a time; CI runs them in parallel, about 8-9) and
 `scripts/workflow-timeouts.test.mjs` checks that no job lacks a limit (G19). It reads `.yml` and
 `.yaml` files, any job id and trailing comments, and fails if a workflow has no jobs block it can
 read, so a job it cannot see never passes unchecked (G22).

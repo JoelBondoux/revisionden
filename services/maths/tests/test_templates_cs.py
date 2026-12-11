@@ -211,11 +211,14 @@ RULE_TEMPLATES = {
     "recursion-call-count", "recursion-missing-base",
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
-    "lmc-countdown", "lmc-bigger",
+    "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after", "lmc-missing-input",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
+    "srt-running-at",
     # Strand 5b (SQL): each item declares how SQL behaves.
     "and-count", "or-items", "like-items", "join-items", "delete-count",
+    "sql-which-condition", "sql-join-town",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
     # Strand 6b (linked lists and hash tables): each item declares how its structure works.
@@ -446,6 +449,16 @@ LOOK_ALIKE = {
     "cs-fp-largest": {"fp-largest-value"},
     "cs-fp-compare": {"fp-compare"},
     "cs-fp-gap": {"fp-precision-gap"},
+    "cs-sched-waiting": {"sched-waiting"},
+    "cs-sched-which": {"sched-which-algorithm"},
+    "cs-sched-saving": {"sched-sjf-saving"},
+    "cs-sched-switches": {"rr-switches"},
+    "cs-sched-running-at": {"srt-running-at"},
+    "cs-sql-which-condition": {"sql-which-condition"},
+    "cs-sql-join-town": {"sql-join-town"},
+    "cs-lmc-machine-code": {"lmc-machine-code"},
+    "cs-lmc-memory": {"lmc-mailbox-after"},
+    "cs-lmc-missing-input": {"lmc-missing-input"},
     "cs-boolean-which-row": {"boolean-which-row"},
     "cs-gate-find-input": {"gate-find-input"},
     "cs-scope-start-value": {"scope-start-value"},

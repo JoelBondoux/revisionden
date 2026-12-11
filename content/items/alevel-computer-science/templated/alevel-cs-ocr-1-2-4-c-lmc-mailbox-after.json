@@ -1,0 +1,443 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-01",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 15\nstep    DAT 3\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 3 from n and adds 1 to count. n becomes 12, 9, 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 6 passes count holds 6.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-02",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 13\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 6 from n and adds 1 to count. n becomes 7, 1, -5; after it reaches -5, below zero, BRP does not branch, so after 3 passes count holds 3.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-03",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 16\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["-2"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 6 from n and adds 1 to count. n becomes 10, 4, -2; after it reaches -2, below zero, BRP does not branch, so after 3 passes n holds -2.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-04",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 15\nstep    DAT 4\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["-1"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 4 from n and adds 1 to count. n becomes 11, 7, 3, -1; after it reaches -1, below zero, BRP does not branch, so after 4 passes n holds -1.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-05",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 12\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 6 from n and adds 1 to count. n becomes 6, 0, -6; after it reaches -6, below zero, BRP does not branch, so after 3 passes count holds 3.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-06",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 9\nstep    DAT 3\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 3 from n and adds 1 to count. n becomes 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 4 passes count holds 4.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-07",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
+    "expected_seconds": 150,
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "look_alike": "cs-lmc-memory",
+    "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 12\nstep    DAT 5\ncount   DAT 0\none     DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["-3"] },
+    "marks": 1,
+    "hint": "Write down n and count after each pass of the loop.",
+    "explanation": "Each pass takes 5 from n and adds 1 to count. n becomes 7, 2, -3; after it reaches -3, below zero, BRP does not branch, so after 3 passes n holds -3.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
+        }
+      ]
+    }
+  }
+]

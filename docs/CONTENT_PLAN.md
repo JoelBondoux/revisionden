@@ -249,7 +249,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 255 draft physics calculation items (51
+`content/items/gcse-physics/templated/` holds the first 285 draft physics calculation items (57
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -305,6 +305,18 @@ Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to
 items, which mantissa is normalised, the largest number a format holds, which of two numbers is
 larger, and the gap to the next larger number. All list `facts` and need individual human
 approval.
+
+Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
+waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
+how many times round robin switches, and which process runs at a given time. All list `facts` and
+
+Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
+condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
+need individual human approval.
+
+Little Man Computer forms (lead 2026-12-11, 1.2.4 (c) from 1 family to 4): 21 draft items, an
+instruction's machine code, what a loop leaves in a mailbox and a missing input. All list `facts`
+and need individual human approval.
 
 Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
 two-branch recursion makes and the base value worked back from the output. All list `facts` and

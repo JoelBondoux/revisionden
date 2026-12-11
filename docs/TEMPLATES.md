@@ -434,6 +434,50 @@ More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics f
   one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
   the next mantissa, so a changed question mantissa is caught.
 
+More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
+in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
+function that the writer feeds the engine's schedule and the recheck feeds its own:
+
+- `sched-waiting` (`cs-sched-waiting`): how long a process waits under shortest job first (finish
+  less arrival less need; `WAIT_FACT`).
+- `sched-which-algorithm` (`cs-sched-which`): which of first come first served, shortest job
+  first and shortest remaining time gives a listed run; the three runs always differ and no tie
+  decides the shortest remaining time run.
+- `sched-sjf-saving` (`cs-sched-saving`): by how much the average waiting time falls when
+  shortest job first replaces first come first served (all arrive at time 0; the drop is a whole
+  number).
+- `rr-switches` (`cs-sched-switches`): how many times round robin switches between processes
+  (turns less one; a process's back-to-back turns count as one).
+- `srt-running-at` (`cs-sched-running-at`): which process runs in a given time unit under
+  shortest remaining time, drawn so first come first served would run a different one.
+- `parse_processes` no longer needs the process list at the start of the question.
+
+Reversed SQL forms on 1.3.2 (d) (lead 2026-12-11: topics furthest below 10 families first), in
+`alevel_cs_sql.py`. The question gives the result and asks for part of the query, so the `code`
+holds a placeholder (`condition`, `'?'`) and is not run as it stands; each has its own family:
+
+- `sql-which-condition` (`cs-sql-which-condition`): which of four listed conditions (Price >,
+  Stock <, Category =, Price <) makes `SELECT Item FROM Product WHERE ...` return exactly the
+  stated items? Answer the letter. sqlite runs each condition; the recheck filters with its own
+  Python and checks that exactly one condition fits and the rows the explanation names for each.
+- `sql-join-town` (`cs-sql-join-town`): the join returns exactly the stated items; which town
+  does its WHERE clause name? sqlite runs the join for each town and only one may fit.
+- Not built: forms that need statements the current items do not use (INSERT, UPDATE, ORDER BY,
+  aggregates). Whether OCR's 1.3.2 (d) covers them cannot be read from the cited location alone.
+
+More Little Man Computer forms on 1.2.4 (c) (lead 2026-12-11: topics furthest below 10 families
+first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `lmc-machine-code` (`cs-lmc-machine-code`): which number the assembler puts in a mailbox that
+  holds an instruction with an address (`LMC_CODES_FACT`: ADD 1xx, SUB 2xx, STA 3xx, LDA 5xx, BRA
+  6xx, BRZ 7xx, BRP 8xx, INP 901, OUT 902, HLT 000). Three program shapes; the engine's
+  `lmc.assemble` gives the answer and the recheck assembles that mailbox itself.
+- `lmc-mailbox-after` (`cs-lmc-memory`): what a counting loop leaves in `count` or `n` when it
+  halts. The recheck works out the values n takes with a range and checks each one the
+  explanation lists.
+- `lmc-missing-input` (`cs-lmc-missing-input`): given the first input and the output, what was
+  the second input (reversed arithmetic)?
+
 More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 families first), in
 `alevel_cs_programs.py`. Each has its own family:
 
@@ -522,8 +566,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
-  templates, 255 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 19 relations, 57
+  templates, 285 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -547,6 +591,15 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
   | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
   | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  | moment = force × distance (distance to 1 decimal place) | `gcse-physics-2-4-1` | both; separate-only |
+  | thermal energy = mass × specific latent heat (kJ, kJ/kg) | `gcse-physics-8-4-2` | both |
+
+  Sixth batch (2026-12-11): the force acts at right angles to a spanner, under a metre from the
+  pivot; a specific latent heat is given as a number for "a substance", never a named material
+  (a material's value is a fact that needs its own source). Each of these two relations asked
+  three ways is its own look-alike family (`moment-three-ways`, `latent-heat-three-ways`). The
+  units checker gained `specific_latent_heat` (J/kg, kJ/kg).
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
