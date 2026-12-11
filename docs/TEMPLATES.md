@@ -437,6 +437,24 @@ global of that name, is local to it):
   each procedure from its header and body.
 - Not built: the value on a second call (another trace; it would feel like the final-value form).
 
+More floating point forms on 1.4.1 (h) (lead 2026-12-10: shorter lessons, every honest form
+built; ceiling 4). Each has its own family and records what its recheck established
+(`FORM_ESTABLISHED`, version 1); each opens with its task, then A and B, then the format:
+
+- `fp-align-shift` (`cs-fp-align`): before adding, which number's mantissa moves right and by how
+  many places (the exponents differ by 1 to 4)? Answer the letter and the places ("B 3"). The
+  recheck decodes both exponents itself and checks the explanation's exponents, shift and shifted
+  mantissa (sign bit copied in, no bits lost).
+- `fp-precision-loss` (`cs-fp-precision`, numeric): two positive normalised numbers whose exact
+  sum needs more than 8 mantissa bits; the sum is stored normalised with the extra bits cut off
+  (`floating.encode_truncated`, positive values only). How much less than the exact sum is the
+  stored value? The recheck truncates by its own halving and doubling and checks the values,
+  stored bits and difference.
+- `fp-sum-denary` (`cs-fp-denary`, numeric): A + B in denary. The weakest form (only the answer
+  format differs from `floating-point-addition`), built last as the lead asked.
+- Not built: a reversed form (normalisation loses information, so it has no unique answer),
+  normalising a result (that is 1.4.1 (g)).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
@@ -574,8 +592,18 @@ exact decimals and the independent recheck are the ones physics already uses.
   (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
   on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
   (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
-- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
-  to approve a list of formulas and equations).
+- Fourth batch (2026-12-11): relative formula mass from a formula (DfE-C7.2.3, both tiers): 3
+  templates, 15 draft items, in three sets by size of formula. Each question states one
+  owner-approved row of `content/fact-tables/gcse-chemistry.json` word for word, gives the
+  relative atomic masses from owner-approved results and asks for the exact sum. No name, formula
+  or mass is written in the code: `formula_row` reads only a row that is verified, not held and
+  approved by the owner, and `atomic_mass` only a verified result that names its element's
+  symbol. Each item names its row in `relies_on_facts` and relies on the definition and each
+  mass used. The sets are by number of atoms in the formula (two, three, four or more), and all
+  21 formula rows can be drawn; the four with chlorine were added once the owner approved the
+  chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
+  check.
+- Not built yet: atom economy (after the relative formula mass batch is reviewed).
 
 ## Later
 
