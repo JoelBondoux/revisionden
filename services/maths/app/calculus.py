@@ -36,10 +36,11 @@ import math
 import string
 
 from sympy import (
-    Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list,
+    Abs, acos, asin, atan, atan2, ceiling, cos, cosh, diff, exp, expand, expand_trig, Expr,
+    factor_list,
     FiniteSet, floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval,
     lambdify, log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S,
-    sign, simplify, sin, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
+    sign, simplify, sin, sinh, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 from sympy.simplify.fu import TR8
@@ -404,6 +405,56 @@ def _wave_roots(wave: Expr, poly, x: Symbol, domain):
     return FiniteSet(*found)
 
 
+MAX_EXPONENTIAL_DEGREE = 12
+
+
+def _exponential_roots(factor: Expr, x: Symbol, domain):
+    """Every root of a polynomial in ONE e^u, u = rx + s (5 sinh x - 3 cosh x is e^x - 4e^-x),
+    by algebra: e^u takes each positive value exactly once, so the roots are the logarithms of
+    the polynomial's positive roots, and there are no others. No solver is asked, and the domain
+    need not be bounded. None when the factor is not of that form or a step cannot be decided.
+
+    What bounds the work: the polynomial's degree, at most ``MAX_EXPONENTIAL_DEGREE``.
+    """
+    if any(not isinstance(part, (exp, cosh, sinh)) for part in factor.atoms(Function)):
+        return None
+    written = factor.rewrite(exp)
+    powers = [part.args[0] for part in written.atoms(exp) if x in part.free_symbols]
+    stand_in = Symbol("e_", positive=True)
+    try:
+        if not powers or Poly(powers[0], x).degree() != 1:
+            return None
+        ratios = [simplify(power / powers[0]) for power in powers]      # exact, never rounded
+        if not all(ratio.is_Rational for ratio in ratios):
+            return None
+        common = ilcm(1, *[int(ratio.q) for ratio in ratios])
+        unit = powers[0] / common                          # every power is a whole multiple
+        swapped = written.subs({exp(power): stand_in ** int(ratio * common)
+                                for power, ratio in zip(powers, ratios)})
+        top, bottom = fraction(together(swapped))
+        if x in swapped.free_symbols or bottom.is_nonzero is not True:
+            return None
+        poly = Poly(top, stand_in)
+        if poly.free_symbols_in_domain or poly.degree() > MAX_EXPONENTIAL_DEGREE:
+            return None
+        values = list(dict.fromkeys(poly.real_roots()))
+    except (BasePolynomialError, NotImplementedError):
+        return None
+    rate, shift = Poly(unit, x).all_coeffs()
+    found = []
+    for value in values:
+        if value.is_positive is None:
+            return None
+        if value.is_positive:
+            root = simplify((log(value) - shift) / rate)
+            inside_domain = domain.contains(root)
+            if inside_domain is S.true:
+                found.append(root)
+            elif inside_domain is not S.false:
+                return None
+    return FiniteSet(*found)
+
+
 def _harmonic(factor: Expr, x: Symbol):
     """a sin(t) + b cos(t) + c, for one angle t and numbers a, b, c, as R sin(t + alpha) + c:
     one wave, by an identity. None when the factor is not of that form."""
@@ -434,7 +485,7 @@ def _whole_multiples(top: Expr, x: Symbol):
         return None
     if not rates:
         return None
-    ratios = [nsimplify(rate / rates[0]) for rate in rates]
+    ratios = [simplify(rate / rates[0]) for rate in rates]              # exact, never rounded
     if not all(ratio.is_Rational for ratio in ratios):
         return None
     common = ilcm(1, *[int(ratio.q) for ratio in ratios])
@@ -525,7 +576,8 @@ def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
             found = found | part
             continue
         one_wave = _one_wave(inside, x) or _one_wave(_harmonic(inside, x) or inside, x)
-        part = _wave_roots(*one_wave, x, domain) if one_wave else None
+        part = _wave_roots(*one_wave, x, domain) if one_wave else _exponential_roots(
+            inside, x, domain)
         if part is not None:
             found = found | part
             continue
@@ -619,6 +671,38 @@ def same(a: Expr, b: Expr) -> bool:
     return same_value(a, b)
 
 
+def same_on(a: Expr, b: Expr, x: Symbol, domain) -> bool:
+    """The two are proved equal at every point of the domain.
+
+    Equal everywhere is the usual proof. The derivative of arcosh(x) is 1/sqrt(x^2 - 1) only for
+    x > 1, so that proof cannot exist: there the two are compared on each stretch of the domain,
+    with x written as an end of the stretch plus (or minus) a positive amount. That covers the
+    whole stretch, so it is still a proof; a domain that is not made of stretches with an end
+    (all the reals, a periodic set) gets no second try.
+    """
+    if same(a, b):
+        return True
+    pieces = domain.args if isinstance(domain, Union) else (domain,)
+    if not all(isinstance(piece, Interval) for piece in pieces):
+        return False
+    step = Symbol("p_", positive=True)
+    for piece in pieces:
+        ends = [end for end, finite in ((piece.inf + step, piece.inf.is_finite),
+                                        (piece.sup - step, piece.sup.is_finite)) if finite]
+        if not any(is_zero((a - b).subs(x, end)) for end in ends):
+            return False
+    return True
+
+
+def _function_domain(check: dict, x: Symbol, within=S.Reals):
+    """Where the function as written is defined, or the empty set when that cannot be written
+    down (so nothing is proved from it)."""
+    try:
+        return written_domain(check["function"], x, within)
+    except NotImplementedError:
+        return S.EmptySet
+
+
 def _order(check: dict) -> int:
     order = check.get("order", 1)
     if isinstance(order, bool) or not isinstance(order, int) or not 1 <= order <= MAX_ORDER:
@@ -680,7 +764,7 @@ def derivative(check: dict) -> str | None:
             return None
         return (f"{check['answer']} is not the {name} of {check['function']} "
                 f"at {x} = {check['at']}")
-    if not same(derived, answer):
+    if not same_on(derived, answer, x, _function_domain(check, x)):
         return f"{check['answer']} is not the {name} of {check['function']}"
     return undefined_somewhere(
         check, x, lambda window: written_domain(check["function"], x, window) & expr_domain(
@@ -702,11 +786,17 @@ def integral(check: dict) -> str | None:
             return None
         return (f"{check['answer']} is not the integral of {check['function']} "
                 f"from {check['lower']} to {check['upper']}")
-    if not same(differentiate(answer, x), function):
-        return f"{check['answer']} is not an integral of {check['function']}"
+    wrong = f"{check['answer']} is not an integral of {check['function']}"
+    everywhere = same(differentiate(answer, x), function)
+    if not everywhere and not same_on(differentiate(answer, x), function, x,
+                                      _function_domain(check, x, _stated_domain(check))):
+        return wrong
     # The answer must be defined wherever the function is, or the item must say where it is
     # meant: ln(x) + c integrates 1/x only for x > 0.
     if not _covers(check, typed_answer(check), function, answer, x):
+        if not everywhere:
+            # Its derivative matched on the stated domain only, and it has no value there.
+            return wrong
         raise ValueError(f"{check['answer']} is not defined everywhere {check['function']} is: "
                          "state the domain the integral is meant on")
     if check.get("constant", True) and not _has_constant(answer, function, x):

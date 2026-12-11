@@ -28,6 +28,7 @@ from sympy import (
     exp,
     expand,
     Expr,
+    factor,
     Function,
     I,
     log,
@@ -486,6 +487,12 @@ def is_zero(difference: Expr) -> bool:
         # A number written with an inverse hyperbolic function (artanh(1/2)) against its
         # logarithm (ln(3)/2): SymPy shows these are equal only once both are logarithms.
         forms.append(difference.rewrite(log))
+    if not difference.free_symbols and difference.has(cosh, sinh):
+        # A number with cosh or sinh under a root (sqrt(cosh(2)^2 - 1) against sinh(2)): written
+        # in e, with what is under each root factorised, the root of a square comes out exactly.
+        forms.append(difference.rewrite(exp).replace(
+            lambda part: part.is_Pow and part.exp.is_Rational and not part.exp.is_Integer,
+            lambda part: Pow(factor(part.base), part.exp)))
     return any(simplify(form) == 0 for form in forms)
 
 

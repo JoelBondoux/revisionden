@@ -121,7 +121,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
   given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
   `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
-  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
+  and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
+  `trig_graph` take the sides, angles, radius or function from the question, with the unit of
+  the angles stated. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -255,8 +257,9 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
+`content/items/gcse-chemistry/templated/` holds the first 80 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, and relative formula mass
+from the owner-approved formula rows).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -302,6 +305,11 @@ Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual
 human approval.
+
+Floating point forms (lead 2026-12-10, toward the 1.4.1 (h) ceiling of 4): 21 draft items, which
+mantissa moves (and how far) before adding, how much is lost when a sum is stored with extra
+mantissa bits cut off, and a sum given in denary. All list `facts` and need individual human
+approval.
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems

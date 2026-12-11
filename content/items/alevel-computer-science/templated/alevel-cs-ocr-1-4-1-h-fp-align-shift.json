@@ -1,0 +1,485 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-01",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 10100001 and exponent 0010, and B has mantissa 10011001 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 3", "B, 3"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0010 is 2 and B's exponent 1111 is -1. B's exponent is smaller by 3, so B's mantissa moves 3 places right: 10011001 becomes 11110011001, while A's mantissa 10100001 stays as it is, and both numbers then have exponent 2.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-02",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 01100100 and exponent 0101, and B has mantissa 10110100 and exponent 0001, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 4", "B, 4"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0101 is 5 and B's exponent 0001 is 1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10110100 becomes 111110110100, while A's mantissa 01100100 stays as it is, and both numbers then have exponent 5.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-03",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 01000110 and exponent 0010, and B has mantissa 10100011 and exponent 0101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["A 3", "A, 3"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0010 is 2 and B's exponent 0101 is 5. A's exponent is smaller by 3, so A's mantissa moves 3 places right: 01000110 becomes 00001000110, while B's mantissa 10100011 stays as it is, and both numbers then have exponent 5.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-04",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 10010000 and exponent 0001, and B has mantissa 01111010 and exponent 1101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 4", "B, 4"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0001 is 1 and B's exponent 1101 is -3. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01111010 becomes 000001111010, while A's mantissa 10010000 stays as it is, and both numbers then have exponent 1.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-05",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 10111111 and exponent 0011, and B has mantissa 10100110 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 4", "B, 4"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10100110 becomes 111110100110, while A's mantissa 10111111 stays as it is, and both numbers then have exponent 3.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-06",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 01011000 and exponent 0011, and B has mantissa 01100011 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 4", "B, 4"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01100011 becomes 000001100011, while A's mantissa 01011000 stays as it is, and both numbers then have exponent 3.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-h-t-fp-align-shift-07",
+    "topic": "alevel-cs-ocr-1-4-1-h",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-h-lp-fp-align-shift",
+    "expected_seconds": 90,
+    "prompt": "Before adding A and B, where A has mantissa 01000101 and exponent 0100, and B has mantissa 01101010 and exponent 0011, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.",
+    "look_alike": "cs-fp-align",
+    "answer": { "accepted": ["B 1", "B, 1"] },
+    "marks": 1,
+    "hint": "Work out both exponents; the number with the smaller exponent is the one that moves.",
+    "explanation": "A's exponent 0100 is 4 and B's exponent 0011 is 3. B's exponent is smaller by 1, so B's mantissa moves 1 places right: 01101010 becomes 001101010, while A's mantissa 01000101 stays as it is, and both numbers then have exponent 4.",
+    "facts": [
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(h)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-h-fp-align-shift", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-h-fp-align-shift v1",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-h-fp-align-shift (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T00:30:14Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the number with the smaller exponent is the one named, the shift is the difference of the exponents, and the exponent values and shifted mantissa the explanation states are right."
+        }
+      ]
+    }
+  }
+]
