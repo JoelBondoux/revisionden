@@ -1050,6 +1050,34 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
+  `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
+  hint and an explanation. For 44 the maths engine differentiates or integrates the function in
+  the question itself (volumes of revolution, mean values, partial fractions with a quadratic
+  factor, inverse trigonometric derivatives, trigonometric substitution). The 8 improper
+  integrals are not integrated by the engine, which has no limits: it only evaluates the limiting
+  value written for it, and each item's record says so. Every key was also checked numerically
+  by a second method. No blind answer, adversarial review or fact check was run (no model-paid
+  run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, further vectors (S7, 2026-12-11): 71 draft items for F1 to F5 in
+  `content/items/alevel-further-maths/vectors/`, 16 learning points, each item with a hint and an
+  explanation. All 71 are worked out by the maths engine: 23 numbers in matrix mode (a vector is
+  a column matrix), 30 numbers from an expression built from the question's own numbers (angles,
+  distances) and 18 multiple-choice items whose key the engine proves and whose other options it
+  disproves. Every key was also worked out with exact fractions when the item was written. No
+  blind answer, adversarial review or fact check was run (no model-paid run without a recorded
+  owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
+  those questions ask for a number or are multiple choice. Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, polar coordinates (S7, 2026-12-11): 40 draft items for G1 to G3
+  in `content/items/alevel-further-maths/polar-coordinates/`, 9 learning points, each item with a
+  hint and an explanation. 32 are worked out by the maths engine (conversions, values of r, and
+  11 areas that the engine integrates itself from half of r squared); 8 multiple-choice items
+  (converting an equation, recognising a curve) are listed for individual review. There is no
+  sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
+  fact check was run (no model-paid run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
   in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
   with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,

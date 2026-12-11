@@ -1,0 +1,568 @@
+[
+  {
+    "id": "alevel-fm-e4-0001",
+    "topic": "alevel-fm-core-e4",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-integrate-with-a-quadratic-factor",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of (3x² + x + 4)/(x(x² + 4)) with respect to x, for x > 0.",
+    "answer": {
+      "expression": "ln(x) + ln(x^2 + 4) + arctan(x/2)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(3*x^2 + x + 4)/(x*(x^2 + 4))",
+      "variable": "x",
+      "domain": ["0", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Write it as A/x + (Bx + C)/(x² + 4). Then 3x² + x + 4 = A(x² + 4) + (Bx + C)x. x = 0 gives A = 1; comparing x² terms gives B = 2 and x terms gives C = 1. So the integrand is 1/x + 2x/(x² + 4) + 1/(x² + 4), which integrates to ln x + ln(x² + 4) + (1/2) arctan(x/2) + c.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:40Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0002",
+    "topic": "alevel-fm-core-e4",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-integrate-with-a-quadratic-factor",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of (x + 4)/((x - 1)(x² + 4)) with respect to x, for x > 1.",
+    "answer": {
+      "expression": "ln(x - 1) - ln(x^2 + 4)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(x + 4)/((x - 1)*(x^2 + 4))",
+      "variable": "x",
+      "domain": ["1", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Write it as A/(x - 1) + (Bx + C)/(x² + 4). Then x + 4 = A(x² + 4) + (Bx + C)(x - 1). x = 1 gives A = 1; comparing x² terms gives B = -1 and constants gives C = 0. So the integrand is 1/(x - 1) - x/(x² + 4), which integrates to ln(x - 1) - (1/2) ln(x² + 4) + c.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:41Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0003",
+    "topic": "alevel-fm-core-e4",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-integrate-with-a-quadratic-factor",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of (2x² + 9)/(x(x² + 9)) with respect to x, for x > 0.",
+    "answer": {
+      "expression": "ln(x) + ln(x^2 + 9)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(2*x^2 + 9)/(x*(x^2 + 9))",
+      "variable": "x",
+      "domain": ["0", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Write it as A/x + (Bx + C)/(x² + 9). Then 2x² + 9 = A(x² + 9) + (Bx + C)x. x = 0 gives A = 1; comparing x² terms gives B = 1 and x terms gives C = 0. So the integrand is 1/x + x/(x² + 9), which integrates to ln x + (1/2) ln(x² + 9) + c.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:42Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0004",
+    "topic": "alevel-fm-core-e4",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-integrate-with-a-quadratic-factor",
+    "expected_seconds": 210,
+    "prompt": "Find the integral of 5/((x + 1)(x² + 4)) with respect to x, for x > -1.",
+    "answer": {
+      "expression": "ln(x + 1) - ln(x^2 + 4)/2 + arctan(x/2)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "5/((x + 1)*(x^2 + 4))",
+      "variable": "x",
+      "domain": ["-1", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct method",
+      "M1 for integrating each part correctly",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Write it as A/(x + 1) + (Bx + C)/(x² + 4). Then 5 = A(x² + 4) + (Bx + C)(x + 1). x = -1 gives A = 1; comparing x² terms gives B = -1 and constants gives C = 1. So the integrand is 1/(x + 1) - x/(x² + 4) + 1/(x² + 4), which integrates to ln(x + 1) - (1/2) ln(x² + 4) + (1/2) arctan(x/2) + c.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:43Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0005",
+    "topic": "alevel-fm-core-e4",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-definite-integrals-with-a-quadratic-factor",
+    "expected_seconds": 180,
+    "prompt": "Use partial fractions to find the value of the integral of (x + 4)/((x - 1)(x² + 4)) with respect to x, from x = 2 to x = 4. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "0.640",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(x + 4)/((x - 1)*(x^2 + 4))",
+      "variable": "x",
+      "lower": "2",
+      "upper": "4"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 0.640"
+    ],
+    "explanation": "The integral is [ln(x - 1) - (1/2) ln(x² + 4)] from 2 to 4 = (ln 3 - (1/2) ln 20) - (0 - (1/2) ln 8) = 0.6405..., which is 0.640 to 3 significant figures.",
+    "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 0.640466922731. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:44Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0006",
+    "topic": "alevel-fm-core-e4",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-definite-integrals-with-a-quadratic-factor",
+    "expected_seconds": 180,
+    "prompt": "Use partial fractions to find the value of the integral of (2x² + 9)/(x(x² + 9)) with respect to x, from x = 1 to x = 3. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "1.39",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(2*x^2 + 9)/(x*(x^2 + 9))",
+      "variable": "x",
+      "lower": "1",
+      "upper": "3"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1.39"
+    ],
+    "explanation": "The integral is [ln x + (1/2) ln(x² + 9)] from 1 to 3 = (ln 3 + (1/2) ln 18) - (1/2) ln 10 = 1.3925..., which is 1.39 to 3 significant figures.",
+    "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 1.39250562112. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:46Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-e4-0007",
+    "topic": "alevel-fm-core-e4",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-e4-lp-definite-integrals-with-a-quadratic-factor",
+    "expected_seconds": 180,
+    "prompt": "Use partial fractions to find the value of the integral of (3x² + x + 4)/(x(x² + 4)) with respect to x, from x = 1 to x = 2. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "1.32",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "integral",
+      "function": "(3*x^2 + x + 4)/(x*(x^2 + 4))",
+      "variable": "x",
+      "lower": "1",
+      "upper": "2"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a correct integral to evaluate",
+      "M1 for integrating correctly",
+      "A1 for 1.32"
+    ],
+    "explanation": "The integral is [ln x + ln(x² + 4) + (1/2) arctan(x/2)] from 1 to 2 = (ln 2 + ln 8 + π/8) - (ln 5 + (1/2) arctan(1/2)) = 1.3239..., which is 1.32 to 3 significant figures.",
+    "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+        "quote": "Integrate using partial fractions (extend to quadratic factors",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 1.324026087. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "at": "2026-12-11T05:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T04:32:47Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T04:33:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T04:33:12Z"
+        }
+      ]
+    }
+  }
+]
