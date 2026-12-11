@@ -207,6 +207,23 @@ def _written_as(text: str, form: str, subject: str | None) -> bool:
                               ).final_answer_correct)
 
 
+def _numbers_as_written(check: dict) -> None:
+    """An accepted answer that reads as a number is held to being one as written, whatever the
+    method: each method judges its expressions, and this is the one rule for its numbers."""
+    # A check may have no answer at all: "this sequence is increasing" is proved or it is not.
+    answers = [check["answer"]] if "answer" in check else check.get("solutions", [])
+    for answer in answers:
+        text = without_subject(answer, check.get("subject")) or answer
+        if not isinstance(text, str) or "=" in text:
+            continue                    # an equation (a line, a curve) is not a number
+        try:
+            reads_as_a_number = not calculus.read(text).free_symbols
+        except ValueError:
+            continue                    # not something this reader reads: the method judged it
+        if reads_as_a_number:
+            calculus.number_as_written(text)
+
+
 def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
     """An A-Level check that also holds the answer to the form the item asks for.
 
@@ -218,6 +235,8 @@ def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], s
         if form is not None and (form not in WRITTEN_FORMS or kind == "partial_fractions"):
             raise ValueError(f"the form {form!r} cannot be enforced for {kind}")
         error = work(check)
+        if error is None:
+            _numbers_as_written(check)
         if error is not None or form is None:
             return error
         answers = check["solutions"] if "answer" not in check else [check["answer"]]
@@ -246,6 +265,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
         if not any(key in check for key in ROUNDING):
             return exact(check)
         value = COMPUTED_VALUES[kind](check)
+        calculus.number_as_written(check["answer"])
         tolerance = check.get("tolerance")
         if "decimal_places" in check or "significant_figures" in check:
             ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
