@@ -1609,6 +1609,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
   needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
   honest families, so it is a short-lesson candidate for the owner.
+
+- A-Level CS scheduling forms (S5, 2026-12-11): 1.2.1 (d) has six families, adding
+  `sched-waiting`, `sched-which-algorithm`, `sched-sjf-saving`, `rr-switches` and
+  `srt-running-at`, each its own family (`cs-sched-waiting`, `cs-sched-which`,
+  `cs-sched-saving`, `cs-sched-switches`, `cs-sched-running-at`); 35 draft items needing
+  individual approval. A process's waiting time is its finish less its arrival less its need.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

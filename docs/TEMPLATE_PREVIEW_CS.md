@@ -3929,6 +3929,261 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-2-1-d-sched-waiting (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 2 and 4 and need 9, 5, 3 and 4 units of processor time.
+
+- **Answer:** 8
+- **Explanation:** The processor runs A from 0 to 9, C from 9 to 12, D from 12 to 16 and B from 16 to 21, so process D finishes at time 16; it arrived at 4 and needs 4, so it waits 16 - 4 - 4 = 8.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many time units does process C spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 7, 3, 2 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 7, C from 7 to 9, B from 9 to 12 and D from 12 to 16, so process C finishes at time 9; it arrived at 3 and needs 2, so it waits 9 - 3 - 2 = 4.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 5 and need 6, 1, 2 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 6, B from 6 to 7, C from 7 to 9 and D from 9 to 13, so process D finishes at time 13; it arrived at 5 and needs 4, so it waits 13 - 5 - 4 = 4.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 9, 1, 5 and 3 units of processor time.
+
+- **Answer:** 6
+- **Explanation:** The processor runs A from 0 to 9, B from 9 to 10, D from 10 to 13 and C from 13 to 18, so process D finishes at time 13; it arrived at 4 and needs 3, so it waits 13 - 4 - 3 = 6.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many time units does process C spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 6, 3, 5 and 1 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 6, D from 6 to 7, B from 7 to 10 and C from 10 to 15, so process C finishes at time 15; it arrived at 3 and needs 5, so it waits 15 - 3 - 5 = 7.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many time units does process B spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 5 and need 8, 6, 2 and 5 units of processor time.
+
+- **Answer:** 14
+- **Explanation:** The processor runs A from 0 to 8, C from 8 to 10, D from 10 to 15 and B from 15 to 21, so process B finishes at time 21; it arrived at 1 and needs 6, so it waits 21 - 1 - 6 = 14.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 2 and 3 and need 7, 5, 2 and 6 units of processor time.
+
+- **Answer:** 11
+- **Explanation:** The processor runs A from 0 to 7, C from 7 to 9, B from 9 to 14 and D from 14 to 20, so process D finishes at time 20; it arrived at 3 and needs 6, so it waits 20 - 3 - 6 = 11.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sched-which-algorithm (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 2 to 4, C from 4 to 5, B from 5 to 7, A from 7 to 13 and D from 13 to 20? Processes A, B, C and D arrive at times 0, 2, 4 and 7 and need 8, 4, 1 and 7 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest remaining time
+- **Explanation:** First come first served would run A from 0 to 8, B from 8 to 12, C from 12 to 13 and D from 13 to 20; shortest job first would run A from 0 to 8, C from 8 to 9, B from 9 to 13 and D from 13 to 20; shortest remaining time would run A from 0 to 2, B from 2 to 4, C from 4 to 5, B from 5 to 7, A from 7 to 13 and D from 13 to 20. Only shortest remaining time gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 3 to 9, C from 9 to 13 and D from 13 to 14? Processes A, B, C and D arrive at times 0, 3, 4 and 6 and need 2, 6, 4 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** first come first served
+- **Explanation:** First come first served would run A from 0 to 2, B from 3 to 9, C from 9 to 13 and D from 13 to 14; shortest job first would run A from 0 to 2, B from 3 to 9, D from 9 to 10 and C from 10 to 14; shortest remaining time would run A from 0 to 2, B from 3 to 4, C from 4 to 6, D from 6 to 7, C from 7 to 9 and B from 9 to 14. Only first come first served gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 4, B from 4 to 9, D from 9 to 11 and C from 11 to 19? Processes A, B, C and D arrive at times 0, 2, 5 and 6 and need 4, 5, 8 and 2 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 4, B from 4 to 9, C from 9 to 17 and D from 17 to 19; shortest job first would run A from 0 to 4, B from 4 to 9, D from 9 to 11 and C from 11 to 19; shortest remaining time would run A from 0 to 4, B from 4 to 6, D from 6 to 8, B from 8 to 11 and C from 11 to 19. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 2 to 9, C from 9 to 15 and D from 15 to 19? Processes A, B, C and D arrive at times 0, 1, 2 and 3 and need 2, 7, 6 and 4 units of processor time. There is no time to switch between processes.
+
+- **Answer:** first come first served
+- **Explanation:** First come first served would run A from 0 to 2, B from 2 to 9, C from 9 to 15 and D from 15 to 19; shortest job first would run A from 0 to 2, C from 2 to 8, D from 8 to 12 and B from 12 to 19; shortest remaining time would run A from 0 to 2, C from 2 to 3, D from 3 to 7, C from 7 to 12 and B from 12 to 19. Only first come first served gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 3, B from 3 to 10, D from 10 to 11 and C from 11 to 15? Processes A, B, C and D arrive at times 0, 2, 4 and 5 and need 3, 7, 4 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 3, B from 3 to 10, C from 10 to 14 and D from 14 to 15; shortest job first would run A from 0 to 3, B from 3 to 10, D from 10 to 11 and C from 11 to 15; shortest remaining time would run A from 0 to 3, B from 3 to 4, C from 4 to 5, D from 5 to 6, C from 6 to 9 and B from 9 to 15. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 1, B from 1 to 3, A from 3 to 9, D from 9 to 15 and C from 15 to 23? Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 7, 2, 8 and 6 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest remaining time
+- **Explanation:** First come first served would run A from 0 to 7, B from 7 to 9, C from 9 to 17 and D from 17 to 23; shortest job first would run A from 0 to 7, B from 7 to 9, D from 9 to 15 and C from 15 to 23; shortest remaining time would run A from 0 to 1, B from 1 to 3, A from 3 to 9, D from 9 to 15 and C from 15 to 23. Only shortest remaining time gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 4, C from 4 to 9, D from 9 to 10 and B from 10 to 17? Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 4, 7, 5 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 4, B from 4 to 11, C from 11 to 16 and D from 16 to 17; shortest job first would run A from 0 to 4, C from 4 to 9, D from 9 to 10 and B from 10 to 17; shortest remaining time would run A from 0 to 4, C from 4 to 5, D from 5 to 6, C from 6 to 10 and B from 10 to 17. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sched-sjf-saving (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 9, 8 and 7 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 6, B from 6 to 15, C from 15 to 23 and D from 23 to 30, so the waits of A, B, C and D are 0, 6, 15 and 23, average 11. Shortest job first: The processor runs A from 0 to 6, D from 6 to 13, C from 13 to 21 and B from 21 to 30, so the waits of A, B, C and D are 0, 21, 13 and 6, average 10. 11 - 10 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 5, 1 and 3 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 6
+- **Explanation:** First come first served: The processor runs A from 0 to 9, B from 9 to 14, C from 14 to 15 and D from 15 to 18, so the waits of A, B, C and D are 0, 9, 14 and 15, average 9.5. Shortest job first: The processor runs C from 0 to 1, D from 1 to 4, B from 4 to 9 and A from 9 to 18, so the waits of A, B, C and D are 9, 4, 0 and 1, average 3.5. 9.5 - 3.5 = 6.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 7, 8 and 3 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 3
+- **Explanation:** First come first served: The processor runs A from 0 to 6, B from 6 to 13, C from 13 to 21 and D from 21 to 24, so the waits of A, B, C and D are 0, 6, 13 and 21, average 10. Shortest job first: The processor runs D from 0 to 3, A from 3 to 9, B from 9 to 16 and C from 16 to 24, so the waits of A, B, C and D are 3, 9, 16 and 0, average 7. 10 - 7 = 3.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 2, 4, 9 and 5 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 2, B from 2 to 6, C from 6 to 15 and D from 15 to 20, so the waits of A, B, C and D are 0, 2, 6 and 15, average 5.75. Shortest job first: The processor runs A from 0 to 2, B from 2 to 6, D from 6 to 11 and C from 11 to 20, so the waits of A, B, C and D are 0, 2, 11 and 6, average 4.75. 5.75 - 4.75 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 2, 9 and 8 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 5, B from 5 to 7, C from 7 to 16 and D from 16 to 24, so the waits of A, B, C and D are 0, 5, 7 and 16, average 7. Shortest job first: The processor runs B from 0 to 2, A from 2 to 7, D from 7 to 15 and C from 15 to 24, so the waits of A, B, C and D are 2, 0, 15 and 7, average 6. 7 - 6 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 2, 4 and 8 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 5, B from 5 to 7, C from 7 to 11 and D from 11 to 19, so the waits of A, B, C and D are 0, 5, 7 and 11, average 5.75. Shortest job first: The processor runs B from 0 to 2, C from 2 to 6, A from 6 to 11 and D from 11 to 19, so the waits of A, B, C and D are 6, 0, 2 and 11, average 4.75. 5.75 - 4.75 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 1, 8, 7 and 2 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 3
+- **Explanation:** First come first served: The processor runs A from 0 to 1, B from 1 to 9, C from 9 to 16 and D from 16 to 18, so the waits of A, B, C and D are 0, 1, 9 and 16, average 6.5. Shortest job first: The processor runs A from 0 to 1, D from 1 to 3, C from 3 to 10 and B from 10 to 18, so the waits of A, B, C and D are 0, 10, 3 and 1, average 3.5. 6.5 - 3.5 = 3.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-rr-switches (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 3, 4, 4 and 9 units of processor time.
+
+- **Answer:** 6
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20: 7 turns, so the processor switches 6 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 7, 1 and 3 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18: 8 turns, so the processor switches 7 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 1, 4, 5 and 3 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13: 5 turns, so the processor switches 4 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 3, 8 and 6 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23: 8 turns, so the processor switches 7 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 3, 3 and 8 units of processor time.
+
+- **Answer:** 5
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19: 6 turns, so the processor switches 5 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 3, 4 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18: 5 turns, so the processor switches 4 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 7, 5 and 5 units of processor time.
+
+- **Answer:** 8
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22: 9 turns, so the processor switches 8 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-srt-running-at (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Which process is running from time 7 to time 8, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 5, 4 and 5 units of processor time.
+
+- **Answer:** C
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 6, C from 6 to 10, D from 10 to 15 and A from 15 to 22, so from 7 to 8 process C runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which process is running from time 10 to time 11, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 3, 1, 8 and 5 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 4, C from 4 to 6, D from 6 to 11 and C from 11 to 17, so from 10 to 11 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which process is running from time 12 to time 13, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 3, 5 and 7 and need 9, 1, 6 and 4 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 4, A from 4 to 10, D from 10 to 14 and C from 14 to 20, so from 12 to 13 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which process is running from time 15 to time 16, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 8, 2, 8 and 7 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 3, A from 3 to 10, D from 10 to 17 and C from 17 to 25, so from 15 to 16 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which process is running from time 14 to time 15, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 1, 8 and 7 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 9, D from 9 to 16 and C from 16 to 24, so from 14 to 15 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which process is running from time 8 to time 9, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 1, 6, 2 and 9 units of processor time.
+
+- **Answer:** B
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 3, C from 3 to 5, B from 5 to 9 and D from 9 to 18, so from 8 to 9 process B runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which process is running from time 13 to time 14, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 2, 4 and 7 and need 9, 6, 2 and 4 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 2, B from 2 to 4, C from 4 to 6, B from 6 to 10, D from 10 to 14 and A from 14 to 21, so from 13 to 14 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-3-2-d-and-count (alevel-cs-ocr-1-3-2-d, 7 questions)
 
 ### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, office, 260, 50), (2, Ink, craft, 380, 40), (3, Eraser, office, 460, 25), (4, Pencil, craft, 310, 35) and (5, Pen, office, 320, 10). Price is in pence. How many rows does this query return?
