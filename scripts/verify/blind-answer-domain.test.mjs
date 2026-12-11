@@ -181,3 +181,32 @@ test('a matrix answer goes to the engine in the matrix domain, and the prompt sa
   assert.match(blindAnswerPrompt(matrix).prompt, /\[\[1, 2\], \[3, 4\]\]/);
   assert.doesNotMatch(blindAnswerPrompt(matrix).prompt, /10, -1/);
 });
+
+test('an answer about the roots of a polynomial goes to the engine in the roots domain, and the prompt says how to type it', async () => {
+  const equation = draftItem('fixture-roots', undefined, {
+    type: 'worked_maths',
+    prompt: 'Find a cubic equation in w whose roots are 2α, 2β and 2γ.',
+    answer: { expression: 'w^3 - 4w^2 + 20w - 56 = 0' },
+    verify: {
+      method: 'expression',
+      expression: 'transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0',
+      mode: 'roots',
+    },
+  });
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(equation, says('w^3 - 4w^2 + 20w - 56 = 0'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].kind, 'working');
+  assert.equal(asked[0].expected.mode, 'roots');
+  assert.equal(asked[0].expected.expression, equation.verify.expression);
+  assert.deepEqual(asked[0].lines, ['w^3 - 4w^2 + 20w - 56 = 0']);
+  const refused = engine(false);
+  assert.equal(
+    (await runBlindAnswer(equation, says('w^3 - 56 = 0'), { now: AT, maths: refused.maths }))
+      .result,
+    'fail',
+  );
+  assert.match(blindAnswerPrompt(equation).prompt, /ending in = 0/);
+  assert.doesNotMatch(blindAnswerPrompt(equation).prompt, /20w/);
+});

@@ -258,8 +258,9 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
+`content/items/gcse-chemistry/templated/` holds the first 80 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, and relative formula mass
+from the owner-approved formula rows).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -346,6 +347,12 @@ Items, strand C (matrices, C1 to C8): 85 draft items in
 items, and 41 multiple-choice items whose options carry engine claims
 (`verify.mode: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
 sourcing record for individual review.
+
+Items, strand D (roots of polynomials, D1 and D2): 28 draft items in
+`content/items/alevel-further-maths/roots-of-polynomials/`, at least 3 per learning point, all
+quotes exact. All 28 are worked out by the maths engine from the coefficients
+(`verify.mode: "roots"`): 15 numeric and 13 worked maths. No multiple choice. D3 to D6 (series)
+are not written yet.
 
 ## Citation conventions (settled while sourcing the pilot)
 

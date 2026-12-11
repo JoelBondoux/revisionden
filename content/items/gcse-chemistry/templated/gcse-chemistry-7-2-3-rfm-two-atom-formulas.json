@@ -1,0 +1,345 @@
+[
+  {
+    "id": "gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-01",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
+    "expected_seconds": 60,
+    "prompt": "The formula of calcium oxide is CaO. Relative atomic masses: Ca = 40, O = 16. Calculate the relative formula mass of calcium oxide.",
+    "answer": { "value": "56" },
+    "verify": { "expression": "1 * 40 + 1 * 16" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 40 + 16", "A1 for 56"],
+    "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
+    "explanation": "Add the relative atomic masses of all the atoms in CaO: 40 + 16 = 56.",
+    "relies_on": [
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-calcium",
+      "gcse-chemistry-result-ar-oxygen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-011"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-two-atom-formulas", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-2-3-rfm-two-atom-formulas v1",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-two-atom-formulas (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:46:10Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-02",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
+    "expected_seconds": 60,
+    "prompt": "The formula of nitrogen is N2. Relative atomic mass: N = 14. Calculate the relative formula mass of nitrogen.",
+    "answer": { "value": "28" },
+    "verify": { "expression": "2 * 14" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2 × 14", "A1 for 28"],
+    "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
+    "explanation": "Add the relative atomic masses of all the atoms in N2: 2 × 14 = 28.",
+    "relies_on": [
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-nitrogen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-021"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-two-atom-formulas", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-2-3-rfm-two-atom-formulas v1",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-two-atom-formulas (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:46:11Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-03",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
+    "expected_seconds": 60,
+    "prompt": "The formula of hydrogen is H2. Relative atomic mass: H = 1. Calculate the relative formula mass of hydrogen.",
+    "answer": { "value": "2" },
+    "verify": { "expression": "2 * 1" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2 × 1", "A1 for 2"],
+    "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
+    "explanation": "Add the relative atomic masses of all the atoms in H2: 2 × 1 = 2.",
+    "relies_on": [
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-hydrogen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-019"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-two-atom-formulas", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-2-3-rfm-two-atom-formulas v1",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-two-atom-formulas (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:46:11Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-04",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
+    "expected_seconds": 60,
+    "prompt": "The formula of copper(II) oxide is CuO. Relative atomic masses: Cu = 63.5, O = 16. Calculate the relative formula mass of copper(II) oxide.",
+    "answer": { "value": "79.5" },
+    "verify": { "expression": "1 * (127/2) + 1 * 16" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 63.5 + 16", "A1 for 79.5"],
+    "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
+    "explanation": "Add the relative atomic masses of all the atoms in CuO: 63.5 + 16 = 79.5.",
+    "relies_on": [
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-copper",
+      "gcse-chemistry-result-ar-oxygen"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-014"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-two-atom-formulas", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-2-3-rfm-two-atom-formulas v1",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-two-atom-formulas (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:46:12Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-06",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-2-3-lp-rfm-sum",
+    "expected_seconds": 60,
+    "prompt": "The formula of sodium chloride is NaCl. Relative atomic masses: Na = 23, Cl = 35.5. Calculate the relative formula mass of sodium chloride.",
+    "answer": { "value": "58.5" },
+    "verify": { "expression": "1 * 23 + 1 * (71/2)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 23 + 35.5", "A1 for 58.5"],
+    "hint": "Count the atoms of each element in the formula, then add up their relative atomic masses.",
+    "explanation": "Add the relative atomic masses of all the atoms in NaCl: 23 + 35.5 = 58.5.",
+    "relies_on": [
+      "gcse-chemistry-result-relative-formula-mass",
+      "gcse-chemistry-result-ar-sodium",
+      "gcse-chemistry-result-ar-chlorine"
+    ],
+    "relies_on_facts": ["gcse-chemistry-fact-3-1-1-006"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-chemistry-7-2-3-rfm-two-atom-formulas", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-2-3-rfm-two-atom-formulas v1",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Generated from template gcse-chemistry-7-2-3-rfm-two-atom-formulas (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T01:45:56Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:46:13Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

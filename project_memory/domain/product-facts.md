@@ -158,8 +158,30 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics standard results (S9, lead 2026-12-11):
+  `content/standard-results/alevel-physics.json` holds the 79 lines of that list as data, in
+  the list's order. Each
+  statement is the draft row's own cells under their column headings, and
+  `scripts/content/alevel-physics-results.test.mjs` rebuilds it from the draft, so a wording
+  change in either place fails. Routes: lines 1 to 16 `quote` (DfE A-level document); 17 to 33
+  `quote` (the DfE GCSE equation as stating citation, plus the "build on" paragraph as scope);
+  34 to 39 the six BIPM constants, filed as `definition` because the quote route accepts only
+  DfE or gov.uk documents, cited by location with no quote-check (the BIPM host is not on the
+  quote checker's source list); 40 to 79 `definition`, citing only the DfE bullet that names
+  the topic. Quote check: 73 of 73 quoted lines exact. The `ask` questions are the build
+  session's and were not part of what the owner read. Held, not in the data: G, the
+  permittivity of free space, the electron, proton and neutron masses and the atomic mass unit
+  (no permitted source), the five parked equations and the two flux definitions. The paid
+  "quote states the result" check has not been run.
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
+  Owner sign-off (recorded by the lead, 2026-12-11): the owner accepted lines 1 to 79 on
+  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. 44
+  `definition` lines are `verified` with a `human-approval` check. Lines 73 and 75 are back
+  to `draft` with no approval: they say "magnitude" but use signed charges, so the formula as
+  written can be negative (review finding, 2026-12-11); a reworded line needs the owner. The 33 `quote` lines
+  stay `draft` until the paid "quote states the result" check, which needs the owner's
+  go-ahead.
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
@@ -375,17 +397,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
   signed-off results. No substance is named and no formula is shown: a compound's name, formula
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
-  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy were not built in that batch.
   The units checker knows `mass_concentration` (g/dm³).
   Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
   concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
   concentration-in-moles definition.
+  Fourth batch (2026-12-11, lead's go-ahead once the formula rows were approved and on dev): 15
+  more draft items from 3 templates, 80 chemistry items in all: relative formula mass
+  (DfE-C7.2.3, both tiers). Each question states one owner-approved formula row word for word
+  and gives relative atomic masses from owner-approved results; the code holds no name, formula
+  or mass. An item names its fact row in `relies_on_facts`. All 21 formula rows can be asked, in
+  sets by number of atoms (two, three, four or more); the four rows with chlorine were added
+  once the owner approved the chlorine result naming its symbol (Cl) on 2026-12-11 (recorded by
+  the lead). Atom economy is not built.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
-  `human-approval` check on each); nothing uses them yet. Ethanol is written C2H5OH;
+  `human-approval` check on each); the relative formula mass templates use the 21 formula rows (2026-12-11), nothing uses the equations yet. Ethanol is written C2H5OH;
   marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
   fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
@@ -988,8 +1018,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
   check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
   individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
-  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
-  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agreed, 12 did not and each keyed answer
+  was recomputed; 3 of the passes were withdrawn on 2026-12-11 (below), so 117 are on record. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
   that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
   quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
   check not run.
@@ -1007,6 +1037,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
+- A-Level Further Maths items, roots of polynomials (S7, 2026-12-01): 28 draft items for D1 and D2
+  in `content/items/alevel-further-maths/roots-of-polynomials/`, 6 learning points, at least 3
+  items each, all with a hint and an explanation. All 28 are worked out by the maths engine in
+  roots mode (from the coefficients, without solving the equation): 15 numeric and 13 worked maths
+  (4 answers in letters, 9 equations, each accepted as any non-zero multiple). No multiple choice.
+  All 28 quotes exact. Every key was also recomputed from the numerical roots. Blind answer (OpenAI
+  only): 20 agreed, 8 did not (model arithmetic slips, listed in the sourcing record); 2 of the
+  passes were withdrawn on 2026-12-11, so 18 are on record. The blind-answer instruction's notation
+  examples had been the keyed answer of five items (B1-0002, B5-0010, B9-0001, D1-0016, D1-0018):
+  the examples were replaced, a test now forbids an example that is any item's key, and those five
+  wait for one blind run each, which needs a recorded owner approval. Adversarial
+  review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
+  a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and

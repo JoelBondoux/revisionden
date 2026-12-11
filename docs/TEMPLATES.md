@@ -574,8 +574,18 @@ exact decimals and the independent recheck are the ones physics already uses.
   (DfE-C7.5.1, a separate-science leaf), asked three ways: 3 templates, 15 draft items, relying
   on `gcse-chemistry-result-concentration-moles`. Both given numbers have one decimal place
   (0.2 to 1.9 mol/dm³, 0.5 to 2.9 dm³), so an amount of solute can have two.
-- Not built yet: relative formula mass from a formula and atom economy (they wait for the owner
-  to approve a list of formulas and equations).
+- Fourth batch (2026-12-11): relative formula mass from a formula (DfE-C7.2.3, both tiers): 3
+  templates, 15 draft items, in three sets by size of formula. Each question states one
+  owner-approved row of `content/fact-tables/gcse-chemistry.json` word for word, gives the
+  relative atomic masses from owner-approved results and asks for the exact sum. No name, formula
+  or mass is written in the code: `formula_row` reads only a row that is verified, not held and
+  approved by the owner, and `atomic_mass` only a verified result that names its element's
+  symbol. Each item names its row in `relies_on_facts` and relies on the definition and each
+  mass used. The sets are by number of atoms in the formula (two, three, four or more), and all
+  21 formula rows can be drawn; the four with chlorine were added once the owner approved the
+  chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
+  check.
+- Not built yet: atom economy (after the relative formula mass batch is reviewed).
 
 ## Later
 
