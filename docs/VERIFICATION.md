@@ -440,6 +440,16 @@ NHS terms (lead ruling 2026-12-08). The content validator refuses such a row tha
 The host is compared lower-cased and without a trailing dot, and a citation whose address cannot
 be read also forces the hold.
 
+**Items that rely on fact rows** (S4, lead 2026-12-11). An item names the fact rows it rests on in
+`relies_on_facts` (row ids, beside `relies_on` for standard results) and pins each one in
+`verification.relies_on_fact_hashes` by the SHA-256 of the row's statement (the same hash as a
+row check's `statement_sha256`, `factHash` in `scripts/verify/fact-rows.mjs`). The content
+validator refuses an item that names a row that does not exist or a held row (draft items
+included: no question may use a held row), stores a hash for a row it does not name, or stores a
+hash that no longer matches the row's statement (a reworded row makes the item stale until it is
+checked again). A verified item also needs every row it names verified (which means owner-approved
+and not held) and a stored hash for each. Draft items may use draft rows without hashes.
+
 The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
 Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
 stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its

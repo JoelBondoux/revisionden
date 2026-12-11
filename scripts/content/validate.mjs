@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { factTableErrors } from './fact-tables.mjs';
+import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -214,6 +214,44 @@ function standardResultErrors(content) {
       else if (hashes[id] !== statementHash(r)) {
         fail(`standard result ${id} has changed since it was checked; re-run the review`);
       }
+    }
+  }
+  return errors;
+}
+
+/**
+ * Items that rely on fact rows (lead 2026-12-11), by row id in relies_on_facts and pinned by
+ * statement hash in verification.relies_on_fact_hashes. A row must exist and must not be held
+ * (no question may use a held row); a stored hash must match the row's current statement, so a
+ * reworded row makes the item stale; and a verified item needs every row verified (a verified row
+ * carries the owner's approval) and pinned.
+ */
+function factRowLinkErrors(content) {
+  const rows = new Map(
+    (content.factTables ?? []).flatMap(({ data }) => (data?.rows ?? []).map((r) => [r.id, r])),
+  );
+  const errors = [];
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const ids = Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [];
+    const hashes = item.verification?.relies_on_fact_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!ids.includes(id)) fail(`stores a hash for fact row ${id}, which it does not rely on`);
+    }
+    for (const id of ids) {
+      const row = rows.get(id);
+      if (!row) {
+        fail(`relies on unknown fact row ${id}`);
+        continue;
+      }
+      if (row.held === true) fail(`relies on fact row ${id}, which is held and may not be used`);
+      if (hashes[id] && hashes[id] !== factHash(row.statement)) {
+        fail(`fact row ${id} has changed since it was checked; re-run the review`);
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (row.verification?.status !== 'verified')
+        fail(`relies on fact row ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for fact row ${id}; re-run the review`);
     }
   }
   return errors;
@@ -1200,6 +1238,7 @@ export async function validateContent(content, { checkMaths, validators = create
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
     ...factTableErrors(content, { citationRuleErrors }),
+    ...factRowLinkErrors(content),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);
