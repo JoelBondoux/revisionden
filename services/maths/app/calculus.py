@@ -296,23 +296,33 @@ def scanned_roots(expr: Expr, x: Symbol, low: float, high: float) -> list[float]
 
     The one scan, for every method. It is used only to REFUSE: a root the exact solver did not
     report means its set is incomplete. A scan can show a failure; it never proves a pass.
+
+    Near a root of a high power (sin(x)^6) the curve is so flat that several scan points in a row
+    read as zero. Such a run is one root, not one per point, and a crossing found inside the run
+    (or within a step of it) is that same root: closer than a step is beyond what a scan sees.
     """
     function = lambdify(x, expr, "math")
     slope = lambdify(x, diff(expr, x), "math")
     step = (high - low) / SCAN
-    roots: list[float] = []
+    found: list[float] = []
+    runs: list[list] = []          # [first index, last index, best point, its reading]
 
     def add(root):
         if root is None:
             return
         value = _scan_value(function, root)
-        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in roots):
-            roots.append(root)
+        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in found):
+            found.append(root)
     for k in range(SCAN + 1):
         a = low + k * step
         f_a = _scan_value(function, a)
         if f_a is not None and abs(f_a) < 1e-12:
-            add(a)
+            if runs and runs[-1][1] == k - 1:
+                runs[-1][1] = k
+                if abs(f_a) < runs[-1][3]:
+                    runs[-1][2:] = [a, abs(f_a)]
+            else:
+                runs.append([k, k, a, abs(f_a)])
         if k == SCAN:
             break
         b = a + step
@@ -322,7 +332,9 @@ def scanned_roots(expr: Expr, x: Symbol, low: float, high: float) -> list[float]
             add(_bisect(function, a, b))
         if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
             add(_bisect(slope, a, b))
-    return sorted(roots)
+    spans = [(low + (first - 1) * step, low + (last + 1) * step) for first, last, _, _ in runs]
+    apart = [root for root in found if not any(start <= root <= end for start, end in spans)]
+    return sorted(apart + [best for _, _, best, _ in runs])
 
 
 def breaks_in(expr: Expr, x: Symbol, domain):

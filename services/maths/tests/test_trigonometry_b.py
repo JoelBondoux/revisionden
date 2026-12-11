@@ -506,3 +506,31 @@ def test_a_value_ruled_out_as_written_is_not_counted_as_a_missing_solution():
                           "solutions": ["90"]})["ok"]
     assert ok("trig_solve", equation="sin(x)*cos(x)/cos(x) = 0", interval=["0", "2pi"],
               unit="radians", solutions=["0", "pi", "2pi"])
+
+
+@pytest.mark.parametrize("equation, solutions", [
+    ("sin(x)^6 = 0", ["0", "180", "360"]),
+    ("sin(x)^5 = 0", ["0", "180", "360"]),
+    ("cos(x)^6 = 0", ["90", "270"]),
+    ("(sin(x) - 1)^6 = 0", ["90"]),
+    ("(2sin(x) - 1)^6 = 0", ["30", "150"]),
+])
+def test_a_flat_root_is_one_root_to_the_scan(equation, solutions):
+    """Found in review: near a root of a sixth power the curve is so flat that many scan points
+    in a row read as zero. Each was counted as a root, so the right answers were refused."""
+    assert ok("trig_solve", equation=equation, **DEGREES, solutions=solutions)
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": equation, **DEGREES,
+                          "solutions": solutions[:-1]})["ok"]
+
+
+def test_the_scan_counts_a_run_of_zero_readings_once_and_still_sees_separate_roots():
+    from sympy import sin
+
+    from app.calculus import letter, scanned_roots
+    x = letter("x")
+    assert len(scanned_roots(x**6, x, -1.0, 1.0)) == 1
+    assert len(scanned_roots((x - 0.3)**6 * (x + 0.4)**6, x, -1.0, 1.0)) == 2
+    assert len(scanned_roots(sin(x)**6, x, 0.5, 7.0)) == 2            # pi and 2 pi
+    assert len(scanned_roots(x**2 - 0.01, x, -1.0, 1.0)) == 2         # ordinary crossings
+    assert len(scanned_roots(x**2, x, -1.0, 1.0)) == 1                # a touch
+    assert len(scanned_roots((x - 0.001) * (x + 0.001), x, -1.0, 1.0)) == 2   # close, not flat
