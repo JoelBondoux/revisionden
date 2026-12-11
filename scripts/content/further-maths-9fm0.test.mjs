@@ -141,10 +141,10 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
-test('every further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
+test('every further calculus (E), further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (['F', 'G', 'H'].includes(strandOf(node.id)))
+    if (['E', 'F', 'G', 'H'].includes(strandOf(node.id)))
       assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
@@ -182,6 +182,27 @@ test('hyperbolic answers (H) are worked out by the engine from the question, not
   }
 });
 
+const calculus = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'E').map(({ data }) => data);
+
+test('further calculus answers (E) come from the engine differentiating or integrating, except improper integrals', () => {
+  const all = calculus();
+  assert.ok(all.length >= 52, `only ${all.length} strand E items`);
+  for (const data of all) {
+    assert.ok(['numeric', 'worked_maths'].includes(data.type), data.id);
+    assert.equal(data.verify.mode, undefined, data.id);
+    if (data.topic === 'alevel-fm-core-e1') {
+      // The engine cannot take a limit (reported to S6): it evaluates the limiting value only,
+      // and the item's record must say so rather than claim the engine integrated.
+      assert.equal(data.verify.method, undefined, data.id);
+      const record = data.verification.checks.find((c) => c.name === 'maths-engine');
+      assert.match(record.notes, /does not take the limit/, data.id);
+    } else {
+      assert.ok(['derivative', 'integral'].includes(data.verify.method), data.id);
+    }
+  }
+});
+
 const polar = () =>
   items.filter(({ data }) => strandOf(data.topic) === 'G').map(({ data }) => data);
 
@@ -199,8 +220,8 @@ test('polar answers (G) are numbers the engine works out, and areas are integrat
   }
 });
 
-test('the engine refuses a wrong answer to every typed vectors, polar and hyperbolic item', async () => {
-  const wrong = [...vectors(), ...polar(), ...hyperbolic()]
+test('the engine refuses a wrong answer to every typed calculus, vectors, polar and hyperbolic item', async () => {
+  const wrong = [...calculus(), ...vectors(), ...polar(), ...hyperbolic()]
     .filter((data) => data.type !== 'multiple_choice')
     .map((data) => {
       const answer = { ...data.answer };

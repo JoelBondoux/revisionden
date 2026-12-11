@@ -503,6 +503,52 @@ typeset maths in those statements does not survive text extraction.
   definitions in the item's explanation; the derivatives and integrals of sinh and cosh; the three
   logarithmic forms; and the standard integrals arsinh(x/a) and arcosh(x/a).
 
+## Items: further calculus (strand E, E1 to E6)
+
+52 draft items in `content/items/alevel-further-maths/further-calculus/` (`e1.json` to `e6.json`,
+2026-12-11), 13 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (E4 and E6 use the leaf's
+shortened quote); 52 of 52 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic                         | Items | Learning points | Worked maths | Numeric |
+| ----------------------------- | ----- | --------------- | ------------ | ------- |
+| E1 improper integrals         | 8     | 2               | 0            | 8       |
+| E2 volumes of revolution      | 9     | 2               | 0            | 9       |
+| E3 mean value                 | 7     | 2               | 0            | 7       |
+| E4 partial fractions          | 7     | 2               | 4            | 3       |
+| E5 inverse trig derivatives   | 10    | 2               | 6            | 4       |
+| E6 trigonometric substitution | 11    | 3               | 7            | 4       |
+| Total                         | 52    | 13              | 17           | 35      |
+
+- **44 are worked out by the maths engine from the function in the question**: it integrates
+  (23 definite, 11 indefinite) or differentiates (6 expressions, 4 gradients at a point). A volume
+  is asked as "kπ, find k" with the engine integrating y² (or x² in terms of y); a mean value is
+  the engine's integral of f(x)/(b - a).
+- **The 8 improper integrals (E1) are not integrated by the engine.** It has no limit: an upper
+  limit of infinity is not read, and an integral whose integrand is undefined at a limit is
+  refused, as designed. For these items the engine only evaluates the limiting value of the
+  antiderivative that this workstream wrote in the verify block, and each item's maths-engine
+  record says so (a test requires it). The keys rest on the second method below.
+- **Second method.** Every one of the 52 keys was written by hand and checked numerically with a
+  separate library (mpmath) when the items were written: definite and improper integrals by
+  quadrature (to infinity, or up to the undefined point), indefinite integrals by differentiating
+  the key at two points, derivatives by numerical differentiation. All agree. A test changes
+  every keyed answer and checks that the engine refuses it.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6; the items are written around it):
+  - improper integrals, as above;
+  - `partial_fractions` accepts linear factors only, so there is no "write in partial fractions"
+    item for a quadratic factor: E4 asks for the integral, which needs the decomposition;
+  - an indefinite integral with a logarithm needs a stated domain (x > 0, x > 1), which each E4
+    question gives.
+- **No "derive the formula" item** for volumes of revolution (E2 says "derive formulae for and
+  calculate"): a derivation has no single answer to check. The items calculate.
+- **Standard facts the cited DfE quotes name but do not state**: the volume formulas π∫ y² dx and
+  π∫ x² dy; the mean value (1/(b - a))∫ f(x) dx; the derivatives of arcsin, arccos and arctan
+  (derived in the explanations of the first two items); and the standard integrals
+  arcsin(x/a) and (1/a) arctan(x/a).
+
 ## Items: further vectors (strand F, F1 to F5)
 
 71 draft items in `content/items/alevel-further-maths/vectors/` (`f1.json` to `f5.json`,
@@ -587,6 +633,8 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
+- Further calculus: the 8 improper integrals are not integrated by the engine (no limits);
+  blind answer, adversarial review and fact check not run.
 - Further vectors: blind answer, adversarial review and fact check not run; an equation of a
   line or plane cannot be checked as a typed answer.
 - Polar coordinates: 8 multiple-choice items for individual review; no sketching item; blind
