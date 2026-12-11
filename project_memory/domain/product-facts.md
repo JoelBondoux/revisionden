@@ -1446,6 +1446,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+- A-Level CS floating point forms (S5, 2026-12-11): 1.4.1 (h) has four families, adding
+  `fp-align-shift` (which mantissa moves right before adding, and how far), `fp-precision-loss`
+  (how much is lost when a positive sum is stored with extra mantissa bits cut off: the engine's
+  `floating.encode_truncated`) and `fp-sum-denary` (A + B in denary, the weakest form), each its
+  own family (`cs-fp-align`, `cs-fp-precision`, `cs-fp-denary`); 21 draft items, needing
+  individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

@@ -398,6 +398,24 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More floating point forms on 1.4.1 (h) (lead 2026-12-10: shorter lessons, every honest form
+built; ceiling 4). Each has its own family and records what its recheck established
+(`FORM_ESTABLISHED`, version 1); each opens with its task, then A and B, then the format:
+
+- `fp-align-shift` (`cs-fp-align`): before adding, which number's mantissa moves right and by how
+  many places (the exponents differ by 1 to 4)? Answer the letter and the places ("B 3"). The
+  recheck decodes both exponents itself and checks the explanation's exponents, shift and shifted
+  mantissa (sign bit copied in, no bits lost).
+- `fp-precision-loss` (`cs-fp-precision`, numeric): two positive normalised numbers whose exact
+  sum needs more than 8 mantissa bits; the sum is stored normalised with the extra bits cut off
+  (`floating.encode_truncated`, positive values only). How much less than the exact sum is the
+  stored value? The recheck truncates by its own halving and doubling and checks the values,
+  stored bits and difference.
+- `fp-sum-denary` (`cs-fp-denary`, numeric): A + B in denary. The weakest form (only the answer
+  format differs from `floating-point-addition`), built last as the lead asked.
+- Not built: a reversed form (normalisation loses information, so it has no unique answer),
+  normalising a result (that is 1.4.1 (g)).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items

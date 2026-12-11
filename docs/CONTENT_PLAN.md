@@ -291,6 +291,11 @@ hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a g
 value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
+Floating point forms (lead 2026-12-10, toward the 1.4.1 (h) ceiling of 4): 21 draft items, which
+mantissa moves (and how far) before adding, how much is lost when a sum is stored with extra
+mantissa bits cut off, and a sum given in denary. All list `facts` and need individual human
+approval.
+
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
 software". All 35 list `facts` and need individual human approval.

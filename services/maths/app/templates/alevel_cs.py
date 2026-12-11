@@ -691,6 +691,138 @@ def _check_fp_sub(p, item):
     return errors
 
 
+# ---- more forms on 1.4.1 (h) (lead 2026-12-10, ceiling 4): each its own family ----
+
+FP_AB = (r"A has mantissa ([01]{8}) and exponent ([01]{4}), and B has mantissa ([01]{8}) and "
+         r"exponent ([01]{4})")
+
+
+def _ab_text(a, b) -> str:
+    return (f"A has mantissa {a[0]} and exponent {a[1]}, and B has mantissa {b[0]} and exponent "
+            f"{b[1]}")
+
+
+def _shift_right(bits: str, places: int) -> str:
+    """A two's complement mantissa moved right with no bits lost: copies of the sign bit fill in."""
+    return bits[0] * places + bits
+
+
+def _align_working(a, b):
+    x, y = _signed_place_value(a[1]), _signed_place_value(b[1])
+    letter, mine, d = ("A", a[0], y - x) if x < y else ("B", b[0], x - y)
+    other, theirs = ("B", b[0]) if letter == "A" else ("A", a[0])
+    return (f"A's exponent {a[1]} is {x} and B's exponent {b[1]} is {y}. {letter}'s exponent is "
+            f"smaller by {d}, so {letter}'s mantissa moves {d} places right: {mine} becomes "
+            f"{_shift_right(mine, d)}, while {other}'s mantissa {theirs} stays as it is, and both "
+            f"numbers then have exponent {max(x, y)}."), \
+        f"{letter} {d}"
+
+
+def _write_fp_align(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    # The engine's exponents (app.cs.bases), not the recheck's own decoder.
+    x, y = bases.from_twos_complement(a[1]), bases.from_twos_complement(b[1])
+    answer = f"{'A' if x < y else 'B'} {abs(x - y)}"
+    explanation, _ = _align_working(a, b)
+    return _short(
+        f"Before adding A and B, where {_ab_text(a, b)}, the exponents are made equal by moving "
+        "one mantissa to the right. Which number's mantissa is moved, and by how many places? "
+        f"{FP_FORMAT} Give the letter, a space, then the number of places.",
+        [answer, answer.replace(" ", ", ")],
+        "Work out both exponents; the number with the smaller exponent is the one that moves.",
+        explanation)
+
+
+def _check_fp_align(p, item):
+    m = _match(r"Before adding A and B, where " + FP_AB + r", the exponents are made equal by "
+               r"moving one mantissa to the right\. Which number's mantissa is moved, and by how "
+               r"many places\? " + re.escape(FP_FORMAT) + r" Give the letter, a space, then the "
+               r"number of places\.", item["prompt"])
+    a, b = (m.group(1), m.group(2)), (m.group(3), m.group(4))
+    explanation, answer = _align_working(a, b)
+    errors = _answer_errors(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's exponents, shift or shifted mantissa are wrong")
+    return errors
+
+
+def _truncate(value: Fraction) -> tuple[str, str, Fraction]:
+    """The recheck's own truncation: halve or double to a mantissa in [1/2, 1), keep 7 bits."""
+    m, e = value, 0
+    while not Fraction(1, 2) <= m < 1:
+        m, e = (m / 2, e + 1) if m >= 1 else (m * 2, e - 1)
+    kept = int(m * 128)
+    return format(kept, "08b"), format(e % 16, "04b"), Fraction(kept, 128) * Fraction(2) ** e
+
+
+def _write_fp_loss(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = _value_of(p), _value_of(p, "m2", "e2")
+    exact = va + vb
+    mantissa, exponent = floating.encode_truncated(exact, 8, 4)
+    stored = floating.decode(mantissa, exponent)
+    return _numeric(
+        f"Add A and B, where {_ab_text(a, b)}. {FP_FORMAT} The exact sum is stored normalised in "
+        "this format, with any mantissa bits that do not fit cut off. How much less than the "
+        "exact sum is the stored value? Give the answer in denary.",
+        _decimal(exact - stored),
+        f"({p['m']}/128 * 2^({p['e']}) + {p['m2']}/128 * 2^({p['e2']})) - "
+        f"{int(mantissa, 2)}/128 * 2^({bases.from_twos_complement(exponent)})",
+        "Find the exact sum in denary, write it normalised, and see which bits do not fit in the "
+        "mantissa.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}, so the exact sum is {_decimal(exact)}. "
+        f"Stored with the extra bits cut off it is mantissa {mantissa} and exponent {exponent}, "
+        f"worth {_decimal(stored)}. {_decimal(exact)} - {_decimal(stored)} = "
+        f"{_decimal(exact - stored)}.")
+
+
+def _check_fp_loss(p, item):
+    m = _match(r"Add A and B, where " + FP_AB + r"\. " + re.escape(FP_FORMAT) + r" The exact sum "
+               r"is stored normalised in this format, with any mantissa bits that do not fit cut "
+               r"off\. How much less than the exact sum is the stored value\? Give the answer in "
+               r"denary\.", item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    if va <= 0 or vb <= 0:
+        return ["only positive numbers are truncated in this question"]
+    exact = va + vb
+    mantissa, exponent, stored = _truncate(exact)
+    errors = _answer_errors(item, _decimal(exact - stored))
+    said = _explained(item, r"^A is ([\d.]+) and B is ([\d.]+), so the exact sum is ([\d.]+)\. "
+                            r"Stored with the extra bits cut off it is mantissa ([01]{8}) and "
+                            r"exponent ([01]{4}), worth ([\d.]+)\. ([\d.]+) - ([\d.]+) = "
+                            r"([\d.]+)\.$")
+    if not said:
+        return errors + ["the explanation does not give the values, stored bits and difference"]
+    g = said.groups()
+    if [_num(g[i]) for i in (0, 1, 2, 5, 6, 7, 8)] != [va, vb, exact, stored, exact, stored,
+                                                      exact - stored] or (g[3], g[4]) != (
+            mantissa, exponent):
+        errors.append("the explanation's values, stored bits or difference are wrong")
+    return errors
+
+
+def _write_fp_sum_denary(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = floating.decode(*a), floating.decode(*b)
+    return _numeric(
+        f"Give A + B in denary, where {_ab_text(a, b)}. {FP_FORMAT}",
+        _decimal(va + vb),
+        f"{p['m']}/128 * 2^({p['e']}) + {p['m2']}/128 * 2^({p['e2']})",
+        "Work out each number's value from its mantissa and exponent, then add.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}. A + B is {_decimal(va + vb)}.")
+
+
+def _check_fp_sum_denary(p, item):
+    m = _match(r"Give A \+ B in denary, where " + FP_AB + r"\. " + re.escape(FP_FORMAT),
+               item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    errors = _answer_errors(item, _decimal(va + vb))
+    said = _explained(item, r"^A is (-?[\d.]+) and B is (-?[\d.]+)\. A \+ B is (-?[\d.]+)\.$")
+    if not said or [_num(x) for x in said.groups()] != [va, vb, va + vb]:
+        errors.append("the explanation's values or sum are wrong")
+    return errors
+
+
 def _encodable(value: Fraction) -> bool:
     try:
         floating.encode(value, 8, 4)
@@ -786,6 +918,10 @@ MANTISSA_PLACES = _fact(
     "worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
     "In a two's complement fixed point mantissa with the binary point after the first bit, what "
     "is each bit worth?")
+EXPONENT_PLACES = _fact(
+    "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are "
+    "worth 4, 2 and 1.",
+    "In a 4-bit two's complement exponent, what is each bit worth?")
 NORMALISED = _fact(
     "A floating point number with a two's complement mantissa is normalised when the first two "
     "bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
@@ -830,9 +966,24 @@ FP_ESTABLISHED = {
 }
 
 
+# New forms record what their recheck established from the start, so they stay at version 1.
+FORM_ESTABLISHED = {
+    "fp-align-shift": "the number with the smaller exponent is the one named, the shift is the "
+                      "difference of the exponents, and the exponent values and shifted mantissa "
+                      "the explanation states are right.",
+    "fp-precision-loss": "the answer is the exact sum minus the value stored with the extra "
+                         "mantissa bits cut off, and the values, stored bits and difference the "
+                         "explanation states are right.",
+    "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
+                     "explanation states are right.",
+}
+
+
 def _note(slug: str) -> str:
     if slug in FP_ESTABLISHED:
         return ENGINE_NOTE + " The recheck established that " + FP_ESTABLISHED[slug]
+    if slug in FORM_ESTABLISHED:
+        return ENGINE_NOTE + " The recheck established that " + FORM_ESTABLISHED[slug]
     return ENGINE_NOTE
 
 
@@ -927,6 +1078,27 @@ TEMPLATES = [
         Rule("the exponents differ, so lining them up is part of the work",
              lambda p: p["e"] != p["e2"])],
        difficulty=5, seconds=300, marks=3, facts=(MANTISSA_PLACES, NORMALISED)),
+    _t("fp-align-shift", "h", _write_fp_align, _check_fp_align,
+       [_MANTISSA, IntParam("e", -3, 5), IntParam("m2", -128, 127), IntParam("e2", -3, 5)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the exponents differ by 1 to 4", lambda p: 1 <= abs(p["e"] - p["e2"]) <= 4)],
+       difficulty=3, seconds=90, facts=(EXPONENT_PLACES,)),
+    _t("fp-precision-loss", "h", _write_fp_loss, _check_fp_loss,
+       [IntParam("m", 64, 127), IntParam("e", -1, 4), IntParam("m2", 64, 127),
+        IntParam("e2", -1, 4)],
+       [Rule("the exponents differ", lambda p: p["e"] != p["e2"]),
+        Rule("the exact sum needs more mantissa bits than fit",
+             lambda p: not _encodable(_value_of(p) + _value_of(p, "m2", "e2"))),
+        Rule("the sum's exponent fits in 4 bits",
+             lambda p: _value_of(p) + _value_of(p, "m2", "e2") < 128)],
+       difficulty=5, seconds=300, marks=2, kind="numeric",
+       facts=(MANTISSA_PLACES, EXPONENT_PLACES, NORMALISED)),
+    _t("fp-sum-denary", "h", _write_fp_sum_denary, _check_fp_sum_denary,
+       [_MANTISSA, IntParam("e", -1, 4), IntParam("m2", -128, 127), IntParam("e2", -1, 4)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the exponents differ", lambda p: p["e"] != p["e2"]),
+        Rule("the sum is not zero", lambda p: _value_of(p) + _value_of(p, "m2", "e2") != 0)],
+       difficulty=4, seconds=180, kind="numeric", facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
     _t("shifts", "i", _write_shift, _check_shift,
        [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("kind", 1, 3)],
        [Rule("the shift changes the number", lambda p: bases.shift(
@@ -978,6 +1150,9 @@ LOOK_ALIKE = {
     "cs-hash-table": ("hash-place", "hash-search"),
     # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
+    "cs-fp-align": ("fp-align-shift",),
+    "cs-fp-precision": ("fp-precision-loss",),
+    "cs-fp-denary": ("fp-sum-denary",),
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),
