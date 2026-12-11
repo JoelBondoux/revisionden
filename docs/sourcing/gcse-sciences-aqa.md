@@ -196,7 +196,9 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
   calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
   (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
-  owner signed off all 22 chemistry results the same day.
+  owner signed off all 22 chemistry results the same day. On 2026-12-11 the owner approved
+  adding the symbol: "For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken
+  as 35.5." (value unchanged).
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.

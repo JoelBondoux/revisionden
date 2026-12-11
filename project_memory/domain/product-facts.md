@@ -352,8 +352,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
@@ -1000,6 +1000,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
   quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
   check not run.
+- A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
+  `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
+  with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
+  answer is a matrix typed by rows (matrix mode), 27 numeric (a determinant or one entry worked
+  out in matrix mode, or plain arithmetic), and 41 multiple choice whose options carry engine
+  claims (the engine proves the key and disproves every other option). 6 multiple-choice items
+  ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
+  how planes meet); the engine cannot derive those, and they are listed in the sourcing record
+  for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
+  each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -1059,6 +1073,36 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
   when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
   error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
+- A-Level sequences and series methods (S6, 2026-12-01): `binomial` (the engine expands
+  (a + bx)^n: the full expansion, the first terms, one coefficient, the range of validity |x| < k
+  for a power that is not a positive whole number, or an approximation, which is refused outside
+  that range), `choose` (nCr and n!), `sequence` (a term or the period of a formula or a
+  recurrence, in exact fractions; increasing, decreasing, periodic or neither as a fact proof),
+  `series_sum` (sigma notation added term by term; to infinity only for a geometric term with
+  ratio between -1 and 1), `arithmetic` and `geometric` (from first term and difference or
+  ratio, or from two terms; term, sum, number of terms, the first term to pass a value, and sum
+  to infinity only when the ratio is between -1 and 1). Limits: 20 terms of an expansion, 1,000
+  steps of a recurrence, 10,000 terms of a sum. As written (self-review, 2026-12-09): a binomial
+  expression must have the form (a + bx)^n as written, a binomial answer must be defined
+  wherever the expansion is used (8x^4/x is not 8x^3), and a formula answer in n must be defined
+  at every term. "Every term" means every whole number the formula is used at, not every real
+  number (review, 2026-12-10): (4n - 1)(2n - 3)/(2n - 3) and 2(-3)^(n - 1) are accepted, and a
+  formula with no value at some term (0/(n - 200)) is refused for an nth-term or sum-formula
+  answer, for a period or a periodic, increasing or decreasing claim, and for the term of a sum
+  to infinity. Undecided is an error. A numeric answer is real in every part as written, like
+  the givens: 120 + sqrt(-1) - sqrt(-1) is an error, not 120. A binomial's bracket and power
+  are taken from the form as written, so (1 + x)^1 is read as a power, and a constant in it that
+  is not real is an error even when it cancels. The written power has no letter in it, and a
+  power of a power is only combined when the outer power is whole (sqrt((x - 1)^2) is refused,
+  1/(1 - 3x)^2 is read; 1/sqrt(1 + x) is read because its bracket is positive near 0). Own
+  review, 2026-12-10: a field that holds a number has no letter in it as written (x/x is not 1,
+  35 + 0/x is not 35) and a formula, given or answer, only its own letter; 0 to a power that is not
+  positive and a fractional power of a negative number count as not defined at a term; a
+  binomial expansion answer must be written expanded (the live-marking rule); `neither` is
+  judged from `from_term`; arithmetic formulas are compared at the terms, as geometric ones
+  are. Not yet closed, in shared code: a modulus hides a part that is not real
+  (|sqrt(-4)| reads as 2), and an answer compared with rounding or a tolerance is not checked
+  as written. In `services/maths/app/sequences.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -1453,6 +1497,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
   facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+  Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
+  (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
+  `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
+  first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
+  `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
+  as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
+  `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1492,6 +1544,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
   `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
   wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Items that rely on fact rows (S4, lead 2026-12-11): `relies_on_facts` (fact-row ids) with
+  `verification.relies_on_fact_hashes` (row id to SHA-256 of the statement, as `statement_sha256`).
+  The validator refuses an unknown or held row (even on a draft item), a hash for an unlisted row
+  and a stale hash (reworded row); a verified item needs every row verified (owner-approved, not
+  held) and pinned. `docs/VERIFICATION.md` section 3.
 - Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,

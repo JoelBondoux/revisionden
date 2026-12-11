@@ -53,13 +53,16 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
-// Items that opt in to complex mode (S7, verify.mode): how to type the answer so the maths
-// engine can read it. Only these items get this line. (Matrices follow with the matrix items.)
+// Items that opt in to complex mode or matrices (S7, verify.mode): how to type the answer so the
+// maths engine can read it. Only these items get this line.
 const HOW_MODE = {
   complex:
     'Write it in plain calculator notation: i for the imaginary unit, pi, sqrt(), ^ for powers, ' +
     '* or a space between factors, for example 3 - 4i, 2(cos(pi/6) + i sin(pi/6)) or ' +
     'sqrt(2)e^(i pi/4). Separate several solutions with commas.',
+  matrix:
+    'Write a matrix by rows in square brackets, for example [[1, 2], [3, 4]], and a column vector as ' +
+    '[[1], [2]]. Write fractions as 1/2.',
 };
 const optedIn = (item) =>
   item.type === 'worked_maths' && Object.hasOwn(HOW_MODE, item.verify?.mode ?? '')
@@ -503,7 +506,7 @@ async function expressionVerdict(item, answer, maths) {
 }
 
 /**
- * A worked answer on an item that opted in to complex mode (S7), compared by the maths
+ * A worked answer on an item that opted in to complex mode or matrices (S7), compared by the maths
  * engine as live marking compares it: one line of working against the expected answer, in that
  * mode. Fail closed: an engine error, an unreadable answer or anything but a clear "correct" is
  * a mismatch. { ok, notes }.
