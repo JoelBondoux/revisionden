@@ -296,7 +296,7 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   const chlorine = results.find((r) => r.id === 'gcse-chemistry-result-ar-chlorine');
   assert.equal(
     chlorine.statement,
-    "For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.",
+    'For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5.',
   );
   const avogadro = results.find((r) => r.id === 'gcse-chemistry-result-avogadro-constant');
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');

@@ -913,7 +913,7 @@
     },
     {
       "id": "gcse-chemistry-result-ar-chlorine",
-      "statement": "For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.",
+      "statement": "For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5.",
       "ask": "What value is used for the relative atomic mass of chlorine in GCSE calculations?",
       "route": "definition",
       "needs_human_approval": true,
@@ -955,6 +955,14 @@
             "tool_version": "sign-off 2026-12-08",
             "at": "2026-12-08T14:30:00Z",
             "notes": "Owner sign-off of the 22 GCSE Chemistry results on the standard-results list, 2026-12-08, about 14:30 UTC: the lead session listed the 22 results (ten formulas and constants, twelve \"taken as\" relative atomic masses) and the owner replied, in that session, \"Yes to all chemistry.\" The owner also gave this result its wording: because chlorine's standard atomic weight is represented as an interval reflecting natural isotopic variation, \"the safest GCSE statement is: 'For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.'\" The statement was changed to exactly that sentence (the earlier wording claimed a rounding of a single CIAAW value) before this approval was recorded; the CIAAW citation stays as the reference for the element, by location only."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-11",
+            "at": "2026-12-11T00:48:00Z",
+            "notes": "Wording change approved by the owner, 2026-12-11: the lead session asked \"May I change the approved chlorine fact to read \\\"chlorine (Cl)\\\", with the value unchanged?\" and the owner replied, in that session, \"yes to the ten wordings and chlorine (Cl)\". The statement changed from \"For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.\" to \"For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5.\" so that it names the symbol, as the other eleven relative atomic mass results do. The value and the citation are unchanged."
           }
         ]
       }
