@@ -491,3 +491,18 @@ def test_a_root_just_inside_an_open_end_is_kept():
     assert not run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x) = 1/2",
                           "interval": ["30", "360"], "ends": "open", "unit": "degrees",
                           "solutions": ["30", "150"]})["ok"]
+
+
+def test_a_value_ruled_out_as_written_is_not_counted_as_a_missing_solution():
+    """Found in review: sin(2x) sin(x)/sin(x) = 0 has no value at 0, 180 and 360, so its
+    solutions are 90 and 270. The scan saw the ruled-out values as roots and the right answer
+    was refused as incomplete."""
+    equation = "sin(2x)*sin(x)/sin(x) = 0"
+    assert ok("trig_solve", equation=equation, **DEGREES, solutions=["90", "270"])
+    result = run_check({"id": "t", "kind": "trig_solve", "equation": equation, **DEGREES,
+                        "solutions": ["0", "90", "180", "270", "360"]})
+    assert not result["ok"] and not result["error"].startswith("could not check"), result
+    assert not run_check({"id": "t", "kind": "trig_solve", "equation": equation, **DEGREES,
+                          "solutions": ["90"]})["ok"]
+    assert ok("trig_solve", equation="sin(x)*cos(x)/cos(x) = 0", interval=["0", "2pi"],
+              unit="radians", solutions=["0", "pi", "2pi"])

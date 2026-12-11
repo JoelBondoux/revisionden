@@ -418,11 +418,13 @@ def _solutions(check: dict):
     # A solution must satisfy the equation as written: every part real and finite there.
     parts = [_worked_in_radians(piece, unit) for side in (left, right)
              for piece in _restricted_as_written(read(side, evaluate=False))]
-    kept = []
+    kept, ruled_out = [], []
     for solution in found:
         values = [part.subs(x, solution) for part in parts]
         if all(value.is_real is not False and not value.has(zoo, nan, oo, -oo) for value in values):
             kept.append(simplify(solution))
+        else:
+            ruled_out.append(float(solution))
     # Cross-check by scanning: the exact set must be the whole set, or it is an error.
     low_f, high_f = float(low), float(high)
     tolerance = (high_f - low_f) / SCAN
@@ -432,9 +434,12 @@ def _solutions(check: dict):
         value = in_radians.subs(x, end)
         return not value.has(zoo, nan, oo, -oo) and same_value(value, read("0"))
     drop_low, drop_high = left_open and root_at(low), right_open and root_at(high)
+    # A value ruled out as written (sin(2x) sin(x)/sin(x) at 0) is still a root of the worked-out
+    # equation the scan reads: the scan's trace of it is not a missing solution.
     scanned = [root for root in scanned_roots(in_radians, x, low_f, high_f)
                if not (drop_low and abs(root - low_f) < tolerance / 10)
-               and not (drop_high and abs(root - high_f) < tolerance / 10)]
+               and not (drop_high and abs(root - high_f) < tolerance / 10)
+               and not any(abs(root - value) < tolerance / 10 for value in ruled_out)]
     exact = [float(solution) for solution in kept]
     if len(scanned) != len(exact) or any(
             min((abs(root - value) for value in exact), default=1) > tolerance for root in scanned):
