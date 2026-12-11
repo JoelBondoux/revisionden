@@ -128,6 +128,11 @@ GLOBAL_FACT = _fact(
     "A subroutine that changes a global variable, and has no local variable or parameter of the "
     "same name, changes the global variable itself.",
     "Does a subroutine that assigns to a global variable (with no local of that name) change it?")
+LOCAL_FACT = _fact(
+    "A variable first assigned inside a subroutine, when no global variable has that name, is "
+    "local to the subroutine: it exists only while the subroutine runs, so the main program "
+    "cannot use it.",
+    "Can the main program use a variable that was first assigned inside a subroutine?")
 BYREF_FACT = _fact(
     "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
     "byVal parameter is a copy, so changing it does not.",
@@ -677,6 +682,168 @@ def _check_lmc_bigger(p, item):
 
 # ---- the templates ----
 
+# ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
+
+PARAMS = ("a", "b", "m", "n", "p", "q")
+LOCALS = ("temp", "part", "step", "extra")
+SECONDS = ("bonus", "score", "level", "count")
+PROCS = ("addOn", "boost", "grow", "nudge", "lift", "bump")
+
+
+def _list(words) -> str:
+    words = list(words)
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _are(words) -> str:
+    return "is" if len(list(words)) == 1 else "are"
+
+
+def _local_program(p):
+    p1, p2 = PARAMS[p["i"]], PARAMS[p["j"]]
+    loc, second = LOCALS[p["l"]], SECONDS[p["s"]]
+    top = f"global total = {p['g']}\n" + (f"global {second} = 0\n" if p["shared"] else "")
+    return (top + f"procedure tally({p1}, {p2})\n    {loc} = {p1} * {p2}\n"
+            f"    {second} = {loc} + 1\n    total = total + {loc}\nendprocedure\n"
+            f"tally({p['x']}, {p['y']})\nprint(total)"), (p1, p2), (loc, second)
+
+
+def _reads(program: str, name: str) -> bool:
+    """The engine's answer to "can the main program use ``name`` after the call?"."""
+    try:
+        pseudocode.run(program + f"\nprint({name})")
+        return True
+    except pseudocode.PseudocodeError:
+        return False
+
+
+def _local_explanation(params, assigned, global_names):
+    local = [n for n in assigned if n not in global_names]
+    shared = [n for n in assigned if n in global_names] + ["total"]
+    return (f"{_list(params)} are parameters and {_list(local)} {_are(local)} first assigned "
+            f"inside tally, so they are local; {_list(shared)} {_are(shared)} global.")
+
+
+def _write_local_names(p):
+    program, params, assigned = _local_program(p)
+    local = sorted(n for n in (*params, *assigned) if not _reads(program, n))
+    globals_ = {n for n in assigned if _reads(program, n)}
+    return _short(
+        "Which variables are local to the procedure tally? Parameters count as local. Give the "
+        "names in alphabetical order, separated by commas.\n\n" + program,
+        ", ".join(local),
+        "A parameter is local; so is a variable first assigned inside the procedure, unless a "
+        "global variable already has that name.",
+        _local_explanation(params, assigned, globals_))
+
+
+def _check_local_names(p, item):
+    src = _program(item)
+    params = _find(r"^procedure tally\((\w+), (\w+)\)$", src).groups()
+    assigned = tuple(n for n in re.findall(r"^    (\w+) = ", src, re.M) if n != "total")
+    declared = set(re.findall(r"^global (\w+) =", src, re.M))
+    local = sorted(set(params) | {n for n in assigned if n not in declared})
+    errors = _same(item, ", ".join(local))
+    if item.get("explanation") != _local_explanation(params, assigned, declared - {"total"}):
+        errors.append("the explanation's local and global names are wrong")
+    return errors
+
+
+def _error_program(p):
+    prints = ["print(total)", "print(num)", "print(extra)"]
+    order = [prints[k] for k in ((0, 1, 2), (0, 2, 1), (1, 0, 2), (2, 0, 1), (1, 2, 0),
+                                 (2, 1, 0))[p["order"]]]
+    return (f"global total = {p['g']}\nprocedure addUp(num)\n    extra = num * {p['k']}\n"
+            f"    total = total + extra\nendprocedure\naddUp({p['a']})\n" + "\n".join(order))
+
+
+def _error_explanation(name):
+    return ("num is the parameter of addUp and extra is a local variable of addUp, so neither "
+            "exists once addUp has finished; total is global. The first of them the main "
+            f"program uses is {name}.")
+
+
+def _write_error_variable(p):
+    program = _error_program(p)
+    try:
+        pseudocode.run(program)
+        raise ValueError("the program ran without an error")
+    except pseudocode.PseudocodeError as stop:
+        name = re.search(r"(\w+) is not defined", str(stop)).group(1)
+    return _short(
+        "This program stops with an error at the first statement that uses a variable outside "
+        "its scope. Which variable is it? The parameter num of addUp is local to addUp.\n\n"
+        + program,
+        name,
+        "Ask which variables still exist in the main program once the procedure has finished.",
+        _error_explanation(name))
+
+
+def _check_error_variable(p, item):
+    src = _program(item)
+    declared = set(re.findall(r"^global (\w+) =", src, re.M))
+    printed = re.findall(r"^print\((\w+)\)$", src, re.M)
+    first = next((n for n in printed if n not in declared), None)
+    if first is None:
+        return ["every printed variable is global, so nothing stops the program"]
+    errors = _same(item, first)
+    if item.get("explanation") != _error_explanation(first):
+        errors.append("the explanation's variables or stopping name are wrong")
+    return errors
+
+
+def _which_program(p):
+    names = [PROCS[k] for k in (p["u"], p["v"], p["w"])]
+    blocks = {
+        "global": f"procedure {names[0]}(n)\n    total = total + n\nendprocedure",
+        "param": f"procedure {names[1]}(total)\n    total = total + {p['a']}\nendprocedure",
+        "local": f"procedure {names[2]}(n)\n    sum = n + {p['b']}\nendprocedure",
+    }
+    kinds = [("global", "param", "local"), ("param", "global", "local"),
+             ("local", "param", "global"), ("param", "local", "global"),
+             ("global", "local", "param"), ("local", "global", "param")][p["order"]]
+    return (f"global total = {p['g']}\n" + "\n".join(blocks[k] for k in kinds)), names
+
+
+def _which_explanation(changer, shadow, other):
+    return (f"{changer} assigns to total and has no parameter or local variable called total, so "
+            f"it changes the global total; {shadow} changes only its own parameter total; "
+            f"{other} changes only its local variable sum.")
+
+
+def _write_which_changes(p):
+    program, names = _which_program(p)
+    start = pseudocode.run(program).variables["total"]
+    changers = [n for n in names
+                if pseudocode.run(program + f"\n{n}(5)").variables["total"] != start]
+    if changers != [names[0]]:
+        raise ValueError(f"expected only {names[0]} to change total, got {changers}")
+    return _short(
+        "Which one of these procedures changes the global variable total when it is called? "
+        "A parameter is local to its procedure.\n\n" + program,
+        names[0],
+        "For each procedure, ask whether the total it changes is the global one or its own.",
+        _which_explanation(*names))
+
+
+def _check_which_changes(p, item):
+    src = _program(item)
+    blocks = re.findall(r"^procedure (\w+)\((\w+)\)\n((?:    .+\n?)+)endprocedure", src, re.M)
+    if len(blocks) != 3:
+        return ["the program does not have three procedures"]
+    roles = {}
+    for name, param, body in blocks:
+        writes_total = re.search(r"^    total = ", body, re.M) is not None
+        roles["param" if param == "total" else "global" if writes_total else "local"] = name
+    if set(roles) != {"global", "param", "local"}:
+        return ["the procedures are not one of each kind"]
+    errors = _same(item, roles["global"])
+    if item.get("explanation") != _which_explanation(roles["global"], roles["param"],
+                                                     roles["local"]):
+        errors.append("what the explanation says each procedure changes is wrong")
+    return errors
+
+
 ESTABLISHED = {
     "for-loop-total": "the program prints that number, and total takes the values the "
                       "explanation lists.",
@@ -701,6 +868,13 @@ ESTABLISHED = {
                           "gives after each call are right.",
     "scope-start-value": "that start makes the global total end at the question's value, and the "
                          "additions and subtraction the explanation gives are right.",
+    "scope-local-names": "those are exactly the parameters and the variables first assigned "
+                         "inside the procedure without global, and the names the explanation "
+                         "gives as local and as global are right.",
+    "scope-error-variable": "the program stops at that variable, and the parameter and local "
+                            "variable the explanation names are the procedure's own.",
+    "scope-which-changes": "only that procedure changes the global total, and what the "
+                           "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -806,6 +980,20 @@ TEMPLATES = [
        [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
        [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
        facts=(SCOPE_FACT, GLOBAL_FACT)),
+    _t("scope-local-names", "c", "2-2-1", _write_local_names, _check_local_names,
+       [_p("g", 2, 9), _p("i", 0, 5), _p("j", 0, 5), _p("l", 0, 3), _p("s", 0, 3),
+        _p("shared", 0, 1), _p("x", 2, 6), _p("y", 2, 6)],
+       [Rule("the two parameters differ", lambda p: p["i"] != p["j"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT, LOCAL_FACT), difficulty=2, seconds=90),
+    _t("scope-error-variable", "c", "2-2-1", _write_error_variable, _check_error_variable,
+       [_p("g", 2, 9), _p("k", 2, 5), _p("a", 2, 9), _p("order", 0, 5)],
+       facts=(SCOPE_FACT, LOCAL_FACT), difficulty=2, seconds=90),
+    _t("scope-which-changes", "c", "2-2-1", _write_which_changes, _check_which_changes,
+       [_p("g", 2, 9), _p("a", 2, 9), _p("b", 2, 9), _p("u", 0, 5), _p("v", 0, 5),
+        _p("w", 0, 5), _p("order", 0, 5)],
+       [Rule("the three procedure names differ",
+             lambda p: len({p["u"], p["v"], p["w"]}) == 3)],
+       facts=(SCOPE_FACT, GLOBAL_FACT, LOCAL_FACT), difficulty=2, seconds=90),
     _t("by-ref-and-by-val", "d", "2-2-1", _write_by_ref, _check_by_ref,
        [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4)], facts=(BYREF_FACT,)),
     _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
