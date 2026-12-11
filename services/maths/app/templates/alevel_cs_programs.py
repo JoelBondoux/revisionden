@@ -680,6 +680,99 @@ def _check_lmc_bigger(p, item):
     return errors
 
 
+# ---- more forms on 2.2.1 (d) (lead 2026-12-11): each its own family ----
+
+def _change_program(x: int, y: int, k: int, header: str = "procedure change(amount, extra)") -> str:
+    return (f"{header}\n    amount = amount + extra\n    extra = extra * {k}\n"
+            f"endprocedure\nx = {x}\ny = {y}\nchange(x, y)\nprint(x)\nprint(y)")
+
+
+HEADERS = {"amount": "procedure change(amount:byRef, extra:byVal)",
+           "extra": "procedure change(amount:byVal, extra:byRef)"}
+
+
+def _byref_text(x: int, y: int, k: int, out: tuple[int, int]) -> tuple[str, str]:
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    name = next(n for n, c in cases.items() if c == out)
+    return (f"If amount were byRef, x would become {x} + {y} = {x + y} and y would stay {y}; if "
+            f"extra were byRef, x would stay {x} and y would become {y} × {k} = {y * k}. The "
+            f"output is {out[0]}, then {out[1]}, so {name} is byRef."), name
+
+
+def _write_byref_which(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    name = ("amount", "extra")[p["ref"]]
+    out = tuple(int(v) for v in _run(_change_program(x, y, k, HEADERS[name])))
+    others = [n for n, h in HEADERS.items()
+              if n != name and tuple(int(v) for v in _run(_change_program(x, y, k, h))) == out]
+    if others:
+        raise ValueError("both choices give the same output")
+    explanation, _ = _byref_text(x, y, k, out)
+    return _short(
+        f"In this program one parameter of change is byRef and the other is byVal. The output is "
+        f"{out[0]}, then {out[1]}. Which parameter is byRef?\n\n{_change_program(x, y, k)}",
+        name,
+        "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+        explanation)
+
+
+def _check_byref_which(p, item):
+    out = tuple(int(v) for v in _find(r"The output is (-?\d+), then (-?\d+)\.",
+                                      item["prompt"]).groups())
+    src = _program(item)
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    k = int(_find(r"^    extra = extra \* (\d+)$", src).group(1))
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    fits = [n for n, c in cases.items() if c == out]
+    if len(fits) != 1:
+        return [f"{len(fits)} parameters fit the output, not exactly one"]
+    explanation, name = _byref_text(x, y, k, out)
+    errors = _same(item, name)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives for each case are wrong")
+    return errors
+
+
+def _arg_program(a: int, c: int, d: int) -> str:
+    return (f"function area(w, h)\n    return w * h\nendfunction\n"
+            f"print(area({a}, k) + area({c}, {d}))")
+
+
+def _arg_text(a: int, c: int, d: int, out: int) -> tuple[str, str]:
+    rest = out - c * d
+    return (f"area({a}, k) returns {a} × k and area({c}, {d}) returns {c * d}, so {a} × k = "
+            f"{out} - {c * d} = {rest}, and k = {rest} ÷ {a} = {rest // a}."), str(rest // a)
+
+
+def _write_missing_arg(p):
+    a, k, c, d = p["a"], p["k"], p["c"], p["d"]
+    program = _arg_program(a, c, d)
+    out = int(_run(f"k = {k}\n" + program)[-1])
+    # the engine finds k by running the program for each candidate
+    ks = [v for v in range(1, 21) if _run(f"k = {v}\n" + program) == [str(out)]]
+    if ks != [k]:
+        raise ValueError(f"k is not unique: {ks}")
+    explanation, _ = _arg_text(a, c, d, out)
+    return _short(
+        f"This program prints {out}. The variable k holds a whole number from 1 to 20. What is "
+        f"k?\n\n{program}",
+        str(k), "Work out the call you can, then undo the other one.", explanation)
+
+
+def _check_missing_arg(p, item):
+    out = int(_find(r"^This program prints (\d+)\.", item["prompt"]).group(1))
+    a, c, d = map(int, _find(r"^print\(area\((\d+), k\) \+ area\((\d+), (\d+)\)\)$",
+                             _program(item)).groups())
+    if (out - c * d) % a:
+        return ["no whole number k gives the stated output"]
+    explanation, k = _arg_text(a, c, d, out)
+    errors = _same(item, k)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
 # ---- the templates ----
 
 # ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
@@ -877,6 +970,10 @@ ESTABLISHED = {
                            "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
+    "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
+                         "the explanation gives for each case are right.",
+    "function-missing-arg": "that argument makes the program print the stated number, and the "
+                            "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
                       "explanation states are right.",
     "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
@@ -999,6 +1096,12 @@ TEMPLATES = [
     _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
        [_p("a", 2, 9), _p("b", 2, 9), _p("c", 2, 9), _p("d", 2, 9)], facts=(FUNCTION_FACT,),
        difficulty=1, seconds=60),
+    _t("byref-which-param", "d", "2-2-1", _write_byref_which, _check_byref_which,
+       [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4), _p("ref", 0, 1)],
+       facts=(BYREF_FACT,), difficulty=3, seconds=120),
+    _t("function-missing-arg", "d", "2-2-1", _write_missing_arg, _check_missing_arg,
+       [_p("a", 2, 9), _p("k", 1, 20), _p("c", 2, 9), _p("d", 2, 9)],
+       facts=(FUNCTION_FACT,), difficulty=2, seconds=90),
     _t("lmc-arithmetic", "c", "1-2-4", _write_lmc_arithmetic, _check_lmc_arithmetic,
        [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)], facts=(LMC_FACT,), engine="lmc"),
     _t("lmc-countdown", "c", "1-2-4", _write_lmc_countdown, _check_lmc_countdown,

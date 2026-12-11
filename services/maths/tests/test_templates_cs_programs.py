@@ -53,6 +53,10 @@ RECORDS = {
                            "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
+    "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
+                         "the explanation gives for each case are right.",
+    "function-missing-arg": "that argument makes the program print the stated number, and the "
+                            "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
                       "explanation states are right.",
     "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
@@ -162,7 +166,8 @@ def _wrong_explanation(item):
     return item
 
 
-NAME_ANSWERS = {"scope-local-names", "scope-error-variable", "scope-which-changes"}
+NAME_ANSWERS = {"scope-local-names", "scope-error-variable", "scope-which-changes",
+                "byref-which-param"}
 
 
 @pytest.mark.parametrize("template", [t for t in PROGRAMS if _slug(t) != "if-elseif-branch"
@@ -357,3 +362,37 @@ def test_a_wrong_name_in_a_scope_explanation_is_caught(slug):
             it["explanation"] = t[:m.start()] + "totals" + t[m.end():]
             return it
         assert first and _recheck(template, seed, change), seed
+
+
+# Lead 2026-12-11: more forms on 2.2.1 (d), each its own family.
+PARAM_FORMS = {"byref-which-param": "cs-byref-which", "function-missing-arg": "cs-function-missing-arg"}
+
+
+@pytest.mark.parametrize("slug", list(PARAM_FORMS))
+def test_each_new_parameter_form_has_its_own_family(slug):
+    assert _template(slug).look_alike == PARAM_FORMS[slug]
+
+
+def test_only_the_named_parameter_being_byref_gives_the_stated_output():
+    from app.cs import pseudocode
+    seen = set()
+    for item in generate(_template("byref-which-param"), 7, NOW):
+        stated = re.search(r"output is (-?\d+), then (-?\d+)\.", item["prompt"]).groups()
+        fits = []
+        for name in ("amount", "extra"):
+            header = ("procedure change(amount:byRef, extra:byVal)" if name == "amount"
+                      else "procedure change(amount:byVal, extra:byRef)")
+            src = item["code"].replace("procedure change(amount, extra)", header)
+            if tuple(pseudocode.run(src).output) == stated:
+                fits.append(name)
+        assert fits == item["answer"]["accepted"]
+        seen.add(fits[0])
+    assert seen == {"amount", "extra"}
+
+
+def test_the_missing_argument_makes_the_program_print_the_stated_number():
+    from app.cs import pseudocode
+    for item in generate(_template("function-missing-arg"), 7, NOW):
+        out = re.search(r"prints (\d+)\.", item["prompt"]).group(1)
+        k = item["answer"]["accepted"][0]
+        assert pseudocode.run(f"k = {k}\n" + item["code"]).output == [out]
