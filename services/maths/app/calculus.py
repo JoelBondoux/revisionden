@@ -155,6 +155,8 @@ def _not_negative(expr: Expr, x: Symbol, within):
     if period is None or period == 0:
         return solveset(expr >= 0, x, within)
     once = solveset(expr >= 0, x, S.Reals)
+    if once is S.Reals or once is S.EmptySet:        # never negative, or always: 2 + sin(x)
+        return within if once is S.Reals else once
     if not once.is_subset(Interval(0, period)):
         raise NotImplementedError("cannot describe where this is not negative")
     if not (within.inf.is_finite and within.sup.is_finite):
@@ -597,7 +599,15 @@ def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
     """The expression's value at a point, or an error when it is not defined there."""
     if point.free_symbols:
         raise ValueError(f"{what} is not defined at {x} = {point}: the point must be a number")
-    domain = piece_domain(expr, x) if written is None else written_domain(written, x)
+    def domain_in(within):
+        return piece_domain(expr, x, within) if written is None else written_domain(
+            written, x, within)
+    try:
+        domain = domain_in(S.Reals)
+    except NotImplementedError:
+        # A periodic power's domain cannot be written down over all the reals. One point is
+        # asked about, so it is asked inside an interval round that point.
+        domain = domain_in(Interval(point - Rational(1, 100), point + Rational(1, 100)))
     if domain.contains(point) is not S.true:
         raise ValueError(f"{what} is not defined at {x} = {point}")
     if written is not None:

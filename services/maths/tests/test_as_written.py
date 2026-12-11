@@ -174,3 +174,32 @@ def test_a_power_of_a_periodic_base_is_defined_in_every_period_not_only_the_firs
     # Over all the reals SymPy cannot write the set down: undecided, never "defined everywhere".
     cube = {"id": "w", "kind": "derivative", "function": "x^3"}
     assert not run_check({**cube, "answer": "3x^2 + 0*sin(x)^(1/3)"})["ok"]
+
+
+def test_a_periodic_base_that_is_never_negative_is_defined_everywhere_asked():
+    """Codex on #820: for 2 + sin(x) the inequality comes back as all the reals, not as a set
+    inside one period, and that was treated as "cannot describe"."""
+    x = letter("x")
+    assert written_domain("(2 + sin(x))^(1/3)", x, Interval(0, 1)) == Interval(0, 1)
+    assert written_domain("(2 + sin(x))^(1/3)", x) == S.Reals
+    assert written_domain("(sin(x) - 2)^(1/3)", x, Interval(0, 1)) is S.EmptySet
+    assert run_check({"id": "w", "kind": "integral", "function": "1 + 0*(2 + sin(x))^(1/3)",
+                      "lower": "0", "upper": "1", "answer": "1"})["ok"]
+    assert run_check({"id": "w", "kind": "derivative", "function": "x^3",
+                      "answer": "3x^2 + 0*(2 + sin(x))^(1/3)"})["ok"]
+
+
+def test_a_value_at_a_point_only_asks_about_that_point():
+    """Codex on #820: a value at one point asked for the domain over all the reals, which
+    cannot be written down for sin(x)^(1/3), so the value at pi/2 was refused."""
+    cube_root = {"functions": {"f": "sin(x)^(1/3)"}, "composite": "f"}
+    assert run_check({"id": "w", "kind": "compose", **cube_root, "at": "pi/2", "answer": "1"})["ok"]
+    assert run_check({"id": "w", "kind": "compose", **cube_root, "at": "5pi/2",
+                      "answer": "1"})["ok"]
+    assert run_check({"id": "w", "kind": "derivative", "function": "sin(x)^(4/3)", "at": "pi/2",
+                      "answer": "0"})["ok"]
+    assert run_check({"id": "w", "kind": "compose", "functions": {"f": "sin(300x)^(1/3)"},
+                      "composite": "f", "at": "pi/600", "answer": "1"})["ok"]
+    # Where the base is negative there is still no value.
+    result = run_check({"id": "w", "kind": "compose", **cube_root, "at": "3pi/2", "answer": "-1"})
+    assert not result["ok"] and "not defined" in result["error"], result
