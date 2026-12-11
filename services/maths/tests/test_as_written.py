@@ -33,6 +33,10 @@ NUMERIC = [
     ("series_sum", {"term": "2.675r", "lower": 1, "upper": 1}),
     ("arithmetic", {"first": "2.675", "difference": "3", "find": "term", "n": 1}),
     ("geometric", {"first": "2.675", "ratio": "3", "find": "term", "n": 1}),
+    # Trigonometry (#553).
+    ("triangle", {"a": "2", "b": "2.675", "C": "90", "unit": "degrees", "find": "area"}),
+    ("sector", {"radius": "2.675", "angle": "1", "unit": "radians", "find": "arc_length"}),
+    ("trig_graph", {"function": "2.675*sin(x)", "unit": "radians", "find": "amplitude"}),
 ]
 # A method whose answer is always a whole number, so it cannot share the 2.675 above.
 WHOLE = [("choose", {"n": 7, "r": 3}, "35")]
@@ -104,7 +108,7 @@ def test_an_answer_with_a_letter_that_stays_is_still_an_expression():
 
 
 NUMBER_FIELDS = ("at", "lower", "upper", "point", "through", "gradient", "centre", "radius",
-                 "first", "difference", "ratio")
+                 "first", "difference", "ratio", "a", "b", "C", "angle")
 
 
 def _with_each_number_changed(check: dict, extra: str):

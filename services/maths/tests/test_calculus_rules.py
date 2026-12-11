@@ -63,7 +63,7 @@ def test_expression_answers_with_decimals_compare_exactly():
 def test_every_a_level_module_reads_expressions_through_the_one_exact_reader():
     """calculus.read is the one reader; no A-Level module may call the parser any other way."""
     for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
-                 "sequences.py"):
+                 "sequences.py", "trigonometry.py"):
         path = APP / name
         if not path.exists():
             continue
@@ -266,7 +266,7 @@ def test_there_is_one_domain_routine():
     """Only calculus.piece_domain asks SymPy for a domain. written_domain uses it on each written
     part; value_at and breaks_in use it for an expression the engine derived itself."""
     for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
-                 "sequences.py"):
+                 "sequences.py", "trigonometry.py"):
         path = APP / name
         if not path.exists():
             continue
