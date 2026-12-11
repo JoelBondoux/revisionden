@@ -584,4 +584,6 @@ def test_every_name_the_reader_accepts_has_a_stated_bound_on_what_it_builds():
     the reader fails here until its bound is thought about and written down."""
     from app.equivalence import FUNCTIONS, RECIPROCALS
     assert set(BOUNDED_BY) == set(FUNCTIONS)
-    assert set(RECIPROCALS) == {"sec", "cosec", "cot"}     # rewritten to 1/cos, 1/sin, cos/sin
+    # Rewritten as text to 1/cos, 1/sin, cos/sin and 1/cosh, 1/sinh, cosh/sinh before anything is
+    # read, so each is bounded by the names above it is written with (and by MAX_REWRITTEN).
+    assert set(RECIPROCALS) == {"sec", "cosec", "cot", "sech", "cosech", "coth"}

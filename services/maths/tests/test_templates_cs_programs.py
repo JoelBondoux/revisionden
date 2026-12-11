@@ -40,6 +40,17 @@ RECORDS = {
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
                         "global's values the explanation states are right.",
+    "global-final-value": "the global total ends with that value, and the values the explanation "
+                          "gives after each call are right.",
+    "scope-start-value": "that start makes the global total end at the question's value, and the "
+                         "additions and subtraction the explanation gives are right.",
+    "scope-local-names": "those are exactly the parameters and the variables first assigned "
+                         "inside the procedure without global, and the names the explanation "
+                         "gives as local and as global are right.",
+    "scope-error-variable": "the program stops at that variable, and the parameter and local "
+                            "variable the explanation names are the procedure's own.",
+    "scope-which-changes": "only that procedure changes the global total, and what the "
+                           "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -128,8 +139,9 @@ def _wrong_answer(item):
     item = dict(item)
     first = item["answer"]["accepted"][0]
     numbers = re.findall(r"-?\d+", first)
+    words = {"high": "middle", "middle": "low", "low": "high"}
     wrong = (first[: first.rfind(numbers[-1])] + str(int(numbers[-1]) + 1) if numbers
-             else {"high": "middle", "middle": "low", "low": "high"}[first])
+             else words[first] if first in words else first + "z")  # a name: no such variable
     item["answer"] = {"accepted": [wrong]}
     return item
 
@@ -150,7 +162,11 @@ def _wrong_explanation(item):
     return item
 
 
-@pytest.mark.parametrize("template", [t for t in PROGRAMS if _slug(t) != "if-elseif-branch"],
+NAME_ANSWERS = {"scope-local-names", "scope-error-variable", "scope-which-changes"}
+
+
+@pytest.mark.parametrize("template", [t for t in PROGRAMS if _slug(t) != "if-elseif-branch"
+                                      and _slug(t) not in NAME_ANSWERS],
                          ids=lambda t: t.id)
 def test_the_values_the_explanation_states_are_backed_by_the_recheck(template):
     for seed in range(1, 8):
@@ -275,3 +291,69 @@ def test_every_number_in_the_reworded_explanations_is_checked(slug):
 def test_the_reworded_templates_are_at_version_two():
     assert _template("while-loop-count").version == 2
     assert _template("array-maximum").version == 2
+
+
+# Lead 2026-12-10: three more forms on 2.2.1 (c) (ceiling 6), each a different thing asked and
+# its own look-alike family. Their answers are names, so their checks change names, not numbers.
+SCOPE_FORMS = {"scope-local-names": "cs-scope-local-names",
+               "scope-error-variable": "cs-scope-error-variable",
+               "scope-which-changes": "cs-scope-which-changes"}
+
+
+@pytest.mark.parametrize("slug", list(SCOPE_FORMS))
+def test_each_new_scope_form_sits_on_2_2_1_c_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-2-2-1-c" and template.look_alike == SCOPE_FORMS[slug]
+
+
+def _globals_of(code):
+    return set(re.findall(r"^global (\w+) =", code, re.M))
+
+
+def test_local_names_are_the_parameters_and_unshared_assignments_in_alphabetical_order():
+    seen = set()
+    for item in generate(_template("scope-local-names"), 7, NOW):
+        code = item["code"]
+        params = re.search(r"^procedure tally\((\w+), (\w+)\)$", code, re.M).groups()
+        body = re.findall(r"^    (\w+) = ", code, re.M)
+        local = sorted(set(params) | (set(body) - _globals_of(code)))
+        assert item["answer"]["accepted"] == [", ".join(local)]
+        assert "total" not in local and "separated by commas" in item["prompt"]
+        seen.add(len(local))
+    assert seen == {3, 4}, seen  # sometimes a second body variable is global
+
+
+def test_the_error_variable_is_the_first_printed_name_that_is_not_global():
+    firsts = set()
+    for item in generate(_template("scope-error-variable"), 7, NOW):
+        printed = re.findall(r"^print\((\w+)\)$", item["code"], re.M)
+        first = next(n for n in printed if n not in _globals_of(item["code"]))
+        assert item["answer"]["accepted"] == [first]
+        firsts.add(first)
+    assert len(firsts) == 2  # sometimes the parameter, sometimes the local variable
+
+
+def test_exactly_one_procedure_changes_the_global_and_it_is_the_answer():
+    from app.cs import pseudocode
+    for item in generate(_template("scope-which-changes"), 7, NOW):
+        names = re.findall(r"^procedure (\w+)\(", item["code"], re.M)
+        assert len(names) == 3
+        start = pseudocode.run(item["code"]).variables["total"]
+        changers = [n for n in names
+                    if pseudocode.run(item["code"] + f"\n{n}(5)").variables["total"] != start]
+        assert changers == item["answer"]["accepted"]
+
+
+@pytest.mark.parametrize("slug", list(SCOPE_FORMS))
+def test_a_wrong_name_in_a_scope_explanation_is_caught(slug):
+    template = _template(slug)
+    for seed in range(1, 8):
+        item = make_item(template, seed, NOW)
+        first = re.search(r"\b(total)\b", item["explanation"])
+
+        def change(it, m=first):
+            it = dict(it)
+            t = it["explanation"]
+            it["explanation"] = t[:m.start()] + "totals" + t[m.end():]
+            return it
+        assert first and _recheck(template, seed, change), seed

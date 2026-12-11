@@ -352,13 +352,120 @@ app can spread them as if they were one learning point (lead request 2026-12-10;
 
 - A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
   `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
-  `cs-lmc`, `cs-rle` and `cs-dict-coding`.
+  `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
   `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
   templates on different learning points open with the same six words without sharing a family;
   it masks values as F's `stemOpening` does (binary of 4+ digits, uppercase hex of 2+ characters,
   numbers) and lower-cases.
 - The family only steers serving, so a rebuild that adds or changes it keeps each item's review
   record and version (`build.SERVING_KEYS`).
+
+## A-Level Computer Science: a second kind of question on one-kind topics (S5, 2026-12-10)
+
+Lead plan 2026-12-10 (owner bug: alike questions back to back). Five topics had only one kind of
+question; each gains a second that changes the task and the opening, not only the numbers. Existing
+stems are not reworded (that would restart their review records); only new templates vary.
+
+- 1.4.1 (e) `hexadecimal-addition` (`alevel_cs.py`): "Add the hexadecimal numbers 24 and 6F." Two
+  two-digit numbers whose right-hand column carries, sum at most FF. The recheck adds column by
+  column with its own carry and checks both denary values and the sum the explanation gives.
+- 1.4.1 (h) `floating-point-subtraction` (`alevel_cs.py`): "Work out A - B, where A has mantissa
+  …", the format sentence after the task; the exponents differ. Family `cs-floating-point`. Engine
+  record and broken-intermediate tests as for addition.
+- 1.4.3 (a) `define-a-problem-count` (`alevel_cs_boolean.py`): the problem sentence first, then
+  "For how many of the 8 combinations of A, B and C is Q equal to 1?" (3 to 6). The recheck finds
+  the sentence's own rule and checks the count, the rows listed and the expression stated.
+- 1.4.3 (d) `gate-circuit-output` (`alevel_cs_boolean.py`): a circuit in one unambiguous sentence
+  ("A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose
+  output is Q", sometimes through a NOT gate), then Q for given inputs. The recheck works each gate
+  with Python's bit operators and checks every gate output the explanation gives.
+- 2.2.1 (c) `global-final-value` (`alevel_cs_programs.py`): "After this program runs, what value
+  does the global variable total hold?" A procedure adds to the global, another has a parameter
+  named total; no print. Its own family, `cs-scope-final-value` (lead 2026-12-10: the final value
+  is a different thing asked from `local-and-global`'s output, so they do not feel identical).
+
+Reversed forms (owner 2026-12-10: no identically feeling question twice; a kind may recur in a
+different form). Each is a new template with its own look-alike family and recheck:
+
+- `hexadecimal-missing-addend` (`cs-hex-missing-addend`): "4B plus which hexadecimal number makes
+  67?" The right-hand column borrows; the recheck subtracts column by column with its own borrow.
+- `boolean-which-row` (`cs-boolean-which-row`): "Which of these rows of inputs makes Q equal to
+  1?" then the problem sentence; four rows, exactly one makes Q 1 by the sentence's own rule.
+- `gate-find-input` (`cs-gate-find-input`): "For which value of C is Q equal to 1, when A = 1 and
+  B = 0?" then the circuit sentence; drawn only when exactly one value of C works.
+- `scope-start-value` (`cs-scope-start-value`): the program starts `global total = start` and the
+  question gives the final total; the engine finds the start by running the program for each
+  candidate (it must be unique) and the recheck works it out by subtracting the additions.
+- No reversed form for floating point subtraction (it does not reverse cleanly).
+
+More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
+ceiling 6). Each asks a different thing and has its own family:
+
+- `hexadecimal-largest` (`cs-hex-largest`, multiple choice): "Which of these hexadecimal numbers
+  has the largest value: B6, 73, C1 or C6?" The top two share a first digit, so the second digit
+  decides. The recheck reads the numbers back from the question, checks they are the options,
+  works out each value with its own place-value sum and checks the marked option and the denary
+  values the explanation gives.
+- `hexadecimal-digit-value` (`cs-hex-digit-value`, numeric): "In the hexadecimal number E77, what
+  is the digit E worth in denary?" The digit appears once and is in the 16s or 256s place; never 0,
+  or 1 (its worth would be a place value the hint names). The recheck works out the place and the
+  product and checks the explanation's working.
+- `hexadecimal-digits-needed` (`cs-hex-digits-needed`): "How many hexadecimal digits are needed to
+  write the denary number 2784?" The count (2 to 4) never equals the number of denary digits. The
+  recheck converts by repeated division and checks the capacities and the hexadecimal form the
+  explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
+- Not built (they do not ask a different thing): converting to or from binary or denary (that is
+  1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
+6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
+are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
+global of that name, is local to it):
+
+- `scope-local-names` (`cs-scope-local-names`): which variables are local to `tally`, in
+  alphabetical order. Two parameters, a local variable and a second variable that is sometimes
+  declared global at the top. The engine decides each name by running the program with a
+  `print(name)` after the call; the recheck reads the parameters, the assignments and the
+  `global` lines and checks the answer and the explanation's local and global names.
+- `scope-error-variable` (`cs-scope-error-variable`): the program prints `total`, the parameter
+  `num` and the local `extra` in one of six orders; which variable stops it? The engine runs it
+  and reads the name from its "is not defined" error; the recheck takes the first printed name
+  that is not declared global.
+- `scope-which-changes` (`cs-scope-which-changes`): of three procedures (one assigns the global
+  `total`, one has a parameter `total`, one assigns a local `sum`), in one of six orders, which
+  changes the global? The engine calls each in turn and compares `total`; the recheck classifies
+  each procedure from its header and body.
+- Not built: the value on a second call (another trace; it would feel like the final-value form).
+
+## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
+
+`app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
+each, for 1.4.2 (c): `list-traverse` (the items in list order), `list-insert` (a pointer after an
+item is added in order), `list-delete` (a pointer after an item is removed), `hash-place` (where a
+key ends up) and `hash-search` (how many places a search examines).
+
+- Every question states its conventions. A linked list is a table of 8 places; the question lists
+  each used place's data and pointer in place order, gives the start pointer and says null ends
+  the list; insert and delete questions say the items are kept in alphabetical order, and insert
+  questions say a new item goes in the lowest-numbered free place. A hash table has 7 or 11 places,
+  each key goes in place key MOD size, and a key whose place is taken goes in the next free place,
+  wrapping from the last place to place 0. Words are short animal names; keys are 10 to 99.
+- Parameters are drawn so that a traversal order is neither alphabetical nor place order, an
+  inserted item goes between two others, a deleted item is never the first, and a hash question's
+  key meets at least one taken place.
+- The CS engine (`app/cs/structures.py`) gives each answer. Each `recheck` checks the question is
+  the one its parameters draw, reads the table back from the question and works the answer out by
+  a second method (its own pointer walk, the sorted order for neighbours, a fresh probe of each
+  key), then checks the answer, the working the explanation gives and its final clause.
+- Engine record: each template's notes end "The recheck established that …" (`ESTABLISHED`);
+  tests break items (a wrong answer, a wrong number in the working, a changed pointer, start or
+  key) and expect the recheck to fail.
+- Every item declares how its structure works in `facts` (decision 0009) and needs individual
+  approval. Citations: the leaf's OCR location and the DfE line "the concept of data type,
+  including primitive data types and complex data structures" (paragraph 4, PDF page 1), the line
+  the topic tree quotes for 1.4.2 (b). No model checks yet (no live model calls).
+- Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
+  hash questions (`cs-hash-table`).
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 

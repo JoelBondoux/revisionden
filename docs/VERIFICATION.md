@@ -470,6 +470,22 @@ NHS terms (lead ruling 2026-12-08). The content validator refuses such a row tha
 The host is compared lower-cased and without a trailing dot, and a citation whose address cannot
 be read also forces the hold.
 
+**Items that rely on fact rows** (S4, lead 2026-12-11). An item names the fact rows it rests on in
+`relies_on_facts` (row ids, beside `relies_on` for standard results) and pins each one in
+`verification.relies_on_fact_hashes` by the SHA-256 of the row's statement (the same hash as a
+row check's `statement_sha256`, `factHash` in `scripts/verify/fact-rows.mjs`). The content
+validator refuses an item that names a row that does not exist or a held row (draft items
+included: no question may use a held row), stores a hash for a row it does not name, or stores a
+hash that no longer matches the row's statement (a reworded row makes the item stale until it is
+checked again). A verified item also needs every row it names verified (which means owner-approved
+and not held) and a stored hash for each. Draft items may use draft rows without hashes. In the review, `pnpm content:model-check
+--review` shows the reviewer each row the item names that is verified and not held, numbered as
+declared facts after any standard results, as "N. <statement> (fact row <id>; approved by the
+owner)"; a pointer at that number resolves (noted as "backed by declared_fact N (fact row <id>)"),
+and a draft, held or missing row is not shown, so a claim leaning on it stays unbacked. A fact row
+does not back a strategy (only a standard result does). On a two-run pass the tool writes
+`relies_on_fact_hashes` for the shown rows only, replacing any earlier ones.
+
 The quote check for a fact table is its own tool, `pnpm content:fact-quote-check --table <file>`.
 Every quote on a row must be found word for word, whatever its role: a quote from a PDF on its
 stated page, in the file whose SHA-256 the citation records; a web page is cited whole, so its
@@ -852,12 +868,14 @@ stays an ordinary letter). Methods:
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
 -π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
-value, equation lines by their complex roots). The blind-answer step does not compare complex
-answers yet.
+value, equation lines by their complex roots). The blind-answer step compares a complex or
+matrix answer with the maths engine, as one line of working in that mode, and fails closed when
+the answer cannot be read or the engine cannot be reached.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
-behave exactly as those do on every path and are not defined where the reciprocal is not.
+behave exactly as those do on every path and are not defined where the reciprocal is not. The
+same holds for `sech(x)`, `cosech(x)` and `coth(x)` (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`).
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.

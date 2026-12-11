@@ -287,6 +287,24 @@ Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template 
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
+Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
+topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
+counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
+a global variable's final value (2.2.1 (c)), plus four reversed forms (28 more items: a missing
+hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a global's start
+value). Each cites as its topic's other items do. All list
+`facts` and need individual human approval.
+
+Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
+four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
+many hexadecimal digits a denary number needs. All list `facts` and need individual human
+approval.
+
+Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
+variables are local to a procedure, which variable stops a program because it is out of scope,
+and which of three procedures changes a global variable. All list `facts` and need individual
+human approval.
+
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems
 software". All 35 list `facts` and need individual human approval.
@@ -300,15 +318,33 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
+draft: linked-list traversal, insertion and deletion, and hash table placement and search with
+linear probing, each question stating its conventions. They cite OCR by location and quote the
+DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
-Still `draft`; no items yet.
+Still `draft`.
+
+Items, strand B (complex numbers, B1 to B11): 132 draft items in
+`content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
+exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
+(`verify.mode: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
+
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.mode: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)
 

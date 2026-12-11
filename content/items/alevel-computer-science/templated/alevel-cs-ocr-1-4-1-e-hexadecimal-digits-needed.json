@@ -1,0 +1,936 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-01",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 16666?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 16666 needs 4 (411A in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The largest number 4 hexadecimal digits can write is FFFF, which is 65535 in denary.",
+        "ask": "What is the largest number 4 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "65535"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-02",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 2784?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "2 hexadecimal digits reach only 255 and 3 reach 4095, so 2784 needs 3 (AE0 in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-03",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 19465?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 19465 needs 4 (4C09 in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The largest number 4 hexadecimal digits can write is FFFF, which is 65535 in denary.",
+        "ask": "What is the largest number 4 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "65535"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-04",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 32911?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 32911 needs 4 (808F in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The largest number 4 hexadecimal digits can write is FFFF, which is 65535 in denary.",
+        "ask": "What is the largest number 4 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "65535"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-05",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 3675?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "2 hexadecimal digits reach only 255 and 3 reach 4095, so 3675 needs 3 (E5B in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-06",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 41280?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 41280 needs 4 (A140 in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The largest number 4 hexadecimal digits can write is FFFF, which is 65535 in denary.",
+        "ask": "What is the largest number 4 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "65535"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-07",
+    "topic": "alevel-cs-ocr-1-4-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-e-lp-hexadecimal-digits-needed",
+    "expected_seconds": 60,
+    "prompt": "How many hexadecimal digits are needed to write the denary number 51575?",
+    "look_alike": "cs-hex-digits-needed",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 51575 needs 4 (C977 in hexadecimal).",
+    "facts": [
+      {
+        "statement": "The largest number 1 hexadecimal digit can write is F, which is 15 in denary.",
+        "ask": "What is the largest number 1 hexadecimal digit can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The largest number 2 hexadecimal digits can write is FF, which is 255 in denary.",
+        "ask": "What is the largest number 2 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "255"
+        }
+      },
+      {
+        "statement": "The largest number 3 hexadecimal digits can write is FFF, which is 4095 in denary.",
+        "ask": "What is the largest number 3 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "4095"
+        }
+      },
+      {
+        "statement": "The largest number 4 hexadecimal digits can write is FFFF, which is 65535 in denary.",
+        "ask": "What is the largest number 4 hexadecimal digits can write, in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "FFFF",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "65535"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T23:19:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  }
+]

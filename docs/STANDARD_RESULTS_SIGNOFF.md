@@ -12,7 +12,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (0): none
+- Items relying on it (15): gcse-chemistry-8-7-1-t-yield-find-actual-yield-01, gcse-chemistry-8-7-1-t-yield-find-actual-yield-02, gcse-chemistry-8-7-1-t-yield-find-actual-yield-03, gcse-chemistry-8-7-1-t-yield-find-actual-yield-04, gcse-chemistry-8-7-1-t-yield-find-actual-yield-05, gcse-chemistry-8-7-1-t-yield-find-percentage-yield-01, gcse-chemistry-8-7-1-t-yield-find-percentage-yield-02, gcse-chemistry-8-7-1-t-yield-find-percentage-yield-03, gcse-chemistry-8-7-1-t-yield-find-percentage-yield-04, gcse-chemistry-8-7-1-t-yield-find-percentage-yield-05, gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-01, gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-02, gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-03, gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-04, gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-05
 
 ## gcse-chemistry-result-atom-economy
 
@@ -34,7 +34,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (0): none
+- Items relying on it (15): gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-01, gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-02, gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-03, gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-04, gcse-chemistry-7-3-5-t-concentration-mass-find-concentration-05, gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-01, gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-02, gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-03, gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-04, gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-05, gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-01, gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-02, gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-03, gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-04, gcse-chemistry-7-3-5-t-concentration-mass-find-volume-of-solution-05
 
 ## gcse-chemistry-result-molar-gas-volume
 
@@ -45,7 +45,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (10): gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-01, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-02, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-03, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-04, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-05, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-01, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-02, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-03, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-04, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-06
 
 ## gcse-chemistry-result-gas-volume
 
@@ -56,7 +56,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (0): none
+- Items relying on it (10): gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-01, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-02, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-03, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-04, gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-05, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-01, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-02, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-03, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-04, gcse-chemistry-7-4-1-t-gas-volume-find-volume-of-gas-06
 
 ## gcse-chemistry-result-dm3-cm3
 
@@ -89,7 +89,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (0): none
+- Items relying on it (10): gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-01, gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-02, gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-03, gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-04, gcse-chemistry-7-3-2-t-moles-mass-find-amount-in-moles-05, gcse-chemistry-7-3-2-t-moles-mass-find-mass-01, gcse-chemistry-7-3-2-t-moles-mass-find-mass-02, gcse-chemistry-7-3-2-t-moles-mass-find-mass-03, gcse-chemistry-7-3-2-t-moles-mass-find-mass-04, gcse-chemistry-7-3-2-t-moles-mass-find-mass-05
 
 ## gcse-chemistry-result-concentration-moles
 
@@ -100,7 +100,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (0): none
+- Items relying on it (15): gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-01, gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-02, gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-03, gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-04, gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-05, gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-01, gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-02, gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-03, gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-04, gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-05, gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-01, gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-02, gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-03, gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-04, gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-05
 
 ## gcse-chemistry-result-avogadro-constant
 
@@ -187,10 +187,10 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-chemistry-result-ar-chlorine
 
-- Statement: For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.
+- Statement: For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5.
 - Route: definition
 - Status: verified
-- Checks passed: quote-check, human-approval
+- Checks passed: quote-check, human-approval, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -292,7 +292,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
-- Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
+- Proof: maths engine, identity proved: a**m * a**n = a**(m + n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -304,7 +304,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
-- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
+- Proof: maths engine, identity proved: a**m / a**n = a**(m - n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -316,7 +316,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "multiplying a single term over a bracket"
-- Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
+- Proof: maths engine, identity proved: a*(b + c) = a*b + a*c
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -328,7 +328,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "expanding products of two or more binomials"
-- Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
+- Proof: maths engine, identity proved: (x + a)*(x + b) = x**2 + (a + b)*x + a*b
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -530,7 +530,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (0): none
+- Items relying on it (15): gcse-physics-2-1-5-t-spring-find-extension-01, gcse-physics-2-1-5-t-spring-find-extension-02, gcse-physics-2-1-5-t-spring-find-extension-03, gcse-physics-2-1-5-t-spring-find-extension-04, gcse-physics-2-1-5-t-spring-find-extension-06, gcse-physics-2-1-5-t-spring-find-force-01, gcse-physics-2-1-5-t-spring-find-force-02, gcse-physics-2-1-5-t-spring-find-force-03, gcse-physics-2-1-5-t-spring-find-force-04, gcse-physics-2-1-5-t-spring-find-force-05, gcse-physics-2-1-5-t-spring-find-spring-constant-01, gcse-physics-2-1-5-t-spring-find-spring-constant-02, gcse-physics-2-1-5-t-spring-find-spring-constant-03, gcse-physics-2-1-5-t-spring-find-spring-constant-04, gcse-physics-2-1-5-t-spring-find-spring-constant-05
 
 ## gcse-physics-result-moment
 
@@ -585,7 +585,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (15): gcse-physics-6-1-1-t-charge-find-charge-flow-01, gcse-physics-6-1-1-t-charge-find-charge-flow-02, gcse-physics-6-1-1-t-charge-find-charge-flow-03, gcse-physics-6-1-1-t-charge-find-charge-flow-04, gcse-physics-6-1-1-t-charge-find-charge-flow-05, gcse-physics-6-1-1-t-charge-find-current-01, gcse-physics-6-1-1-t-charge-find-current-02, gcse-physics-6-1-1-t-charge-find-current-03, gcse-physics-6-1-1-t-charge-find-current-04, gcse-physics-6-1-1-t-charge-find-current-05, gcse-physics-6-1-1-t-charge-find-time-01, gcse-physics-6-1-1-t-charge-find-time-02, gcse-physics-6-1-1-t-charge-find-time-03, gcse-physics-6-1-1-t-charge-find-time-04, gcse-physics-6-1-1-t-charge-find-time-05
+- Items relying on it (30): gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-01, gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-02, gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-03, gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-04, gcse-physics-6-1-1-t-charge-decimal-find-charge-flow-05, gcse-physics-6-1-1-t-charge-decimal-find-current-01, gcse-physics-6-1-1-t-charge-decimal-find-current-02, gcse-physics-6-1-1-t-charge-decimal-find-current-03, gcse-physics-6-1-1-t-charge-decimal-find-current-04, gcse-physics-6-1-1-t-charge-decimal-find-current-05, gcse-physics-6-1-1-t-charge-decimal-find-time-01, gcse-physics-6-1-1-t-charge-decimal-find-time-02, gcse-physics-6-1-1-t-charge-decimal-find-time-03, gcse-physics-6-1-1-t-charge-decimal-find-time-04, gcse-physics-6-1-1-t-charge-decimal-find-time-05, gcse-physics-6-1-1-t-charge-find-charge-flow-01, gcse-physics-6-1-1-t-charge-find-charge-flow-02, gcse-physics-6-1-1-t-charge-find-charge-flow-03, gcse-physics-6-1-1-t-charge-find-charge-flow-04, gcse-physics-6-1-1-t-charge-find-charge-flow-05, gcse-physics-6-1-1-t-charge-find-current-01, gcse-physics-6-1-1-t-charge-find-current-02, gcse-physics-6-1-1-t-charge-find-current-03, gcse-physics-6-1-1-t-charge-find-current-04, gcse-physics-6-1-1-t-charge-find-current-05, gcse-physics-6-1-1-t-charge-find-time-01, gcse-physics-6-1-1-t-charge-find-time-02, gcse-physics-6-1-1-t-charge-find-time-03, gcse-physics-6-1-1-t-charge-find-time-04, gcse-physics-6-1-1-t-charge-find-time-05
 
 ## gcse-physics-result-potential-difference
 
@@ -596,7 +596,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: verified
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
-- Items relying on it (15): gcse-physics-6-1-2-t-pd-find-current-01, gcse-physics-6-1-2-t-pd-find-current-02, gcse-physics-6-1-2-t-pd-find-current-04, gcse-physics-6-1-2-t-pd-find-current-05, gcse-physics-6-1-2-t-pd-find-current-06, gcse-physics-6-1-2-t-pd-find-potential-difference-01, gcse-physics-6-1-2-t-pd-find-potential-difference-02, gcse-physics-6-1-2-t-pd-find-potential-difference-03, gcse-physics-6-1-2-t-pd-find-potential-difference-04, gcse-physics-6-1-2-t-pd-find-potential-difference-05, gcse-physics-6-1-2-t-pd-find-resistance-01, gcse-physics-6-1-2-t-pd-find-resistance-02, gcse-physics-6-1-2-t-pd-find-resistance-03, gcse-physics-6-1-2-t-pd-find-resistance-04, gcse-physics-6-1-2-t-pd-find-resistance-05
+- Items relying on it (30): gcse-physics-6-1-2-t-pd-decimal-find-current-01, gcse-physics-6-1-2-t-pd-decimal-find-current-02, gcse-physics-6-1-2-t-pd-decimal-find-current-03, gcse-physics-6-1-2-t-pd-decimal-find-current-04, gcse-physics-6-1-2-t-pd-decimal-find-current-05, gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-01, gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-02, gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-03, gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-04, gcse-physics-6-1-2-t-pd-decimal-find-potential-difference-05, gcse-physics-6-1-2-t-pd-decimal-find-resistance-01, gcse-physics-6-1-2-t-pd-decimal-find-resistance-02, gcse-physics-6-1-2-t-pd-decimal-find-resistance-03, gcse-physics-6-1-2-t-pd-decimal-find-resistance-04, gcse-physics-6-1-2-t-pd-decimal-find-resistance-05, gcse-physics-6-1-2-t-pd-find-current-01, gcse-physics-6-1-2-t-pd-find-current-02, gcse-physics-6-1-2-t-pd-find-current-04, gcse-physics-6-1-2-t-pd-find-current-05, gcse-physics-6-1-2-t-pd-find-current-06, gcse-physics-6-1-2-t-pd-find-potential-difference-01, gcse-physics-6-1-2-t-pd-find-potential-difference-02, gcse-physics-6-1-2-t-pd-find-potential-difference-03, gcse-physics-6-1-2-t-pd-find-potential-difference-04, gcse-physics-6-1-2-t-pd-find-potential-difference-05, gcse-physics-6-1-2-t-pd-find-resistance-01, gcse-physics-6-1-2-t-pd-find-resistance-02, gcse-physics-6-1-2-t-pd-find-resistance-03, gcse-physics-6-1-2-t-pd-find-resistance-04, gcse-physics-6-1-2-t-pd-find-resistance-05
 
 ## gcse-physics-result-electrical-power
 

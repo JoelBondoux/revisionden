@@ -837,3 +837,23 @@ def test_bad_input_is_an_error_of_the_check_not_a_wrong_answer():
     assert _run("arithmetic", terms={3: "11", 7: "27"}, find="first", answer="3")["ok"]
     assert _run("geometric", terms={2: "6", 3: "12"}, find="first", answer="3")["ok"]
     assert _run("arithmetic", terms={"3": "11", "7": "27"}, find="first", answer="3")["ok"]
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("sequence", {"nth_term": "(-1)^n + 0/x", "find": "period", "answer": "2"}),
+    ("sequence", {"nth_term": "3n + 2 + 0/x", "find": "term", "n": 4, "answer": "14"}),
+    ("sequence", {"nth_term": "(3n + 2)*k/k", "behaviour": "increasing"}),
+    ("sequence", {"first": "2", "next": "1/(1 - x) + 0/n", "find": "period", "answer": "3"}),
+    ("sequence", {"first": "2", "next": "(x + 3)*k/k", "find": "term", "n": 3, "answer": "8"}),
+    ("series_sum", {"term": "2r + 1 + 0/x", "lower": 1, "upper": 10, "answer": "120"}),
+    ("series_sum", {"term": "(1/2)^r*k/k", "lower": 1, "upper": "infinity", "answer": "1"}),
+    ("binomial", {"expression": "(1 + 2x + 0/n)^3", "find": "coefficient", "power": 1,
+                  "answer": "6"}),
+    ("binomial", {"expression": "(1 + 2x*k/k)^3", "find": "coefficient", "power": 1,
+                  "answer": "6"}),
+])
+def test_a_given_formula_holds_only_its_own_letter_as_written(kind, check):
+    """Codex on #529: (-1)^n + 0/x reads as (-1)^n, so the "in n only" guard never saw the x.
+    The same for a recurrence's rule, a sum's term and a binomial's bracket."""
+    message = _refused(kind, **check)
+    assert "only" in message or "form" in message, message

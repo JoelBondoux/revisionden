@@ -410,6 +410,261 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-e-hexadecimal-addition (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Add the hexadecimal numbers 24 and 6F. Give the answer in hexadecimal.
+
+- **Answer:** 93
+- **Explanation:** 24 is 36 and 6F is 111 in denary; 36 + 111 = 147, which is 93 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Add the hexadecimal numbers A7 and 3A. Give the answer in hexadecimal.
+
+- **Answer:** E1
+- **Explanation:** A7 is 167 and 3A is 58 in denary; 167 + 58 = 225, which is E1 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Add the hexadecimal numbers 8B and 5F. Give the answer in hexadecimal.
+
+- **Answer:** EA
+- **Explanation:** 8B is 139 and 5F is 95 in denary; 139 + 95 = 234, which is EA in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Add the hexadecimal numbers 4F and 56. Give the answer in hexadecimal.
+
+- **Answer:** A5
+- **Explanation:** 4F is 79 and 56 is 86 in denary; 79 + 86 = 165, which is A5 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Add the hexadecimal numbers 5E and 82. Give the answer in hexadecimal.
+
+- **Answer:** E0
+- **Explanation:** 5E is 94 and 82 is 130 in denary; 94 + 130 = 224, which is E0 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Add the hexadecimal numbers 4A and 4B. Give the answer in hexadecimal.
+
+- **Answer:** 95
+- **Explanation:** 4A is 74 and 4B is 75 in denary; 74 + 75 = 149, which is 95 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Add the hexadecimal numbers 1C and 64. Give the answer in hexadecimal.
+
+- **Answer:** 80
+- **Explanation:** 1C is 28 and 64 is 100 in denary; 28 + 100 = 128, which is 80 in hexadecimal.
+- **Hint:** Add the right-hand digits first; a column worth sixteen or more carries one into the next column. Or change both numbers to denary, add, and change back.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-addition-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. 4B plus which hexadecimal number makes 67? Give the answer in hexadecimal.
+
+- **Answer:** 1C
+- **Explanation:** 67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 37 plus which hexadecimal number makes A3? Give the answer in hexadecimal.
+
+- **Answer:** 6C
+- **Explanation:** A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. CA plus which hexadecimal number makes E4? Give the answer in hexadecimal.
+
+- **Answer:** 1A
+- **Explanation:** E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 7C plus which hexadecimal number makes B0? Give the answer in hexadecimal.
+
+- **Answer:** 34
+- **Explanation:** B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 59 plus which hexadecimal number makes C6? Give the answer in hexadecimal.
+
+- **Answer:** 6D
+- **Explanation:** C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 9B plus which hexadecimal number makes DA? Give the answer in hexadecimal.
+
+- **Answer:** 3F
+- **Explanation:** DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 27 plus which hexadecimal number makes C1? Give the answer in hexadecimal.
+
+- **Answer:** 9A
+- **Explanation:** C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.
+- **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-largest (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Which of these hexadecimal numbers has the largest value: B6, 73, C1 or C6?
+
+- **Answer:** B6 | 73 | C1 | **C6**
+- **Explanation:** In denary they are 182, 115, 193 and 198, so C6 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these hexadecimal numbers has the largest value: DB, 85, CA or D8?
+
+- **Answer:** **DB** | 85 | CA | D8
+- **Explanation:** In denary they are 219, 133, 202 and 216, so DB is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these hexadecimal numbers has the largest value: E6, 5F, 69 or E8?
+
+- **Answer:** E6 | 5F | 69 | **E8**
+- **Explanation:** In denary they are 230, 95, 105 and 232, so E8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these hexadecimal numbers has the largest value: 91, B3, 34 or B8?
+
+- **Answer:** 91 | B3 | 34 | **B8**
+- **Explanation:** In denary they are 145, 179, 52 and 184, so B8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these hexadecimal numbers has the largest value: 97, C2, 98 or C5?
+
+- **Answer:** 97 | C2 | 98 | **C5**
+- **Explanation:** In denary they are 151, 194, 152 and 197, so C5 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these hexadecimal numbers has the largest value: 78, 2F, 6D or 7C?
+
+- **Answer:** 78 | 2F | 6D | **7C**
+- **Explanation:** In denary they are 120, 47, 109 and 124, so 7C is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these hexadecimal numbers has the largest value: C8, 34, 90 or C1?
+
+- **Answer:** **C8** | 34 | 90 | C1
+- **Explanation:** In denary they are 200, 52, 144 and 193, so C8 is the largest.
+- **Hint:** Compare the left-hand digits first, then the right-hand digits; A to F are worth more than 9.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-largest-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-digit-value (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. In the hexadecimal number E77, what is the digit E worth in denary?
+
+- **Answer:** 3584
+- **Explanation:** In E77, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In the hexadecimal number FCE, what is the digit F worth in denary?
+
+- **Answer:** 3840
+- **Explanation:** In FCE, F is in the 256s place and stands for 15, so it is worth 15 × 256 = 3840.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In the hexadecimal number D78, what is the digit 7 worth in denary?
+
+- **Answer:** 112
+- **Explanation:** In D78, 7 is in the 16s place and stands for 7, so it is worth 7 × 16 = 112.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In the hexadecimal number E05, what is the digit E worth in denary?
+
+- **Answer:** 3584
+- **Explanation:** In E05, E is in the 256s place and stands for 14, so it is worth 14 × 256 = 3584.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In the hexadecimal number 9ED, what is the digit 9 worth in denary?
+
+- **Answer:** 2304
+- **Explanation:** In 9ED, 9 is in the 256s place and stands for 9, so it is worth 9 × 256 = 2304.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In the hexadecimal number 54F, what is the digit 4 worth in denary?
+
+- **Answer:** 64
+- **Explanation:** In 54F, 4 is in the 16s place and stands for 4, so it is worth 4 × 16 = 64.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In the hexadecimal number EF0, what is the digit F worth in denary?
+
+- **Answer:** 240
+- **Explanation:** In EF0, F is in the 16s place and stands for 15, so it is worth 15 × 16 = 240.
+- **Hint:** Each place is worth 16 times the place to its right: 1, 16, 256.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digit-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. How many hexadecimal digits are needed to write the denary number 16666?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 16666 needs 4 (411A in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many hexadecimal digits are needed to write the denary number 2784?
+
+- **Answer:** 3
+- **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 2784 needs 3 (AE0 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many hexadecimal digits are needed to write the denary number 19465?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 19465 needs 4 (4C09 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many hexadecimal digits are needed to write the denary number 32911?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 32911 needs 4 (808F in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many hexadecimal digits are needed to write the denary number 3675?
+
+- **Answer:** 3
+- **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 3675 needs 3 (E5B in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many hexadecimal digits are needed to write the denary number 41280?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 41280 needs 4 (A140 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many hexadecimal digits are needed to write the denary number 51575?
+
+- **Answer:** 4
+- **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 51575 needs 4 (C977 in hexadecimal).
+- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
 
 ### 1. Write the hexadecimal number BA as an 8-bit binary number.
@@ -767,6 +1022,57 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
 - Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-h-floating-point-subtraction (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Work out A - B, where A has mantissa 10011111 and exponent 0000, and B has mantissa 10110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101010 1111
+- **Explanation:** A is -0.7578125 and B is -1.171875. A - B is 0.4140625. Normalised, that is mantissa 01101010 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Work out A - B, where A has mantissa 10100011 and exponent 0010, and B has mantissa 10111101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10001001 0001
+- **Explanation:** A is -2.90625 and B is -1.046875. A - B is -1.859375. Normalised, that is mantissa 10001001 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Work out A - B, where A has mantissa 10110100 and exponent 0001, and B has mantissa 10010011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01011010 0011
+- **Explanation:** A is -1.1875 and B is -6.8125. A - B is 5.625. Normalised, that is mantissa 01011010 and exponent 0011.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Work out A - B, where A has mantissa 01101000 and exponent 1111, and B has mantissa 01001011 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10100100 1110
+- **Explanation:** A is 0.40625 and B is 0.5859375. A - B is -0.1796875. Normalised, that is mantissa 10100100 and exponent 1110.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Work out A - B, where A has mantissa 01110001 and exponent 0010, and B has mantissa 01110101 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01101101 0001
+- **Explanation:** A is 3.53125 and B is 1.828125. A - B is 1.703125. Normalised, that is mantissa 01101101 and exponent 0001.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Work out A - B, where A has mantissa 10101110 and exponent 0001, and B has mantissa 10010100 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10010000 1111
+- **Explanation:** A is -1.28125 and B is -0.84375. A - B is -0.4375. Normalised, that is mantissa 10010000 and exponent 1111.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Work out A - B, where A has mantissa 10100101 and exponent 0100, and B has mantissa 10101000 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111011 0100
+- **Explanation:** A is -11.375 and B is -2.75. A - B is -8.625. Normalised, that is mantissa 10111011 and exponent 0100.
+- **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
@@ -919,6 +1225,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** ¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+## alevel-cs-ocr-1-4-3-a-define-a-problem-count (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Q is 1 when exactly one of B and A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = B ⊕ A, which is 1 for ABC = 010, 011, 100 and 101, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Q is 1 only when B is 1 and at least one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 3
+- **Explanation:** Q = (A ∨ C) ∧ B, which is 1 for ABC = 011, 110 and 111, so Q is 1 for 3 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ ¬B) ∨ A, which is 1 for ABC = 001, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 5
+- **Explanation:** Q = (C ∧ B) ∨ A, which is 1 for ABC = 011, 100, 101, 110 and 111, so Q is 1 for 5 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Q is 1 when exactly one of A and C is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = A ⊕ C, which is 1 for ABC = 001, 011, 100 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Q is 1 when B is 1, when A is 1, or when both are 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 6
+- **Explanation:** Q = B ∨ A, which is 1 for ABC = 010, 011, 100, 101, 110 and 111, so Q is 1 for 6 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Q is 1 when exactly one of C and B is 1. The inputs A, B and C are each 1 or 0. For how many of the 8 combinations of A, B and C is Q equal to 1?
+
+- **Answer:** 4
+- **Explanation:** Q = C ⊕ B, which is 1 for ABC = 001, 010, 101 and 110, so Q is 1 for 4 of the 8 combinations.
+- **Hint:** Write the rule as an expression, then work through the eight rows from 000 to 111 and count the rows where it is 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-a-boolean-which-row (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. Which of these rows of inputs makes Q equal to 1? Q is 1 when exactly one of C and A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 1 | A = 1, B = 1, C = 1
+- **Explanation:** Q = C ⊕ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 0 and C is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 1, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1
+- **Explanation:** Q = ¬B ∧ C. With A = 1, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and B is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | A = 0, B = 1, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 1
+- **Explanation:** Q = C ∧ ¬B. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these rows of inputs makes Q equal to 1? Q is 1 only when B is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 1, B = 0, C = 1 | A = 1, B = 1, C = 0 | **A = 0, B = 1, C = 1** | A = 1, B = 1, C = 1
+- **Explanation:** Q = B ∧ ¬A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these rows of inputs makes Q equal to 1? Q is 1 when C and B are both 1, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 1 | A = 0, B = 1, C = 0 | A = 0, B = 0, C = 0 | **A = 0, B = 1, C = 1**
+- **Explanation:** Q = (C ∧ B) ∨ A. With A = 0, B = 1, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these rows of inputs makes Q equal to 1? Q is 1 only when C is 1 and A is 0. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1** | A = 0, B = 1, C = 0 | A = 1, B = 0, C = 0
+- **Explanation:** Q = C ∧ ¬A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these rows of inputs makes Q equal to 1? Q is 1 when C is 1 and B is 0, and also whenever A is 1. The inputs A, B and C are each 1 or 0.
+
+- **Answer:** A = 0, B = 1, C = 0 | A = 0, B = 1, C = 1 | A = 0, B = 0, C = 0 | **A = 0, B = 0, C = 1**
+- **Explanation:** Q = (C ∧ ¬B) ∨ A. With A = 0, B = 0, C = 1 it is 1; each other row gives 0.
+- **Hint:** Try each row in turn against the rule in the sentence.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-boolean-which-row-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -1225,6 +1633,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-circuit-output (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0; the NOT gate gives NOT 0 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 0 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 0 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the OR gate gives 0 OR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an AND gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The XOR gate gives 0 XOR 1 = 1; the AND gate gives 1 AND 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q. What is Q when A = 0, B = 1 and C = 1?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 1 = 1; the NOT gate gives NOT 1 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 0, B = 1 and C = 0?
+
+- **Answer:** 0
+- **Explanation:** The AND gate gives 0 AND 1 = 0; the XOR gate gives 0 XOR 0 = 0, so Q = 0.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q. What is Q when A = 1, B = 0 and C = 1?
+
+- **Answer:** 1
+- **Explanation:** The AND gate gives 1 AND 0 = 0; the XOR gate gives 0 XOR 1 = 1, so Q = 1.
+- **Hint:** Work through the circuit from the inputs: find the first gate's output, then use it as an input to the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-circuit-output-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-d-gate-find-input (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 1 and B = 0 the AND gate gives 1 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0, so Q = 0; with C = 1 the XOR gate gives 0 XOR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. For which value of C is Q equal to 1, when A = 1 and B = 0? A logic circuit has inputs A, B and C. A and B go into an OR gate. The output of the OR gate and input C go into an XOR gate, whose output is Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 0 the OR gate gives 1 OR 0 = 1; with C = 0 the XOR gate gives 1 XOR 0 = 1, so Q = 1; with C = 1 the XOR gate gives 1 XOR 1 = 0, so Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. For which value of C is Q equal to 1, when A = 1 and B = 1? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 1 and B = 1 the XOR gate gives 1 XOR 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an XOR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the AND gate gives 0 AND 0 = 0; with C = 0 the XOR gate gives 0 XOR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the XOR gate gives 0 XOR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. For which value of C is Q equal to 1, when A = 0 and B = 0? A logic circuit has inputs A, B and C. A and B go into an XOR gate. The output of the XOR gate and input C go into an OR gate, whose output goes through a NOT gate to give Q.
+
+- **Answer:** 0
+- **Explanation:** With A = 0 and B = 0 the XOR gate gives 0 XOR 0 = 0; with C = 0 the OR gate gives 0 OR 0 = 0 and the NOT gate makes Q = 1; with C = 1 the OR gate gives 0 OR 1 = 1 and the NOT gate makes Q = 0. So Q is 1 only when C = 0.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. For which value of C is Q equal to 1, when A = 0 and B = 1? A logic circuit has inputs A, B and C. A and B go into an AND gate. The output of the AND gate and input C go into an OR gate, whose output is Q.
+
+- **Answer:** 1
+- **Explanation:** With A = 0 and B = 1 the AND gate gives 0 AND 1 = 0; with C = 0 the OR gate gives 0 OR 0 = 0, so Q = 0; with C = 1 the OR gate gives 0 OR 1 = 1, so Q = 1. So Q is 1 only when C = 1.
+- **Hint:** Work out the first gate's output, then try each possible value of C in the next gate.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-gate-find-input-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -2297,6 +2807,261 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-c-global-final-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 18
+- **Explanation:** addOn(8) changes the global total to 6 + 8 = 14; scale works on its own parameter total, so the global total stays 14; addOn(4) changes it to 14 + 4 = 18, so the global total ends as 18.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(5) changes the global total to 9 + 5 = 14; scale works on its own parameter total, so the global total stays 14; addOn(6) changes it to 14 + 6 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 16
+- **Explanation:** addOn(5) changes the global total to 4 + 5 = 9; scale works on its own parameter total, so the global total stays 9; addOn(7) changes it to 9 + 7 = 16, so the global total ends as 16.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 11
+- **Explanation:** addOn(5) changes the global total to 3 + 5 = 8; scale works on its own parameter total, so the global total stays 8; addOn(3) changes it to 8 + 3 = 11, so the global total ends as 11.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 20
+- **Explanation:** addOn(9) changes the global total to 8 + 9 = 17; scale works on its own parameter total, so the global total stays 17; addOn(3) changes it to 17 + 3 = 20, so the global total ends as 20.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 15
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(2) changes it to 13 + 2 = 15, so the global total ends as 15.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.
+
+- **Answer:** 17
+- **Explanation:** addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.
+- **Hint:** Follow each call in order, and ask whether it changes the global total or only a local copy.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-global-final-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-start-value (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program ends with the global variable total equal to 21. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 7
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 21 - 14 = 7.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program ends with the global variable total equal to 16. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 5 and then 9, 14 in all, while scale changes only its own parameter, so start = 16 - 14 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program ends with the global variable total equal to 20. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 7 and then 9, 16 in all, while scale changes only its own parameter, so start = 20 - 16 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program ends with the global variable total equal to 10. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 2
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 6, 8 in all, while scale changes only its own parameter, so start = 10 - 8 = 2.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program ends with the global variable total equal to 15. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 6
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 5, 9 in all, while scale changes only its own parameter, so start = 15 - 9 = 6.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program ends with the global variable total equal to 8. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 3
+- **Explanation:** Only addOn changes the global total: it adds 2 and then 3, 5 in all, while scale changes only its own parameter, so start = 8 - 5 = 3.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program ends with the global variable total equal to 11. What whole number is start? The parameter total of scale is local to scale.
+
+- **Answer:** 4
+- **Explanation:** Only addOn changes the global total: it adds 4 and then 3, 7 in all, while scale changes only its own parameter, so start = 11 - 7 = 4.
+- **Hint:** Work backwards: which calls change the global total, and by how much?
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-start-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-local-names (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** count, n, q, step
+- **Explanation:** n and q are parameters and step and count are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** extra, p, q
+- **Explanation:** q and p are parameters and extra is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, bonus, m, temp
+- **Explanation:** m and a are parameters and temp and bonus are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** a, n, step
+- **Explanation:** n and a are parameters and step is first assigned inside tally, so they are local; score and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, part
+- **Explanation:** m and b are parameters and part is first assigned inside tally, so they are local; level and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, m, temp
+- **Explanation:** m and b are parameters and temp is first assigned inside tally, so they are local; bonus and total are global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which variables are local to the procedure tally? Parameters count as local. Give the names in alphabetical order, separated by commas.
+
+- **Answer:** b, extra, level, n
+- **Explanation:** n and b are parameters and extra and level are first assigned inside tally, so they are local; total is global.
+- **Hint:** A parameter is local; so is a variable first assigned inside the procedure, unless a global variable already has that name.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-local-names-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-error-variable (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** extra
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is extra.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program stops with an error at the first statement that uses a variable outside its scope. Which variable is it? The parameter num of addUp is local to addUp.
+
+- **Answer:** num
+- **Explanation:** num is the parameter of addUp and extra is a local variable of addUp, so neither exists once addUp has finished; total is global. The first of them the main program uses is num.
+- **Hint:** Ask which variables still exist in the main program once the procedure has finished.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-error-variable-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-c-scope-which-changes (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** nudge
+- **Explanation:** nudge assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; boost changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** grow
+- **Explanation:** grow assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; lift changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; bump changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** bump
+- **Explanation:** bump assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; grow changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** lift
+- **Explanation:** lift assigns to total and has no parameter or local variable called total, so it changes the global total; nudge changes only its own parameter total; addOn changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which one of these procedures changes the global variable total when it is called? A parameter is local to its procedure.
+
+- **Answer:** boost
+- **Explanation:** boost assigns to total and has no parameter or local variable called total, so it changes the global total; lift changes only its own parameter total; bump changes only its local variable sum.
+- **Hint:** For each procedure, ask whether the total it changes is the global one or its own.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-scope-which-changes-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
 
 ### 1. What does this program print? Give the two numbers in order, separated by commas.
@@ -3316,3 +4081,258 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** 5 is red, 3 is blue, 4 is big, 2 is green and 1 is on, so the text is red blue big red green on.
 - **Hint:** Look up each number in turn and write down its word.
 - Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-traverse (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cod with pointer 4, place 1 holds Ram with pointer 7, place 4 holds Dog with pointer 1 and place 7 holds Cat with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Cod, Dog, Ram, Cat
+- **Explanation:** From the start pointer, the list visits place 0 (Cod), place 4 (Dog), place 1 (Ram) and place 7 (Cat), whose pointer is null, so the order is Cod, Dog, Ram, Cat.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer null, place 2 holds Gnu with pointer 1, place 3 holds Ant with pointer 2 and place 7 holds Bat with pointer 3; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bat, Ant, Gnu, Bee
+- **Explanation:** From the start pointer, the list visits place 7 (Bat), place 3 (Ant), place 2 (Gnu) and place 1 (Bee), whose pointer is null, so the order is Bat, Ant, Gnu, Bee.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Hen with pointer 5, place 5 holds Elk with pointer null, place 6 holds Dog with pointer 7 and place 7 holds Fox with pointer 0; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Dog, Fox, Hen, Elk
+- **Explanation:** From the start pointer, the list visits place 6 (Dog), place 7 (Fox), place 0 (Hen) and place 5 (Elk), whose pointer is null, so the order is Dog, Fox, Hen, Elk.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 3 holds Hen with pointer null, place 4 holds Pig with pointer 3, place 6 holds Elk with pointer 4 and place 7 holds Ram with pointer 6; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Ram, Elk, Pig, Hen
+- **Explanation:** From the start pointer, the list visits place 7 (Ram), place 6 (Elk), place 4 (Pig) and place 3 (Hen), whose pointer is null, so the order is Ram, Elk, Pig, Hen.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer 6, place 4 holds Bat with pointer 7, place 6 holds Gnu with pointer null and place 7 holds Elk with pointer 0; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bat, Elk, Yak, Gnu
+- **Explanation:** From the start pointer, the list visits place 4 (Bat), place 7 (Elk), place 0 (Yak) and place 6 (Gnu), whose pointer is null, so the order is Bat, Elk, Yak, Gnu.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Yak with pointer 6, place 2 holds Dog with pointer null, place 5 holds Bee with pointer 1 and place 6 holds Pig with pointer 2; the other places are free. The start pointer is 5. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Bee, Yak, Pig, Dog
+- **Explanation:** From the start pointer, the list visits place 5 (Bee), place 1 (Yak), place 6 (Pig) and place 2 (Dog), whose pointer is null, so the order is Bee, Yak, Pig, Dog.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Bee with pointer 3, place 3 holds Ant with pointer 5, place 5 holds Bat with pointer null and place 6 holds Elk with pointer 1; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
+
+- **Answer:** Elk, Bee, Ant, Bat
+- **Explanation:** From the start pointer, the list visits place 6 (Elk), place 1 (Bee), place 3 (Ant) and place 5 (Bat), whose pointer is null, so the order is Elk, Bee, Ant, Bat.
+- **Hint:** Start at the place the start pointer gives and follow each pointer in turn.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-2-c-t-list-traverse-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-insert (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Hen with pointer 2, place 2 holds Yak with pointer null, place 3 holds Cod with pointer 6 and place 6 holds Fox with pointer 1; the other places are free. The start pointer is 3. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Gnu is added to the list. What is the pointer in the place holding Fox afterwards?
+
+- **Answer:** 0
+- **Explanation:** Gnu comes after Fox and before Hen, and the lowest-numbered free place is 0; Gnu goes there with pointer 1, and Fox's pointer changes from 1 to 0, so the pointer in the place holding Fox is 0.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cat with pointer 3, place 3 holds Hen with pointer 5, place 5 holds Pig with pointer null and place 7 holds Ant with pointer 0; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Bee is added to the list. What is the pointer in the place holding Ant afterwards?
+
+- **Answer:** 1
+- **Explanation:** Bee comes after Ant and before Cat, and the lowest-numbered free place is 1; Bee goes there with pointer 0, and Ant's pointer changes from 0 to 1, so the pointer in the place holding Ant is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Ant with pointer 3, place 1 holds Ram with pointer null, place 3 holds Owl with pointer 7 and place 7 holds Pig with pointer 1; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Eel is added to the list. What is the pointer in the place holding Ant afterwards?
+
+- **Answer:** 2
+- **Explanation:** Eel comes after Ant and before Owl, and the lowest-numbered free place is 2; Eel goes there with pointer 3, and Ant's pointer changes from 3 to 2, so the pointer in the place holding Ant is 2.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bee with pointer 3, place 3 holds Fox with pointer 6, place 4 holds Ram with pointer null and place 6 holds Gnu with pointer 4; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Cod is added to the list. What is the pointer in the place holding Bee afterwards?
+
+- **Answer:** 1
+- **Explanation:** Cod comes after Bee and before Fox, and the lowest-numbered free place is 1; Cod goes there with pointer 3, and Bee's pointer changes from 3 to 1, so the pointer in the place holding Bee is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Elk with pointer 3, place 3 holds Fox with pointer 4, place 4 holds Ram with pointer null and place 7 holds Cat with pointer 0; the other places are free. The start pointer is 7. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Eel is added to the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 1
+- **Explanation:** Eel comes after Cat and before Elk, and the lowest-numbered free place is 1; Eel goes there with pointer 0, and Cat's pointer changes from 0 to 1, so the pointer in the place holding Cat is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Gnu with pointer null, place 1 holds Bat with pointer 4, place 4 holds Cat with pointer 7 and place 7 holds Eel with pointer 0; the other places are free. The start pointer is 1. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Cod is added to the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 2
+- **Explanation:** Cod comes after Cat and before Eel, and the lowest-numbered free place is 2; Cod goes there with pointer 7, and Cat's pointer changes from 7 to 2, so the pointer in the place holding Cat is 2.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bat with pointer 5, place 3 holds Hen with pointer 7, place 5 holds Eel with pointer 3 and place 7 holds Pig with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place. Owl is added to the list. What is the pointer in the place holding Hen afterwards?
+
+- **Answer:** 1
+- **Explanation:** Owl comes after Hen and before Pig, and the lowest-numbered free place is 1; Owl goes there with pointer 7, and Hen's pointer changes from 7 to 1, so the pointer in the place holding Hen is 1.
+- **Hint:** Find where the new item belongs in alphabetical order, then decide which pointers must change to link it in.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-insert-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-delete (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 2 holds Eel with pointer 6, place 4 holds Ant with pointer 7, place 6 holds Hen with pointer null and place 7 holds Bee with pointer 2; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Hen is deleted from the list. What is the pointer in the place holding Eel afterwards?
+
+- **Answer:** null
+- **Explanation:** Hen comes after Eel, and Hen's pointer is null, so Eel's pointer changes from 6 to null, so the pointer in the place holding Eel is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Owl with pointer null, place 3 holds Bat with pointer 6, place 4 holds Ant with pointer 3 and place 6 holds Fox with pointer 1; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Bat afterwards?
+
+- **Answer:** 1
+- **Explanation:** Fox comes after Bat, and Fox's pointer is 1, so Bat's pointer changes from 6 to 1, so the pointer in the place holding Bat is 1.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer null, place 3 holds Pig with pointer 0, place 4 holds Elk with pointer 5 and place 5 holds Fox with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Fox afterwards?
+
+- **Answer:** 0
+- **Explanation:** Pig comes after Fox, and Pig's pointer is 0, so Fox's pointer changes from 3 to 0, so the pointer in the place holding Fox is 0.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Dog with pointer 2, place 2 holds Fox with pointer 5, place 4 holds Owl with pointer null and place 5 holds Gnu with pointer 4; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order. Fox is deleted from the list. What is the pointer in the place holding Dog afterwards?
+
+- **Answer:** 5
+- **Explanation:** Fox comes after Dog, and Fox's pointer is 5, so Dog's pointer changes from 2 to 5, so the pointer in the place holding Dog is 5.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Pig with pointer null, place 3 holds Gnu with pointer 0, place 4 holds Bat with pointer 6 and place 6 holds Cat with pointer 3; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Gnu afterwards?
+
+- **Answer:** null
+- **Explanation:** Pig comes after Gnu, and Pig's pointer is null, so Gnu's pointer changes from 0 to null, so the pointer in the place holding Gnu is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Ram with pointer 7, place 2 holds Cat with pointer 1, place 4 holds Bee with pointer 2 and place 7 holds Yak with pointer null; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order. Ram is deleted from the list. What is the pointer in the place holding Cat afterwards?
+
+- **Answer:** 7
+- **Explanation:** Ram comes after Cat, and Ram's pointer is 7, so Cat's pointer changes from 1 to 7, so the pointer in the place holding Cat is 7.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Eel with pointer 5, place 4 holds Cod with pointer 0, place 5 holds Pig with pointer null and place 6 holds Bat with pointer 4; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. The items are kept in alphabetical order. Pig is deleted from the list. What is the pointer in the place holding Eel afterwards?
+
+- **Answer:** null
+- **Explanation:** Pig comes after Eel, and Pig's pointer is null, so Eel's pointer changes from 5 to null, so the pointer in the place holding Eel is null.
+- **Hint:** Find the item before the one being deleted, and what the deleted item's pointer held.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-delete-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-place (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. The keys 78, 76, 66, 29 and 90 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 29 stored?
+
+- **Answer:** 2
+- **Explanation:** 29 MOD 7 is 1; when 29 is inserted, place 1 holds 78, so 29 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The keys 13, 39, 96, 21 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 46 stored?
+
+- **Answer:** 1
+- **Explanation:** 46 MOD 7 is 4; when 46 is inserted, place 4 holds 39, place 5 holds 96, place 6 holds 13 and place 0 holds 21, so 46 is stored in place 1.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The keys 73, 98, 28, 25 and 92 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?
+
+- **Answer:** 1
+- **Explanation:** 28 MOD 7 is 0; when 28 is inserted, place 0 holds 98, so 28 is stored in place 1.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The keys 45, 63, 28, 91 and 99 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 99 stored?
+
+- **Answer:** 4
+- **Explanation:** 99 MOD 7 is 1; when 99 is inserted, place 1 holds 28, place 2 holds 91 and place 3 holds 45, so 99 is stored in place 4.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The keys 85, 84, 40, 28 and 41 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 28 stored?
+
+- **Answer:** 2
+- **Explanation:** 28 MOD 7 is 0; when 28 is inserted, place 0 holds 84 and place 1 holds 85, so 28 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The keys 56, 95, 11, 44 and 35 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. In which place is 44 stored?
+
+- **Answer:** 2
+- **Explanation:** 44 MOD 11 is 0; when 44 is inserted, place 0 holds 11 and place 1 holds 56, so 44 is stored in place 2.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The keys 73, 41, 86, 97 and 30 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. In which place is 97 stored?
+
+- **Answer:** 0
+- **Explanation:** 97 MOD 7 is 6; when 97 is inserted, place 6 holds 41, so 97 is stored in place 0.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-place-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-search (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. The keys 65, 36, 96, 30 and 97 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 30 starts at place 30 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 30 MOD 7 is 2, and the search examines places 2 and 3, finding 30 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The keys 27, 58, 36, 71 and 83 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 71 starts at place 71 MOD 11 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 71 MOD 11 is 5, and the search examines places 5 and 6, finding 71 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The keys 92, 60, 68, 49 and 74 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 74 starts at place 74 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 3
+- **Explanation:** 74 MOD 7 is 4, and the search examines places 4, 5 and 6, finding 74 in the last of them, so it examines 3 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The keys 26, 37, 92, 72 and 90 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. A search for 72 starts at place 72 MOD 11 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 72 MOD 11 is 6, and the search examines places 6 and 7, finding 72 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The keys 13, 29, 84, 92 and 91 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 91 starts at place 91 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 4
+- **Explanation:** 91 MOD 7 is 0, and the search examines places 0, 1, 2 and 3, finding 91 in the last of them, so it examines 4 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The keys 70, 12, 61, 32 and 77 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 61 starts at place 61 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 61 MOD 7 is 5, and the search examines places 5 and 6, finding 61 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The keys 12, 89, 52, 84 and 46 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. A search for 89 starts at place 89 MOD 7 and examines places in turn until it finds the key. How many places does it examine?
+
+- **Answer:** 2
+- **Explanation:** 89 MOD 7 is 5, and the search examines places 5 and 6, finding 89 in the last of them, so it examines 2 places.
+- **Hint:** Build the whole table first, then follow the search from the key's hashed place.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-07`. Checks: grounded-writing pass, maths-engine pass.
