@@ -1,0 +1,513 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-01",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10111010 and exponent 0100? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["A"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is -1.53125 and B is -8.75, so A is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-02",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 01111100 and exponent 1110, and B has mantissa 01110111 and exponent 1111? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["B"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is 0.2421875 and B is 0.46484375, so B is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-03",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 01111111 and exponent 0000, and B has mantissa 01100011 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["B"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is 0.9921875 and B is 6.1875, so B is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-04",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 10100011 and exponent 0100, and B has mantissa 10010100 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["B"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is -11.625 and B is -6.75, so B is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-05",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 01001001 and exponent 0011, and B has mantissa 01001110 and exponent 0000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["A"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is 4.5625 and B is 0.609375, so A is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-06",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10101000 and exponent 0010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["A"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is -1.53125 and B is -2.75, so A is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-compare-07",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-compare",
+    "expected_seconds": 120,
+    "prompt": "Which is larger, A or B, where A has mantissa 10111000 and exponent 0011, and B has mantissa 10101011 and exponent 1110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.",
+    "look_alike": "cs-fp-compare",
+    "answer": { "accepted": ["B"] },
+    "marks": 1,
+    "hint": "Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.",
+    "explanation": "A is -4.5 and B is -0.166015625, so B is larger.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are worth 4, 2 and 1.",
+        "ask": "In a 4-bit two's complement exponent, what is each bit worth?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-compare", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-compare v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-compare (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the letter names the number worth more, and the two values the explanation states are right."
+        }
+      ]
+    }
+  }
+]

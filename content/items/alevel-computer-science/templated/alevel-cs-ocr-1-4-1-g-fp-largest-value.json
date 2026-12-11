@@ -1,0 +1,520 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-01",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "7.875" },
+    "verify": { "expression": "(2^6 - 1)/2^6 * 2^(3)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 011, worth 3, so the largest number is 0.984375 × 2^3 = 7.875.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 3-bit two's complement integer can hold is 0 followed by 2 ones, which is 3.",
+        "ask": "What is the largest value a 3-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-02",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "30720" },
+    "verify": { "expression": "(2^4 - 1)/2^4 * 2^(15)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 01111, worth 0.9375, and the largest exponent is 01111, worth 15, so the largest number is 0.9375 × 2^15 = 30720.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 5-bit two's complement integer can hold is 0 followed by 4 ones, which is 15.",
+        "ask": "What is the largest value a 5-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-04",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "124" },
+    "verify": { "expression": "(2^5 - 1)/2^5 * 2^(7)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 011111, worth 0.96875, and the largest exponent is 0111, worth 7, so the largest number is 0.96875 × 2^7 = 124.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 4-bit two's complement integer can hold is 0 followed by 3 ones, which is 7.",
+        "ask": "What is the largest value a 4-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-05",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "32256" },
+    "verify": { "expression": "(2^6 - 1)/2^6 * 2^(15)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 01111, worth 15, so the largest number is 0.984375 × 2^15 = 32256.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 5-bit two's complement integer can hold is 0 followed by 4 ones, which is 15.",
+        "ask": "What is the largest value a 5-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-07",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "127" },
+    "verify": { "expression": "(2^7 - 1)/2^7 * 2^(7)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 01111111, worth 0.9921875, and the largest exponent is 0111, worth 7, so the largest number is 0.9921875 × 2^7 = 127.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 4-bit two's complement integer can hold is 0 followed by 3 ones, which is 7.",
+        "ask": "What is the largest value a 4-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-08",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "7.75" },
+    "verify": { "expression": "(2^5 - 1)/2^5 * 2^(3)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 011111, worth 0.96875, and the largest exponent is 011, worth 3, so the largest number is 0.96875 × 2^3 = 7.75.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 3-bit two's complement integer can hold is 0 followed by 2 ones, which is 3.",
+        "ask": "What is the largest value a 3-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 8 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-largest-value-09",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-largest-value",
+    "expected_seconds": 120,
+    "prompt": "What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.",
+    "look_alike": "cs-fp-largest",
+    "answer": { "value": "7.5" },
+    "verify": { "expression": "(2^4 - 1)/2^4 * 2^(3)" },
+    "marks": 1,
+    "hint": "Use the largest positive mantissa and the largest positive exponent.",
+    "explanation": "The largest mantissa is 01111, worth 0.9375, and the largest exponent is 011, worth 3, so the largest number is 0.9375 × 2^3 = 7.5.",
+    "facts": [
+      {
+        "statement": "In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
+        "ask": "In a two's complement fixed point mantissa with the binary point after the first bit, what is each bit worth?"
+      },
+      {
+        "statement": "The largest value a 3-bit two's complement integer can hold is 0 followed by 2 ones, which is 3.",
+        "ask": "What is the largest value a 3-bit two's complement integer can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-largest-value", "version": 1, "seed": 9 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-largest-value v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-largest-value (version 1, seed 9) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the largest positive mantissa times 2 to the largest exponent, and the mantissa, exponent and product the explanation states are right."
+        }
+      ]
+    }
+  }
+]

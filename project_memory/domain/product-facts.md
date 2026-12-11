@@ -1508,7 +1508,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
 - Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
-  test job 30 (usually 13-17), the maths engine (Python) tests 20 (usually 5-7, #800), the
+  test job 30 (usually 13-17), the maths engine (Python) tests 30 (usually 12-15, G23), the
   Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
   5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
   `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
@@ -1592,6 +1592,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
+  adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
+  bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
+  (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
+  needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
+  honest families, so it is a short-lesson candidate for the owner.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes
