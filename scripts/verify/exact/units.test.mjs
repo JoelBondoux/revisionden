@@ -179,3 +179,13 @@ test('knows a concentration by mass (g/dm³) and the chemistry units around it',
   // It has the dimension of density; a wrong unit is still named by the first, usual name.
   assert.match(checkUnit('g/dm³', 'mass').error, /is a density unit, not mass/);
 });
+
+// S8 (2026-12-11): GCSE Physics asks for a specific latent heat, in J/kg or kJ/kg.
+test('knows a specific latent heat (J/kg, kJ/kg) and tells it from an energy', () => {
+  assert.deepEqual(checkUnit('J/kg', 'specific_latent_heat'), { ok: true });
+  assert.deepEqual(checkUnit('kJ/kg', 'specific_latent_heat'), { ok: true });
+  assert.equal(checkUnit('J', 'specific_latent_heat').ok, false);
+  assert.equal(checkUnit('J/kg', 'energy').ok, false);
+  assert.equal(checkUnit('kg', 'specific_latent_heat').ok, false);
+  assert.deepEqual(checkUnit('kJ', 'energy'), { ok: true });
+});

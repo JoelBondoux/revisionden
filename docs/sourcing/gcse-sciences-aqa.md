@@ -157,7 +157,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 255 draft template items from 51 templates (17 relations, each asked three ways). Batch 1:
+- 285 draft template items from 57 templates (19 relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -165,7 +165,9 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
   pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
   potential difference. Decimals batch: force = extension × spring constant, and potential
-  difference and charge flow again with a current to one decimal place. `docs/TEMPLATES.md`, preview
+  difference and charge flow again with a current to one decimal place. Sixth batch
+  (2026-12-11): moment = force × distance (separate-only) and thermal energy for a change of
+  state = mass × specific latent heat, with no material named. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
