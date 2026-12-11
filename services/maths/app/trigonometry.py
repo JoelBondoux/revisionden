@@ -23,7 +23,7 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 from sympy import Abs, Expr, Poly, S, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, parts_domain, read, real_here, written_here
+from app.calculus import letter, number_as_written, parts_domain, read
 from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -39,14 +39,11 @@ def _number(check: dict, name: str) -> Expr:
     text = check[name]
     if not isinstance(text, str):
         raise ValueError(f"{name} must be a number written as text")
-    number = read(text)
-    if read(text, evaluate=False).free_symbols:          # as written: 3x/x is not the number 3
-        raise ValueError(f"{name} must be a real number, with no letter in it")
+    read(text)                               # the reader's own refusals, in its own words
     try:
-        written_here(text, {}, name)
-        return real_here(number, what=name)
+        return number_as_written(text)       # the engine's one rule: no letter, real in every part
     except ValueError as err:
-        raise ValueError(f"{name} must be a real number") from err
+        raise ValueError(f"{name} must be a real number, with no letter in it") from err
 
 
 def _positive(check: dict, name: str) -> Expr:
@@ -73,10 +70,7 @@ def _in_unit(value: Expr, unit: str) -> Expr:
 def _compare(check: dict, value: Expr, what: str) -> str | None:
     # A number as written, like the givens: no letter in it (6x/x is not 6), and real in every
     # part (6 + sqrt(-1) - sqrt(-1) is not 6).
-    if read(check["answer"], evaluate=False).free_symbols:
-        raise ValueError(f"{check['answer']} must be a number, with no letter in it")
-    written_here(check["answer"], {}, check["answer"])
-    if same_value(value, read(check["answer"])):
+    if same_value(value, number_as_written(check["answer"])):
         return None
     return f"{check['answer']} is not {what}"
 
