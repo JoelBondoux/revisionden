@@ -6,3 +6,9 @@
   students until approved.
 - Blind answer: items that opt in to roots mode are compared by the maths engine, failing closed
   when the answer cannot be read.
+
+### Fixed
+
+- Blind answer: the examples that show a checking model how to type an answer are no longer the
+  answer to any question. Five earlier passes that had been shown their own answer were withdrawn
+  (three complex numbers questions, two roots questions); those questions wait for a fresh check.

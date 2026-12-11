@@ -1284,14 +1284,6 @@
           "result": "pass",
           "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
           "at": "2026-12-01T10:20:42Z"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:23:23Z",
-          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer. Second run. First run (2026-12-01): fail, model answered \"alpha^2 + beta^2 - p^2 + 2q = 0\": the instruction given to the model asked for an equation ending in = 0 on every roots item, so it wrapped the right expression in an equation. The instruction was corrected (an equation only when the question asks for one) and the item was run once more"
         }
       ]
     }
@@ -1448,14 +1440,6 @@
           "result": "pass",
           "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
           "at": "2026-12-01T10:20:42Z"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:23:28Z",
-          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer. Second run. First run (2026-12-01): fail, model answered \"alpha^2 + beta^2 + gamma^2 - (p^2 - 2q) = 0\": the instruction given to the model asked for an equation ending in = 0 on every roots item, so it wrapped the right expression in an equation. The instruction was corrected (an equation only when the question asks for one) and the item was run once more"
         }
       ]
     }

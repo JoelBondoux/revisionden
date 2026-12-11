@@ -352,8 +352,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
@@ -988,8 +988,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
   check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
   individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
-  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
-  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agreed, 12 did not and each keyed answer
+  was recomputed; 3 of the passes were withdrawn on 2026-12-11 (below), so 117 are on record. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
   that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
   quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
   check not run.
@@ -1003,8 +1003,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   how planes meet); the engine cannot derive those, and they are listed in the sourcing record
   for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
   each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
-  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
-  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 7 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
 - A-Level Further Maths items, roots of polynomials (S7, 2026-12-01): 28 draft items for D1 and D2
@@ -1013,7 +1013,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   roots mode (from the coefficients, without solving the equation): 15 numeric and 13 worked maths
   (4 answers in letters, 9 equations, each accepted as any non-zero multiple). No multiple choice.
   All 28 quotes exact. Every key was also recomputed from the numerical roots. Blind answer (OpenAI
-  only): 20 agree, 8 do not (model arithmetic slips, listed in the sourcing record). Adversarial
+  only): 20 agreed, 8 did not (model arithmetic slips, listed in the sourcing record); 2 of the
+  passes were withdrawn on 2026-12-11, so 18 are on record. The blind-answer instruction's notation
+  examples had been the keyed answer of five items (B1-0002, B5-0010, B9-0001, D1-0016, D1-0018):
+  the examples were replaced, a test now forbids an example that is any item's key, and those five
+  wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5

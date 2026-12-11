@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, mathsChecks } from './validate.mjs';
+import { blindAnswerPrompt, MODE_EXAMPLES } from '../verify/blind-answer.mjs';
 import { createPythonChecker } from './maths-engine.mjs';
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
@@ -306,4 +307,23 @@ test('docs/WORKSTREAMS.md has exactly one S7 row', () => {
     'utf8',
   );
   assert.equal(table.split('\n').filter((line) => line.startsWith('| S7 ')).length, 1);
+});
+
+test('the blind-answer instructions never hand the model the keyed answer of an item', () => {
+  // The notation examples in the instructions (complex, matrix and roots modes) must not be the
+  // answer the model is supposed to work out for itself.
+  const squash = (text) => String(text).replace(/\s+/g, '');
+  const given = [];
+  for (const { data } of items) {
+    const examples = MODE_EXAMPLES[data.verify?.mode];
+    if (!examples) continue;
+    // The examples really are what the model is shown for this item.
+    if (data.type === 'worked_maths')
+      for (const example of examples) assert.ok(blindAnswerPrompt(data).prompt.includes(example));
+    const keys = data.answer.solutions ?? [data.answer.expression ?? data.answer.value];
+    for (const key of keys)
+      if (examples.some((example) => squash(example) === squash(key)))
+        given.push(`${data.id}: ${key}`);
+  }
+  assert.deepEqual(given, []);
 });
