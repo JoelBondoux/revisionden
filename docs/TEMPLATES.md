@@ -398,6 +398,25 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
+ceiling 6). Each asks a different thing and has its own family:
+
+- `hexadecimal-largest` (`cs-hex-largest`, multiple choice): "Which of these hexadecimal numbers
+  has the largest value: B6, 73, C1 or C6?" The top two share a first digit, so the second digit
+  decides. The recheck reads the numbers back from the question, checks they are the options,
+  works out each value with its own place-value sum and checks the marked option and the denary
+  values the explanation gives.
+- `hexadecimal-digit-value` (`cs-hex-digit-value`, numeric): "In the hexadecimal number E77, what
+  is the digit E worth in denary?" The digit appears once and is in the 16s or 256s place; never 0,
+  or 1 (its worth would be a place value the hint names). The recheck works out the place and the
+  product and checks the explanation's working.
+- `hexadecimal-digits-needed` (`cs-hex-digits-needed`): "How many hexadecimal digits are needed to
+  write the denary number 2784?" The count (2 to 4) never equals the number of denary digits. The
+  recheck converts by repeated division and checks the capacities and the hexadecimal form the
+  explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
+- Not built (they do not ask a different thing): converting to or from binary or denary (that is
+  1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
 ## A-Level Computer Science, strand 6b: linked lists and hash tables (S5, 2026-12-10)
 
 `app/templates/alevel_cs_structures.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
