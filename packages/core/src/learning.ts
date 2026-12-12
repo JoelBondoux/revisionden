@@ -29,7 +29,7 @@ import {
   type Rounding,
 } from './answer-format';
 import { sameAnswer } from './answer-normalise';
-import { spreadLookAlikes } from './look-alikes';
+import { arrangeApart, spreadLookAlikes } from './look-alikes';
 
 // ---------------------------------------------------------------------------------------------
 // Content gate
@@ -194,6 +194,8 @@ export interface StartingTestCandidate {
   type: ItemType;
   /** F42: its look-alike group (`lookAlikeGroup`); missing means it looks like nothing else. */
   group?: string;
+  /** F44: its look-alike family (`lookAlikeFamily`), for order only; missing means its group. */
+  family?: string;
 }
 
 function shuffle<T>(values: readonly T[], rng: Rng): T[] {
@@ -228,14 +230,17 @@ export function pickStartingTest(
       (c) => c.group ?? `item:${c.itemId}`,
     ),
   );
-  const picked: string[] = [];
+  const picked: StartingTestCandidate[] = [];
   while (picked.length < count && queues.some((q) => q.length > 0)) {
     for (const queue of queues) {
       const next = queue.shift();
-      if (next && picked.length < count) picked.push(next.itemId);
+      if (next && picked.length < count) picked.push(next);
     }
   }
-  return picked;
+  // F44: never two of a look-alike family side by side (order only; the picks stay the same).
+  return arrangeApart(picked, (c) => c.family ?? c.group ?? `item:${c.itemId}`).map(
+    (c) => c.itemId,
+  );
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 import { and, inArray, ne, sql, type SQL } from 'drizzle-orm';
 import {
+  lookAlikeFamily,
   explainSteps,
   INTERACTIVE_PILOT_TAG,
   checkAreaModelPair,
@@ -142,6 +143,20 @@ export interface Marked extends MarkResult {
 /** A line of typed working the engine could not read (F27): not marked, nothing recorded. */
 export interface Unreadable {
   unreadableLine: number;
+}
+
+/**
+ * F44: an item's look-alike family for ordering (`lookAlikeFamily` in core): content's
+ * `look_alike` once content sync stores it, else the question's opening, else its learning point.
+ */
+export function familyOfItem(row: Pick<ItemRow, 'id' | 'learningPoint' | 'body'>): string {
+  const b = row.body as { prompt?: string; front?: string; lookAlike?: string } | null;
+  return lookAlikeFamily({
+    id: row.id,
+    learningPoint: row.learningPoint,
+    lookAlike: b?.lookAlike ?? null,
+    prompt: b?.prompt ?? b?.front ?? null,
+  });
 }
 
 /**

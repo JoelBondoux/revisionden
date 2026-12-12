@@ -14,7 +14,7 @@
 import { z } from 'zod';
 import { LearnItemSchema } from './learning-schemas';
 import { MASTERY_HALF_LIFE_DAYS } from './mastery';
-import { spreadLookAlikes } from './look-alikes';
+import { arrangeApart, spreadLookAlikes } from './look-alikes';
 import { selectNextItems, type Candidate, type TopicState } from './next-item';
 import type { Rng } from './rng';
 import { DAY_MS } from './spaced-repetition';
@@ -81,7 +81,10 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
     ...spreadCards,
     ...spreadLookAlikes(rest, groupOf, [...recent, ...spreadCards.map(groupOf)]),
   ];
-  return [...picked, ...topUp.slice(0, count - picked.length)];
+  // F44: families apart too, carrying on from the last one picked (order only).
+  const familyOf = (c: Candidate) => c.family ?? groupOf(c);
+  const apart = arrangeApart(topUp, familyOf, { lastGroup: picked.map(familyOf).at(-1) });
+  return [...picked, ...apart.slice(0, count - picked.length)];
 }
 
 /** A stable seed for one student's set on one day (FNV-1a hash), so a reload shows the same set. */
