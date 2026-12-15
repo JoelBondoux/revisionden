@@ -332,6 +332,28 @@ test('every trigonometry answer is worked out by the engine from the question', 
   }
 });
 
+test('exponentials and logarithms (F1 to F7) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 7; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-f${n}`) >= 9, `F${n} has too few items`);
+  }
+});
+
+test('every exponentials and logarithms answer is checked by the engine', () => {
+  const methods = new Set(['solve', 'derivative', 'inverse']);
+  const strand = items.filter((d) => /^alevel-maths-f\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric' || d.type === 'worked_maths');
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+    // Either the engine works the answer out by a method, or it evaluates one expression.
+    if (d.verify.method) assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method}`);
+    else assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    // An equation is solved over the real numbers: a logarithm of a negative number is no answer.
+    if (d.verify.method === 'solve') assert.equal(d.verify.real, true, d.id);
+  }
+});
+
 test('a trigonometric equation item states its interval and the unit of the angle', () => {
   const solved = items.filter((d) => d.verify?.method === 'trig_solve');
   assert.ok(solved.length >= 15, `only ${solved.length} items`);

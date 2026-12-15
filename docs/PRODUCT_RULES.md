@@ -537,10 +537,20 @@ with a check constraint). It appears in the family data download. Existing enrol
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
   F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
   J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
-  V, C, Ω and kg m/s, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  V, C, Ω, kg m/s and (F49) T for teslas, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
-  unit is m) or a unit on an item without one stays wrong.
+  unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
+  2026-12-15): a numeric answer from 0 to 1 with no unit and no form (an efficiency) may be typed
+  as the percentage of equal value, `80%` or `80 %` for 0.8. The decimal point moves two places
+  as typed (`80%` is 0.80), and the item's own rounding, significant figures or tolerance then
+  apply. A plain `80` stays wrong, and so does a percentage for any other answer (`250%` for 2.5).
+- **Signed answers (braking; lead ruling 2026-12-15):** the question's wording carries the sign,
+  and marking is strict about it. A braking question asks for "the deceleration" and stores a
+  positive size (2 m/s²); a typed −2 for a deceleration is wrong. Where the direction is the point
+  (the acceleration of a braking car, the gradient of a velocity-time graph), the stored answer is
+  negative (−2 m/s²) and a typed 2 is wrong. There is no global "either sign" rule; a per-item
+  opt-in (`answer.sign: "either"`) would be built only if the lead later rules an item needs it.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well

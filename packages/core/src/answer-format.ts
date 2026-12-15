@@ -94,6 +94,8 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['c'], ['C', 'coulombs', 'coulomb']),
   ...same(['ω'], ['Ω', 'ohms', 'ohm']),
   ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
+  // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
+  ...same(['t'], ['T', 'teslas', 'tesla']),
 };
 
 /** The same spellings under each way the unit may be written in content (lower case keys). */
@@ -370,4 +372,18 @@ function sameDecimal(a: string, b: string): boolean {
 /** A rounded answer: written to the asked accuracy, with exactly the key's value. */
 export function meetsRounding(given: string, expected: string, rounding: Rounding): boolean {
   return showsRounding(given, rounding) && sameDecimal(given, expected);
+}
+
+/**
+ * F51: a percentage typed for a decimal answer ("80%" for 0.8), as the decimal it stands for,
+ * written to the same accuracy ("80%" is "0.80", "12.5%" is "0.125"), or null when `text` is not
+ * a percentage. The decimal point moves two places in the text, so rounding is judged as typed.
+ */
+export function percentAsDecimal(text: string): string | null {
+  const m = /^(\d+)(?:\.(\d+))?\s*%$/.exec(text.trim());
+  if (!m) return null;
+  const decimals = (m[2] ?? '').length + 2;
+  const digits = `${m[1]}${m[2] ?? ''}`.padStart(decimals + 1, '0');
+  const whole = digits.slice(0, -decimals).replace(/^0+(?=\d)/, '');
+  return `${whole}.${digits.slice(-decimals)}`;
 }

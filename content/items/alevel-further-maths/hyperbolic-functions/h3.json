@@ -21,6 +21,10 @@
     ],
     "explanation": "y = arsinh(4/3) means sinh y = 4/3. From the definitions, cosh^2 y - sinh^2 y = 1, so cosh^2 y = 1 + 16/9 = 25/9. cosh y is never negative, so cosh y = 5/3.",
     "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -98,6 +102,10 @@
     ],
     "explanation": "y = arcosh(5/3) means cosh y = 5/3 with y ≥ 0. From the definitions, cosh^2 y - sinh^2 y = 1, so sinh^2 y = 25/9 - 1 = 16/9. Because y ≥ 0, sinh y is not negative, so sinh y = 4/3.",
     "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -175,6 +183,10 @@
     ],
     "explanation": "y = arcosh(5/3) means cosh y = 5/3 with y ≥ 0. Then sinh^2 y = 25/9 - 1 = 16/9 and, as y ≥ 0, sinh y = 4/3. So tanh y = sinh y / cosh y = (4/3)/(5/3) = 4/5.",
     "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -252,6 +264,10 @@
     ],
     "explanation": "y = artanh(5/13) means tanh y = 5/13, so sinh y = (5/13) cosh y. Put this in cosh^2 y - sinh^2 y = 1: cosh^2 y (1 - 25/169) = 1, so cosh^2 y = 169/144 and cosh y = 13/12. Then sinh y = (5/13)(13/12) = 5/12.",
     "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -329,6 +345,10 @@
     ],
     "explanation": "y = artanh(3/5) means tanh y = 3/5, so sinh y = (3/5) cosh y. Put this in cosh^2 y - sinh^2 y = 1: cosh^2 y (1 - 9/25) = 1, so cosh^2 y = 25/16. cosh y is never negative, so cosh y = 5/4.",
     "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -403,6 +423,10 @@
     "marks": 1,
     "explanation": "arsinh x = ln 3 means x = sinh(ln 3) = (3 - 1/3)/2 = 4/3.",
     "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -477,6 +501,10 @@
     "marks": 1,
     "explanation": "arcosh x = ln 2 means x = cosh(ln 2) = (2 + 1/2)/2 = 5/4. (ln 2 is positive, so it is in the range of arcosh.)",
     "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -551,6 +579,10 @@
     "marks": 1,
     "explanation": "artanh x = ln 2 means x = tanh(ln 2) = (2 - 1/2)/(2 + 1/2) = (3/2)/(5/2) = 3/5.",
     "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -625,6 +657,10 @@
     "marks": 1,
     "explanation": "arsinh x = -ln 2 means x = sinh(-ln 2) = (1/2 - 2)/2 = -3/4.",
     "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-hyperbolic-functions",
+      "alevel-further-maths-result-hyperbolic-definitions"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -695,6 +731,7 @@
     "marks": 1,
     "explanation": "arcosh is the inverse of cosh with its domain restricted to x ≥ 0. The range of cosh is cosh x ≥ 1, and the range of a function is the domain of its inverse, so arcosh x is defined for x ≥ 1.",
     "hint": "The domain of an inverse function is the range of the original function.",
+    "relies_on": ["alevel-further-maths-result-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -757,6 +794,7 @@
     "marks": 1,
     "explanation": "cosh is not one to one, because cosh(-x) = cosh x. To define an inverse its domain is restricted to x ≥ 0. That restricted domain becomes the range of the inverse, so arcosh x takes values that are at least 0.",
     "hint": "The range of an inverse function is the domain used for the original function.",
+    "relies_on": ["alevel-further-maths-result-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -819,6 +857,7 @@
     "marks": 1,
     "explanation": "artanh is the inverse of tanh. The range of tanh is -1 < tanh x < 1, and the range of a function is the domain of its inverse, so artanh x is defined for -1 < x < 1.",
     "hint": "The domain of an inverse function is the range of the original function.",
+    "relies_on": ["alevel-further-maths-result-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -886,6 +925,7 @@
     "marks": 1,
     "explanation": "A function has an inverse only if it is one to one. cosh(-x) = (e^-x + e^x)/2 = cosh x, so two different values of x give the same value of cosh x. Restricting the domain to x ≥ 0 makes cosh one to one. sinh and tanh are already one to one, so they need no restriction.",
     "hint": "Compare cosh(-x) with cosh x. What does an inverse function need?",
+    "relies_on": ["alevel-further-maths-result-inverse-hyperbolic-functions"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

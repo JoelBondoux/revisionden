@@ -622,3 +622,54 @@ the ones their working leans on in `relies_on`.
   and say so.
 - Everything is `draft`. The fact-check stage (step 4b) is capped and has not been run for any
   item.
+
+## Items, Pure: exponentials and logarithms (F1 to F7)
+
+64 draft items in `content/items/alevel-maths/pure/exponentials-logarithms/` (`f1.json` to
+`f7.json`): 37 numeric, 16 worked maths and 11 multiple choice. 21 learning points, 3 items each
+(one has 4). Every item has a hint and an explanation. No new engine method was needed.
+
+| Reference | Items | Learning points                                                                                                   |
+| --------- | ----- | ----------------------------------------------------------------------------------------------------------------- |
+| F1        | 9     | values of exponential functions; graph of a to the x; graph of e to the x                                         |
+| F2        | 9     | gradient of e to the kx; gradient at a point; rate of change proportional to the value                            |
+| F3        | 10    | logarithm as the inverse of a power; ln and e as inverses; graph of ln x                                          |
+| F4        | 9     | adding and subtracting logarithms; power law for logarithms; equations with logarithms                            |
+| F5        | 9     | solving a to the x equals b; exact solutions with ln; equations that are quadratics in a power                    |
+| F6        | 9     | graphs for y equals a x to the n; graphs for y equals k b to the x; finding the constants from points on the line |
+| F7        | 9     | exponential growth; exponential decay and half life; long term behaviour and limits of a model                    |
+
+- **Answers.** All 53 numeric and worked items pass the maths engine. 19 are worked out by the
+  engine from the equation or function in the question: `solve` over the real numbers (12),
+  `derivative` (6) and `inverse` (1). The other 34 are numeric items where the engine evaluates
+  one expression. For 27 of those the expression is the question's own numbers put together (a
+  value of a function, a sum of logarithms, a gradient between two points, a power of 10). For
+  the other 7 (an equation answered to 3 significant figures, where `solve` takes no rounding)
+  the expression is the writer's rearrangement, and the engine's `solve` check confirmed at
+  build time that it is the only real solution of the equation as the question gives it; that
+  second check is not stored in the item.
+- **Wrong answers are refused.** Every one of the 53 answers was changed to a wrong one (a digit
+  changed, a solution dropped or 1 added) and `pnpm content:validate` refused all 53.
+- **Equations with logarithms** are solved with `real: true`, so a value that would need the
+  logarithm of a negative number is not a solution; a test holds every `solve` item to that. The three items whose quadratic has a root to reject say so in the explanation.
+- **Logarithms to a base** are written log_2 32 in the prompt and `log(32)/log(2)` for the
+  engine. No item asks the student to type a logarithm law in letters: the engine does not take
+  log(xy) = log x + log y as true for every value (letters are not assumed positive), so law
+  items ask for a number.
+- **Multiple choice (11)** has no engine check. Each was checked by the writer; the graph and
+  long-term-behaviour items were also checked numerically.
+- **Citations.** One DfE citation per item, `supports: ["question"]`, with the quote its content
+  reference has in the topic tree.
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 54 items, 70 facts: 11
+  carry an engine proof (the derivative of e^(kx), dy/dx = ky for y = Ae^(kx), ln 1 = 0). The
+  other 59 have none: the definition of a logarithm, ln as the inverse of e^x, the three laws of
+  logarithms, the two straight-line forms for logarithmic graphs, and how a^x, e^(-kt) and e^(kt)
+  behave. The engine cannot prove a law of logarithms in letters, for the reason above.
+- **Marking note.** The 16 worked items stay draft like the other A-Level worked items.
+
+### Checks run (2026-12-15)
+
+- Quote check: 64 of 64 exact.
+- `pnpm content:validate`: content valid, engine checks included.
+- **Not run:** blind answer, adversarial review and the fact-check stage. Model checks are capped
+  (lead ruling 2026-12-09) and no budget was given for this strand.
