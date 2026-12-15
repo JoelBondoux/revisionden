@@ -37,12 +37,11 @@ from typing import Callable, Iterator
 from sympy import ImmutableMatrix, Integer, Rational, nan, oo, prime, zoo
 
 from app.equivalence import clearly_different, is_zero
-from app.matrices import NotDefined, Value, _is_matrix, evaluate, same_value
+from app.matrices import NotDefined, Value, _is_matrix, evaluate, named, same_value
 from app.notation import normalise
 
 MAX_OPTIONS = 6
 MAX_CLAIMS = 8
-MAX_NAMES = 10
 PREDICATE = re.compile(r"^(defined|parallel|consistent)\s*\((.*)\)$", re.DOTALL)
 
 
@@ -213,20 +212,8 @@ def _decide_one(claim: str, text: str, names: Names, everywhere: bool = False) -
 
 
 def _names(where) -> Names:
-    if where is None:
-        return {}
-    if not isinstance(where, dict) or len(where) > MAX_NAMES:
-        raise ValueError(f"'where' names up to {MAX_NAMES} matrices, each with a single letter")
-    names: Names = {}
-    for name, text in where.items():
-        if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or not isinstance(text, str):
-            raise ValueError("'where' names each matrix with a single letter")
-        conditions: list = []
-        names[name] = _value(text, names, conditions)  # a later name may use the earlier ones
-        if conditions:
-            raise ValueError(f"'where' may not name an inverse or a division that depends on letters ({name}): "
-                             "write the inverse in the claim")
-    return names
+    """The matrices the question names: the one rule, in ``app.matrices.named``."""
+    return named(where)
 
 
 def _choice(check: dict) -> str | None:
