@@ -214,8 +214,9 @@ def _template(rel: Square, unknown: str) -> Template:
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
         # Squaring makes each a step harder than a plain product; the root is the hardest;
-        # a decimal relation is one step harder again.
-        difficulty={"y": 2, "a": 3, "b": 4}[unknown] + (1 if rel.decimal else 0),
+        # a decimal relation is one step harder again, up to four (five is kept for questions
+        # with several separate steps).
+        difficulty=min(4, {"y": 2, "a": 3, "b": 4}[unknown] + (1 if rel.decimal else 0)),
         expected_seconds={"y": 90, "a": 120, "b": 150}[unknown],
         marks=3 if unknown == "b" else 2,
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",

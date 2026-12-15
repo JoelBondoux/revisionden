@@ -3538,7 +3538,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 22.4 ÷ (0.5 × 280) = 0.16, so extension = √0.16 = 0.4 m.
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 22.4 ÷ (0.5 × 280); M1 for √0.16; A1 for 0.4
-- Seed 1, difficulty 5, `gcse-physics-1-1-1-t-elastic-energy-find-extension-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A spring has a spring constant of 160 N/m. The energy transferred in stretching it is 7.2 J. Calculate the extension of the spring. Give your answer in metres (m).
 
@@ -3546,7 +3546,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 7.2 ÷ (0.5 × 160) = 0.09, so extension = √0.09 = 0.3 m.
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 7.2 ÷ (0.5 × 160); M1 for √0.09; A1 for 0.3
-- Seed 2, difficulty 5, `gcse-physics-1-1-1-t-elastic-energy-find-extension-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A spring has a spring constant of 40 N/m. The energy transferred in stretching it is 0.2 J. Calculate the extension of the spring. Give your answer in metres (m).
 
@@ -3554,7 +3554,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 0.2 ÷ (0.5 × 40) = 0.01, so extension = √0.01 = 0.1 m.
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 0.2 ÷ (0.5 × 40); M1 for √0.01; A1 for 0.1
-- Seed 3, difficulty 5, `gcse-physics-1-1-1-t-elastic-energy-find-extension-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A spring has a spring constant of 360 N/m. The energy transferred in stretching it is 7.2 J. Calculate the extension of the spring. Give your answer in metres (m).
 
@@ -3562,7 +3562,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 7.2 ÷ (0.5 × 360) = 0.04, so extension = √0.04 = 0.2 m.
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 7.2 ÷ (0.5 × 360); M1 for √0.04; A1 for 0.2
-- Seed 4, difficulty 5, `gcse-physics-1-1-1-t-elastic-energy-find-extension-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A spring has a spring constant of 240 N/m. The energy transferred in stretching it is 1.2 J. Calculate the extension of the spring. Give your answer in metres (m).
 
@@ -3570,4 +3570,4 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 1.2 ÷ (0.5 × 240) = 0.01, so extension = √0.01 = 0.1 m.
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 1.2 ÷ (0.5 × 240); M1 for √0.01; A1 for 0.1
-- Seed 5, difficulty 5, `gcse-physics-1-1-1-t-elastic-energy-find-extension-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 5, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

@@ -177,7 +177,9 @@ def test_finding_the_squared_quantity_takes_a_square_root_and_is_the_hardest():
 def test_a_decimal_relation_is_one_step_harder_and_a_whole_one_is_not(template):
     rel = _square(template)
     base = {"y": 2, "a": 3, "b": 4}[_unknown(template)]
-    assert template.difficulty == base + (1 if rel.slug == "elastic-energy" else 0)
+    # Capped at 4 (lead, 2026-12-15): 5 is kept for questions with several separate steps.
+    assert template.difficulty == min(4, base + (1 if rel.slug == "elastic-energy" else 0))
+    assert template.difficulty <= 4
     assert rel.decimal == (rel.slug == "elastic-energy")
 
 
@@ -356,7 +358,7 @@ def test_a_decimal_squared_quantity_keeps_an_exact_root():
     assert isinstance(demo, Square)
     for unknown, base in (("y", 2), ("a", 3), ("b", 4)):
         template = _template(demo, unknown)
-        assert template.difficulty == base + 1
+        assert template.difficulty == min(4, base + 1)
         for seed in range(1, 6):
             item = make_item(template, seed, NOW)
             assert re.fullmatch(PLAIN, item["answer"]["value"])

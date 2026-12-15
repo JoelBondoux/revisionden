@@ -470,7 +470,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `kinetic-energy-three-ways`, mass 2 to 20 kg, speed 2 to 12 m/s), relying on
   `gcse-physics-result-kinetic-energy`. Second relation (2026-12-15): energy transferred in
   stretching = 0.5 × spring constant × extension² on the same leaf (3 templates, 15 draft items,
-  family `elastic-energy-three-ways`, difficulty 3, 4 and 5), relying on
+  family `elastic-energy-three-ways`, difficulty 3, 4 and 4: capped at 4), relying on
   `gcse-physics-result-elastic-energy`; extension 0.1 to 0.4 m, spring constant 40 to 400 N/m in
   forties, so the energy ends within one decimal place. A relation that could have one half as
   an answer is refused, because every hint shows the 0.5 of the equation.

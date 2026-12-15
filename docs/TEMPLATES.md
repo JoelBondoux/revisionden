@@ -717,7 +717,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   result could need more than two decimal places is refused. The engine expression uses
   `(1/2)` and `sqrt(...)`, never a decimal; the second check works in whole numbers and
   finds the root by searching the allowed values for the one whose square fits. A decimal
-  relation is one step harder, and a relation that could have one half as an answer is
+  relation is one step harder, capped at difficulty 4 (5 is kept for questions with several
+  separate steps), and a relation that could have one half as an answer is
   refused (every hint shows the 0.5 of the equation, and a hint must not show the answer).
   2 relations, 6 templates, 30 items:
 
