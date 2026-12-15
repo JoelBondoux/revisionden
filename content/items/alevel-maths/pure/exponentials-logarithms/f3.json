@@ -483,7 +483,7 @@
     "options": ["y = 0 (the x-axis)", "x = 0 (the y-axis)", "x = 1", "y = x"],
     "answer": { "option": 1 },
     "marks": 1,
-    "hint": "The graph of y = ln x is the reflection of the graph of y = e^x in the line y = x. Reflect the asymptote of y = e^x.",
+    "hint": "ln x is the inverse of the exponential function with base e, so its graph is the reflection of that graph in the line y = x. Reflect that graph's asymptote.",
     "explanation": "y = ln x is the inverse of y = e^x, so its graph is the reflection of y = e^x in the line y = x. The asymptote y = 0 of y = e^x reflects to x = 0: the graph of ln x gets closer and closer to the y-axis as x gets closer to 0.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F3",
     "checked_by": ["author"],
