@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-01",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-uniform-acceleration-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road speeds up from 6 m/s to 14 m/s with uniform acceleration over a distance of 80 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "speeding-up-three-ways",
+    "answer": { "value": "1", "unit": "m/s²" },
+    "verify": { "expression": "(14**2 - 6**2) / (2 * 80)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (14² − 6²) ÷ (2 × 80)", "A1 for 1"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (14² − 6²) ÷ (2 × 80) = 1 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration v1",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-find-acceleration (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:50Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:52Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-02",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-uniform-acceleration-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road speeds up from 6 m/s to 16 m/s with uniform acceleration over a distance of 110 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "speeding-up-three-ways",
+    "answer": { "value": "1", "unit": "m/s²" },
+    "verify": { "expression": "(16**2 - 6**2) / (2 * 110)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (16² − 6²) ÷ (2 × 110)", "A1 for 1"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (16² − 6²) ÷ (2 × 110) = 1 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration v1",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-find-acceleration (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:53Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:54Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-03",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-uniform-acceleration-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road speeds up from 2 m/s to 18 m/s with uniform acceleration over a distance of 32 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "speeding-up-three-ways",
+    "answer": { "value": "5", "unit": "m/s²" },
+    "verify": { "expression": "(18**2 - 2**2) / (2 * 32)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (18² − 2²) ÷ (2 × 32)", "A1 for 5"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (18² − 2²) ÷ (2 × 32) = 5 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration v1",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-find-acceleration (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:55Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:57Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-04",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-uniform-acceleration-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road speeds up from 9 m/s to 19 m/s with uniform acceleration over a distance of 140 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "speeding-up-three-ways",
+    "answer": { "value": "1", "unit": "m/s²" },
+    "verify": { "expression": "(19**2 - 9**2) / (2 * 140)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (19² − 9²) ÷ (2 × 140)", "A1 for 1"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (19² − 9²) ÷ (2 × 140) = 1 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration v1",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-find-acceleration (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:58Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:01:59Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-05",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-uniform-acceleration-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road speeds up from 8 m/s to 10 m/s with uniform acceleration over a distance of 6 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "speeding-up-three-ways",
+    "answer": { "value": "3", "unit": "m/s²" },
+    "verify": { "expression": "(10**2 - 8**2) / (2 * 6)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (10² − 8²) ÷ (2 × 6)", "A1 for 3"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (10² − 8²) ÷ (2 × 6) = 3 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-uniform-acceleration-find-acceleration v1",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-find-acceleration (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T09:01:39Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:02:00Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T09:02:02Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
