@@ -1352,9 +1352,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   point, height and gradient must be a fraction, and then each step is exact. A step that meets
   anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
   a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), a fraction of more than 2,000 digits, a rounding too
-  close to call (an exact value that is off a boundary by less than the 50 figures the shared
-  rounding reads) or a value too large for the rounding asked for is an error. Bounds: a function of
+  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  exact value to the one rounding rule, which is exact, so a value is rounded however large it is
+  and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
+  two cases were refused); an approximation is never rounded or compared. Bounds: a function of
   at most 200 operations and degree 50 as written, no point or value above 10^100. Iteration uses
   `sequence` (`first`, `next`) and a change of sign the fact kind `sign_change`.
   `docs/VERIFICATION.md`, "Numerical methods".

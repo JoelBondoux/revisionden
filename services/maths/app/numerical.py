@@ -13,13 +13,13 @@ or a step that leaves the function's domain (the last step included), is an erro
 
 What bounds the work: at most 100 strips and 10 steps; a function of at most 200 operations and
 degree 50 as written; no point or value above 1e100 (found in floating point before any exact
-work); and Newton-Raphson fractions of at most 2,000 digits.
+work); and Newton-Raphson fractions of at most 2,000 digits. Rounding is the engine's one rule
+(``content_check._rounded``), which is exact and has its own bound (2,000 figures); both methods
+hand it an exact value, never an approximation.
 """
 import math
 
-from sympy import (
-    Expr, Float, Integer, Interval, N, PrecisionExhausted, Rational, S, count_ops, lambdify,
-)
+from sympy import Expr, Float, Interval, N, S, count_ops, lambdify
 
 from app.calculus import (
     MAX_SUBSTITUTED_DEGREE, differentiate, number_as_written, read, same, value_at, variable_of,
@@ -31,12 +31,6 @@ MAX_STEPS = 10
 MAX_SIZE = 200            # operations in the function as written
 MAX_VALUE = 1e100         # a value above this is refused before any exact work
 MAX_EXACT_DIGITS = 2000   # a Newton-Raphson fraction longer than this is not followed
-PRECISION = 60            # significant figures a non-fraction trapezium estimate is settled to (twice)
-TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not decided
-MAX_WORKING = 1000        # significant figures SymPy may use to get the figures asked for
-SEEN = Rational(1, 10**48)      # what 50 significant figures show of an exact value, with margin
-MAX_ROUNDED_EXACT = 10**40      # rounding is decided on 50 significant figures (content_check)
-MAX_ROUNDED_NUMERIC = 10**15    # ... and a settled value is not trusted past that
 
 
 def _number(value, name: str) -> Expr:
@@ -117,74 +111,28 @@ def _ordinates(check: dict) -> tuple[list[Expr], Expr]:
     return [value_at(function, x, point, written=text) for point in points], width
 
 
-def _is_numeric(value: Expr) -> bool:
-    return isinstance(value, Float) or value.has(Float)
-
-
-def _magnitude(value: Expr) -> int:
-    """The power of ten of a number's first figure (2 for 123.4, -2 for 0.05), exactly: a
-    floating point logarithm puts 0.0999...9 in the wrong decade."""
-    value = abs(value if value.is_Rational else Rational(str(N(value, 2 * PRECISION))))
-    power = len(str(int(value.p))) - len(str(int(value.q)))
-    return power if value >= Rational(10) ** power else power - 1
-
-
-def _comparable(value: Expr, check: dict, numeric: bool | None = None) -> Expr:
-    """A value is only compared to a rounding it can be trusted to: not so large that the rounded
-    digit is beyond the figures held, and, when followed numerically, not on a rounding boundary."""
-    places = check.get("decimal_places")
-    if places is None:
-        figures = check.get("significant_figures")
-        if figures is None or value == 0:
-            return value
-        places = figures - 1 - _magnitude(value)
-    numeric = _is_numeric(value) if numeric is None else numeric
-    scaled = (Rational(str(N(value, 2 * PRECISION))) if _is_numeric(value) else value
-              ) * Rational(10) ** places
-    if scaled.is_real is not True or abs(scaled) >= (
-            MAX_ROUNDED_NUMERIC if numeric else MAX_ROUNDED_EXACT):
-        raise ValueError("the value is too large to compare to that accuracy")
-    distance = abs(scaled - (Integer(int(scaled // 1)) + Rational(1, 2)))
-    # A numerical value is not trusted within TIE of a boundary. An exact value is right wherever
-    # it is, but the shared rounding (content_check._rounded) reads it to 50 significant figures:
-    # a value that is off a boundary by less than those figures show would be rounded as if on it.
-    if (distance < TIE) if numeric else (0 < distance < max(abs(scaled), Integer(1)) * SEEN):
-        raise ValueError("the value is too close to a rounding boundary to decide")
+def _exact(value: Expr, what: str) -> Expr:
+    """Both methods work in exact values, and the one rounding rule (``content_check._rounded``)
+    is exact for them: a fraction wherever its digits are, anything else to figures that are
+    right or an error. An approximation has no such guarantee, so it is never handed on."""
+    if isinstance(value, Float) or value.has(Float):
+        raise ValueError(f"{what} is not exact here, so it is not compared")
     return value
 
 
 def trapezium_value(check: dict) -> Expr:
     ordinates, width = _ordinates(check)
     value = width / 2 * (ordinates[0] + ordinates[-1] + 2 * sum(ordinates[1:-1], S.Zero))
-    # Only a rounding needs the estimate as figures. A tolerance is compared against the exact
-    # estimate (ordinates e and e give exactly e), like an answer with no rounding at all.
-    if value.is_Rational or not ("decimal_places" in check or "significant_figures" in check):
-        return _comparable(value, check)
-    # Surds and logarithms that nearly cancel: the estimate is settled to figures that are right
-    # (or refused) before the shared rounding, which works on 50 figures, sees it.
-    return _comparable(Rational(str(_to(value, 2 * PRECISION))), check, numeric=True)
+    return _exact(value, "the trapezium rule estimate")
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
     answer = number_as_written(check["answer"])
-    if _is_numeric(value):
-        raise ValueError(f"{what} is not a fraction here: give decimal_places or "
-                         "significant_figures to compare it")
     return None if same(value, answer) else f"{check['answer']} is not {what}"
 
 
 def trapezium(check: dict) -> str | None:
     return _compare(check, trapezium_value(check), "the trapezium rule estimate")
-
-
-def _to(value: Expr, precision: int) -> Expr:
-    """An exact expression worked out to this many significant figures, or an error: SymPy raises
-    its working precision until the figures asked for are right, and says so when it cannot
-    (a difference it cannot tell from zero)."""
-    try:
-        return value.evalf(precision, maxn=MAX_WORKING, strict=True)
-    except PrecisionExhausted as err:
-        raise ValueError("the value cannot be followed accurately enough to compare it") from err
 
 
 def _iterate(check: dict) -> Expr:
@@ -229,11 +177,11 @@ def _a_fraction(value: Expr, what: str, x, point: Expr) -> Expr:
 
 
 def newton_raphson_value(check: dict) -> Expr:
-    return _comparable(_iterate(check), check)
+    return _exact(_iterate(check), "the Newton-Raphson value")
 
 
 def newton_raphson(check: dict) -> str | None:
-    return _compare(check, _iterate(check), "the Newton-Raphson value")
+    return _compare(check, newton_raphson_value(check), "the Newton-Raphson value")
 
 
 KINDS = {"trapezium": trapezium, "newton_raphson": newton_raphson}
