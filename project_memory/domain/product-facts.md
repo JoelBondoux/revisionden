@@ -1097,11 +1097,26 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
-  Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
-  mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
-  document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
-  follow-up. Sourcing record: `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (444 in all):
+  algebra and functions (B1 to B11), 120 draft items in
+  `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
+  coordinate geometry (C1 to C4), 67 draft items in
+  `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with at least 3 items
+  each; differentiation (G1 to G6), 69 draft items in
+  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each;
+  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
+  learning points with 3 items each; sequences and series (D1 to D6), 61 draft items in
+  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
+  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
+  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
+  numeric or worked answer is worked out or checked by the maths engine from the question itself
+  (none is author-checked). 206 items list `facts` and the fact-check stage has not been run. None
+  can be served: they stay draft, and A-Level items are not live-markable until the app sends the
+  engine's options (F27 part two, F48). Rule for this subject: no Pearson document is fetched,
+  stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
+  `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
+  holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
+  `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
