@@ -7,6 +7,7 @@ from the question text.
 import json
 import re
 from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -26,8 +27,12 @@ QUANTITY_KINDS = {"energy", "mass", "length", "gravitational_field_strength",
                   "specific_heat_capacity", "temperature",
                   "force", "magnetic_flux_density", "current"}
 # The largest number a question of each relation may show.
-LARGEST = {"gpe": 5000, "heat-capacity": 300000, "conductor": 5000}
+LARGEST = {"gpe": 5000, "heat-capacity": 300000, "conductor": 10}
 WHOLE = r"[1-9]\d*"
+# A plain exact decimal: a leading digit, no leading zeros, at most two places, no trailing zero.
+PLAIN = r"(?:0|[1-9]\d*)(?:\.\d|\.\d[1-9])?"
+# Relations with a factor given to one decimal place (realistic sizes, lead ruling 2026-12-15).
+DECIMALS = {"conductor"}
 
 
 def _leaves(nodes):
@@ -98,7 +103,8 @@ def test_items_are_drafts_that_rely_on_a_signed_off_result(template):
     assert item["relies_on"] == [_product(template).result]
     assert RESULTS[item["relies_on"][0]]["verification"]["status"] == "verified"
     assert set(item["answer"]) == {"value", "unit"}
-    assert re.fullmatch(WHOLE, item["answer"]["value"])
+    written = PLAIN if _product(template).slug in DECIMALS else WHOLE
+    assert re.fullmatch(written, item["answer"]["value"])
     assert item["verification"]["status"] == "draft"
     assert "facts" not in item
     assert item["exact"]["quantity"] in QUANTITY_KINDS
@@ -129,7 +135,8 @@ def test_finding_the_product_is_a_substitution_and_the_rest_are_rearrangements(t
     substitutes = template.id.endswith("find-" + names[0].replace(" ", "-"))
     assert ("substitute" in template.tags) == substitutes
     assert ("rearrange" in template.tags) == (not substitutes)
-    assert template.difficulty == (1 if substitutes else 2)
+    # A decimal relation is one step harder.
+    assert template.difficulty == (1 if substitutes else 2) + (product.slug in DECIMALS)
     assert item["explanation"].startswith(equation.capitalize())
     assert (", so " in item["explanation"]) == (not substitutes)
     assert ("÷ (" in item["explanation"]) == (not substitutes)
@@ -188,6 +195,10 @@ def test_a_conductor_question_says_the_wire_is_at_right_angles_to_the_field(temp
     for seed in range(1, COURSE.count + 1):
         item = make_item(template, seed, NOW)
         assert "at right angles to a magnetic field" in item["prompt"]
+        # Sizes a school experiment could have: under a tesla, under a metre, a few amperes.
+        params = draw_params(template, seed)
+        assert 1 <= params["a"] <= 9 and 1 <= params["c"] <= 9 and 2 <= params["b"] <= 10
+        assert PRODUCTS[2].a.places == 1 and PRODUCTS[2].c.places == 1 and not PRODUCTS[2].b.places
         assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
 
 
@@ -212,7 +223,8 @@ def test_the_field_strength_is_given_in_the_question_and_no_real_planet_is_named
 @ALL
 def test_a_wrong_answer_is_caught(template):
     def wrong(q):
-        return {**q, "answer": {**q["answer"], "value": str(int(q["answer"]["value"]) + 1)}}
+        whole, dot, rest = q["answer"]["value"].partition(".")
+        return {**q, "answer": {**q["answer"], "value": str(int(whole) + 1) + dot + rest}}
     with pytest.raises(GenerationError):
         make_item(_broken(template, wrong), 1, NOW)
 
@@ -246,7 +258,7 @@ def test_a_question_in_other_words_is_refused(template):
 
 # Standing row: what happens with a non-number (1/0, oo, nan) in any input?
 @ALL
-@pytest.mark.parametrize("bad", ["1/0", "oo", "nan", "zoo", "", "12 N", "-3", "012", "2.5"])
+@pytest.mark.parametrize("bad", ["1/0", "oo", "nan", "zoo", "", "12 N", "-3", "012", "2.555"])
 def test_a_non_number_answer_is_refused_not_crashed_on(template, bad):
     def wrong(q):
         return {**q, "answer": {**q["answer"], "value": bad}}
@@ -280,15 +292,22 @@ def test_every_possible_draw_gives_whole_numbers_within_school_sizes(template):
                 shown = re.findall(r"\d+(?:\.\d+)?", q["prompt"].split("Give your")[0])
                 shown.append(q["answer"]["value"])
                 assert len(shown) == 4, q["prompt"]
-                assert all(re.fullmatch(WHOLE, n) for n in shown), q["prompt"]
-                largest = LARGEST[_product(template).slug]
-                assert all(2 <= int(n) <= largest for n in shown), q["prompt"]
+                slug = _product(template).slug
+                if slug in DECIMALS:
+                    assert all(re.fullmatch(PLAIN, n) for n in shown), q["prompt"]
+                    assert all(Fraction(1, 100) <= Fraction(n) <= LARGEST[slug] for n in shown)
+                else:
+                    assert all(re.fullmatch(WHOLE, n) for n in shown), q["prompt"]
+                    assert all(2 <= int(n) <= LARGEST[slug] for n in shown), q["prompt"]
 
 
-def test_the_engine_expression_is_whole_numbers_only():
+def test_the_engine_expression_is_whole_numbers_or_fractions_never_decimals():
     for template in TEMPLATES:
         expression = make_item(template, 1, NOW)["verify"]["expression"]
-        assert re.fullmatch(r"\d+ \* \d+ \* \d+|\d+ / \(\d+ \* \d+\)", expression), expression
+        if _product(template).slug in DECIMALS:
+            assert re.fullmatch(r"[\d()/ *]+", expression), expression
+        else:
+            assert re.fullmatch(r"\d+ \* \d+ \* \d+|\d+ / \(\d+ \* \d+\)", expression), expression
 
 
 def test_the_template_code_uses_no_floats():

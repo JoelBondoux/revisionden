@@ -441,6 +441,22 @@ ceiling 6). Each asks a different thing and has its own family:
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
 
+More shift and mask forms on 1.4.1 (i) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and declares the same fact as its forward form:
+
+- `mask-which-op` (`cs-mask-which-op`, multiple choice, `MASK_RULES`): "Which operation turns the
+  8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?" Drawn only
+  when the three operations give three different results. The recheck works out all three with
+  Python's own bit operators, checks exactly one matches and is marked, and checks the three
+  results the explanation states.
+- `shift-before` (`cs-shift-before`, `SHIFT_FILL`): "An 8-bit register is given a logical shift
+  left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold
+  before the shift?" Logical shifts left and right only (an arithmetic shift right cannot be
+  undone this way). The recheck checks the filled bits are 0s, shifts back with Python's
+  operators and checks the earlier value the explanation gives.
+- Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
+  back) and "what does a left shift multiply by" (a rule recall, not a working).
+
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
 (`FORM_ESTABLISHED`, version 1):
@@ -660,9 +676,17 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
   no material is named, since a material's value is a fact that needs its own source. The
   units checker gained `specific_heat_capacity` (J/kg °C). Every
-  force-on-a-conductor question says the wire is at right angles to the field; its numbers are
-  whole (2 to 6 T, 2 to 8 m), which is larger than a classroom experiment, and the units
-  checker gained `magnetic_flux_density` and the unit T (tesla).
+  force-on-a-conductor question says the wire is at right angles to the field; it uses sizes a
+  school experiment could have (0.1 to 0.9 T, 2 to 10 A, 0.1 to 0.9 m, so forces from 0.02 N
+  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla).
+
+  One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
+  to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
+  rounded and no answer carries a tolerance: at most two of the three factors may be
+  decimals, so the product always ends within two decimal places, and a relation that could
+  need more is refused when it is declared. The engine expression is written in fractions,
+  the second check works in whole tenths and hundredths, and a decimal relation is one
+  difficulty step harder. The force on a conductor is the first relation to use them.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
