@@ -447,6 +447,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
+  definition-route standard result: "When an object slows down, its acceleration in the direction
+  it is moving is negative. Its deceleration is the size of that acceleration, written as a
+  positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s²." The DfE subject
+  content names decelerations (page 37) but does not define the term, so the row rests on that
+  bullet (quote check exact) and needs the owner's individual approval (decision 0008), not yet
+  given. The physics file is 29 results: 28 verified equations and this draft. No braking
+  question is written until it is approved.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The

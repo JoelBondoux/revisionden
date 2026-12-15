@@ -126,7 +126,7 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
   and `small_angle` take the expression. Numerical methods: `trapezium` takes the function, limits and
   number of strips (or the ordinates and strip width) and `newton_raphson` the function, start and number of steps;
-  an iteration x_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
+  an iteration x\_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -253,6 +253,8 @@ Combined Science subject is not built yet; the proposal is
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 `content/items/gcse-physics/templated/` holds the first 470 draft physics calculation items (94
+It also holds one draft definition, deceleration, waiting for the owner's individual approval.
+`content/items/gcse-physics/templated/` holds the first 455 draft physics calculation items (91
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
