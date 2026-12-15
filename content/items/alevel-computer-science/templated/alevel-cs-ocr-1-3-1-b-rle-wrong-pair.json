@@ -1,0 +1,401 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-01",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["5B"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are CCC, EEEEE, B, AAAAAA and BBBBBB, so the right encoding is 3C5E1B6A6B. The student wrote 5B where it should be 6B, so the wrong pair is 5B.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-02",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded ECCCCBB as 1E4C3B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["3B"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are E, CCCC and BB, so the right encoding is 1E4C2B. The student wrote 3B where it should be 2B, so the wrong pair is 3B.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-03",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded BBBCCCCCAAAAAC as 3B5C4A1C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["4A"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are BBB, CCCCC, AAAAA and C, so the right encoding is 3B5C5A1C. The student wrote 4A where it should be 5A, so the wrong pair is 4A.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-04",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded CCCCCCEEECCDCCCCC as 6C4E2C1D5C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["4E"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are CCCCCC, EEE, CC, D and CCCCC, so the right encoding is 6C3E2C1D5C. The student wrote 4E where it should be 3E, so the wrong pair is 4E.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-05",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded ABBBAAAA as 1A3B3A using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["3A"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are A, BBB and AAAA, so the right encoding is 1A3B4A. The student wrote 3A where it should be 4A, so the wrong pair is 3A.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-06",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded EEDEECCCCBBBBB as 2E1D2E3C5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["3C"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are EE, D, EE, CCCC and BBBBB, so the right encoding is 2E1D2E4C5B. The student wrote 3C where it should be 4C, so the wrong pair is 3C.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-07",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-wrong-pair",
+    "expected_seconds": 120,
+    "prompt": "A student encoded CCCCDDDDCC as 4C3D2C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?",
+    "look_alike": "cs-rle-wrong-pair",
+    "answer": { "accepted": ["3D"] },
+    "marks": 1,
+    "hint": "Encode the text yourself, then compare the two encodings pair by pair.",
+    "explanation": "The runs are CCCC, DDDD and CC, so the right encoding is 4C4D2C. The student wrote 3D where it should be 4D, so the wrong pair is 3D.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-wrong-pair v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-wrong-pair (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one pair of the student's encoding differs from the right encoding, that pair is the answer, and the right encoding the explanation gives is right."
+        }
+      ]
+    }
+  }
+]

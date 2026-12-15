@@ -47,14 +47,14 @@ Run it with ``python -m app.content_check`` from ``services/maths``.
 import json
 import re
 import sys
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 from typing import Callable, TextIO
 
-from sympy import N, Rational, sstr
+from sympy import Float, N, PrecisionExhausted, Rational, simplify, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, differential, equation, facts, functions, matrices,
-    matrix_choice, partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
+    matrix_choice, numerical, partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
@@ -73,20 +73,105 @@ def _solve(check: dict) -> str | None:
     return f"solutions {check['solutions']} do not solve {check['equation']}"
 
 
-def _rounded(value, check: dict) -> Decimal:
-    """The value rounded half up to the check's decimal places or significant figures."""
-    exact = Decimal(str(N(value, 50)))
+START_GUARD = 30                # figures worked out past the rounded digit, to begin with
+MAX_FIGURES = 2000              # ... and the most ever worked out to decide one rounding
+
+
+def _first_figure(value: Rational) -> int:
+    """The power of ten of a fraction's first figure (2 for 123.4, -2 for 0.05), exactly: a
+    logarithm in floating point puts 0.0999...9 in the wrong decade."""
+    value = abs(value)
+    power = len(str(int(value.p))) - len(str(int(value.q)))
+    return power if value >= Rational(10) ** power else power - 1
+
+
+def _places(value: Rational, check: dict) -> int:
+    """How many decimal places the check rounds this fraction to."""
     places = check.get("decimal_places")
     if places is None:
         figures = check["significant_figures"]
-        places = figures - 1 - exact.adjusted() if exact else figures - 1
-    return exact.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+        places = figures - 1 - _first_figure(value) if value else figures - 1
+    return places
+
+
+def _round_fraction(value: Rational, places: int) -> Decimal:
+    """A fraction rounded half up (a half goes away from zero) to these places, exactly: whole
+    number arithmetic, so no figure of the value is ever dropped before the rounding."""
+    scaled = abs(value) * Rational(10) ** places
+    whole = int((scaled + Rational(1, 2)) // 1)
+    digits = tuple(int(d) for d in str(whole))
+    return Decimal((1 if value < 0 and whole else 0, digits, -places))
+
+
+def _to_a_boundary(value: Rational, places: int) -> Rational:
+    """How far the fraction is from the nearest value that rounds either way, in units of the
+    rounded digit."""
+    scaled = abs(value) * Rational(10) ** places
+    return abs(scaled - (int(scaled // 1) + Rational(1, 2)))
+
+
+def _rounded(value, check: dict) -> Decimal:
+    """The value rounded half up to the check's decimal places or significant figures.
+
+    The one rounding rule, and it is exact. A fraction is rounded in whole number arithmetic. Any
+    other value (a surd, a logarithm, pi) is worked out to figures that are right (SymPy's strict
+    evaluation: it raises its precision until they are, and says so when it cannot), and to more
+    of them until what is left unknown is smaller than the value's distance from a rounding
+    boundary. A value that cannot be told from a boundary is an error, never a guess."""
+    if value.is_Rational:
+        return _round_fraction(value, _places(value, check))
+    if value.has(Float):
+        # Already an approximation: every figure it holds is taken as written.
+        value = Rational(str(N(value, 50)))
+        return _round_fraction(value, _places(value, check))
+    if value.is_real is not True:
+        raise ValueError("only a real number can be rounded")
+    figures = START_GUARD
+    while figures <= MAX_FIGURES:
+        try:
+            approx = Rational(str(value.evalf(figures, maxn=2 * MAX_FIGURES, strict=True)))
+        except PrecisionExhausted as err:
+            raise ValueError("the value cannot be worked out accurately enough to round") from err
+        places = _places(approx, check)
+        # Figures past the first that the rounded digit and its neighbour need.
+        needed = _first_figure(approx) + places + 2 if approx else 2
+        unknown = abs(approx) * Rational(10) ** (places - figures + 2)
+        if figures >= needed and unknown < _to_a_boundary(approx, places) and (
+                "decimal_places" in check or not _near_a_power_of_ten(approx, figures)):
+            return _round_fraction(approx, places)
+        figures = max(2 * figures, needed + START_GUARD)
+    # Not decided by figures. It may be exactly on a boundary without looking it (log 8 / log 4).
+    settled = simplify(value)
+    if settled.is_Rational:
+        return _round_fraction(settled, _places(settled, check))
+    raise ValueError("the value is too close to a rounding boundary to decide")
+
+
+def _near_a_power_of_ten(approx: Rational, figures: int) -> bool:
+    """Whether the figures held leave it open which decade the value starts in (9.99...9 or
+    10.00...0), which is what decides where significant figures round."""
+    if not approx:
+        return False
+    power = Rational(10) ** _first_figure(approx)
+    unknown = abs(approx) * Rational(10) ** (2 - figures)
+    return abs(approx) - power < unknown or 10 * power - abs(approx) < unknown
 
 
 def _exact_decimal(value) -> Decimal:
-    """A rational value as a Decimal (exact for any terminating decimal, as rounded answers are)."""
+    """A rational answer as a Decimal, to every digit it has: built from whole numbers, with no
+    precision to run out of. An answer that is not a terminating decimal (1/3) has no last digit,
+    so it is not what any rounding gives: it comes back as NaN, which equals nothing."""
     num, den = (int(v) for v in Rational(value).as_numer_denom())
-    return Decimal(num) / Decimal(den)
+    twos = fives = 0
+    while den % 2 == 0:
+        den, twos = den // 2, twos + 1
+    while den % 5 == 0:
+        den, fives = den // 5, fives + 1
+    if den != 1:
+        return Decimal("NaN")
+    places = max(twos, fives)
+    whole = abs(num) * 2 ** (places - twos) * 5 ** (places - fives)
+    return Decimal((1 if num < 0 else 0, tuple(int(d) for d in str(whole)), -places))
 
 
 def _value(check: dict) -> str | None:
@@ -257,6 +342,7 @@ COMPUTED_VALUES = {
     **coordinate.VALUES,
     **sequences.VALUES,
     **trigonometry.VALUES,
+    **numerical.VALUES,
 }
 
 
@@ -289,7 +375,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 # is held to the form the item asks for.
 _METHODS = {
     **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
-    **sequences.KINDS, **trigonometry.KINDS, **differential.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS, **differential.KINDS, **numerical.KINDS,
 }
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}

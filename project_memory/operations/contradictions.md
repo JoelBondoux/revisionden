@@ -5,14 +5,6 @@
 
 ## Open
 
-- [ ] **`where` on `/check-working` (S6 engine route).** S6's handover in #890 and
-      `project_memory/domain/product-facts.md` said the expected side of `/check-working` takes
-      `where`; `services/maths/app/matrices.py` (`check_matrix_working`) reads it, but the HTTP
-      request model `ExpectedAnswer` in `services/maths/app/main.py` has no `where` field, so the
-      route drops it. Not settled in F47 (engine paths are S6's): live marking does not need it,
-      because it sends the item's answer (no names) in matrix mode. Either add `where` to the route
-      or stop saying it takes it. Raised by F, 2026-12-15.
-
 - [ ] **NHS website quotes and how they are credited (for the owner's solicitor).** The NHS
       website's terms (clause 3.6, read 2026-12-08) ask for the credit "Information from the NHS
       website" on unchanged, dated copies, but say adapted content must not name the NHS as its
@@ -381,3 +373,13 @@
       the button shows "10 min". Settled by workstream F.
 - [x] **Content item ids vs database ids.** Content items have slug ids; `items.id` and core's
       `ItemSchema.id` are uuids. Settled by workstream F with an additive `items.content_id` column.
+
+- [x] **`where` on `/check-working` (S6 engine route).** S6's handover in #890 and
+      `project_memory/domain/product-facts.md` said the expected side of `/check-working` takes
+      `where`; `services/maths/app/matrices.py` (`check_matrix_working`) reads it, but the HTTP
+      request model `ExpectedAnswer` in `services/maths/app/main.py` has no `where` field, so the
+      route drops it. Not settled in F47 (engine paths are S6's): live marking does not need it,
+      because it sends the item's answer (no names) in matrix mode. Either add `where` to the route
+      or stop saying it takes it. Raised by F, 2026-12-15.
+      Resolved by S6 (#910, 2026-12-15): `ExpectedAnswer` now has `where` (at most 10 names,
+      only with `mode: "matrix"`), and `project_memory/domain/product-facts.md` says so.

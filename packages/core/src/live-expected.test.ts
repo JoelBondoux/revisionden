@@ -98,4 +98,46 @@ describe('what live marking sends the maths engine (F47)', () => {
     expect(ENGINE_COMPUTED_METHODS).toContain('line_equation');
     expect(ENGINE_COMPUTED_METHODS).toContain('plane_equation');
   });
+
+  it('lists the numerical methods as computed by the engine', () => {
+    expect(ENGINE_COMPUTED_METHODS).toContain('trapezium');
+    expect(ENGINE_COMPUTED_METHODS).toContain('newton_raphson');
+  });
+});
+
+describe('partial fractions and equation answers live (F48, Codex on #639)', () => {
+  it('asks for partial-fraction form against the question’s fraction, so the unsplit fraction is not right', () => {
+    expect(
+      liveExpectedAnswer(
+        { expression: '2/(x - 1) + 3/(x + 2)' },
+        { method: 'partial_fractions', expression: '(5x + 1)/((x - 1)(x + 2))' },
+      ),
+    ).toEqual({
+      expression: '(5x + 1)/((x - 1)(x + 2))',
+      form: 'partial_fractions',
+      euler: true,
+      real: true,
+    });
+  });
+
+  it('sends the letter when the fraction is not in x', () => {
+    expect(
+      liveExpectedAnswer(
+        { expression: '1/(t - 1) + 1/(t + 1)' },
+        { method: 'partial_fractions', expression: '2t/((t - 1)(t + 1))', variable: 't' },
+      ),
+    ).toEqual({
+      expression: '2t/((t - 1)(t + 1))',
+      form: 'partial_fractions',
+      variable: 't',
+      euler: true,
+      real: true,
+    });
+  });
+
+  it('sends an equation-valued answer (a coordinate item) as an equation, not an expression', () => {
+    expect(
+      liveExpectedAnswer({ expression: 'y = 3x - 1' }, { method: 'line', through: ['(1, 2)'] }),
+    ).toEqual({ equation: 'y = 3x - 1', euler: true });
+  });
 });

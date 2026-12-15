@@ -124,7 +124,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
   `trig_graph` take the sides, angles, radius or function from the question, with the unit of
   the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
-  and `small_angle` take the expression. `solve` takes `real: true` (real roots only),
+  and `small_angle` take the expression. Numerical methods: `trapezium` takes the function, limits and
+  number of strips (or the ordinates and strip width) and `newton_raphson` the function, start and number of steps;
+  an iteration x_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -306,6 +308,11 @@ Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 d
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
 two families to four. No facts (column addition is on the course).
 
+Further binary arithmetic forms (lead 2026-12-15, 1.4.1 (d) from four families to six): 14 draft
+items, the missing number in a two's complement subtraction and how many columns borrow in an
+unsigned subtraction. New families only: the 14 owner-approved items are unchanged, and the new
+ones go to the owner as drafts.
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
@@ -337,9 +344,19 @@ Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items,
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
 
+Further recursion forms (lead 2026-12-15, 2.2.1 (b) from 3 families to 6): 21 draft items, the
+call that never reaches its base case, the calls still waiting when the base case starts, and
+the print order when each call prints after its recursive call. All list `facts` and need
+individual human approval.
+
 Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
 which parameter is byRef given the output and a missing argument worked back from the output.
 All list `facts` and need individual human approval.
+
+Further parameter and function forms (lead 2026-12-15, 2.2.1 (d) from 3 families to 6): 21
+draft items, a byRef procedure called twice with its arguments swapped, one function's result
+passed straight into another, and counting how many times a true-or-false function returns
+true. All list `facts` and need individual human approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
@@ -364,10 +381,20 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
+
 Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
 draft: linked-list traversal, insertion and deletion, and hash table placement and search with
 linear probing, each question stating its conventions. They cite OCR by location and quote the
 DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
+Linked list and hash table forms (lead 2026-12-15, toward 10 families on 1.4.2 (c)): 28 draft
+items, the wrong pointer in an alphabetical linked list, the start pointer after a new first item,
+how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
+two families to six. All 28 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

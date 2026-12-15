@@ -27,6 +27,10 @@
     "marks": 1,
     "explanation": "The columns are the images of (1, 0) and (0, 1). Here (1, 0) goes to (0, 1) and (0, 1) goes to (-1, 0). Both have turned a quarter turn anticlockwise about the origin.",
     "hint": "The columns of the matrix show where the points (1, 0) and (0, 1) go. Sketch those two image points and see what has happened.",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -126,6 +130,10 @@
     "marks": 1,
     "explanation": "Reflecting in the x-axis keeps (1, 0) where it is and sends (0, 1) to (0, -1). Those images are the columns, so the matrix has rows (1, 0) and (0, -1).",
     "hint": "Decide where the points (1, 0) and (0, 1) go under the reflection. Those images are the columns of the matrix.",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -225,6 +233,10 @@
     "marks": 1,
     "explanation": "(1, 0) goes to (0, 1) and (0, 1) goes to (1, 0): the x- and y-coordinates swap. In general (x, y) goes to (y, x), which is a reflection in the line y = x.",
     "hint": "The columns of the matrix show where the points (1, 0) and (0, 1) go. What single transformation swaps those two points?",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -324,6 +336,10 @@
     "marks": 1,
     "explanation": "The enlargement sends (1, 0) to (3, 0) and (0, 1) to (0, 3). Those images are the columns, so the matrix has rows (3, 0) and (0, 3).",
     "hint": "Decide where the points (1, 0) and (0, 1) go under the enlargement. Those images are the columns of the matrix.",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -423,6 +439,10 @@
     "marks": 1,
     "explanation": "(1, 0) goes to (2, 0) and (0, 1) stays at (0, 1). In general (x, y) goes to (2x, y): x-coordinates double and y-coordinates stay the same. That is a stretch parallel to the x-axis with scale factor 2.",
     "hint": "The columns of the matrix show where the points (1, 0) and (0, 1) go. Which coordinate changes, and which stays the same?",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -522,6 +542,10 @@
     "marks": 1,
     "explanation": "A half turn sends (1, 0) to (-1, 0) and (0, 1) to (0, -1). Those images are the columns, so the matrix has rows (-1, 0) and (0, -1).",
     "hint": "Decide where the points (1, 0) and (0, 1) go after a half turn about the origin. Those images are the columns of the matrix.",
+    "relies_on": [
+      "alevel-further-maths-result-standard-transformation-matrices",
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -606,6 +630,10 @@
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (4, 5). The top entry is row 1 times the vector: 2 × 4 + 1 × 5 = 13. So a = 13.",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
+    "relies_on": [
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -702,6 +730,10 @@
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (3, 7). The top entry is row 1 times the vector: 0 × 3 + (-1) × 7 = -7. (The image is (-7, 3).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
+    "relies_on": [
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -824,6 +856,10 @@
     "marks": 1,
     "explanation": "The image of (1, 0) is the first column, (2, 5), and the image of (0, 1) is the second column, (-3, 4). Written by rows, the matrix has rows (2, -3) and (5, 4).",
     "hint": "The image of (1, 0) is the first column of the matrix and the image of (0, 1) is the second column.",
+    "relies_on": [
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -920,6 +956,10 @@
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (-2, 1). The bottom entry is row 2 times the vector: 2 × (-2) + (-3) × 1 = -4 - 3 = -7. (The image is (2, -7).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The bottom entry of the answer is the new y-coordinate.",
+    "relies_on": [
+      "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1031,6 +1071,10 @@
     "marks": 1,
     "explanation": "Doing A first gives Av for a point v; then doing B gives B(Av) = (BA)v. So A followed by B is represented by BA: the first transformation is written on the right.",
     "hint": "The transformation done first acts on the point first, so its matrix must sit next to the point's column vector.",
+    "relies_on": [
+      "alevel-further-maths-result-successive-transformations",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1132,6 +1176,10 @@
     "mark_scheme": ["M1 for choosing QP", "A1 for rows (0, 1) and (1, 0)"],
     "explanation": "Reflection first, then rotation, is represented by QP. Row 1 of Q with the columns of P: 0 × 1 + (-1) × 0 = 0 and 0 × 0 + (-1) × (-1) = 1. Row 2: 1 × 1 + 0 = 1 and 0. So QP has rows (0, 1) and (1, 0).",
     "hint": "The transformation done first goes on the right of the product. Decide which product you need, then multiply row by column.",
+    "relies_on": [
+      "alevel-further-maths-result-successive-transformations",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1243,6 +1291,10 @@
     "marks": 1,
     "explanation": "Q^2 is Q followed by Q: two quarter turns anticlockwise, which make a half turn. Multiplying confirms it: Q^2 has rows (-1, 0) and (0, -1), the matrix of a rotation of 180° about the origin.",
     "hint": "Q^2 means the transformation Q carried out twice. You can multiply Q by Q, or think about the two rotations.",
+    "relies_on": [
+      "alevel-further-maths-result-successive-transformations",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1343,6 +1395,10 @@
     "mark_scheme": ["M1 for C = BA", "A1 for 3"],
     "explanation": "A followed by B is represented by C = BA. Row 2 of B is (1, 1) and column 2 of A is (2, 1), so the entry is 1 × 2 + 1 × 1 = 3.",
     "hint": "A is done first, so C = BA. Then use row 2 of B and column 2 of A.",
+    "relies_on": [
+      "alevel-further-maths-result-successive-transformations",
+      "alevel-further-maths-result-matrix-arithmetic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1454,6 +1510,7 @@
     "marks": 1,
     "explanation": "Reflecting in the plane x = 0 sends (x, y, z) to (-x, y, z): only the x-coordinate changes sign. So (1, 0, 0) goes to (-1, 0, 0) and the other two columns stay the same: rows (-1, 0, 0), (0, 1, 0) and (0, 0, 1).",
     "hint": "A reflection in the plane x = 0 changes the sign of one coordinate and leaves the other two alone. Which one?",
+    "relies_on": ["alevel-further-maths-result-standard-transformation-matrices"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1557,6 +1614,7 @@
     "marks": 1,
     "explanation": "Reflecting in the plane z = 0 sends (x, y, z) to (x, y, -z): only the z-coordinate changes sign. So the matrix has rows (1, 0, 0), (0, 1, 0) and (0, 0, -1).",
     "hint": "A reflection in the plane z = 0 changes the sign of one coordinate and leaves the other two alone. Which one?",
+    "relies_on": ["alevel-further-maths-result-standard-transformation-matrices"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1655,6 +1713,7 @@
     "marks": 1,
     "explanation": "The matrix sends (x, y, z) to (x, -y, z): only the y-coordinate changes sign. That is a reflection in the plane y = 0. (A rotation of 180° about the y-axis would change the signs of x and z instead.)",
     "hint": "Multiply the matrix by a general point (x, y, z), or look at where (1, 0, 0), (0, 1, 0) and (0, 0, 1) go.",
+    "relies_on": ["alevel-further-maths-result-standard-transformation-matrices"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1762,6 +1821,7 @@
     "marks": 1,
     "explanation": "(1, 0, 0) goes to (0, 1, 0), (0, 1, 0) goes to (-1, 0, 0), and (0, 0, 1) on the axis stays put. Those images are the columns, so the matrix has rows (0, -1, 0), (1, 0, 0) and (0, 0, 1).",
     "hint": "Points on the z-axis do not move. Work out where (1, 0, 0) and (0, 1, 0) go; the three images are the columns of the matrix.",
+    "relies_on": ["alevel-further-maths-result-standard-transformation-matrices"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C3 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

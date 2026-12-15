@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths exponentials and logarithms items (draft): 64 for Pure, exponentials and logarithms (DfE content references F1 to F7) in `content/items/alevel-maths/pure/exponentials-logarithms/`, 21 learning points with at least 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 64 of 64 exact. The maths engine checks all 53 numeric and worked answers (`solve` over the real numbers, `derivative`, `inverse`, or the value of an expression), and refused all 53 when each was made wrong. Blind answer, adversarial review and the fact-check stage were not run (capped). No Pearson document was read or quoted.

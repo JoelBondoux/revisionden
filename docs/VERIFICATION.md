@@ -188,6 +188,19 @@ methods the letter e is Euler's number.
 | `trig_solve`            | worked: `equation` in one letter, `interval` (`[lower, upper]`), `unit`; optional `ends` (`closed` by default, `open`, `left_open`, `right_open`), `decimal_places` or `significant_figures`; `answer.solutions`                                                                           | The solutions are exactly those in the interval. The engine solves factor by factor, keeps only solutions that satisfy the equation as written, and then proves the set complete against a fine numeric scan of the interval (crossings and touching points); a mismatch is an error, never a pass. Rounded solutions are compared half up; one within rounding of an end of the interval is an error unless `ends` is stated                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `harmonic_form`         | numeric: `expression` a cos x + b sin x (plus a constant), `target` (`cos_minus` for R cos(x - α), `cos_plus`, `sin_plus`, `sin_minus`), `unit`; `find` (`R`, `alpha`, `maximum`, `minimum`)                                                                                               | R = √(a² + b²) and α from the target form; a target that does not give α between 0 and a right angle is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `small_angle`           | numeric or worked: `expression` in sin, cos and tan of multiples of x                                                                                                                                                                                                                      | It replaces sin kx and tan kx by kx and cos kx by 1 - (kx)²/2 and simplifies; the answer is the result. An angle that is not a multiple of x is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `trapezium`             | numeric: `function`, `lower`, `upper`, `strips` (1 to 100), optional `variable`; or `ordinates` (2 to 101 y values in order) with `width`                                                                                                                                                  | The trapezium rule estimate from equal strips: half the width times (first + last + twice the rest). The function as written must be defined and real on the whole interval, not only at the ordinates                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `newton_raphson`        | numeric: `function`, `start`, optional `steps` (1 to 10, default 1), `variable`                                                                                                                                                                                                            | The value after that many steps of x - f(x)/f'(x), in exact fractions only: every point, height and gradient must be a fraction, and then each step is exact. A step that meets anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked for. So is a zero gradient, a step outside the function's domain (the last step included) or a fraction of more than 2,000 digits                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+**Numerical methods** (`services/maths/app/numerical.py`: `trapezium`, `newton_raphson`). The engine does the arithmetic the
+question describes, so the writer never supplies the estimate. Every given is a number as written (no letter that cancels,
+real in every part) or the check is an error. Newton-Raphson is followed in exact fractions only (lead ruling 2026-12-15): a step between fractions is exact however
+long they are, and a step that would have to be carried as an approximation is an error, not a number. A numerical path
+is a separate, later change. A trapezium estimate that is not a fraction (surds, logarithms) is settled by SymPy's strict
+evaluation, to figures that are right or an error, before it is rounded. An exact value that is off a rounding boundary by
+less than the 50 figures the shared rounding reads is an error until that rounding is exact, and so is a value too large
+for the rounding asked for (10^40 or more at the rounded digit). What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as
+written, no point or value above 10^100 (found in floating point before any exact work), and Newton-Raphson fractions of at most 2,000 digits; the check budget covers the rest.
+Iteration x_(n+1) = g(x_n) uses `sequence` (`first`, `next`); a change of sign is the fact kind `sign_change`.
 
 **Coordinate geometry methods** (`services/maths/app/coordinate.py`; the letters are always x and
 y, a point is `["3", "4"]`). The writer gives how the line, circle or curve is defined in the
@@ -363,19 +376,17 @@ Two rules hold for every one of these methods:
   content checking uses (`app.equivalence.reader`). Request contract for the app (F27 part two):
   for a `worked_maths` item whose `verify.method` is one of the A-Level methods in this
   section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
-  other item send what is sent today. **Until F27 part two lands the app does not send these
-  options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
-  wrong. They stay drafts until then. For a `partial_fractions` item the app also sends
-  `form: "partial_fractions"` (and `variable` when it is not x): the route then marks the final
-  line with the content check itself, so the unsplit fraction is not accepted (engine side
-  S6, 2026-12-15; the app side is F48).
   other item send what is sent today. **F47 (2026-12-15): the app now sends these**, and an
   item's `verify.mode` (complex, matrix, roots) too, from one function shared with content
   checking (`liveExpectedAnswer` in `packages/core/src/live-expected.ts`, used by the API's
   `markItem` and by `liveAnswerChecks` here), so a model answer that passes content checking is
   marked right live. Before F47 the app sent only the answer key, so complex, matrix and roots
   answers, and A-Level answers with e, were read as ordinary algebra. A complex-mode equation and
-  a typed line or plane have no live check: the answer is left unmarked, never marked wrong.
+  a typed line or plane have no live check: the answer is left unmarked, never marked wrong. For a
+  `partial_fractions` item the app also sends `form: "partial_fractions"` and the question's
+  fraction (`verify.expression`), with `variable` when it is not x (engine side S6 #910; app side
+  F48): the route marks the final line with the content check itself, so the unsplit fraction is
+  not accepted.
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
@@ -857,7 +868,9 @@ ones:
   together). A right answer has the correctly rounded value and is written to that accuracy:
   `28.274` and `28.270` are wrong for 2 decimal places. Whole numbers with trailing zeros may count
   them or not (4500 is 2, 3 or 4 significant figures). The engine rounds the exact value half up,
-  as UK exams do. Validation fails an item whose question asks for the answer itself to be rounded
+  as UK exams do. The rounding is exact: a fraction is rounded in whole number arithmetic, and any other value is worked
+  out to figures that are right until it is clear of a rounding boundary; a value that cannot be told from a boundary is
+  an error, never a guess (`content_check._rounded`, the one rule for every method that rounds). Validation fails an item whose question asks for the answer itself to be rounded
   ("give your answer correct to 2 decimal places", "give the positive solution correct to…",
   "round 7.8463 to 2 decimal places") without one of these fields, one with a field whose question
   never mentions decimal places, significant figures or the nearest whole number, and one whose
@@ -937,7 +950,8 @@ or `normal` and `point` with optional `where`) on a worked item, sent as checks 
 Live marking sends a matrix item its answer (which has no names) in matrix mode, so it does not
 need `where`; the engine's `/check-working` route does not take `where` today (its request model
 drops it). A typed line or plane is checked in content only: the app leaves it unmarked live
-until the engine has a route for those two kinds.
+until the engine has a route for those two kinds. Neither may have model `steps` (the schema refuses them, as for the
+other computed methods): the engine cannot follow a vector line or plane line by line.
 
 **Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
 `method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use

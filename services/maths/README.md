@@ -72,7 +72,10 @@ Decimals are read exactly (as fractions) everywhere, not only in working: `parse
 floating-point number. So `0.1 + 0.2` equals `0.3`, `(6*1.6)*10^10` equals `(6*10^2)*(1.6*10^8)`,
 and `1/3` never equals `0.3333333333`, on every path. Rounding (`decimal_places`,
 `significant_figures`) takes the exact value and rounds half up; a `tolerance` is still a
-tolerance. New code that reads an expression calls `parse` and compares with `same_value`; tests
+tolerance. The rounding itself is exact (`content_check._rounded`, the one rule, used by every
+method that rounds): a fraction is rounded in whole number arithmetic, and any other value is
+worked out to figures that are right, and to more of them until it is clear of a rounding
+boundary. A value that cannot be told from a boundary is an error. New code that reads an expression calls `parse` and compares with `same_value`; tests
 fail if a second reader or a second equality rule appears.
 
 ## Input safety
@@ -327,6 +330,11 @@ perimeter, segment) and `trig_graph` (period, amplitude, greatest and least valu
 Angles carry their unit, degrees or radians. `trig_solve` gives exactly the solutions of an equation in an
 interval and proves the set complete against a numeric scan; `harmonic_form` writes a cos x + b sin x
 as R cos(x - alpha) and its relatives; `small_angle` substitutes the small-angle approximations.
+
+Numerical methods (`app/numerical.py`): `trapezium` (the estimate from equal strips, from a function with
+its limits and number of strips or from ordinates with the strip width) and `newton_raphson` (the value after
+a number of steps from a start, in exact fractions only; a step that is not a fraction, or a zero
+gradient, is an error). Fields and rules: `docs/VERIFICATION.md`.
 
 `equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
 multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`

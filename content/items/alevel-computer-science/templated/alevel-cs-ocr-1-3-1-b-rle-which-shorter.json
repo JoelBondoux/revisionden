@@ -1,0 +1,408 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-01",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EABBB, ABBBC or CCCDDDEEEE?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 2 },
+    "options": ["EABBB", "ABBBC", "CCCDDDEEEE"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, EABBB takes 5 bytes, ABBBC takes 5 and CCCDDDEEEE takes 10, so the text is CCCDDDEEEE.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-02",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: AAAABBBCCCC, CCCDE or EEEAB?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 0 },
+    "options": ["AAAABBBCCCC", "CCCDE", "EEEAB"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, AAAABBBCCCC takes 11 bytes, CCCDE takes 5 and EEEAB takes 5, so the text is AAAABBBCCCC.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-03",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: DEEA, AAAABBCC or EEEAB?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 1 },
+    "options": ["DEEA", "AAAABBCC", "EEEAB"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, DEEA takes 4 bytes, AAAABBCC takes 8 and EEEAB takes 5, so the text is AAAABBCC.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-04",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCDEE, CCCCDDEEEE or DDEEA?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 1 },
+    "options": ["CCDEE", "CCCCDDEEEE", "DDEEA"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCDEE takes 5 bytes, CCCCDDEEEE takes 10 and DDEEA takes 5, so the text is CCCCDDEEEE.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-05",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EEABB, EAAABBBB or DDDEA?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 1 },
+    "options": ["EEABB", "EAAABBBB", "DDDEA"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, EEABB takes 5 bytes, EAAABBBB takes 8 and DDDEA takes 5, so the text is EAAABBBB.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-06",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CDEE, ABBBC or DDEEEAAA?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 2 },
+    "options": ["CDEE", "ABBBC", "DDEEEAAA"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, CDEE takes 4 bytes, ABBBC takes 5 and DDEEEAAA takes 8, so the text is DDEEEAAA.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-07",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-rle-which-shorter",
+    "expected_seconds": 120,
+    "prompt": "Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCCDDDDEEE, ABCCC or EEABB?",
+    "look_alike": "cs-rle-which-shorter",
+    "answer": { "option": 0 },
+    "options": ["CCCDDDDEEE", "ABCCC", "EEABB"],
+    "marks": 1,
+    "hint": "Count the runs in each text: each run takes two bytes once encoded.",
+    "explanation": "Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCCDDDDEEE takes 10 bytes, ABCCC takes 5 and EEABB takes 5, so the text is CCCDDDDEEE.",
+    "facts": [
+      {
+        "statement": "Run length encoding is lossless compression that stores each run of one repeated value as the value and the number of times it repeats.",
+        "ask": "What does run length encoding store for each run of repeated values?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-rle-which-shorter", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-rle-which-shorter v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-rle-which-shorter (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that exactly one of the texts takes fewer bytes once encoded, it is the marked option, and each size the explanation gives is right."
+        }
+      ]
+    }
+  }
+]

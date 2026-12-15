@@ -468,49 +468,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00101101
 - **Explanation:** 10110000 is 176 and 10000011 is 131 in denary; 176 - 131 = 45, which is 00101101 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. 10000110 plus which 8-bit unsigned binary number makes 11110011? Give the answer as 8 bits.
 
 - **Answer:** 01101101
 - **Explanation:** 11110011 is 243 and 10000110 is 134 in denary; 243 - 134 = 109, which is 01101101 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. 01010110 plus which 8-bit unsigned binary number makes 11000100? Give the answer as 8 bits.
 
 - **Answer:** 01101110
 - **Explanation:** 11000100 is 196 and 01010110 is 86 in denary; 196 - 86 = 110, which is 01101110 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. 01000101 plus which 8-bit unsigned binary number makes 11110100? Give the answer as 8 bits.
 
 - **Answer:** 10101111
 - **Explanation:** 11110100 is 244 and 01000101 is 69 in denary; 244 - 69 = 175, which is 10101111 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. 01011101 plus which 8-bit unsigned binary number makes 01110001? Give the answer as 8 bits.
 
 - **Answer:** 00010100
 - **Explanation:** 01110001 is 113 and 01011101 is 93 in denary; 113 - 93 = 20, which is 00010100 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. 10000011 plus which 8-bit unsigned binary number makes 11011110? Give the answer as 8 bits.
 
 - **Answer:** 01011011
 - **Explanation:** 11011110 is 222 and 10000011 is 131 in denary; 222 - 131 = 91, which is 01011011 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. 01000100 plus which 8-bit unsigned binary number makes 10000011? Give the answer as 8 bits.
 
 - **Answer:** 00111111
 - **Explanation:** 10000011 is 131 and 01000100 is 68 in denary; 131 - 68 = 63, which is 00111111 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-d-binary-carries (alevel-cs-ocr-1-4-1-d, 7 questions)
 
@@ -519,49 +519,151 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 6
 - **Explanation:** The sum is 11101001. The carries into the columns, written in place, are 11111100: 6 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. When the 8-bit unsigned binary numbers 00011001 and 01010111 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 5
 - **Explanation:** The sum is 01110000. The carries into the columns, written in place, are 00111110: 5 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. When the 8-bit unsigned binary numbers 01011010 and 01110101 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 3
 - **Explanation:** The sum is 11001111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. When the 8-bit unsigned binary numbers 01010101 and 01010010 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 2
 - **Explanation:** The sum is 10100111. The carries into the columns, written in place, are 10100000: 2 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. When the 8-bit unsigned binary numbers 00101000 and 01111110 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 4
 - **Explanation:** The sum is 10100110. The carries into the columns, written in place, are 11110000: 4 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. When the 8-bit unsigned binary numbers 00011010 and 01001101 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 2
 - **Explanation:** The sum is 01100111. The carries into the columns, written in place, are 00110000: 2 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. When the 8-bit unsigned binary numbers 01010000 and 00110111 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 3
 - **Explanation:** The sum is 10000111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. 11000111 minus which 8-bit two's complement number gives 11110000? Give the answer as 8 bits.
+
+- **Answer:** 11010111
+- **Explanation:** 11000111 is -57 and 11110000 is -16 in denary; -57 - (-16) = -41, which is 11010111 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 00001010 minus which 8-bit two's complement number gives 11100001? Give the answer as 8 bits.
+
+- **Answer:** 00101001
+- **Explanation:** 00001010 is 10 and 11100001 is -31 in denary; 10 - (-31) = 41, which is 00101001 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. 00110100 minus which 8-bit two's complement number gives 01000101? Give the answer as 8 bits.
+
+- **Answer:** 11101111
+- **Explanation:** 00110100 is 52 and 01000101 is 69 in denary; 52 - 69 = -17, which is 11101111 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 11010111 minus which 8-bit two's complement number gives 11101101? Give the answer as 8 bits.
+
+- **Answer:** 11101010
+- **Explanation:** 11010111 is -41 and 11101101 is -19 in denary; -41 - (-19) = -22, which is 11101010 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 00000101 minus which 8-bit two's complement number gives 00000010? Give the answer as 8 bits.
+
+- **Answer:** 00000011
+- **Explanation:** 00000101 is 5 and 00000010 is 2 in denary; 5 - 2 = 3, which is 00000011 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 11111111 minus which 8-bit two's complement number gives 11010100? Give the answer as 8 bits.
+
+- **Answer:** 00101011
+- **Explanation:** 11111111 is -1 and 11010100 is -44 in denary; -1 - (-44) = 43, which is 00101011 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 00001111 minus which 8-bit two's complement number gives 00010010? Give the answer as 8 bits.
+
+- **Answer:** 11111101
+- **Explanation:** 00001111 is 15 and 00010010 is 18 in denary; 15 - 18 = -3, which is 11111101 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-d-binary-borrows (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. When the 8-bit unsigned binary number 10111100 is taken from 11001001, how many columns have to borrow from the column to their left?
+
+- **Answer:** 4
+- **Explanation:** The difference is 00001101. Working from the right, the 4s, 8s, 16s and 32s columns borrow from the column to the left, so 4 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When the 8-bit unsigned binary number 01101010 is taken from 10010010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 00101000. Working from the right, the 8s, 32s and 64s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When the 8-bit unsigned binary number 01011000 is taken from 01100100, how many columns have to borrow from the column to their left?
+
+- **Answer:** 2
+- **Explanation:** The difference is 00001100. Working from the right, the 8s and 16s columns borrow from the column to the left, so 2 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When the 8-bit unsigned binary number 00000111 is taken from 10111010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10110011. Working from the right, the 1s, 2s and 4s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When the 8-bit unsigned binary number 01010001 is taken from 11011000, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10000111. Working from the right, the 1s, 2s and 4s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When the 8-bit unsigned binary number 00101000 is taken from 01100011, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 00111011. Working from the right, the 8s, 16s and 32s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When the 8-bit unsigned binary number 00011100 is taken from 10110010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10010110. Working from the right, the 4s, 8s and 16s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (alevel-cs-ocr-1-4-1-d, 7 questions)
 
@@ -3572,6 +3674,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-2-2-1-b-recursion-never-stops (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. Which of the calls f(11), f(14) and f(21) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 21
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(11) goes 11, 8, 5, 2; f(14) goes 14, 11, 8, 5, 2; f(21) goes 21, 18, 15, 12, 9, 6, 3, 0 and on, never equal to 2, so the call that never stops is f(21).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of the calls f(6), f(8) and f(14) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 6
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(6) goes 6, 3, 0 and on, never equal to 2; f(8) goes 8, 5, 2; f(14) goes 14, 11, 8, 5, 2, so the call that never stops is f(6).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of the calls f(7), f(16) and f(20) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 20
+- **Explanation:** Only a call with n = 1 stops, and each call takes 3 off n: f(7) goes 7, 4, 1; f(16) goes 16, 13, 10, 7, 4, 1; f(20) goes 20, 17, 14, 11, 8, 5, 2, -1 and on, never equal to 1, so the call that never stops is f(20).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of the calls f(14), f(20) and f(22) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 20
+- **Explanation:** Only a call with n = 2 stops, and each call takes 4 off n: f(14) goes 14, 10, 6, 2; f(20) goes 20, 16, 12, 8, 4, 0 and on, never equal to 2; f(22) goes 22, 18, 14, 10, 6, 2, so the call that never stops is f(20).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of the calls f(5), f(9) and f(12) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 5
+- **Explanation:** Only a call with n = 0 stops, and each call takes 3 off n: f(5) goes 5, 2, -1 and on, never equal to 0; f(9) goes 9, 6, 3, 0; f(12) goes 12, 9, 6, 3, 0, so the call that never stops is f(5).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of the calls f(7), f(17) and f(20) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 7
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(7) goes 7, 4, 1 and on, never equal to 2; f(17) goes 17, 14, 11, 8, 5, 2; f(20) goes 20, 17, 14, 11, 8, 5, 2, so the call that never stops is f(7).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of the calls f(9), f(16) and f(19) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 9
+- **Explanation:** Only a call with n = 1 stops, and each call takes 3 off n: f(9) goes 9, 6, 3, 0 and on, never equal to 1; f(16) goes 16, 13, 10, 7, 4, 1; f(19) goes 19, 16, 13, 10, 7, 4, 1, so the call that never stops is f(9).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 21, 17, 13, 9, 5
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(21), f(17), f(13), f(9), f(5) and f(1), and f(1) is the base case, so the calls waiting are 21, 17, 13, 9, 5.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 11, 9, 7, 5
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(11), f(9), f(7), f(5) and f(3), and f(3) is the base case, so the calls waiting are 11, 9, 7, 5.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 11, 7, 3
+- **Explanation:** A call with n <= 1 returns at once; any other call waits for f(n - 4). The calls are f(11), f(7), f(3) and f(-1), and f(-1) is the base case, so the calls waiting are 11, 7, 3.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 18, 14, 10, 6
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(18), f(14), f(10), f(6) and f(2), and f(2) is the base case, so the calls waiting are 18, 14, 10, 6.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 12, 8, 4
+- **Explanation:** A call with n <= 2 returns at once; any other call waits for f(n - 4). The calls are f(12), f(8), f(4) and f(0), and f(0) is the base case, so the calls waiting are 12, 8, 4.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 10, 8, 6, 4
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(10), f(8), f(6), f(4) and f(2), and f(2) is the base case, so the calls waiting are 10, 8, 6, 4.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 15, 12, 9, 6, 3
+- **Explanation:** A call with n <= 2 returns at once; any other call waits for f(n - 3). The calls are f(15), f(12), f(9), f(6), f(3) and f(0), and f(0) is the base case, so the calls waiting are 15, 12, 9, 6, 3.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-unwind (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 3, 6, 9
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 4, 6, 8
+- **Explanation:** Each call with n > 0 calls up(n - 2) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 4, 6, 8.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 1, 4, 7, 10, 13
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7, 10, 13.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 1, 4, 7
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 5, 8, 11, 14, 17
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -1, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 5, 8, 11, 14, 17.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 6, 10, 14, 18
+- **Explanation:** Each call with n > 0 calls up(n - 4) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 6, 10, 14, 18.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 9, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-09`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 3, 6, 9, 12
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9, 12.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 10, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-10`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
 
 ### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
@@ -4030,6 +4285,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** If amount were byRef, x would become 7 + 4 = 11 and y would stay 4; if extra were byRef, x would stay 7 and y would become 4 × 4 = 16. The output is 11, then 4, so amount is byRef.
 - **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-byref-swapped-calls (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 32, 103
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 7 × 3 = 32 and y stays 7. In change(y, x), a refers to y, so y becomes 7 + 32 × 3 = 103 and x stays 32. The program prints 32, then 103.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 17, 37
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 3 × 2 = 17 and y stays 3. In change(y, x), a refers to y, so y becomes 3 + 17 × 2 = 37 and x stays 17. The program prints 17, then 37.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 27, 86
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 5 × 3 = 27 and y stays 5. In change(y, x), a refers to y, so y becomes 5 + 27 × 3 = 86 and x stays 27. The program prints 27, then 86.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 8, 18
+- **Explanation:** In change(x, y), a refers to x, so x becomes 4 + 2 × 2 = 8 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 8 × 2 = 18 and x stays 8. The program prints 8, then 18.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 21, 67
+- **Explanation:** In change(x, y), a refers to x, so x becomes 9 + 4 × 3 = 21 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 21 × 3 = 67 and x stays 21. The program prints 21, then 67.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 16, 34
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 2 × 2 = 16 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 16 × 2 = 34 and x stays 16. The program prints 16, then 34.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 18, 40
+- **Explanation:** In change(x, y), a refers to x, so x becomes 10 + 4 × 2 = 18 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 18 × 2 = 40 and x stays 18. The program prints 18, then 40.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-nested-call (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 26
+- **Explanation:** The inner call runs first: shift(9) returns 13, then scale(13) returns 26, so the program prints 26.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 64
+- **Explanation:** The inner call runs first: shift(9) returns 16, then scale(16) returns 64, so the program prints 64.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 40
+- **Explanation:** The inner call runs first: shift(6) returns 8, then scale(8) returns 40, so the program prints 40.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 27
+- **Explanation:** The inner call runs first: scale(5) returns 20, then shift(20) returns 27, so the program prints 27.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 30
+- **Explanation:** The inner call runs first: shift(3) returns 6, then scale(6) returns 30, so the program prints 30.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 65
+- **Explanation:** The inner call runs first: shift(6) returns 13, then scale(13) returns 65, so the program prints 65.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 16
+- **Explanation:** The inner call runs first: scale(6) returns 12, then shift(12) returns 16, so the program prints 16.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-true-count (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 13 means 3, 6, 9 and 12, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 2, which for i from 1 to 17 means 2, 5, 8, 11, 14 and 17, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 16 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 16 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 15 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 18 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 18 means 3, 6, 9, 12, 15 and 18, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-d-function-missing-arg (alevel-cs-ocr-2-2-1-d, 7 questions)
 
@@ -5510,6 +5918,210 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Look up each number in turn and write down its word.
 - Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-3-1-b-rle-wrong-pair (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 5B
+- **Explanation:** The runs are CCC, EEEEE, B, AAAAAA and BBBBBB, so the right encoding is 3C5E1B6A6B. The student wrote 5B where it should be 6B, so the wrong pair is 5B.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A student encoded ECCCCBB as 1E4C3B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3B
+- **Explanation:** The runs are E, CCCC and BB, so the right encoding is 1E4C2B. The student wrote 3B where it should be 2B, so the wrong pair is 3B.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A student encoded BBBCCCCCAAAAAC as 3B5C4A1C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 4A
+- **Explanation:** The runs are BBB, CCCCC, AAAAA and C, so the right encoding is 3B5C5A1C. The student wrote 4A where it should be 5A, so the wrong pair is 4A.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A student encoded CCCCCCEEECCDCCCCC as 6C4E2C1D5C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 4E
+- **Explanation:** The runs are CCCCCC, EEE, CC, D and CCCCC, so the right encoding is 6C3E2C1D5C. The student wrote 4E where it should be 3E, so the wrong pair is 4E.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A student encoded ABBBAAAA as 1A3B3A using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3A
+- **Explanation:** The runs are A, BBB and AAAA, so the right encoding is 1A3B4A. The student wrote 3A where it should be 4A, so the wrong pair is 3A.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A student encoded EEDEECCCCBBBBB as 2E1D2E3C5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3C
+- **Explanation:** The runs are EE, D, EE, CCCC and BBBBB, so the right encoding is 2E1D2E4C5B. The student wrote 3C where it should be 4C, so the wrong pair is 3C.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A student encoded CCCCDDDDCC as 4C3D2C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3D
+- **Explanation:** The runs are CCCC, DDDD and CC, so the right encoding is 4C4D2C. The student wrote 3D where it should be 4D, so the wrong pair is 3D.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-which-shorter (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EABBB, ABBBC or CCCDDDEEEE?
+
+- **Answer:** EABBB | ABBBC | **CCCDDDEEEE**
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EABBB takes 5 bytes, ABBBC takes 5 and CCCDDDEEEE takes 10, so the text is CCCDDDEEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: AAAABBBCCCC, CCCDE or EEEAB?
+
+- **Answer:** **AAAABBBCCCC** | CCCDE | EEEAB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, AAAABBBCCCC takes 11 bytes, CCCDE takes 5 and EEEAB takes 5, so the text is AAAABBBCCCC.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: DEEA, AAAABBCC or EEEAB?
+
+- **Answer:** DEEA | **AAAABBCC** | EEEAB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, DEEA takes 4 bytes, AAAABBCC takes 8 and EEEAB takes 5, so the text is AAAABBCC.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCDEE, CCCCDDEEEE or DDEEA?
+
+- **Answer:** CCDEE | **CCCCDDEEEE** | DDEEA
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCDEE takes 5 bytes, CCCCDDEEEE takes 10 and DDEEA takes 5, so the text is CCCCDDEEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EEABB, EAAABBBB or DDDEA?
+
+- **Answer:** EEABB | **EAAABBBB** | DDDEA
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EEABB takes 5 bytes, EAAABBBB takes 8 and DDDEA takes 5, so the text is EAAABBBB.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CDEE, ABBBC or DDEEEAAA?
+
+- **Answer:** CDEE | ABBBC | **DDEEEAAA**
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CDEE takes 4 bytes, ABBBC takes 5 and DDEEEAAA takes 8, so the text is DDEEEAAA.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCCDDDDEEE, ABCCC or EEABB?
+
+- **Answer:** **CCCDDDDEEE** | ABCCC | EEABB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCCDDDDEEE takes 10 bytes, ABCCC takes 5 and EEABB takes 5, so the text is CCCDDDDEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-build (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. A dictionary is built from the text "box red bag big red big" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 4
+- **Explanation:** In order of first appearance the dictionary is 1 box, 2 red, 3 bag and 4 big, so the encoded text is 1 2 3 4 2 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A dictionary is built from the text "in bag in bag big small" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 1 2 3 4
+- **Explanation:** In order of first appearance the dictionary is 1 in, 2 bag, 3 big and 4 small, so the encoded text is 1 2 1 2 3 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A dictionary is built from the text "the box green green small the" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 3 4 1
+- **Explanation:** In order of first appearance the dictionary is 1 the, 2 box, 3 green and 4 small, so the encoded text is 1 2 3 3 4 1.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A dictionary is built from the text "under in in on under small" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 2 3 1 4
+- **Explanation:** In order of first appearance the dictionary is 1 under, 2 in, 3 on and 4 small, so the encoded text is 1 2 2 3 1 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A dictionary is built from the text "bag on under the on bag" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 1
+- **Explanation:** In order of first appearance the dictionary is 1 bag, 2 on, 3 under and 4 the, so the encoded text is 1 2 3 4 2 1.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A dictionary is built from the text "the under small under the blue" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 2 1 4
+- **Explanation:** In order of first appearance the dictionary is 1 the, 2 under, 3 small and 4 blue, so the encoded text is 1 2 3 2 1 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A dictionary is built from the text "under bag on blue bag bag" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 2
+- **Explanation:** In order of first appearance the dictionary is 1 under, 2 bag, 3 on and 4 blue, so the encoded text is 1 2 3 4 2 2.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-saving (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding is used to store the text "in under the under the small". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 under, 2 small, 3 in, 4 the and 5 cup. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 17
+- **Explanation:** The text has 23 letters, so it takes 23 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 17 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding is used to store the text "the green box on the box". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 big, 3 the, 4 on and 5 box. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 13
+- **Explanation:** The text has 19 letters, so it takes 19 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 13 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding is used to store the text "red blue big big red small". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 big, 3 blue, 4 under and 5 red. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 15
+- **Explanation:** The text has 21 letters, so it takes 21 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 15 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding is used to store the text "big the the on under box". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 on, 3 big, 4 under and 5 the. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 13
+- **Explanation:** The text has 19 letters, so it takes 19 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 13 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding is used to store the text "under in bag the under in". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 bag, 2 in, 3 under, 4 red and 5 the. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 14
+- **Explanation:** The text has 20 letters, so it takes 20 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 14 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding is used to store the text "under red box the the cup". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 under, 3 the, 4 cup and 5 red. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 14
+- **Explanation:** The text has 20 letters, so it takes 20 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 14 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding is used to store the text "small bag big big bag blue". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 big, 3 blue, 4 bag and 5 under. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 15
+- **Explanation:** The text has 21 letters, so it takes 21 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 15 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-2-c-list-traverse (alevel-cs-ocr-1-4-2-c, 7 questions)
 
 ### 1. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Cod with pointer 4, place 1 holds Ram with pointer 7, place 4 holds Dog with pointer 1 and place 7 holds Cat with pointer null; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. List the items in the order the linked list holds them, separated by commas.
@@ -5764,3 +6376,207 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** 89 MOD 7 is 5, and the search examines places 5 and 6, finding 89 in the last of them, so it examines 2 places.
 - **Hint:** Build the whole table first, then follow the search from the key's hashed place.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-search-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-wrong-pointer (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bat with pointer 5, place 1 holds Yak with pointer null, place 2 holds Gnu with pointer 5 and place 5 holds Owl with pointer 1; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 0
+- **Explanation:** In alphabetical order the items are Bat, Gnu, Owl and Yak, held in places 0, 2, 5 and 1, so each pointer should give the next of those places; place 0 has pointer 5, not 2, so the wrong pointer is in place 0.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Ram with pointer null, place 1 holds Ant with pointer 2, place 2 holds Dog with pointer 0 and place 6 holds Hen with pointer 0; the other places are free. The start pointer is 1. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 2
+- **Explanation:** In alphabetical order the items are Ant, Dog, Hen and Ram, held in places 1, 2, 6 and 0, so each pointer should give the next of those places; place 2 has pointer 0, not 6, so the wrong pointer is in place 2.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Yak with pointer null, place 1 holds Ram with pointer 0, place 2 holds Eel with pointer 1 and place 4 holds Bat with pointer 1; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 4
+- **Explanation:** In alphabetical order the items are Bat, Eel, Ram and Yak, held in places 4, 2, 1 and 0, so each pointer should give the next of those places; place 4 has pointer 1, not 2, so the wrong pointer is in place 4.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Hen with pointer null, place 1 holds Eel with pointer 7, place 4 holds Cat with pointer 1 and place 7 holds Elk with pointer null; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 7
+- **Explanation:** In alphabetical order the items are Cat, Eel, Elk and Hen, held in places 4, 1, 7 and 0, so each pointer should give the next of those places; place 7 has pointer null, not 0, so the wrong pointer is in place 7.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Ant with pointer 5, place 4 holds Pig with pointer null, place 5 holds Cat with pointer 4 and place 6 holds Owl with pointer 4; the other places are free. The start pointer is 1. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 5
+- **Explanation:** In alphabetical order the items are Ant, Cat, Owl and Pig, held in places 1, 5, 6 and 4, so each pointer should give the next of those places; place 5 has pointer 4, not 6, so the wrong pointer is in place 5.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Owl with pointer null, place 1 holds Elk with pointer 0, place 4 holds Cat with pointer 1 and place 6 holds Bat with pointer 1; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 6
+- **Explanation:** In alphabetical order the items are Bat, Cat, Elk and Owl, held in places 6, 4, 1 and 0, so each pointer should give the next of those places; place 6 has pointer 1, not 4, so the wrong pointer is in place 6.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. One pointer in the following linked list is wrong. A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Owl with pointer null, place 2 holds Cat with pointer 6, place 5 holds Ant with pointer 6 and place 6 holds Eel with pointer 0; the other places are free. The start pointer is 5. A pointer of null marks the end of the list. The items are kept in alphabetical order, so following the pointers should visit all 4 items in that order. Which place holds the wrong pointer?
+
+- **Answer:** 5
+- **Explanation:** In alphabetical order the items are Ant, Cat, Eel and Owl, held in places 5, 2, 6 and 0, so each pointer should give the next of those places; place 5 has pointer 6, not 2, so the wrong pointer is in place 5.
+- **Hint:** Put the items in alphabetical order, then check that each pointer leads to the next one.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-wrong-pointer-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-list-new-start (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. What is the start pointer after Bat is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Bee with pointer 6, place 1 holds Pig with pointer 5, place 5 holds Yak with pointer null and place 6 holds Cod with pointer 1; the other places are free. The start pointer is 0. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 2
+- **Explanation:** Bat comes before Bee, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 2, with pointer 0, the old start pointer, so the start pointer is 2.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the start pointer after Bat is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Hen with pointer 4, place 1 holds Eel with pointer 0, place 2 holds Bee with pointer 1 and place 4 holds Owl with pointer null; the other places are free. The start pointer is 2. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 3
+- **Explanation:** Bat comes before Bee, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 3, with pointer 2, the old start pointer, so the start pointer is 3.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the start pointer after Eel is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 0 holds Pig with pointer null, place 2 holds Gnu with pointer 5, place 4 holds Elk with pointer 2 and place 5 holds Owl with pointer 0; the other places are free. The start pointer is 4. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 1
+- **Explanation:** Eel comes before Elk, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 1, with pointer 4, the old start pointer, so the start pointer is 1.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the start pointer after Ant is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 2 holds Bee with pointer 7, place 4 holds Fox with pointer 5, place 5 holds Pig with pointer null and place 7 holds Cat with pointer 4; the other places are free. The start pointer is 2. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 0
+- **Explanation:** Ant comes before Bee, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 0, with pointer 2, the old start pointer, so the start pointer is 0.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the start pointer after Ant is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Eel with pointer 2, place 2 holds Elk with pointer 3, place 3 holds Hen with pointer null and place 6 holds Bat with pointer 1; the other places are free. The start pointer is 6. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 0
+- **Explanation:** Ant comes before Bat, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 0, with pointer 6, the old start pointer, so the start pointer is 0.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the start pointer after Bee is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 2 holds Cat with pointer 6, place 5 holds Owl with pointer 7, place 6 holds Dog with pointer 5 and place 7 holds Pig with pointer null; the other places are free. The start pointer is 2. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 0
+- **Explanation:** Bee comes before Cat, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 0, with pointer 2, the old start pointer, so the start pointer is 0.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the start pointer after Ant is added to the following linked list? A linked list is stored in a table of 8 places, numbered 0 to 7. Place 1 holds Fox with pointer 3, place 2 holds Cat with pointer 1, place 3 holds Hen with pointer 7 and place 7 holds Owl with pointer null; the other places are free. The start pointer is 2. A pointer of null marks the end of the list. The items are kept in alphabetical order, and a new item goes in the lowest-numbered free place.
+
+- **Answer:** 0
+- **Explanation:** Ant comes before Cat, the first item, so it becomes the new first item; it goes in the lowest-numbered free place, 0, with pointer 2, the old start pointer, so the start pointer is 0.
+- **Hint:** Work out where the new item comes in alphabetical order, and which place it goes in.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-list-new-start-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-displaced (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. Linear probing moves some keys away from their hashed place. The keys 18, 37, 43, 36 and 59 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. How many of the keys are not stored in place key MOD 7?
+
+- **Answer:** 2
+- **Explanation:** 36 MOD 7 is 1 but 36 is stored in place 3 and 59 MOD 7 is 3 but 59 is stored in place 5, so 2 keys are not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Linear probing moves some keys away from their hashed place. The keys 33, 35, 79, 49 and 50 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. How many of the keys are not stored in place key MOD 11?
+
+- **Answer:** 1
+- **Explanation:** 79 MOD 11 is 2 but 79 is stored in place 3, so 1 key is not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Linear probing moves some keys away from their hashed place. The keys 55, 42, 90, 63 and 66 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. How many of the keys are not stored in place key MOD 7?
+
+- **Answer:** 2
+- **Explanation:** 90 MOD 7 is 6 but 90 is stored in place 1 and 63 MOD 7 is 0 but 63 is stored in place 2, so 2 keys are not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Linear probing moves some keys away from their hashed place. The keys 36, 40, 17, 10 and 65 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. How many of the keys are not stored in place key MOD 7?
+
+- **Answer:** 1
+- **Explanation:** 10 MOD 7 is 3 but 10 is stored in place 4, so 1 key is not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Linear probing moves some keys away from their hashed place. The keys 12, 85, 63, 58 and 95 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. How many of the keys are not stored in place key MOD 11?
+
+- **Answer:** 1
+- **Explanation:** 63 MOD 11 is 8 but 63 is stored in place 9, so 1 key is not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Linear probing moves some keys away from their hashed place. The keys 62, 51, 90, 44 and 64 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0. How many of the keys are not stored in place key MOD 7?
+
+- **Answer:** 2
+- **Explanation:** 90 MOD 7 is 6 but 90 is stored in place 0 and 44 MOD 7 is 2 but 44 is stored in place 3, so 2 keys are not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Linear probing moves some keys away from their hashed place. The keys 38, 85, 90, 20 and 82 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0. How many of the keys are not stored in place key MOD 11?
+
+- **Answer:** 1
+- **Explanation:** 82 MOD 11 is 5 but 82 is stored in place 6, so 1 key is not stored there.
+- **Hint:** Insert the keys one at a time, noting each key that cannot go in its own place.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-displaced-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-2-c-hash-key-in-place (alevel-cs-ocr-1-4-2-c, 7 questions)
+
+### 1. Which key is stored in place 0 of the following hash table? The keys 28, 65, 18, 57 and 76 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0.
+
+- **Answer:** 76
+- **Explanation:** Inserting in order, 28 goes in place 6, 65 goes in place 10, 18 goes in place 7, 57 goes in place 2 and 76 goes in place 0, so place 0 holds 76.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which key is stored in place 8 of the following hash table? The keys 62, 13, 44, 50 and 72 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0.
+
+- **Answer:** 72
+- **Explanation:** Inserting in order, 62 goes in place 7, 13 goes in place 2, 44 goes in place 0, 50 goes in place 6 and 72 goes in place 8, so place 8 holds 72.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which key is stored in place 0 of the following hash table? The keys 19, 17, 69, 40 and 75 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0.
+
+- **Answer:** 40
+- **Explanation:** Inserting in order, 19 goes in place 5, 17 goes in place 3, 69 goes in place 6, 40 goes in place 0 and 75 goes in place 1, so place 0 holds 40.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which key is stored in place 2 of the following hash table? The keys 27, 15, 96, 43 and 88 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0.
+
+- **Answer:** 43
+- **Explanation:** Inserting in order, 27 goes in place 6, 15 goes in place 1, 96 goes in place 5, 43 goes in place 2 and 88 goes in place 4, so place 2 holds 43.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which key is stored in place 2 of the following hash table? The keys 99, 89, 10, 64 and 23 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0.
+
+- **Answer:** 64
+- **Explanation:** Inserting in order, 99 goes in place 1, 89 goes in place 5, 10 goes in place 3, 64 goes in place 2 and 23 goes in place 4, so place 2 holds 64.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which key is stored in place 5 of the following hash table? The keys 73, 88, 74, 89 and 26 are inserted in that order into a hash table of 7 places, numbered 0 to 6. Each key goes in place key MOD 7; if that place is taken, the key goes in the next free place, wrapping from place 6 to place 0.
+
+- **Answer:** 74
+- **Explanation:** Inserting in order, 73 goes in place 3, 88 goes in place 4, 74 goes in place 5, 89 goes in place 6 and 26 goes in place 0, so place 5 holds 74.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which key is stored in place 0 of the following hash table? The keys 40, 86, 82, 43 and 21 are inserted in that order into a hash table of 11 places, numbered 0 to 10. Each key goes in place key MOD 11; if that place is taken, the key goes in the next free place, wrapping from place 10 to place 0.
+
+- **Answer:** 21
+- **Explanation:** Inserting in order, 40 goes in place 7, 86 goes in place 9, 82 goes in place 5, 43 goes in place 10 and 21 goes in place 0, so place 0 holds 21.
+- **Hint:** Insert the keys one at a time, keeping track of which places are already taken.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-2-c-t-hash-key-in-place-07`. Checks: grounded-writing pass, maths-engine pass.

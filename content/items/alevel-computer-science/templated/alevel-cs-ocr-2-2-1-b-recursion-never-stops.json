@@ -1,0 +1,527 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-01",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(11), f(14) and f(21) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 2 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["21"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 2 stops, and each call takes 3 off n: f(11) goes 11, 8, 5, 2; f(14) goes 14, 11, 8, 5, 2; f(21) goes 21, 18, 15, 12, 9, 6, 3, 0 and on, never equal to 2, so the call that never stops is f(21).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-02",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(6), f(8) and f(14) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 2 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 2 stops, and each call takes 3 off n: f(6) goes 6, 3, 0 and on, never equal to 2; f(8) goes 8, 5, 2; f(14) goes 14, 11, 8, 5, 2, so the call that never stops is f(6).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-03",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(7), f(16) and f(20) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 1 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["20"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 1 stops, and each call takes 3 off n: f(7) goes 7, 4, 1; f(16) goes 16, 13, 10, 7, 4, 1; f(20) goes 20, 17, 14, 11, 8, 5, 2, -1 and on, never equal to 1, so the call that never stops is f(20).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-04",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(14), f(20) and f(22) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 2 then\n        return 0\n    else\n        return n + f(n - 4)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["20"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 2 stops, and each call takes 4 off n: f(14) goes 14, 10, 6, 2; f(20) goes 20, 16, 12, 8, 4, 0 and on, never equal to 2; f(22) goes 22, 18, 14, 10, 6, 2, so the call that never stops is f(20).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-05",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(5), f(9) and f(12) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 0 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["5"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 0 stops, and each call takes 3 off n: f(5) goes 5, 2, -1 and on, never equal to 0; f(9) goes 9, 6, 3, 0; f(12) goes 12, 9, 6, 3, 0, so the call that never stops is f(5).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-06",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(7), f(17) and f(20) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 2 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["7"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 2 stops, and each call takes 3 off n: f(7) goes 7, 4, 1 and on, never equal to 2; f(17) goes 17, 14, 11, 8, 5, 2; f(20) goes 20, 17, 14, 11, 8, 5, 2, so the call that never stops is f(7).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-07",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-never-stops",
+    "expected_seconds": 150,
+    "prompt": "Which of the calls f(9), f(16) and f(19) never reaches its base case? Give the number passed to f.",
+    "look_alike": "cs-recursion-never-stops",
+    "code": "function f(n)\n    if n == 1 then\n        return 0\n    else\n        return n + f(n - 3)\n    endif\nendfunction",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["9"] },
+    "marks": 1,
+    "hint": "Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.",
+    "explanation": "Only a call with n = 1 stops, and each call takes 3 off n: f(9) goes 9, 6, 3, 0 and on, never equal to 1; f(16) goes 16, 13, 10, 7, 4, 1; f(19) goes 19, 16, 13, 10, 7, 4, 1, so the call that never stops is f(9).",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-never-stops", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-never-stops v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-never-stops (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that exactly one of the calls never reaches the base case, it is the answer, and the values of n the explanation follows for each call are right."
+        }
+      ]
+    }
+  }
+]
