@@ -540,7 +540,11 @@ with a check constraint). It appears in the family data download. Existing enrol
   V, C, Ω, kg m/s and (F49) T for teslas, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
-  unit is m) or a unit on an item without one stays wrong.
+  unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
+  2026-12-15): a numeric answer from 0 to 1 with no unit and no form (an efficiency) may be typed
+  as the percentage of equal value, `80%` or `80 %` for 0.8. The decimal point moves two places
+  as typed (`80%` is 0.80), and the item's own rounding, significant figures or tolerance then
+  apply. A plain `80` stays wrong, and so does a percentage for any other answer (`250%` for 2.5).
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well

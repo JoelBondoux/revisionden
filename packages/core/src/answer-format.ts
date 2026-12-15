@@ -373,3 +373,17 @@ function sameDecimal(a: string, b: string): boolean {
 export function meetsRounding(given: string, expected: string, rounding: Rounding): boolean {
   return showsRounding(given, rounding) && sameDecimal(given, expected);
 }
+
+/**
+ * F51: a percentage typed for a decimal answer ("80%" for 0.8), as the decimal it stands for,
+ * written to the same accuracy ("80%" is "0.80", "12.5%" is "0.125"), or null when `text` is not
+ * a percentage. The decimal point moves two places in the text, so rounding is judged as typed.
+ */
+export function percentAsDecimal(text: string): string | null {
+  const m = /^(\d+)(?:\.(\d+))?\s*%$/.exec(text.trim());
+  if (!m) return null;
+  const decimals = (m[2] ?? '').length + 2;
+  const digits = `${m[1]}${m[2] ?? ''}`.padStart(decimals + 1, '0');
+  const whole = digits.slice(0, -decimals).replace(/^0+(?=\d)/, '');
+  return `${whole}.${digits.slice(-decimals)}`;
+}
