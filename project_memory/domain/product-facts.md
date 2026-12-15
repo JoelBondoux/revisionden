@@ -1695,6 +1695,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has four families, adding
+  `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
+  three results always differ) and `shift-before` (what an 8-bit register held before a logical
+  shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
+  `cs-shift-before`), 14 draft items with facts that need individual approval.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
