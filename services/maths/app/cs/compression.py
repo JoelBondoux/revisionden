@@ -63,3 +63,11 @@ def dict_decode(numbers: list[int], dictionary: tuple[str, ...]) -> str:
     if not numbers or any(not 1 <= n <= len(dictionary) for n in numbers):
         raise ValueError(f"not all numbers are in the dictionary: {numbers!r}")
     return " ".join(dictionary[n - 1] for n in numbers)
+
+
+def dict_build(text: str) -> tuple[str, ...]:
+    """A dictionary built from ``text``: its different words in the order they first appear."""
+    words = text.split()
+    if not words:
+        raise ValueError("there is no text to build a dictionary from")
+    return tuple(dict.fromkeys(words))

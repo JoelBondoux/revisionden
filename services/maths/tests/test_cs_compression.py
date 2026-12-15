@@ -70,3 +70,13 @@ def test_a_number_outside_the_dictionary_is_refused():
     for bad in ([0], [6], []):
         with pytest.raises(ValueError):
             compression.dict_decode(bad, DICTIONARY)
+
+
+def test_a_dictionary_built_from_a_text_numbers_its_words_in_the_order_they_first_appear():
+    assert compression.dict_build("the red box on the red mat") == ("the", "red", "box", "on",
+                                                                    "mat")
+
+
+def test_building_a_dictionary_from_no_text_is_refused():
+    with pytest.raises(ValueError):
+        compression.dict_build("  ")
