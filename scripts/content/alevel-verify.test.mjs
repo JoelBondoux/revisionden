@@ -1222,3 +1222,55 @@ test('trig equation, harmonic form and small-angle items send the question as wr
   ];
   for (const item of wrong) assert.equal(schemaOk(item), false, JSON.stringify(item.verify));
 });
+
+// Numerical methods (services/maths/app/numerical.py): the trapezium rule and Newton-Raphson.
+test('trapezium and Newton-Raphson items send what the question gives', () => {
+  const cases = [
+    [{ method: 'trapezium', function: 'x^2', lower: '0', upper: '2', strips: 4 }, '2.75'],
+    [
+      { method: 'trapezium', function: 'e^t', lower: '0', upper: '1', strips: 2, variable: 't' },
+      '1',
+    ],
+    [{ method: 'trapezium', ordinates: ['2', '3.5', '4.1', '3.2'], width: '0.5' }, '5.1'],
+    [{ method: 'newton_raphson', function: 'x^3 - 2x - 5', start: '2' }, '2.1'],
+    [
+      { method: 'newton_raphson', function: 't^2 - 2', start: '1', steps: 2, variable: 't' },
+      '17/12',
+    ],
+  ];
+  for (const [verify, value] of cases) {
+    const item = numeric(verify, { value });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    const { method, ...fields } = verify;
+    assert.deepEqual(check(item), [{ id: 'n-1', kind: method, ...fields, answer: value }]);
+  }
+  const rounded = numeric(
+    { method: 'newton_raphson', function: 'cos(x) - x', start: '1', steps: 2 },
+    { value: '0.7391', decimal_places: 4 },
+  );
+  assert.ok(schemaOk(rounded), JSON.stringify(validators.item.errors));
+  assert.equal(check(rounded)[0].decimal_places, 4);
+  const wrong = [
+    { method: 'trapezium' },
+    { method: 'trapezium', function: 'x^2', lower: '0', upper: '2' },
+    { method: 'trapezium', function: 'x^2', lower: '0', strips: 4 },
+    { method: 'trapezium', function: 'x^2', lower: '0', upper: '2', strips: 0 },
+    { method: 'trapezium', function: 'x^2', lower: '0', upper: '2', strips: 101 },
+    { method: 'trapezium', function: 'x^2', lower: '0', upper: '2', strips: 2.5 },
+    { method: 'trapezium', ordinates: ['2', '3'] },
+    { method: 'trapezium', ordinates: ['2'], width: '1' },
+    { method: 'trapezium', ordinates: ['2', '3'], width: '1', function: 'x^2' },
+    { method: 'trapezium', ordinates: ['2', '3'], width: '1', strips: 1 },
+    { method: 'newton_raphson', function: 'x^2 - 2' },
+    { method: 'newton_raphson', start: '1' },
+    { method: 'newton_raphson', function: 'x^2 - 2', start: '1', steps: 0 },
+    { method: 'newton_raphson', function: 'x^2 - 2', start: '1', steps: 11 },
+    { method: 'newton_raphson', function: 'x^2 - 2', start: '1', find: 'root' },
+  ];
+  for (const verify of wrong) {
+    assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
+  }
+});
