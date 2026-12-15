@@ -1357,8 +1357,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `expected.variable` (one letter, default x; refused with any other form). The final line is
   marked by the same `partial_fractions` content check (equal to the fraction and written as
   partial fractions), so the fraction typed back unsplit is not correct. `expected.where` (named
-  matrices, at most 10) is read only with `mode: "matrix"`. The app does not send either yet
-  (F48). `services/maths/README.md`.
+  matrices, at most 10) is read only with `mode: "matrix"`. The app sends the partial fractions form (and the
+  variable when it is not x) for items with `verify.method: "partial_fractions"`, since F48
+  (#926, `packages/core/src/live-expected.ts`, `apps/api/src/learning/items.ts`). It does not
+  send `where` yet: live marking sends the item's answer, which holds no names.
+  `services/maths/README.md`.
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
