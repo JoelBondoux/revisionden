@@ -688,8 +688,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 82 templates
-     and 410 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 85 templates
+     and 425 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -716,12 +716,15 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   relation is declared every possible question is worked out once, and a relation whose
   result could need more than two decimal places is refused. The engine expression uses
   `(1/2)` and `sqrt(...)`, never a decimal; the second check works in whole numbers and
-  finds the root by searching the allowed values for the one whose square fits. 1 relation,
-  3 templates, 15 items:
+  finds the root by searching the allowed values for the one whose square fits. A decimal
+  relation is one step harder, and a relation that could have one half as an answer is
+  refused (every hint shows the 0.5 of the equation, and a hint must not show the answer).
+  2 relations, 6 templates, 30 items:
 
-  | Relation                             | Leaf                 | Tier |
-  | ------------------------------------ | -------------------- | ---- |
-  | kinetic energy = 0.5 × mass × speed² | `gcse-physics-1-1-1` | both |
+  | Relation                                                                                             | Leaf                 | Tier |
+  | ---------------------------------------------------------------------------------------------------- | -------------------- | ---- |
+  | kinetic energy = 0.5 × mass × speed²                                                                 | `gcse-physics-1-1-1` | both |
+  | energy transferred in stretching = 0.5 × spring constant × extension² (extension to 1 decimal place) | `gcse-physics-1-1-1` | both |
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

@@ -15,6 +15,7 @@ import pytest
 from app.templates import build
 from app.templates.core import GenerationError, cross_check, draw_params, generate, make_item
 from app.templates.gcse_physics import TEMPLATES as TWO_FACTOR
+from app.templates.gcse_physics import _show
 from app.templates.gcse_physics_products import TEMPLATES as THREE_FACTOR
 from app.templates.gcse_physics_squares import SQUARES, TEMPLATES, Square, _template
 
@@ -60,7 +61,7 @@ def _numbers(q):
 
 
 def test_the_squared_term_relations_built_so_far():
-    assert [s.slug for s in SQUARES] == ["kinetic-energy"]
+    assert [s.slug for s in SQUARES] == ["kinetic-energy", "elastic-energy"]
 
 
 def test_each_relation_gives_three_templates_with_their_own_ids():
@@ -68,6 +69,9 @@ def test_each_relation_gives_three_templates_with_their_own_ids():
         "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
         "gcse-physics-1-1-1-kinetic-energy-find-mass",
         "gcse-physics-1-1-1-kinetic-energy-find-speed",
+        "gcse-physics-1-1-1-elastic-energy-find-energy-transferred-in-stretching",
+        "gcse-physics-1-1-1-elastic-energy-find-spring-constant",
+        "gcse-physics-1-1-1-elastic-energy-find-extension",
     ]
     assert not {t.id for t in TEMPLATES} & {t.id for t in list(TWO_FACTOR) + list(THREE_FACTOR)}
 
@@ -100,8 +104,8 @@ def test_items_are_drafts_that_rely_on_a_signed_off_result(template):
     assert set(item["answer"]) == {"value", "unit"}, "no decimal_places, no tolerance"
     assert re.fullmatch(PLAIN, item["answer"]["value"])
     assert item["verification"]["status"] == "draft"
-    assert item["exact"]["quantity"] in {"energy", "mass", "speed"}
-    assert item["look_alike"] == template.look_alike == "kinetic-energy-three-ways"
+    assert item["exact"]["quantity"] in {"energy", "mass", "speed", "spring_constant", "length"}
+    assert item["look_alike"] == template.look_alike == f"{_square(template).slug}-three-ways"
 
 
 @ALL
@@ -154,7 +158,7 @@ def test_the_equation_is_written_the_way_the_signed_off_result_states_it(templat
 
 
 def test_finding_the_squared_quantity_takes_a_square_root_and_is_the_hardest():
-    energy, mass, speed = TEMPLATES
+    energy, mass, speed = TEMPLATES[:3]
     assert (energy.difficulty, mass.difficulty, speed.difficulty) == (2, 3, 4)
     assert "substitute" in energy.tags and "rearrange" in mass.tags and "rearrange" in speed.tags
     for seed in range(1, COURSE.count + 1):
@@ -167,6 +171,14 @@ def test_finding_the_squared_quantity_takes_a_square_root_and_is_the_hardest():
         assert "square root" in item["hint"]
         assert not answer.startswith("-"), "only the positive root: a speed"
     assert "√" not in make_item(mass, 1, NOW)["explanation"]
+
+
+@ALL
+def test_a_decimal_relation_is_one_step_harder_and_a_whole_one_is_not(template):
+    rel = _square(template)
+    base = {"y": 2, "a": 3, "b": 4}[_unknown(template)]
+    assert template.difficulty == base + (1 if rel.slug == "elastic-energy" else 0)
+    assert rel.decimal == (rel.slug == "elastic-energy")
 
 
 @ALL
@@ -285,6 +297,52 @@ def test_a_relation_whose_answer_could_need_rounding_is_refused():
         replace(KE, slug="bad", a=replace(KE.a, **tenths), b=replace(KE.b, **tenths))
 
 
+def test_a_relation_with_an_answer_of_one_half_is_refused():
+    """Every hint shows the equation, which contains 0.5. Content validation refuses a hint
+    that shows the answer, so a relation that could have 0.5 as an answer is refused when it
+    is declared (an extension of 0.5 m; a spring constant of 100 N/m with 0.1 m gives 0.5 J)."""
+    spring = SQUARES[1]
+    with pytest.raises(ValueError, match="one half"):
+        replace(spring, slug="bad", b=replace(spring.b, high=5))
+    with pytest.raises(ValueError, match="one half"):
+        replace(spring, slug="bad", a=replace(spring.a, low=20, high=400, step=20))
+
+
+ELASTIC = [t for t in TEMPLATES if "-elastic-energy-find-" in t.id]
+
+
+def test_elastic_energy_uses_sizes_a_school_spring_could_have():
+    spring = SQUARES[1]
+    assert spring.result == "gcse-physics-result-elastic-energy"
+    assert (spring.b.places, spring.a.places) == (1, 0)
+    assert ELASTIC[0].params[1].values() == [1, 2, 3, 4], "tenths of a metre"
+    assert all(v % 40 == 0 and 40 <= v <= 400 for v in ELASTIC[0].params[0].values())
+    for template in ELASTIC:
+        for seed in range(1, COURSE.count + 1):
+            item = make_item(template, seed, NOW)
+            assert "spring" in item["prompt"]
+            assert Fraction(item["answer"]["value"]) != Fraction(1, 2)
+    units = [(make_item(t, 1, NOW)["answer"]["unit"], make_item(t, 1, NOW)["exact"]["quantity"])
+             for t in ELASTIC]
+    assert units == [("J", "energy"), ("N/m", "spring_constant"), ("m", "length")]
+
+
+def test_an_extension_is_found_by_an_exact_root_of_a_decimal():
+    """The second check scales every quantity to whole numbers of its smallest step (tenths of
+    a metre, hundredths of a joule), so a decimal extension still has an exact root."""
+    extension = ELASTIC[2]
+    a, b = extension.params
+    for x in a.values():
+        for z in b.values():
+            q = extension.write({"a": x, "b": z})
+            item = {"prompt": q["prompt"], "answer": q["answer"]}
+            assert extension.recheck({"a": x, "b": z}, item) == [], q["prompt"]
+            shown = _show(Fraction(z, 10) ** 2)
+            assert q["answer"]["value"] == f"0.{z}"
+            assert f"√{shown} = 0.{z} m" in q["explanation"], q["explanation"]
+            assert q["verify"]["expression"].startswith("sqrt(") and "." not in q["verify"]["expression"]
+
+
 def test_a_relation_cannot_set_decimal_places_on_the_result():
     with pytest.raises(ValueError, match="result"):
         replace(KE, slug="bad", y=replace(KE.y, places=1))
@@ -293,8 +351,8 @@ def test_a_relation_cannot_set_decimal_places_on_the_result():
 def test_a_decimal_squared_quantity_keeps_an_exact_root():
     """A test-only relation with b in tenths (as the elastic energy will need): the root is
     still exact and the relation is one step harder."""
-    demo = replace(KE, slug="demo", a=replace(KE.a, low=20, high=400, step=20),
-                   b=replace(KE.b, low=1, high=9, step=1, places=1))
+    demo = replace(KE, slug="demo", a=replace(KE.a, low=40, high=400, step=40),
+                   b=replace(KE.b, low=1, high=4, step=1, places=1))
     assert isinstance(demo, Square)
     for unknown, base in (("y", 2), ("a", 3), ("b", 4)):
         template = _template(demo, unknown)

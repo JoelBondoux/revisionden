@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-1-1-1-t-elastic-energy-find-extension-01",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "gcse-physics-1-1-1-lp-elastic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A spring has a spring constant of 280 N/m. The energy transferred in stretching it is 22.4 J. Calculate the extension of the spring. Give your answer in metres (m).",
+    "look_alike": "elastic-energy-three-ways",
+    "answer": { "value": "0.4", "unit": "m" },
+    "verify": { "expression": "sqrt((112/5) / ((1/2) * 280))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 22.4 ÷ (0.5 × 280)", "M1 for √0.16", "A1 for 0.4"],
+    "hint": "Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.",
+    "explanation": "Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 22.4 ÷ (0.5 × 280) = 0.16, so extension = √0.16 = 0.4 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-elastic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-elastic-energy-find-extension",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-elastic-energy-find-extension v1",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Generated from template gcse-physics-1-1-1-elastic-energy-find-extension (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:11Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:12Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-elastic-energy-find-extension-02",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "gcse-physics-1-1-1-lp-elastic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A spring has a spring constant of 160 N/m. The energy transferred in stretching it is 7.2 J. Calculate the extension of the spring. Give your answer in metres (m).",
+    "look_alike": "elastic-energy-three-ways",
+    "answer": { "value": "0.3", "unit": "m" },
+    "verify": { "expression": "sqrt((36/5) / ((1/2) * 160))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 7.2 ÷ (0.5 × 160)", "M1 for √0.09", "A1 for 0.3"],
+    "hint": "Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.",
+    "explanation": "Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 7.2 ÷ (0.5 × 160) = 0.09, so extension = √0.09 = 0.3 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-elastic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-elastic-energy-find-extension",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-elastic-energy-find-extension v1",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Generated from template gcse-physics-1-1-1-elastic-energy-find-extension (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:13Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:14Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-elastic-energy-find-extension-03",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "gcse-physics-1-1-1-lp-elastic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A spring has a spring constant of 40 N/m. The energy transferred in stretching it is 0.2 J. Calculate the extension of the spring. Give your answer in metres (m).",
+    "look_alike": "elastic-energy-three-ways",
+    "answer": { "value": "0.1", "unit": "m" },
+    "verify": { "expression": "sqrt((1/5) / ((1/2) * 40))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 0.2 ÷ (0.5 × 40)", "M1 for √0.01", "A1 for 0.1"],
+    "hint": "Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.",
+    "explanation": "Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 0.2 ÷ (0.5 × 40) = 0.01, so extension = √0.01 = 0.1 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-elastic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-elastic-energy-find-extension",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-elastic-energy-find-extension v1",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Generated from template gcse-physics-1-1-1-elastic-energy-find-extension (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:14Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:15Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-elastic-energy-find-extension-04",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "gcse-physics-1-1-1-lp-elastic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A spring has a spring constant of 360 N/m. The energy transferred in stretching it is 7.2 J. Calculate the extension of the spring. Give your answer in metres (m).",
+    "look_alike": "elastic-energy-three-ways",
+    "answer": { "value": "0.2", "unit": "m" },
+    "verify": { "expression": "sqrt((36/5) / ((1/2) * 360))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 7.2 ÷ (0.5 × 360)", "M1 for √0.04", "A1 for 0.2"],
+    "hint": "Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.",
+    "explanation": "Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 7.2 ÷ (0.5 × 360) = 0.04, so extension = √0.04 = 0.2 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-elastic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-elastic-energy-find-extension",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-elastic-energy-find-extension v1",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Generated from template gcse-physics-1-1-1-elastic-energy-find-extension (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:16Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:18Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-elastic-energy-find-extension-05",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "gcse-physics-1-1-1-lp-elastic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A spring has a spring constant of 240 N/m. The energy transferred in stretching it is 1.2 J. Calculate the extension of the spring. Give your answer in metres (m).",
+    "look_alike": "elastic-energy-three-ways",
+    "answer": { "value": "0.1", "unit": "m" },
+    "verify": { "expression": "sqrt((6/5) / ((1/2) * 240))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 1.2 ÷ (0.5 × 240)", "M1 for √0.01", "A1 for 0.1"],
+    "hint": "Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.",
+    "explanation": "Energy transferred in stretching = 0.5 × spring constant × extension², so extension² = energy transferred in stretching ÷ (0.5 × spring constant) = 1.2 ÷ (0.5 × 240) = 0.01, so extension = √0.01 = 0.1 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-elastic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-elastic-energy-find-extension",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-elastic-energy-find-extension v1",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Generated from template gcse-physics-1-1-1-elastic-energy-find-extension (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:49:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:18Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:50:20Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

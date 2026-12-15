@@ -468,14 +468,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   than two decimal places is refused when declared. First relation: kinetic energy = 0.5 × mass ×
   speed² on leaf `gcse-physics-1-1-1` (3 templates, 15 draft items, family
   `kinetic-energy-three-ways`, mass 2 to 20 kg, speed 2 to 12 m/s), relying on
-  `gcse-physics-result-kinetic-energy`.
+  `gcse-physics-result-kinetic-energy`. Second relation (2026-12-15): energy transferred in
+  stretching = 0.5 × spring constant × extension² on the same leaf (3 templates, 15 draft items,
+  family `elastic-energy-three-ways`, difficulty 3, 4 and 5), relying on
+  `gcse-physics-result-elastic-energy`; extension 0.1 to 0.4 m, spring constant 40 to 400 N/m in
+  forties, so the energy ends within one decimal place. A relation that could have one half as
+  an answer is refused, because every hint shows the 0.5 of the equation.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 82 templates, 410 draft items (with the squared-term list below). Second relation (2026-12-15): change in thermal energy =
+  lists: 85 templates, 425 draft items (with the squared-term list below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
