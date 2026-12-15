@@ -336,3 +336,15 @@ describe('GCSE physics units (F46)', () => {
     expect(withoutUnit('3 J', 'kJ')).toBe('3 J');
   });
 });
+
+describe('magnetic flux density (F49)', () => {
+  // S8's force on a conductor (#907): tesla, symbol T, case-sensitive.
+  it('accepts T, tesla and teslas', () => {
+    for (const answer of ['0.5 T', '0.5T', '0.5 tesla', '0.5 teslas', '0.5 Tesla'])
+      expect(withoutUnit(answer, 'T'), answer).toBe('0.5');
+  });
+
+  it('does not accept a lower-case t for T', () => {
+    expect(withoutUnit('0.5 t', 'T')).toBe('0.5 t');
+  });
+});

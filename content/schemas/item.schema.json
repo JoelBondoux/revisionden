@@ -2329,7 +2329,9 @@
                       "arithmetic",
                       "geometric",
                       "trig_solve",
-                      "small_angle"
+                      "small_angle",
+                      "line_equation",
+                      "plane_equation"
                     ]
                   }
                 }
