@@ -8,7 +8,8 @@ the strip ``width``. The function as written must be defined and real on the who
 ``newton_raphson``: ``function``, ``start`` and ``steps`` (default 1); the answer is the value
 after that many steps of x - f(x)/f'(x). Fractions are followed exactly while they stay short;
 anything else is followed to 60 significant figures, and is then only compared as a rounded
-number. A gradient of zero, or a step that leaves the function's domain, is an error.
+number. A gradient of zero, or a step that leaves the function's domain (the last step
+included), is an error.
 
 What bounds the work: at most 100 strips and 10 steps; a function of at most 200 operations and
 degree 50 as written; and no value above 1e100 (found in floating point before any exact work).
@@ -153,6 +154,10 @@ def _iterate(check: dict) -> Expr:
         point = point - height / slope
         if not _short(point):
             point = N(point, PRECISION)
+    # The value after the last step is an approximation to a root of the function as written,
+    # so it is in the function's domain like every point before it.
+    _not_too_large(function, x, point, "the function")
+    value_at(function, x, point, written=text)
     return point
 
 

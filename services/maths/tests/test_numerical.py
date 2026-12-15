@@ -183,6 +183,17 @@ def test_a_step_that_leaves_the_domain_is_refused():
     assert refused(newton("1", function="ln(x) + 3", start="1", steps=2, decimal_places=3))
 
 
+def test_the_last_step_must_stay_in_the_domain_too():
+    # Codex on #957: the value after the last step was returned without being looked at.
+    assert refused(newton("-2", function="ln(x) + 3", start="1", steps=1))
+    assert refused(newton("-2.0", function="ln(x) + 3", start="1", decimal_places=1))
+    # sqrt(x) - 2 from 1: x2 = 1 - (-1)/(1/2) = 3, still in the domain, and accepted
+    assert newton("3", function="sqrt(x) - 2", start="1")["ok"]
+    # ... and as written: x^2/x + x reads as 2x, so from 1 the step lands on 0, where the
+    # function as written is not defined
+    assert refused(newton("0", function="x^2/x + x", start="1", steps=1))
+
+
 @pytest.mark.parametrize("start", ["k", "x/x", "2 + sqrt(-1) - sqrt(-1)", "1/0", None, ["2"]])
 def test_a_start_that_is_not_a_number_as_written_is_refused(start):
     assert refused(newton("2.1", function="x^3 - 2x - 5", start=start))
