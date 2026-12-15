@@ -1530,7 +1530,7 @@
     },
     {
       "id": "alevel-further-maths-result-complementary-function-and-particular-integral",
-      "statement": "The general solution of y'' + ay' + by = f(x) is the complementary function (the general solution with 0 on the right) plus any particular integral (one solution of the full equation), found by trying a function of the same form as f(x).",
+      "statement": "The general solution of y'' + ay' + by = f(x) is the complementary function (the general solution with 0 on the right) plus any particular integral (one solution of the full equation). When f(x) is a polynomial, an exponential or a sine or cosine, a particular integral is found by trying a function of the same form as f(x), multiplied by x if that form is already part of the complementary function (by x² if it is still part of it after that, as with a repeated root).",
       "ask": "How is the general solution of y'' + ay' + by = f(x) built up?",
       "route": "fact-check",
       "verification": {
@@ -1550,7 +1550,7 @@
     },
     {
       "id": "alevel-further-maths-result-simple-harmonic-motion",
-      "statement": "The equation d²x/dt² = -ω²x (simple harmonic motion) has general solution x = A cos ωt + B sin ωt, which is an oscillation of period 2π/ω and amplitude √(A² + B²); the greatest speed is the amplitude times ω.",
+      "statement": "The equation d²x/dt² = -ω²x with ω > 0 (simple harmonic motion) has general solution x = A cos ωt + B sin ωt, which is an oscillation of period 2π/ω and amplitude √(A² + B²); the greatest speed is the amplitude times ω.",
       "ask": "What is the general solution of the simple harmonic motion equation, and what are its period and amplitude?",
       "route": "fact-check",
       "verification": {

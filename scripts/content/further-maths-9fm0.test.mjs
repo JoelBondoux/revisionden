@@ -222,6 +222,10 @@ test('first order differential equations (I1 to I3) are checked by substituting 
     // that a general solution has exactly one arbitrary constant.
     assert.equal(data.type, 'worked_maths', data.id);
     assert.equal(data.verify.method, 'differential_equation', data.id);
+    // A solution is naturally typed as "y = ...": the answer names its subject so that is read.
+    // (An integrating factor is not y, so those four items name none.)
+    if (!data.learning_point.endsWith('-lp-find-the-integrating-factor'))
+      assert.equal(data.answer.subject, data.verify.dependent ?? 'y', data.id);
   }
 });
 

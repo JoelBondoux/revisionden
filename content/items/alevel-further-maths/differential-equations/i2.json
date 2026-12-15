@@ -8,7 +8,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx + 2y = e^x, given that y = 1 when x = 0.",
     "answer": {
-      "expression": "exp(x)/3 + 2*exp(-2*x)/3"
+      "expression": "exp(x)/3 + 2*exp(-2*x)/3",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -92,7 +93,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx + y/x = x, for x > 0, given that y = 2 when x = 1.",
     "answer": {
-      "expression": "x^2/3 + 5/(3*x)"
+      "expression": "x^2/3 + 5/(3*x)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -176,7 +178,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx + y = e^(-x), given that y = 3 when x = 0.",
     "answer": {
-      "expression": "(x + 3)*exp(-x)"
+      "expression": "(x + 3)*exp(-x)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -260,7 +263,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx = 2xy, given that y = 3 when x = 0.",
     "answer": {
-      "expression": "3*exp(x^2)"
+      "expression": "3*exp(x^2)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -341,7 +345,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx = -y^2, given that y = 1 when x = 0.",
     "answer": {
-      "expression": "1/(x + 1)"
+      "expression": "1/(x + 1)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -422,7 +427,8 @@
     "expected_seconds": 240,
     "prompt": "Find the particular solution of dy/dx = y/x, for x > 0, given that y = 2 when x = 1.",
     "answer": {
-      "expression": "2*x"
+      "expression": "2*x",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
