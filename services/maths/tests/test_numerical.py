@@ -264,13 +264,22 @@ def test_a_step_between_fractions_is_exact_however_long_they_are():
     assert wrong(newton("0", decimal_places=0, **fields))
 
 
-def test_a_value_whose_accuracy_cannot_be_established_is_refused():
-    # x - e from 10^70 (written 100^35): the step is 10^70 - (10^70 - e). Followed to 60 figures it is 0; followed
-    # to 120 it is e. The two disagree, so nothing is claimed.
+def test_a_subtraction_that_cancels_70_figures_is_still_right():
+    # x - e from 10^70 (written 100^35): the step is 10^70 - (10^70 - e). Rounded to 60 figures
+    # first it was 0; written out exactly and then worked out, it is e.
     fields = {"function": "x - e", "start": "100^35", "steps": 1}
-    for answer in ("0", "3"):
-        result = newton(answer, decimal_places=0, **fields)
-        assert refused(result) and "accurately" in result["error"], result
+    assert newton("3", decimal_places=0, **fields)["ok"]
+    assert wrong(newton("0", decimal_places=0, **fields))
+    assert refused(newton("3", **fields))                      # not a fraction: needs rounding
+
+
+def test_a_value_whose_accuracy_cannot_be_established_is_refused():
+    # A difference that is zero, but that no number of figures can tell from zero, is not a
+    # value: the engine says so instead of returning whatever is left.
+    from sympy import cos, sin
+    from app import numerical
+    with pytest.raises(ValueError, match="accurately"):
+        numerical._to(sin(1) ** 2 + cos(1) ** 2 - 1, 30)
 
 
 def test_a_value_too_large_for_the_rounding_asked_for_is_refused():
@@ -280,3 +289,60 @@ def test_a_value_too_large_for_the_rounding_asked_for_is_refused():
                              ordinates=["10^45", "10^45"], width="2", decimal_places=0))
     assert refused(newton("1", function="cos(x) + x - 10^12", start="10^12", decimal_places=5))
     assert trapezium("2000000", ordinates=["10^6", "10^6"], width="2", decimal_places=0)["ok"]
+
+
+# --- accuracy, third pass (Codex on #957): cancellation beyond both precisions --------------------
+
+def test_a_start_out_of_all_proportion_is_refused():
+    # x/32^33 - e/32^33 from 32768^33 (about 10^149): the next point is e, but the height was
+    # rounded at both precisions, both runs gave 0 and they agreed.
+    fields = {"function": "x/32^33 - e/32^33", "start": "32768^33", "steps": 1}
+    for answer in ("0", "3"):
+        assert refused(newton(answer, decimal_places=0, **fields))
+
+
+def test_the_subtraction_is_worked_out_exactly_before_anything_is_rounded():
+    # The same shape inside the bounds: from 32^19 (about 10^28) the next point is e.
+    fields = {"function": "x/32^13 - e/32^13", "start": "32^19", "steps": 1}
+    assert newton("3", decimal_places=0, **fields)["ok"]
+    assert newton("2.718281828", decimal_places=9, **fields)["ok"]
+    assert wrong(newton("0", decimal_places=0, **fields))
+
+
+def test_a_cancellation_of_130_figures_still_gives_the_right_value():
+    # From 10^90 the next point is e/10^40: 130 figures cancel, more than either precision holds.
+    from sympy import E, N
+    from app import numerical
+    check = {"function": "x/32^13 - e/(10^40*32^13)", "start": "10^45*10^45", "steps": 1}
+    value, exact = numerical._followed(check)
+    assert not exact
+    assert abs(N(value * 10**40 - E, 50)) < 10**-30
+
+
+def test_a_small_gradient_that_is_not_zero_is_followed():
+    # The gradient 1/32^13 is about 3e-20: small, but a number, so the method goes on.
+    assert newton("5", function="x/32^13 - 5/32^13", start="7")["ok"]
+
+
+def test_a_trapezium_estimate_that_cancels_is_worked_out_before_it_is_rounded():
+    # The same family in the other method: ordinates 10^90 and e - 10^90 add up to e.
+    table = {"ordinates": ["10^45*10^45", "e - 10^45*10^45"], "width": "2"}
+    assert trapezium("2.718", decimal_places=3, **table)["ok"]
+    assert wrong(trapezium("0.000", decimal_places=3, **table))
+    assert trapezium("2.718", tolerance=0.001, **table)["ok"]
+    assert wrong(trapezium("0", tolerance=0.001, **table))
+
+
+def test_a_surd_estimate_that_nearly_cancels_is_settled_before_it_is_rounded():
+    # sqrt(10^90 + 1) - 10^45 is 5/10^46 to three figures. Rounding is decided on 50 figures,
+    # and 90 of them cancel, so the estimate is worked out first, to figures that are right.
+    table = {"ordinates": ["sqrt(10^45*10^45 + 1)", "-10^45"], "width": "2"}
+    answer = "0." + "0" * 45 + "500"
+    assert trapezium(answer, decimal_places=48, **table)["ok"]
+    assert wrong(trapezium("0." + "0" * 48, decimal_places=48, **table))
+    assert wrong(trapezium("0." + "0" * 45 + "501", decimal_places=48, **table))
+
+
+def test_the_rounding_keys_are_the_ones_content_checking_uses():
+    from app import content_check, numerical
+    assert numerical.ROUNDING == content_check.ROUNDING

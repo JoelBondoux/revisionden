@@ -6,17 +6,22 @@ default x) with ``lower``, ``upper`` and ``strips``; or ``ordinates`` (the y val
 the strip ``width``. The function as written must be defined and real on the whole interval.
 
 ``newton_raphson``: ``function``, ``start`` and ``steps`` (default 1); the answer is the value
-after that many steps of x - f(x)/f'(x). A step between fractions is exact; a fraction that has
-grown long, or any other value, is then followed numerically, twice (to 60 and to 120 significant
-figures), and is only compared as a rounded number, and only when the two agree. A gradient of zero, or a step that leaves the function's domain (the last step
+after that many steps of x - f(x)/f'(x). Each step is written out exactly,
+with the point a fraction, and only then worked out, so nothing is lost when the height nearly
+cancels against the point. A step between fractions stays a fraction; a fraction that has grown
+long, or any other value, is carried on to 60 significant figures and, separately, to 120, and
+is only compared as a rounded number, and only when the two agree. A gradient of zero, or a step that leaves the function's domain (the last step
 included), is an error.
 
 What bounds the work: at most 100 strips and 10 steps; a function of at most 200 operations and
-degree 50 as written; and no value above 1e100 (found in floating point before any exact work).
+degree 50 as written; and no point or value above 1e100 (found in floating point before any exact
+work).
 """
 import math
 
-from sympy import Expr, Float, Integer, Interval, N, Rational, S, count_ops, lambdify
+from sympy import (
+    Expr, Float, Integer, Interval, N, PrecisionExhausted, Rational, S, count_ops, lambdify,
+)
 
 from app.calculus import (
     MAX_SUBSTITUTED_DEGREE, differentiate, number_as_written, read, same, value_at, variable_of,
@@ -31,7 +36,10 @@ MAX_EXACT_DIGITS = 60     # a fraction longer than this is followed numerically
 PRECISION = 60            # significant figures of a value followed numerically (and twice that)
 AGREE = Rational(1, 10**(PRECISION - 12))   # how closely the two precisions must agree, relatively
 TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not decided
-NO_GRADIENT = Rational(1, 10**(PRECISION - 10))   # a gradient this small is not told from zero
+# The keys that make an answer a number to compare as one (content_check.ROUNDING; it imports this
+# module, so the names are repeated here and a test holds the two together).
+ROUNDING = ("tolerance", "decimal_places", "significant_figures")
+MAX_WORKING = 1000        # significant figures SymPy may use to get the figures asked for
 MAX_ROUNDED_EXACT = 10**40      # rounding is decided on 50 significant figures (content_check)
 MAX_ROUNDED_NUMERIC = 10**15    # ... and a numerical value is trusted to 48, less 30 for a tie
 
@@ -73,7 +81,8 @@ def _not_too_large(expr: Expr, x, point: Expr, what: str) -> None:
     nothing. A floating point error that is not an overflow decides nothing here: the exact
     evaluation that follows makes its own refusal."""
     try:
-        value = lambdify(x, expr, "math")(float(point))
+        at = float(point)
+        value = math.inf if abs(at) > MAX_VALUE else lambdify(x, expr, "math")(at)
     except OverflowError:
         value = math.inf
     except (ValueError, ZeroDivisionError, TypeError):
@@ -139,8 +148,12 @@ def _comparable(value: Expr, check: dict, numeric: bool | None = None) -> Expr:
 
 def trapezium_value(check: dict) -> Expr:
     ordinates, width = _ordinates(check)
-    return _comparable(
-        width / 2 * (ordinates[0] + ordinates[-1] + 2 * sum(ordinates[1:-1], S.Zero)), check)
+    value = width / 2 * (ordinates[0] + ordinates[-1] + 2 * sum(ordinates[1:-1], S.Zero))
+    if value.is_Rational or not any(key in check for key in ROUNDING):
+        return _comparable(value, check)
+    # Surds and logarithms that nearly cancel: the estimate is settled to figures that are right
+    # (or refused) before the shared rounding, which works on 50 figures, sees it.
+    return _comparable(Rational(str(_to(value, 2 * PRECISION))), check, numeric=True)
 
 
 def _compare(check: dict, value: Expr, what: str) -> str | None:
@@ -161,9 +174,25 @@ def _short(value: Expr) -> bool:
         abs(int(value.p)).bit_length() + int(value.q).bit_length()) * 0.30103 <= MAX_EXACT_DIGITS
 
 
+def _to(value: Expr, precision: int) -> Expr:
+    """An exact expression worked out to this many significant figures, or an error: SymPy raises
+    its working precision until the figures asked for are right, and says so when it cannot
+    (a difference it cannot tell from zero)."""
+    try:
+        return value.evalf(precision, maxn=MAX_WORKING, strict=True)
+    except PrecisionExhausted as err:
+        raise ValueError("the value cannot be followed accurately enough to compare it") from err
+
+
 def _iterate(check: dict, precision: int) -> tuple[Expr, bool]:
     """The value after the steps, and whether every step was exact. Exactness is recorded, not
-    read off the value: 10^70 minus a rounded 10^70 is an exact-looking 0."""
+    read off the value.
+
+    Each step is written out exactly, as point - f(point)/f'(point) with the point a fraction,
+    and only then worked out to the precision asked for. Rounding the height first would lose
+    everything it has in common with the point (x - 1 from 32^50, and x - e from far further
+    than any fixed precision reaches). The one approximation is the point carried to the next
+    step, and the caller follows two precisions to see that it does not matter."""
     x, text, function = _function(check)
     gradient = differentiate(function, x)
     if "start" not in check:
@@ -176,20 +205,17 @@ def _iterate(check: dict, precision: int) -> tuple[Expr, bool]:
         _not_too_large(gradient, x, point, "the gradient")
         height = value_at(function, x, point, written=text)
         slope = value_at(gradient, x, point, "the gradient")
-        # A step between fractions is exact, however long they are: rounding the height first
-        # would lose everything when it nearly cancels against the point (x - 1 from 32^50).
-        exact = bool(point.is_Rational and height.is_Rational and slope.is_Rational)
-        if not exact:
-            all_exact = False
-            height, slope = N(height, precision), N(slope, precision)
-        # Zero, or not told apart from zero at this precision: the tangent never meets the axis.
-        if slope == 0 or abs(N(slope, precision)) < NO_GRADIENT:
+        # Zero, or not told apart from zero: the tangent never meets the axis.
+        if slope == 0 or _to(slope, 15) == 0:
             raise ValueError(f"the gradient is zero at {x} = {N(point, 8)}: the method cannot "
                              "continue from there")
         point = point - height / slope
-        if not exact or not _short(point):
+        if not point.is_Rational:
             all_exact = False
-            point = N(point, precision)
+            point = Rational(str(_to(point, precision)))
+        elif not _short(point):
+            all_exact = False
+            point = Rational(str(N(point, precision)))
     # The value after the last step is an approximation to a root of the function as written,
     # so it is in the function's domain like every point before it.
     _not_too_large(function, x, point, "the function")
@@ -205,7 +231,6 @@ def _followed(check: dict) -> tuple[Expr, bool]:
     if exact:
         return low, True
     high, _ = _iterate(check, 2 * PRECISION)
-    low, high = (Rational(str(N(value, 2 * PRECISION))) for value in (low, high))
     if abs(high - low) > max(abs(high), Integer(1)) * AGREE:
         raise ValueError("the value cannot be followed accurately enough to compare it")
     return high, False
