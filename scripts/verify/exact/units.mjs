@@ -47,6 +47,8 @@ const QUANTITY_DIMS = {
   spring_constant: D(0, 1, -2),
   // S8: energy per kilogram (J/kg), for a change of state.
   specific_latent_heat: D(2, 0, -2),
+  // S8: force per ampere per metre (tesla).
+  magnetic_flux_density: D(0, 1, -2, -1),
   // S8: energy per kilogram per degree (J/kg °C).
   specific_heat_capacity: D(2, 0, -2, 0, -1),
   // S8: force per kilogram (N/kg). It has the dimension of acceleration, so it comes after it.
@@ -82,6 +84,7 @@ const UNITS = {
   Hz: [1, QUANTITY_DIMS.frequency, true],
   C: [1, QUANTITY_DIMS.charge, true],
   V: [1, QUANTITY_DIMS.potential_difference, true],
+  T: [1, QUANTITY_DIMS.magnetic_flux_density, true],
   ohm: [1, QUANTITY_DIMS.resistance, true],
   '\u03a9': [1, QUANTITY_DIMS.resistance, true],
   l: [1e-3, D(3), true],

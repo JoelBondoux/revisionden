@@ -250,7 +250,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 340 draft physics calculation items (68
+`content/items/gcse-physics/templated/` holds the first 360 draft physics calculation items (72
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -301,6 +301,10 @@ Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items,
 8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
 denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
 the course).
+
+Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
+missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
+two families to four. No facts (column addition is on the course).
 
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
@@ -365,10 +369,20 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
+
 Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
 draft: linked-list traversal, insertion and deletion, and hash table placement and search with
 linear probing, each question stating its conventions. They cite OCR by location and quote the
 DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
+Linked list and hash table forms (lead 2026-12-15, toward 10 families on 1.4.2 (c)): 28 draft
+items, the wrong pointer in an alphabetical linked list, the start pointer after a new first item,
+how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
+two families to six. All 28 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

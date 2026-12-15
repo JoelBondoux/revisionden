@@ -1,0 +1,492 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-01",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 01101011 and 01111110 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 11101001. The carries into the columns, written in place, are 11111100: 6 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-02",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 00011001 and 01010111 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["5"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 01110000. The carries into the columns, written in place, are 00111110: 5 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-03",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 01011010 and 01110101 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 11001111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-04",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 01010101 and 01010010 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 10100111. The carries into the columns, written in place, are 10100000: 2 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-05",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 00101000 and 01111110 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 10100110. The carries into the columns, written in place, are 11110000: 4 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-06",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 00011010 and 01001101 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 01100111. The carries into the columns, written in place, are 00110000: 2 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-binary-carries-07",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-binary-carries",
+    "expected_seconds": 90,
+    "prompt": "When the 8-bit unsigned binary numbers 01010000 and 00110111 are added, how many columns carry a 1 into the next column?",
+    "look_alike": "cs-bin-carries",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Add column by column from the right and keep track of each carry.",
+    "explanation": "The sum is 10000111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.",
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-binary-carries", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-binary-carries v1",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-binary-carries (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T02:26:24Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T06:03:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(d) 'how many columns carry' and 'missing addend' templates, with their answers and explanations, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

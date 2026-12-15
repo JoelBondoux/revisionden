@@ -343,6 +343,27 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+More compression forms on 1.3.1 (b) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and opens differently from the strand 6a forms;
+each states its convention and declares how its coding method works in `facts`, so it needs
+individual approval:
+
+- `rle-wrong-pair` (`cs-rle-wrong-pair`): "A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B
+  using run length encoding ... Which pair is it?" One run's count is one too high or too low and
+  that pair appears once. The recheck finds the runs itself, compares the two encodings pair by
+  pair and checks exactly one pair differs, then checks the right encoding the explanation gives.
+- `rle-which-shorter` (`cs-rle-which-shorter`, multiple choice): "Three texts are to be stored
+  using run length encoding. ... Which text takes fewer bytes once encoded: EABBB, ABBBC or
+  CCCDDDEEEE?" Each text has three runs; one is 8 or more characters and the others 5 or fewer, so
+  none ties. The recheck counts each text's runs and sizes and checks exactly one saves bytes.
+- `dict-build` (`cs-dict-build`): "A dictionary is built from the text "box red bag big red big"
+  by numbering each different word in the order it first appears, counting from 1. Encode the
+  text ..." The engine's new `dict_build` gives the dictionary; the recheck builds its own lookup
+  word by word and checks the dictionary and numbers the explanation gives.
+- `dict-saving` (`cs-dict-saving`): "Dictionary coding is used to store the text "..." ... How many
+  bytes are saved?" Letters take one byte each and spaces are not stored; each number takes one
+  byte; the dictionary is not counted. The recheck counts letters and words itself.
+
 ## Look-alike families (S5, 2026-12-10)
 
 A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
@@ -421,6 +442,22 @@ declare no facts:
   gives.
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
+More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing and has its own family; column addition is course content, so
+they declare no facts:
+
+- `binary-missing-addend` (`cs-bin-missing-addend`): "10000011 plus which 8-bit unsigned binary
+  number makes 10110000?" Drawn only when some column carries (so the answer is not just the bits
+  that differ). The recheck works out both values by place values, subtracts, converts back by
+  repeated division and checks the denary values and difference the explanation gives.
+- `binary-carries` (`cs-bin-carries`): "When the 8-bit unsigned binary numbers 01101011 and
+  01111110 are added, how many columns carry a 1 into the next column?" At least two columns
+  carry and the sum fits in 8 bits. The recheck adds column by column itself and checks the sum,
+  the carries and the count the explanation gives.
+- Not built: an overflow question (the specification's wording for 1.4.1 (d) does not name
+  overflow) and a missing number in a two's complement subtraction (it feels like the missing
+  addend).
 
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
@@ -623,6 +660,26 @@ key ends up) and `hash-search` (how many places a search examines).
 - Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
   hash questions (`cs-hash-table`).
 
+More linked list and hash table forms on 1.4.2 (c) (lead 2026-12-15: topics furthest below 10
+families first). Each asks a different thing, has its own family and opens differently from the
+strand 6b forms; each states its conventions and declares how its structure works in `facts`, so
+it needs individual approval:
+
+- `list-wrong-pointer` (`cs-list-wrong-pointer`): "One pointer in the following linked list is
+  wrong. ... Which place holds the wrong pointer?" The list is alphabetical and one pointer skips
+  the next item (or ends the list early). The recheck sorts the items, works out the pointer each
+  place should hold and checks exactly one differs.
+- `list-new-start` (`cs-list-new-start`): "What is the start pointer after Bat is added to the
+  following linked list? ..." The new item comes before every item, so it takes the
+  lowest-numbered free place and the start pointer. Declares a new fact on inserting at the front
+  (`START_FACT`).
+- `hash-displaced` (`cs-hash-displaced`): "Linear probing moves some keys away from their hashed
+  place. ... How many of the keys are not stored in place key MOD 7?" At least one key is moved
+  and at least one is not. The recheck inserts every key with its own probe.
+- `hash-key-in-place` (`cs-hash-key-in-place`): "Which key is stored in place 0 of the following
+  hash table? ..." The key asked about was moved there by a collision. The recheck rebuilds the
+  table and checks the place of every key the explanation gives.
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -679,18 +736,30 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 2 relations, 8 templates, 40 items; the physics course now has 68 templates
-     and 340 items:
+     look-alike family. 3 relations, 12 templates, 60 items; the physics course now has 72 templates
+     and 360 items:
 
-  | Relation                                                                         | Leaf                 | Tier |
-  | -------------------------------------------------------------------------------- | -------------------- | ---- |
-  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both |
-  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both |
+  | Relation                                                                         | Leaf                 | Tier   |
+  | -------------------------------------------------------------------------------- | -------------------- | ------ |
+  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both   |
+  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both   |
+  | force = magnetic flux density × current × length                                 | `gcse-physics-7-2-4` | Higher |
 
   The field strength is given in the question for "a planet"; no real planet is named. A
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
   no material is named, since a material's value is a fact that needs its own source. The
-  units checker gained `specific_heat_capacity` (J/kg °C).
+  units checker gained `specific_heat_capacity` (J/kg °C). Every
+  force-on-a-conductor question says the wire is at right angles to the field; it uses sizes a
+  school experiment could have (0.1 to 0.9 T, 2 to 10 A, 0.1 to 0.9 m, so forces from 0.02 N
+  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla).
+
+  One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
+  to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
+  rounded and no answer carries a tolerance: at most two of the three factors may be
+  decimals, so the product always ends within two decimal places, and a relation that could
+  need more is refused when it is declared. The engine expression is written in fractions,
+  the second check works in whole tenths and hundredths, and a decimal relation is one
+  difficulty step harder. The force on a conductor is the first relation to use them.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

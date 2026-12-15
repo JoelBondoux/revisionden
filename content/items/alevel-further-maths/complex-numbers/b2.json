@@ -19,6 +19,7 @@
     "marks": 1,
     "explanation": "Real parts: 3 + 2 = 5. Imaginary parts: 4 + (-7) = -3. So z + w = 5 - 3i.",
     "hint": "Add the real parts together and add the imaginary parts together.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -110,6 +111,7 @@
     "marks": 1,
     "explanation": "Real parts: 5 - (-1) = 6. Imaginary parts: -2 - 6 = -8. So z - w = 6 - 8i.",
     "hint": "Subtract the real parts and subtract the imaginary parts. Take care with the minus signs.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -201,6 +203,7 @@
     "marks": 1,
     "explanation": "2z = -8 + 2i. Real parts: -8 + 3 = -5. Imaginary parts: 2 + (-5) = -3. So 2z + w = -5 - 3i.",
     "hint": "Double both parts of z first, then add the real parts and the imaginary parts.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -292,6 +295,7 @@
     "marks": 1,
     "explanation": "(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2. Since i^2 = -1, -12i^2 = 12. So the answer is 2 + 12 - 5i = 14 - 5i.",
     "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -383,6 +387,7 @@
     "marks": 1,
     "explanation": "(3 - i)(3 - i) = 9 - 3i - 3i + i^2 = 9 - 6i - 1 = 8 - 6i.",
     "hint": "Write it as (3 - i)(3 - i), multiply out, then replace i^2 with -1.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -474,6 +479,7 @@
     "marks": 1,
     "explanation": "(1 + 2i)(3 + i) = 3 + i + 6i + 2i^2. Since i^2 = -1, 2i^2 = -2. So the answer is 3 - 2 + 7i = 1 + 7i.",
     "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -565,6 +571,7 @@
     "marks": 1,
     "explanation": "i^2 = -1, so i^4 = (-1)^2 = 1. Then i^7 = i^4 × i^2 × i = 1 × (-1) × i = -i.",
     "hint": "Use i^2 = -1 to find i^4 first. Then split i^7 into a power of i^4 times what is left.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -661,6 +668,10 @@
     ],
     "explanation": "Multiply top and bottom by 1 + 2i. Top: (3 + 4i)(1 + 2i) = 3 + 6i + 4i + 8i^2 = -5 + 10i. Bottom: (1 - 2i)(1 + 2i) = 1 + 4 = 5. So the answer is (-5 + 10i)/5 = -1 + 2i.",
     "hint": "Multiply the top and the bottom by the complex conjugate of the bottom. That makes the bottom a real number.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-multiplication",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -757,6 +768,10 @@
     ],
     "explanation": "Multiply top and bottom by 2 - i. Top: (5 + 5i)(2 - i) = 10 - 5i + 10i - 5i^2 = 15 + 5i. Bottom: (2 + i)(2 - i) = 4 + 1 = 5. So the answer is (15 + 5i)/5 = 3 + i.",
     "hint": "Multiply the top and the bottom by the complex conjugate of the bottom. That makes the bottom a real number.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-multiplication",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -848,6 +863,10 @@
     "marks": 1,
     "explanation": "Multiply top and bottom by 1 - i. Top: (4 + 2i)(1 - i) = 4 - 4i + 2i - 2i^2 = 6 - 2i. Bottom: (1 + i)(1 - i) = 1 + 1 = 2. So the answer is (6 - 2i)/2 = 3 - i.",
     "hint": "Multiply the top and the bottom by the complex conjugate of the bottom, then divide both parts by the real number underneath.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-multiplication",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -942,6 +961,10 @@
     ],
     "explanation": "Multiply top and bottom by 2 + i. Top: (1 + 3i)(2 + i) = 2 + i + 6i + 3i^2 = -1 + 7i. Bottom: (2 - i)(2 + i) = 4 + 1 = 5. So the fraction is -1/5 + (7/5)i, and a = -1/5 = -0.2.",
     "hint": "Multiply the top and the bottom by the complex conjugate of the bottom, then read off the real part.",
+    "relies_on": [
+      "alevel-further-maths-result-complex-multiplication",
+      "alevel-further-maths-result-complex-conjugate"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1031,6 +1054,7 @@
     "marks": 1,
     "explanation": "5 - 2i is x + iy with x = 5 and y = -2. The imaginary part is y, the real number multiplying i, so it is -2 (not -2i).",
     "hint": "For x + iy, the imaginary part is the real number that multiplies i. Keep its sign.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1133,6 +1157,7 @@
     "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 8"],
     "explanation": "(2 + i)(3 - 2i) = 6 - 4i + 3i - 2i^2 = 6 + 2 - i = 8 - i. The real part is 8.",
     "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1223,6 +1248,7 @@
     "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for -24"],
     "explanation": "(4 - 3i)(4 - 3i) = 16 - 12i - 12i + 9i^2 = 16 - 9 - 24i = 7 - 24i. The imaginary part is -24.",
     "hint": "Multiply out (4 - 3i)(4 - 3i), replace i^2 with -1, then read off the number multiplying i.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1313,6 +1339,7 @@
     "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 13"],
     "explanation": "(3 + 2i)(1 - 5i) = 3 - 15i + 2i - 10i^2 = 3 + 10 - 13i = 13 - 13i. The real part is 13.",
     "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
+    "relies_on": ["alevel-further-maths-result-complex-multiplication"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

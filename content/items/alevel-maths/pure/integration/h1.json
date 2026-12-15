@@ -1,0 +1,512 @@
+[
+  {
+    "id": "alevel-maths-h1-0101",
+    "topic": "alevel-maths-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
+    "expected_seconds": 90,
+    "prompt": "The gradient of a curve is dy/dx = 6x^2 - 4x. Find the increase in y as x increases from 1 to 2.",
+    "answer": { "value": "8" },
+    "verify": { "method": "integral", "function": "6x^2 - 4x", "lower": "1", "upper": "2" },
+    "marks": 2,
+    "hint": "Integrating the gradient gives back the original function. The change in y is the definite integral of dy/dx between the two values of x.",
+    "explanation": "The increase in y is the integral of 6x^2 - 4x from 1 to 2. This is [2x^3 - 2x^2] from 1 to 2 = (16 - 8) - (2 - 2) = 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:46Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:40Z",
+          "notes": "model answered \"10\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h1-0102",
+    "topic": "alevel-maths-h1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
+    "expected_seconds": 90,
+    "prompt": "The gradient of a curve is dy/dx = 3x^2 + 2. Find the increase in y as x increases from 0 to 2.",
+    "answer": { "value": "12" },
+    "verify": { "method": "integral", "function": "3x^2 + 2", "lower": "0", "upper": "2" },
+    "marks": 2,
+    "hint": "Integrating the gradient gives back the original function. The change in y is the definite integral of dy/dx between the two values of x.",
+    "explanation": "The increase in y is the integral of 3x^2 + 2 from 0 to 2. This is [x^3 + 2x] from 0 to 2 = (8 + 4) - 0 = 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:47Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:43Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:13Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'The increase in y is the integral of 3x^2 + 2 from 0 to 2.' This uses the idea that the change in y equals the definite integral of dy/dx over the interval, but the only cited source is 'Know and use the Fundamental Theorem of Calculus'. No quoted source is provided to back this specific claim in the item review framework.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h1-0103",
+    "topic": "alevel-maths-h1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
+    "expected_seconds": 100,
+    "prompt": "Water flows into a tank so that the volume V litres after t minutes satisfies dV/dt = 12t - 3t^2. Find the increase in V between t = 1 and t = 3.",
+    "answer": { "value": "22" },
+    "verify": {
+      "method": "integral",
+      "function": "12t - 3t^2",
+      "variable": "t",
+      "lower": "1",
+      "upper": "3"
+    },
+    "marks": 2,
+    "hint": "Integrating the rate of change gives back the quantity. The change in V is the definite integral of dV/dt between the two times.",
+    "explanation": "The increase in V is the integral of 12t - 3t^2 from 1 to 3. This is [6t^2 - t^3] from 1 to 3 = (54 - 27) - (6 - 1) = 27 - 5 = 22.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:48Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:50Z",
+          "notes": "model answered \"16 litres\"; expected \"22\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h1-0104",
+    "topic": "alevel-maths-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
+    "expected_seconds": 130,
+    "prompt": "A curve has gradient dy/dx = 6x^2 - 4x and passes through the point (1, 5). Find y in terms of x.",
+    "answer": { "expression": "2x^3 - 2x^2 + 5", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "6x^2 - 4x", "through": ["1", "5"] },
+    "marks": 3,
+    "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
+    "explanation": "Integrating, y = 2x^3 - 2x^2 + c. At (1, 5): 5 = 2 - 2 + c, so c = 5. So y = 2x^3 - 2x^2 + 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:49Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:54Z",
+          "notes": "model answered \"y = 2x^3 - 2x^2 + 5\"; expected \"2x^3 - 2x^2 + 5\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:18Z",
+          "notes": "unsupported_claim (question): The task requires finding y from dy/dx and a point, i.e. finding an antiderivative and using a constant of integration. The only quoted source given is 'Know and use the Fundamental Theorem of Calculus', which does not explicitly support indefinite integration or solving for the constant from an initial condition.; unsupported_claim (explanation): The explanation claims 'Integrating, y = 2x^3 - 2x^2 + c'. This uses indefinite integration/power rule content not explicitly supported by the only quoted source, which is just 'Know and use the Fundamental Theorem of Calculus'.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h1-0105",
+    "topic": "alevel-maths-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
+    "expected_seconds": 130,
+    "prompt": "A curve has gradient dy/dx = 3x^2 + 2 and passes through the point (2, 15). Find y in terms of x.",
+    "answer": { "expression": "x^3 + 2x + 3", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "3x^2 + 2", "through": ["2", "15"] },
+    "marks": 3,
+    "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
+    "explanation": "Integrating, y = x^3 + 2x + c. At (2, 15): 15 = 8 + 4 + c, so c = 3. So y = x^3 + 2x + 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:50Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:01Z",
+          "notes": "model answered \"y = x^3 + 2x + 3\"; expected \"x^3 + 2x + 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h1-0106",
+    "topic": "alevel-maths-h1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
+    "expected_seconds": 130,
+    "prompt": "A curve has gradient dy/dx = 8x^3 - 1 and passes through the point (1, 4). Find y in terms of x.",
+    "answer": { "expression": "2x^4 - x + 3", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "8x^3 - 1", "through": ["1", "4"] },
+    "marks": 3,
+    "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
+    "explanation": "Integrating, y = 2x^4 - x + c. At (1, 4): 4 = 2 - 1 + c, so c = 3. So y = 2x^4 - x + 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+        "quote": "Know and use the Fundamental Theorem of Calculus",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H1); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method differential_equation); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:51Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:04Z",
+          "notes": "model answered \"y = 2x^4 - x + 3\"; expected \"2x^4 - x + 3\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:22Z",
+          "notes": "unsupported_claim (question): The item requires integrating dy/dx = 8x^3 - 1 to recover y, but the only quoted source given is 'Know and use the Fundamental Theorem of Calculus'. That source does not explicitly support the rule used here for finding an antiderivative term-by-term, so the mathematical content needed for the question is not backed by the quoted official source.; unsupported_claim (explanation): The step 'Integrating, y = 2x^4 - x + c' is a factual mathematical claim, but the quoted source only states 'Know and use the Fundamental Theorem of Calculus' and does not explicitly support this antiderivative calculation. Under the requirement to check claims against the quoted sources, this step is unsupported by the provided source.; confidence medium"
+        }
+      ]
+    }
+  }
+]

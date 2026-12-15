@@ -94,6 +94,8 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['c'], ['C', 'coulombs', 'coulomb']),
   ...same(['ω'], ['Ω', 'ohms', 'ohm']),
   ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
+  // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
+  ...same(['t'], ['T', 'teslas', 'tesla']),
 };
 
 /** The same spellings under each way the unit may be written in content (lower case keys). */

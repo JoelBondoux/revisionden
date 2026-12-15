@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths integration items (draft): 54 for Pure, integration (DfE content references H1 to H8) in `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 54 of 54 exact. The maths engine passes all 51 numeric and worked items and works 48 of them out from the question (integral, differential_equation); the integration rules are listed as facts with engine proofs. Blind answer and adversarial review failures are listed in `docs/sourcing/alevel-maths-edexcel-9ma0.md`; the fact-check stage was not run (capped). No Pearson document was read or quoted.

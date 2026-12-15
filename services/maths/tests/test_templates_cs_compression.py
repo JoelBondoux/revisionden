@@ -19,7 +19,6 @@ from app.templates.core import cross_check, draw_params, generate, make_item
 
 NOW = "2026-12-10T00:00:00Z"
 TOPIC = "alevel-cs-ocr-1-3-1-b"
-COMPRESSION = [t for t in TEMPLATES if t.topic == TOPIC]
 RECORDS = {
     "rle-encode": "the encoded form is right, and the runs the explanation lists are the text's "
                   "runs in order.",
@@ -32,6 +31,8 @@ RECORDS = {
     "dict-decode": "the decoded text is right, and each number's word the explanation gives "
                    "matches the dictionary.",
 }
+# The strand 6a forms; the later forms have their own tests (test_templates_cs_compression_forms).
+COMPRESSION = [t for t in TEMPLATES if t.topic == TOPIC and t.id[len(TOPIC) + 1:] in RECORDS]
 RLE = ("rle-encode", "rle-decode", "rle-saving")
 CONVENTION = "followed by the character, so XXX becomes 3X"
 
