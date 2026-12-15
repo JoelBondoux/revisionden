@@ -115,7 +115,7 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 
 - A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
-  `parametric_derivative`, `differential_equation`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  `parametric_derivative`, `differential_equation`, `second_order_equation`, `coupled_equations`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
   the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
