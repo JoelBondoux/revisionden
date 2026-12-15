@@ -1,0 +1,492 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-01",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 10000101, 11110110, 00010111 or 00100010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 0 },
+    "options": ["10000101", "11110110", "00010111", "00100010"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 10000101 starts 10, so it is normalised; 11110110 starts 11, 00010111 starts 00 and 00100010 starts 00, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-02",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 11100000, 01110111, 00101111 or 11011110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 1 },
+    "options": ["11100000", "01110111", "00101111", "11011110"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 01110111 starts 01, so it is normalised; 11100000 starts 11, 00101111 starts 00 and 11011110 starts 11, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-03",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 01101111, 11010010, 00001100 or 11101001? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 0 },
+    "options": ["01101111", "11010010", "00001100", "11101001"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 01101111 starts 01, so it is normalised; 11010010 starts 11, 00001100 starts 00 and 11101001 starts 11, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-04",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 00001000, 11001101, 00111000 or 01100000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 3 },
+    "options": ["00001000", "11001101", "00111000", "01100000"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 01100000 starts 01, so it is normalised; 00001000 starts 00, 11001101 starts 11 and 00111000 starts 00, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-05",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 01100010, 00000101, 11110010 or 00101010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 0 },
+    "options": ["01100010", "00000101", "11110010", "00101010"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 01100010 starts 01, so it is normalised; 00000101 starts 00, 11110010 starts 11 and 00101010 starts 00, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-06",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 11101100, 01100101, 11101111 or 00010010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 1 },
+    "options": ["11101100", "01100101", "11101111", "00010010"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 01100101 starts 01, so it is normalised; 11101100 starts 11, 11101111 starts 11 and 00010010 starts 00, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-07",
+    "topic": "alevel-cs-ocr-1-4-1-g",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-g-lp-fp-which-normalised",
+    "expected_seconds": 60,
+    "prompt": "Which one of these mantissas is normalised: 10001001, 00001100, 00111100 or 11001011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.",
+    "look_alike": "cs-fp-which-normalised",
+    "answer": { "option": 0 },
+    "options": ["10001001", "00001100", "00111100", "11001011"],
+    "marks": 1,
+    "hint": "Look at the first two bits of each mantissa.",
+    "explanation": "A normalised mantissa's first two bits differ. 10001001 starts 10, so it is normalised; 00001100 starts 00, 00111100 starts 00 and 11001011 starts 11, so they are not.",
+    "facts": [
+      {
+        "statement": "A floating point number with a two's complement mantissa is normalised when the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
+        "ask": "How can you tell whether a floating point number with a two's complement mantissa is normalised?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(g)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-fp-which-normalised", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-g-fp-which-normalised v1",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-fp-which-normalised (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:09:16Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one listed mantissa has first two bits that differ, it is the marked option, and the first two bits the explanation gives for each mantissa are right."
+        }
+      ]
+    }
+  }
+]

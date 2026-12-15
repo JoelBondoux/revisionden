@@ -31,9 +31,13 @@ from app.templates.core import IntParam, Rule, Template
 
 _PLACES = [128, 64, 32, 16, 8, 4, 2, 1]
 _HEX = "0123456789ABCDEF"
-FP_FORMAT = ("In this floating point format the mantissa is 8 bits and the exponent is 4 bits, "
-             "both in two's complement, with the binary point after the first bit of the "
-             "mantissa.")
+def _fp_format(m_bits: int, e_bits: int) -> str:
+    return (f"In this floating point format the mantissa is {m_bits} bits and the exponent is "
+            f"{e_bits} bits, both in two's complement, with the binary point after the first bit "
+            "of the mantissa.")
+
+
+FP_FORMAT = _fp_format(8, 4)
 
 
 def _topic(letter: str) -> str:
@@ -170,6 +174,105 @@ def _check_bin_den(p, item):
     bits = _match(r"What is the 8-bit unsigned binary number ([01]{8}) in denary\?",
                   item["prompt"]).group(1)
     return _answer_errors(item, str(_place_value(bits)))
+
+
+# ---- more forms on 1.4.1 (b) (lead 2026-12-15): each asks a different thing ----
+
+def _bin_largest_options(p) -> list[int]:
+    """Four 8-bit values: the largest and the next share their left-hand four bits, so the
+    right-hand four decide; the other two are smaller. ``order`` picks one of the 24 orders."""
+    top, runner = p["hi"] * 16 + max(p["l1"], p["l2"]), p["hi"] * 16 + min(p["l1"], p["l2"])
+    return list(list(permutations([top, runner, p["o1"], p["o2"]]))[p["order"]])
+
+
+def _write_bin_largest(p):
+    values = _bin_largest_options(p)
+    texts = [bases.to_binary(v, 8) for v in values]
+    best = values.index(max(values))
+    return {
+        "prompt": f"Which of these 8-bit unsigned binary numbers has the largest value: "
+                  f"{', '.join(texts[:-1])} or {texts[-1]}?",
+        "options": texts,
+        "answer": {"option": best},
+        "hint": "Compare the bits from the left: the first place where they differ decides.",
+        "explanation": f"In denary they are {_list([str(v) for v in values])}, so {texts[best]} "
+                       "is the largest.",
+    }
+
+
+def _check_bin_largest(p, item):
+    listed = _match(r"Which of these 8-bit unsigned binary numbers has the largest value: "
+                    r"([01]{8}), ([01]{8}), ([01]{8}) or ([01]{8})\?", item["prompt"]).groups()
+    options = item["options"]
+    if list(listed) != options:
+        return ["the options are not the numbers the question lists"]
+    values = [_place_value(o) for o in options]
+    if len(set(values)) != len(values):
+        return ["two options have the same value"]
+    errors = []
+    if item["answer"]["option"] != values.index(max(values)):
+        errors.append("the marked option is not the largest")
+    said = _explained(item, r"^In denary they are (.+), so ([01]{8}) is the largest\.$")
+    if not said or [int(x) for x in re.split(r", | and ", said.group(1))] != values \
+            or said.group(2) != options[values.index(max(values))]:
+        errors.append("the explanation's denary values or choice are wrong")
+    return errors
+
+
+def _write_bin_leftmost(p):
+    bits = bases.to_binary(p["n"], 8)
+    place = _PLACES[bits.index("1")]
+    return _numeric(
+        f"In the 8-bit unsigned binary number {bits}, what is the leftmost 1 worth in denary?",
+        str(place), str(place),
+        "Each place is worth twice the place to its right, and the right-hand place is worth one.",
+        f"The leftmost 1 in {bits} is in the {place}s place, so it is worth {place}.")
+
+
+def _check_bin_leftmost(p, item):
+    bits = _match(r"In the 8-bit unsigned binary number ([01]{8}), what is the leftmost 1 worth "
+                  r"in denary\?", item["prompt"]).group(1)
+    if bits.count("1") < 2:
+        return ["the number has no other 1 to the right of the leftmost"]
+    place = 2 ** (7 - bits.index("1"))
+    errors = _answer_errors(item, str(place))
+    said = _explained(item, r"^The leftmost 1 in ([01]{8}) is in the (\d+)s place, so it is worth "
+                            r"(\d+)\.$")
+    if not said or said.groups() != (bits, str(place), str(place)):
+        errors.append("the explanation's place value is wrong")
+    return errors
+
+
+def _bits_needed_n(p) -> int:
+    """A number that needs exactly ``k`` bits, from ``r``."""
+    low, high = 2 ** (p["k"] - 1), 2 ** p["k"]
+    return low + p["r"] % (high - low)
+
+
+def _write_bits_needed(p):
+    n = _bits_needed_n(p)
+    bits = bases.to_binary(n)
+    k = len(bits)
+    return _short(
+        f"How many bits are needed to write the denary number {n} in unsigned binary?",
+        [str(k)],
+        "Each extra bit doubles the place value, so it roughly doubles how far the bits reach.",
+        f"{k - 1} bits reach only {'1' * (k - 1)}, which is {2 ** (k - 1) - 1}, so {n} needs "
+        f"{k} bits: {bits}.")
+
+
+def _check_bits_needed(p, item):
+    n = int(_match(r"How many bits are needed to write the denary number (\d+) in unsigned "
+                   r"binary\?", item["prompt"]).group(1))
+    bits = _by_division(n, 2)
+    k = len(bits)
+    errors = _answer_errors(item, str(k))
+    said = _explained(item, r"^(\d+) bits reach only ([01]+), which is (\d+), so (\d+) needs "
+                            r"(\d+) bits: ([01]+)\.$")
+    expected = (str(k - 1), "1" * (k - 1), str(sum(2 ** i for i in range(k - 1))), str(n), str(k), bits)
+    if not said or said.groups() != expected:
+        errors.append("the explanation's reach, count or binary form is wrong")
+    return errors
 
 
 # ---- 1.4.1 (c) negative numbers ----
@@ -946,6 +1049,162 @@ def _check_fp_sum_denary(p, item):
     return errors
 
 
+# ---- more forms on 1.4.1 (g) (lead 2026-12-11): each its own family ----
+
+def _which_normalised_options(p) -> list[str]:
+    good = bases.to_twos_complement(p["good"], 8)
+    others = [bases.to_twos_complement(p[k], 8) for k in ("b1", "b2", "b3")]
+    return list(list(permutations([good] + others))[p["order"]])
+
+
+def _normal(bits: str) -> bool:
+    return bits[0] != bits[1]
+
+
+def _normalised_working(options: list[str]) -> str:
+    good = next(o for o in options if _normal(o))
+    rest = [o for o in options if o != good]
+    return (f"A normalised mantissa's first two bits differ. {good} starts {good[:2]}, so it is "
+            "normalised; " + _list([f"{o} starts {o[:2]}" for o in rest]) + ", so they are not.")
+
+
+def _write_which_normalised(p):
+    options = _which_normalised_options(p)
+    best = [floating.is_normalised(o) for o in options].index(True)
+    return {
+        "prompt": f"Which one of these mantissas is normalised: {', '.join(options[:-1])} or "
+                  f"{options[-1]}? {FP_FORMAT}",
+        "options": options,
+        "answer": {"option": best},
+        "hint": "Look at the first two bits of each mantissa.",
+        "explanation": _normalised_working(options),
+    }
+
+
+def _check_which_normalised(p, item):
+    listed = _match(r"Which one of these mantissas is normalised: ([01]{8}), ([01]{8}), ([01]{8}) "
+                    r"or ([01]{8})\? " + re.escape(FP_FORMAT), item["prompt"]).groups()
+    options = item["options"]
+    if list(listed) != options:
+        return ["the options are not the mantissas the question lists"]
+    normal = [_normal(o) for o in options]
+    if normal.count(True) != 1:
+        return [f"{normal.count(True)} options are normalised, not exactly one"]
+    errors = [] if item["answer"]["option"] == normal.index(True) else [
+        "the marked option is not the normalised one"]
+    if item.get("explanation") != _normalised_working(options):
+        errors.append("the explanation's first two bits or verdicts are wrong")
+    return errors
+
+
+def _largest_working(m_bits: int, e_bits: int) -> tuple[str, Fraction]:
+    mbits, ebits = "0" + "1" * (m_bits - 1), "0" + "1" * (e_bits - 1)
+    mv = 1 - Fraction(1, 2 ** (m_bits - 1))
+    ev = 2 ** (e_bits - 1) - 1
+    value = mv * Fraction(2) ** ev
+    return (f"The largest mantissa is {mbits}, worth {_decimal(mv)}, and the largest exponent is "
+            f"{ebits}, worth {ev}, so the largest number is {_decimal(mv)} × 2^{ev} = "
+            f"{_decimal(value)}."), value
+
+
+def _largest_fact(bits: int) -> dict:
+    return _fact(
+        f"The largest value a {bits}-bit two's complement integer can hold is 0 followed by "
+        f"{bits - 1} ones, which is {2 ** (bits - 1) - 1}.",
+        f"What is the largest value a {bits}-bit two's complement integer can hold?")
+
+
+def _write_fp_largest(p):
+    m_bits, e_bits = p["mb"], p["eb"]
+    value = floating.decode("0" + "1" * (m_bits - 1), "0" + "1" * (e_bits - 1))
+    explanation, _ = _largest_working(m_bits, e_bits)
+    return _numeric(
+        "What is the largest positive number this floating point format can hold? "
+        f"{_fp_format(m_bits, e_bits)} Give the answer in denary.",
+        _decimal(value),
+        f"(2^{m_bits - 1} - 1)/2^{m_bits - 1} * 2^({2 ** (e_bits - 1) - 1})",
+        "Use the largest positive mantissa and the largest positive exponent.",
+        explanation) | _facts([MANTISSA_PLACES, _largest_fact(e_bits)])
+
+
+def _check_fp_largest(p, item):
+    m = _match(r"What is the largest positive number this floating point format can hold\? In "
+               r"this floating point format the mantissa is (\d+) bits and the exponent is (\d+) "
+               r"bits, both in two's complement, with the binary point after the first bit of the "
+               r"mantissa\. Give the answer in denary\.", item["prompt"])
+    m_bits, e_bits = int(m.group(1)), int(m.group(2))
+    explanation, value = _largest_working(m_bits, e_bits)
+    errors = _answer_errors(item, _decimal(value))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's largest mantissa, exponent or product is wrong")
+    return errors
+
+
+def _write_fp_compare(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = floating.decode(*a), floating.decode(*b)
+    letter = "A" if va > vb else "B"
+    return _short(
+        f"Which is larger, A or B, where {_ab_text(a, b)}? {FP_FORMAT} Give the letter.",
+        [letter],
+        "Work out each number's value from its mantissa and its exponent; the bigger mantissa is "
+        "not always the bigger number.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}, so {letter} is larger.")
+
+
+def _check_fp_compare(p, item):
+    m = _match(r"Which is larger, A or B, where " + FP_AB + r"\? " + re.escape(FP_FORMAT)
+               + r" Give the letter\.", item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    if va == vb:
+        return ["A and B are worth the same"]
+    letter = "A" if va > vb else "B"
+    errors = _answer_errors(item, letter)
+    said = _explained(item, r"^A is (-?[\d.]+) and B is (-?[\d.]+), so ([AB]) is larger\.$")
+    if not said or (_num(said.group(1)), _num(said.group(2)), said.group(3)) != (va, vb, letter):
+        errors.append("the explanation's values or choice are wrong")
+    return errors
+
+
+def _gap_working(mantissa: str, exponent: str) -> tuple[str, Fraction]:
+    e = _signed_place_value(exponent)
+    gap = Fraction(1, 128) * Fraction(2) ** e
+    nxt = format(int(mantissa, 2) + 1, "08b")
+    return (f"The next larger mantissa after {mantissa} is {nxt}, one unit of the last place "
+            f"more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent "
+            f"{exponent} is {e}, so the gap is "
+            f"0.0078125 × 2^{e} = {_decimal(gap)}."), gap
+
+
+def _write_fp_gap(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    nxt = bases.to_twos_complement(p["m"] + 1, 8)
+    gap = floating.decode(nxt, exponent) - floating.decode(mantissa, exponent)
+    explanation, _ = _gap_working(mantissa, exponent)
+    return _numeric(
+        f"What is the difference between the number with mantissa {mantissa} and exponent "
+        f"{exponent} and the next larger number with the same exponent? {FP_FORMAT} Give the "
+        "answer in denary.",
+        _decimal(gap), f"1/128 * 2^({p['e']})",
+        "The next larger mantissa is one unit of the last place more; work out what that unit is "
+        "worth "
+        "after the exponent moves the binary point.",
+        explanation) | _facts([MANTISSA_PLACES, EXPONENT_PLACES])
+
+
+def _check_fp_gap(p, item):
+    m = _match(r"What is the difference between the number with mantissa ([01]{8}) and exponent "
+               r"([01]{4}) and the next larger number with the same exponent\? "
+               + re.escape(FP_FORMAT) + r" Give the answer in denary\.", item["prompt"])
+    if m.group(1) == "01111111":
+        return ["there is no larger mantissa with the same exponent"]
+    explanation, gap = _gap_working(m.group(1), m.group(2))
+    errors = _answer_errors(item, _decimal(gap))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's bit value, exponent or gap is wrong")
+    return errors
+
+
 def _encodable(value: Fraction) -> bool:
     try:
         floating.encode(value, 8, 4)
@@ -1099,6 +1358,16 @@ FORM_ESTABLISHED = {
                          "explanation states are right.",
     "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
                      "explanation states are right.",
+    "fp-which-normalised": "exactly one listed mantissa has first two bits that differ, it is the "
+                           "marked option, and the first two bits the explanation gives for each "
+                           "mantissa are right.",
+    "fp-largest-value": "the answer is the largest positive mantissa times 2 to the largest "
+                        "exponent, and the mantissa, exponent and product the explanation states "
+                        "are right.",
+    "fp-compare": "the letter names the number worth more, and the two values the explanation "
+                  "states are right.",
+    "fp-precision-gap": "the answer is the last mantissa bit's worth after the exponent is "
+                        "applied, and the exponent and gap the explanation states are right.",
 }
 
 
@@ -1131,6 +1400,20 @@ TEMPLATES = [
     _t("denary-to-binary", "b", _write_den_bin, _check_den_bin, [IntParam("n", 20, 255)]),
     _t("binary-to-denary", "b", _write_bin_den, _check_bin_den, [IntParam("n", 20, 255)],
        kind="numeric"),
+    _t("binary-largest", "b", _write_bin_largest, _check_bin_largest,
+       [IntParam("hi", 1, 15), IntParam("l1", 0, 15), IntParam("l2", 0, 15),
+        IntParam("o1", 1, 255), IntParam("o2", 1, 255), IntParam("order", 0, 23)],
+       [Rule("the two largest differ in their right-hand four bits", lambda p: p["l1"] != p["l2"]),
+        Rule("the other two are smaller and different",
+             lambda p: p["o1"] < p["hi"] * 16 and p["o2"] < p["hi"] * 16 and p["o1"] != p["o2"])],
+       difficulty=1, seconds=45, kind="multiple_choice"),
+    _t("binary-leftmost-one", "b", _write_bin_leftmost, _check_bin_leftmost,
+       [IntParam("n", 4, 255)],
+       [Rule("another 1 sits to the right of the leftmost",
+             lambda p: format(p["n"], "b").count("1") >= 2)],
+       difficulty=1, seconds=30, kind="numeric"),
+    _t("bits-needed", "b", _write_bits_needed, _check_bits_needed,
+       [IntParam("k", 4, 10), IntParam("r", 0, 511)], difficulty=2, seconds=60),
     _t("denary-to-twos-complement", "c", _write_den_twos, _check_den_twos,
        [IntParam("n", -128, -1)], difficulty=2, seconds=90, facts=(TWOS_PLACES, TWOS_NEGATE)),
     _t("twos-complement-to-denary", "c", _write_twos_den, _check_twos_den,
@@ -1244,6 +1527,24 @@ TEMPLATES = [
         Rule("the exponents differ", lambda p: p["e"] != p["e2"]),
         Rule("the sum is not zero", lambda p: _value_of(p) + _value_of(p, "m2", "e2") != 0)],
        difficulty=4, seconds=180, kind="numeric", facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-which-normalised", "g", _write_which_normalised, _check_which_normalised,
+       [IntParam("good", -128, 127), IntParam("b1", 1, 63), IntParam("b2", -64, -1),
+        IntParam("b3", -64, 63, exclude=(0,)), IntParam("order", 0, 23)],
+       [Rule("the right answer is normalised", lambda p: _normalised_int(p["good"])),
+        Rule("the other three differ", lambda p: len({p["b1"], p["b2"], p["b3"]}) == 3)],
+       difficulty=2, seconds=60, kind="multiple_choice", facts=(NORMALISED,)),
+    _t("fp-largest-value", "g", _write_fp_largest, _check_fp_largest,
+       [IntParam("mb", 5, 8), IntParam("eb", 3, 5)], difficulty=3, seconds=120, kind="numeric"),
+    _t("fp-compare", "g", _write_fp_compare, _check_fp_compare,
+       [_MANTISSA, IntParam("e", -2, 4), IntParam("m2", -128, 127), IntParam("e2", -2, 4)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the bigger mantissa is the smaller number",
+             lambda p: (p["m"] > p["m2"]) != (_value_of(p) > _value_of(p, "m2", "e2"))
+             and _value_of(p) != _value_of(p, "m2", "e2"))],
+       difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-precision-gap", "g", _write_fp_gap, _check_fp_gap,
+       [IntParam("m", 64, 126), IntParam("e", -3, 5)], difficulty=4, seconds=150,
+       kind="numeric"),
     _t("shifts", "i", _write_shift, _check_shift,
        [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("kind", 1, 3)],
        [Rule("the shift changes the number", lambda p: bases.shift(
@@ -1275,39 +1576,41 @@ TEMPLATES += alevel_cs_structures.TEMPLATES
 # Look-alike families (lead request 2026-12-10, owner bug: near-identical questions back to back).
 # These templates sit on different learning points but their questions read alike (the same stem,
 # a different task), so each family is spread by the app as if it were one learning point.
-LOOK_ALIKE = {
-    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
-                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
-                       "recursive-countdown", "by-ref-and-by-val"),
-    "cs-scheduling": ("fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
-                      "round-robin-finish"),
+OWN_LOOK_ALIKE = {
+    # 1.4.1 (b)
+    "cs-bin-largest": ("binary-largest",),
+    "cs-bin-leftmost-one": ("binary-leftmost-one",),
+    "cs-bits-needed": ("bits-needed",),
+
+    # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"),
-    "cs-sql-product": ("and-count", "or-items", "like-items", "join-items", "delete-count"),
-    "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
-    "cs-bubble-sort": ("bubble-sort-pass", "bubble-sort-pass-count"),
-    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
-    "cs-rle": ("rle-encode", "rle-decode", "rle-saving"),
-    "cs-dict-coding": ("dict-encode", "dict-decode"),
-    "cs-scope-final-value": ("global-final-value",),
-    "cs-linked-list": ("list-traverse", "list-insert", "list-delete"),
-    "cs-hash-table": ("hash-place", "hash-search"),
-    # Reversed forms (owner, 2026-12-10: no identically feeling question twice): each its own.
+
+    # 1.4.1 (e)
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
     "cs-hex-largest": ("hexadecimal-largest",),
     "cs-hex-digit-value": ("hexadecimal-digit-value",),
     "cs-hex-digits-needed": ("hexadecimal-digits-needed",),
+
+    # 1.4.1 (g)
+    "cs-fp-which-normalised": ("fp-which-normalised",),
+    "cs-fp-largest": ("fp-largest-value",),
+    "cs-fp-compare": ("fp-compare",),
+    "cs-fp-gap": ("fp-precision-gap",),
+
+    # 1.4.1 (h)
     "cs-fp-align": ("fp-align-shift",),
     "cs-fp-precision": ("fp-precision-loss",),
     "cs-fp-denary": ("fp-sum-denary",),
-    "cs-boolean-which-row": ("boolean-which-row",),
-    "cs-gate-find-input": ("gate-find-input",),
-    "cs-scope-start-value": ("scope-start-value",),
-    "cs-scope-local-names": ("scope-local-names",),
-    "cs-scope-error-variable": ("scope-error-variable",),
-    "cs-scope-which-changes": ("scope-which-changes",),
 }
+
+# Each topic module declares its own families; no family may be declared twice.
+LOOK_ALIKE = dict(OWN_LOOK_ALIKE)
+for _module in (alevel_cs_boolean, alevel_cs_tracing, alevel_cs_programs, alevel_cs_scheduling,
+                alevel_cs_sql, alevel_cs_compression, alevel_cs_structures):
+    assert not set(_module.LOOK_ALIKE) & set(LOOK_ALIKE), "a look-alike family is declared twice"
+    LOOK_ALIKE.update(_module.LOOK_ALIKE)
 _FAMILY = {slug: family for family, slugs in LOOK_ALIKE.items() for slug in slugs}
 TEMPLATES = [dataclasses.replace(t, look_alike=_FAMILY[t.slug]) if t.slug in _FAMILY else t
              for t in TEMPLATES]
