@@ -89,6 +89,10 @@ class ExpectedAnswer(BaseModel):
     # roots: roots(p, x, expression) and transformed(p, x, m x + c, w); the answer is an expression
     # or an equation, with no form.
     mode: Literal["complex", "matrix", "roots"] | None = None
+    # Matrix mode only: the matrices the question names (single letters), read in ``expression``.
+    # The learner's lines are read without them. What a name may be is the engine's rule
+    # (app/matrices.py ``named``); here it is only a small table of text.
+    where: dict[str, str] | None = Field(default=None, max_length=10)
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
@@ -116,6 +120,8 @@ class ExpectedAnswer(BaseModel):
             raise ValueError("In complex mode the form is cartesian, modulus_argument or exponential")
         if self.mode != "complex" and complex_form:
             raise ValueError("A complex form needs mode: complex")
+        if self.where is not None and self.mode != "matrix":
+            raise ValueError("Named matrices (where) need mode: matrix")
         if self.mode == "matrix" and (self.form is not None or self.expression is None):
             raise ValueError("A matrix answer is an expression, with no form")
         if self.mode == "roots" and (self.form is not None or self.expression is None):

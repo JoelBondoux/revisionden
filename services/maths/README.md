@@ -193,9 +193,12 @@ worked maths with `method: "expression"`).
   `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
 - A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters, at most 10, a
   later one may use an earlier one). Any other single letter is an unknown, so `[[a, b], [c, d]]`
-  stands for any 2 by 2 matrix. `matrix_value` and the expected side of `/check-working` take
-  `where` as `matrix_choice` does; the answer and the lines of working are read without the
-  names, so an answer cannot be "A".
+  stands for any 2 by 2 matrix. `matrix_value` and the expected side of a working check take
+  `where` as `matrix_choice` does: `check_working` and, since 2026-12-15, the live route
+  (`POST /check-working` with `"expected": {"mode": "matrix", "expression": "u + v", "where":
+{"u": "[[1], [2]]", "v": "[[3], [4]]"}}`; `where` without `mode: "matrix"` is refused with 422).
+  Before that date the route dropped `where` without saying so. The answer and the lines of
+  working are read without the names, so an answer cannot be "A".
 - Numbers worked from vectors (S6, 2026-12-11): `norm(v)` is the magnitude of a row or column
   vector of real numbers (refused for a vector with a letter or an entry that is not real, or for
   a matrix that is not a vector);
