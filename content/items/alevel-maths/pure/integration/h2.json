@@ -1,0 +1,831 @@
+[
+  {
+    "id": "alevel-maths-h2-0101",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-h2-lp-integrating-powers",
+    "expected_seconds": 70,
+    "prompt": "Find ∫ (6x^2 - 4x + 5) dx. Use c for the constant of integration.",
+    "answer": { "expression": "2x^3 - 2x^2 + 5x + c" },
+    "verify": { "method": "integral", "function": "6x^2 - 4x + 5" },
+    "marks": 2,
+    "hint": "Integrate one term at a time: add one to the power, then divide by the new power. Remember the constant of integration.",
+    "explanation": "6x^2 integrates to 2x^3, -4x integrates to -2x^2 and 5 integrates to 5x. Adding the constant of integration gives 2x^3 - 2x^2 + 5x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n integrates to x^(n + 1)/(n + 1) + c, for any rational n except -1.",
+        "ask": "What is the integral of x^n with respect to x, when n is not -1?",
+        "engine": { "kind": "integral", "function": "x^n", "answer": "x^(n + 1)/(n + 1) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:52Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:20Z",
+          "notes": "model answered \"2x^3 - 2x^2 + 5x + c\"; expected \"2x^3 - 2x^2 + 5x + c\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0102",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h2-lp-integrating-powers",
+    "expected_seconds": 100,
+    "prompt": "Find ∫ (3√x + 2/x^2) dx. Use c for the constant of integration.",
+    "answer": { "expression": "2x^(3/2) - 2/x + c" },
+    "verify": { "method": "integral", "function": "3sqrt(x) + 2/x^2" },
+    "marks": 2,
+    "hint": "Write each term as a power of x first: a square root is the power 1/2 and 1/x^2 is the power -2. Then add one to each power and divide by the new power.",
+    "explanation": "3√x = 3x^(1/2), which integrates to 3x^(3/2) ÷ (3/2) = 2x^(3/2). 2/x^2 = 2x^(-2), which integrates to 2x^(-1) ÷ (-1) = -2/x. So the integral is 2x^(3/2) - 2/x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n integrates to x^(n + 1)/(n + 1) + c, for any rational n except -1.",
+        "ask": "What is the integral of x^n with respect to x, when n is not -1?",
+        "engine": { "kind": "integral", "function": "x^n", "answer": "x^(n + 1)/(n + 1) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:53Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:24Z",
+          "notes": "model answered \"2x^(3/2) - 2/x + c\"; expected \"2x^(3/2) - 2/x + c\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:16Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 3√x = 3x^(1/2) and 2/x^2 = 2x^(-2). These are factual claims about indices, but no quoted source supports them and they are not covered by the declared standard fact.; unsupported_claim (explanation): The explanation claims that 3x^(1/2) integrates to 3x^(3/2) ÷ (3/2) and that 2x^(-2) integrates to 2x^(-1) ÷ (-1). Applying the power rule to constant multiples and sums/differences is supported by the official source, but the specific power rule itself is only available as declared fact 1; these worked integration claims depend on that fact and are acceptable only via fact 1, not the source. No further issue there. However, the explanation also implicitly uses simplifications such as x^(-1) = 1/x, which are not supported by a quoted source or declared fact.; unsupported_claim (hint): The hint states that a square root is the power 1/2 and 1/x^2 is the power -2. These are factual claims about indices, but no quoted source supports them and they are not covered by the declared standard fact.; relied on declared fact 1 (x^n integrates to x^(n + 1)/(n + 1) + c, for any rational n except -1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0103",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h2-lp-integrating-powers",
+    "expected_seconds": 80,
+    "prompt": "Find ∫ x(3x - 4) dx. Use c for the constant of integration.",
+    "answer": { "expression": "x^3 - 2x^2 + c" },
+    "verify": { "method": "integral", "function": "x(3x - 4)" },
+    "marks": 2,
+    "hint": "Multiply out the bracket first so that you have a sum of powers of x. Then integrate one term at a time and add the constant.",
+    "explanation": "Expanding, x(3x - 4) = 3x^2 - 4x. 3x^2 integrates to x^3 and -4x integrates to -2x^2. So the integral is x^3 - 2x^2 + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "x^n integrates to x^(n + 1)/(n + 1) + c, for any rational n except -1.",
+        "ask": "What is the integral of x^n with respect to x, when n is not -1?",
+        "engine": { "kind": "integral", "function": "x^n", "answer": "x^(n + 1)/(n + 1) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:54Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:28Z",
+          "notes": "model answered \"x^3 - 2x^2 + c\"; expected \"x^3 - 2x^2 + c\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:18Z",
+          "notes": "no problems found; relied on declared fact 1 (x^n integrates to x^(n + 1)/(n + 1) + c, for any rational n except -1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0104",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h2-lp-integrating-exponentials-and-reciprocals",
+    "expected_seconds": 70,
+    "prompt": "Find ∫ 6e^(3x) dx. Use c for the constant of integration.",
+    "answer": { "expression": "2e^(3x) + c" },
+    "verify": { "method": "integral", "function": "6e^(3x)" },
+    "marks": 2,
+    "hint": "e^(kx) integrates to e^(kx) divided by k. The number in front stays as a multiplier. Remember the constant of integration.",
+    "explanation": "e^(3x) integrates to e^(3x)/3. Multiplying by 6 gives 2e^(3x), so the integral is 2e^(3x) + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) integrates to e^(kx)/k + c.",
+        "ask": "What is the integral of e^(kx) with respect to x?",
+        "engine": { "kind": "integral", "function": "e^(k x)", "answer": "e^(k x)/k + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:55Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:33Z",
+          "notes": "model answered \"2e^(3x) + c\"; expected \"2e^(3x) + c\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:20Z",
+          "notes": "no problems found; relied on declared fact 1 (e^(kx) integrates to e^(kx)/k + c.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0105",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h2-lp-integrating-exponentials-and-reciprocals",
+    "expected_seconds": 70,
+    "prompt": "Find ∫ (4/x) dx, where x > 0. Use c for the constant of integration.",
+    "answer": { "expression": "4ln(x) + c" },
+    "verify": { "method": "integral", "function": "4/x", "domain": ["0", null] },
+    "marks": 2,
+    "hint": "1/x is the one power of x that does not follow the usual rule: it integrates to ln x. Remember the constant of integration.",
+    "explanation": "1/x integrates to ln x, so 4/x integrates to 4 ln x. The integral is 4 ln x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:56Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:25Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 4/x integrates to 4 ln x. This uses the constant-multiple rule for integration, which is supported by the official source, but the further step from 4 ln x to the final integral 4 ln x + c also depends on the claim that 1/x integrates to ln x (with x > 0), which is only covered by declared fact 1. No additional unsupported claim remains there. However, the explanation's statement 'The integral is 4 ln x + c' is supported only if the use of ln x rather than ln|x| is justified by x > 0; that justification is present in the question, so no issue. Therefore no explanation problem. The actual unsupported claim is in the hint: '1/x is the one power of x that does not follow the usual rule' is a broader pedagogical claim about the power rule and its exception, and this claim is neither in the declared facts nor quoted from the official source.; relied on declared fact 1 (1/x integrates to ln x + c, for x > 0.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:36Z",
+          "notes": "model answered \"4*ln(x)+c\"; expected \"4ln(x) + c\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0106",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h2-lp-integrating-exponentials-and-reciprocals",
+    "expected_seconds": 90,
+    "prompt": "Find ∫ (e^(-2x) + 1/x) dx, where x > 0. Use c for the constant of integration.",
+    "answer": { "expression": "-e^(-2x)/2 + ln(x) + c" },
+    "verify": { "method": "integral", "function": "e^(-2x) + 1/x", "domain": ["0", null] },
+    "marks": 2,
+    "hint": "Integrate one term at a time. e^(kx) integrates to e^(kx) divided by k, where k is negative here, and 1/x integrates to ln x.",
+    "explanation": "e^(-2x) integrates to e^(-2x) ÷ (-2) = -e^(-2x)/2, and 1/x integrates to ln x. So the integral is -e^(-2x)/2 + ln x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) integrates to e^(kx)/k + c.",
+        "ask": "What is the integral of e^(kx) with respect to x?",
+        "engine": { "kind": "integral", "function": "e^(k x)", "answer": "e^(k x)/k + c" }
+      },
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:57Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:28Z",
+          "notes": "unsupported_claim (explanation): The statement 'So the integral is -e^(-2x)/2 + ln x + c' combines antiderivatives using linearity of integration (integrating a sum term-by-term). The only cited source supports 'related sums, differences and constant multiples', but that claim is not itself declared among the standard facts, so this concluding step is a new factual claim without a quoted source.; relied on declared fact 1 (e^(kx) integrates to e^(kx)/k + c.); relied on declared fact 2 (1/x integrates to ln x + c, for x > 0.); confidence medium"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:39Z",
+          "notes": "model answered \"-1/2*e^(-2*x)+ln(x)+c\"; expected \"-e^(-2x)/2 + ln(x) + c\"; maths engine: same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0107",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h2-lp-integrating-trigonometric-functions",
+    "expected_seconds": 70,
+    "prompt": "Find ∫ cos 2x dx, where x is in radians. Use c for the constant of integration.",
+    "answer": { "expression": "sin(2x)/2 + c" },
+    "verify": { "method": "integral", "function": "cos(2x)" },
+    "marks": 2,
+    "hint": "cos kx integrates to sin kx divided by k. Remember the constant of integration.",
+    "explanation": "cos 2x integrates to sin 2x divided by 2, so the integral is (sin 2x)/2 + c. You can check by differentiating: (sin 2x)/2 differentiates to cos 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos kx integrates to sin(kx)/k + c, with x in radians.",
+        "ask": "What is the integral of cos(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "integral", "function": "cos(k x)", "answer": "sin(k x)/k + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:57Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:31Z",
+          "notes": "unsupported_claim (explanation): The statement 'You can check by differentiating: (sin 2x)/2 differentiates to cos 2x' is a new factual claim about differentiation that is not covered by the declared standard facts or the quoted source provided.; relied on declared fact 1 (cos kx integrates to sin(kx)/k + c, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:41Z",
+          "notes": "model answered \"(1/2)sin(2x)+c\"; expected \"sin(2x)/2 + c\"; maths engine: same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0108",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-h2-lp-integrating-trigonometric-functions",
+    "expected_seconds": 70,
+    "prompt": "Find ∫ 6 sin 3x dx, where x is in radians. Use c for the constant of integration.",
+    "answer": { "expression": "-2cos(3x) + c" },
+    "verify": { "method": "integral", "function": "6sin(3x)" },
+    "marks": 2,
+    "hint": "sin kx integrates to minus cos kx divided by k. Do not lose the minus sign, and remember the constant of integration.",
+    "explanation": "sin 3x integrates to -(cos 3x)/3. Multiplying by 6 gives -2 cos 3x, so the integral is -2 cos 3x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin kx integrates to -cos(kx)/k + c, with x in radians.",
+        "ask": "What is the integral of sin(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "integral", "function": "sin(k x)", "answer": "-cos(k x)/k + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:58Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:32Z",
+          "notes": "no problems found; relied on declared fact 1 (sin kx integrates to -cos(kx)/k + c, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:44Z",
+          "notes": "model answered \"-2*cos(3x)+c\"; expected \"-2cos(3x) + c\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h2-0109",
+    "topic": "alevel-maths-h2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h2-lp-integrating-trigonometric-functions",
+    "expected_seconds": 90,
+    "prompt": "Find ∫ (4 cos 4x - sin x) dx, where x is in radians. Use c for the constant of integration.",
+    "answer": { "expression": "sin(4x) + cos(x) + c" },
+    "verify": { "method": "integral", "function": "4cos(4x) - sin(x)" },
+    "marks": 2,
+    "hint": "Integrate one term at a time. cos kx integrates to sin kx divided by k, and sin x integrates to minus cos x.",
+    "explanation": "4 cos 4x integrates to 4 × (sin 4x)/4 = sin 4x. sin x integrates to -cos x, so -sin x integrates to +cos x. The integral is sin 4x + cos x + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos kx integrates to sin(kx)/k + c, with x in radians.",
+        "ask": "What is the integral of cos(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "integral", "function": "cos(k x)", "answer": "sin(k x)/k + c" }
+      },
+      {
+        "statement": "sin kx integrates to -cos(kx)/k + c, with x in radians.",
+        "ask": "What is the integral of sin(kx) with respect to x, with x in radians?",
+        "engine": { "kind": "integral", "function": "sin(k x)", "answer": "-cos(k x)/k + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H2); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:28:59Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:34Z",
+          "notes": "no problems found; relied on declared fact 1 (cos kx integrates to sin(kx)/k + c, with x in radians.); relied on declared fact 2 (sin kx integrates to -cos(kx)/k + c, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:46Z",
+          "notes": "model answered \"sin(4x) + cos(x) + c\"; expected \"sin(4x) + cos(x) + c\""
+        }
+      ]
+    }
+  }
+]

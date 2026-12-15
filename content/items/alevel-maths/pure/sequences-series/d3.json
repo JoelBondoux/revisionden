@@ -1,0 +1,482 @@
+[
+  {
+    "id": "alevel-maths-d3-0101",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-d3-lp-evaluating-a-sum-in-sigma-notation",
+    "expected_seconds": 100,
+    "prompt": "Find the value of the sum of (2r + 1) for r = 1 to r = 5, written Σ (2r + 1) with r from 1 to 5.",
+    "answer": {
+      "value": "35"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "2r + 1",
+      "lower": 1,
+      "upper": 5
+    },
+    "marks": 2,
+    "hint": "The sigma sign means add up. Put each whole number from the bottom limit to the top limit into the expression, then add the results.",
+    "explanation": "The terms are 3, 5, 7, 9 and 11. Their sum is 3 + 5 + 7 + 9 + 11 = 35.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:25Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:03Z",
+          "notes": "model answered \"35\"; expected \"35\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:05Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific substituted terms ('The terms are 3, 5, 7, 9 and 11') and their sum, but the only quoted source supports understanding and using sigma notation generally; it does not explicitly back these worked values or calculation steps. Under the stated rule, factual claims in the explanation need quoted source support."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d3-0102",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-d3-lp-evaluating-a-sum-in-sigma-notation",
+    "expected_seconds": 100,
+    "prompt": "Find the value of the sum of r^2 for r = 1 to r = 4, written Σ r^2 with r from 1 to 4.",
+    "answer": {
+      "value": "30"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "r^2",
+      "lower": 1,
+      "upper": 4
+    },
+    "marks": 2,
+    "hint": "The sigma sign means add up. Put each whole number from the bottom limit to the top limit into the expression, then add the results.",
+    "explanation": "The terms are 1, 4, 9 and 16. Their sum is 1 + 4 + 9 + 16 = 30.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:26Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:07Z",
+          "notes": "model answered \"30\"; expected \"30\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:08Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d3-0103",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d3-lp-evaluating-a-sum-in-sigma-notation",
+    "expected_seconds": 110,
+    "prompt": "Find the value of the sum of 3 × 2^r for r = 0 to r = 4, written Σ 3(2^r) with r from 0 to 4.",
+    "answer": {
+      "value": "93"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "3*2^r",
+      "lower": 0,
+      "upper": 4
+    },
+    "marks": 2,
+    "hint": "The sigma sign means add up. Put each whole number from the bottom limit to the top limit into the expression, then add the results.",
+    "explanation": "The terms are 3, 6, 12, 24 and 48. Their sum is 3 + 6 + 12 + 24 + 48 = 93.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:27Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:10Z",
+          "notes": "model answered \"93\"; expected \"93\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:12Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific term values ('The terms are 3, 6, 12, 24 and 48') and their sum, but the only quoted source supports understanding and using sigma notation in general; it does not back these factual claims. Per the instructions, any factual claim in the explanation needs a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d3-0104",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d3-lp-sums-that-are-arithmetic-series",
+    "expected_seconds": 140,
+    "prompt": "Find the value of Σ (3r - 1) with r from 1 to 20.",
+    "answer": {
+      "value": "610"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "3r - 1",
+      "lower": 1,
+      "upper": 20
+    },
+    "marks": 3,
+    "hint": "Write out the first few terms to see what kind of series it is. If the terms go up or down by the same amount each time it is an arithmetic series: use n(first + last)/2 with the right number of terms.",
+    "explanation": "The terms are 2, 5, 8, ..., 59: an arithmetic series with 20 terms, first term 2 and last term 59. The sum is 20 × (2 + 59)/2 = 10 × 61 = 610.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:28Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:15Z",
+          "notes": "model answered \"610\"; expected \"610\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:16Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d3-0105",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d3-lp-sums-that-are-arithmetic-series",
+    "expected_seconds": 140,
+    "prompt": "Find the value of Σ 2r with r from 5 to 15.",
+    "answer": {
+      "value": "220"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "2r",
+      "lower": 5,
+      "upper": 15
+    },
+    "marks": 3,
+    "hint": "Write out the first few terms to see what kind of series it is. If the terms go up or down by the same amount each time it is an arithmetic series: use n(first + last)/2 with the right number of terms.",
+    "explanation": "The terms are 10, 12, ..., 30: an arithmetic series. From r = 5 to r = 15 there are 15 - 5 + 1 = 11 terms. The sum is 11 × (10 + 30)/2 = 11 × 20 = 220.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:29Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:18Z",
+          "notes": "model answered \"220\"; expected \"220\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:21Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the terms are 10, 12, ..., 30 and that this is an arithmetic series. While true, these claims are not supported by the quoted source or a declared standard fact. The only quoted source supports using sigma notation, and the only declared fact gives formulas for arithmetic series, not the identification of this particular sequence.; unsupported_claim (explanation): The explanation states that from r = 5 to r = 15 there are 15 - 5 + 1 = 11 terms. This counting claim is not supported by the quoted source or a declared standard fact.; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d3-0106",
+    "topic": "alevel-maths-d3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d3-lp-sums-that-are-arithmetic-series",
+    "expected_seconds": 140,
+    "prompt": "Find the value of Σ (50 - 4r) with r from 1 to 10.",
+    "answer": {
+      "value": "280"
+    },
+    "verify": {
+      "method": "series_sum",
+      "term": "50 - 4r",
+      "lower": 1,
+      "upper": 10
+    },
+    "marks": 3,
+    "hint": "Write out the first few terms to see what kind of series it is. If the terms go up or down by the same amount each time it is an arithmetic series: use n(first + last)/2 with the right number of terms.",
+    "explanation": "The terms are 46, 42, ..., 10: an arithmetic series with 10 terms, first term 46 and last term 10. The sum is 10 × (46 + 10)/2 = 5 × 56 = 280.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+        "quote": "Understand and use sigma notation for sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D3); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method series_sum); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:30Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:23Z",
+          "notes": "model answered \"280\"; expected \"280\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:24Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  }
+]
