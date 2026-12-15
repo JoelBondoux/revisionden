@@ -10,13 +10,100 @@ jump to a state, and `&theme=dark` for the dark look.
 
 ## How they were made
 
-- Plain HTML, CSS and a little script in this folder. Doodle Diary look (the default skin), with
-  the self-hosted Patrick Hand font (SIL OFL, licence in `fonts/OFL.txt`). Pip is the existing fox,
+- Plain HTML, CSS and a little script in this folder. The lesson can show every look (see v3).
+  The map and the index use the Doodle Diary look (the default skin). The fonts are self-hosted
+  copies of the app's own (all SIL OFL; licences in `fonts/`). Pip is the existing fox,
   unchanged. All art is original; no other product's layout, characters, art or wording is used.
 - Playwright, Chromium. "390" is 390 × 844. "320" is 320 × 568 (the smallest phone we support).
   "200%" is text at 200%. Images are at 1× and reduced to 128 colours.
 - Every state was checked for: page height, sideways scroll, and buttons, links or inputs smaller
   than 44 × 44 px.
+
+## v3: the scene follows every look
+
+The owner's note on v2: "much, much better. But I worry the graphical art style is still not quite
+right. Note it needs to fit with all the themes we have." v3 keeps v2's behaviour, wording and
+maths, and redraws the scene in each look.
+
+- **Colours come from the look.** `looks.css` is generated from the app's own
+  `apps/web/src/features/juice/styles/looks.ts`: every token of all ten looks, light and dark.
+  The scene uses only those tokens:
+  - lines: text colour;
+  - scale body, pans and tags: surface;
+  - needle and pivot: main colour (its lighter edge colour in dark);
+  - cubes: main colour;
+  - sacks: mastery fill;
+  - ground: soft main colour.
+
+  The scene's backdrop is the look's own page (its wash and texture), so in Doodle Diary the scale
+  is drawn on the lined diary page. The cards, buttons and fonts follow the look too. The brown
+  workbench is gone.
+
+- **Shapes come from the look's drawing language.** Each look has a small spec: line weight,
+  corners, shadow, ground, ledge, note, cube, sack and sparkle style. The shadow follows the look:
+  the die-cut sticker edge, the look's own 3D drop (offset and colour read from its tokens), a glow,
+  or the wobbly pen.
+- **The "Look" switcher** under the lesson flips looks and light or dark live, mid-puzzle. The
+  scene is redrawn in place, so nothing resets. A `look=` URL parameter picks one directly.
+- **Contact sheets.** `looks-contact-light.png` and `looks-contact-dark.png` show puzzle 2 mid-move
+  (a cube dragged off, the scale leaning) and the "it clicks" frame, in all ten looks. The GIF ends
+  by flipping through the looks.
+
+### Per look: what changed, and what still doesn't sit right
+
+| Look           | What the scene does in it                                                                                                                                                                                                                                                      | Still not right (for the owner to react to)                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Doodle Diary   | Drawn on the diary page itself: the lined paper and red margin show through. Every line goes through a wobble filter, so it looks penned and "boils" slightly as things move, like an animated doodle. Pencil ground line with hatching under the stand; the note is taped on. | Pip is crisp vector art among wobbly pen lines. The sacks use the pale mastery yellow, so in light they read more like paper bags than sacks.                                                         |
+| Sticker Book   | Every part is a sticker: the look's white die-cut edge (its dark ring in dark mode) and soft drop shadow. The ground is a strip of dashed washi tape; the note is a sticker label.                                                                                             | The die-cut edge runs around a whole pile of cubes, so a stack reads as one sticker rather than many.                                                                                                 |
+| Pop Burst      | A jelly platform with the look's pink 3D lip, squashy rounded cubes with a shine, round pouches tied with a bow, confetti sparkles and floating dots.                                                                                                                          | Dark mode is very purple. The cubes rely on their outline to stand out from the platform there. The bows are small at phone size.                                                                     |
+| Starlight      | Parts glow in the look's colour. A glowing horizon arc; twinkling stars (they stop with reduced motion on); gem-cut cubes with a glint.                                                                                                                                        | In light mode the glow is faint on the pale lavender page, so it feels less magical than dark.                                                                                                        |
+| Comic Pop      | 3px ink outlines, the look's hard offset shadow, halftone dots on the beam, pans, sacks, cubes and the ground panel. The note is a speech bubble; "clonk!" bursts out of a yellow starburst in Bangers.                                                                        | Halftone on 15px cubes is busy. It may want plain cubes, with halftone only on the big shapes.                                                                                                        |
+| Garden Grow    | A grassy hill with blades, a branch for Pip with leaves, the note on a garden stake, soft rounded cubes, the look's tan shadow, petal sparkles.                                                                                                                                | Green cubes on a green hill: the outline separates them, but a warmer cube colour would read better. That colour isn't in the look's tokens today.                                                    |
+| Pixel Arcade   | Crisp pixel shapes and stepped motion: the beam moves in 2° steps, items snap to a 2px grid and spin in 15° steps, and "clonk!" moves in steps. A tile floor, a pixel-sprite sack, plus-shaped sparkles.                                                                       | Pip stays smooth (Pip is unchanged by rule), which stands out here. Any tilt rotates pixels off the grid. Press Start is wide, so headings are set smaller.                                           |
+| Petal Glow     | A soft pink glow, a cloud to stand on, drifting petals (they stop with reduced motion on), squashy cubes, bow-tied pouches.                                                                                                                                                    | Pink on pink: the glow is faint on the pale page, and the pale yellow sacks are the only strong contrast.                                                                                             |
+| Turbo Drive    | A race-track road with kerb stripes and a dashed lane line. Slanted beam ends and pans, a racing stripe on the beam, a slanted "clonk!", a chequered note and streak sparkles.                                                                                                 | In light mode the road had to be pale grey, not tarmac, to keep the cube outlines clear. There are no speed lines behind moving cubes yet.                                                            |
+| Rainbow Parade | A rainbow stripe ground, rainbow segments on the beam, cubes in the parade's colours in turn, glitter sparkles.                                                                                                                                                                | Many-coloured cubes may make counting groups harder. The colour means nothing, and the groups are shown by the dashed dividers. The yellow cube is pale against the ground and relies on its outline. |
+
+Pip, the cue colours (the red ≠, the green "yay" and yellow hint bubbles) and the wording are the
+same in every look, as in the app.
+
+### Contrast in every look
+
+Contrast ratios worked out from the tokens:
+
+- "Lines on backdrop": the scale's outline colour against the look's page, including every
+  colour in its gradient wash. This is what keeps the beam's tilt and the pans clear.
+- "Needle on dial": the beam's needle and pivot against the dial.
+- "Outline on ground": cube and sack outlines against the ground they land on.
+- "≠ on card": the red ≠ shown when the scale tips.
+
+All of these are at least 3:1, the WCAG minimum for graphics and large text.
+
+The cube fill against the ground is lower in some looks (dark looks, and Rainbow Parade's yellow).
+The cubes there are told apart by their outlines, which are at least 8.8:1.
+
+| Look           | Mode  | Lines on backdrop | Needle on dial | Outline on ground | Cube fill on ground | ≠ on card |
+| -------------- | ----- | ----------------- | -------------- | ----------------- | ------------------- | --------- |
+| Doodle Diary   | light | 12.5              | 5.7            | 11.8              | 4.9                 | 5.7       |
+| Doodle Diary   | dark  | 14.7              | 8.5            | 10.8              | 2.4                 | 6.8       |
+| Sticker Book   | light | 10.9              | 6.4            | 12.0              | 5.6                 | 6.0       |
+| Sticker Book   | dark  | 11.4              | 8.0            | 12.1              | 2.7                 | 6.5       |
+| Pop Burst      | light | 11.1              | 7.3            | 12.5              | 6.0                 | 6.0       |
+| Pop Burst      | dark  | 6.2               | 6.6            | 8.8               | 1.6                 | 3.9       |
+| Starlight      | light | 12.0              | 9.4            | 12.6              | 7.6                 | 5.8       |
+| Starlight      | dark  | 6.9               | 11.9           | 11.9              | 2.6                 | 6.7       |
+| Comic Pop      | light | 10.3              | 6.8            | 16.3              | 5.9                 | 6.0       |
+| Comic Pop      | dark  | 12.5              | 9.1            | 11.1              | 2.1                 | 7.3       |
+| Garden Grow    | light | 8.1               | 6.0            | 9.8               | 5.3                 | 5.8       |
+| Garden Grow    | dark  | 8.8               | 10.2           | 11.4              | 2.5                 | 6.7       |
+| Pixel Arcade   | light | 14.5              | 7.6            | 13.3              | 6.2                 | 5.8       |
+| Pixel Arcade   | dark  | 13.2              | 14.9           | 13.2              | 2.8                 | 7.8       |
+| Petal Glow     | light | 8.9               | 5.9            | 11.2              | 5.0                 | 5.8       |
+| Petal Glow     | dark  | 8.4               | 8.6            | 11.1              | 2.1                 | 6.3       |
+| Turbo Drive    | light | 13.2              | 5.5            | 10.2              | 3.1                 | 6.0       |
+| Turbo Drive    | dark  | 9.8               | 8.9            | 18.1              | 3.6                 | 6.9       |
+| Rainbow Parade | light | 8.4               | 8.9            | 12.6              | 1.0                 | 6.0       |
+| Rainbow Parade | dark  | 8.0               | 7.6            | 11.2              | 1.3                 | 6.6       |
 
 ## 1. One full lesson: Linear equations (A17), v2
 
@@ -24,7 +111,8 @@ jump to a state, and `&theme=dark` for the dark look.
 cubes are numbers, and a sack with an "x" tag hides x cubes.
 
 **v2, after the owner's notes** ("sterile in both language and interest; animation and graphics
-need significant work"). The maths and the four items are the same. What changed:
+need significant work"). The maths and the four items are the same. v3 has since replaced v2's
+brass-and-wood workbench art; everything else below still holds. What changed:
 
 - **A real object.** The scale stands on a workbench in front of a pegboard wall, with Pip on a
   shelf and an "x = ?" note pinned up. The beam is brass, with a needle and a dial. The pans hang on

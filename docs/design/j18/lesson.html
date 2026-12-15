@@ -1,47 +1,87 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-look="doodle-diary">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>J18 mockup v2: Linear equations, hands-on lesson</title>
     <link rel="stylesheet" href="mock.css" />
+    <link rel="stylesheet" href="looks.css" />
     <style>
-      /* Scene colours: the Doodle Diary page plus a workbench. Original drawings, mockup only. */
+      /* Scene colours come from the active look's tokens (looks.css, generated from looks.ts). */
       :root {
-        --wall: #efe6cc;
-        --peg: #d6c79f;
-        --wood: #c8955a;
-        --wood-top: #ddb077;
-        --grain: #a3733f;
-        --brass: #d9b04a;
-        --brass-dark: #a7802a;
-        --brass-hi: #f6e09a;
-        --cube: #86a5f7;
-        --cube-top: #c2d3ff;
-        --cube-side: #4e6fd1;
-        --sack: #dcb87f;
-        --sack-shade: #b48a50;
-        --tag: #fffdf3;
-        --string: #6b6255;
-        --line: #2b2a3a;
+        --s-line: var(--color-text, var(--ink));
+        --s-fill: var(--color-surface, var(--surface));
+        --s-accent: var(--color-primary, var(--biro));
+        --s-soft: var(--color-primary-soft, var(--biro-soft));
+        --s-cube: var(--color-primary, var(--biro));
+        --s-bag: var(--color-mastery-fill, var(--hi));
+        --s-bag-shade: color-mix(in srgb, var(--s-bag) 70%, var(--s-line));
+        --s-tag: var(--color-surface, var(--surface));
+        --s-string: var(--color-text-secondary, var(--ink-soft));
+        --s-road: color-mix(in srgb, var(--color-text) 22%, var(--color-background));
+        --s-glow: color-mix(in srgb, var(--color-primary) 40%, transparent);
       }
+      /* In dark looks the main colour is too dim on the dial, so the needle uses the lighter edge colour. */
       :root[data-theme='dark'] {
-        --wall: #2a2840;
-        --peg: #3b3858;
-        --wood: #6e4c2c;
-        --wood-top: #87633b;
-        --grain: #533820;
-        --brass: #b48d30;
-        --brass-dark: #7d621d;
-        --brass-hi: #dcc271;
-        --cube: #5f80ea;
-        --cube-top: #93acf6;
-        --cube-side: #3a54ad;
-        --sack: #b8925a;
-        --sack-shade: #8a6a3c;
-        --tag: #ece7d6;
-        --string: #c2b89f;
-        --line: #0f0e18;
+        --s-accent: var(--color-primary-edge);
+      }
+      :root[data-look='starlight'][data-theme='dark'] {
+        --s-glow: color-mix(in srgb, var(--color-primary-edge) 70%, transparent);
+      }
+      :root[data-look='petal-glow'] {
+        --s-glow: rgb(255 126 182 / 55%);
+      }
+      :root[data-look='turbo-drive'][data-theme='dark'] {
+        --s-road: #0b0c10;
+      }
+      /* Press Start 2P is wide: the app sets its headings smaller, so the mockup does too. */
+      :root[data-look='pixel-arcade'] h1 {
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+      :root[data-look='pixel-arcade'] h2,
+      :root[data-look='pixel-arcade'] .stamp {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      :root[data-look='pixel-arcade'] .hand {
+        font-size: 0.6rem;
+      }
+      .twinkle {
+        animation: twinkle 2.4s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .drift {
+        animation: drift 6s ease-in-out infinite;
+      }
+      @keyframes drift {
+        50% {
+          transform: translate(8px, 14px) rotate(30deg);
+        }
+      }
+      .lookbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+      .lookbar select {
+        min-height: 44px;
+        font: inherit;
+        padding: 4px 8px;
+        border: 2px solid var(--edge, var(--ink));
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .lookbar button {
+        min-height: 44px;
       }
       .card {
         padding: 12px;
@@ -69,9 +109,11 @@
         display: block;
         width: 100%;
         height: auto;
-        border: 2px solid var(--ink);
-        border-radius: 14px;
-        background: var(--wall);
+        border: 2px solid var(--edge, var(--ink));
+        border-radius: var(--radius-md, 14px);
+        background:
+          var(--texture),
+          var(--wash, none) var(--bg);
         touch-action: none;
         user-select: none;
       }
@@ -254,7 +296,7 @@
       .stamp {
         position: absolute;
         left: 50%;
-        top: 18%;
+        top: 60%;
         translate: -50% 0;
         padding: 2px 16px;
         font-family: var(--hand);
@@ -404,8 +446,13 @@
         <a href="?s=p1-wrong">wrong move</a> · <a href="?s=p2">puzzle 2</a> ·
         <a href="?s=p2-hint">hint</a> · <a href="?s=p3">puzzle 3</a> ·
         <a href="?s=click">click</a> · <a href="?s=handoff">questions</a> ·
-        <a href="?s=end">end</a> · <a href="#" id="theme">dark/light</a>
+        <a href="?s=end">end</a>
       </p>
+      <div class="lookbar">
+        <label for="look">Look</label>
+        <select id="look"></select>
+        <button class="btn chip" id="theme" type="button">Dark / light</button>
+      </div>
     </div>
     <script>
       /*
@@ -430,22 +477,6 @@
         new Promise((r) => setTimeout(r, FAST ? 0 : RM ? Math.min(ms, 80) : ms));
       const BAG_W = 6;
 
-      /* ---------- Drawings (original, doodle style). Each item's origin is its bottom centre. ---------- */
-      const CUBE = `<rect x="-9" y="-19" width="20" height="22" fill="transparent"/>
-        <path d="M-6 0 L5 0 L5 -11 L-6 -11 Z" fill="var(--cube)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M-6 -11 L-3 -14 L8 -14 L5 -11 Z" fill="var(--cube-top)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M5 0 L8 -3 L8 -14 L5 -11 Z" fill="var(--cube-side)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M-3.8 -2.5 v-6" stroke="var(--cube-top)" stroke-width="1.5" stroke-linecap="round"/>`;
-      const BAG = `<rect x="-14" y="-35" width="30" height="37" fill="transparent"/>
-        <path d="M-12 0 C-15 -9 -13 -18 -6 -23 L-4 -25 L4 -25 L6 -23 C13 -18 15 -9 12 0 Q0 3 -12 0 Z" fill="var(--sack)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M5 -22 C11 -17 13 -9 10 1 L12 0 C15 -9 13 -18 6 -23 Z" fill="var(--sack-shade)"/>
-        <path d="M-8 -6 l3 1.5 M-3 -13 l3 1.5 M3 -6 l3 1.5 M-7.5 -16 l3 1.5 M4 -15 l2 1" stroke="var(--sack-shade)" stroke-width="1.3" stroke-linecap="round"/>
-        <g class="shut"><path d="M-4 -25 L-8 -31 L-3 -28.5 L-1 -33 L1 -28.5 L5 -32 L4 -25" fill="var(--sack)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M-5.5 -25 Q0 -23 5.5 -25" fill="none" stroke="var(--string)" stroke-width="2.4" stroke-linecap="round"/></g>
-        <path class="mouth" style="display:none" d="M-9 -24 Q0 -31 9 -24 Q0 -19 -9 -24 Z" fill="var(--sack-shade)" stroke="var(--line)" stroke-width="1.5"/>
-        <path d="M4 -25 Q10 -24 12 -18" fill="none" stroke="var(--string)" stroke-width="1"/>
-        <g class="tag" transform="translate(13 -17) rotate(14)"><path d="M-5.5 -1 L0 -5 L5.5 -1 L5.5 11 L-5.5 11 Z" fill="var(--tag)" stroke="var(--line)" stroke-width="1.2" stroke-linejoin="round"/>
-        <circle cx="0" cy="-2" r="1.1" fill="var(--line)"/><text x="0" y="8.6" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="10" fill="#2b2a3a">x</text></g>`;
       const PIP_FACE = `
         <polygon points="18,52 30,8 54,36" fill="#FF7A2F"/><polygon points="27,42 31,20 45,35" fill="#3A2622"/>
         <polygon points="102,52 90,8 66,36" fill="#E35F17"/><polygon points="93,42 89,20 75,35" fill="#3A2622"/>
@@ -460,50 +491,425 @@
         PY = 72,
         ARM = 112,
         STR = 70;
-      const SCENE = `
-      <svg class="scene" viewBox="0 0 380 250" role="img" aria-label="">
-        <defs>
-          <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-          <pattern id="pegs" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="var(--peg)"/></pattern>
-        </defs>
-        <rect width="380" height="250" fill="var(--wall)"/><rect width="380" height="205" fill="url(#pegs)"/>
-        <g filter="url(#wob)">
-          <path d="M14 57 l9 13 M58 57 l-9 13" stroke="var(--line)" stroke-width="2.2"/>
-          <path d="M-2 49 h78 v8 h-78 z" fill="var(--wood-top)" stroke="var(--line)" stroke-width="2"/>
-          <g transform="translate(322 8) rotate(5)"><path d="M0 0 h46 v34 h-46 z" fill="var(--tag)" stroke="var(--line)" stroke-width="1.6"/>
-            <circle cx="23" cy="4" r="3.2" fill="var(--red)" stroke="var(--line)" stroke-width="1.2"/>
-            <text x="23" y="26" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15" fill="#2b2a3a">x = ?</text></g>
-          <path d="M-2 204 h384 v48 h-384 z" fill="var(--wood)" stroke="var(--line)" stroke-width="2"/>
-          <path d="M-2 204 h384 v9 h-384 z" fill="var(--wood-top)" stroke="var(--line)" stroke-width="2"/>
-          <path d="M18 224 q40 -4 80 0 t90 2 M204 236 q50 4 100 0 M36 244 q30 -3 70 0 M300 222 q30 -3 60 1" stroke="var(--grain)" fill="none" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M160 214 h60 l-9 -13 h-42 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M185 80 h10 v122 h-10 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2"/>
-          <path d="M188 84 v114" stroke="var(--brass-hi)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>
-          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--tag)" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M190 102 v8" stroke="var(--line)" stroke-width="2"/>
-        </g>
-        <g transform="translate(4 -2) scale(0.46)"><g id="pipIn">${PIP_FACE}</g></g>
-        <g id="beam">
-          <path d="M190 72 L190 105" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M184 66 l6 -13 l6 13 z" fill="var(--brass)" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M80 68.5 h220 l3 3.5 l-3 3.5 h-220 l-3 -3.5 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M84 70.5 h212" stroke="var(--brass-hi)" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M110 72 v3 M140 72 v3 M240 72 v3 M270 72 v3" stroke="var(--brass-dark)" stroke-width="1.4"/>
-          <circle cx="190" cy="72" r="8" fill="var(--brass-dark)" stroke="var(--line)" stroke-width="2"/><circle cx="190" cy="72" r="2.6" fill="var(--line)"/>
-        </g>
-        <g id="panL"></g><g id="panR"></g><g id="items"></g><g id="lipL"></g><g id="lipR"></g><g id="fx"></g>
-      </svg>`;
-      const PAN_BACK = `<path d="M0 0 L-72 ${STR} M0 0 L72 ${STR}" stroke="var(--string)" stroke-width="1.4"/>
-        <circle cx="0" cy="0" r="3.4" fill="none" stroke="var(--line)" stroke-width="1.8"/>
-        <ellipse cx="0" cy="${STR + 1}" rx="77" ry="6" fill="var(--brass-dark)" stroke="var(--line)" stroke-width="1.8"/><g class="dividers"></g>`;
-      const PAN_LIP = `<path d="M-80 ${STR + 1} Q0 ${STR + 22} 80 ${STR + 1} Q0 ${STR + 8} -80 ${STR + 1} Z" fill="var(--brass)" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M-52 ${STR + 9} Q0 ${STR + 16} 44 ${STR + 10}" stroke="var(--brass-hi)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      /* ---------- Drawings (original). Shapes come from the look's drawing language (ART), colours from
+         its tokens (looks.css, generated from looks.ts). Each item's origin is its bottom centre. ---------- */
+      const LOOK_IDS = [
+        'doodle-diary',
+        'sticker-book',
+        'pop-burst',
+        'starlight',
+        'comic-pop',
+        'garden-grow',
+        'pixel-arcade',
+        'petal-glow',
+        'turbo-drive',
+        'rainbow-parade',
+      ];
+      const LOOK_NAMES = {
+        'doodle-diary': 'Doodle Diary',
+        'sticker-book': 'Sticker Book',
+        'pop-burst': 'Pop Burst',
+        starlight: 'Starlight',
+        'comic-pop': 'Comic Pop',
+        'garden-grow': 'Garden Grow',
+        'pixel-arcade': 'Pixel Arcade',
+        'petal-glow': 'Petal Glow',
+        'turbo-drive': 'Turbo Drive',
+        'rainbow-parade': 'Rainbow Parade',
+      };
+      // part: the shadow every scale part gets (die-cut sticker edge, a drop in the look's 3D shadow, or a glow).
+      const ART = {
+        'doodle-diary': {
+          sw: 2,
+          r: 1,
+          wob: true,
+          part: '',
+          ground: 'pencil',
+          ledge: 'line',
+          note: 'tape',
+          cube: 'sketch',
+          bag: 'sack',
+          star: 'doodle',
+          clonk: 'plain',
+        },
+        'sticker-book': {
+          sw: 2.2,
+          r: 3,
+          part: 'die',
+          ground: 'tape',
+          ledge: 'round',
+          note: 'label',
+          cube: 'bevel',
+          bag: 'sack',
+          star: 'star',
+          clonk: 'sticker',
+        },
+        'pop-burst': {
+          sw: 2,
+          r: 7,
+          part: 'drop',
+          ground: 'jelly',
+          ledge: 'round',
+          note: 'bubble',
+          cube: 'jelly',
+          bag: 'pouch',
+          star: 'confetti',
+          clonk: 'plain',
+          deco: 'dots',
+        },
+        starlight: {
+          sw: 1.6,
+          r: 4,
+          part: 'glow',
+          ground: 'arc',
+          ledge: 'round',
+          note: 'card',
+          cube: 'gem',
+          bag: 'sack',
+          star: 'twinkle',
+          clonk: 'plain',
+          deco: 'stars',
+        },
+        'comic-pop': {
+          sw: 3,
+          r: 0,
+          part: 'drop',
+          ground: 'panel',
+          ledge: 'square',
+          note: 'speech',
+          cube: 'flat',
+          bag: 'sack',
+          star: 'burst',
+          clonk: 'burst',
+          halftone: true,
+        },
+        'garden-grow': {
+          sw: 1.8,
+          r: 5,
+          part: 'drop',
+          ground: 'hill',
+          ledge: 'branch',
+          note: 'stake',
+          cube: 'round',
+          bag: 'sack',
+          star: 'petal',
+          clonk: 'plain',
+          deco: 'flowers',
+        },
+        'pixel-arcade': {
+          sw: 3,
+          r: 0,
+          part: 'drop',
+          ground: 'tiles',
+          ledge: 'square',
+          note: 'pixel',
+          cube: 'pixel',
+          bag: 'pixel',
+          star: 'plus',
+          clonk: 'pixel',
+          pixel: true,
+        },
+        'petal-glow': {
+          sw: 1.8,
+          r: 7,
+          part: 'glow',
+          ground: 'cloud',
+          ledge: 'round',
+          note: 'card',
+          cube: 'jelly',
+          bag: 'pouch',
+          star: 'petal',
+          clonk: 'plain',
+          deco: 'petals',
+        },
+        'turbo-drive': {
+          sw: 2.4,
+          r: 1,
+          part: 'drop',
+          ground: 'road',
+          ledge: 'square',
+          note: 'flag',
+          cube: 'bevel',
+          bag: 'sack',
+          star: 'streak',
+          clonk: 'slant',
+          slant: true,
+        },
+        'rainbow-parade': {
+          sw: 2.2,
+          r: 4,
+          part: 'drop',
+          ground: 'rainbow',
+          ledge: 'round',
+          note: 'card',
+          cube: 'round',
+          bag: 'sack',
+          star: 'glitter',
+          clonk: 'plain',
+          rainbow: true,
+        },
+      };
+      // Rainbow Parade's own stripe colours (from its page wash).
+      const RAINBOW = ['#e40303', '#ff8c00', '#ffed00', '#008026', '#24408e', '#732982'];
+      let LOOK = LOOK_IDS.includes(params.get('look')) ? params.get('look') : 'doodle-diary';
+      const A = () => ART[LOOK];
+      const cssNum = (v, d) =>
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v)) || d;
+      const ST = (w) =>
+        `stroke="var(--s-line)" stroke-width="${w ?? A().sw}" stroke-linejoin="round" stroke-linecap="round"`;
+      const rr = (x, y, w, h, r) => {
+        r = Math.min(r, w / 2, h / 2);
+        return `M${x + r} ${y} h${w - 2 * r} q${r} 0 ${r} ${r} v${h - 2 * r} q0 ${r} ${-r} ${r} h${-(w - 2 * r)} q${-r} 0 ${-r} ${-r} v${-(h - 2 * r)} q0 ${-r} ${r} ${-r} z`;
+      };
+      const HT = (d) => (A().halftone ? `<path d="${d}" fill="url(#ht)"/>` : '');
+      function defs() {
+        const a = A(),
+          k = 0.8,
+          dx = cssNum('--s-dx', 0) * k,
+          dy = cssNum('--s-dy', 4) * k;
+        return `<defs>
+          <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+          <filter id="drop" x="-10%" y="-10%" width="130%" height="140%"><feOffset in="SourceAlpha" dx="${dx}" dy="${dy}" result="o"/><feFlood style="flood-color: var(--s-drop)"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="die" x="-15%" y="-15%" width="130%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood style="flood-color: var(--s-ring)" result="rc"/><feComposite in="rc" in2="d" operator="in" result="ring"/><feOffset in="d" dx="${dx}" dy="${dy}" result="o"/><feFlood style="flood-color: var(--s-drop)"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="ring"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/><feFlood style="flood-color: var(--s-glow)"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.15" style="fill: var(--s-line)" opacity="0.32"/></pattern>
+        </defs>`;
+      }
+      const partF = () => (A().part ? `filter="url(#${A().part})"` : '');
+      function backdrop() {
+        const a = A();
+        let g = '';
+        if (a.deco === 'dots')
+          for (const [x, y, r, c] of [
+            [40, 110, 5, 'var(--color-primary)'],
+            [350, 120, 4, 'var(--s-bag)'],
+            [250, 26, 3.5, 'var(--color-primary)'],
+            [120, 30, 4, 'var(--s-bag)'],
+            [300, 180, 3, 'var(--color-primary)'],
+          ])
+            g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${ST(1.4)}/>`;
+        if (a.deco === 'stars')
+          for (const [x, y, s] of [
+            [110, 24, 1],
+            [260, 36, 0.7],
+            [352, 92, 0.9],
+            [30, 120, 0.6],
+            [300, 150, 0.5],
+            [150, 150, 0.55],
+          ])
+            g += `<path class="twinkle" d="M${x} ${y - 7 * s} L${x + 1.8 * s} ${y - 1.8 * s} L${x + 7 * s} ${y} L${x + 1.8 * s} ${y + 1.8 * s} L${x} ${y + 7 * s} L${x - 1.8 * s} ${y + 1.8 * s} L${x - 7 * s} ${y} L${x - 1.8 * s} ${y - 1.8 * s} Z" fill="var(--s-bag)" style="animation-delay:${(x % 7) * 0.3}s"/>`;
+        if (a.deco === 'petals')
+          for (const [x, y, rot] of [
+            [100, 26, 20],
+            [270, 40, -30],
+            [350, 150, 40],
+            [36, 140, -10],
+          ])
+            g += `<ellipse class="drift" cx="${x}" cy="${y}" rx="6" ry="3.4" transform="rotate(${rot} ${x} ${y})" fill="var(--s-bag)" ${ST(1.2)} style="animation-delay:${(x % 5) * 0.6}s"/>`;
+        return g;
+      }
+      function ground() {
+        const a = A();
+        switch (a.ground) {
+          case 'pencil':
+            return `<path d="M-2 206 q60 -3 120 0 t120 1 t144 -1" fill="none" ${ST(2)}/>
+              <path d="M150 214 l8 -8 M160 214 l8 -8 M170 214 l8 -8 M180 214 l8 -8 M190 214 l8 -8 M200 214 l8 -8 M210 214 l8 -8 M220 214 l6 -6" stroke="var(--s-line)" stroke-width="1.2" opacity="0.55"/>`;
+          case 'tape':
+            return `<g transform="rotate(-1.2 190 216)"><path d="M-6 204 h392 v20 h-392 z" fill="var(--s-soft)" opacity="0.92"/><path d="M-6 204 h392 M-6 224 h392" stroke="var(--s-line)" stroke-width="1.6" stroke-dasharray="6 5"/></g>`;
+          case 'jelly':
+            return `<path d="${rr(8, 205, 364, 44, 20)}" fill="var(--s-soft)" ${ST()} filter="url(#drop)"/><path d="M30 214 q60 -5 120 -2" stroke="var(--s-fill)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>`;
+          case 'arc':
+            return `<path d="M-10 250 Q190 180 390 250 Z" fill="var(--s-soft)" ${ST(1.4)} filter="url(#glow)"/>`;
+          case 'panel':
+            return `<path d="M-4 205 h388 v50 h-388 z" fill="var(--s-bag)" ${ST(3)}/>${HT('M-4 205 h388 v50 h-388 z')}`;
+          case 'hill':
+            return `<path d="M-6 216 Q90 194 190 206 T386 204 V256 H-6 Z" fill="var(--s-soft)" ${ST()}/>
+              <path d="M30 210 l-3 -7 M34 209 l1 -8 M38 210 l4 -6 M300 205 l-3 -7 M304 204 l1 -8 M308 205 l4 -6 M120 205 l-2 -6 M124 204 l2 -7" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round"/>`;
+          case 'tiles': {
+            let t = '';
+            for (let x = 0; x < 380; x += 16)
+              t += `<rect x="${x}" y="206" width="16" height="16" fill="${(x / 16) % 2 ? 'var(--s-soft)' : 'var(--s-fill)'}"/>`;
+            return `<g shape-rendering="crispEdges">${t}<rect x="0" y="222" width="380" height="30" fill="var(--s-soft)"/><rect x="0" y="204" width="380" height="3" fill="var(--s-line)"/></g>`;
+          }
+          case 'cloud':
+            return `<path d="M-6 250 V222 q20 -18 46 -8 q22 -20 50 -4 q26 -16 52 0 q30 -14 56 2 q26 -16 52 -2 q28 -14 54 4 q24 -10 52 6 V250 Z" fill="var(--s-soft)" ${ST()} filter="url(#glow)"/>`;
+          case 'road':
+            return `<path d="M-4 206 h388 v46 h-388 z" fill="var(--s-road)" ${ST()}/><path d="M-4 229 h388" stroke="var(--s-line)" stroke-width="3" stroke-dasharray="18 12"/>
+              <g>${Array.from({ length: 24 }, (_, i) => `<rect x="${i * 16 - 4}" y="203" width="16" height="5" fill="${i % 2 ? 'var(--color-primary)' : 'var(--s-fill)'}"/>`).join('')}</g>`;
+          case 'rainbow':
+            return (
+              RAINBOW.map(
+                (c, i) => `<path d="M-4 ${205 + i * 4.5} h388" stroke="${c}" stroke-width="4.5"/>`,
+              ).join('') + `<path d="M-4 203 h388 M-4 232 h388" ${ST(1.6)}/>`
+            );
+        }
+        return '';
+      }
+      function ledge() {
+        const a = A();
+        if (a.ledge === 'line')
+          return `<path d="M-2 50 q40 -2 78 0" fill="none" ${ST(2.2)}/><path d="M14 52 l9 14 M58 52 l-9 14" ${ST(2)}/>`;
+        if (a.ledge === 'branch')
+          return `<path d="M-4 52 q40 -6 80 -2" fill="none" stroke="var(--s-line)" stroke-width="4" stroke-linecap="round"/><path d="M60 50 q8 -10 16 -6 q-6 8 -16 6 Z M20 51 q6 10 14 8 q-6 -10 -14 -8 Z" fill="var(--color-primary)" ${ST(1.2)}/>`;
+        return `<path d="${rr(-6, 48, 82, 9, a.r)}" fill="var(--s-fill)" ${ST()} ${partF()}/>`;
+      }
+      function note() {
+        const a = A(),
+          font = `style="font-family: var(--font-heading)"`,
+          txt = (y, s = 14) =>
+            `<text x="23" y="${y}" text-anchor="middle" ${font} font-size="${s}" fill="var(--s-line)">x = ?</text>`;
+        switch (a.note) {
+          case 'tape':
+            return `<g transform="translate(322 8) rotate(5)"><path d="M0 0 h46 v34 h-46 z" fill="var(--s-fill)" ${ST(1.6)}/><path d="M14 -4 h18 v9 h-18 z" fill="var(--s-bag)" opacity="0.85"/>${txt(25, 15)}</g>`;
+          case 'speech':
+            return `<g transform="translate(318 6)"><path d="M24 2 C48 2 54 28 30 30 L22 40 L22 30 C-2 30 -2 2 24 2 Z" fill="var(--s-fill)" ${ST(2.4)}/>${txt(22, 15)}</g>`;
+          case 'bubble':
+            return `<g transform="translate(318 6)"><path d="${rr(0, 0, 50, 30, 15)}" fill="var(--s-fill)" ${ST()} filter="url(#drop)"/><path d="M14 29 l-4 8 l10 -8" fill="var(--s-fill)" ${ST()}/>${txt(20)}</g>`;
+          case 'stake':
+            return `<g transform="translate(322 4)"><path d="M23 30 v26" stroke="var(--s-line)" stroke-width="3"/><path d="${rr(0, 0, 46, 30, 6)}" fill="var(--s-fill)" ${ST()}/>${txt(20)}</g>`;
+          case 'pixel':
+            return `<g transform="translate(316 8)" shape-rendering="crispEdges"><rect x="0" y="0" width="56" height="26" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><text x="28" y="18" text-anchor="middle" ${font} font-size="8" fill="var(--s-line)">x=?</text></g>`;
+          case 'flag':
+            return `<g transform="translate(320 6)"><path d="${rr(0, 0, 50, 30, 2)}" fill="var(--s-fill)" ${ST()}/>${Array.from({ length: 10 }, (_, i) => `<rect x="${i * 5}" y="${i % 2 ? 0 : 3}" width="5" height="3" fill="var(--s-line)"/>`).join('')}<g transform="skewX(-10) translate(3 0)">${txt(23, 13)}</g></g>`;
+          default:
+            return `<g transform="translate(320 6)" ${partF()}><path d="${rr(0, 0, 48, 30, Math.max(4, a.r))}" fill="var(--s-fill)" ${ST()}/>${txt(20)}</g>`;
+        }
+      }
+      function stand() {
+        const a = A(),
+          r = Math.min(a.r, 4);
+        if (a.pixel)
+          return `<g shape-rendering="crispEdges" ${partF()}><rect x="184" y="80" width="12" height="124" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><rect x="164" y="198" width="52" height="10" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><rect x="172" y="190" width="36" height="10" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/>
+            <rect x="170" y="98" width="40" height="8" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><rect x="188" y="100" width="4" height="10" fill="var(--s-line)"/></g>`;
+        const base = a.slant ? `M156 214 h66 l-14 -14 h-44 z` : `M160 214 h60 l-9 -13 h-42 z`;
+        return `<g ${partF()}><path d="${base}" fill="var(--s-fill)" ${ST()}/><path d="${rr(185, 80, 10, 124, r)}" fill="var(--s-fill)" ${ST()}/>${HT(rr(185, 80, 10, 124, r))}
+          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--s-line)" stroke-width="${7 + a.sw}" stroke-linecap="${a.r ? 'round' : 'butt'}"/>
+          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--s-fill)" stroke-width="5.5" stroke-linecap="${a.r ? 'round' : 'butt'}"/>
+          <path d="M190 102 v8" stroke="var(--s-line)" stroke-width="2"/></g>`;
+      }
+      function beamArt() {
+        const a = A();
+        const bar = a.slant
+          ? `M76 68 h228 l6 7.5 h-228 z`
+          : a.pixel
+            ? ''
+            : rr(77, 68, 226, 8, Math.min(a.r, 4));
+        const stripe = a.rainbow
+          ? RAINBOW.map(
+              (c, i) => `<path d="M${96 + i * 33} 72 h30" stroke="${c}" stroke-width="3"/>`,
+            ).join('')
+          : `<path d="M86 72 h208" stroke="var(--s-accent)" stroke-width="${a.slant ? 3 : 2}" stroke-linecap="round" opacity="${a.slant ? 1 : 0.55}"/>`;
+        if (a.pixel)
+          return `<g ${partF()} shape-rendering="crispEdges"><rect x="188" y="72" width="4" height="34" fill="var(--s-accent)"/><rect x="76" y="68" width="228" height="8" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><rect x="84" y="71" width="212" height="2" fill="var(--s-accent)"/><rect x="183" y="65" width="14" height="14" fill="var(--s-accent)" stroke="var(--s-line)" stroke-width="3"/></g>`;
+        return `<g ${partF()}><path d="M190 72 L190 105" stroke="var(--s-accent)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M184 66 l6 -13 l6 13 z" fill="var(--s-fill)" ${ST(1.8)}/>
+          <path d="${bar}" fill="var(--s-fill)" ${ST()}/>${HT(bar)}${stripe}
+          <circle cx="190" cy="72" r="8" fill="var(--s-accent)" ${ST()}/><circle cx="190" cy="72" r="2.6" fill="var(--s-fill)"/></g>`;
+      }
+      function panBack() {
+        const a = A();
+        if (a.pixel)
+          return `<g shape-rendering="crispEdges"><path d="M0 0 L-72 ${STR} M0 0 L72 ${STR}" stroke="var(--s-string)" stroke-width="2"/><rect x="-3" y="-3" width="6" height="6" fill="var(--s-line)"/></g><g class="dividers"></g>`;
+        return `<path d="M0 0 L-72 ${STR} M0 0 L72 ${STR}" stroke="var(--s-string)" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="3.4" fill="none" stroke="var(--s-line)" stroke-width="1.8"/>
+          <ellipse cx="0" cy="${STR + 1}" rx="77" ry="6" fill="var(--s-soft)" ${ST(1.8)}/><g class="dividers"></g>`;
+      }
+      function panLip() {
+        const a = A();
+        if (a.pixel)
+          return `<g ${partF()} shape-rendering="crispEdges"><rect x="-80" y="${STR}" width="160" height="8" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/><rect x="-64" y="${STR + 8}" width="128" height="6" fill="var(--s-fill)" stroke="var(--s-line)" stroke-width="3"/></g>`;
+        const d = a.slant
+          ? `M-82 ${STR + 1} h164 l-10 14 h-144 z`
+          : `M-80 ${STR + 1} Q0 ${STR + 22} 80 ${STR + 1} Q0 ${STR + 8} -80 ${STR + 1} Z`;
+        return `<g ${partF()}><path d="${d}" fill="var(--s-fill)" ${ST(1.8)}/>${HT(d)}
+          <path d="M-52 ${STR + 9} Q0 ${STR + 15} 44 ${STR + 10}" stroke="var(--s-accent)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></g>`;
+      }
+      function cubeArt(id) {
+        const a = A(),
+          hit = `<rect x="-9" y="-19" width="20" height="22" fill="transparent"/>`;
+        const f = a.rainbow ? RAINBOW[id % 6] : 'var(--s-cube)';
+        const top = `color-mix(in srgb, ${f} 45%, #fff)`,
+          side = `color-mix(in srgb, ${f} 62%, #000)`;
+        const w = Math.min(a.sw, 2) * 0.7;
+        switch (a.cube) {
+          case 'pixel':
+            return `${hit}<g shape-rendering="crispEdges"><rect x="-6" y="-12" width="12" height="12" fill="${f}" stroke="var(--s-line)" stroke-width="2"/><rect x="-4" y="-10" width="3" height="3" fill="${top}"/><rect x="2" y="-4" width="3" height="3" fill="${side}"/></g>`;
+          case 'flat':
+            return `${hit}<path d="M-6 0 h12 v-12 h-12 z" fill="${f}" stroke="var(--s-line)" stroke-width="2.2"/><path d="M-6 0 h12 v-12 h-12 z" fill="url(#ht)"/><path d="M-3.5 -9.5 h4" stroke="${top}" stroke-width="2" stroke-linecap="round"/>`;
+          case 'jelly':
+            return `${hit}<path d="${rr(-6.5, -13, 13, 13, 4)}" fill="${f}" stroke="var(--s-line)" stroke-width="${w}"/><ellipse cx="-2.2" cy="-9" rx="2.4" ry="1.6" fill="#fff" opacity="0.75"/>`;
+          case 'round':
+            return `${hit}<path d="${rr(-6.5, -13, 13, 13, 3)}" fill="${f}" stroke="var(--s-line)" stroke-width="${w}"/><path d="M-4 -10.5 h7" stroke="${top}" stroke-width="2" stroke-linecap="round"/>`;
+          case 'gem':
+            return `${hit}<path d="M-6 0 L5 0 L5 -11 L-6 -11 Z" fill="${f}" stroke="var(--s-line)" stroke-width="${w}" stroke-linejoin="round"/><path d="M-6 -11 L-3 -14 L8 -14 L5 -11 Z" fill="${top}" stroke="var(--s-line)" stroke-width="${w}" stroke-linejoin="round"/><path d="M5 0 L8 -3 L8 -14 L5 -11 Z" fill="${side}" stroke="var(--s-line)" stroke-width="${w}" stroke-linejoin="round"/><path d="M-3 -8 l2 2 M-1 -8 l-2 2" stroke="#fff" stroke-width="1"/>`;
+          default:
+            return `${hit}<path d="M-6 0 L5 0 L5 -11 L-6 -11 Z" fill="${f}" stroke="var(--s-line)" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M-6 -11 L-3 -14 L8 -14 L5 -11 Z" fill="${top}" stroke="var(--s-line)" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M5 0 L8 -3 L8 -14 L5 -11 Z" fill="${side}" stroke="var(--s-line)" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M-3.8 -2.5 v-6" stroke="${top}" stroke-width="1.5" stroke-linecap="round"/>`;
+        }
+      }
+      function bagArt() {
+        const a = A(),
+          hit = `<rect x="-14" y="-35" width="30" height="37" fill="transparent"/>`,
+          font = `style="font-family: var(--font-heading)"`;
+        const tag = (fs = 10) =>
+          `<path d="M4 -25 Q10 -24 12 -18" fill="none" stroke="var(--s-string)" stroke-width="1"/><g class="tag" transform="translate(13 -17) rotate(14)"><path d="M-5.5 -1 L0 -5 L5.5 -1 L5.5 11 L-5.5 11 Z" fill="var(--s-tag)" stroke="var(--s-line)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-2" r="1.1" fill="var(--s-line)"/><text x="0" y="8.6" text-anchor="middle" ${font} font-size="${fs}" fill="var(--s-line)">x</text></g>`;
+        if (a.bag === 'pixel')
+          return `${hit}<g shape-rendering="crispEdges"><path d="M-10 0 h20 v-4 h2 v-12 h-2 v-4 h-2 v-2 h-12 v2 h-2 v4 h-2 v12 h2 z" fill="var(--s-bag)" stroke="var(--s-line)" stroke-width="2"/><rect x="4" y="-16" width="4" height="12" fill="var(--s-bag-shade)"/>
+            <g class="shut"><path d="M-4 -22 v-4 h-2 v-4 h4 v2 h4 v-2 h4 v4 h-2 v4 z" fill="var(--s-bag)" stroke="var(--s-line)" stroke-width="2"/><rect x="-6" y="-24" width="12" height="2" fill="var(--s-line)"/></g>
+            <rect class="mouth" style="display:none" x="-8" y="-26" width="16" height="4" fill="var(--s-bag-shade)" stroke="var(--s-line)" stroke-width="2"/>
+            <g class="tag" transform="translate(13 -17)"><rect x="-5" y="-2" width="10" height="12" fill="var(--s-tag)" stroke="var(--s-line)" stroke-width="2"/><text x="0" y="7.5" text-anchor="middle" ${font} font-size="6" fill="var(--s-line)">x</text></g></g>`;
+        if (a.bag === 'pouch')
+          return `${hit}<path d="M-12 -4 C-14 -16 -9 -23 -4 -24 L4 -24 C9 -23 14 -16 12 -4 Q12 1 0 1 Q-12 1 -12 -4 Z" fill="var(--s-bag)" stroke="var(--s-line)" stroke-width="${Math.min(a.sw, 1.8)}"/>
+            <ellipse cx="-5" cy="-15" rx="2.6" ry="4" fill="#fff" opacity="0.6"/>
+            <g class="shut"><path d="M-3 -24 q-7 -6 -6 -1 q1 4 6 1 M3 -24 q7 -6 6 -1 q-1 4 -6 1" fill="var(--s-accent)" stroke="var(--s-line)" stroke-width="1.2"/><circle cx="0" cy="-24" r="2" fill="var(--s-accent)" stroke="var(--s-line)" stroke-width="1.2"/></g>
+            <path class="mouth" style="display:none" d="M-8 -23 Q0 -29 8 -23 Q0 -19 -8 -23 Z" fill="var(--s-bag-shade)" stroke="var(--s-line)" stroke-width="1.4"/>${tag()}`;
+        return `${hit}<path d="M-12 0 C-15 -9 -13 -18 -6 -23 L-4 -25 L4 -25 L6 -23 C13 -18 15 -9 12 0 Q0 3 -12 0 Z" fill="var(--s-bag)" stroke="var(--s-line)" stroke-width="${Math.min(a.sw, 2)}" stroke-linejoin="round"/>
+          <path d="M5 -22 C11 -17 13 -9 10 1 L12 0 C15 -9 13 -18 6 -23 Z" fill="var(--s-bag-shade)"/>${A().halftone ? `<path d="M-12 0 C-15 -9 -13 -18 -6 -23 L6 -23 C13 -18 15 -9 12 0 Z" fill="url(#ht)"/>` : ''}
+          <path d="M-8 -6 l3 1.5 M-3 -13 l3 1.5 M3 -6 l3 1.5 M-7.5 -16 l3 1.5" stroke="var(--s-bag-shade)" stroke-width="1.3" stroke-linecap="round"/>
+          <g class="shut"><path d="M-4 -25 L-8 -31 L-3 -28.5 L-1 -33 L1 -28.5 L5 -32 L4 -25" fill="var(--s-bag)" stroke="var(--s-line)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M-5.5 -25 Q0 -23 5.5 -25" fill="none" stroke="var(--s-string)" stroke-width="2.4" stroke-linecap="round"/></g>
+          <path class="mouth" style="display:none" d="M-9 -24 Q0 -31 9 -24 Q0 -19 -9 -24 Z" fill="var(--s-bag-shade)" stroke="var(--s-line)" stroke-width="1.5"/>${tag()}`;
+      }
+      function sparkShape(i) {
+        const s = A().star,
+          c = A().rainbow ? RAINBOW[i % 6] : i % 3 ? 'var(--s-bag)' : 'var(--s-accent)';
+        const st = `stroke="var(--s-line)" stroke-width="1.2" stroke-linejoin="round"`;
+        if (s === 'confetti')
+          return i % 2
+            ? `<circle r="4" fill="${c}" ${st}/>`
+            : `<rect x="-3" y="-5" width="6" height="10" rx="2" fill="${c}" ${st}/>`;
+        if (s === 'plus')
+          return `<path d="M-2 -6 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="${c}" ${st} shape-rendering="crispEdges"/>`;
+        if (s === 'petal') return `<ellipse rx="6" ry="3.2" fill="${c}" ${st}/>`;
+        if (s === 'streak')
+          return `<path d="M-9 0 h14 M-5 4 h10" stroke="${c === 'var(--s-bag)' ? 'var(--s-accent)' : c}" stroke-width="2.6" stroke-linecap="round"/>`;
+        if (s === 'burst')
+          return `<path d="M0 -8 L2 -3 L7 -5 L4 -1 L8 2 L3 3 L3 8 L0 4 L-3 8 L-3 3 L-8 2 L-4 -1 L-7 -5 L-2 -3 Z" fill="${c}" ${st}/>`;
+        if (s === 'glitter') return `<path d="M0 -5 L3 0 L0 5 L-3 0 Z" fill="${c}" ${st}/>`;
+        if (s === 'star' || s === 'twinkle' || s === 'doodle')
+          return `<path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="${c}" ${st}/>`;
+        return `<path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="${c}" ${st}/>`;
+      }
+      function sceneMarkup() {
+        return `<svg class="scene" viewBox="0 0 380 250" role="img" aria-label="">
+          <g id="defs">${defs()}</g>
+          <g id="world">
+            <g id="back">${backdrop()}${ground()}${ledge()}${note()}${stand()}</g>
+            <g transform="translate(4 -2) scale(0.46)"><g id="pipIn">${PIP_FACE}</g></g>
+            <g id="beam">${beamArt()}</g>
+            <g id="panL"></g><g id="panR"></g><g id="items"></g><g id="lipL"></g><g id="lipR"></g>
+          </g>
+          <g id="fx"></g>
+        </svg>`;
+      }
 
       /* ---------- The scale: a small spring simulation, so the beam swings, overshoots and settles. ---------- */
       function makeScene(host, init, opt = {}) {
-        host.innerHTML = SCENE;
+        host.innerHTML = sceneMarkup();
         const svg = host.querySelector('svg');
+        const world = $('#world', svg);
         if (!opt.drag) svg.classList.add('static');
         const beam = $('#beam', svg),
           layer = $('#items', svg),
@@ -511,14 +917,12 @@
           pipIn = $('#pipIn', svg);
         const pan = { L: $('#panL', svg), R: $('#panR', svg) },
           lip = { L: $('#lipL', svg), R: $('#lipR', svg) };
-        for (const s of ['L', 'R']) {
-          pan[s].innerHTML = PAN_BACK;
-          lip[s].innerHTML = PAN_LIP;
-        }
         let th = 0,
+          thD = 0,
           thv = 0,
           tgt = 0;
         const ph = { L: 0, R: 0 },
+          phD = { L: 0, R: 0 },
           phv = { L: 0, R: 0 },
           mode = { L: 0, R: 0 };
         const items = [];
@@ -550,20 +954,20 @@
           };
           it.el = document.createElementNS(NS, 'g');
           it.el.setAttribute('class', `item ${kind}`);
-          it.el.innerHTML = `<g transform="scale(1.3)">${kind === 'bag' ? BAG : CUBE}</g>`;
+          it.el.innerHTML = `<g transform="scale(1.3)">${kind === 'bag' ? bagArt() : cubeArt(it.id)}</g>`;
           it.el.dataset.id = it.id;
           layer.appendChild(it.el);
           items.push(it);
           return it;
         }
         const end = (s) => {
-          const a = (th * Math.PI) / 180,
+          const a = (thD * Math.PI) / 180,
             g = s === 'L' ? -1 : 1;
           return [PX + g * ARM * Math.cos(a), PY + g * ARM * Math.sin(a)];
         };
         const onPan = (s, lx, ly) => {
           const [ex, ey] = end(s),
-            p = (ph[s] * Math.PI) / 180,
+            p = (phD[s] * Math.PI) / 180,
             y = STR + ly;
           return [ex + lx * Math.cos(p) - y * Math.sin(p), ey + lx * Math.sin(p) + y * Math.cos(p)];
         };
@@ -756,16 +1160,15 @@
           }
         }
         function fxText(x, y, txt) {
-          const t = document.createElementNS(NS, 'text');
-          t.textContent = txt;
-          t.setAttribute('font-family', 'Patrick Hand, cursive');
-          t.setAttribute('font-size', '20');
-          t.setAttribute('text-anchor', 'middle');
-          t.setAttribute('fill', 'var(--red)');
-          t.setAttribute('stroke', 'var(--wall)');
-          t.setAttribute('stroke-width', '4');
-          t.setAttribute('paint-order', 'stroke');
+          const a = A(),
+            t = document.createElementNS(NS, 'g');
           t.setAttribute('aria-hidden', 'true');
+          const size = a.pixel ? 9 : a.clonk === 'burst' ? 17 : 19;
+          const label = `<text text-anchor="middle" y="${size / 3}" style="font-family: var(--font-heading)" font-size="${size}" fill="var(--s-line)" ${a.clonk === 'burst' ? '' : 'stroke="var(--color-background)" stroke-width="4" paint-order="stroke"'} ${a.slant ? 'transform="skewX(-14)"' : ''}>${txt}</text>`;
+          t.innerHTML =
+            (a.clonk === 'burst'
+              ? `<path d="M0 -20 L7 -11 L19 -15 L14 -4 L27 0 L14 5 L18 16 L6 10 L0 20 L-6 10 L-18 16 L-14 5 L-27 0 L-14 -4 L-19 -15 L-7 -11 Z" fill="var(--s-bag)" ${ST(2.4)}/>`
+              : '') + label;
           fxl.appendChild(t);
           const at = (dy, sc, r) => `translate(${x}px, ${y + dy}px) scale(${sc}) rotate(${r}deg)`;
           t.animate(
@@ -774,21 +1177,24 @@
                   { opacity: 1, transform: at(0, 1, -6) },
                   { opacity: 0, transform: at(0, 1, -6) },
                 ]
-              : [
-                  { opacity: 0, transform: at(0, 0.5, -14) },
-                  { opacity: 1, transform: at(-8, 1.15, -6), offset: 0.25 },
-                  { opacity: 0, transform: at(-24, 1, -4) },
-                ],
-            { duration: 1000, easing: 'ease-out', fill: 'forwards' },
+              : a.pixel
+                ? [
+                    { opacity: 1, transform: at(0, 1, 0) },
+                    { opacity: 1, transform: at(-8, 1, 0), offset: 0.5 },
+                    { opacity: 0, transform: at(-16, 1, 0) },
+                  ]
+                : [
+                    { opacity: 0, transform: at(0, 0.5, -14) },
+                    { opacity: 1, transform: at(-8, 1.15, -6), offset: 0.25 },
+                    { opacity: 0, transform: at(-24, 1, -4) },
+                  ],
+            { duration: 1000, easing: a.pixel ? 'steps(4)' : 'ease-out', fill: 'forwards' },
           ).onfinish = () => t.remove();
         }
         function sparkle(x, y, n = 12, spread = 60) {
           for (let i = 0; i < n; i++) {
-            const s = document.createElementNS(NS, 'path');
-            s.setAttribute('d', 'M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z');
-            s.setAttribute('fill', i % 3 ? 'var(--hi)' : 'var(--tag)');
-            s.setAttribute('stroke', 'var(--line)');
-            s.setAttribute('stroke-width', '1.2');
+            const s = document.createElementNS(NS, 'g');
+            s.innerHTML = sparkShape(i);
             fxl.appendChild(s);
             const a = (i / n) * Math.PI * 2 + Math.random() * 0.5,
               d = spread * (0.6 + Math.random() * 0.5);
@@ -857,10 +1263,13 @@
               ph[s] += phv[s] * dt;
             }
           }
-          beam.setAttribute('transform', `rotate(${th.toFixed(2)} ${PX} ${PY})`);
+          const px = A().pixel;
+          thD = px ? Math.round(th / 2) * 2 : th;
+          for (const s of ['L', 'R']) phD[s] = px ? Math.round(ph[s] / 3) * 3 : ph[s];
+          beam.setAttribute('transform', `rotate(${thD.toFixed(2)} ${PX} ${PY})`);
           for (const s of ['L', 'R']) {
             const [ex, ey] = end(s),
-              t = `translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${ph[s].toFixed(2)})`;
+              t = `translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${phD[s].toFixed(2)})`;
             pan[s].setAttribute('transform', t);
             lip[s].setAttribute('transform', t);
           }
@@ -888,9 +1297,14 @@
                 if (t >= 1) land(it);
               } else [x, y] = [hx, hy];
               const onP = it.home.side !== 'T';
-              r += (onP ? ph[it.home.side] : 0) + it.tilt * (onP ? 0.4 : 1) + (it.home.rot || 0);
+              r += (onP ? phD[it.home.side] : 0) + it.tilt * (onP ? 0.4 : 1) + (it.home.rot || 0);
             }
             y += it.jy;
+            if (px) {
+              x = Math.round(x / 2) * 2;
+              y = Math.round(y / 2) * 2;
+              r = Math.round(r / 15) * 15;
+            }
             it.x = x;
             it.y = y;
             it.el.setAttribute(
@@ -975,7 +1389,34 @@
         svg.addEventListener('pointerup', drop);
         svg.addEventListener('pointercancel', drop);
 
+        // Redraw everything in the current look, keeping the puzzle exactly where it is.
+        function restyle() {
+          $('#defs', svg).innerHTML = defs();
+          $('#back', svg).innerHTML = backdrop() + ground() + ledge() + note() + stand();
+          beam.innerHTML = beamArt();
+          if (A().wob) world.setAttribute('filter', 'url(#wob)');
+          else world.removeAttribute('filter');
+          for (const s of ['L', 'R']) {
+            pan[s].innerHTML = panBack();
+            lip[s].innerHTML = panLip();
+            if (mode[s]) relayout(s, { instant: true });
+          }
+          for (const it of items) {
+            it.el.innerHTML = `<g transform="scale(1.3)">${it.kind === 'bag' ? bagArt() : cubeArt(it.id)}</g>`;
+            if (it.opened) openLook(it);
+          }
+          setMood(mood);
+        }
+        function openLook(it) {
+          it.opened = true;
+          const t = it.el.querySelector('.tag text');
+          if (t) t.textContent = '6';
+          it.el.querySelector('.shut').style.display = 'none';
+          it.el.querySelector('.mouth').style.display = '';
+        }
         Object.assign(S, {
+          restyle,
+          openLook,
           add,
           send,
           relayout,
@@ -995,6 +1436,7 @@
           label: (t) => svg.setAttribute('aria-label', t),
           stop: () => (alive = false),
         });
+        restyle();
         for (const s of ['L', 'R']) {
           for (let i = 0; i < (init[s].bags || 0); i++) add('bag', s);
           for (let i = 0; i < (init[s].cubes || 0); i++) add('cube', s);
@@ -1544,9 +1986,7 @@
                 ],
                 { duration: 220 },
               ).finished;
-            tag.querySelector('text').textContent = '6';
-            bag.el.querySelector('.shut').style.display = 'none';
-            bag.el.querySelector('.mouth').style.display = '';
+            sc.openLook(bag);
             sc.kick(-30);
             await sleep(260);
             for (let i = 0; i < 6; i++) {
@@ -1648,12 +2088,37 @@
         },
       };
 
-      $('#theme').addEventListener('click', (e) => {
-        e.preventDefault();
+      const lookSel = $('#look');
+      lookSel.innerHTML = LOOK_IDS.map(
+        (id) => `<option value="${id}">${LOOK_NAMES[id]}</option>`,
+      ).join('');
+      function setLook(id) {
+        LOOK = id;
+        document.documentElement.dataset.look = id;
+        lookSel.value = id;
+        const u = new URL(location.href);
+        u.searchParams.set('look', id);
+        history.replaceState(null, '', u);
+        sc?.restyle();
+      }
+      lookSel.addEventListener('change', () => setLook(lookSel.value));
+      // The state links keep the current look and light or dark.
+      document.querySelectorAll('.jump a').forEach((l) =>
+        l.addEventListener('click', (e) => {
+          e.preventDefault();
+          const u = new URL(l.href);
+          u.searchParams.set('look', LOOK);
+          u.searchParams.set('theme', document.documentElement.dataset.theme || 'light');
+          location.href = u.href;
+        }),
+      );
+      $('#theme').addEventListener('click', () => {
         const r = document.documentElement;
         r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+        sc?.restyle();
       });
       if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
+      setLook(LOOK);
 
       // Mockup states (?s=...) for the screenshots: set up instantly, then let the scale settle.
       (async () => {

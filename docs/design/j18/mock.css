@@ -66,7 +66,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg) var(--texture);
+  background:
+    var(--texture),
+    var(--wash, none) var(--bg);
   color: var(--ink);
   font:
     16px/1.45 system-ui,
@@ -107,7 +109,7 @@ p {
 }
 .card {
   background: var(--surface);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge, var(--ink));
   border-radius: var(--sketch);
   box-shadow: var(--lift);
   padding: 14px;
@@ -120,7 +122,7 @@ p {
   min-height: 48px;
   min-width: 44px;
   padding: 10px 18px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--edge, var(--ink));
   border-radius: var(--sketch);
   background: var(--surface);
   color: var(--ink);
@@ -132,7 +134,8 @@ p {
 }
 .btn--primary {
   background: var(--biro);
-  color: #fff;
+  color: var(--on-biro, #fff);
+  box-shadow: var(--lift-primary, var(--lift));
 }
 .btn--block {
   width: 100%;
