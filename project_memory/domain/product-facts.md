@@ -1142,6 +1142,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
+  `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
+  spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before
+  the first edge and D given as a timeline holding a pulse between edges), each its own family
+  (`cs-adder-chain-carries`, `cs-flip-flop-timeline`), 14 draft items that list `facts` (no new
+  fact) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

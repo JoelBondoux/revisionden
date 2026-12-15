@@ -262,6 +262,25 @@ in `facts`, so it needs individual approval:
 No two items in either family are the same map (or map and group) with its letters renamed or
 flipped; tests check it.
 
+More D type flip-flop and adder forms on 1.4.3 (e) (lead 2026-12-15: topics furthest below 10
+families first). Each has its own family and opens differently from `full-adder` and
+`d-type-flip-flop`; each declares how the part works in `facts`, so it needs individual
+approval:
+
+- `adder-chain-carries` (`cs-adder-chain-carries`, `short_answer`): "Four full adders are chained
+  to add the 4-bit numbers A = 1110 and B = 0011 ... How many of the four adders give a carry out
+  of 1?" Seven fixed pairs, chosen so the answers 0 to 4 all appear and none is more than twice as
+  common as another (lead). The writer chains the CS engine's full adder; the recheck adds the
+  three bits in each column as numbers and checks every sum and carry the explanation gives.
+- `flip-flop-timeline` (`cs-flip-flop-timeline`, `short_answer`): Q is stated before the first
+  rising edge (lead), D is given as a timeline ("D is 0 at t = 0 and changes value only at t =
+  3.5, 4.5, 5.5 and 6.5"), and the question asks for Q just after each of the edges at t = 2, 4, 6
+  and 8 as four bits. Every timeline holds a pulse of D that starts and ends between two edges, so
+  Q never shows it, and D never changes on an edge. The writer walks the timeline; the recheck
+  counts the changes before each edge and checks the pulse, the explanation's values of Q and D
+  (it starts from the stated Q), and that the example in the question is the fixed format example
+  and not the answer, so a change anywhere in the question is caught.
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
