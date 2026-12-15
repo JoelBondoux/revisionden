@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-6-4-1-t-power-current-squared-find-current-01",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-1-lp-power-current-squared-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A resistor of resistance 7 Ω has a power of 343 W. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "look_alike": "power-current-squared-three-ways",
+    "answer": { "value": "7", "unit": "A" },
+    "verify": { "expression": "sqrt(343 / 7)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 343 ÷ 7", "M1 for √49", "A1 for 7"],
+    "hint": "Use the equation power = current² × resistance, rearrange it to find current², then take the square root.",
+    "explanation": "Power = current² × resistance, so current² = power ÷ resistance = 343 ÷ 7 = 49, so current = √49 = 7 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-electrical-power"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-power-current-squared-find-current",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-power-current-squared-find-current v1",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Generated from template gcse-physics-6-4-1-power-current-squared-find-current (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:53Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:54Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-power-current-squared-find-current-02",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-1-lp-power-current-squared-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A resistor of resistance 21 Ω has a power of 1029 W. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "look_alike": "power-current-squared-three-ways",
+    "answer": { "value": "7", "unit": "A" },
+    "verify": { "expression": "sqrt(1029 / 21)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 1029 ÷ 21", "M1 for √49", "A1 for 7"],
+    "hint": "Use the equation power = current² × resistance, rearrange it to find current², then take the square root.",
+    "explanation": "Power = current² × resistance, so current² = power ÷ resistance = 1029 ÷ 21 = 49, so current = √49 = 7 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-electrical-power"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-power-current-squared-find-current",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-power-current-squared-find-current v1",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Generated from template gcse-physics-6-4-1-power-current-squared-find-current (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:55Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:56Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-power-current-squared-find-current-03",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-1-lp-power-current-squared-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A resistor of resistance 5 Ω has a power of 45 W. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "look_alike": "power-current-squared-three-ways",
+    "answer": { "value": "3", "unit": "A" },
+    "verify": { "expression": "sqrt(45 / 5)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 45 ÷ 5", "M1 for √9", "A1 for 3"],
+    "hint": "Use the equation power = current² × resistance, rearrange it to find current², then take the square root.",
+    "explanation": "Power = current² × resistance, so current² = power ÷ resistance = 45 ÷ 5 = 9, so current = √9 = 3 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-electrical-power"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-power-current-squared-find-current",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-power-current-squared-find-current v1",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Generated from template gcse-physics-6-4-1-power-current-squared-find-current (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:56Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:57Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-power-current-squared-find-current-04",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-1-lp-power-current-squared-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A resistor of resistance 16 Ω has a power of 256 W. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "look_alike": "power-current-squared-three-ways",
+    "answer": { "value": "4", "unit": "A" },
+    "verify": { "expression": "sqrt(256 / 16)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 256 ÷ 16", "M1 for √16", "A1 for 4"],
+    "hint": "Use the equation power = current² × resistance, rearrange it to find current², then take the square root.",
+    "explanation": "Power = current² × resistance, so current² = power ÷ resistance = 256 ÷ 16 = 16, so current = √16 = 4 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-electrical-power"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-power-current-squared-find-current",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-power-current-squared-find-current v1",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Generated from template gcse-physics-6-4-1-power-current-squared-find-current (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:58Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:21:59Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-power-current-squared-find-current-05",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-1-lp-power-current-squared-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A resistor of resistance 5 Ω has a power of 125 W. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "look_alike": "power-current-squared-three-ways",
+    "answer": { "value": "5", "unit": "A" },
+    "verify": { "expression": "sqrt(125 / 5)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 125 ÷ 5", "M1 for √25", "A1 for 5"],
+    "hint": "Use the equation power = current² × resistance, rearrange it to find current², then take the square root.",
+    "explanation": "Power = current² × resistance, so current² = power ÷ resistance = 125 ÷ 5 = 25, so current = √25 = 5 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-electrical-power"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-power-current-squared-find-current",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-power-current-squared-find-current v1",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Generated from template gcse-physics-6-4-1-power-current-squared-find-current (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T15:21:31Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:22:00Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T15:22:01Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
