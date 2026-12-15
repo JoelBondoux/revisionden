@@ -350,7 +350,12 @@ item as `look_alike` (item schema: optional kebab-case string, at most 40 charac
 whose questions read alike although they sit on different learning points share a family, so the
 app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
 
-- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+- A-Level CS families are declared next to their templates: each topic module
+  (`alevel_cs_programs`, `alevel_cs_sql`, `alevel_cs_scheduling` and the rest) has its own
+  `LOOK_ALIKE`, grouped under a comment per topic, and `alevel_cs.OWN_LOOK_ALIKE` holds the
+  number-representation ones; `alevel_cs.LOOK_ALIKE` merges them and refuses a family declared
+  twice (lead 2026-12-11, so forms PRs on different topics stop editing one shared list). A new
+  form adds its family at the end of its own topic's block. Families include `cs-trace-print`,
   `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
   `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
   `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two
@@ -398,6 +403,25 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More binary forms on 1.4.1 (b) (lead 2026-12-15: topics furthest below 10 families first). Each
+asks a different thing and has its own family; binary place values are course content, so they
+declare no facts:
+
+- `binary-largest` (`cs-bin-largest`, multiple choice): "Which of these 8-bit unsigned binary
+  numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?" The top two share
+  their left-hand four bits, so the right-hand four decide. The recheck reads the numbers back,
+  checks they are the options, works out each value by place values and checks the marked option
+  and the denary values the explanation gives.
+- `binary-leftmost-one` (`cs-bin-leftmost-one`, numeric): "In the 8-bit unsigned binary number
+  11001111, what is the leftmost 1 worth in denary?" Another 1 always sits to its right. The
+  recheck works out the place as a power of two and checks the explanation's place value.
+- `bits-needed` (`cs-bits-needed`): "How many bits are needed to write the denary number 27 in
+  unsigned binary?" (4 to 10 bits). The recheck converts by repeated division and checks the
+  reach of one bit fewer (all 1s, summed as powers of two) and the binary form the explanation
+  gives.
+- Not built: the largest number k bits can hold (it reads like the two's complement "largest
+  value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 
@@ -416,6 +440,88 @@ ceiling 6). Each asks a different thing and has its own family:
   explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
+10 families first). Each has its own family and records what its recheck established
+(`FORM_ESTABLISHED`, version 1):
+
+- `fp-which-normalised` (`cs-fp-which-normalised`, multiple choice): which one of four listed
+  mantissas is normalised? The other three start 00 or 11. The recheck reads the mantissas back,
+  checks exactly one has first two bits that differ, and checks the first two bits the
+  explanation gives for each.
+- `fp-largest-value` (`cs-fp-largest`, numeric): the largest positive number a format can hold,
+  for mantissas of 5 to 8 bits and exponents of 3 to 5 bits (`_fp_format`). The engine decodes
+  0 then ones for both; the recheck works out (1 - 2^-(m-1)) x 2^(2^(e-1) - 1) itself.
+- `fp-compare` (`cs-fp-compare`): which of A and B is larger, drawn so the larger mantissa is the
+  smaller number (the exponents decide).
+- `fp-precision-gap` (`cs-fp-gap`, numeric): the difference between a number and the next larger
+  one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
+  the next mantissa, so a changed question mantissa is caught.
+
+More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
+in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
+function that the writer feeds the engine's schedule and the recheck feeds its own:
+
+- `sched-waiting` (`cs-sched-waiting`): how long a process waits under shortest job first (finish
+  less arrival less need; `WAIT_FACT`).
+- `sched-which-algorithm` (`cs-sched-which`): which of first come first served, shortest job
+  first and shortest remaining time gives a listed run; the three runs always differ and no tie
+  decides the shortest remaining time run.
+- `sched-sjf-saving` (`cs-sched-saving`): by how much the average waiting time falls when
+  shortest job first replaces first come first served (all arrive at time 0; the drop is a whole
+  number).
+- `rr-switches` (`cs-sched-switches`): how many times round robin switches between processes
+  (turns less one; a process's back-to-back turns count as one).
+- `srt-running-at` (`cs-sched-running-at`): which process runs in a given time unit under
+  shortest remaining time, drawn so first come first served would run a different one.
+- `parse_processes` no longer needs the process list at the start of the question.
+
+Reversed SQL forms on 1.3.2 (d) (lead 2026-12-11: topics furthest below 10 families first), in
+`alevel_cs_sql.py`. The question gives the result and asks for part of the query, so the `code`
+holds a placeholder (`condition`, `'?'`) and is not run as it stands; each has its own family:
+
+- `sql-which-condition` (`cs-sql-which-condition`): which of four listed conditions (Price >,
+  Stock <, Category =, Price <) makes `SELECT Item FROM Product WHERE ...` return exactly the
+  stated items? Answer the letter. sqlite runs each condition; the recheck filters with its own
+  Python and checks that exactly one condition fits and the rows the explanation names for each.
+- `sql-join-town` (`cs-sql-join-town`): the join returns exactly the stated items; which town
+  does its WHERE clause name? sqlite runs the join for each town and only one may fit.
+- Not built: forms that need statements the current items do not use (INSERT, UPDATE, ORDER BY,
+  aggregates). Whether OCR's 1.3.2 (d) covers them cannot be read from the cited location alone.
+
+More Little Man Computer forms on 1.2.4 (c) (lead 2026-12-11: topics furthest below 10 families
+first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `lmc-machine-code` (`cs-lmc-machine-code`): which number the assembler puts in a mailbox that
+  holds an instruction with an address (`LMC_CODES_FACT`: ADD 1xx, SUB 2xx, STA 3xx, LDA 5xx, BRA
+  6xx, BRZ 7xx, BRP 8xx, INP 901, OUT 902, HLT 000). Three program shapes; the engine's
+  `lmc.assemble` gives the answer and the recheck assembles that mailbox itself.
+- `lmc-mailbox-after` (`cs-lmc-memory`): what a counting loop leaves in `count` or `n` when it
+  halts. The recheck works out the values n takes with a range and checks each one the
+  explanation lists.
+- `lmc-missing-input` (`cs-lmc-missing-input`): given the first input and the output, what was
+  the second input (reversed arithmetic)?
+
+More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 families first), in
+`alevel_cs_programs.py`. Each has its own family:
+
+- `recursion-call-count` (`cs-recursion-calls`): how many times a two-branch recursive function
+  is called in all, counting the first call. The engine runs the same program with a global
+  counter added; the recheck uses the recurrence 1 + calls(n - 1) + calls(n - 2) and checks each
+  count the explanation lists.
+- `recursion-missing-base` (`cs-recursion-missing-base`): the program prints a stated number; what
+  is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
+  exactly one; the recheck subtracts the sum f adds on its way down.
+
+More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
+families first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `byref-which-param` (`cs-byref-which`): one parameter of `change(amount, extra)` is byRef and
+  the other byVal; given the output, which is byRef? The engine runs both headers and needs
+  exactly one to give the output; the recheck works out both cases itself. Parameter names are
+  words so a one-letter answer never shows up inside the hint.
+- `function-missing-arg` (`cs-function-missing-arg`): `print(area(a, k) + area(c, d))` prints a
+  stated number; what is k (1 to 20)? The engine tries every candidate and needs exactly one.
 
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
@@ -494,8 +600,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 17 relations, 51
-  templates, 255 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 20 relations, 60
+  templates, 300 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -519,6 +625,36 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   | force = extension × spring constant (decimals) | `gcse-physics-2-1-5` | both |
   | potential difference, current to 1 decimal place | `gcse-physics-6-1-2` | both |
   | charge flow, current to 1 decimal place | `gcse-physics-6-1-1` | both |
+
+  | moment = force × distance (distance to 1 decimal place) | `gcse-physics-2-4-1` | both; separate-only |
+  | thermal energy = mass × specific latent heat (kJ, kJ/kg) | `gcse-physics-8-4-2` | both |
+
+  Sixth batch (2026-12-11): the force acts at right angles to a spanner, under a metre from the
+  pivot; a specific latent heat is given as a number for "a substance", never a named material
+  (a material's value is a fact that needs its own source). Each of these two relations asked
+  three ways is its own look-alike family (`moment-three-ways`, `latent-heat-three-ways`). The
+  units checker gained `specific_latent_heat` (J/kg, kJ/kg).
+
+  | weight = mass × gravitational field strength (N, N/kg) | `gcse-physics-2-1-2` | both |
+
+  Seventh batch (2026-12-15): the question gives the gravitational field strength as a number
+  for "a planet's surface" and names no real planet (a planet's value is a fact that needs its
+  own source; this keeps the ruling that g is stated in the question, never stored). The three
+  ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
+  `gravitational_field_strength` (N/kg).
+
+  Three-factor relations (`services/maths/app/templates/gcse_physics_products.py`, 2026-12-15):
+  a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
+  1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
+     Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
+     look-alike family. 1 relation, 4 templates, 20 items; the physics course now has 64 templates
+     and 320 items:
+
+  | Relation                                                                      | Leaf                 | Tier |
+  | ----------------------------------------------------------------------------- | -------------------- | ---- |
+  | gravitational potential energy = mass × height × gravitational field strength | `gcse-physics-1-1-1` | both |
+
+  The field strength is given in the question for "a planet"; no real planet is named.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
@@ -603,7 +739,19 @@ exact decimals and the independent recheck are the ones physics already uses.
   21 formula rows can be drawn; the four with chlorine were added once the owner approved the
   chlorine result naming its symbol (2026-12-11). The answer has no unit, so there is no units
   check.
-- Not built yet: atom economy (after the relative formula mass batch is reviewed).
+- Fifth batch (2026-12-11): atom economy (DfE-C8.7.4, a separate-science leaf): 3 templates, 12
+  draft items. Each question states one owner-approved balanced equation row word for word
+  (`equation_row`; all 8 rows are used, named in `relies_on_facts`), names one product as the
+  desired product by its formula and gives the relative atomic masses. The desired product is
+  counted as many times as the equation shows, like each reactant. Three sets: one product
+  (always 100%; 3 items, the easy level, their own look-alike family `atom-economy-one-product`,
+  with a hint that says why without giving the number), two products with whole-number answers (4 items), and two products
+  rounded "to 1 decimal place", said in the question and recorded as `decimal_places` (5 of 6
+  questions). Rounding is exact: the engine checks the fraction and its half-up rounding, the
+  recheck confirms by whole-number comparison that the answer is within half a step, and no
+  answer sits on a boundary. The exact checkers also confirm that each equation balances
+  (`exact.chemical_equation`). A template may now set `count` when it has fewer different
+  questions than its course asks for.
 
 ## Later
 

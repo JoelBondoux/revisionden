@@ -863,8 +863,8 @@
       "M1 for integrating correctly",
       "A1 for 1"
     ],
-    "explanation": "With x = 2 sin u the integral becomes the integral of 4 cos² u du from 0 to π/2 = [2u + sin 2u] = π. (This is a quarter of a circle of radius 2.). So k = 1.",
-    "hint": "Use the standard result or a trigonometric substitution, then evaluate the inverse function at the limits.",
+    "explanation": "With x = 2 sin u the integral becomes the integral of 4 cos² u du from 0 to π/2 = [2u + sin 2u] = π. (This is a quarter of a circle of radius 2.) So k = 1.",
+    "hint": "Use a sine substitution and change the limits to values of the new variable. A double angle formula turns cos² u into something you can integrate.",
     "relies_on": [
       "alevel-further-maths-result-integral-giving-arcsin",
       "alevel-further-maths-result-integral-giving-arctan"

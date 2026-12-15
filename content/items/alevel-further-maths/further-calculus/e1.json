@@ -11,7 +11,11 @@
       "value": "1"
     },
     "verify": {
-      "expression": "0 - (-1/1)"
+      "method": "integral",
+      "function": "1/x^2",
+      "variable": "x",
+      "lower": "1",
+      "upper": "infinity"
     },
     "marks": 3,
     "mark_scheme": [
@@ -47,7 +51,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (1.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (1.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -71,8 +75,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -90,7 +94,11 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "0 - (-1/2)"
+      "method": "integral",
+      "function": "e^(-2*x)",
+      "variable": "x",
+      "lower": "0",
+      "upper": "infinity"
     },
     "marks": 3,
     "mark_scheme": [
@@ -126,7 +134,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (0.5) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (0.5) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -150,8 +158,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -169,7 +177,11 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "0 - (-2/(2^2))"
+      "method": "integral",
+      "function": "4/x^3",
+      "variable": "x",
+      "lower": "2",
+      "upper": "infinity"
     },
     "marks": 3,
     "mark_scheme": [
@@ -205,7 +217,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (0.5) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (0.5) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -229,8 +241,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -247,7 +259,11 @@
       "value": "1"
     },
     "verify": {
-      "expression": "0 - (-1/(1^3))"
+      "method": "integral",
+      "function": "3/x^4",
+      "variable": "x",
+      "lower": "1",
+      "upper": "infinity"
     },
     "marks": 3,
     "mark_scheme": [
@@ -283,7 +299,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (1.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (1.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -307,8 +323,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -325,7 +341,11 @@
       "value": "4"
     },
     "verify": {
-      "expression": "2*sqrt(4) - 2*sqrt(0)"
+      "method": "integral",
+      "function": "1/sqrt(x)",
+      "variable": "x",
+      "lower": "0",
+      "upper": "4"
     },
     "marks": 3,
     "mark_scheme": [
@@ -361,7 +381,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -385,8 +405,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -403,7 +423,11 @@
       "value": "6"
     },
     "verify": {
-      "expression": "2*sqrt(9) - 2*sqrt(0)"
+      "method": "integral",
+      "function": "1/sqrt(x)",
+      "variable": "x",
+      "lower": "0",
+      "upper": "9"
     },
     "marks": 3,
     "mark_scheme": [
@@ -439,7 +463,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (6.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (6.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -463,8 +487,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -481,7 +505,11 @@
       "value": "4"
     },
     "verify": {
-      "expression": "2*sqrt(5 - 1) - 2*sqrt(1 - 1)"
+      "method": "integral",
+      "function": "1/sqrt(x - 1)",
+      "variable": "x",
+      "lower": "1",
+      "upper": "5"
     },
     "marks": 3,
     "mark_scheme": [
@@ -517,7 +545,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -541,8 +569,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }
@@ -559,7 +587,11 @@
       "value": "4"
     },
     "verify": {
-      "expression": "-2*sqrt(4 - 4) + 2*sqrt(4 - 0)"
+      "method": "integral",
+      "function": "1/sqrt(4 - x)",
+      "variable": "x",
+      "lower": "0",
+      "upper": "4"
     },
     "marks": 3,
     "mark_scheme": [
@@ -595,7 +627,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine cannot take a limit, so it only evaluates the limiting value of the antiderivative written in the verify block: it does not integrate here.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E1). The improper integral was worked out numerically (4.0) when the item was written. The maths engine integrates the function in the verify block between the limits asked for, as an improper integral, and compares its value with the key (changed 2026-12-15, once the engine could do this; before that it only evaluated a typed-in limiting value).",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -619,8 +651,8 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "result": "pass",
-          "notes": "pnpm content:validate: the value of the expression in the verify block agrees with the key (arithmetic only: the engine does not take the limit)",
-          "at": "2026-12-11T04:33:12Z"
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-15T01:20:00Z"
         }
       ]
     }

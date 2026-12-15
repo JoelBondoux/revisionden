@@ -1,0 +1,499 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-01",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 46. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(6, k) + area(8, 5))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(6, k) returns 6 × k and area(8, 5) returns 40, so 6 × k = 46 - 40 = 6, and k = 6 ÷ 6 = 1.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-02",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 154. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(7, k) + area(7, 5))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["17"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(7, k) returns 7 × k and area(7, 5) returns 35, so 7 × k = 154 - 35 = 119, and k = 119 ÷ 7 = 17.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-03",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 54. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(4, k) + area(6, 7))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(4, k) returns 4 × k and area(6, 7) returns 42, so 4 × k = 54 - 42 = 12, and k = 12 ÷ 4 = 3.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-04",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 44. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(2, k) + area(2, 4))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["18"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(2, k) returns 2 × k and area(2, 4) returns 8, so 2 × k = 44 - 8 = 36, and k = 36 ÷ 2 = 18.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-05",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 16. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(4, k) + area(2, 4))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(4, k) returns 4 × k and area(2, 4) returns 8, so 4 × k = 16 - 8 = 8, and k = 8 ÷ 4 = 2.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-06",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 64. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(4, k) + area(8, 3))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["10"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(4, k) returns 4 × k and area(8, 3) returns 24, so 4 × k = 64 - 24 = 40, and k = 40 ÷ 4 = 10.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-missing-arg-07",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-missing-arg",
+    "expected_seconds": 90,
+    "prompt": "This program prints 78. The variable k holds a whole number from 1 to 20. What is k?",
+    "look_alike": "cs-function-missing-arg",
+    "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(6, k) + area(4, 3))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["11"] },
+    "marks": 1,
+    "hint": "Work out the call you can, then undo the other one.",
+    "explanation": "area(6, k) returns 6 × k and area(4, 3) returns 12, so 6 × k = 78 - 12 = 66, and k = 66 ÷ 6 = 11.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-missing-arg", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-missing-arg v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-missing-arg (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that argument makes the program print the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  }
+]

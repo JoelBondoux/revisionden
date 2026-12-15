@@ -179,3 +179,22 @@ test('knows a concentration by mass (g/dm³) and the chemistry units around it',
   // It has the dimension of density; a wrong unit is still named by the first, usual name.
   assert.match(checkUnit('g/dm³', 'mass').error, /is a density unit, not mass/);
 });
+
+// S8 (2026-12-11): GCSE Physics asks for a specific latent heat, in J/kg or kJ/kg.
+test('knows a specific latent heat (J/kg, kJ/kg) and tells it from an energy', () => {
+  assert.deepEqual(checkUnit('J/kg', 'specific_latent_heat'), { ok: true });
+  assert.deepEqual(checkUnit('kJ/kg', 'specific_latent_heat'), { ok: true });
+  assert.equal(checkUnit('J', 'specific_latent_heat').ok, false);
+  assert.equal(checkUnit('J/kg', 'energy').ok, false);
+  assert.equal(checkUnit('kg', 'specific_latent_heat').ok, false);
+  assert.deepEqual(checkUnit('kJ', 'energy'), { ok: true });
+});
+
+// S8 (2026-12-15): GCSE Physics asks for a gravitational field strength, in N/kg.
+test('knows a gravitational field strength (N/kg) and tells it from a force', () => {
+  assert.deepEqual(checkUnit('N/kg', 'gravitational_field_strength'), { ok: true });
+  assert.deepEqual(checkUnit('m/s^2', 'gravitational_field_strength'), { ok: true });
+  assert.equal(checkUnit('N', 'gravitational_field_strength').ok, false);
+  assert.equal(checkUnit('kg', 'gravitational_field_strength').ok, false);
+  assert.deepEqual(checkUnit('N', 'weight'), { ok: true });
+});

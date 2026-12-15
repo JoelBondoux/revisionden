@@ -34,7 +34,8 @@ ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 YIELD = pytest.mark.parametrize("template", TEMPLATES[:3], ids=lambda t: t.id)
 BATCH2 = pytest.mark.parametrize("template", TEMPLATES[3:13], ids=lambda t: t.id)
 RELATIONS = pytest.mark.parametrize("template", TEMPLATES[:13], ids=lambda t: t.id)
-RFM = pytest.mark.parametrize("template", TEMPLATES[13:], ids=lambda t: t.id)
+RFM = pytest.mark.parametrize("template", TEMPLATES[13:16], ids=lambda t: t.id)
+ECONOMY = pytest.mark.parametrize("template", TEMPLATES[16:], ids=lambda t: t.id)
 FACT_ROWS = {r["id"]: r for r in json.loads(
     (REPO / "content/fact-tables/gcse-chemistry.json").read_text())["rows"]}
 RFM_RESULT = "gcse-chemistry-result-relative-formula-mass"
@@ -165,7 +166,7 @@ def test_the_molar_gas_volume_is_always_24():
 @ALL
 def test_every_instance_passes_the_independent_cross_check(template):
     items = generate(template, COURSE.count, NOW)
-    assert len(items) == COURSE.count
+    assert len(items) == (template.count or COURSE.count)
     for item in items:
         params = draw_params(template, item["template"]["seed"])
         assert cross_check(template, params, item) == []
@@ -242,7 +243,7 @@ def test_the_chemistry_template_code_uses_no_floats():
 
 def test_each_learning_point_has_at_least_three_items():
     assert all(COURSE.count >= 3 for _ in TEMPLATES)
-    assert len({t.learning_point for t in TEMPLATES}) == 11
+    assert len({t.learning_point for t in TEMPLATES}) == 14
 
 
 def test_committed_chemistry_items_match_a_fresh_generation():
@@ -278,7 +279,7 @@ def _rfm_items(template):
 
 
 def test_relative_formula_mass_is_asked_in_three_sets_by_size_of_formula():
-    assert [t.id for t in TEMPLATES[13:]] == [
+    assert [t.id for t in TEMPLATES[13:16]] == [
         "gcse-chemistry-7-2-3-rfm-two-atom-formulas",
         "gcse-chemistry-7-2-3-rfm-three-atom-formulas",
         "gcse-chemistry-7-2-3-rfm-larger-formulas",
@@ -299,7 +300,7 @@ def test_every_approved_formula_row_can_be_asked():
     three = TEMPLATES[14]
     prompts = " ".join(item["prompt"] for item in _rfm_items(three))
     assert "Cl = 35.5" in prompts
-    assert {t.learning_point for t in TEMPLATES[13:]} == {"gcse-chemistry-7-2-3-lp-rfm-sum"}
+    assert {t.learning_point for t in TEMPLATES[13:16]} == {"gcse-chemistry-7-2-3-lp-rfm-sum"}
 
 
 @RFM
@@ -412,7 +413,7 @@ def test_the_work_is_bounded():
         for row in rows:
             atoms = gcse_chemistry.count_atoms(row.formula)
             assert len(row.formula) <= 20 and sum(atoms.values()) <= 20
-    for template in TEMPLATES[13:]:
+    for template in TEMPLATES[13:16]:
         assert len(template.params) == 1 and len(template.params[0].values()) <= 8
 
 
@@ -445,7 +446,7 @@ def test_a_question_whose_formula_is_not_the_approved_one_is_caught(template):
 def test_known_relative_formula_masses_come_out_right():
     # Worked by hand from the approved values: H 1, C 12, O 16, S 32, Cu 63.5.
     answers = {}
-    for template in TEMPLATES[13:]:
+    for template in TEMPLATES[13:16]:
         (row,) = template.params
         for value in row.values():
             q = template.write({row.name: value})
@@ -453,3 +454,232 @@ def test_known_relative_formula_masses_come_out_right():
     assert answers["H2O"] == "18" and answers["CO2"] == "44"
     assert answers["CuSO4"] == "159.5" and answers["C2H5OH"] == "46"
     assert answers["HCl"] == "36.5" and answers["MgCl2"] == "95"
+
+
+# Fifth batch (2026-12-11): atom economy from the owner-approved balanced equations.
+
+ECONOMY_RESULT = "gcse-chemistry-result-atom-economy"
+ARROWS = (" → ", " ⇌ ")
+
+
+def _economy_items(template):
+    return generate(template, COURSE.count, NOW)
+
+
+def _all_questions(template):
+    (question,) = template.params
+    return [template.write({question.name: value}) for value in question.values()]
+
+
+def test_atom_economy_is_asked_in_three_sets():
+    assert [(t.id, t.count, t.difficulty) for t in TEMPLATES[16:]] == [
+        ("gcse-chemistry-8-7-4-atom-economy-one-product", 3, 1),
+        ("gcse-chemistry-8-7-4-atom-economy-two-products", 4, 2),
+        ("gcse-chemistry-8-7-4-atom-economy-rounded", 5, 3),
+    ]
+    assert len({t.learning_point for t in TEMPLATES[16:]}) == 3
+    assert [len(_economy_items(t)) for t in TEMPLATES[16:]] == [3, 4, 5]
+
+
+def test_the_one_product_questions_are_their_own_look_alike_family():
+    one, two, rounded = TEMPLATES[16:]
+    assert one.look_alike == "atom-economy-one-product"
+    assert two.look_alike is None and rounded.look_alike is None
+    for item in _economy_items(one):
+        assert item["look_alike"] == "atom-economy-one-product"
+        assert item["answer"] == {"value": "100", "unit": "%"}
+        assert "only one product" in item["hint"] and "every atom" in item["hint"]
+        assert "100" not in item["hint"], "the hint says why without giving the answer"
+        assert "nothing is wasted" in item["explanation"]
+
+
+@ECONOMY
+def test_every_question_states_one_owner_approved_equation_word_for_word(template):
+    statements = {row["statement"]: row for row in FACT_ROWS.values()
+                  if _usable(row) and row["topic"] == "gcse-chemistry-3-1-3"}
+    for item in _economy_items(template):
+        first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"])[0]
+        row = statements[first]
+        assert item["relies_on_facts"] == [row["id"]]
+        assert item["verification"]["status"] == "draft"
+        equation = first.rsplit(" is ", 1)[1][:-1]
+        arrow = next(a for a in ARROWS if a in equation)
+        products = [re.sub(r"^\d+", "", term) for term in equation.split(arrow)[1].split(" + ")]
+        desired = re.search(r"The desired product is (\S+)\. Calculate", item["prompt"]).group(1)
+        assert desired in products
+
+
+def test_all_eight_approved_equations_are_used_and_nothing_else():
+    used = {row.id for rows in gcse_chemistry.ECONOMY_ROWS.values() for row in rows}
+    equations = {row_id for row_id, row in FACT_ROWS.items()
+                 if row["topic"] == "gcse-chemistry-3-1-3" and _usable(row)}
+    assert used == equations and len(used) == 8
+    one, two, rounded = (gcse_chemistry.ECONOMY_ROWS[slug]
+                         for slug in ("one-product", "two-products", "rounded"))
+    assert all(len(row.products) == 1 for row in one)
+    assert all(len(row.products) == 2 for row in (*two, *rounded))
+
+
+@ECONOMY
+def test_atom_economy_items_cite_their_leaf_and_rely_on_approved_results(template):
+    leaf = LEAVES["gcse-chemistry-8-7-4"]
+    assert template.topic == leaf["id"]
+    assert template.citations == ({**leaf["citations"][0], "supports": ["question"]},)
+    assert template.source_ref == "DfE GCSE chemistry subject content DfE-C8.7.4"
+    for item in _economy_items(template):
+        assert item["relies_on"][:2] == [ECONOMY_RESULT, RFM_RESULT]
+        given = re.search(r"Relative atomic mass(?:es)?: (.+?)\. The desired", item["prompt"])
+        pairs = [pair.split(" = ") for pair in given.group(1).split(", ")]
+        assert len(pairs) == len(item["relies_on"]) - 2
+        for (symbol, value), result_id in zip(pairs, item["relies_on"][2:]):
+            result = RESULTS[result_id]
+            assert result["verification"]["status"] == "verified"
+            assert re.search(rf"\({symbol}\) is taken as {re.escape(value)}[,.]",
+                             result["statement"])
+        equation = re.search(r" is ([^.]+?)\. Relative", item["prompt"]).group(1)
+        assert item["exact"] == {"quantity": "ratio", "chemical_equation": equation}
+        assert "." not in item["verify"]["expression"], "the engine sees fractions, not decimals"
+
+
+def test_the_rounding_is_said_in_the_question_and_recorded_on_the_answer():
+    one, two, rounded = TEMPLATES[16:]
+    for q in _all_questions(rounded):
+        assert q["prompt"].endswith(" Give your answer as a percentage (%) to 1 decimal place.")
+        assert q["answer"]["decimal_places"] == 1 and q["answer"]["unit"] == "%"
+        assert re.fullmatch(r"\d+\.\d", q["answer"]["value"])
+        assert "to 1 decimal place" in q["explanation"]
+    for q in (*_all_questions(one), *_all_questions(two)):
+        assert q["prompt"].endswith(" Give your answer as a percentage (%).")
+        assert set(q["answer"]) == {"value", "unit"}
+        assert re.fullmatch(r"\d+", q["answer"]["value"]), "an exact whole percentage"
+
+
+def _exact_economy(q):
+    """The exact atom economy, worked here from the question's own words with fractions."""
+    equation = re.search(r" is ([^.]+?)\. Relative", q["prompt"]).group(1)
+    masses = {s: Fraction(v) for s, v in (pair.split(" = ") for pair in re.search(
+        r"Relative atomic mass(?:es)?: (.+?)\. The desired", q["prompt"]).group(1).split(", "))}
+    desired = re.search(r"The desired product is (\S+)\.", q["prompt"]).group(1)
+    arrow = next(a for a in ARROWS if a in equation)
+
+    def mass(term):
+        coefficient, formula = re.fullmatch(r"(\d*)(\S+)", term).groups()
+        atoms = gcse_chemistry.count_atoms(formula)
+        return formula, int(coefficient or 1) * sum(n * masses[s] for s, n in atoms.items())
+
+    left, right = ([mass(term) for term in side.split(" + ")] for side in equation.split(arrow))
+    assert sum(m for _, m in left) == sum(m for _, m in right), "mass is conserved"
+    return dict(right)[desired] / sum(m for _, m in left) * 100
+
+
+def test_no_rounded_answer_sits_on_a_rounding_boundary():
+    rounded = TEMPLATES[18]
+    questions = _all_questions(rounded)
+    assert len(questions) == 6
+    for q in questions:
+        exact = _exact_economy(q)
+        shown = Fraction(q["answer"]["value"])
+        gap = abs(exact - shown)
+        assert 0 < gap < Fraction(1, 20), "rounded, and strictly inside the half-step"
+        assert (exact * 10).denominator != 2, "never exactly half way between two answers"
+
+
+def test_known_atom_economies_come_out_right():
+    # Worked by hand from the approved values: CaO 56 of 100, CO2 44 of 100; 2H2O 36 of 80.
+    answers = {}
+    for template in TEMPLATES[16:]:
+        for q in _all_questions(template):
+            equation = re.search(r" is ([^.]+?)\. Relative", q["prompt"]).group(1)
+            desired = re.search(r"The desired product is (\S+)\.", q["prompt"]).group(1)
+            answers[equation, desired] = q["answer"]["value"]
+            exact = _exact_economy(q)
+            if "decimal_places" not in q["answer"]:
+                assert Fraction(q["answer"]["value"]) == exact
+    assert answers["CaCO3 → CaO + CO2", "CaO"] == "56"
+    assert answers["CH4 + 2O2 → CO2 + 2H2O", "H2O"] == "45"
+    assert answers["HCl + NaOH → NaCl + H2O", "NaCl"] == "76.5"
+    assert answers["N2 + 3H2 ⇌ 2NH3", "NH3"] == "100"
+    assert len(answers) == 13
+
+
+@pytest.mark.parametrize("equation, sides", [
+    ("2Mg + O2 → 2MgO", (((2, "Mg"), (1, "O2")), ((2, "MgO"),))),
+    ("N2 + 3H2 ⇌ 2NH3", (((1, "N2"), (3, "H2")), ((2, "NH3"),))),
+    ("CaCO3 → CaO + CO2", (((1, "CaCO3"),), ((1, "CaO"), (1, "CO2")))),
+])
+def test_an_equation_is_read_into_its_two_sides(equation, sides):
+    assert gcse_chemistry.read_equation(equation) == sides
+
+
+# Standing row: what happens with a non-number (1/0, oo, nan) in any input?
+@pytest.mark.parametrize("bad", [
+    "", "H2 + O2", "H2 + O2 → H2O", "2H2 + O2 = 2H2O", "2H2 + O2 -> 2H2O", "2H2 + O2 → → 2H2O",
+    "0H2 + O2 → H2O", "2H2+O2 → 2H2O", "2 H2 + O2 → 2H2O", "1/0H2 + O2 → 2H2O", "oo → nan",
+    "2H2 + O2 → 2H2O + ", "100H2 + 50O2 → 100H2O", "2H2 + O2 → 2H2O ⇌ H2",
+    " + ".join(["H2"] * 5) + " → " + "H10",
+])
+def test_an_equation_that_is_not_plain_and_balanced_is_refused(bad):
+    with pytest.raises(ValueError):
+        gcse_chemistry.read_equation(bad)
+
+
+def test_an_equation_row_that_is_not_owner_approved_cannot_be_read():
+    row = FACT_ROWS["gcse-chemistry-fact-3-1-3-002"]
+    assert gcse_chemistry.equation_row(row).products == ((1, "CaO"), (1, "CO2"))
+    draft = {**row, "verification": {**row["verification"], "status": "draft"}}
+    held = {**row, "held": True}
+    unsigned = {**row, "verification": {**row["verification"], "checks": [
+        c for c in row["verification"]["checks"] if c["name"] != "human-approval"]}}
+    reworded = {**row, "statement": "Calcium carbonate decomposes: CaCO3 → CaO + CO2."}
+    for bad in (draft, held, unsigned, reworded):
+        with pytest.raises(ValueError):
+            gcse_chemistry.equation_row(bad)
+
+
+# Standing row: what bounds the work?
+def test_the_atom_economy_work_is_bounded():
+    assert sum(len(rows) for rows in gcse_chemistry.ECONOMY_ROWS.values()) == 8
+    for rows in gcse_chemistry.ECONOMY_ROWS.values():
+        for row in rows:
+            assert len(row.reactants) <= 4 and len(row.products) <= 4
+            assert all(1 <= c <= 9 for c, _ in (*row.reactants, *row.products))
+            assert len(row.statement) <= 200
+    for template in TEMPLATES[16:]:
+        assert len(template.params) == 1 and len(template.params[0].values()) <= 6
+        assert template.count <= len(template.params[0].values())
+
+
+@ECONOMY
+def test_every_atom_economy_question_passes_the_cross_check(template):
+    (question,) = template.params
+    for value in question.values():
+        params = {question.name: value}
+        q = template.write(params)
+        assert 0 < Fraction(q["answer"]["value"]) <= 100
+        assert template.recheck(params, {"prompt": q["prompt"], "answer": q["answer"]}) == []
+
+
+@ECONOMY
+def test_a_desired_product_that_is_not_in_the_equation_is_caught(template):
+    def wrong(q):
+        return {**q, "prompt": q["prompt"].replace("The desired product is ",
+                                                   "The desired product is H")}
+    with pytest.raises(GenerationError, match="desired product"):
+        make_item(_broken(template, wrong), 1, NOW)
+
+
+def test_a_rounded_answer_that_is_a_tenth_out_is_caught():
+    rounded = TEMPLATES[18]
+
+    def wrong(q):
+        value = str(Fraction(q["answer"]["value"]) + Fraction(1, 10))
+        tenths = Fraction(value) * 10
+        return {**q, "answer": {**q["answer"], "value": f"{tenths // 10}.{tenths % 10}"}}
+    with pytest.raises(GenerationError):
+        make_item(_broken(rounded, wrong), 1, NOW)
+
+
+def test_a_template_can_ask_for_fewer_items_than_its_course():
+    one = TEMPLATES[16]
+    assert one.count == 3 and len(generate(one, 5, NOW)) == 3
+    assert len(generate(TEMPLATES[0], 5, NOW)) == 5

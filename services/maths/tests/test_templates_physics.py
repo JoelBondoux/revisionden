@@ -26,7 +26,8 @@ COURSE = build.COURSES["gcse-physics"]
 QUANTITY_KINDS = {"force", "mass", "acceleration", "momentum", "velocity", "length", "speed",
                   "time", "frequency", "work", "charge", "current", "potential_difference",
                   "resistance", "power", "energy", "density", "volume", "pressure", "area",
-                  "spring_constant"}
+                  "spring_constant", "moment", "specific_latent_heat", "weight",
+                  "gravitational_field_strength"}
 
 
 def _leaves(nodes, higher=False):
@@ -41,7 +42,7 @@ LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 # How a number is shown: digits, then at most two decimal places with no trailing zero.
 DECIMAL = r"\d+(\.\d|\.\d[1-9])?"
-DECIMALS = {"spring", "pd-decimal", "charge-decimal"}
+DECIMALS = {"spring", "pd-decimal", "charge-decimal", "moment"}
 
 
 def _relation(template):
@@ -55,7 +56,9 @@ def test_the_relations_built_so_far():
         "work", "charge", "pd", "electrical-power", "energy-power-time",
         "power", "acceleration", "density", "pressure",
         "energy-charge-pd",
-        "spring", "pd-decimal", "charge-decimal"]
+        "spring", "pd-decimal", "charge-decimal",
+        "moment", "latent-heat",
+        "weight"]
 
 
 QUOTIENTS = {"power", "acceleration", "density", "pressure"}
@@ -221,7 +224,7 @@ def test_committed_physics_items_match_a_fresh_generation():
 def test_the_owner_preview_writes_the_unit_after_the_number():
     text = build.preview(REPO / COURSE.out_dir, COURSE)
     answers = re.findall(r"^- \*\*Answer:\*\* (.+)$", text, flags=re.M)
-    assert len(answers) == len(TEMPLATES) * COURSE.count
+    assert len(answers) == len(COURSE.templates) * COURSE.count
     assert all(re.fullmatch(DECIMAL + r" [^\d ].*", a) for a in answers), answers[:3]
 
 
@@ -281,3 +284,100 @@ def test_the_engine_expression_is_written_in_fractions_not_decimals():
     for template in TEMPLATES:
         expression = make_item(template, 1, NOW)["verify"]["expression"]
         assert "." not in expression, f"{template.id}: {expression}"
+
+
+# Sixth batch (2026-12-11): the moment of a force and specific latent heat.
+
+NEW = [t for t in TEMPLATES if "-moment-find-" in t.id or "-latent-heat-find-" in t.id]
+
+
+def test_the_moment_and_latent_heat_templates_rely_on_their_signed_off_results():
+    assert [t.id for t in NEW] == [
+        "gcse-physics-2-4-1-moment-find-moment",
+        "gcse-physics-2-4-1-moment-find-force",
+        "gcse-physics-2-4-1-moment-find-distance",
+        "gcse-physics-8-4-2-latent-heat-find-thermal-energy",
+        "gcse-physics-8-4-2-latent-heat-find-mass",
+        "gcse-physics-8-4-2-latent-heat-find-specific-latent-heat",
+    ]
+    for template in NEW:
+        item = make_item(template, 1, NOW)
+        expected = ("gcse-physics-result-moment" if "moment" in template.id
+                    else "gcse-physics-result-specific-latent-heat")
+        assert item["relies_on"] == [expected]
+        assert RESULTS[expected]["verification"]["status"] == "verified"
+        assert item["verification"]["status"] == "draft"
+
+
+def test_each_new_relation_asked_three_ways_is_its_own_look_alike_family():
+    families = {}
+    for template in NEW:
+        families.setdefault(template.look_alike, []).append(template.id)
+        assert make_item(template, 1, NOW)["look_alike"] == template.look_alike
+    assert sorted(families) == ["latent-heat-three-ways", "moment-three-ways"]
+    assert all(len(ids) == 3 for ids in families.values())
+    older = [t for t in TEMPLATES if t not in NEW and "-weight-find-" not in t.id]
+    assert all(t.look_alike is None for t in older), "the earlier items are not changed"
+
+
+def test_a_moment_is_in_newton_metres_and_the_force_acts_at_right_angles():
+    for template in NEW[:3]:
+        for seed in range(1, COURSE.count + 1):
+            item = make_item(template, seed, NOW)
+            assert "at right angles" in item["prompt"] and "pivot" in item["prompt"]
+            metres = re.findall(r"(\d+(?:\.\d+)?) m\b", item["prompt"])
+            metres += [item["answer"]["value"]] if item["answer"]["unit"] == "m" else []
+            assert metres and all(Fraction(m) < 1 for m in metres), "a spanner is under a metre"
+            if template.id.endswith("find-moment"):
+                assert item["answer"]["unit"] == "N m" and item["exact"] == {"quantity": "moment"}
+                assert item["prompt"].endswith("Give your answer in newton metres (N m).")
+
+
+def test_latent_heat_questions_name_no_substance_and_say_the_temperature_does_not_change():
+    # A named material's specific latent heat is a fact with no approved source.
+    for template in NEW[3:]:
+        for seed in range(1, COURSE.count + 1):
+            item = make_item(template, seed, NOW)
+            prompt = item["prompt"]
+            assert "substance" in prompt and "no change in temperature" in prompt
+            assert not re.search(r"\b(water|ice|steam|lead|copper|aluminium|wax)\b", prompt)
+            assert "kJ" in prompt and " J " not in prompt and "J/kg" in prompt
+            if template.id.endswith("find-specific-latent-heat"):
+                assert item["answer"]["unit"] == "kJ/kg"
+                assert item["exact"] == {"quantity": "specific_latent_heat"}
+
+
+# Seventh batch (2026-12-15): weight = mass x gravitational field strength.
+
+WEIGHT = [t for t in TEMPLATES if "-weight-find-" in t.id]
+
+
+def test_the_weight_templates_rely_on_their_signed_off_result_and_share_a_family():
+    assert [t.id for t in WEIGHT] == [
+        "gcse-physics-2-1-2-weight-find-weight",
+        "gcse-physics-2-1-2-weight-find-mass",
+        "gcse-physics-2-1-2-weight-find-gravitational-field-strength",
+    ]
+    for template in WEIGHT:
+        item = make_item(template, 1, NOW)
+        assert item["relies_on"] == ["gcse-physics-result-gravity-force"]
+        assert RESULTS["gcse-physics-result-gravity-force"]["verification"]["status"] == "verified"
+        assert item["verification"]["status"] == "draft"
+        assert template.look_alike == "weight-three-ways" == item["look_alike"]
+        assert not LEAVES[template.topic].get("higher_only")
+
+
+def test_weight_questions_give_the_field_strength_and_name_no_real_planet():
+    # The value of g on a named planet is a fact with no approved source, so the question
+    # gives a number for "a planet" and never names one.
+    for template in WEIGHT:
+        for seed in range(1, COURSE.count + 1):
+            item = make_item(template, seed, NOW)
+            prompt = item["prompt"]
+            assert "planet's surface" in prompt and "N/kg" in prompt
+            assert not re.search(r"\b(Earth|Moon|Mars|Jupiter|Venus|Mercury|Saturn)\b", prompt)
+            if template.id.endswith("find-weight"):
+                assert item["answer"]["unit"] == "N" and item["exact"] == {"quantity": "weight"}
+            if template.id.endswith("find-gravitational-field-strength"):
+                assert item["answer"]["unit"] == "N/kg"
+                assert item["exact"] == {"quantity": "gravitational_field_strength"}

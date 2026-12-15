@@ -524,15 +524,16 @@ shortened quote); 52 of 52 quotes exact (`pnpm content:quote-check`, 2026-12-11)
 | E6 trigonometric substitution | 11    | 3               | 7            | 4       |
 | Total                         | 52    | 13              | 17           | 35      |
 
-- **44 are worked out by the maths engine from the function in the question**: it integrates
-  (23 definite, 11 indefinite) or differentiates (6 expressions, 4 gradients at a point). A volume
-  is asked as "kπ, find k" with the engine integrating y² (or x² in terms of y); a mean value is
-  the engine's integral of f(x)/(b - a).
-- **The 8 improper integrals (E1) are not integrated by the engine.** It has no limit: an upper
-  limit of infinity is not read, and an integral whose integrand is undefined at a limit is
-  refused, as designed. For these items the engine only evaluates the limiting value of the
-  antiderivative that this workstream wrote in the verify block, and each item's maths-engine
-  record says so (a test requires it). The keys rest on the second method below.
+- **All 52 are worked out by the maths engine from the function in the question**: it integrates
+  (31 definite, 8 of them improper, and 11 indefinite) or differentiates (6 expressions, 4
+  gradients at a point). A volume is asked as "kπ, find k" with the engine integrating y² (or x²
+  in terms of y); a mean value is the engine's integral of f(x)/(b - a).
+- **The 8 improper integrals (E1) are integrated by the engine** (since 2026-12-15). Each verify
+  block gives the function and the limits as asked (an upper limit of `infinity`, or a limit
+  where the function has no value) and no typed-in value. When the items were written the engine
+  had no limits, so it only evaluated a limiting value this workstream wrote for it; S6 then
+  added improper integrals to the `integral` check, and a review of this PR pointed out that the
+  items had not been moved over. A test now requires the engine's integral for every E1 item.
 - **Second method.** Every one of the 52 keys was written by hand and checked numerically with a
   separate library (mpmath) when the items were written: definite and improper integrals by
   quadrature (to infinity, or up to the undefined point), indefinite integrals by differentiating
@@ -540,8 +541,17 @@ shortened quote); 52 of 52 quotes exact (`pnpm content:quote-check`, 2026-12-11)
   every keyed answer and checks that the engine refuses it.
 - **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
   recorded owner approval and a ledger; lead, 2026-12-11).
+- **Hints.** Two hints (E5-0001 and E5-0002, "differentiate arcsin x" and "arccos x") listed the
+  standard derivatives, which is the answer to those two questions; a review of this PR caught
+  it. They now give the method only (write sin y = x and differentiate both sides). The hint
+  check had missed them because the hints write √ and ² where the key writes `sqrt` and `^2`; a
+  test now compares them in one notation for every strand E expression answer.
+  A second review found that the shared hint on E4-0002 and E4-0003 promised an inverse tangent
+  where the answer has none (C = 0); those two now say it appears only if C is not zero, and a
+  test covers it. All 52 hints were then read again against their answers: E6-0011's hint named
+  a standard result that does not exist for that integral and now gives the method, and five E2
+  explanations now write a volume as (32/5)π where they had 32/5π.
 - **What the engine could not do** (reported to the lead for S6; the items are written around it):
-  - improper integrals, as above;
   - `partial_fractions` accepts linear factors only, so there is no "write in partial fractions"
     item for a quadratic factor: E4 asks for the integral, which needs the decomposition;
   - an indefinite integral with a logarithm needs a stated domain (x > 0, x > 1), which each E4
@@ -675,8 +685,7 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
-- Further calculus: the 8 improper integrals are not integrated by the engine (no limits);
-  blind answer, adversarial review and fact check not run.
+- Further calculus: blind answer, adversarial review and fact check not run.
 - Further vectors: blind answer, adversarial review and fact check not run; an equation of a
   line or plane cannot be checked as a typed answer.
 - Polar coordinates: 8 multiple-choice items for individual review; no sketching item; blind
