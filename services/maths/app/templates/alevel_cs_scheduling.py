@@ -667,3 +667,15 @@ TEMPLATES = [
                  _at(scheduling.fcfs(_processes(p)).slices, p["at"])))],
        SRT_FACT, difficulty=3, seconds=180),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 1.2.1 (d)
+    "cs-scheduling": ("fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish"),
+    "cs-sched-waiting": ("sched-waiting",),
+    "cs-sched-which": ("sched-which-algorithm",),
+    "cs-sched-saving": ("sched-sjf-saving",),
+    "cs-sched-switches": ("rr-switches",),
+    "cs-sched-running-at": ("srt-running-at",),
+}
