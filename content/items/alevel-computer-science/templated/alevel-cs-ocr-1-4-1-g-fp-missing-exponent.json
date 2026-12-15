@@ -68,6 +68,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -141,6 +149,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -214,6 +230,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -287,6 +311,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -360,6 +392,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -433,6 +473,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -506,6 +554,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T13:56:30Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the only exponent that makes the mantissa worth the stated value, and the mantissa's value, the ratio and the power the explanation states are right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }

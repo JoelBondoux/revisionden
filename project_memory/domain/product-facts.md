@@ -1929,7 +1929,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   families, adding `fp-missing-exponent` (the exponent that makes a mantissa worth a stated value)
   and `fp-same-value` (multiple choice: which pair is worth the same as a normalised number),
   each its own family (`cs-fp-missing-exponent`, `cs-fp-same-value`); 14 draft items needing
-  individual approval.
+  individual approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 
 - A-Level CS scheduling forms (S5, 2026-12-11): 1.2.1 (d) has six families, adding
   `sched-waiting`, `sched-which-algorithm`, `sched-sjf-saving`, `rr-switches` and
