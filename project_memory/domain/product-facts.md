@@ -1042,6 +1042,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   location and quote the DfE line "the concept of data type, including primitive data types and
   complex data structures". All 35 list `facts` and need individual human approval. Look-alike
   families: `cs-linked-list` (the three list questions) and `cs-hash-table` (the two hash ones).
+- A-Level CS linked list and hash table forms (S5, 2026-12-15): 1.4.2 (c) has six families,
+  adding `list-wrong-pointer` (the one wrong pointer in an alphabetical list), `list-new-start`
+  (the start pointer after a new first item is added), `hash-displaced` (how many keys linear
+  probing moves away from key MOD size) and `hash-key-in-place` (which key a collision moved into
+  a given place), each its own family (`cs-list-wrong-pointer`, `cs-list-new-start`,
+  `cs-hash-displaced`, `cs-hash-key-in-place`), 28 draft items that list `facts` (one new: how
+  inserting at the front changes the start pointer) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

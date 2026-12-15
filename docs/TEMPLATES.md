@@ -644,6 +644,26 @@ key ends up) and `hash-search` (how many places a search examines).
 - Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
   hash questions (`cs-hash-table`).
 
+More linked list and hash table forms on 1.4.2 (c) (lead 2026-12-15: topics furthest below 10
+families first). Each asks a different thing, has its own family and opens differently from the
+strand 6b forms; each states its conventions and declares how its structure works in `facts`, so
+it needs individual approval:
+
+- `list-wrong-pointer` (`cs-list-wrong-pointer`): "One pointer in the following linked list is
+  wrong. ... Which place holds the wrong pointer?" The list is alphabetical and one pointer skips
+  the next item (or ends the list early). The recheck sorts the items, works out the pointer each
+  place should hold and checks exactly one differs.
+- `list-new-start` (`cs-list-new-start`): "What is the start pointer after Bat is added to the
+  following linked list? ..." The new item comes before every item, so it takes the
+  lowest-numbered free place and the start pointer. Declares a new fact on inserting at the front
+  (`START_FACT`).
+- `hash-displaced` (`cs-hash-displaced`): "Linear probing moves some keys away from their hashed
+  place. ... How many of the keys are not stored in place key MOD 7?" At least one key is moved
+  and at least one is not. The recheck inserts every key with its own probe.
+- `hash-key-in-place` (`cs-hash-key-in-place`): "Which key is stored in place 0 of the following
+  hash table? ..." The key asked about was moved there by a collision. The recheck rebuilds the
+  table and checks the place of every key the explanation gives.
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,

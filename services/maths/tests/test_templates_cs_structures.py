@@ -19,7 +19,6 @@ from app.templates.core import cross_check, draw_params, generate, make_item
 
 NOW = "2026-12-10T00:00:00Z"
 TOPIC = "alevel-cs-ocr-1-4-2-c"
-STRUCTURES = [t for t in TEMPLATES if t.topic == TOPIC]
 DFE_QUOTE = "the concept of data type, including primitive data types and complex data structures"
 RECORDS = {
     "list-traverse": "the items are in list order, and the places the explanation follows are the "
@@ -33,6 +32,8 @@ RECORDS = {
     "hash-search": "the search examines that many places, and the places the explanation lists "
                    "are the ones it examines, in order.",
 }
+# The strand 6b forms; the later forms have their own tests (test_templates_cs_structures_forms).
+STRUCTURES = [t for t in TEMPLATES if t.topic == TOPIC and t.id[len(TOPIC) + 1:] in RECORDS]
 LISTS = ("list-traverse", "list-insert", "list-delete")
 
 
