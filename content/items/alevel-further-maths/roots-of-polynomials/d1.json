@@ -17,6 +17,11 @@
     "marks": 1,
     "explanation": "Here a = 1 and b = -7, so α + β = -b/a = 7.",
     "hint": "For ax² + bx + c = 0, the sum of the roots is -b/a.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -98,6 +103,11 @@
     "marks": 1,
     "explanation": "Here a = 2 and c = -6, so αβ = c/a = -6/2 = -3.",
     "hint": "For ax² + bx + c = 0, the product of the roots is c/a. Remember to divide by a.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -179,6 +189,11 @@
     "marks": 1,
     "explanation": "Here a = 1 and b = -4, so α + β + γ = -b/a = 4.",
     "hint": "For ax³ + bx² + cx + d = 0, the sum of the roots is -b/a.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -260,6 +275,11 @@
     "marks": 1,
     "explanation": "Here a = 1 and c = 6, so αβ + βγ + γα = c/a = 6.",
     "hint": "For ax³ + bx² + cx + d = 0, the sum of the products of the roots taken two at a time is c/a.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -341,6 +361,11 @@
     "marks": 2,
     "explanation": "Here a = 2 and d = 10, so αβγ = -d/a = -10/2 = -5.",
     "hint": "For ax³ + bx² + cx + d = 0, the product of the roots is -d/a. Check the sign and divide by a.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -422,6 +447,11 @@
     "marks": 2,
     "explanation": "Here a = 1 and b = -3, so α + β + γ + δ = -b/a = 3.",
     "hint": "For a quartic ax⁴ + bx³ + ... = 0, the sum of the roots is -b/a, as for a quadratic and a cubic.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -503,6 +533,11 @@
     "marks": 2,
     "explanation": "Here a = 1 and e = -8, so αβγδ = e/a = -8.",
     "hint": "For a quartic ax⁴ + bx³ + cx² + dx + e = 0, the product of the roots is e/a. The sign is positive for an even degree.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -584,6 +619,11 @@
     "marks": 2,
     "explanation": "α + β = 5 and αβ = 3. So α² + β² = (α + β)² - 2αβ = 25 - 6 = 19.",
     "hint": "Write α² + β² using α + β and αβ: it is (α + β)² - 2αβ.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -665,6 +705,11 @@
     "marks": 2,
     "explanation": "α + β + γ = 2 and αβ + βγ + γα = 5. So α² + β² + γ² = 2² - 2 × 5 = -6. A negative answer shows that the roots are not all real.",
     "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -746,6 +791,11 @@
     "marks": 2,
     "explanation": "1/α + 1/β + 1/γ = (βγ + γα + αβ)/(αβγ). Here αβ + βγ + γα = 5 and αβγ = 7, so the value is 5/7.",
     "hint": "Put the three fractions over the common denominator αβγ.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -827,6 +877,11 @@
     "marks": 2,
     "explanation": "(α + 1)(β + 1)(γ + 1) = αβγ + (αβ + βγ + γα) + (α + β + γ) + 1. Here αβγ = -2, αβ + βγ + γα = -4 and α + β + γ = -3, so the value is -2 - 4 - 3 + 1 = -8.",
     "hint": "Multiply out the three brackets: you get αβγ, the sum of the products of pairs, the sum of the roots, and 1.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -908,6 +963,11 @@
     "marks": 2,
     "explanation": "α + β + γ = -3 and αβ + βγ + γα = -4. So α² + β² + γ² = (-3)² - 2 × (-4) = 9 + 8 = 17.",
     "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα). Take care with the signs.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -989,6 +1049,11 @@
     "marks": 2,
     "explanation": "Adding α³ = 3α² - α - 4 for the three roots gives Σα³ = 3Σα² - Σα - 12. Here Σα = 3 and Σα² = 3² - 2 × 1 = 7, so Σα³ = 21 - 3 - 12 = 6.",
     "hint": "Each root satisfies the equation, so α³ = 3α² - α - 4, and the same for β and γ. Add the three equations.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1070,6 +1135,11 @@
     "marks": 2,
     "explanation": "For ax⁴ + bx³ + cx² + ... the sum of the roots is -b/a = 2 and the sum of the products of pairs is c/a = -1. So the sum of the squares is 2² - 2 × (-1) = 6.",
     "hint": "The same identity works for four roots: the sum of the squares is (sum of the roots)² minus twice the sum of the products of pairs.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1151,6 +1221,11 @@
     "marks": 2,
     "explanation": "1/(αβ) + 1/(βγ) + 1/(γα) = (γ + α + β)/(αβγ). Here α + β + γ = 6/2 = 3 and αβγ = 8/2 = 4, so the value is 3/4.",
     "hint": "Put the three fractions over the common denominator αβγ. Remember to divide the coefficients by 2.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1233,6 +1308,11 @@
     "marks": 2,
     "explanation": "α + β = -p and αβ = q, so α² + β² = (α + β)² - 2αβ = p² - 2q.",
     "hint": "α + β = -p and αβ = q. Use α² + β² = (α + β)² - 2αβ.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1307,6 +1387,11 @@
     "marks": 2,
     "explanation": "1/α + 1/β = (α + β)/(αβ). Here α + β = -p and αβ = q, so the value is -p/q.",
     "hint": "Put the two fractions over the common denominator αβ.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1389,6 +1474,11 @@
     "marks": 2,
     "explanation": "α + β + γ = -p and αβ + βγ + γα = q, so α² + β² + γ² = (-p)² - 2q = p² - 2q. The answer does not involve r.",
     "hint": "α + β + γ = -p and αβ + βγ + γα = q. Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1463,6 +1553,11 @@
     "marks": 2,
     "explanation": "1/α + 1/β + 1/γ = (αβ + βγ + γα)/(αβγ). Here αβ + βγ + γα = q and αβγ = -r, so the value is -q/r.",
     "hint": "Put the three fractions over the common denominator αβγ, then use the relations for a cubic.",
+    "relies_on": [
+      "alevel-further-maths-result-roots-of-a-quadratic",
+      "alevel-further-maths-result-roots-of-a-cubic",
+      "alevel-further-maths-result-roots-of-a-quartic"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

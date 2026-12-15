@@ -14,6 +14,7 @@
     "marks": 1,
     "explanation": "On an Argand diagram x + iy is plotted at (x, y): the real part goes along the horizontal axis and the imaginary part up the vertical axis. So -3 + 2i is at (-3, 2).",
     "hint": "The real part is the x-coordinate and the imaginary part is the y-coordinate.",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -97,6 +98,7 @@
     "marks": 1,
     "explanation": "4 - 5i is plotted at (4, -5). The x-coordinate is positive and the y-coordinate is negative, so the point is to the right of and below the origin: the fourth quadrant.",
     "hint": "Plot it as a point: the real part is the x-coordinate and the imaginary part is the y-coordinate. Look at the signs.",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -180,6 +182,7 @@
     "marks": 1,
     "explanation": "The point (x, y) represents x + iy. Here x = 0 and y = -6, so the number is 0 - 6i = -6i.",
     "hint": "The x-coordinate is the real part and the y-coordinate is the imaginary part.",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -271,6 +274,7 @@
     "marks": 1,
     "explanation": "z is at (2, 5) and z* = 2 - 5i is at (2, -5). Only the y-coordinate has changed sign, so z* is the reflection of z in the real (horizontal) axis.",
     "hint": "Write down z* and plot both points. Which coordinate has changed sign?",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -352,6 +356,10 @@
     "mark_scheme": ["M1 for √(3^2 + 4^2)", "A1 for 5"],
     "explanation": "The points are (1, 2) and (4, 6). The differences are 3 across and 4 up, so the distance is √(3^2 + 4^2) = √25 = 5.",
     "hint": "Treat them as the points (1, 2) and (4, 6) and use Pythagoras on the differences in x and y.",
+    "relies_on": [
+      "alevel-further-maths-result-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -441,6 +449,10 @@
     "mark_scheme": ["M1 for √(5^2 + 12^2)", "A1 for 13"],
     "explanation": "The point is (-5, 12). Its distance from the origin is √((-5)^2 + 12^2) = √(25 + 144) = √169 = 13.",
     "hint": "Treat it as the point (-5, 12) and use Pythagoras.",
+    "relies_on": [
+      "alevel-further-maths-result-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -530,6 +542,10 @@
     "mark_scheme": ["M1 for √(8^2 + 6^2)", "A1 for 10"],
     "explanation": "The points are (-2, 1) and (6, -5). The differences are 8 across and 6 down, so the distance is √(8^2 + 6^2) = √100 = 10.",
     "hint": "Treat them as the points (-2, 1) and (6, -5) and use Pythagoras on the differences in x and y.",
+    "relies_on": [
+      "alevel-further-maths-result-argand-diagram",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -621,6 +637,7 @@
     "marks": 1,
     "explanation": "In parallelogram OACB, C is reached by going from O to A and then moving by the same step as O to B. So C represents the sum (2 + 3i) + (4 - i) = 6 + 2i.",
     "hint": "In the parallelogram OACB, the journey from O to C is the journey O to A followed by the journey O to B. What does that do to the complex numbers?",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -712,6 +729,7 @@
     "marks": 1,
     "explanation": "A is (1, 4) and B is (5, 8). The midpoint is ((1 + 5)/2, (4 + 8)/2) = (3, 6), which represents 3 + 6i.",
     "hint": "Find the midpoint of the two points as you would with coordinates: average the real parts and average the imaginary parts.",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -803,6 +821,7 @@
     "marks": 1,
     "explanation": "The step from A to B is w - z = (7 + 4i) - (3 + i) = 4 + 3i: 4 across and 3 up.",
     "hint": "The step from A to B is 'end minus start'. Subtract the complex numbers.",
+    "relies_on": ["alevel-further-maths-result-argand-diagram"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

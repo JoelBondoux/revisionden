@@ -2,22 +2,36 @@
 
 Decision 0014: built from the DfE subject content only (Open Government Licence v3.0); no AQA
 document is read or cited. Each relation gives four templates: find y (substitute) and find a,
-b or c (rearrange). Every parameter is a whole number of at least 2, and y is always their
-product, so every answer is an exact whole number and nothing is ever divided by zero.
+b or c (rearrange). Every parameter is at least 1 in its own unit (whole numbers, or tenths for
+a factor given to one decimal place), and y is always their product, so nothing is ever
+divided by zero.
+
+Nothing is ever rounded. Values are exact fractions; at most two factors may be given to one
+decimal place, so the product always ends within two decimal places, and a relation that could
+need more is refused when it is declared.
 
 The answer is checked twice: by the maths engine (the item's ``verify`` expression) and by
 ``recheck``, which reads the numbers back out of the question text and works the answer out again
-by a different route (repeated addition, or division checked by multiplying back).
+by a different route: in whole tenths and hundredths, by repeated addition, or by division
+checked by multiplying back.
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from app.templates.core import IntParam, Template
-from app.templates.gcse_physics import Quantity, Source, _leaf, _result, _times
+from fractions import Fraction
+
+from app.templates.core import Template
+from app.templates.gcse_physics import (
+    Quantity, Source, _fraction, _leaf, _param, _result, _show, _times,
+)
 
 _KEYS = ("y", "a", "b", "c")
 _WHOLE = r"[1-9]\d*"
+# A plain exact decimal: a leading digit, no leading zeros, at most two places, no trailing zero.
+_PLAIN = r"(?:0|[1-9]\d*)(?:\.\d|\.\d[1-9])?"
+# The largest product a relation may reach, counted in its smallest shown unit.
+_LARGEST = 5_000_000
 
 
 @dataclass(frozen=True)
@@ -35,6 +49,24 @@ class Product:
     c: Quantity
     ask: dict
 
+    def __post_init__(self):
+        factors = (self.a, self.b, self.c)
+        if self.y.places:
+            raise ValueError(f"{self.slug}: the product's decimal places come from its factors")
+        if any(q.places not in (0, 1) for q in factors) or self.places > 2:
+            raise ValueError(f"{self.slug}: the product must end within two decimal places")
+        if self.a.high * self.b.high * self.c.high > _LARGEST:
+            raise ValueError(f"{self.slug}: the product is too large")
+
+    @property
+    def places(self) -> int:
+        """How many decimal places the product can have: one for each decimal factor."""
+        return self.a.places + self.b.places + self.c.places
+
+    def scale(self, key: str) -> int:
+        """How many of a quantity's smallest shown unit make one (1, 10 or 100)."""
+        return 10 ** (self.places if key == "y" else getattr(self, key).places)
+
 
 def _source(rel: Product) -> Source:
     leaf = _leaf(rel.topic)
@@ -43,12 +75,25 @@ def _source(rel: Product) -> Source:
     return Source("physics", leaf, citations, (rel.result,))
 
 
-def _pattern(sentence: str) -> re.Pattern:
-    """The sentence as a pattern that reads its whole numbers back."""
+def _written(rel: Product, key: str) -> str:
+    """How a quantity's number must be written: whole, or a plain exact decimal."""
+    return _PLAIN if rel.scale(key) > 1 else _WHOLE
+
+
+def _pattern(rel: Product, sentence: str) -> re.Pattern:
+    """The sentence as a pattern that reads its numbers back."""
     escaped = re.escape(sentence)
     for key in _KEYS:
-        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_WHOLE})")
+        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_written(rel, key)})")
     return re.compile(escaped)
+
+
+def _units(rel: Product, key: str, text: str) -> int:
+    """A written number as a whole count of its quantity's smallest shown unit."""
+    scaled = Fraction(text) * rel.scale(key)
+    if scaled.denominator != 1 or scaled <= 0:
+        raise ValueError(f"{text} has too many decimal places")
+    return scaled.numerator
 
 
 def _template(rel: Product, unknown: str) -> Template:
@@ -62,19 +107,22 @@ def _template(rel: Product, unknown: str) -> Template:
     substitutes = unknown == "y"
 
     def values(p: dict) -> dict:
-        return {"a": p["a"], "b": p["b"], "c": p["c"], "y": p["a"] * p["b"] * p["c"]}
+        v = {key: Fraction(p[key], rel.scale(key)) for key in ("a", "b", "c")}
+        return {**v, "y": v["a"] * v["b"] * v["c"]}
 
     def write(p: dict) -> dict:
-        v = values(p)
-        answer = str(v[unknown])
+        exact = values(p)
+        v = {key: _show(value) for key, value in exact.items()}
+        e = {key: _fraction(value) for key, value in exact.items()}
+        answer = v[unknown]
         if substitutes:
-            expression = f"{v['a']} * {v['b']} * {v['c']}"
+            expression = f"{e['a']} * {e['b']} * {e['c']}"
             sum_ = f"{v['a']} × {v['b']} × {v['c']}"
             working = f"{equation} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}."
         else:
             first, second = others
-            expression = f"{v['y']} / ({v[first]} * {v[second]})"
+            expression = f"{e['y']} / ({e[first]} * {e[second]})"
             sum_ = f"{v['y']} ÷ ({v[first]} × {v[second]})"
             form = f"{names[unknown]} = {names['y']} ÷ ({names[first]} × {names[second]})"
             working = f"{equation}, so {form} = {sum_} = {answer} {target.unit}"
@@ -90,14 +138,15 @@ def _template(rel: Product, unknown: str) -> Template:
             "relies_on": list(src.relies_on),
         }
 
-    pattern = _pattern(sentence)
+    pattern = _pattern(rel, sentence)
 
     def recheck(p: dict, item: dict) -> list[str]:
         match = pattern.fullmatch(item["prompt"])
         if not match:
             return ["the question is not in the expected words"]
-        given = {key: int(text) for key, text in match.groupdict().items()}
-        expected = values(p)
+        # Work in whole tenths and hundredths, so the second method uses no fractions.
+        given = {key: _units(rel, key, text) for key, text in match.groupdict().items()}
+        expected = {key: value * rel.scale(key) for key, value in values(p).items()}
         errors = []
         if given != {key: expected[key] for key in given}:
             errors.append("the question's numbers are not the parameters")
@@ -109,8 +158,9 @@ def _template(rel: Product, unknown: str) -> Template:
             if left_over or _times(divisor, answer) != given["y"]:
                 errors.append("dividing and multiplying back do not agree")
         value = item["answer"]["value"]
-        if not re.fullmatch(_WHOLE, value) or int(value) != answer:
-            errors.append(f"answer {value!r} is not {answer}")
+        if (not re.fullmatch(_written(rel, unknown), value)
+                or Fraction(value) * rel.scale(unknown) != answer):
+            errors.append(f"answer {value!r} is not {_show(Fraction(answer, rel.scale(unknown)))}")
         if item["answer"].get("unit") != target.unit:
             errors.append(f"the answer's unit is not {target.unit}")
         return errors
@@ -122,12 +172,12 @@ def _template(rel: Product, unknown: str) -> Template:
         topic=rel.topic,
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
-        difficulty=1 if substitutes else 2,
+        difficulty=(1 if substitutes else 2) + (1 if rel.places else 0),  # decimals: a step harder
         expected_seconds=75 if substitutes else 120,
         marks=2,
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
         citations=src.citations,
-        params=tuple(IntParam(key, q.low, q.high, step=q.step)
+        params=tuple(replace(_param(q), name=key)
                      for key, q in (("a", rel.a), ("b", rel.b), ("c", rel.c))),
         rules=(),
         write=write,

@@ -537,7 +537,7 @@ with a check constraint). It appears in the family data download. Existing enrol
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
   F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
   J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
-  V, C, Ω and kg m/s, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  V, C, Ω, kg m/s and (F49) T for teslas, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong.
