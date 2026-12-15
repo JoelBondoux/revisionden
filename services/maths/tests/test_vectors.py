@@ -348,3 +348,39 @@ def test_a_line_stated_with_numbers_that_are_not_real_is_refused():
     assert refused(run_check({"id": "l", "kind": "line_equation",
                               "line": "[[1], [sqrt(-1)], [3]] + t*[[2], [0], [-1]]",
                               "answer": "[[1], [2], [3]] + s*[[2], [0], [-1]]"}))
+
+
+# --- the live route takes the names too (POST /check-working) --------------------------------------
+
+def _post_working(lines, expected):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    return TestClient(app).post("/check-working", json={"lines": lines, "expected": expected})
+
+
+def test_the_live_route_reads_the_named_matrices_of_the_expected_expression():
+    named = {"mode": "matrix", "expression": "u + v", "where": {"u": U, "v": V}}
+    right = _post_working(["[[3], [1], [4]]"], named)
+    assert right.status_code == 200 and right.json()["final_answer_correct"] is True
+    wrong_answer = _post_working(["[[3], [1], [5]]"], named)
+    assert wrong_answer.status_code == 200 and wrong_answer.json()["final_answer_correct"] is False
+    # The names are the question's: a learner's line is read without them.
+    assert _post_working(["u + v"], named).json()["final_answer_correct"] is not True
+
+
+@pytest.mark.parametrize("expected", [
+    {"expression": "u + v", "where": {"u": "1", "v": "2"}},                       # no mode
+    {"mode": "complex", "expression": "u + v", "where": {"u": "1", "v": "2"}},
+    {"mode": "roots", "expression": "u + v", "where": {"u": "1", "v": "2"}},
+    {"solutions": ["3"], "where": {"u": "1"}},
+    {"mode": "matrix", "expression": "u + v", "where": "u = [[1]]"},              # not names
+    {"mode": "matrix", "expression": "u + v", "where": {"u": 1}},
+])
+def test_the_live_route_refuses_names_outside_matrix_mode_or_not_written_as_names(expected):
+    assert _post_working(["3"], expected).status_code == 422
+
+
+def test_the_live_route_refuses_a_bad_name_as_the_engine_does():
+    bad = _post_working(["[[1]]"], {"mode": "matrix", "expression": "uv", "where": {"uv": "[[1]]"}})
+    assert bad.status_code == 400
