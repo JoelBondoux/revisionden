@@ -1130,7 +1130,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   into; every option has the same length) and `rule-wrong-row` (with one letter given, the one
   pair of values for the other two that shows a misapplied rule is wrong), each its own family (`cs-rule-apply`,
   `cs-rule-wrong-row`), 14 draft items that list `facts` (no new fact) and need individual human
-  approval.
+  approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
