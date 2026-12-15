@@ -195,11 +195,11 @@ methods the letter e is Euler's number.
 question describes, so the writer never supplies the estimate. Every given is a number as written (no letter that cancels,
 real in every part) or the check is an error. Newton-Raphson is followed in exact fractions only (lead ruling 2026-12-15): a step between fractions is exact however
 long they are, and a step that would have to be carried as an approximation is an error, not a number. A numerical path
-is a separate, later change. A trapezium estimate that is not a fraction (surds, logarithms) is settled by SymPy's strict
-evaluation, to figures that are right or an error, before it is rounded. An exact value that is off a rounding boundary by
-less than the 50 figures the shared rounding reads is an error until that rounding is exact, and so is a value too large
-for the rounding asked for (10^40 or more at the rounded digit). What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as
-written, no point or value above 10^100 (found in floating point before any exact work), and Newton-Raphson fractions of at most 2,000 digits; the check budget covers the rest.
+is a separate, later change. Both methods hand an exact value to the engine's one rounding rule, which is exact: a fraction is rounded wherever its
+digits are and however close to a rounding boundary it lies, and a trapezium estimate that is not a fraction (surds,
+logarithms) is worked out to figures that are right until it is clear of a boundary, or is an error. An approximation is
+never rounded or compared. What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as
+written, no point or value above 10^100 (found in floating point before any exact work), Newton-Raphson fractions of at most 2,000 digits, and at most 2,000 figures to decide one rounding; the check budget covers the rest.
 Iteration x_(n+1) = g(x_n) uses `sequence` (`first`, `next`); a change of sign is the fact kind `sign_change`.
 
 **Coordinate geometry methods** (`services/maths/app/coordinate.py`; the letters are always x and
