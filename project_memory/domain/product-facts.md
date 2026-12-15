@@ -453,6 +453,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
+  from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
+  (find each quantity), whole numbers only, one look-alike family per relation. First relation:
+  gravitational potential energy = mass × height × gravitational field strength on leaf
+  `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
+  `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
+  lists: 64 templates, 320 draft items.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).

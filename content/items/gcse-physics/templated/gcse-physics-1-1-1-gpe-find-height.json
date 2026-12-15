@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gcse-physics-1-1-1-t-gpe-find-height-01",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-gpe-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, an object of mass 2 kg gains 144 J of gravitational potential energy when it is raised. The gravitational field strength is 6 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).",
+    "look_alike": "gpe-four-ways",
+    "answer": { "value": "12", "unit": "m" },
+    "verify": { "expression": "144 / (2 * 6)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 144 ÷ (2 × 6)", "A1 for 12"],
+    "hint": "Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.",
+    "explanation": "Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 144 ÷ (2 × 6) = 12 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-gravitational-potential-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-gpe-find-height", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-gpe-find-height v1",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Generated from template gcse-physics-1-1-1-gpe-find-height (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:54Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:55Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-gpe-find-height-02",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-gpe-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, an object of mass 10 kg gains 1440 J of gravitational potential energy when it is raised. The gravitational field strength is 12 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).",
+    "look_alike": "gpe-four-ways",
+    "answer": { "value": "12", "unit": "m" },
+    "verify": { "expression": "1440 / (10 * 12)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1440 ÷ (10 × 12)", "A1 for 12"],
+    "hint": "Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.",
+    "explanation": "Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 1440 ÷ (10 × 12) = 12 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-gravitational-potential-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-gpe-find-height", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-gpe-find-height v1",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Generated from template gcse-physics-1-1-1-gpe-find-height (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:55Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:56Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-gpe-find-height-03",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-gpe-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, an object of mass 12 kg gains 960 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).",
+    "look_alike": "gpe-four-ways",
+    "answer": { "value": "4", "unit": "m" },
+    "verify": { "expression": "960 / (12 * 20)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 960 ÷ (12 × 20)", "A1 for 4"],
+    "hint": "Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.",
+    "explanation": "Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 960 ÷ (12 × 20) = 4 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-gravitational-potential-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-gpe-find-height", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-gpe-find-height v1",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Generated from template gcse-physics-1-1-1-gpe-find-height (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:56Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:57Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-gpe-find-height-04",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-gpe-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, an object of mass 8 kg gains 704 J of gravitational potential energy when it is raised. The gravitational field strength is 8 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).",
+    "look_alike": "gpe-four-ways",
+    "answer": { "value": "11", "unit": "m" },
+    "verify": { "expression": "704 / (8 * 8)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 704 ÷ (8 × 8)", "A1 for 11"],
+    "hint": "Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.",
+    "explanation": "Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 704 ÷ (8 × 8) = 11 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-gravitational-potential-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-gpe-find-height", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-gpe-find-height v1",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Generated from template gcse-physics-1-1-1-gpe-find-height (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:58Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:59Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-gpe-find-height-05",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-gpe-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, an object of mass 18 kg gains 4320 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).",
+    "look_alike": "gpe-four-ways",
+    "answer": { "value": "12", "unit": "m" },
+    "verify": { "expression": "4320 / (18 * 20)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 4320 ÷ (18 × 20)", "A1 for 12"],
+    "hint": "Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.",
+    "explanation": "Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 4320 ÷ (18 × 20) = 12 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-gravitational-potential-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-gpe-find-height", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-gpe-find-height v1",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Generated from template gcse-physics-1-1-1-gpe-find-height (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:51:30Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:51:59Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:52:00Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
