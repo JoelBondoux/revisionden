@@ -215,6 +215,7 @@ RULE_TEMPLATES = {
     "digit-sum", "array-maximum",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
     # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes",
@@ -517,6 +518,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": {"recursion-call-count"},
     "cs-recursion-missing-base": {"recursion-missing-base"},
+    "cs-recursion-never-stops": {"recursion-never-stops"},
+    "cs-recursion-waiting": {"recursion-waiting-calls"},
+    "cs-recursion-unwind": {"recursion-unwind"},
 
     # 2.2.1 (c)
     "cs-scope-final-value": {"global-final-value"},

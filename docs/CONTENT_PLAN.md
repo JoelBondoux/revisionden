@@ -337,6 +337,11 @@ Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items,
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
 
+Further recursion forms (lead 2026-12-15, 2.2.1 (b) from 3 families to 6): 21 draft items, the
+call that never reaches its base case, the calls still waiting when the base case starts, and
+the print order when each call prints after its recursive call. All list `facts` and need
+individual human approval.
+
 Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
 which parameter is byRef given the output and a missing argument worked back from the output.
 All list `facts` and need individual human approval.

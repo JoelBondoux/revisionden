@@ -566,6 +566,22 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
 
+Further recursion forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening, and declares its facts (two declare
+the new `CALL_FACT`: a subroutine waits for a call it makes to return, then carries on):
+
+- `recursion-never-stops` (`cs-recursion-never-stops`): "Which of the calls f(11), f(14) and
+  f(21) never reaches its base case?" for a function whose base case tests n == base and whose
+  recursive call takes k off n. The engine runs each call and exactly one ends in its "too many
+  nested calls" error; the recheck decides by remainders instead and checks each path of n the
+  explanation follows.
+- `recursion-waiting-calls` (`cs-recursion-waiting`): which calls are still waiting when the call
+  that reaches the base case starts. The engine traces the calls by printing n as each starts;
+  the recheck lists every value above the base by a range.
+- `recursion-unwind` (`cs-recursion-unwind`): "In what order does this program print its
+  numbers?" for a procedure that prints after its recursive call, so the numbers come out
+  smallest first. The recheck sorts the values above 0 and checks the stopping value.
+
 More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
 families first), in `alevel_cs_programs.py`. Each has its own family:
 
