@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-01",
+    "topic": "gcse-physics-8-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-2-lp-heat-capacity-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A block has a mass of 6 kg. The specific heat capacity of its material is 800 J/kg °C. The thermal energy of the block changes by 144000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "look_alike": "heat-capacity-four-ways",
+    "answer": { "value": "30", "unit": "°C" },
+    "verify": { "expression": "144000 / (6 * 800)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 144000 ÷ (6 × 800)", "A1 for 30"],
+    "hint": "Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.",
+    "explanation": "Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 144000 ÷ (6 × 800) = 30 °C.",
+    "exact": { "quantity": "temperature" },
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature v1",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Generated from template gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:19Z",
+          "notes": "°C is a unit of temperature"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:22Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-02",
+    "topic": "gcse-physics-8-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-2-lp-heat-capacity-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A block has a mass of 7 kg. The specific heat capacity of its material is 400 J/kg °C. The thermal energy of the block changes by 42000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "look_alike": "heat-capacity-four-ways",
+    "answer": { "value": "15", "unit": "°C" },
+    "verify": { "expression": "42000 / (7 * 400)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 42000 ÷ (7 × 400)", "A1 for 15"],
+    "hint": "Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.",
+    "explanation": "Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 42000 ÷ (7 × 400) = 15 °C.",
+    "exact": { "quantity": "temperature" },
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature v1",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Generated from template gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:22Z",
+          "notes": "°C is a unit of temperature"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:23Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-03",
+    "topic": "gcse-physics-8-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-2-lp-heat-capacity-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A block has a mass of 5 kg. The specific heat capacity of its material is 100 J/kg °C. The thermal energy of the block changes by 15000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "look_alike": "heat-capacity-four-ways",
+    "answer": { "value": "30", "unit": "°C" },
+    "verify": { "expression": "15000 / (5 * 100)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 15000 ÷ (5 × 100)", "A1 for 30"],
+    "hint": "Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.",
+    "explanation": "Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 15000 ÷ (5 × 100) = 30 °C.",
+    "exact": { "quantity": "temperature" },
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature v1",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Generated from template gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:24Z",
+          "notes": "°C is a unit of temperature"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:25Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-04",
+    "topic": "gcse-physics-8-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-2-lp-heat-capacity-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A block has a mass of 4 kg. The specific heat capacity of its material is 500 J/kg °C. The thermal energy of the block changes by 40000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "look_alike": "heat-capacity-four-ways",
+    "answer": { "value": "20", "unit": "°C" },
+    "verify": { "expression": "40000 / (4 * 500)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 40000 ÷ (4 × 500)", "A1 for 20"],
+    "hint": "Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.",
+    "explanation": "Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 40000 ÷ (4 × 500) = 20 °C.",
+    "exact": { "quantity": "temperature" },
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature v1",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Generated from template gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:25Z",
+          "notes": "°C is a unit of temperature"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:26Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-05",
+    "topic": "gcse-physics-8-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-2-lp-heat-capacity-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A block has a mass of 5 kg. The specific heat capacity of its material is 900 J/kg °C. The thermal energy of the block changes by 90000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "look_alike": "heat-capacity-four-ways",
+    "answer": { "value": "20", "unit": "°C" },
+    "verify": { "expression": "90000 / (5 * 900)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 90000 ÷ (5 × 900)", "A1 for 20"],
+    "hint": "Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.",
+    "explanation": "Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 90000 ÷ (5 × 900) = 20 °C.",
+    "exact": { "quantity": "temperature" },
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature v1",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Generated from template gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:32:08Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:27Z",
+          "notes": "°C is a unit of temperature"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T01:32:28Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

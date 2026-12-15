@@ -164,6 +164,34 @@ PRODUCTS = (
                   "the gravitational field strength."),
         },
     ),
+    # No material is named: a named material's specific heat capacity is a fact that would
+    # need its own source.
+    Product(
+        slug="heat-capacity", topic="gcse-physics-8-4-2",
+        result="gcse-physics-result-specific-heat-capacity",
+        family="heat-capacity-four-ways",
+        y=Quantity("change in thermal energy", "J", "joules (J)", "energy"),
+        a=Quantity("mass", "kg", "kilograms (kg)", "mass", 2, 10),
+        b=Quantity("specific heat capacity", "J/kg °C",
+                   "joules per kilogram per degree Celsius (J/kg °C)",
+                   "specific_heat_capacity", 100, 900, 100),
+        c=Quantity("change in temperature", "°C", "degrees Celsius (°C)", "temperature",
+                   5, 30, 5),
+        ask={
+            "y": ("A block has a mass of {a} kg. The specific heat capacity of its material "
+                  "is {b} J/kg °C. Calculate the change in thermal energy of the block when "
+                  "its temperature rises by {c} °C."),
+            "a": ("The specific heat capacity of a block's material is {b} J/kg °C. The "
+                  "thermal energy of the block changes by {y} J when its temperature rises "
+                  "by {c} °C. Calculate the mass of the block."),
+            "b": ("A block has a mass of {a} kg. Its thermal energy changes by {y} J when "
+                  "its temperature rises by {c} °C. Calculate the specific heat capacity of "
+                  "the block's material."),
+            "c": ("A block has a mass of {a} kg. The specific heat capacity of its material "
+                  "is {b} J/kg °C. The thermal energy of the block changes by {y} J. "
+                  "Calculate the change in temperature of the block."),
+        },
+    ),
 )
 
 TEMPLATES = [_template(rel, unknown) for rel in PRODUCTS for unknown in _KEYS]
