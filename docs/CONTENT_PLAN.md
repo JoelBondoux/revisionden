@@ -254,6 +254,7 @@ Combined Science subject is not built yet; the proposal is
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 `content/items/gcse-physics/templated/` holds the first 470 draft physics calculation items (94
 It also holds one draft definition, deceleration, waiting for the owner's individual approval.
+It also holds one definition, deceleration, which the owner approved on 2026-12-15.
 `content/items/gcse-physics/templated/` holds the first 455 draft physics calculation items (91
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:

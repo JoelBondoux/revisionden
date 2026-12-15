@@ -1646,7 +1646,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -1664,6 +1664,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-15T14:15:27Z",
             "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-15",
+            "at": "2026-12-15T17:48:13Z",
+            "notes": "The owner read this definition as worded, with the question that asks it, and approved it in the lead session on 2026-12-15 (decision 0008). Wording unchanged since the owner read it."
           }
         ]
       }

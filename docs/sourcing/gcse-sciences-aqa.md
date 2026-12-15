@@ -158,7 +158,8 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   definition** (decision 0008), needed before any braking question. The DfE document names
   decelerations (page 37; also page 45, as a rate of change of speed) but does not define the
   term, so the row rests on the page 37 bullet (quote check: exact) and needs the owner's
-  individual approval, which only the lead records. No item relies on it yet.
+  individual approval, which only the lead records. The owner approved it as worded on
+  2026-12-15, so it is verified. No item relies on it yet.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
