@@ -235,6 +235,17 @@ const plain = (text) =>
     .replace(/[\s*()]/g, '')
     .toLowerCase();
 
+test('a further calculus hint (E) promises an inverse tangent only when the answer has one', () => {
+  for (const data of calculus()) {
+    if (
+      data.answer.expression === undefined ||
+      !/gives a logarithm and an inverse tangent/.test(data.hint ?? '')
+    )
+      continue;
+    assert.match(data.answer.expression, /arctan/, `${data.id}: ${data.hint}`);
+  }
+});
+
 test('no further calculus hint (E) contains the expression the question asks for', () => {
   for (const data of calculus()) {
     if (data.answer.expression === undefined || !data.hint) continue;

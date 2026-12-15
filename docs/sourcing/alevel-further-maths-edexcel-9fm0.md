@@ -542,6 +542,11 @@ shortened quote); 52 of 52 quotes exact (`pnpm content:quote-check`, 2026-12-11)
   it. They now give the method only (write sin y = x and differentiate both sides). The hint
   check had missed them because the hints write √ and ² where the key writes `sqrt` and `^2`; a
   test now compares them in one notation for every strand E expression answer.
+  A second review found that the shared hint on E4-0002 and E4-0003 promised an inverse tangent
+  where the answer has none (C = 0); those two now say it appears only if C is not zero, and a
+  test covers it. All 52 hints were then read again against their answers: E6-0011's hint named
+  a standard result that does not exist for that integral and now gives the method, and five E2
+  explanations now write a volume as (32/5)π where they had 32/5π.
 - **What the engine could not do** (reported to the lead for S6; the items are written around it):
   - `partial_fractions` accepts linear factors only, so there is no "write in partial fractions"
     item for a quadratic factor: E4 asks for the integral, which needs the decomposition;
