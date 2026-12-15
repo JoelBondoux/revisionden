@@ -892,8 +892,8 @@ line. No `form`.
 **Vectors in matrix mode (S6, 2026-12-11; in S7's reader by the lead's ruling of that date).** The
 `matrix_value` check and the expected side of a line of working may name the question's matrices
 with `where` (single letters, at most 10); the answer is read without the names. `norm(v)` is the
-magnitude of a vector of numbers, and `abs`, `sqrt` and `arccos` take a number, so a length, a
-distance or an angle can be worked from the vectors. Two more check kinds take a typed answer:
+magnitude of a vector of numbers, and `abs` and every function the ordinary reader knows (`sqrt`,
+`arccos`, ...) take a number, so a length, a distance or an angle can be worked from the vectors. Two more check kinds take a typed answer:
 `line_equation` (a point plus a parameter times a direction: any point on the line, any multiple
 of the direction but zero) and `plane_equation` (an equation of degree one in x, y and z: the
 expected one times any number but zero). The item schema and the content validator do not offer

@@ -37,11 +37,11 @@ import re
 from typing import Callable
 
 from sympy import (
-    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, acos, cos, cosh, count_ops, diag, exp, expand,
+    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, cosh, count_ops, diag, exp, expand,
     eye, nan, oo, pi, preorder_traversal, simplify, sin, sinh, sqrt, zeros, zoo,
 )
 
-from app.equivalence import is_zero, parse
+from app.equivalence import is_name, is_zero, parse
 from app.notation import normalise
 
 MAX_LENGTH = 400
@@ -59,7 +59,7 @@ ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|,\[\]\s]+$")
 FUNCTIONS = (
     "det", "inv", "entry", "row", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
     "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
-    "norm", "sqrt", "abs", "arccos",
+    "norm", "abs",
 )
 MAX_NAMES = 10
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
@@ -301,10 +301,10 @@ class _Reader:
             return self.matrices[int(token[1:])]
         if token[0].isdigit():
             return Rational(token)
-        if token in FUNCTIONS:
-            return self.function(token)
         if token == "pi":
             return pi
+        if token in FUNCTIONS or is_name(token):
+            return self.function(token)
         if len(token) == 1 and token.isalpha():
             return self.names.get(token, Symbol(token))
         raise ValueError(f"Unknown name {token!r}")
@@ -347,10 +347,12 @@ def _turn(angle: Expr) -> tuple[Expr, Expr]:
 
 
 def _scalar(name: str, arguments: list[Value]) -> Value:
-    """norm, sqrt, abs and arccos: numbers worked from the numbers a matrix expression gives, so
-    that a length, a distance or an angle can be found from the vectors themselves. sqrt and
-    arccos take a number with no letter in it, inside what the function takes (anything else has
-    no value); the magnitude of a vector likewise needs a vector of numbers."""
+    """Numbers worked from the numbers a matrix expression gives, so that a length, a distance or
+    an angle can be found from the vectors themselves. norm is the magnitude of a vector of
+    numbers; abs is the modulus of a number, letters allowed. Any other name is one the ordinary
+    reader knows (sqrt, arccos, cos, ...; ``equivalence.is_name`` says which, this module keeps no
+    list): it takes one number with no letter in it and has a value only where the result is a
+    real number."""
     if name == "norm":
         vector = _matrix_argument(name, arguments)
         if 1 not in vector.shape:
@@ -363,17 +365,15 @@ def _scalar(name: str, arguments: list[Value]) -> Value:
         return Abs(number)
     if number.free_symbols:
         raise ValueError(f"{name}(...) needs a number, with no letter in it")
-    if name == "sqrt":
-        if number.is_nonnegative is not True:
-            raise NotDefined("The square root of a number that is not zero or more has no value here")
-        return sqrt(number)
-    if (1 - number).is_nonnegative is not True or (1 + number).is_nonnegative is not True:
-        raise NotDefined("arccos(...) has a value only from -1 to 1")
-    return acos(number)
+    applied = parse(f"{name}(q)")
+    value = applied.subs(next(iter(applied.free_symbols)), number)
+    if value.has(zoo, nan, oo, -oo) or value.is_real is not True:
+        raise NotDefined(f"{name}(...) of that number has no value in the real numbers")
+    return value
 
 
 def _call(name: str, arguments: list[Value], conditions: list[Expr]) -> Value:
-    if name in ("norm", "sqrt", "abs", "arccos"):
+    if name not in FUNCTIONS or name in ("norm", "abs"):
         return _scalar(name, arguments)
     if name in ("det", "inv", "rank", "rows", "cols"):
         matrix = _matrix_argument(name, arguments)

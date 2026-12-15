@@ -198,8 +198,10 @@ worked maths with `method: "expression"`).
   names, so an answer cannot be "A".
 - Numbers worked from vectors (S6, 2026-12-11): `norm(v)` is the magnitude of a row or column
   vector of numbers (refused for a vector with a letter, or for a matrix that is not a vector);
-  `abs(n)`, `sqrt(n)` and `arccos(n)` take a number, not a matrix (`sqrt` of a negative number and
-  `arccos` outside -1 to 1 are not defined; `sqrt` and `arccos` refuse a letter); `pi` is the
+  `abs(n)` is the modulus of a number (letters allowed); and any function the ordinary reader
+  knows (`sqrt`, `arccos`, `cos`, `ln`, ...: one list, `equivalence.is_name`) takes one number
+  with no letter in it, not a matrix, and has a value only where the result is a real number
+  (`sqrt` of a negative number and `arccos` outside -1 to 1 are not defined); `pi` is the
   number. A dot product is a 1 by 1 matrix, not a number, so it is read with `entry`: the angle
   between two vectors is `arccos(entry(u^T*v, 1, 1)/(norm(u)*norm(v)))`, in radians.
 

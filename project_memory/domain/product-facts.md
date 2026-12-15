@@ -1271,7 +1271,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   box yet, so matrix items stay draft.
 - Vectors in matrix mode (S6, 2026-12-11, in S7's `services/maths/app/matrices.py` by the lead's
   ruling of that date; `services/maths/app/vectors.py`). The engine has `norm(v)` (magnitude of a
-  vector of numbers), and `abs`, `sqrt` and `arccos` of a number, in matrix expressions;
+  vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
+  one list of names) of a number with no letter, in matrix expressions;
   `matrix_value` and the expected side of `/check-working` take `where` (named matrices, at most
   10; the answer is read without them); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the

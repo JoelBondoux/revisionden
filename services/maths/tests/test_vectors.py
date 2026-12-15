@@ -290,3 +290,17 @@ def test_a_stated_plane_that_is_not_a_number_everywhere_is_refused(stated):
 ])
 def test_a_plane_answer_too_large_to_multiply_out_is_refused_before_any_work(answer):
     assert refused(plane(answer))
+
+
+@pytest.mark.parametrize("expression, answer", [
+    ("cos(0)", "1"), ("ln(1)", "0"), ("arcsin(1/2)*6", "pi"), ("sec(0)", "1"),
+    ("arctan(entry([[1, 1]]*[[1], [0]], 1, 1))*4", "pi"),
+])
+def test_any_function_the_ordinary_reader_knows_takes_a_number_worked_from_matrices(expression, answer):
+    """One list of names (equivalence.is_name): the matrix reader keeps none of its own."""
+    assert value(expression=expression, answer=answer)["ok"]
+
+
+@pytest.mark.parametrize("expression", ["ln(0)", "ln(-1)", "arcsin(2)", "tan(pi/2)", "sin(x)", "cos([[1]])"])
+def test_such_a_function_has_no_value_outside_the_real_numbers_and_takes_no_letter_or_matrix(expression):
+    assert refused(value(expression=expression, answer="1"))
