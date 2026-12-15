@@ -609,6 +609,19 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
   `gravitational_field_strength` (N/kg).
 
+  Three-factor relations (`services/maths/app/templates/gcse_physics_products.py`, 2026-12-15):
+  a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
+  1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
+     Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
+     look-alike family. 1 relation, 4 templates, 20 items; the physics course now has 64 templates
+     and 320 items:
+
+  | Relation                                                                      | Leaf                 | Tier |
+  | ----------------------------------------------------------------------------- | -------------------- | ---- |
+  | gravitational potential energy = mass × height × gravitational field strength | `gcse-physics-1-1-1` | both |
+
+  The field strength is given in the question for "a planet"; no real planet is named.
+
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
 - **One decimal place (decimals batch).** A `Quantity` with `places=1` takes its values in
