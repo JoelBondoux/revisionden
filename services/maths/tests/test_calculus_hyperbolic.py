@@ -197,3 +197,26 @@ def test_rates_that_are_nearly_but_not_exactly_in_proportion_are_not_treated_as_
     assert _whole_multiples(sin(x) + cos(rate * x), x) is None
     assert _exponential_roots(exp(x) - 2 * exp(3 * x / 2), x, S.Reals) is not None
     assert _whole_multiples(sin(x) + cos(3 * x / 2), x) is not None
+
+
+@pytest.mark.parametrize("function, answer", [
+    ("1/sqrt(x^2 - 16)", "arcosh(x/4) + c"),          # right for x > 4, no value for x < -4
+    ("1/sqrt(x^2 - 16)", "-arcosh(-x/4) + c"),        # right for x < -4
+    ("1/sqrt(x^2 - 1)", "arcosh(x) + c"),
+    ("1/x", "ln(x) + c"),
+])
+def test_an_answer_right_on_part_of_the_domain_asks_for_the_domain_in_the_same_words(
+        function, answer):
+    # One message for one situation: the logarithm said "state the domain", arcosh said "wrong".
+    result = check("integral", function=function, answer=answer)
+    assert refused(result) and "state the domain" in result["error"], result
+
+
+@pytest.mark.parametrize("function, answer", [
+    ("1/sqrt(x^2 - 16)", "arcosh(x/2) + c"),
+    ("1/sqrt(x^2 - 16)", "-arcosh(x/4) + c"),
+    ("1/sqrt(x^2 - 16)", "arsinh(x/4) + c"),
+    ("1/x", "ln(x^2) + c"),
+])
+def test_an_answer_wrong_wherever_it_exists_is_wrong_with_or_without_a_domain(function, answer):
+    assert wrong(check("integral", function=function, answer=answer))

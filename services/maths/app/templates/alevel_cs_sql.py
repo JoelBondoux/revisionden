@@ -295,6 +295,114 @@ def _check_delete(p, item):
     return errors
 
 
+# ---- reversed forms (lead 2026-12-11): the result is given, part of the query is asked; each its
+# own family. One function builds the explanation; the writer feeds it sqlite's rows and the
+# recheck its own filter. ----
+
+LETTERS = "ABCD"
+
+
+def _conditions(p) -> list[str]:
+    return [f"Price > {p['pt'] * 10}", f"Stock < {p['st'] * 5}",
+            f"Category = '{CATEGORIES[p['cat']]}'", f"Price < {p['pl'] * 10}"]
+
+
+def _picks(items) -> str:
+    return _and(items) if items else "no rows"
+
+
+def _condition_text(conditions, picked, letter, stated) -> str:
+    parts = [f"{LETTERS[k]} ({c}) picks {_picks(picked[k])}" for k, c in enumerate(conditions)]
+    return "; ".join(parts) + f", so only {letter} returns exactly {_and(stated)}."
+
+
+def _condition_prompt(table, conditions, stated) -> str:
+    listed = "; ".join(f"{LETTERS[k]}: {c}" for k, c in enumerate(conditions))
+    return (f"Which condition, A, B, C or D, makes this query return exactly {_and(stated)}? "
+            f"{listed}. {_intro([table])} Give the letter.")
+
+
+def _write_condition(p):
+    table = _product(p)
+    conditions = _conditions(p)
+    picked = [[r[0] for r in sql.select([table], f"SELECT Item FROM Product WHERE {c};")]
+              for c in conditions]
+    stated = picked[p["ans"]]
+    letter = LETTERS[p["ans"]]
+    return {
+        "prompt": _condition_prompt(table, conditions, stated),
+        "code": "SELECT Item\nFROM Product\nWHERE condition;", "code_language": "sql",
+        "answer": {"accepted": [letter]},
+        "hint": "Try each condition on every row and see which gives exactly the items asked "
+                "for, no more and no fewer.",
+        "explanation": _condition_text(conditions, picked, letter, stated)}
+
+
+def _own_filter(rows, condition):
+    column, op, value = _match(r"^(\w+) ([<>=]) '?(\w+)'?$", condition).groups()
+    test = {">": lambda a: a > int(value), "<": lambda a: a < int(value),
+            "=": lambda a: a == value}[op]
+    return [r["Item"] for r in rows if test(r[column])]
+
+
+def _check_condition(p, item):
+    _, rows = _rows(item["prompt"])
+    m = _match(r"return exactly (.+?)\? A: (.+?); B: (.+?); C: (.+?); D: (.+?)\. Table",
+               item["prompt"])
+    stated, conditions = _names(m.group(1)), list(m.group(2, 3, 4, 5))
+    picked = [_own_filter(rows, c) for c in conditions]
+    hits = [k for k, found in enumerate(picked) if found == stated]
+    if len(hits) != 1:
+        return [f"{len(hits)} conditions give the stated items, not exactly one"]
+    letter = LETTERS[hits[0]]
+    errors = [] if item["answer"]["accepted"] == [letter] else [
+        f"answer {item['answer']['accepted']}, recomputed {letter}"]
+    if item.get("explanation") != _condition_text(conditions, picked, letter, stated):
+        errors.append("the rows the explanation names for a condition are wrong")
+    return errors
+
+
+JOIN_UNKNOWN = ("SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\n"
+                "ON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = '?';")
+
+
+def _town_text(stated, number, town) -> str:
+    return (f"{_and(stated)} {'has' if len(stated) == 1 else 'have'} SupplierID {number}, and "
+            f"Supplier {number} is in {town}, so the WHERE clause names {town}.")
+
+
+def _write_town(p):
+    table = _product(p, full=False)
+    town = TOWNS[p["tw"]]
+    stated = [r[0] for r in sql.select([table, SUPPLIER], JOIN_UNKNOWN.replace("?", town))]
+    others = [t for t in TOWNS if t != town and [r[0] for r in sql.select(
+        [table, SUPPLIER], JOIN_UNKNOWN.replace("?", t))] == stated]
+    if others:
+        raise ValueError(f"another town gives the same items: {others}")
+    return {
+        "prompt": f"This query returns exactly {_and(stated)}. Which town does its WHERE clause "
+                  f"name? {_intro([table, SUPPLIER])}",
+        "code": JOIN_UNKNOWN, "code_language": "sql", "answer": {"accepted": [town]},
+        "hint": "Find the SupplierID the returned products share, then look that supplier up.",
+        "explanation": _town_text(stated, TOWNS.index(town) + 1, town)}
+
+
+def _check_town(p, item):
+    tables, rows = _rows(item["prompt"])
+    stated = _names(_match(r"^This query returns exactly (.+?)\. Which town", item["prompt"])
+                    .group(1))
+    towns = [(n, t) for n, t in tables[1].rows
+             if [r["Item"] for r in rows if r["SupplierID"] == n] == stated]
+    if len(towns) != 1:
+        return [f"{len(towns)} towns give the stated items, not exactly one"]
+    number, town = towns[0]
+    errors = [] if item["answer"]["accepted"] == [town] else [
+        f"answer {item['answer']['accepted']}, recomputed {town}"]
+    if item.get("explanation") != _town_text(stated, number, town):
+        errors.append("the explanation's supplier or town is wrong")
+    return errors
+
+
 ESTABLISHED = {
     "and-count": "the query returns that many rows, and the rows the explanation names are the "
                  "ones that meet both conditions.",
@@ -305,6 +413,11 @@ ESTABLISHED = {
                   "names for each is right.",
     "delete-count": "that many rows are left, and the rows the explanation names as deleted are "
                     "the ones that meet the condition.",
+    "sql-which-condition": "exactly one listed condition returns the stated items, it is the "
+                           "letter given, and the rows the explanation names for each condition "
+                           "are right.",
+    "sql-join-town": "only that town's supplier gives the stated items, and the supplier the "
+                     "explanation names is right.",
 }
 
 
@@ -375,6 +488,14 @@ def _join_ok(p):
     return 2 <= sum(1 for i in range(ROWS) if p[f"u{i}"] == p["tw"] + 1) <= 3
 
 
+def _condition_ok(p):
+    table = _product(p)
+    rows = [dict(zip(table.columns, row)) for row in table.rows]
+    picked = [_own_filter(rows, c) for c in _conditions(p)]
+    stated = picked[p["ans"]]
+    return 1 <= len(stated) <= 3 and sum(found == stated for found in picked) == 1
+
+
 def _delete_ok(p):
     return 1 <= _count(p, lambda r: r[4] < p["st"] * 5) <= 3
 
@@ -397,4 +518,13 @@ TEMPLATES = [
     _t("delete-count", _write_delete, _check_delete, _table_params() + [_p("st", 2, 8)],
        [DISTINCT, Rule("one to three rows are deleted", _delete_ok)],
        (DELETE_FACT,)),
+    _t("sql-which-condition", _write_condition, _check_condition,
+       _table_params() + [_p("pt", 20, 40), _p("st", 2, 8), _p("cat", 0, 2), _p("pl", 10, 25),
+                          _p("ans", 0, 3)],
+       [DISTINCT, Rule("only the answer's condition gives one to three items, exactly",
+                       _condition_ok)],
+       (SELECT_FACT,), difficulty=2, seconds=150),
+    _t("sql-join-town", _write_town, _check_town, _table_params(full=False) + [_p("tw", 0, 2)],
+       [DISTINCT, Rule("two or three products come from the town", _join_ok)],
+       (SELECT_FACT, JOIN_FACT), difficulty=3, seconds=150),
 ]
