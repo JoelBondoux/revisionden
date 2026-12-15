@@ -121,7 +121,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
   given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
   `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
-  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
+  and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
+  `trig_graph` take the sides, angles, radius or function from the question, with the unit of
+  the angles stated. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -247,7 +249,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 255 draft physics calculation items (51
+`content/items/gcse-physics/templated/` holds the first 285 draft physics calculation items (57
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -255,8 +257,9 @@ units checker. Record:
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 65 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume).
+`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
 ## A-Level Computer Science (OCR H446)
 
@@ -298,10 +301,36 @@ four hexadecimal numbers is largest (multiple choice), what one digit is worth i
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
 
+Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
+items, which mantissa is normalised, the largest number a format holds, which of two numbers is
+larger, and the gap to the next larger number. All list `facts` and need individual human
+approval.
+
+Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
+waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
+how many times round robin switches, and which process runs at a given time. All list `facts` and
+
+Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
+condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
+need individual human approval.
+
+Little Man Computer forms (lead 2026-12-11, 1.2.4 (c) from 1 family to 4): 21 draft items, an
+instruction's machine code, what a loop leaves in a mailbox and a missing input. All list `facts`
+and need individual human approval.
+
+Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
+two-branch recursion makes and the base value worked back from the output. All list `facts` and
+need individual human approval.
+
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
 and which of three procedures changes a global variable. All list `facts` and need individual
 human approval.
+
+Floating point forms (lead 2026-12-10, toward the 1.4.1 (h) ceiling of 4): 21 draft items, which
+mantissa moves (and how far) before adding, how much is lost when a sum is stored with extra
+mantissa bits cut off, and a sum given in denary. All list `facts` and need individual human
+approval.
 
 Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
 They cite OCR by location and quote the DfE line "the need for and functions of systems

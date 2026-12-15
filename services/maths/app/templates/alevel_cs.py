@@ -31,9 +31,13 @@ from app.templates.core import IntParam, Rule, Template
 
 _PLACES = [128, 64, 32, 16, 8, 4, 2, 1]
 _HEX = "0123456789ABCDEF"
-FP_FORMAT = ("In this floating point format the mantissa is 8 bits and the exponent is 4 bits, "
-             "both in two's complement, with the binary point after the first bit of the "
-             "mantissa.")
+def _fp_format(m_bits: int, e_bits: int) -> str:
+    return (f"In this floating point format the mantissa is {m_bits} bits and the exponent is "
+            f"{e_bits} bits, both in two's complement, with the binary point after the first bit "
+            "of the mantissa.")
+
+
+FP_FORMAT = _fp_format(8, 4)
 
 
 def _topic(letter: str) -> str:
@@ -814,6 +818,294 @@ def _check_fp_sub(p, item):
     return errors
 
 
+# ---- more forms on 1.4.1 (h) (lead 2026-12-10, ceiling 4): each its own family ----
+
+FP_AB = (r"A has mantissa ([01]{8}) and exponent ([01]{4}), and B has mantissa ([01]{8}) and "
+         r"exponent ([01]{4})")
+
+
+def _ab_text(a, b) -> str:
+    return (f"A has mantissa {a[0]} and exponent {a[1]}, and B has mantissa {b[0]} and exponent "
+            f"{b[1]}")
+
+
+def _shift_right(bits: str, places: int) -> str:
+    """A two's complement mantissa moved right with no bits lost: copies of the sign bit fill in."""
+    return bits[0] * places + bits
+
+
+def _align_working(a, b):
+    x, y = _signed_place_value(a[1]), _signed_place_value(b[1])
+    letter, mine, d = ("A", a[0], y - x) if x < y else ("B", b[0], x - y)
+    other, theirs = ("B", b[0]) if letter == "A" else ("A", a[0])
+    return (f"A's exponent {a[1]} is {x} and B's exponent {b[1]} is {y}. {letter}'s exponent is "
+            f"smaller by {d}, so {letter}'s mantissa moves {d} places right: {mine} becomes "
+            f"{_shift_right(mine, d)}, while {other}'s mantissa {theirs} stays as it is, and both "
+            f"numbers then have exponent {max(x, y)}."), \
+        f"{letter} {d}"
+
+
+def _write_fp_align(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    # The engine's exponents (app.cs.bases), not the recheck's own decoder.
+    x, y = bases.from_twos_complement(a[1]), bases.from_twos_complement(b[1])
+    answer = f"{'A' if x < y else 'B'} {abs(x - y)}"
+    explanation, _ = _align_working(a, b)
+    return _short(
+        f"Before adding A and B, where {_ab_text(a, b)}, the exponents are made equal by moving "
+        "one mantissa to the right. Which number's mantissa is moved, and by how many places? "
+        f"{FP_FORMAT} Give the letter, a space, then the number of places.",
+        [answer, answer.replace(" ", ", ")],
+        "Work out both exponents; the number with the smaller exponent is the one that moves.",
+        explanation)
+
+
+def _check_fp_align(p, item):
+    m = _match(r"Before adding A and B, where " + FP_AB + r", the exponents are made equal by "
+               r"moving one mantissa to the right\. Which number's mantissa is moved, and by how "
+               r"many places\? " + re.escape(FP_FORMAT) + r" Give the letter, a space, then the "
+               r"number of places\.", item["prompt"])
+    a, b = (m.group(1), m.group(2)), (m.group(3), m.group(4))
+    explanation, answer = _align_working(a, b)
+    errors = _answer_errors(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's exponents, shift or shifted mantissa are wrong")
+    return errors
+
+
+def _truncate(value: Fraction) -> tuple[str, str, Fraction]:
+    """The recheck's own truncation: halve or double to a mantissa in [1/2, 1), keep 7 bits."""
+    m, e = value, 0
+    while not Fraction(1, 2) <= m < 1:
+        m, e = (m / 2, e + 1) if m >= 1 else (m * 2, e - 1)
+    kept = int(m * 128)
+    return format(kept, "08b"), format(e % 16, "04b"), Fraction(kept, 128) * Fraction(2) ** e
+
+
+def _write_fp_loss(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = _value_of(p), _value_of(p, "m2", "e2")
+    exact = va + vb
+    mantissa, exponent = floating.encode_truncated(exact, 8, 4)
+    stored = floating.decode(mantissa, exponent)
+    return _numeric(
+        f"Add A and B, where {_ab_text(a, b)}. {FP_FORMAT} The exact sum is stored normalised in "
+        "this format, with any mantissa bits that do not fit cut off. How much less than the "
+        "exact sum is the stored value? Give the answer in denary.",
+        _decimal(exact - stored),
+        f"({p['m']}/128 * 2^({p['e']}) + {p['m2']}/128 * 2^({p['e2']})) - "
+        f"{int(mantissa, 2)}/128 * 2^({bases.from_twos_complement(exponent)})",
+        "Find the exact sum in denary, write it normalised, and see which bits do not fit in the "
+        "mantissa.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}, so the exact sum is {_decimal(exact)}. "
+        f"Stored with the extra bits cut off it is mantissa {mantissa} and exponent {exponent}, "
+        f"worth {_decimal(stored)}. {_decimal(exact)} - {_decimal(stored)} = "
+        f"{_decimal(exact - stored)}.")
+
+
+def _check_fp_loss(p, item):
+    m = _match(r"Add A and B, where " + FP_AB + r"\. " + re.escape(FP_FORMAT) + r" The exact sum "
+               r"is stored normalised in this format, with any mantissa bits that do not fit cut "
+               r"off\. How much less than the exact sum is the stored value\? Give the answer in "
+               r"denary\.", item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    if va <= 0 or vb <= 0:
+        return ["only positive numbers are truncated in this question"]
+    exact = va + vb
+    mantissa, exponent, stored = _truncate(exact)
+    errors = _answer_errors(item, _decimal(exact - stored))
+    said = _explained(item, r"^A is ([\d.]+) and B is ([\d.]+), so the exact sum is ([\d.]+)\. "
+                            r"Stored with the extra bits cut off it is mantissa ([01]{8}) and "
+                            r"exponent ([01]{4}), worth ([\d.]+)\. ([\d.]+) - ([\d.]+) = "
+                            r"([\d.]+)\.$")
+    if not said:
+        return errors + ["the explanation does not give the values, stored bits and difference"]
+    g = said.groups()
+    if [_num(g[i]) for i in (0, 1, 2, 5, 6, 7, 8)] != [va, vb, exact, stored, exact, stored,
+                                                      exact - stored] or (g[3], g[4]) != (
+            mantissa, exponent):
+        errors.append("the explanation's values, stored bits or difference are wrong")
+    return errors
+
+
+def _write_fp_sum_denary(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = floating.decode(*a), floating.decode(*b)
+    return _numeric(
+        f"Give A + B in denary, where {_ab_text(a, b)}. {FP_FORMAT}",
+        _decimal(va + vb),
+        f"{p['m']}/128 * 2^({p['e']}) + {p['m2']}/128 * 2^({p['e2']})",
+        "Work out each number's value from its mantissa and exponent, then add.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}. A + B is {_decimal(va + vb)}.")
+
+
+def _check_fp_sum_denary(p, item):
+    m = _match(r"Give A \+ B in denary, where " + FP_AB + r"\. " + re.escape(FP_FORMAT),
+               item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    errors = _answer_errors(item, _decimal(va + vb))
+    said = _explained(item, r"^A is (-?[\d.]+) and B is (-?[\d.]+)\. A \+ B is (-?[\d.]+)\.$")
+    if not said or [_num(x) for x in said.groups()] != [va, vb, va + vb]:
+        errors.append("the explanation's values or sum are wrong")
+    return errors
+
+
+# ---- more forms on 1.4.1 (g) (lead 2026-12-11): each its own family ----
+
+def _which_normalised_options(p) -> list[str]:
+    good = bases.to_twos_complement(p["good"], 8)
+    others = [bases.to_twos_complement(p[k], 8) for k in ("b1", "b2", "b3")]
+    return list(list(permutations([good] + others))[p["order"]])
+
+
+def _normal(bits: str) -> bool:
+    return bits[0] != bits[1]
+
+
+def _normalised_working(options: list[str]) -> str:
+    good = next(o for o in options if _normal(o))
+    rest = [o for o in options if o != good]
+    return (f"A normalised mantissa's first two bits differ. {good} starts {good[:2]}, so it is "
+            "normalised; " + _list([f"{o} starts {o[:2]}" for o in rest]) + ", so they are not.")
+
+
+def _write_which_normalised(p):
+    options = _which_normalised_options(p)
+    best = [floating.is_normalised(o) for o in options].index(True)
+    return {
+        "prompt": f"Which one of these mantissas is normalised: {', '.join(options[:-1])} or "
+                  f"{options[-1]}? {FP_FORMAT}",
+        "options": options,
+        "answer": {"option": best},
+        "hint": "Look at the first two bits of each mantissa.",
+        "explanation": _normalised_working(options),
+    }
+
+
+def _check_which_normalised(p, item):
+    listed = _match(r"Which one of these mantissas is normalised: ([01]{8}), ([01]{8}), ([01]{8}) "
+                    r"or ([01]{8})\? " + re.escape(FP_FORMAT), item["prompt"]).groups()
+    options = item["options"]
+    if list(listed) != options:
+        return ["the options are not the mantissas the question lists"]
+    normal = [_normal(o) for o in options]
+    if normal.count(True) != 1:
+        return [f"{normal.count(True)} options are normalised, not exactly one"]
+    errors = [] if item["answer"]["option"] == normal.index(True) else [
+        "the marked option is not the normalised one"]
+    if item.get("explanation") != _normalised_working(options):
+        errors.append("the explanation's first two bits or verdicts are wrong")
+    return errors
+
+
+def _largest_working(m_bits: int, e_bits: int) -> tuple[str, Fraction]:
+    mbits, ebits = "0" + "1" * (m_bits - 1), "0" + "1" * (e_bits - 1)
+    mv = 1 - Fraction(1, 2 ** (m_bits - 1))
+    ev = 2 ** (e_bits - 1) - 1
+    value = mv * Fraction(2) ** ev
+    return (f"The largest mantissa is {mbits}, worth {_decimal(mv)}, and the largest exponent is "
+            f"{ebits}, worth {ev}, so the largest number is {_decimal(mv)} × 2^{ev} = "
+            f"{_decimal(value)}."), value
+
+
+def _largest_fact(bits: int) -> dict:
+    return _fact(
+        f"The largest value a {bits}-bit two's complement integer can hold is 0 followed by "
+        f"{bits - 1} ones, which is {2 ** (bits - 1) - 1}.",
+        f"What is the largest value a {bits}-bit two's complement integer can hold?")
+
+
+def _write_fp_largest(p):
+    m_bits, e_bits = p["mb"], p["eb"]
+    value = floating.decode("0" + "1" * (m_bits - 1), "0" + "1" * (e_bits - 1))
+    explanation, _ = _largest_working(m_bits, e_bits)
+    return _numeric(
+        "What is the largest positive number this floating point format can hold? "
+        f"{_fp_format(m_bits, e_bits)} Give the answer in denary.",
+        _decimal(value),
+        f"(2^{m_bits - 1} - 1)/2^{m_bits - 1} * 2^({2 ** (e_bits - 1) - 1})",
+        "Use the largest positive mantissa and the largest positive exponent.",
+        explanation) | _facts([MANTISSA_PLACES, _largest_fact(e_bits)])
+
+
+def _check_fp_largest(p, item):
+    m = _match(r"What is the largest positive number this floating point format can hold\? In "
+               r"this floating point format the mantissa is (\d+) bits and the exponent is (\d+) "
+               r"bits, both in two's complement, with the binary point after the first bit of the "
+               r"mantissa\. Give the answer in denary\.", item["prompt"])
+    m_bits, e_bits = int(m.group(1)), int(m.group(2))
+    explanation, value = _largest_working(m_bits, e_bits)
+    errors = _answer_errors(item, _decimal(value))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's largest mantissa, exponent or product is wrong")
+    return errors
+
+
+def _write_fp_compare(p):
+    a, b = _fp(p["m"], p["e"]), _fp(p["m2"], p["e2"])
+    va, vb = floating.decode(*a), floating.decode(*b)
+    letter = "A" if va > vb else "B"
+    return _short(
+        f"Which is larger, A or B, where {_ab_text(a, b)}? {FP_FORMAT} Give the letter.",
+        [letter],
+        "Work out each number's value from its mantissa and its exponent; the bigger mantissa is "
+        "not always the bigger number.",
+        f"A is {_decimal(va)} and B is {_decimal(vb)}, so {letter} is larger.")
+
+
+def _check_fp_compare(p, item):
+    m = _match(r"Which is larger, A or B, where " + FP_AB + r"\? " + re.escape(FP_FORMAT)
+               + r" Give the letter\.", item["prompt"])
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    if va == vb:
+        return ["A and B are worth the same"]
+    letter = "A" if va > vb else "B"
+    errors = _answer_errors(item, letter)
+    said = _explained(item, r"^A is (-?[\d.]+) and B is (-?[\d.]+), so ([AB]) is larger\.$")
+    if not said or (_num(said.group(1)), _num(said.group(2)), said.group(3)) != (va, vb, letter):
+        errors.append("the explanation's values or choice are wrong")
+    return errors
+
+
+def _gap_working(mantissa: str, exponent: str) -> tuple[str, Fraction]:
+    e = _signed_place_value(exponent)
+    gap = Fraction(1, 128) * Fraction(2) ** e
+    nxt = format(int(mantissa, 2) + 1, "08b")
+    return (f"The next larger mantissa after {mantissa} is {nxt}, one unit of the last place "
+            f"more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent "
+            f"{exponent} is {e}, so the gap is "
+            f"0.0078125 × 2^{e} = {_decimal(gap)}."), gap
+
+
+def _write_fp_gap(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    nxt = bases.to_twos_complement(p["m"] + 1, 8)
+    gap = floating.decode(nxt, exponent) - floating.decode(mantissa, exponent)
+    explanation, _ = _gap_working(mantissa, exponent)
+    return _numeric(
+        f"What is the difference between the number with mantissa {mantissa} and exponent "
+        f"{exponent} and the next larger number with the same exponent? {FP_FORMAT} Give the "
+        "answer in denary.",
+        _decimal(gap), f"1/128 * 2^({p['e']})",
+        "The next larger mantissa is one unit of the last place more; work out what that unit is "
+        "worth "
+        "after the exponent moves the binary point.",
+        explanation) | _facts([MANTISSA_PLACES, EXPONENT_PLACES])
+
+
+def _check_fp_gap(p, item):
+    m = _match(r"What is the difference between the number with mantissa ([01]{8}) and exponent "
+               r"([01]{4}) and the next larger number with the same exponent\? "
+               + re.escape(FP_FORMAT) + r" Give the answer in denary\.", item["prompt"])
+    if m.group(1) == "01111111":
+        return ["there is no larger mantissa with the same exponent"]
+    explanation, gap = _gap_working(m.group(1), m.group(2))
+    errors = _answer_errors(item, _decimal(gap))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's bit value, exponent or gap is wrong")
+    return errors
+
+
 def _encodable(value: Fraction) -> bool:
     try:
         floating.encode(value, 8, 4)
@@ -909,6 +1201,10 @@ MANTISSA_PLACES = _fact(
     "worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.",
     "In a two's complement fixed point mantissa with the binary point after the first bit, what "
     "is each bit worth?")
+EXPONENT_PLACES = _fact(
+    "In a 4-bit two's complement exponent the leftmost bit is worth -8 and the other bits are "
+    "worth 4, 2 and 1.",
+    "In a 4-bit two's complement exponent, what is each bit worth?")
 NORMALISED = _fact(
     "A floating point number with a two's complement mantissa is normalised when the first two "
     "bits of the mantissa are different: 01 for a positive number, 10 for a negative number.",
@@ -953,9 +1249,34 @@ FP_ESTABLISHED = {
 }
 
 
+# New forms record what their recheck established from the start, so they stay at version 1.
+FORM_ESTABLISHED = {
+    "fp-align-shift": "the number with the smaller exponent is the one named, the shift is the "
+                      "difference of the exponents, and the exponent values and shifted mantissa "
+                      "the explanation states are right.",
+    "fp-precision-loss": "the answer is the exact sum minus the value stored with the extra "
+                         "mantissa bits cut off, and the values, stored bits and difference the "
+                         "explanation states are right.",
+    "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
+                     "explanation states are right.",
+    "fp-which-normalised": "exactly one listed mantissa has first two bits that differ, it is the "
+                           "marked option, and the first two bits the explanation gives for each "
+                           "mantissa are right.",
+    "fp-largest-value": "the answer is the largest positive mantissa times 2 to the largest "
+                        "exponent, and the mantissa, exponent and product the explanation states "
+                        "are right.",
+    "fp-compare": "the letter names the number worth more, and the two values the explanation "
+                  "states are right.",
+    "fp-precision-gap": "the answer is the last mantissa bit's worth after the exponent is "
+                        "applied, and the exponent and gap the explanation states are right.",
+}
+
+
 def _note(slug: str) -> str:
     if slug in FP_ESTABLISHED:
         return ENGINE_NOTE + " The recheck established that " + FP_ESTABLISHED[slug]
+    if slug in FORM_ESTABLISHED:
+        return ENGINE_NOTE + " The recheck established that " + FORM_ESTABLISHED[slug]
     return ENGINE_NOTE
 
 
@@ -1072,6 +1393,45 @@ TEMPLATES = [
         Rule("the exponents differ, so lining them up is part of the work",
              lambda p: p["e"] != p["e2"])],
        difficulty=5, seconds=300, marks=3, facts=(MANTISSA_PLACES, NORMALISED)),
+    _t("fp-align-shift", "h", _write_fp_align, _check_fp_align,
+       [_MANTISSA, IntParam("e", -3, 5), IntParam("m2", -128, 127), IntParam("e2", -3, 5)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the exponents differ by 1 to 4", lambda p: 1 <= abs(p["e"] - p["e2"]) <= 4)],
+       difficulty=3, seconds=90, facts=(EXPONENT_PLACES,)),
+    _t("fp-precision-loss", "h", _write_fp_loss, _check_fp_loss,
+       [IntParam("m", 64, 127), IntParam("e", -1, 4), IntParam("m2", 64, 127),
+        IntParam("e2", -1, 4)],
+       [Rule("the exponents differ", lambda p: p["e"] != p["e2"]),
+        Rule("the exact sum needs more mantissa bits than fit",
+             lambda p: not _encodable(_value_of(p) + _value_of(p, "m2", "e2"))),
+        Rule("the sum's exponent fits in 4 bits",
+             lambda p: _value_of(p) + _value_of(p, "m2", "e2") < 128)],
+       difficulty=5, seconds=300, marks=2, kind="numeric",
+       facts=(MANTISSA_PLACES, EXPONENT_PLACES, NORMALISED)),
+    _t("fp-sum-denary", "h", _write_fp_sum_denary, _check_fp_sum_denary,
+       [_MANTISSA, IntParam("e", -1, 4), IntParam("m2", -128, 127), IntParam("e2", -1, 4)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the exponents differ", lambda p: p["e"] != p["e2"]),
+        Rule("the sum is not zero", lambda p: _value_of(p) + _value_of(p, "m2", "e2") != 0)],
+       difficulty=4, seconds=180, kind="numeric", facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-which-normalised", "g", _write_which_normalised, _check_which_normalised,
+       [IntParam("good", -128, 127), IntParam("b1", 1, 63), IntParam("b2", -64, -1),
+        IntParam("b3", -64, 63, exclude=(0,)), IntParam("order", 0, 23)],
+       [Rule("the right answer is normalised", lambda p: _normalised_int(p["good"])),
+        Rule("the other three differ", lambda p: len({p["b1"], p["b2"], p["b3"]}) == 3)],
+       difficulty=2, seconds=60, kind="multiple_choice", facts=(NORMALISED,)),
+    _t("fp-largest-value", "g", _write_fp_largest, _check_fp_largest,
+       [IntParam("mb", 5, 8), IntParam("eb", 3, 5)], difficulty=3, seconds=120, kind="numeric"),
+    _t("fp-compare", "g", _write_fp_compare, _check_fp_compare,
+       [_MANTISSA, IntParam("e", -2, 4), IntParam("m2", -128, 127), IntParam("e2", -2, 4)],
+       [_NORMALISED, Rule("the second mantissa is normalised", lambda p: _normalised_int(p["m2"])),
+        Rule("the bigger mantissa is the smaller number",
+             lambda p: (p["m"] > p["m2"]) != (_value_of(p) > _value_of(p, "m2", "e2"))
+             and _value_of(p) != _value_of(p, "m2", "e2"))],
+       difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-precision-gap", "g", _write_fp_gap, _check_fp_gap,
+       [IntParam("m", 64, 126), IntParam("e", -3, 5)], difficulty=4, seconds=150,
+       kind="numeric"),
     _t("shifts", "i", _write_shift, _check_shift,
        [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("kind", 1, 3)],
        [Rule("the shift changes the number", lambda p: bases.shift(
@@ -1126,6 +1486,25 @@ LOOK_ALIKE = {
     "cs-hex-largest": ("hexadecimal-largest",),
     "cs-hex-digit-value": ("hexadecimal-digit-value",),
     "cs-hex-digits-needed": ("hexadecimal-digits-needed",),
+    "cs-fp-align": ("fp-align-shift",),
+    "cs-fp-precision": ("fp-precision-loss",),
+    "cs-fp-denary": ("fp-sum-denary",),
+    "cs-recursion-calls": ("recursion-call-count",),
+    "cs-recursion-missing-base": ("recursion-missing-base",),
+    "cs-fp-which-normalised": ("fp-which-normalised",),
+    "cs-fp-largest": ("fp-largest-value",),
+    "cs-fp-compare": ("fp-compare",),
+    "cs-fp-gap": ("fp-precision-gap",),
+    "cs-sched-waiting": ("sched-waiting",),
+    "cs-sched-which": ("sched-which-algorithm",),
+    "cs-sched-saving": ("sched-sjf-saving",),
+    "cs-sched-switches": ("rr-switches",),
+    "cs-sched-running-at": ("srt-running-at",),
+    "cs-sql-which-condition": ("sql-which-condition",),
+    "cs-sql-join-town": ("sql-join-town",),
+    "cs-lmc-machine-code": ("lmc-machine-code",),
+    "cs-lmc-memory": ("lmc-mailbox-after",),
+    "cs-lmc-missing-input": ("lmc-missing-input",),
     "cs-boolean-which-row": ("boolean-which-row",),
     "cs-gate-find-input": ("gate-find-input",),
     "cs-scope-start-value": ("scope-start-value",),

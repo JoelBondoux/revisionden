@@ -1,0 +1,415 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-01",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 20 first, this Little Man Computer program outputs 32. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 7",
+    "code_language": "lmc",
+    "answer": { "accepted": ["19"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 20 - 7, so the second input is 32 - 20 + 7 = 19.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-02",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 41 first, this Little Man Computer program outputs 69. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 4",
+    "code_language": "lmc",
+    "answer": { "accepted": ["32"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 41 - 4, so the second input is 69 - 41 + 4 = 32.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-03",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 19 first, this Little Man Computer program outputs 35. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 20",
+    "code_language": "lmc",
+    "answer": { "accepted": ["36"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 19 - 20, so the second input is 35 - 19 + 20 = 36.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-04",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 30 first, this Little Man Computer program outputs 70. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 1",
+    "code_language": "lmc",
+    "answer": { "accepted": ["41"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 30 - 1, so the second input is 70 - 30 + 1 = 41.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-05",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 33 first, this Little Man Computer program outputs 32. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 10",
+    "code_language": "lmc",
+    "answer": { "accepted": ["9"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 33 - 10, so the second input is 32 - 33 + 10 = 9.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-06",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 10 first, this Little Man Computer program outputs 16. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 13",
+    "code_language": "lmc",
+    "answer": { "accepted": ["19"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 10 - 13, so the second input is 16 - 10 + 13 = 19.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-07",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-missing-input",
+    "expected_seconds": 120,
+    "prompt": "Given the input 45 first, this Little Man Computer program outputs 81. What was its second input?",
+    "look_alike": "cs-lmc-missing-input",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 3",
+    "code_language": "lmc",
+    "answer": { "accepted": ["39"] },
+    "marks": 1,
+    "hint": "Work out what the program does with its two inputs, then undo it.",
+    "explanation": "Its output is the second input + 45 - 3, so the second input is 81 - 45 + 3 = 39.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-missing-input", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-missing-input v1",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-missing-input (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T05:10:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that that second input makes the program output the stated number, and the working the explanation states is right."
+        }
+      ]
+    }
+  }
+]

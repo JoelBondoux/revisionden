@@ -52,6 +52,13 @@ test('the TypeScript test job stops at about twice its usual 13-17 minutes (G19)
   assert.ok(minutes >= 25 && minutes <= 35, `typescript timeout-minutes is ${minutes}`);
 });
 
+test('the maths engine test job stops at about twice its usual 12-15 minutes (G23)', () => {
+  // #859 was cancelled at the old 20-minute limit once the suite passed 8,000 tests.
+  const ci = jobsOf(readFileSync(new URL('ci.yml', dir), 'utf8'));
+  const minutes = limit(ci.find((j) => j.id === 'python').block);
+  assert.ok(minutes >= 25 && minutes <= 35, `python timeout-minutes is ${minutes}`);
+});
+
 test('a request to the deployed maths engine gets HTTP 504 after 30 seconds (G21)', () => {
   // uvicorn has no request time limit, so without this a runaway check keeps its caller waiting
   // until the platform default of 300 s (the check itself is not stopped). The heaviest working
