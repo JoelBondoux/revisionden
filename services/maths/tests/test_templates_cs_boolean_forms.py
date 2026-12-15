@@ -255,3 +255,18 @@ def test_no_answer_slot_holds_more_than_two_of_the_seven():
     # Lead 2026-12-15: an answer slot used three or more times out of seven can be learnt.
     places = [i["answer"]["option"] for i in generate(_template("rule-apply"), 7, NOW)]
     assert max(places.count(k) for k in range(4)) <= 2, places
+
+
+def test_the_wrong_row_answer_comes_from_the_cs_engine_and_the_recheck_does_not(monkeypatch):
+    # Codex review on #984: the writer and the recheck must not share an evaluator, or a shared
+    # mistake would pass. Break the engine's evaluator: every item must then fail, either while
+    # writing (no letter gives one difference) or at its recheck.
+    from app.cs import logic
+    from app.templates.core import GenerationError
+
+    real = logic.evaluate
+    monkeypatch.setattr(logic, "evaluate", lambda tree, values: 1 - real(tree, values))
+    template = _template("rule-wrong-row")
+    for seed in range(1, 8):
+        with pytest.raises((GenerationError, ValueError)):
+            make_item(template, seed, NOW)
