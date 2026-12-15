@@ -48,13 +48,14 @@ import {
 import { SetComplete } from './SetComplete';
 import { typedRow, UnreadableLineNote } from './unreadable';
 
-/** What read aloud says for the feedback box: the verdict, the answer and the explanation. */
+/** What read aloud says for the feedback box: the verdict, the answer or note, and the explanation. */
 function feedbackSpeech(result: LearnAttemptResponse): string {
   const feedback = result.feedback;
   const parts = [
     result.correct ? (result.helped ? 'Correct, with help.' : 'Correct!') : 'Not quite.',
   ];
   if (!result.correct && feedback) parts.push(`Answer: ${feedback.correctAnswer}.`);
+  if (result.correct && feedback?.note) parts.push(feedback.note);
   if (feedback?.explanation) parts.push(feedback.explanation);
   return parts.join(' ');
 }
@@ -97,6 +98,12 @@ function Feedback({
             Answer: <MathText text={feedback.correctAnswer} subject={item.topicId} />
           </p>
         )
+      )}
+      {result.correct && feedback?.note && (
+        // F53: a right answer that matched an also-accepted value ("−4" for "the deceleration").
+        <p className="feedback__note">
+          <MathText text={feedback.note} subject={item.topicId} />
+        </p>
       )}
       {!result.correct && typeof wrongLine === 'number' && (
         <p>Line {wrongLine + 1} is where it first goes wrong.</p>

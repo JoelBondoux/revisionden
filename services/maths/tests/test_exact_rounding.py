@@ -187,3 +187,36 @@ def test_a_number_too_long_to_write_out_is_an_error_never_an_approval():
     longer = f"{B}^50 * {B}^50 * {B}^50"                   # 6,151 digits
     assert refused("value", f"{longer} + 1", expression=longer, decimal_places=0)
     assert refused("value", longer, expression=longer, decimal_places=0)
+
+
+# --- the fallback is bounded (S6, the Newton-Raphson exact path) -----------------------------------
+
+def _half_in_disguise(terms: int):
+    """3/2 written so that no figures show it: log 8 / log 4, plus pairs that cancel."""
+    from sympy import Rational, log
+    value = log(8) / log(4)
+    for k in range(2, 2 + terms):
+        value += log(k) / log(k * k) - Rational(1, 2)
+    return value
+
+
+def test_a_small_value_on_a_boundary_in_disguise_is_still_simplified():
+    from app import content_check
+    assert str(content_check._rounded(_half_in_disguise(0), {"decimal_places": 0})) == "2"
+    assert str(content_check._rounded(_half_in_disguise(3), {"decimal_places": 0})) == "2"
+
+
+def test_a_large_value_that_figures_do_not_decide_is_refused_without_simplifying(monkeypatch):
+    """What bounds the work: simplifying is only tried on a small expression. On a large one it
+    can take minutes (36 seconds measured at 146 operations), so the value is refused."""
+    from sympy import count_ops
+    from app import content_check
+    value = _half_in_disguise(60)
+    assert count_ops(value) > content_check.MAX_SIMPLIFIED
+
+    def never(*args, **kwargs):
+        raise AssertionError("simplify was called on a large expression")
+
+    monkeypatch.setattr(content_check, "simplify", never)
+    with pytest.raises(ValueError, match="too close to a rounding boundary"):
+        content_check._rounded(value, {"decimal_places": 0})

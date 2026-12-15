@@ -3571,3 +3571,381 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation energy transferred in stretching = 0.5 × spring constant × extension², rearrange it to find extension², then take the square root.
 - **Marks (3):** M1 for 1.2 ÷ (0.5 × 240); M1 for √0.01; A1 for 0.1
 - Seed 5, difficulty 4, `gcse-physics-1-1-1-t-elastic-energy-find-extension-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-from-rest-find-acceleration (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 12 m/s after travelling 18 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 4 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 12² ÷ (2 × 18) = 4 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for 12² ÷ (2 × 18); A1 for 4
+- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 10 m/s after travelling 10 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 5 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 10² ÷ (2 × 10) = 5 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for 10² ÷ (2 × 10); A1 for 5
+- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 14 m/s after travelling 98 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 14² ÷ (2 × 98) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for 14² ÷ (2 × 98); A1 for 1
+- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 16 m/s after travelling 128 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 16² ÷ (2 × 128) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for 16² ÷ (2 × 128); A1 for 1
+- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 4 m/s after travelling 8 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 4² ÷ (2 × 8) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for 4² ÷ (2 × 8); A1 for 1
+- Seed 6, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-from-rest-find-distance (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car starts from rest and speeds up along a straight road with a uniform acceleration of 2 m/s² until it reaches 8 m/s. Calculate the distance the car travels. Give your answer in metres (m).
+
+- **Answer:** 16 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 8² ÷ (2 × 2) = 16 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 8² ÷ (2 × 2); A1 for 16
+- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car starts from rest and speeds up along a straight road with a uniform acceleration of 5 m/s² until it reaches 30 m/s. Calculate the distance the car travels. Give your answer in metres (m).
+
+- **Answer:** 90 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 30² ÷ (2 × 5) = 90 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 30² ÷ (2 × 5); A1 for 90
+- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car starts from rest and speeds up along a straight road with a uniform acceleration of 4 m/s² until it reaches 16 m/s. Calculate the distance the car travels. Give your answer in metres (m).
+
+- **Answer:** 32 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 16² ÷ (2 × 4) = 32 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 16² ÷ (2 × 4); A1 for 32
+- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car starts from rest and speeds up along a straight road with a uniform acceleration of 3 m/s² until it reaches 12 m/s. Calculate the distance the car travels. Give your answer in metres (m).
+
+- **Answer:** 24 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 12² ÷ (2 × 3) = 24 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 12² ÷ (2 × 3); A1 for 24
+- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car starts from rest and speeds up along a straight road with a uniform acceleration of 3 m/s² until it reaches 6 m/s. Calculate the distance the car travels. Give your answer in metres (m).
+
+- **Answer:** 6 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 6² ÷ (2 × 3) = 6 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 6² ÷ (2 × 3); A1 for 6
+- Seed 6, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car starts from rest and speeds up along a straight road with a uniform acceleration of 4 m/s² over a distance of 32 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 16 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 4 × 32 = 256, so final velocity = √256 = 16 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 2 × 4 × 32; M1 for √256; A1 for 16
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car starts from rest and speeds up along a straight road with a uniform acceleration of 1 m/s² over a distance of 50 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 10 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 50 = 100, so final velocity = √100 = 10 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 2 × 1 × 50; M1 for √100; A1 for 10
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car starts from rest and speeds up along a straight road with a uniform acceleration of 5 m/s² over a distance of 90 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 30 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 5 × 90 = 900, so final velocity = √900 = 30 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 2 × 5 × 90; M1 for √900; A1 for 30
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car starts from rest and speeds up along a straight road with a uniform acceleration of 2 m/s² over a distance of 169 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 26 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 2 × 169 = 676, so final velocity = √676 = 26 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 2 × 2 × 169; M1 for √676; A1 for 26
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car starts from rest and speeds up along a straight road with a uniform acceleration of 1 m/s² over a distance of 8 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 4 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 8 = 16, so final velocity = √16 = 4 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 2 × 1 × 8; M1 for √16; A1 for 4
+- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-find-acceleration (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car travelling along a straight road speeds up from 6 m/s to 14 m/s with uniform acceleration over a distance of 80 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (14² − 6²) ÷ (2 × 80) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for (14² − 6²) ÷ (2 × 80); A1 for 1
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car travelling along a straight road speeds up from 6 m/s to 16 m/s with uniform acceleration over a distance of 110 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (16² − 6²) ÷ (2 × 110) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for (16² − 6²) ÷ (2 × 110); A1 for 1
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car travelling along a straight road speeds up from 2 m/s to 18 m/s with uniform acceleration over a distance of 32 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 5 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (18² − 2²) ÷ (2 × 32) = 5 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for (18² − 2²) ÷ (2 × 32); A1 for 5
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car travelling along a straight road speeds up from 9 m/s to 19 m/s with uniform acceleration over a distance of 140 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 1 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (19² − 9²) ÷ (2 × 140) = 1 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for (19² − 9²) ÷ (2 × 140); A1 for 1
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car travelling along a straight road speeds up from 8 m/s to 10 m/s with uniform acceleration over a distance of 6 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
+
+- **Answer:** 3 m/s²
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so acceleration = (final velocity² − initial velocity²) ÷ (2 × distance) = (10² − 8²) ÷ (2 × 6) = 3 m/s².
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
+- **Marks (2):** M1 for (10² − 8²) ÷ (2 × 6); A1 for 3
+- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-acceleration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-find-distance (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car travelling along a straight road speeds up from 2 m/s to 8 m/s with a uniform acceleration of 3 m/s². Calculate the distance the car travels while it speeds up. Give your answer in metres (m).
+
+- **Answer:** 10 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so distance = (final velocity² − initial velocity²) ÷ (2 × acceleration) = (8² − 2²) ÷ (2 × 3) = 10 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for (8² − 2²) ÷ (2 × 3); A1 for 10
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car travelling along a straight road speeds up from 5 m/s to 15 m/s with a uniform acceleration of 4 m/s². Calculate the distance the car travels while it speeds up. Give your answer in metres (m).
+
+- **Answer:** 25 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so distance = (final velocity² − initial velocity²) ÷ (2 × acceleration) = (15² − 5²) ÷ (2 × 4) = 25 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for (15² − 5²) ÷ (2 × 4); A1 for 25
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car travelling along a straight road speeds up from 3 m/s to 7 m/s with a uniform acceleration of 5 m/s². Calculate the distance the car travels while it speeds up. Give your answer in metres (m).
+
+- **Answer:** 4 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so distance = (final velocity² − initial velocity²) ÷ (2 × acceleration) = (7² − 3²) ÷ (2 × 5) = 4 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for (7² − 3²) ÷ (2 × 5); A1 for 4
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car travelling along a straight road speeds up from 7 m/s to 13 m/s with a uniform acceleration of 2 m/s². Calculate the distance the car travels while it speeds up. Give your answer in metres (m).
+
+- **Answer:** 30 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so distance = (final velocity² − initial velocity²) ÷ (2 × acceleration) = (13² − 7²) ÷ (2 × 2) = 30 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for (13² − 7²) ÷ (2 × 2); A1 for 30
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car travelling along a straight road speeds up from 8 m/s to 10 m/s with a uniform acceleration of 1 m/s². Calculate the distance the car travels while it speeds up. Give your answer in metres (m).
+
+- **Answer:** 18 m
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so distance = (final velocity² − initial velocity²) ÷ (2 × acceleration) = (10² − 8²) ÷ (2 × 1) = 18 m.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for (10² − 8²) ÷ (2 × 1); A1 for 18
+- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-3-4-4-uniform-acceleration-find-final-velocity (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car travelling along a straight road at 4 m/s speeds up with a uniform acceleration of 2 m/s² over a distance of 45 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 14 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so final velocity² = initial velocity² + 2 × acceleration × distance = 4² + 2 × 2 × 45 = 196, so final velocity = √196 = 14 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 4² + 2 × 2 × 45; M1 for √196; A1 for 14
+- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-final-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car travelling along a straight road at 5 m/s speeds up with a uniform acceleration of 3 m/s² over a distance of 16 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 11 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so final velocity² = initial velocity² + 2 × acceleration × distance = 5² + 2 × 3 × 16 = 121, so final velocity = √121 = 11 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 5² + 2 × 3 × 16; M1 for √121; A1 for 11
+- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-final-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car travelling along a straight road at 3 m/s speeds up with a uniform acceleration of 5 m/s² over a distance of 4 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 7 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so final velocity² = initial velocity² + 2 × acceleration × distance = 3² + 2 × 5 × 4 = 49, so final velocity = √49 = 7 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 3² + 2 × 5 × 4; M1 for √49; A1 for 7
+- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-final-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car travelling along a straight road at 5 m/s speeds up with a uniform acceleration of 1 m/s² over a distance of 12 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 7 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so final velocity² = initial velocity² + 2 × acceleration × distance = 5² + 2 × 1 × 12 = 49, so final velocity = √49 = 7 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 5² + 2 × 1 × 12; M1 for √49; A1 for 7
+- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-final-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car travelling along a straight road at 4 m/s speeds up with a uniform acceleration of 5 m/s² over a distance of 24 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 16 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so final velocity² = initial velocity² + 2 × acceleration × distance = 4² + 2 × 5 × 24 = 256, so final velocity = √256 = 16 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
+- **Marks (3):** M1 for 4² + 2 × 5 × 24; M1 for √256; A1 for 16
+- Seed 5, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-final-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-6-4-1-power-current-squared-find-power (gcse-physics-6-4-1, 5 questions)
+
+### 1. A current of 3 A flows through a resistor of resistance 29 Ω. Calculate the power of the resistor. Give your answer in watts (W).
+
+- **Answer:** 261 W
+- **Explanation:** Power = current² × resistance = 3² × 29 = 261 W.
+- **Hint:** Use the equation power = current² × resistance.
+- **Marks (2):** M1 for 3² × 29; A1 for 261
+- Seed 1, difficulty 2, `gcse-physics-6-4-1-t-power-current-squared-find-power-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 2. A current of 5 A flows through a resistor of resistance 22 Ω. Calculate the power of the resistor. Give your answer in watts (W).
+
+- **Answer:** 550 W
+- **Explanation:** Power = current² × resistance = 5² × 22 = 550 W.
+- **Hint:** Use the equation power = current² × resistance.
+- **Marks (2):** M1 for 5² × 22; A1 for 550
+- Seed 2, difficulty 2, `gcse-physics-6-4-1-t-power-current-squared-find-power-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 3. A current of 8 A flows through a resistor of resistance 16 Ω. Calculate the power of the resistor. Give your answer in watts (W).
+
+- **Answer:** 1024 W
+- **Explanation:** Power = current² × resistance = 8² × 16 = 1024 W.
+- **Hint:** Use the equation power = current² × resistance.
+- **Marks (2):** M1 for 8² × 16; A1 for 1024
+- Seed 3, difficulty 2, `gcse-physics-6-4-1-t-power-current-squared-find-power-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 4. A current of 7 A flows through a resistor of resistance 19 Ω. Calculate the power of the resistor. Give your answer in watts (W).
+
+- **Answer:** 931 W
+- **Explanation:** Power = current² × resistance = 7² × 19 = 931 W.
+- **Hint:** Use the equation power = current² × resistance.
+- **Marks (2):** M1 for 7² × 19; A1 for 931
+- Seed 4, difficulty 2, `gcse-physics-6-4-1-t-power-current-squared-find-power-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 5. A current of 9 A flows through a resistor of resistance 31 Ω. Calculate the power of the resistor. Give your answer in watts (W).
+
+- **Answer:** 2511 W
+- **Explanation:** Power = current² × resistance = 9² × 31 = 2511 W.
+- **Hint:** Use the equation power = current² × resistance.
+- **Marks (2):** M1 for 9² × 31; A1 for 2511
+- Seed 5, difficulty 2, `gcse-physics-6-4-1-t-power-current-squared-find-power-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+## gcse-physics-6-4-1-power-current-squared-find-resistance (gcse-physics-6-4-1, 5 questions)
+
+### 1. A current of 9 A flows through a resistor. The power of the resistor is 3240 W. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 40 Ω
+- **Explanation:** Power = current² × resistance, so resistance = power ÷ current² = 3240 ÷ 9² = 40 Ω.
+- **Hint:** Use the equation power = current² × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 3240 ÷ 9²; A1 for 40
+- Seed 1, difficulty 3, `gcse-physics-6-4-1-t-power-current-squared-find-resistance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 2. A current of 3 A flows through a resistor. The power of the resistor is 108 W. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 12 Ω
+- **Explanation:** Power = current² × resistance, so resistance = power ÷ current² = 108 ÷ 3² = 12 Ω.
+- **Hint:** Use the equation power = current² × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 108 ÷ 3²; A1 for 12
+- Seed 2, difficulty 3, `gcse-physics-6-4-1-t-power-current-squared-find-resistance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 3. A current of 7 A flows through a resistor. The power of the resistor is 1764 W. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 36 Ω
+- **Explanation:** Power = current² × resistance, so resistance = power ÷ current² = 1764 ÷ 7² = 36 Ω.
+- **Hint:** Use the equation power = current² × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 1764 ÷ 7²; A1 for 36
+- Seed 3, difficulty 3, `gcse-physics-6-4-1-t-power-current-squared-find-resistance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 4. A current of 5 A flows through a resistor. The power of the resistor is 500 W. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 20 Ω
+- **Explanation:** Power = current² × resistance, so resistance = power ÷ current² = 500 ÷ 5² = 20 Ω.
+- **Hint:** Use the equation power = current² × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 500 ÷ 5²; A1 for 20
+- Seed 4, difficulty 3, `gcse-physics-6-4-1-t-power-current-squared-find-resistance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 5. A current of 5 A flows through a resistor. The power of the resistor is 875 W. Calculate the resistance of the resistor. Give your answer in ohms (Ω).
+
+- **Answer:** 35 Ω
+- **Explanation:** Power = current² × resistance, so resistance = power ÷ current² = 875 ÷ 5² = 35 Ω.
+- **Hint:** Use the equation power = current² × resistance, then rearrange it to make resistance the subject.
+- **Marks (2):** M1 for 875 ÷ 5²; A1 for 35
+- Seed 5, difficulty 3, `gcse-physics-6-4-1-t-power-current-squared-find-resistance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+## gcse-physics-6-4-1-power-current-squared-find-current (gcse-physics-6-4-1, 5 questions)
+
+### 1. A resistor of resistance 30 Ω has a power of 1470 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 7 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1470 ÷ 30 = 49, so current = √49 = 7 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 1470 ÷ 30; M1 for √49; A1 for 7
+- Seed 1, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 2. A resistor of resistance 5 Ω has a power of 45 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 3 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 45 ÷ 5 = 9, so current = √9 = 3 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 45 ÷ 5; M1 for √9; A1 for 3
+- Seed 3, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 3. A resistor of resistance 16 Ω has a power of 256 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 4 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 256 ÷ 16 = 16, so current = √16 = 4 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 256 ÷ 16; M1 for √16; A1 for 4
+- Seed 4, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 4. A resistor of resistance 14 Ω has a power of 1134 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 9 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1134 ÷ 14 = 81, so current = √81 = 9 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 1134 ÷ 14; M1 for √81; A1 for 9
+- Seed 9, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-09`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+
+### 5. A resistor of resistance 25 Ω has a power of 1600 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 8 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1600 ÷ 25 = 64, so current = √64 = 8 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 1600 ÷ 25; M1 for √64; A1 for 8
+- Seed 10, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-10`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
