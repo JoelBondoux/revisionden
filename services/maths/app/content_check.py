@@ -52,7 +52,8 @@ from typing import Callable, TextIO
 from sympy import N, Rational, sstr
 
 from app import (
-    calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
+    calculus, complex_numbers, coordinate, differential, equation, facts, functions, matrices,
+    matrix_choice,
     partial_fractions, polynomial_roots, sequences, trigonometry,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
@@ -288,7 +289,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 # is held to the form the item asks for.
 _METHODS = {
     **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
-    **sequences.KINDS, **trigonometry.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS, **differential.KINDS,
 }
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}

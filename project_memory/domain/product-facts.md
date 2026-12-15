@@ -1113,7 +1113,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
   point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
-  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
+  are refused, c e^x passes). Second order and coupled equations (S6, 2026-12-15,
+  `services/maths/app/differential.py`): `second_order_equation` checks a solution of
+  a y'' + b y' + c y = f(x) with number coefficients, and `coupled_equations` checks one of a pair
+  x' = a x + b y + f, y' = c x + d y + g. A particular solution needs two conditions that fix
+  exactly one solution (else the check is refused); a general solution needs exactly two
+  arbitrary constants that can give every solution, written as A u + B v + p or as amplitude and
+  phase (R sin(wt + k)); A^2 or e^A in place of a constant is not passed. Not decided, so
+  refused: a letter in a coefficient, a right-hand side not defined for every x, and (a limit
+  of the reader) a root inside an exponent such as e^(x sqrt(2)). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot

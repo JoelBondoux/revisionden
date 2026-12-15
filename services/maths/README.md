@@ -263,7 +263,8 @@ coefficients, which is what the topic is.
 A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
 `integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
 `differential_equation`,
-`compose`, `inverse` and `partial_fractions`. The engine works the
+`compose`, `inverse` and `partial_fractions`; and (`app/differential.py`) `second_order_equation`
+and `coupled_equations`. The engine works the
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".

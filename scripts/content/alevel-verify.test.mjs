@@ -331,6 +331,123 @@ test('tangent, implicit and parametric items send the curve as the question give
   assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
 });
 
+test('a second order equation item sends its coefficients and conditions', () => {
+  const particular = worked(
+    {
+      method: 'second_order_equation',
+      coefficients: ['1', '-3', '2'],
+      conditions: [
+        { at: '0', value: '1' },
+        { at: '0', gradient: '0' },
+      ],
+    },
+    { expression: '2e^x - e^(2x)', subject: 'y' },
+  );
+  assert.ok(schemaOk(particular), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(particular), [
+    {
+      id: 'w-1',
+      kind: 'second_order_equation',
+      coefficients: ['1', '-3', '2'],
+      conditions: [
+        { at: '0', value: '1' },
+        { at: '0', gradient: '0' },
+      ],
+      answer: '2e^x - e^(2x)',
+      subject: 'y',
+    },
+  ]);
+  const general = worked(
+    {
+      method: 'second_order_equation',
+      coefficients: ['1', '0', '4'],
+      rhs: '8',
+      variable: 't',
+      dependent: 'x',
+    },
+    { expression: 'A cos(2t) + B sin(2t) + 2', subject: 'x' },
+  );
+  assert.ok(schemaOk(general), JSON.stringify(validators.item.errors));
+  const bad = (verify) => schemaOk(worked(verify, { expression: 'x' }));
+  assert.equal(bad({ method: 'second_order_equation' }), false);
+  assert.equal(bad({ method: 'second_order_equation', coefficients: ['1', '2'] }), false);
+  assert.equal(
+    bad({
+      method: 'second_order_equation',
+      coefficients: ['1', '0', '4'],
+      conditions: [{ at: '0', value: '1' }],
+    }),
+    false,
+  );
+  assert.equal(
+    bad({
+      method: 'second_order_equation',
+      coefficients: ['1', '0', '4'],
+      conditions: [{ at: '0', value: '1', gradient: '1' }, { at: '0' }],
+    }),
+    false,
+  );
+  assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
+});
+
+test('a coupled equations item sends the pair, which one is found and the start', () => {
+  const particular = worked(
+    {
+      method: 'coupled_equations',
+      matrix: [
+        ['1', '2'],
+        ['3', '2'],
+      ],
+      find: 'x',
+      initial: { at: '0', values: ['2', '1'] },
+    },
+    { expression: '6e^(4t)/5 + 4e^(-t)/5', subject: 'x' },
+  );
+  assert.ok(schemaOk(particular), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(particular), [
+    {
+      id: 'w-1',
+      kind: 'coupled_equations',
+      matrix: [
+        ['1', '2'],
+        ['3', '2'],
+      ],
+      find: 'x',
+      initial: { at: '0', values: ['2', '1'] },
+      answer: '6e^(4t)/5 + 4e^(-t)/5',
+      subject: 'x',
+    },
+  ]);
+  const general = worked(
+    {
+      method: 'coupled_equations',
+      matrix: [
+        ['0', '-1'],
+        ['1', '0'],
+      ],
+      forcing: ['t', '0'],
+      variable: 't',
+      dependents: ['p', 'q'],
+      find: 'q',
+    },
+    { expression: 'A sin(t) - B cos(t) + t', subject: 'q' },
+  );
+  assert.ok(schemaOk(general), JSON.stringify(validators.item.errors));
+  const bad = (verify) => schemaOk(worked(verify, { expression: 'x' }));
+  const matrix = [
+    ['1', '2'],
+    ['3', '2'],
+  ];
+  assert.equal(bad({ method: 'coupled_equations', matrix }), false);
+  assert.equal(bad({ method: 'coupled_equations', find: 'x' }), false);
+  assert.equal(bad({ method: 'coupled_equations', matrix: [['1', '2']], find: 'x' }), false);
+  assert.equal(
+    bad({ method: 'coupled_equations', matrix, find: 'x', initial: { at: '0', values: ['1'] } }),
+    false,
+  );
+  assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
+});
+
 test('a differential equation item sends the equation and the point', () => {
   const particular = worked(
     { method: 'differential_equation', rhs: '2y', through: ['0', '3'] },
