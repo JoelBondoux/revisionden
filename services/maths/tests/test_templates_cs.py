@@ -195,6 +195,7 @@ RULE_TEMPLATES = {
     "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
     "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
+    "mask-which-op", "shift-before",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
     "hexadecimal-to-denary", "hexadecimal-largest", "hexadecimal-digit-value",
@@ -281,7 +282,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
-DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
+DENARY_RESULTS = {"binary-to-denary", "binary-leftmost-one", "twos-complement-to-denary",
+                  "hexadecimal-to-denary",
                   "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
                   "fp-sum-denary", "fp-largest-value", "fp-precision-gap"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
@@ -459,6 +461,11 @@ LOOK_ALIKE = {
     "cs-sql-which-condition": {"sql-which-condition"},
     "cs-sql-join-town": {"sql-join-town"},
 
+    # 1.4.1 (b)
+    "cs-bin-largest": {"binary-largest"},
+    "cs-bin-leftmost-one": {"binary-leftmost-one"},
+    "cs-bits-needed": {"bits-needed"},
+
     # 1.4.1 (e)
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
     "cs-hex-largest": {"hexadecimal-largest"},
@@ -475,6 +482,10 @@ LOOK_ALIKE = {
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
+
+    # 1.4.1 (i)
+    "cs-mask-which-op": {"mask-which-op"},
+    "cs-shift-before": {"shift-before"},
 
     # 1.4.2 (c)
     "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
@@ -815,6 +826,62 @@ def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change)
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
         assert _recheck_with(slug, seed, lambda _: changed), seed
 
+# Lead 2026-12-15: more forms on 1.4.1 (b) toward 10 families, each a different thing asked and
+# each its own family. Binary place values are course content, so these declare no facts.
+BINARY_FORMS = {"binary-largest": "cs-bin-largest", "binary-leftmost-one": "cs-bin-leftmost-one",
+                "bits-needed": "cs-bits-needed"}
+
+
+@pytest.mark.parametrize("slug", list(BINARY_FORMS))
+def test_each_new_binary_form_sits_on_1_4_1_b_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-b" and template.look_alike == BINARY_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_largest_binary_number_is_the_marked_option_and_the_first_four_bits_do_not_decide():
+    for item in generate(_template("binary-largest"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        assert item["prompt"].endswith(", ".join(item["options"][:-1]) + f" or {item['options'][-1]}?")
+        assert all(re.fullmatch(r"[01]{8}", o) for o in item["options"])
+        values = [int(o, 2) for o in item["options"]]
+        assert len(set(values)) == 4
+        assert item["answer"]["option"] == values.index(max(values))
+        runner_up = sorted(values)[-2]
+        assert runner_up >> 4 == max(values) >> 4, item["options"]  # same left-hand four bits
+
+
+def test_the_leftmost_one_is_worth_its_place_value():
+    seen = set()
+    for item in generate(_template("binary-leftmost-one"), 7, NOW):
+        bits = re.search(r"binary number ([01]{8}), what is the leftmost 1 worth", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == 2 ** (7 - bits.index("1"))
+        assert bits.count("1") >= 2  # another 1 to the right, so the place matters
+        seen.add(bits.index("1"))
+    assert len(seen) >= 3
+
+
+def test_bits_needed_counts_binary_digits():
+    seen = set()
+    for item in generate(_template("bits-needed"), 7, NOW):
+        n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(n.bit_length())]
+        seen.add(n.bit_length())
+    assert len(seen) >= 3
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-largest", lambda i: {**i, "explanation": re.sub(r"\d+", lambda m: str(int(m.group()) + 1), i["explanation"], count=1)}),
+    ("binary-leftmost-one", lambda i: {**i, "explanation": re.sub(r"(\d+)s place", lambda m: f"{int(m.group(1)) * 2}s place", i["explanation"], count=1)}),
+    ("bits-needed", lambda i: {**i, "explanation": re.sub(r"reach only (\d+)", lambda m: f"reach only {int(m.group(1)) + 2}", i["explanation"], count=1)}),
+])
+def test_a_wrong_number_in_a_new_binary_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
 # Lead 2026-12-10: three more forms on 1.4.1 (h) (ceiling 4), each its own family. The denary
 # answer form is the weakest (a different answer format only) and was built last.
 FP_FORMS = {"fp-align-shift": "cs-fp-align", "fp-precision-loss": "cs-fp-precision",
@@ -1002,3 +1069,57 @@ def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change
         for text in (item["hint"], item["explanation"]):
             assert "only in its last bit" not in text and "differ by the last bit" not in text
         assert "one unit of the last place" in item["explanation"]
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (i) toward 10 families, each a different thing asked and
+# each its own family; they declare the same facts as the forward forms.
+SHIFT_MASK_FORMS = {"mask-which-op": "cs-mask-which-op", "shift-before": "cs-shift-before"}
+
+
+@pytest.mark.parametrize("slug", list(SHIFT_MASK_FORMS))
+def test_each_new_shift_or_mask_form_sits_on_1_4_1_i_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-i"
+    assert template.look_alike == SHIFT_MASK_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_exactly_one_operation_turns_the_number_into_the_result_and_it_is_marked():
+    seen = set()
+    for item in generate(_template("mask-which-op"), 7, NOW):
+        assert item["type"] == "multiple_choice" and item["options"] == ["AND", "OR", "XOR"]
+        a, result, mask = re.search(r"8-bit binary number ([01]{8}) into ([01]{8}) with the mask "
+                                    r"([01]{8})", item["prompt"]).groups()
+        a, mask = int(a, 2), int(mask, 2)
+        outs = {"AND": a & mask, "OR": a | mask, "XOR": a ^ mask}
+        fits = [op for op, v in outs.items() if format(v, "08b") == result]
+        assert fits == [item["options"][item["answer"]["option"]]]
+        assert len(set(outs.values())) == 3
+        seen.add(fits[0])
+    assert seen == {"AND", "OR", "XOR"}
+
+
+def test_shifting_the_answer_gives_the_stated_register_and_loses_only_zeros():
+    from app.cs import bases
+    seen = set()
+    for item in generate(_template("shift-before"), 7, NOW):
+        direction, k, after = re.search(r"logical shift (left|right) by (\d) places? and then holds "
+                                        r"([01]{8})", item["prompt"]).groups()
+        before = item["answer"]["accepted"][0]
+        assert bases.shift(before, int(k), direction=direction, kind="logical") == after
+        lost = before[:int(k)] if direction == "left" else before[-int(k):]
+        assert set(lost) == {"0"}
+        seen.add(direction)
+    assert seen == {"left", "right"}
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("mask-which-op", lambda i: {**i, "explanation": re.sub(r"[01]{8}", "11111111", i["explanation"], count=1)}),
+    ("shift-before", lambda i: {**i, "explanation": re.sub(r"held ([01]{8})", "held 00000000", i["explanation"])}),
+])
+def test_a_wrong_value_in_a_new_shift_or_mask_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed

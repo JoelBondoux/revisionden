@@ -104,6 +104,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
 - Seed 8, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-b-binary-largest (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. Which of these 8-bit unsigned binary numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?
+
+- **Answer:** 01000000 | 00110010 | **01000011** | 00010111
+- **Explanation:** In denary they are 64, 50, 67 and 23, so 01000011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these 8-bit unsigned binary numbers has the largest value: 10010110, 10011011, 00110110 or 01111010?
+
+- **Answer:** 10010110 | **10011011** | 00110110 | 01111010
+- **Explanation:** In denary they are 150, 155, 54 and 122, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these 8-bit unsigned binary numbers has the largest value: 00100101, 10010010, 00100000 or 10011011?
+
+- **Answer:** 00100101 | 10010010 | 00100000 | **10011011**
+- **Explanation:** In denary they are 37, 146, 32 and 155, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these 8-bit unsigned binary numbers has the largest value: 01001010, 01000011, 00000100 or 00000111?
+
+- **Answer:** **01001010** | 01000011 | 00000100 | 00000111
+- **Explanation:** In denary they are 74, 67, 4 and 7, so 01001010 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these 8-bit unsigned binary numbers has the largest value: 01111011, 11110001, 10101000 or 11110101?
+
+- **Answer:** 01111011 | 11110001 | 10101000 | **11110101**
+- **Explanation:** In denary they are 123, 241, 168 and 245, so 11110101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these 8-bit unsigned binary numbers has the largest value: 10110010, 00011111, 01111111 or 10111111?
+
+- **Answer:** 10110010 | 00011111 | 01111111 | **10111111**
+- **Explanation:** In denary they are 178, 31, 127 and 191, so 10111111 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these 8-bit unsigned binary numbers has the largest value: 01011101, 01000001, 00001111 or 01011001?
+
+- **Answer:** **01011101** | 01000001 | 00001111 | 01011001
+- **Explanation:** In denary they are 93, 65, 15 and 89, so 01011101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-leftmost-one (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. In the 8-bit unsigned binary number 11001111, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11001111 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In the 8-bit unsigned binary number 11010011, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11010011 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In the 8-bit unsigned binary number 11110001, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11110001 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In the 8-bit unsigned binary number 01001101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 64
+- **Explanation:** The leftmost 1 in 01001101 is in the 64s place, so it is worth 64.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In the 8-bit unsigned binary number 10011101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011101 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In the 8-bit unsigned binary number 00110110, what is the leftmost 1 worth in denary?
+
+- **Answer:** 32
+- **Explanation:** The leftmost 1 in 00110110 is in the 32s place, so it is worth 32.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In the 8-bit unsigned binary number 10011000, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011000 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-bits-needed (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. How many bits are needed to write the denary number 27 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 27 needs 5 bits: 11011.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many bits are needed to write the denary number 13 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 13 needs 4 bits: 1101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many bits are needed to write the denary number 14 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 14 needs 4 bits: 1110.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many bits are needed to write the denary number 15 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 15 needs 4 bits: 1111.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many bits are needed to write the denary number 29 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 29 needs 5 bits: 11101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many bits are needed to write the denary number 50 in unsigned binary?
+
+- **Answer:** 6
+- **Explanation:** 5 bits reach only 11111, which is 31, so 50 needs 6 bits: 110010.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many bits are needed to write the denary number 968 in unsigned binary?
+
+- **Answer:** 10
+- **Explanation:** 9 bits reach only 111111111, which is 511, so 968 needs 10 bits: 1111001000.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
 
 ### 1. Write the denary number -10 as an 8-bit two's complement binary number.
@@ -1531,6 +1684,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** Bit by bit, AND gives 1 only where both bits are 1: 10000100 AND 10001001 = 10000000.
 - **Hint:** Line the two numbers up and combine each pair of bits: AND gives 1 only where both bits are 1.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-i-mask-which-op (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. Which operation turns the 8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 11110110 AND 01111000 = 01110000, OR gives 11111110 and XOR gives 10001110, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which operation turns the 8-bit binary number 11111000 into 11111101 with the mask 10110101: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 11111000 AND 10110101 = 10110000, OR gives 11111101 and XOR gives 01001101, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which operation turns the 8-bit binary number 10111101 into 11111101 with the mask 11111000: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 10111101 AND 11111000 = 10111000, OR gives 11111101 and XOR gives 01000101, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which operation turns the 8-bit binary number 00111100 into 00101100 with the mask 10101111: AND, OR or XOR?
+
+- **Answer:** **AND** | OR | XOR
+- **Explanation:** 00111100 AND 10101111 = 00101100, OR gives 10111111 and XOR gives 10010011, so the operation is AND.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which operation turns the 8-bit binary number 10111010 into 11011011 with the mask 01100001: AND, OR or XOR?
+
+- **Answer:** AND | OR | **XOR**
+- **Explanation:** 10111010 AND 01100001 = 00100000, OR gives 11111011 and XOR gives 11011011, so the operation is XOR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which operation turns the 8-bit binary number 10111101 into 01010011 with the mask 11101110: AND, OR or XOR?
+
+- **Answer:** AND | OR | **XOR**
+- **Explanation:** 10111101 AND 11101110 = 10101100, OR gives 11111111 and XOR gives 01010011, so the operation is XOR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which operation turns the 8-bit binary number 00101001 into 01111011 with the mask 01011011: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 00101001 AND 01011011 = 00001001, OR gives 01111011 and XOR gives 01110010, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-i-shift-before (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. An 8-bit register is given a logical shift left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00010010
+- **Explanation:** Shifting 10010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00010010.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. An 8-bit register is given a logical shift left by 2 places and then holds 00100100. The 2 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00001001
+- **Explanation:** Shifting 00100100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00001001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. An 8-bit register is given a logical shift right by 1 place and then holds 00111110. The 1 bit shifted out was a 0. What did it hold before the shift?
+
+- **Answer:** 01111100
+- **Explanation:** Shifting 00111110 back left by 1 place and putting back the lost 0 shows that before the shift it held 01111100.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. An 8-bit register is given a logical shift left by 3 places and then holds 00010000. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00000010
+- **Explanation:** Shifting 00010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00000010.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. An 8-bit register is given a logical shift left by 1 place and then holds 00110010. The 1 bit shifted out was a 0. What did it hold before the shift?
+
+- **Answer:** 00011001
+- **Explanation:** Shifting 00110010 back right by 1 place and putting back the lost 0 shows that before the shift it held 00011001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. An 8-bit register is given a logical shift right by 3 places and then holds 00000010. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00010000
+- **Explanation:** Shifting 00000010 back left by 3 places and putting back the lost 0s shows that before the shift it held 00010000.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. An 8-bit register is given a logical shift left by 2 places and then holds 10000100. The 2 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00100001
+- **Explanation:** Shifting 10000100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00100001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-a-define-a-problem (alevel-cs-ocr-1-4-3-a, 7 questions)
 
