@@ -106,6 +106,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T19:05:53Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T20:02:10Z",
+          "notes": "The owner read all 5 questions of the braking-to-rest find-deceleration template, with their answers, the also-accepted negative answer and its note, the mark scheme, hint and explanation, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -217,6 +225,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T19:05:55Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T20:02:10Z",
+          "notes": "The owner read all 5 questions of the braking-to-rest find-deceleration template, with their answers, the also-accepted negative answer and its note, the mark scheme, hint and explanation, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -328,6 +344,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T19:05:57Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T20:02:10Z",
+          "notes": "The owner read all 5 questions of the braking-to-rest find-deceleration template, with their answers, the also-accepted negative answer and its note, the mark scheme, hint and explanation, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -439,6 +463,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T19:05:59Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T20:02:10Z",
+          "notes": "The owner read all 5 questions of the braking-to-rest find-deceleration template, with their answers, the also-accepted negative answer and its note, the mark scheme, hint and explanation, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -550,6 +582,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T19:06:02Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T20:02:10Z",
+          "notes": "The owner read all 5 questions of the braking-to-rest find-deceleration template, with their answers, the also-accepted negative answer and its note, the mark scheme, hint and explanation, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
