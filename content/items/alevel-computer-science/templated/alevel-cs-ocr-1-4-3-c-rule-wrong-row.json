@@ -1,0 +1,541 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-01",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites ¬(A ∧ C) ∧ B as (¬A ∧ ¬C) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["11"] },
+    "marks": 1,
+    "hint": "Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(A ∧ C) ∧ B is equivalent to (¬A ∨ ¬C) ∧ B.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-02",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites ¬(B ∧ C) ∨ A as (¬B ∨ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["01"] },
+    "marks": 1,
+    "hint": "Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 0, taking A then B as two bits, the two expressions give: 00 gives 1 and 1; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By one of De Morgan's laws, ¬(B ∧ C) ∨ A is equivalent to (¬B ∨ ¬C) ∨ A.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-03",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites B ∧ (C ∨ A) as (B ∧ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["10"] },
+    "marks": 1,
+    "hint": "Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 1 and 1. They differ only for 10. By distribution, B ∧ (C ∨ A) is equivalent to (B ∧ C) ∨ (B ∧ A).",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-07",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites C ∨ (A ∧ B) as (C ∨ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["01"] },
+    "marks": 1,
+    "hint": "Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.",
+    "explanation": "With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, C ∨ (A ∧ B) is equivalent to (C ∨ A) ∧ (C ∨ B).",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-08",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites (A ∨ B) ∧ (A ∨ C) as A ∧ (B ∨ C). When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["01"] },
+    "marks": 1,
+    "hint": "Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.",
+    "explanation": "With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, (A ∨ B) ∧ (A ∨ C) is equivalent to A ∨ (B ∧ C).",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 8 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-10",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites ¬(C ∨ A) ∧ B as (¬C ∧ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["10"] },
+    "marks": 1,
+    "hint": "Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.",
+    "explanation": "With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 0 and 0. They differ only for 10. By one of De Morgan's laws, ¬(C ∨ A) ∧ B is equivalent to (¬C ∧ ¬A) ∧ B.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 10 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 10) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-12",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
+    "expected_seconds": 120,
+    "prompt": "A student rewrites (C ∧ B) ∨ (C ∧ A) as C ∨ (B ∧ A). When B = 0, what values of A and C make the two give different results? Give A then C as two bits (for example 01).",
+    "look_alike": "cs-rule-wrong-row",
+    "answer": { "accepted": ["01"] },
+    "marks": 1,
+    "hint": "Keep B = 0 and try the four pairs of values for A and C, working out both expressions each time.",
+    "explanation": "With B = 0, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 1; 10 gives 0 and 0; 11 gives 1 and 1. They differ only for 01. By distribution, (C ∧ B) ∨ (C ∧ A) is equivalent to C ∧ (B ∨ A).",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 12 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 12) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
+        }
+      ]
+    }
+  }
+]
