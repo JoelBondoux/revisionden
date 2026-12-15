@@ -1,0 +1,652 @@
+[
+  {
+    "id": "alevel-maths-j2-0101",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j2-lp-magnitude-of-a-vector",
+    "expected_seconds": 60,
+    "prompt": "Find the magnitude of the vector 3i - 4j.",
+    "answer": { "value": "5" },
+    "verify": { "expression": "norm(a)", "mode": "matrix", "where": { "a": "[[3], [-4]]" } },
+    "marks": 2,
+    "hint": "Square each component, add, and take the square root. A negative component still has a positive square.",
+    "explanation": "|3i - 4j| = √(3² + (-4)²) = √(9 + 16) = √25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:19Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0102",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j2-lp-magnitude-of-a-vector",
+    "expected_seconds": 70,
+    "prompt": "Find the magnitude of the vector 2i - 3j + 6k.",
+    "answer": { "value": "7" },
+    "verify": { "expression": "norm(a)", "mode": "matrix", "where": { "a": "[[2], [-3], [6]]" } },
+    "marks": 2,
+    "hint": "There are three components now: square all three, add, and take the square root.",
+    "explanation": "|2i - 3j + 6k| = √(2² + (-3)² + 6²) = √(4 + 9 + 36) = √49.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:20Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0103",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j2-lp-magnitude-of-a-vector",
+    "expected_seconds": 80,
+    "prompt": "Find the magnitude of the vector 4i + j - 2k. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "4.58", "significant_figures": 3 },
+    "verify": { "expression": "norm(a)", "mode": "matrix", "where": { "a": "[[4], [1], [-2]]" } },
+    "marks": 2,
+    "hint": "Square all three components, add, and take the square root. Round only at the end.",
+    "explanation": "|4i + j - 2k| = √(16 + 1 + 4) = √21 = 4.5825...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:22Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0104",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j2-lp-magnitude-of-a-vector",
+    "expected_seconds": 100,
+    "prompt": "Find the i component of the unit vector in the direction of 7i - 24j.",
+    "answer": { "value": "0.28" },
+    "verify": {
+      "expression": "entry(a/norm(a), 1, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[7], [-24]]" }
+    },
+    "marks": 3,
+    "hint": "A unit vector has magnitude 1. Find the magnitude of the vector, then divide each component by it.",
+    "explanation": "|7i - 24j| = √(49 + 576) = √625 = 25. The unit vector is (7i - 24j)/25 = 0.28i - 0.96j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The unit vector in the direction of a is a divided by its magnitude.",
+        "ask": "How is the unit vector in the direction of a found?"
+      },
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:23Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0105",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
+    "expected_seconds": 90,
+    "prompt": "Find the angle that the vector 2i + 7j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
+    "answer": { "value": "74.1", "decimal_places": 1, "unit": "°" },
+    "verify": { "expression": "arctan(7/2)*180/pi" },
+    "marks": 2,
+    "hint": "Draw a right-angled triangle with the i component along the bottom and the j component up the side. Use tan.",
+    "explanation": "Both components are positive, so the angle is acute. tan θ = 7/2, so θ = tan⁻¹(3.5) = 74.05...°",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:24Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0106",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
+    "expected_seconds": 110,
+    "prompt": "Find the angle that the vector -2i + 5j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
+    "answer": { "value": "111.8", "decimal_places": 1, "unit": "°" },
+    "verify": { "expression": "180 - arctan(5/2)*180/pi" },
+    "marks": 3,
+    "hint": "Sketch the vector first: it points left and up. Find the acute angle it makes with the negative i direction, then work out the angle from the positive i direction.",
+    "explanation": "The vector points left and up, so the angle is between 90° and 180°. The acute angle with the negative i direction is tan⁻¹(5/2) = 68.19...°, and 180° - 68.19...° = 111.80...°",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:26Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0107",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
+    "expected_seconds": 100,
+    "prompt": "Find the angle that the vector 5i - 5j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees.",
+    "answer": { "value": "315", "unit": "°" },
+    "verify": { "expression": "360 - arctan(5/5)*180/pi" },
+    "marks": 3,
+    "hint": "Sketch the vector: it points right and down. Find the acute angle it makes below the direction of i, then measure anticlockwise all the way round to the vector.",
+    "explanation": "The two components have the same size, so the acute angle below the direction of i is 45°. Measured anticlockwise from the direction of i, the angle is 360° - 45°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:27Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0108",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
+    "expected_seconds": 90,
+    "prompt": "A vector has magnitude 10 and makes an angle of 30° with the direction of i, measured anticlockwise from the direction of i. Find its i component, correct to 2 decimal places.",
+    "answer": { "value": "8.66", "decimal_places": 2 },
+    "verify": { "expression": "10*cos(30*pi/180)" },
+    "marks": 2,
+    "hint": "The i component is the side of the right-angled triangle next to the angle, so use cos.",
+    "explanation": "The i component is 10 cos 30° = 10 × 0.86602... = 8.6602...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A vector of magnitude r at an angle θ, measured anticlockwise from the direction of i, is (r cos θ)i + (r sin θ)j.",
+        "ask": "What are the components of a vector of magnitude r at angle θ to the direction of i?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:28Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0109",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
+    "expected_seconds": 100,
+    "prompt": "A vector has magnitude 8 and makes an angle of 120° with the direction of i, measured anticlockwise from the direction of i. Find its i component.",
+    "answer": { "value": "-4" },
+    "verify": { "expression": "8*cos(120*pi/180)" },
+    "marks": 2,
+    "hint": "Use the same rule as for an acute angle. Think about which way the vector points before you decide the sign.",
+    "explanation": "The i component is 8 cos 120° = 8 × (-0.5). It is negative because the vector points to the left.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A vector of magnitude r at an angle θ, measured anticlockwise from the direction of i, is (r cos θ)i + (r sin θ)j.",
+        "ask": "What are the components of a vector of magnitude r at angle θ to the direction of i?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:30Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j2-0110",
+    "topic": "alevel-maths-j2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
+    "expected_seconds": 90,
+    "prompt": "A vector has magnitude 6 and makes an angle of 40° with the direction of i, measured anticlockwise from the direction of i. Find its j component, correct to 2 decimal places.",
+    "answer": { "value": "3.86", "decimal_places": 2 },
+    "verify": { "expression": "6*sin(40*pi/180)" },
+    "marks": 2,
+    "hint": "The j component is the side of the right-angled triangle opposite the angle, so use sin.",
+    "explanation": "The j component is 6 sin 40° = 6 × 0.64278... = 3.8567...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A vector of magnitude r at an angle θ, measured anticlockwise from the direction of i, is (r cos θ)i + (r sin θ)j.",
+        "ask": "What are the components of a vector of magnitude r at angle θ to the direction of i?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+        "quote": "Calculate the magnitude and direction of a vector and convert between",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:31Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

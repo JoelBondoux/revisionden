@@ -547,10 +547,17 @@ with a check constraint). It appears in the family data download. Existing enrol
   apply. A plain `80` stays wrong, and so does a percentage for any other answer (`250%` for 2.5).
 - **Signed answers (braking; lead ruling 2026-12-15):** the question's wording carries the sign,
   and marking is strict about it. A braking question asks for "the deceleration" and stores a
-  positive size (2 m/s²); a typed −2 for a deceleration is wrong. Where the direction is the point
+  positive size (2 m/s²); a typed −2 for a deceleration is wrong, unless the item lists −2 under
+  `answer.also_accept` (below). Where the direction is the point
   (the acceleration of a braking car, the gradient of a velocity-time graph), the stored answer is
   negative (−2 m/s²) and a typed 2 is wrong. There is no global "either sign" rule; a per-item
   opt-in (`answer.sign: "either"`) would be built only if the lead later rules an item needs it.
+- **Also accepted, with a note (F53; owner ruling 2026-12-15):** a numeric item may list up to
+  three `answer.also_accept` entries, each a value and a short note (for a braking item: `-4` with a
+  note that a deceleration is given as a positive size). A typed answer matching an entry scores as
+  right in Learn and Test mode, and in Learn mode the note is shown under the feedback and read
+  aloud; Test mode shows no feedback, so no note. For now the content validator allows only the
+  exact negative of the stored value (not for 0), so it cannot be used to widen marking in general.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well

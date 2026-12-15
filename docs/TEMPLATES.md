@@ -214,6 +214,32 @@ preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
 | `alevel-cs-ocr-1-4-3-e-full-adder`                 | 1-4-3-e | `short_answer`    | yes          |
 | `alevel-cs-ocr-1-4-3-e-d-type-flip-flop`           | 1-4-3-e | `short_answer`    | yes          |
 
+More Boolean rules forms on 1.4.3 (c) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing, has its own family and opens differently from `de-morgan`
+and `name-the-rule`; each lists OCR's notation, the named rules and De Morgan's laws in `facts`,
+so it needs individual approval:
+
+- `rule-apply` (`cs-rule-apply`, `multiple_choice`): "Applying distribution to B ∧ (C ∨ A) gives
+  which of these?" The rule is distribution (expanding a bracket), association, or one of De
+  Morgan's laws on a bracket inside a larger expression. The wrong options are the usual slips
+  (the wrong operation, the wrong letter repeated, a NOT left out), every option has the same
+  letters, brackets and length as the right one, and at least one wrong option uses exactly the
+  right one's operators, so none stands out (lead, 2026-12-15; an association question puts a NOT
+  on one letter so this is possible). The
+  recheck reads every option with its own evaluator and checks exactly one has the expression's
+  truth table.
+- `rule-wrong-row` (`cs-rule-wrong-row`, `short_answer`): "A student rewrites ¬(A ∨ C) ∨ B as
+  (¬A ∨ ¬C) ∨ B. When A = 0, what values of B and C make the two give different results? Give B
+  then C as two bits (for example 01)." The rewrite misapplies distribution or De Morgan's laws.
+  The given letter and value are chosen so that exactly one pair of values for the other two
+  letters shows the difference (lead, 2026-12-15: one right answer); the recheck tries all four
+  pairs itself, checks every value the explanation gives and that the explanation's correct
+  rewrite has the first expression's truth table.
+
+Both forms draw from a fixed list of expression shapes (10 for `rule-apply`, 8 for
+`rule-wrong-row`), one item per shape, so no two items in a family are the same expression with
+its letters reordered (lead, 2026-12-15); a test checks it.
+
 More Karnaugh map forms on 1.4.3 (b) (lead 2026-12-15: topics furthest below 10 families
 first). Each has its own family and opens differently from the existing map questions; each
 states the map's row and column order and lists OCR's notation and how Karnaugh map groups work
@@ -465,6 +491,16 @@ declare no facts:
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
 
+Further binary forms on 1.4.1 (b) (lead 2026-12-15, second set). Each has its own family and
+opening; place values are course content, so they declare no facts:
+
+- `binary-count-ones` (`cs-bin-count-ones`): "How many 1s are there when 118 is written as an
+  8-bit binary number?" The count is drawn first (2 to 6) so answers vary. The recheck converts
+  by repeated division and checks the place values, binary form and count the explanation gives.
+- `binary-next` (`cs-bin-next`): "In 8-bit binary, what number comes straight after 01000111?"
+  The number always ends in at least two 1s, so the carry runs. The recheck works out the value by
+  place values, adds 1 and converts back by repeated division.
+
 More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
 first). Each asks a different thing and has its own family; column addition is course content, so
 they declare no facts:
@@ -558,6 +594,21 @@ More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics f
 - `fp-precision-gap` (`cs-fp-gap`, numeric): the difference between a number and the next larger
   one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
   the next mantissa, so a changed question mantissa is caught.
+
+Further floating point representation forms on 1.4.1 (g) (lead 2026-12-15: (g) targets 10
+families). Each has its own family and opening, records what its recheck established
+(`FORM_ESTABLISHED`) and declares the place-value facts:
+
+- `fp-missing-exponent` (`cs-fp-missing-exponent`): "A floating point number has
+  mantissa 10001111. What exponent, in denary, makes it worth -0.220703125?" The engine tries all
+  16 exponents and needs exactly one; the recheck divides the value by the mantissa's own value
+  and checks the ratio and power the explanation gives.
+- `fp-same-value` (`cs-fp-same-value`, multiple choice): which of three mantissa and exponent
+  pairs is worth the same as a normalised number. The right one is the number with its mantissa
+  moved right 1 or 2 places (no bits lost) and its exponent raised to match; the others use the
+  same moved mantissa with other exponents, drawn so the right one's exponent is sometimes the
+  largest, sometimes the middle and sometimes the smallest (it never gives the answer away). The
+  recheck values every option itself.
 
 More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
 in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
@@ -806,8 +857,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 91 templates
-     and 455 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 96 templates
+     and 480 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -856,6 +907,35 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   2 of the equation and a hint must not show the answer. Slowing down (braking) and finding
   the initial velocity are later work. 2 families, 6 templates, 30 items on leaf
   `gcse-physics-3-4-4` (both tiers).
+
+  Squared term with no half (`gcse_physics_squares.py`, `WHOLE_SQUARES`, 2026-12-15): the
+  squared-term template takes a switch, `half=False`, for y = b² × a. The first relation is
+  power = current² × resistance, the second form of the DfE electrical power line, on leaf
+  `gcse-physics-6-4-1` (both tiers): find the power (difficulty 2), the resistance (3) or the
+  current by an exact square root (4, three marks). Whole amperes (2 to 10) and ohms (2 to
+  40), so every answer is a whole number, at most 4000 W. No half is shown or worked with, so
+  the one-half guard does not apply. One look-alike family
+  (`power-current-squared-three-ways`), 3 templates, 15 items. The 30 items with a half are
+  unchanged. The current and the resistance are never the same number (`apart=True`), so no
+  answer can be copied from its question, and no two items of a template share an answer: a
+  template may set `distinct_answers`, and the generator then skips a seed whose answer an
+  earlier item already has, just as it skips a repeated question.
+
+  Braking to rest (`services/maths/app/templates/gcse_physics_braking.py`, 2026-12-15): a car
+  brakes with a uniform deceleration until it comes to rest. The same DfE equation with a final
+  velocity of zero and a negative acceleration (the deceleration definition) gives initial
+  velocity² = 2 × deceleration × distance. Two ways of asking: the distance the car travels
+  while braking (difficulty 3) and the initial velocity by an exact square root (4, three
+  marks). Initial velocity 4 to 30 m/s, deceleration 1 to 8 m/s² (given as a positive number),
+  distance a whole number of metres from 4 to 200. The question never shows a zero or a minus
+  sign; the working explains both. No answer is 2 or a number the question gives, the
+  answers within a template are all different, and no question is another one run backwards
+  (a later template refuses the pairs of numbers the family's earlier items use). A
+  deceleration appears in at most two of a template's items. One look-alike family (`braking-to-rest`), 2
+  templates, 10 items on leaf `gcse-physics-3-4-4`. Each item relies on two results: the
+  uniform-acceleration equation and the deceleration definition (owner-approved). Finding
+  the deceleration is not built: by the owner's ruling (2026-12-15) an answer of −4 m/s² must
+  be marked right with a note, which the marker cannot do yet.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

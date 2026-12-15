@@ -76,7 +76,9 @@ def test_each_family_gives_three_templates_with_their_own_ids():
     ]
     others = list(TWO_FACTOR) + list(THREE_FACTOR) + list(SQUARED)
     assert not {t.id for t in TEMPLATES} & {t.id for t in others}
-    assert list(COURSE.templates) == others + list(TEMPLATES)
+    # The squared-term templates with no half follow (their own test file checks the whole list).
+    full = others + list(TEMPLATES)
+    assert list(COURSE.templates)[:len(full)] == full
 
 
 @ALL

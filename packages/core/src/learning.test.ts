@@ -474,3 +474,46 @@ describe('a percentage for a decimal answer with no unit (F51)', () => {
     expect(right({ value: '-0.5' }, '-50%')).toBe(false);
   });
 });
+
+describe('also accepted answers with a note (F53, owner ruling)', () => {
+  // "The deceleration" stored as 4 m/s²: −4 is also right, with a short note. Made-up note text.
+  const note =
+    'Right. A deceleration is the size of the slowing, so it is usually given as positive.';
+  const deceleration: NumericKey = {
+    value: '4',
+    unit: 'm/s²',
+    also_accept: [{ value: '-4', note }],
+  };
+  const mark = (key: NumericKey, answer: string) => markNumeric(key, answer);
+
+  it('marks the stored value right with no note', () => {
+    expect(mark(deceleration, '4')).toEqual({ correct: true, score: 1 });
+    expect(mark(deceleration, '4 m/s²')).toEqual({ correct: true, score: 1 });
+  });
+
+  it('marks a listed value right, with full marks and its note', () => {
+    for (const answer of ['-4', '−4', '-4 m/s²', '−4 m/s^2']) {
+      expect(mark(deceleration, answer), answer).toEqual({ correct: true, score: 1, note });
+    }
+  });
+
+  it('keeps anything else wrong', () => {
+    for (const answer of ['-40', '0', '', '40', '-4 N']) {
+      expect(mark(deceleration, answer).correct, answer).toBe(false);
+    }
+  });
+
+  it('keeps an item without also_accept strict', () => {
+    expect(mark({ value: '4', unit: 'm/s²' }, '-4').correct).toBe(false);
+  });
+
+  it('judges a listed value by the same rounding as the main value', () => {
+    const rounded: NumericKey = {
+      value: '2.5',
+      decimal_places: 1,
+      also_accept: [{ value: '-2.5', note }],
+    };
+    expect(mark(rounded, '-2.5')).toEqual({ correct: true, score: 1, note });
+    expect(mark(rounded, '-2.50').correct).toBe(false);
+  });
+});

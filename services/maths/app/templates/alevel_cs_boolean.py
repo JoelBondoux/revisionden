@@ -698,6 +698,193 @@ def _check_rule(p, item):
     return [] if name == given else [f"answer {given!r}, recomputed {name!r}"]
 
 
+# ---- further forms on 1.4.3 (c) (lead 2026-12-15: toward 10 families), each its own family ----
+
+# Both forms draw from a fixed list of expression shapes, one item per shape, so no two items in a
+# family are the same expression with its letters reordered (lead, 2026-12-15: no identically
+# feeling question twice). Each shape has its own letters.
+_OPS = (("∧", "∨"), ("∨", "∧"))
+
+
+def _shape_letters(k: int) -> tuple[str, str, str]:
+    return list(permutations("ABC"))[k % 6]
+
+
+# rule-apply: the rule is named, and the student picks what it turns the expression into. Every
+# option has the same letters, brackets and length as the right one, and at least one wrong option
+# uses exactly the right one's operators, so none stands out (lead, 2026-12-15).
+def _apply_shape(k: int):
+    x, y, z = _shape_letters(k)
+    op, other = _OPS[k % 2]
+    kind = k // 2
+    if kind == 0:  # distribution, expanding
+        return ("distribution", f"{x} {op} ({y} {other} {z})",
+                f"({x} {op} {y}) {other} ({x} {op} {z})",
+                [f"({x} {op} {y}) {other} ({y} {op} {z})", f"({x} {other} {y}) {op} ({x} {other} {z})",
+                 f"({y} {op} {x}) {other} ({y} {op} {z})", f"({x} {op} {y}) {op} ({x} {op} {z})",
+                 f"({x} {op} {y}) {other} ({x} {other} {z})"])
+    if kind == 1:  # distribution, taking out the common letter
+        return ("distribution", f"({x} {op} {y}) {other} ({x} {op} {z})",
+                f"{x} {op} ({y} {other} {z})",
+                [f"{y} {op} ({x} {other} {z})", f"{x} {other} ({y} {op} {z})",
+                 f"{z} {op} ({x} {other} {y})", f"{x} {op} ({y} {op} {z})",
+                 f"{x} {other} ({y} {other} {z})"])
+    if kind == 2:  # association, with a NOT so a wrong option can use the same operators
+        return ("association", f"(¬{x} {op} {y}) {op} {z}", f"¬{x} {op} ({y} {op} {z})",
+                [f"{x} {op} (¬{y} {op} {z})", f"¬{x} {other} ({y} {op} {z})",
+                 f"{x} {op} ({y} {op} ¬{z})", f"¬{x} {op} ({y} {other} {z})",
+                 f"¬{x} {other} ({y} {other} {z})"])
+    if kind == 3:  # De Morgan, the bracket joined to the last letter by the other operation
+        return ("one of De Morgan's laws", f"¬({x} {op} {y}) {other} {z}",
+                f"(¬{x} {other} ¬{y}) {other} {z}",
+                [f"(¬{x} {other} ¬{z}) {other} {y}", f"(¬{x} {op} ¬{y}) {other} {z}",
+                 f"(¬{y} {other} ¬{z}) {other} {x}", f"(¬{x} {other} ¬{y}) {op} {z}",
+                 f"(¬{x} {op} ¬{y}) {op} {z}"])
+    # De Morgan, the bracket joined to the last letter by the same operation
+    return ("one of De Morgan's laws", f"¬({x} {op} {y}) {op} {z}",
+            f"(¬{x} {other} ¬{y}) {op} {z}",
+            [f"(¬{x} {other} ¬{z}) {op} {y}", f"(¬{x} {op} ¬{y}) {op} {z}",
+             f"(¬{y} {other} ¬{z}) {op} {x}", f"(¬{x} {other} ¬{y}) {other} {z}",
+             f"(¬{x} {op} ¬{y}) {other} {z}"])
+
+
+APPLY_SHAPES = 10
+
+
+def _operators(text: str) -> list[str]:
+    return sorted(ch for ch in text if ch in "¬∧∨")
+
+
+# Where the right option goes, by shape, so across the seven items no place holds it more than
+# twice (lead, 2026-12-15). The "pos" parameter is still drawn, so each seed keeps its shape.
+_APPLY_PLACE = (0, 3, 0, 1, 2, 1, 3, 1, 3, 2)
+
+
+def _apply_parts(p):
+    rule, before, right, candidates = _apply_shape(p["shape"])
+    wrong = _wrong_options(right, before, candidates, p["turn"])
+    return rule, before, right, _place(right, wrong, _APPLY_PLACE[p["shape"]])
+
+
+def _same_operators_option(p) -> bool:
+    _, _, right, (options, answer) = _apply_parts(p)
+    return any(_operators(o) == _operators(right) for i, o in enumerate(options) if i != answer)
+
+
+def _write_rule_apply(p):
+    rule, before, right, (options, answer) = _apply_parts(p)
+    return {
+        "prompt": f"Applying {rule} to {before} gives which of these?",
+        "options": options,
+        "answer": {"option": answer},
+        "hint": "Write down what the rule says, then match each letter and operation of the "
+                "expression to it.",
+        "explanation": f"By {rule}, {before} becomes {right}. The two have the same truth table, "
+                       "and each other option differs from it on at least one row.",
+    }
+
+
+def _check_rule_apply(p, item):
+    m = _match(r"Applying (?:distribution|association|one of De Morgan's laws) to (.+) gives "
+               r"which of these\?", item["prompt"])
+    return _only_right_option(item, _column(m.group(1), "ABC"), "ABC")
+
+
+# rule-wrong-row: a student misapplies a rule. One letter's value is given, chosen so that exactly
+# one combination of the other two letters shows the two expressions differ (lead, 2026-12-15:
+# exactly one right answer).
+def _wrong_shape(k: int):
+    x, y, z = _shape_letters(k + 3)
+    op, other = _OPS[k % 2]
+    return {
+        0: ("distribution", f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
+            f"({x} {op} {y}) {other} ({x} {op} {z})"),
+        1: ("distribution", f"({x} {op} {y}) {other} ({x} {op} {z})",
+            f"{x} {other} ({y} {op} {z})", f"{x} {op} ({y} {other} {z})"),
+        2: ("one of De Morgan's laws", f"¬({x} {op} {y}) {op} {z}",
+            f"(¬{x} {op} ¬{y}) {op} {z}", f"(¬{x} {other} ¬{y}) {op} {z}"),
+        3: ("one of De Morgan's laws", f"¬({x} {op} {y}) {other} {z}",
+            f"(¬{x} {other} {y}) {other} {z}", f"(¬{x} {other} ¬{y}) {other} {z}"),
+    }[k // 2]
+
+
+WRONG_SHAPES = 8
+
+
+def _combinations(x, y, fixed, value, first, second, evaluate=None):
+    """Each pair of bits for the two asked letters, with the two expressions' values. The writer
+    passes the CS engine's evaluator; the recheck uses its own ast evaluator (the default), so a
+    mistake in one cannot pass the other (Codex review, 2026-12-15)."""
+    evaluate = evaluate or (lambda text, row: _value(_tree(text), row))
+    out = []
+    for bits in ("00", "01", "10", "11"):
+        row = {fixed: value, first: int(bits[0]), second: int(bits[1])}
+        out.append((bits, evaluate(x, row), evaluate(y, row)))
+    return out
+
+
+def _engine_value(text, row):
+    return logic.evaluate(logic.parse(text), row)
+
+
+def _given(x, y, k):
+    """The first letter and value, starting from one that depends on the shape, for which exactly
+    one pair of values of the other two letters makes the expressions differ."""
+    choices = [(f, v) for f in "ABC" for v in (0, 1)]
+    for fixed, value in choices[k % 6:] + choices[:k % 6]:
+        first, second = (c for c in "ABC" if c != fixed)
+        if sum(u != v for _, u, v in _combinations(x, y, fixed, value, first, second,
+                                                   _engine_value)) == 1:
+            return fixed, value, first, second
+    raise ValueError("no letter and value give exactly one difference")
+
+
+def _wrong_row_text(x, y, right, rule, fixed, value, first, second, combos):
+    shown = "; ".join(f"{b} gives {u} and {v}" for b, u, v in combos)
+    [answer] = [b for b, u, v in combos if u != v]
+    return (f"With {fixed} = {value}, taking {first} then {second} as two bits, the two "
+            f"expressions give: {shown}. They differ only for {answer}. By {rule}, {x} is "
+            f"equivalent to {right}.")
+
+
+def _write_rule_wrong_row(p):
+    rule, x, y, right = _wrong_shape(p["shape"])
+    fixed, value, first, second = _given(x, y, p["shape"])
+    combos = _combinations(x, y, fixed, value, first, second, _engine_value)
+    [answer] = [b for b, u, v in combos if u != v]
+    return {
+        "prompt": f"A student rewrites {x} as {y}. When {fixed} = {value}, what values of {first} "
+                  f"and {second} make the two give different results? Give {first} then "
+                  f"{second} as two bits (for example 01).",
+        "answer": {"accepted": [answer]},
+        "hint": f"Keep {fixed} = {value} and try the four pairs of values for {first} and "
+                f"{second}, working out both expressions each time.",
+        "explanation": _wrong_row_text(x, y, right, rule, fixed, value, first, second, combos),
+    }
+
+
+def _check_rule_wrong_row(p, item):
+    m = _match(r"A student rewrites (.+) as (.+)\. When ([ABC]) = ([01]), what values of ([ABC]) "
+               r"and ([ABC]) make the two give different results\? Give \5 then \6 as two bits "
+               r"\(for example 01\)\.", item["prompt"])
+    x, y, fixed, value, first, second = m.groups()
+    if sorted(fixed + first + second) != ["A", "B", "C"]:
+        return ["the question does not use each of A, B and C once"]
+    combos = _combinations(x, y, fixed, int(value), first, second)
+    differ = [b for b, u, v in combos if u != v]
+    if len(differ) != 1:
+        return [f"{len(differ)} combinations make the two differ, not exactly one"]
+    errors = [] if item["answer"]["accepted"] == differ else [
+        f"answer {item['answer']['accepted']}, recomputed {differ}"]
+    right = re.search(r"By (.+?), .+ is equivalent to (.+)\.$", item.get("explanation", ""))
+    if not right or _column(right.group(2), "ABC") != _column(x, "ABC"):
+        return errors + ["the explanation's rewrite is not equivalent to the first expression"]
+    if item["explanation"] != _wrong_row_text(x, y, right.group(2), right.group(1), fixed,
+                                              int(value), first, second, combos):
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
 # ---- 1.4.3 (a) defining a problem ----
 
 # Each problem is written twice: as an OCR expression and, independently, as a Python rule the
@@ -1135,6 +1322,12 @@ ESTABLISHED = {
                        "output the explanation gives is right.",
     "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
+    "rule-apply": "the marked option, and no other option, has the same truth table as the given "
+                  "expression.",
+    "rule-wrong-row": "exactly one combination of the other two letters makes the two "
+                      "expressions differ, it is the answer, the values the explanation gives for "
+                      "every combination are right, and the rewrite the explanation gives has the "
+                      "same truth table as the first expression.",
     "kmap-fewest-groups": "no fewer valid groups cover every 1 in the map, and the groups the "
                           "explanation gives are valid, hold only 1s and cover every 1.",
     "kmap-group-term": "the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, "
@@ -1232,6 +1425,14 @@ TEMPLATES = [
        [IntParam("rule", 0, 4), _PERM, IntParam("op", 1, 2), IntParam("drop", 0, 3),
         IntParam("turn", 0, 3)],
        facts=(NOTATION, RULES, DE_MORGAN, DOUBLE_NEGATION)),
+    _t("rule-apply", "c", _write_rule_apply, _check_rule_apply,
+       [IntParam("shape", 0, APPLY_SHAPES - 1), IntParam("turn", 0, 4), _POS],
+       [_options_exist(_apply_parts),
+        Rule("another option uses the right one's operators", _same_operators_option)],
+       seconds=120, facts=(NOTATION, RULES, DE_MORGAN)),
+    _t("rule-wrong-row", "c", _write_rule_wrong_row, _check_rule_wrong_row,
+       [IntParam("shape", 0, WRONG_SHAPES - 1)],
+       seconds=120, kind="short_answer", facts=(NOTATION, RULES, DE_MORGAN)),
     _t("truth-table", "d", _write_truth_table, _check_truth_table,
        [IntParam("shape", 0, len(SHAPES) - 1), IntParam("nots", 0, 7)],
        [Rule("the column is not constant and not just one input", _interesting_column)],
@@ -1267,6 +1468,10 @@ LOOK_ALIKE = {
     "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
     "cs-kmap-fewest-groups": ("kmap-fewest-groups",),
     "cs-kmap-group-term": ("kmap-group-term",),
+
+    # 1.4.3 (c)
+    "cs-rule-apply": ("rule-apply",),
+    "cs-rule-wrong-row": ("rule-wrong-row",),
 
     # 1.4.3 (d)
     "cs-gate-find-input": ("gate-find-input",),

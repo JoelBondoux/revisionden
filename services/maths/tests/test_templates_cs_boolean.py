@@ -20,7 +20,7 @@ SLUGS = {
     "a": {"define-a-problem", "define-a-problem-count", "boolean-which-row"},
     "b": {"simplify-expression", "karnaugh-map-three-letters", "karnaugh-map-four-letters",
           "kmap-fewest-groups", "kmap-group-term"},
-    "c": {"de-morgan", "name-the-rule"},
+    "c": {"de-morgan", "name-the-rule", "rule-apply", "rule-wrong-row"},
     "d": {"truth-table", "gate-circuit-output", "gate-find-input"},
     "e": {"full-adder", "d-type-flip-flop"},
 }
@@ -227,6 +227,12 @@ ESTABLISHED = {
     "boolean-which-row": "the marked row, and no other option, makes Q 1 by the sentence's rule.",
     "gate-find-input": "Q is 1 for the answer's value of C and 0 for the other, and each gate "
                        "output the explanation gives is right.",
+    "rule-apply": "the marked option, and no other option, has the same truth table as the given "
+                  "expression.",
+    "rule-wrong-row": "exactly one combination of the other two letters makes the two "
+                      "expressions differ, it is the answer, the values the explanation gives for "
+                      "every combination are right, and the rewrite the explanation gives has the "
+                      "same truth table as the first expression.",
     "kmap-fewest-groups": "no fewer valid groups cover every 1 in the map, and the groups the "
                           "explanation gives are valid, hold only 1s and cover every 1.",
     "kmap-group-term": "the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, "

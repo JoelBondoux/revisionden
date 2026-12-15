@@ -257,6 +257,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-b-binary-count-ones (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. How many 1s are there when 118 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 118 = 64 + 32 + 16 + 4 + 2, so in 8-bit binary it is 01110110, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. How many 1s are there when 199 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 199 = 128 + 64 + 4 + 2 + 1, so in 8-bit binary it is 11000111, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. How many 1s are there when 190 is written as an 8-bit binary number?
+
+- **Answer:** 6
+- **Explanation:** 190 = 128 + 32 + 16 + 8 + 4 + 2, so in 8-bit binary it is 10111110, which has 6 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. How many 1s are there when 172 is written as an 8-bit binary number?
+
+- **Answer:** 4
+- **Explanation:** 172 = 128 + 32 + 8 + 4, so in 8-bit binary it is 10101100, which has 4 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. How many 1s are there when 55 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 55 = 32 + 16 + 4 + 2 + 1, so in 8-bit binary it is 00110111, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. How many 1s are there when 219 is written as an 8-bit binary number?
+
+- **Answer:** 6
+- **Explanation:** 219 = 128 + 64 + 16 + 8 + 2 + 1, so in 8-bit binary it is 11011011, which has 6 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. How many 1s are there when 37 is written as an 8-bit binary number?
+
+- **Answer:** 3
+- **Explanation:** 37 = 32 + 4 + 1, so in 8-bit binary it is 00100101, which has 3 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-next (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. In 8-bit binary, what number comes straight after 01000111? Give the answer as 8 bits.
+
+- **Answer:** 01001000
+- **Explanation:** 01000111 is 71 in denary; 71 + 1 = 72, which is 01001000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. In 8-bit binary, what number comes straight after 00111111? Give the answer as 8 bits.
+
+- **Answer:** 01000000
+- **Explanation:** 00111111 is 63 in denary; 63 + 1 = 64, which is 01000000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. In 8-bit binary, what number comes straight after 11011011? Give the answer as 8 bits.
+
+- **Answer:** 11011100
+- **Explanation:** 11011011 is 219 in denary; 219 + 1 = 220, which is 11011100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. In 8-bit binary, what number comes straight after 11010011? Give the answer as 8 bits.
+
+- **Answer:** 11010100
+- **Explanation:** 11010011 is 211 in denary; 211 + 1 = 212, which is 11010100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. In 8-bit binary, what number comes straight after 11100111? Give the answer as 8 bits.
+
+- **Answer:** 11101000
+- **Explanation:** 11100111 is 231 in denary; 231 + 1 = 232, which is 11101000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. In 8-bit binary, what number comes straight after 11000111? Give the answer as 8 bits.
+
+- **Answer:** 11001000
+- **Explanation:** 11000111 is 199 in denary; 199 + 1 = 200, which is 11001000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. In 8-bit binary, what number comes straight after 01100011? Give the answer as 8 bits.
+
+- **Answer:** 01100100
+- **Explanation:** 01100011 is 99 in denary; 99 + 1 = 100, which is 01100100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
 ## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
 
 ### 1. Write the denary number -10 as an 8-bit two's complement binary number.
@@ -1736,6 +1838,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-g-fp-missing-exponent (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. A floating point number has mantissa 10001111. What exponent, in denary, makes it worth -0.220703125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -2
+- **Explanation:** The mantissa 10001111 is worth -0.8828125; -0.220703125 ÷ -0.8828125 = 0.25 = 2^-2, so the exponent is -2.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. A floating point number has mantissa 01001010. What exponent, in denary, makes it worth 0.0361328125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -4
+- **Explanation:** The mantissa 01001010 is worth 0.578125; 0.0361328125 ÷ 0.578125 = 0.0625 = 2^-4, so the exponent is -4.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. A floating point number has mantissa 01001001. What exponent, in denary, makes it worth 0.5703125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 0
+- **Explanation:** The mantissa 01001001 is worth 0.5703125; 0.5703125 ÷ 0.5703125 = 1 = 2^0, so the exponent is 0.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. A floating point number has mantissa 01100111. What exponent, in denary, makes it worth 3.21875? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 2
+- **Explanation:** The mantissa 01100111 is worth 0.8046875; 3.21875 ÷ 0.8046875 = 4 = 2^2, so the exponent is 2.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. A floating point number has mantissa 01011010. What exponent, in denary, makes it worth 0.0439453125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -4
+- **Explanation:** The mantissa 01011010 is worth 0.703125; 0.0439453125 ÷ 0.703125 = 0.0625 = 2^-4, so the exponent is -4.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. A floating point number has mantissa 01100000. What exponent, in denary, makes it worth 6? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 3
+- **Explanation:** The mantissa 01100000 is worth 0.75; 6 ÷ 0.75 = 8 = 2^3, so the exponent is 3.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. A floating point number has mantissa 10111001. What exponent, in denary, makes it worth -0.27734375? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -1
+- **Explanation:** The mantissa 10111001 is worth -0.5546875; -0.27734375 ÷ -0.5546875 = 0.5 = 2^-1, so the exponent is -1.
+- **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-same-value (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. Which of these is worth the same as the floating point number with mantissa 01101010 and exponent 1111: 00110101 0010, 00110101 0000 or 00110101 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00110101 0010 | **00110101 0000** | 00110101 0001
+- **Explanation:** The number is worth 0.4140625. 00110101 0010 is worth 1.65625; 00110101 0000 is worth 0.4140625; 00110101 0001 is worth 0.828125, so the option worth 0.4140625 is 00110101 0000.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. Which of these is worth the same as the floating point number with mantissa 01011000 and exponent 0001: 00010110 0011, 00010110 0001 or 00010110 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **00010110 0011** | 00010110 0001 | 00010110 0100
+- **Explanation:** The number is worth 1.375. 00010110 0011 is worth 1.375; 00010110 0001 is worth 0.34375; 00010110 0100 is worth 2.75, so the option worth 1.375 is 00010110 0011.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. Which of these is worth the same as the floating point number with mantissa 01101000 and exponent 0000: 00110100 0000, 00110100 0001 or 00110100 1111? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00110100 0000 | **00110100 0001** | 00110100 1111
+- **Explanation:** The number is worth 0.8125. 00110100 0000 is worth 0.40625; 00110100 0001 is worth 0.8125; 00110100 1111 is worth 0.203125, so the option worth 0.8125 is 00110100 0001.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. Which of these is worth the same as the floating point number with mantissa 01000100 and exponent 0001: 00100010 0011, 00100010 0010 or 00100010 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00100010 0011 | **00100010 0010** | 00100010 0100
+- **Explanation:** The number is worth 1.0625. 00100010 0011 is worth 2.125; 00100010 0010 is worth 1.0625; 00100010 0100 is worth 4.25, so the option worth 1.0625 is 00100010 0010.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. Which of these is worth the same as the floating point number with mantissa 01000010 and exponent 1110: 00100001 1111, 00100001 0000 or 00100001 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **00100001 1111** | 00100001 0000 | 00100001 0001
+- **Explanation:** The number is worth 0.12890625. 00100001 1111 is worth 0.12890625; 00100001 0000 is worth 0.2578125; 00100001 0001 is worth 0.515625, so the option worth 0.12890625 is 00100001 1111.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. Which of these is worth the same as the floating point number with mantissa 01010100 and exponent 1111: 00101010 0010, 00101010 0001 or 00101010 0000? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00101010 0010 | 00101010 0001 | **00101010 0000**
+- **Explanation:** The number is worth 0.328125. 00101010 0010 is worth 1.3125; 00101010 0001 is worth 0.65625; 00101010 0000 is worth 0.328125, so the option worth 0.328125 is 00101010 0000.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. Which of these is worth the same as the floating point number with mantissa 01010110 and exponent 0001: 00101011 0011, 00101011 0010 or 00101011 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00101011 0011 | **00101011 0010** | 00101011 0001
+- **Explanation:** The number is worth 1.34375. 00101011 0011 is worth 2.6875; 00101011 0010 is worth 1.34375; 00101011 0001 is worth 0.671875, so the option worth 1.34375 is 00101011 0010.
+- **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
 ## alevel-cs-ocr-1-4-1-g-fp-precision-gap (alevel-cs-ocr-1-4-1-g, 7 questions)
 
 ### 1. What is the difference between the number with mantissa 01111101 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
@@ -2602,6 +2806,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** ¬¬C ∧ B and C ∧ B have the same truth table, and the step from one to the other is double negation.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-c-rule-apply (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. Applying distribution to (B ∧ A) ∨ (B ∧ C) gives which of these?
+
+- **Answer:** **B ∧ (A ∨ C)** | B ∧ (A ∧ C) | B ∨ (A ∨ C) | A ∧ (B ∨ C)
+- **Explanation:** By distribution, (B ∧ A) ∨ (B ∧ C) becomes B ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. Applying distribution to (B ∨ C) ∧ (B ∨ A) gives which of these?
+
+- **Answer:** B ∧ (C ∨ A) | **B ∨ (C ∧ A)** | A ∨ (B ∧ C) | B ∨ (C ∨ A)
+- **Explanation:** By distribution, (B ∨ C) ∧ (B ∨ A) becomes B ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. Applying association to (¬C ∧ A) ∧ B gives which of these?
+
+- **Answer:** C ∧ (¬A ∧ B) | ¬C ∨ (A ∧ B) | **¬C ∧ (A ∧ B)** | C ∧ (A ∧ ¬B)
+- **Explanation:** By association, (¬C ∧ A) ∧ B becomes ¬C ∧ (A ∧ B). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. Applying one of De Morgan's laws to ¬(B ∧ A) ∧ C gives which of these?
+
+- **Answer:** (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∧ C | **(¬B ∨ ¬A) ∧ C**
+- **Explanation:** By one of De Morgan's laws, ¬(B ∧ A) ∧ C becomes (¬B ∨ ¬A) ∧ C. The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-08`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. Applying distribution to A ∧ (B ∨ C) gives which of these?
+
+- **Answer:** **(A ∧ B) ∨ (A ∧ C)** | (B ∧ A) ∨ (B ∧ C) | (A ∧ B) ∧ (A ∧ C) | (A ∧ B) ∨ (A ∨ C)
+- **Explanation:** By distribution, A ∧ (B ∨ C) becomes (A ∧ B) ∨ (A ∧ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-10`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. Applying association to (¬C ∨ B) ∨ A gives which of these?
+
+- **Answer:** ¬C ∧ (B ∨ A) | **¬C ∨ (B ∨ A)** | C ∨ (B ∨ ¬A) | ¬C ∨ (B ∧ A)
+- **Explanation:** By association, (¬C ∨ B) ∨ A becomes ¬C ∨ (B ∨ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 12, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-12`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. Applying one of De Morgan's laws to ¬(B ∨ C) ∨ A gives which of these?
+
+- **Answer:** (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∨ C | **(¬B ∧ ¬C) ∨ A** | (¬B ∨ ¬C) ∨ A
+- **Explanation:** By one of De Morgan's laws, ¬(B ∨ C) ∨ A becomes (¬B ∧ ¬C) ∨ A. The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 16, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-16`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-3-c-rule-wrong-row (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. A student rewrites ¬(A ∧ C) ∧ B as (¬A ∧ ¬C) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
+
+- **Answer:** 11
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(A ∧ C) ∧ B is equivalent to (¬A ∨ ¬C) ∧ B.
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. A student rewrites ¬(B ∧ C) ∨ A as (¬B ∨ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 1 and 1; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By one of De Morgan's laws, ¬(B ∧ C) ∨ A is equivalent to (¬B ∨ ¬C) ∨ A.
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. A student rewrites B ∧ (C ∨ A) as (B ∧ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
+
+- **Answer:** 10
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 1 and 1. They differ only for 10. By distribution, B ∧ (C ∨ A) is equivalent to (B ∧ C) ∨ (B ∧ A).
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. A student rewrites C ∨ (A ∧ B) as (C ∨ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, C ∨ (A ∧ B) is equivalent to (C ∨ A) ∧ (C ∨ B).
+- **Hint:** Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. A student rewrites (A ∨ B) ∧ (A ∨ C) as A ∧ (B ∨ C). When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, (A ∨ B) ∧ (A ∨ C) is equivalent to A ∨ (B ∧ C).
+- **Hint:** Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-08`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. A student rewrites ¬(C ∨ A) ∧ B as (¬C ∧ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
+
+- **Answer:** 10
+- **Explanation:** With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 0 and 0. They differ only for 10. By one of De Morgan's laws, ¬(C ∨ A) ∧ B is equivalent to (¬C ∧ ¬A) ∧ B.
+- **Hint:** Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.
+- Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-10`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. A student rewrites (C ∧ B) ∨ (C ∧ A) as C ∨ (B ∧ A). When B = 0, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With B = 0, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 1; 10 gives 0 and 0; 11 gives 1 and 1. They differ only for 01. By distribution, (C ∧ B) ∨ (C ∧ A) is equivalent to C ∧ (B ∨ A).
+- **Hint:** Keep B = 0 and try the four pairs of values for A and C, working out both expressions each time.
+- Seed 12, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-12`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-3-d-truth-table (alevel-cs-ocr-1-4-3-d, 7 questions)
 

@@ -515,7 +515,9 @@ function linkErrors(content) {
     }
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
-    if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
+    if (item.type === 'numeric') {
+      [...roundingErrors(item), ...formErrors(item), ...alsoAcceptErrors(item)].forEach(fail);
+    }
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
@@ -559,6 +561,23 @@ const ACCURACY = /decimal place|significant figure|nearest whole number|\bd\.p\.
 // figure", "a mass is 4.6 kg, correct to 1 decimal place") do not count.
 const ASKS_FOR_ROUNDING =
   /\b(?:give|write|leave|round|answers?)\b[^.?!]*?\bto\b[^.?!]*?(?:decimal place|significant figure|nearest whole number|\bd\.p\.|\bs\.f\.)/i;
+
+/** The stored value with its sign changed, as written ("4" -> "-4", "-2.5" -> "2.5"). */
+const negated = (value) => (value.startsWith('-') ? value.slice(1) : `-${value}`);
+
+/**
+ * F53 (owner ruling): answer.also_accept lists other values marked right with a note. For now each
+ * must be exactly the negative of answer.value, written the same way ("-4" for "4").
+ */
+export function alsoAcceptErrors(item) {
+  const value = String(item.answer.value).trim();
+  return (item.answer.also_accept ?? [])
+    .filter((entry) => String(entry.value).trim() !== negated(value) || Number(value) === 0)
+    .map(
+      (entry) =>
+        `answer.also_accept value ${entry.value} must be the negative of answer.value ${value} (${negated(value)})`,
+    );
+}
 
 /** A rounded numeric answer: the question says so, the answer says how, and its value is written so. */
 function roundingErrors(item) {
