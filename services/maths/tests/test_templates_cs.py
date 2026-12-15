@@ -192,6 +192,8 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
+    "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
+    "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
@@ -204,15 +206,26 @@ RULE_TEMPLATES = {
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
     "tree-traversal",
     # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
-    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
-    "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
+    # 1.2.4 (c)
+    "lmc-arithmetic", "lmc-countdown", "lmc-bigger", "lmc-machine-code", "lmc-mailbox-after",
+    "lmc-missing-input",
+    # 2.2.1 (a)
+    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count", "do-until-loop",
+    "digit-sum", "array-maximum",
+    # 2.2.1 (b)
+    "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
-    "scope-error-variable", "scope-which-changes", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
-    "lmc-countdown", "lmc-bigger",
+    "scope-error-variable", "scope-which-changes",
+    # 2.2.1 (d)
+    "by-ref-and-by-val", "function-calls",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
+    "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
+    "srt-running-at",
     # Strand 5b (SQL): each item declares how SQL behaves.
     "and-count", "or-items", "like-items", "join-items", "delete-count",
+    "sql-which-condition", "sql-join-town",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
     # Strand 6b (linked lists and hash tables): each item declares how its structure works.
@@ -269,7 +282,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
 DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
-                  "floating-point-to-denary", "hexadecimal-digit-value"}
+                  "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
+                  "fp-sum-denary", "fp-largest-value", "fp-precision-gap"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
                "hexadecimal-missing-addend"}
 
@@ -412,34 +426,110 @@ def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
 # questions read alike, though they sit on different learning points, name one look-alike family,
 # and their items carry it, so the app can spread them (F44).
 LOOK_ALIKE = {
-    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
-                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
-                       "recursive-countdown", "by-ref-and-by-val"},
-    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish",
-                      "round-robin-finish"},
+    # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"},
-    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
-    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
-    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
+
+    # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
+    "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"},
+
+    # 1.2.1 (d)
+    "cs-scheduling": {"fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish"},
+    "cs-sched-waiting": {"sched-waiting"},
+    "cs-sched-which": {"sched-which-algorithm"},
+    "cs-sched-saving": {"sched-sjf-saving"},
+    "cs-sched-switches": {"rr-switches"},
+    "cs-sched-running-at": {"srt-running-at"},
+
+    # 1.2.4 (c)
     "cs-lmc": {"lmc-arithmetic", "lmc-countdown", "lmc-bigger"},
+    "cs-lmc-machine-code": {"lmc-machine-code"},
+    "cs-lmc-memory": {"lmc-mailbox-after"},
+    "cs-lmc-missing-input": {"lmc-missing-input"},
+
+    # 1.3.1 (b)
     "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
     "cs-dict-coding": {"dict-encode", "dict-decode"},
-    "cs-scope-final-value": {"global-final-value"},
-    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
-    "cs-hash-table": {"hash-place", "hash-search"},
+
+    # 1.3.2 (d)
+    "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
+    "cs-sql-which-condition": {"sql-which-condition"},
+    "cs-sql-join-town": {"sql-join-town"},
+
+    # 1.4.1 (e)
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
     "cs-hex-largest": {"hexadecimal-largest"},
     "cs-hex-digit-value": {"hexadecimal-digit-value"},
     "cs-hex-digits-needed": {"hexadecimal-digits-needed"},
+
+    # 1.4.1 (g)
+    "cs-fp-which-normalised": {"fp-which-normalised"},
+    "cs-fp-largest": {"fp-largest-value"},
+    "cs-fp-compare": {"fp-compare"},
+    "cs-fp-gap": {"fp-precision-gap"},
+
+    # 1.4.1 (h)
+    "cs-fp-align": {"fp-align-shift"},
+    "cs-fp-precision": {"fp-precision-loss"},
+    "cs-fp-denary": {"fp-sum-denary"},
+
+    # 1.4.2 (c)
+    "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
+    "cs-hash-table": {"hash-place", "hash-search"},
+
+    # 1.4.3 (a)
     "cs-boolean-which-row": {"boolean-which-row"},
+
+    # 1.4.3 (b)
+    "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+
+    # 1.4.3 (d)
     "cs-gate-find-input": {"gate-find-input"},
+
+    # 2.2.1 (b)
+    "cs-recursion-calls": {"recursion-call-count"},
+    "cs-recursion-missing-base": {"recursion-missing-base"},
+
+    # 2.2.1 (c)
+    "cs-scope-final-value": {"global-final-value"},
     "cs-scope-start-value": {"scope-start-value"},
     "cs-scope-local-names": {"scope-local-names"},
     "cs-scope-error-variable": {"scope-error-variable"},
     "cs-scope-which-changes": {"scope-which-changes"},
+
+    # 2.3.1 (f)
+    "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
 }
+
+
+# Lead 2026-12-11: each topic module declares the families of its own templates, so forms PRs on
+# different topics no longer edit one shared list; alevel_cs.LOOK_ALIKE merges them unchanged.
+CS_MODULES = ("alevel_cs_boolean", "alevel_cs_tracing", "alevel_cs_programs",
+              "alevel_cs_scheduling", "alevel_cs_sql", "alevel_cs_compression",
+              "alevel_cs_structures")
+
+
+@pytest.mark.parametrize("name", CS_MODULES)
+def test_each_topic_module_declares_only_its_own_templates_families(name):
+    import importlib
+    module = importlib.import_module(f"app.templates.{name}")
+    own = {t.slug for t in module.TEMPLATES}
+    for family, slugs in module.LOOK_ALIKE.items():
+        assert set(slugs) <= own, (family, set(slugs) - own)
+
+
+def test_no_family_is_declared_in_two_modules_and_the_merge_keeps_every_family():
+    import importlib
+    from app.templates import alevel_cs
+    seen = dict(alevel_cs.OWN_LOOK_ALIKE)
+    for name in CS_MODULES:
+        for family, slugs in importlib.import_module(f"app.templates.{name}").LOOK_ALIKE.items():
+            assert family not in seen, family
+            seen[family] = slugs
+    assert seen == alevel_cs.LOOK_ALIKE
 
 
 def _family_of(slug):
@@ -720,3 +810,191 @@ def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change)
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
         assert _recheck_with(slug, seed, lambda _: changed), seed
+
+# Lead 2026-12-10: three more forms on 1.4.1 (h) (ceiling 4), each its own family. The denary
+# answer form is the weakest (a different answer format only) and was built last.
+FP_FORMS = {"fp-align-shift": "cs-fp-align", "fp-precision-loss": "cs-fp-precision",
+            "fp-sum-denary": "cs-fp-denary"}
+FP_FORM_RECORDS = {
+    "fp-align-shift": "the number with the smaller exponent is the one named, the shift is the "
+                      "difference of the exponents, and the exponent values and shifted mantissa "
+                      "the explanation states are right.",
+    "fp-precision-loss": "the answer is the exact sum minus the value stored with the extra "
+                         "mantissa bits cut off, and the values, stored bits and difference the "
+                         "explanation states are right.",
+    "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
+                     "explanation states are right.",
+}
+
+
+def _ab(item):
+    return re.search(r"A has mantissa ([01]{8}) and exponent ([01]{4}), and B has mantissa "
+                     r"([01]{8}) and exponent ([01]{4})", item["prompt"]).groups()
+
+
+def _bits_value(bits):
+    return -int(bits[0]) * 2 ** (len(bits) - 1) + int(bits[1:], 2)
+
+
+@pytest.mark.parametrize("slug", list(FP_FORMS))
+def test_each_new_floating_point_form_sits_on_1_4_1_h_with_its_own_family_and_record(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-h" and template.look_alike == FP_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        assert FP_FORMAT_WORDS in item["prompt"]
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith("The recheck established that " + FP_FORM_RECORDS[slug])
+
+
+FP_FORMAT_WORDS = "the mantissa is 8 bits and the exponent is 4 bits, both in two's complement"
+
+
+def test_the_shifted_number_is_the_one_with_the_smaller_exponent():
+    letters = set()
+    for item in generate(_fp_template("fp-align-shift"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        x, y = _bits_value(ea), _bits_value(eb)
+        assert x != y
+        letter = "A" if x < y else "B"
+        assert item["answer"]["accepted"][0] == f"{letter} {abs(x - y)}"
+        letters.add(letter)
+    assert letters == {"A", "B"}
+
+
+def test_the_precision_loss_is_the_exact_sum_minus_the_truncated_value():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-precision-loss"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        exact = floating.decode(ma, ea) + floating.decode(mb, eb)
+        stored = floating.decode(*floating.encode_truncated(exact, 8, 4))
+        loss = Fraction(item["answer"]["value"])
+        assert loss == exact - stored and loss > 0
+        assert ma[:2] == "01" and mb[:2] == "01"  # positive numbers only
+        assert "cut off" in item["prompt"]
+
+
+def test_the_denary_sum_is_the_two_values_added():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-sum-denary"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        assert Fraction(item["answer"]["value"]) == floating.decode(ma, ea) + floating.decode(mb, eb)
+
+
+FP_FORM_BREAKS = {
+    "fp-align-shift": [r"A's exponent [01]{4} is (-?\d+)", r"B's exponent [01]{4} is (-?\d+)",
+                       r"smaller by (\d+)"],
+    "fp-precision-loss": [r"^A is ([\d.]+)", r" and B is ([\d.]+),", r"the exact sum is ([\d.]+)\.",
+                          r"worth ([\d.]+)\.", r"= ([\d.]+)\.$"],
+    "fp-sum-denary": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+)\.", r"A \+ B is (-?[\d.]+)\."],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in FP_FORM_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_new_floating_point_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_shifted_mantissa_in_the_alignment_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-align-shift")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = re.sub(r"becomes ([01]+)", lambda m: "becomes " + m.group(1)[::-1]
+                                     if m.group(1) != m.group(1)[::-1] else "becomes 1" + m.group(1),
+                                     item["explanation"])
+        assert cross_check(template, draw_params(template, seed), item), seed
+
+
+# Lead 2026-12-11: more forms on 1.4.1 (g) (floating point representation and normalisation),
+# each its own family and engine record, version 1.
+G_FORMS = {"fp-which-normalised": "cs-fp-which-normalised", "fp-largest-value": "cs-fp-largest",
+           "fp-compare": "cs-fp-compare", "fp-precision-gap": "cs-fp-gap"}
+
+
+@pytest.mark.parametrize("slug", list(G_FORMS))
+def test_each_new_representation_form_sits_on_1_4_1_g_with_its_own_family(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-g" and template.look_alike == G_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert "The recheck established that" in engine["notes"]
+
+
+def test_exactly_one_listed_mantissa_is_normalised_and_it_is_the_marked_option():
+    for item in generate(_fp_template("fp-which-normalised"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        normal = [o[0] != o[1] and set(o) != {"0"} for o in item["options"]]
+        assert normal.count(True) == 1 and item["answer"]["option"] == normal.index(True)
+        assert all(o in item["prompt"] for o in item["options"])
+
+
+def _format(prompt):
+    return [int(x) for x in re.search(r"the mantissa is (\d+) bits and the exponent is (\d+) "
+                                      r"bits", prompt).groups()]
+
+
+def test_the_largest_value_is_the_largest_mantissa_times_the_largest_power():
+    seen = set()
+    for item in generate(_fp_template("fp-largest-value"), 7, NOW):
+        m, e = _format(item["prompt"])
+        expected = (1 - Fraction(1, 2 ** (m - 1))) * Fraction(2) ** (2 ** (e - 1) - 1)
+        assert Fraction(item["answer"]["value"]) == expected
+        seen.add((m, e))
+    assert len({e for _, e in seen}) > 1 and len({m for m, _ in seen}) > 1
+
+
+def test_the_larger_number_is_not_the_one_with_the_larger_mantissa_alone():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-compare"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        va, vb = floating.decode(ma, ea), floating.decode(mb, eb)
+        assert va != vb and item["answer"]["accepted"][0] == ("A" if va > vb else "B")
+        # the mantissas alone point the other way, so the exponents matter
+        assert (_bits_value(ma) > _bits_value(mb)) != (va > vb)
+
+
+def test_the_precision_gap_is_the_last_mantissa_bit_times_the_power_of_two():
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        exponent = re.search(r"exponent ([01]{4})", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == Fraction(1, 128) * Fraction(2) ** _bits_value(exponent)
+
+
+G_BREAKS = {
+    "fp-largest-value": [r"worth ([\d.]+), and", r"worth (\d+), so", r"= ([\d.]+)\.$"],
+    "fp-compare": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+),"],
+    "fp-precision-gap": [r"the exponent [01]{4} is (-?\d+)", r"= ([\d.]+)\.$"],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in G_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_representation_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_reason_in_the_normalised_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-which-normalised")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = item["explanation"].replace("starts 01", "starts 00", 1).replace(
+            "starts 10", "starts 11", 1)
+        assert cross_check(template, draw_params(template, seed), item), seed
+
+
+def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change():
+    # Codex on #851: 01000111 + 1 = 01001000 changes four bits, so "differs only in its last
+    # bit" teaches a wrong increment rule. The gap is one unit of the last place's value.
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        for text in (item["hint"], item["explanation"]):
+            assert "only in its last bit" not in text and "differ by the last bit" not in text
+        assert "one unit of the last place" in item["explanation"]

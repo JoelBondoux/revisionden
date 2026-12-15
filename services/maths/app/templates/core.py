@@ -83,6 +83,9 @@ class Template:
     # Look-alike family (lead request 2026-12-10): templates whose questions read alike across
     # learning points share one, and their items carry it, so the app does not serve them back to back.
     look_alike: str | None = None
+    # How many items to make, when the template has fewer different questions than its course
+    # asks for (S8: three one-product equations). None: the course's number.
+    count: int | None = None
 
     @property
     def slug(self) -> str:
@@ -188,6 +191,9 @@ def make_item(template: Template, seed: int, now: str) -> dict:
     if q.get("relies_on"):
         # Shared standard results the item rests on (content/standard-results/), by id.
         item["relies_on"] = list(q["relies_on"])
+    if q.get("relies_on_facts"):
+        # Fact-table rows the item states (content/fact-tables/), by id (S8, 2026-12-11).
+        item["relies_on_facts"] = list(q["relies_on_facts"])
     if template.tags:
         item["tags"] = list(template.tags)
     item["source_ref"] = template.source_ref
@@ -248,6 +254,7 @@ def generate(template: Template, count: int, now: str, avoid=frozenset()) -> lis
     Seeds that repeat an earlier question, or a question in ``avoid`` (the hand-written bank),
     are skipped, so each item still records the one seed that remakes it.
     """
+    count = template.count or count
     items, prompts = [], list(avoid)
     seed = 0
     while len(items) < count:

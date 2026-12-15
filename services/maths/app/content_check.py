@@ -24,6 +24,7 @@ Each check has an ``id`` and a ``kind``:
   question; a number asked of one (``find``) takes rounding as ``value`` does.
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
 - ``equation``: ``expected`` and ``given``, each one equation; they must define the same
   relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
@@ -52,7 +53,7 @@ from sympy import N, Rational, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
-    partial_fractions, polynomial_roots, sequences,
+    partial_fractions, polynomial_roots, sequences, trigonometry,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
@@ -254,6 +255,7 @@ COMPUTED_VALUES = {
     "parametric_derivative": calculus.parametric_value,
     **coordinate.VALUES,
     **sequences.VALUES,
+    **trigonometry.VALUES,
 }
 
 
@@ -286,7 +288,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 # is held to the form the item asks for.
 _METHODS = {
     **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
-    **sequences.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS,
 }
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}

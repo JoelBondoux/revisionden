@@ -7,9 +7,11 @@ Bad input raises ``ValueError``. No AI involved.
   default 1), ``at`` (a value: the answer is then the derivative's value there) and ``subject``
   (an answer may read ``<subject> = ...``).
 - ``integral``: ``function``, ``answer``; optional ``variable``, ``subject``. With ``lower`` and
-  ``upper`` it is a definite integral, compared as a value. Without, the answer is right when its
-  derivative is the function, so any antiderivative passes; it must end in a constant of
-  integration (a letter added on its own) unless ``constant`` is false.
+  ``upper`` it is a definite integral, compared as a value; a limit may be ``infinity`` or
+  ``-infinity`` and the function may have no value at a limit, when the integral converges (an
+  improper integral that does not, or that cannot be confirmed, is an error). Without, the
+  answer is right when its derivative is the function, so any antiderivative passes; it must end
+  in a constant of integration (a letter added on its own) unless ``constant`` is false.
 
 - ``derivative_roots``: ``function``, ``solutions``; optional ``variable``, ``order`` and
   ``interval`` ([lower, upper]). The solutions must be exactly the real values, or the values in
@@ -35,15 +37,19 @@ In these checks the letter e is Euler's number.
 import math
 import string
 
+import mpmath
+
 from sympy import (
-    Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list,
-    FiniteSet, floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval,
-    lambdify, log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S,
-    sign, simplify, sin, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
+    Abs, acos, arg, asin, atan, atan2, ceiling, cos, cosh, diff, exp, expand, expand_trig, Expr,
+    factor_list,
+    FiniteSet, floor, fraction, Function, Heaviside, idiff, ilcm, Integer, Integral, integrate, Interval,
+    lambdify, limit, Limit, log, Max, Min, N, nan, nsimplify, oo, pi, Piecewise, Poly,
+    preorder_traversal, Rational, rem, S,
+    sign, simplify, sin, sinh, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 from sympy.simplify.fu import TR8
-from sympy.calculus.util import continuous_domain, function_range, periodicity
+from sympy.calculus.util import AccumBounds, continuous_domain, function_range, periodicity
 
 from app.equivalence import is_zero, reader, REAL_LETTERS, restricted_parts, same_value
 
@@ -404,6 +410,56 @@ def _wave_roots(wave: Expr, poly, x: Symbol, domain):
     return FiniteSet(*found)
 
 
+MAX_EXPONENTIAL_DEGREE = 12
+
+
+def _exponential_roots(factor: Expr, x: Symbol, domain):
+    """Every root of a polynomial in ONE e^u, u = rx + s (5 sinh x - 3 cosh x is e^x - 4e^-x),
+    by algebra: e^u takes each positive value exactly once, so the roots are the logarithms of
+    the polynomial's positive roots, and there are no others. No solver is asked, and the domain
+    need not be bounded. None when the factor is not of that form or a step cannot be decided.
+
+    What bounds the work: the polynomial's degree, at most ``MAX_EXPONENTIAL_DEGREE``.
+    """
+    if any(not isinstance(part, (exp, cosh, sinh)) for part in factor.atoms(Function)):
+        return None
+    written = factor.rewrite(exp)
+    powers = [part.args[0] for part in written.atoms(exp) if x in part.free_symbols]
+    stand_in = Symbol("e_", positive=True)
+    try:
+        if not powers or Poly(powers[0], x).degree() != 1:
+            return None
+        ratios = [simplify(power / powers[0]) for power in powers]      # exact, never rounded
+        if not all(ratio.is_Rational for ratio in ratios):
+            return None
+        common = ilcm(1, *[int(ratio.q) for ratio in ratios])
+        unit = powers[0] / common                          # every power is a whole multiple
+        swapped = written.subs({exp(power): stand_in ** int(ratio * common)
+                                for power, ratio in zip(powers, ratios)})
+        top, bottom = fraction(together(swapped))
+        if x in swapped.free_symbols or bottom.is_nonzero is not True:
+            return None
+        poly = Poly(top, stand_in)
+        if poly.free_symbols_in_domain or poly.degree() > MAX_EXPONENTIAL_DEGREE:
+            return None
+        values = list(dict.fromkeys(poly.real_roots()))
+    except (BasePolynomialError, NotImplementedError):
+        return None
+    rate, shift = Poly(unit, x).all_coeffs()
+    found = []
+    for value in values:
+        if value.is_positive is None:
+            return None
+        if value.is_positive:
+            root = simplify((log(value) - shift) / rate)
+            inside_domain = domain.contains(root)
+            if inside_domain is S.true:
+                found.append(root)
+            elif inside_domain is not S.false:
+                return None
+    return FiniteSet(*found)
+
+
 def _harmonic(factor: Expr, x: Symbol):
     """a sin(t) + b cos(t) + c, for one angle t and numbers a, b, c, as R sin(t + alpha) + c:
     one wave, by an identity. None when the factor is not of that form."""
@@ -434,7 +490,7 @@ def _whole_multiples(top: Expr, x: Symbol):
         return None
     if not rates:
         return None
-    ratios = [nsimplify(rate / rates[0]) for rate in rates]
+    ratios = [simplify(rate / rates[0]) for rate in rates]              # exact, never rounded
     if not all(ratio.is_Rational for ratio in ratios):
         return None
     common = ilcm(1, *[int(ratio.q) for ratio in ratios])
@@ -525,7 +581,8 @@ def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
             found = found | part
             continue
         one_wave = _one_wave(inside, x) or _one_wave(_harmonic(inside, x) or inside, x)
-        part = _wave_roots(*one_wave, x, domain) if one_wave else None
+        part = _wave_roots(*one_wave, x, domain) if one_wave else _exponential_roots(
+            inside, x, domain)
         if part is not None:
             found = found | part
             continue
@@ -619,6 +676,38 @@ def same(a: Expr, b: Expr) -> bool:
     return same_value(a, b)
 
 
+def same_on(a: Expr, b: Expr, x: Symbol, domain) -> bool:
+    """The two are proved equal at every point of the domain.
+
+    Equal everywhere is the usual proof. The derivative of arcosh(x) is 1/sqrt(x^2 - 1) only for
+    x > 1, so that proof cannot exist: there the two are compared on each stretch of the domain,
+    with x written as an end of the stretch plus (or minus) a positive amount. That covers the
+    whole stretch, so it is still a proof; a domain that is not made of stretches with an end
+    (all the reals, a periodic set) gets no second try.
+    """
+    if same(a, b):
+        return True
+    pieces = domain.args if isinstance(domain, Union) else (domain,)
+    if not all(isinstance(piece, Interval) for piece in pieces):
+        return False
+    step = Symbol("p_", positive=True)
+    for piece in pieces:
+        ends = [end for end, finite in ((piece.inf + step, piece.inf.is_finite),
+                                        (piece.sup - step, piece.sup.is_finite)) if finite]
+        if not any(is_zero((a - b).subs(x, end)) for end in ends):
+            return False
+    return True
+
+
+def _function_domain(check: dict, x: Symbol, within=S.Reals):
+    """Where the function as written is defined, or the empty set when that cannot be written
+    down (so nothing is proved from it)."""
+    try:
+        return written_domain(check["function"], x, within)
+    except NotImplementedError:
+        return S.EmptySet
+
+
 def _order(check: dict) -> int:
     order = check.get("order", 1)
     if isinstance(order, bool) or not isinstance(order, int) or not 1 <= order <= MAX_ORDER:
@@ -646,26 +735,100 @@ def highest_power(expr: Expr) -> int:
     return max(powers, default=1)
 
 
+# Functions that can jump at a point where they are defined: an antiderivative written with one
+# is not trusted across a whole stretch.
+JUMPS = (floor, ceiling, sign, Heaviside, Piecewise, atan2, arg)
+INFINITE_LIMITS = {"infinity": oo, "-infinity": -oo}      # those words exactly, and only here
+
+
+def _limit_of_integration(text) -> Expr:
+    """A limit of integration: a number as written, or the word infinity or -infinity."""
+    if isinstance(text, str) and text.strip() in INFINITE_LIMITS:
+        return INFINITE_LIMITS[text.strip()]
+    return number_as_written(text)
+
+
 def integral_value(check: dict) -> Expr:
     """The value of the definite integral from ``lower`` to ``upper``."""
     x = variable_of(check)
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
-    function, lower, upper = read(check["function"]), number_as_written(check["lower"]), number_as_written(check["upper"])
-    between = Interval(Min(lower, upper), Max(lower, upper))
-    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
-    # written down inside an interval and not over all the reals.
-    if between.is_subset(written_domain(check["function"], x, between)) is not True:
-        raise ValueError(f"{check['function']} is not defined all the way from "
-                         f"{check['lower']} to {check['upper']}")
+    function = read(check["function"])
+    lower, upper = (_limit_of_integration(check[end]) for end in ("lower", "upper"))
+    if lower == upper and not lower.is_finite:
+        raise ValueError("the limits of an integral cannot both be the same infinity")
+    low, high = (lower, upper) if lower == Min(lower, upper) else (upper, lower)
+    between = Interval(low, high)
     # What bounds the work: integrating by parts once per power. High powers of x times sin, e^x
     # and the like are refused before any integrating is tried.
     if not function.is_polynomial(x) and highest_power(function) > MAX_INTEGRAL_POWER:
         raise ValueError(f"{check['function']} is too large to integrate: powers above "
                          f"{MAX_INTEGRAL_POWER} with a function that is not a polynomial")
+    # Asked about the interval itself: a periodic power (sin(x)^(1/3)) has a domain that can be
+    # written down inside an interval and not over all the reals.
+    proper = low.is_finite and high.is_finite and _defined_on(check, x, between)
+    if not proper:
+        value = _improper_value(check, function, x, low, high)
+        return value if low == lower else -value
     value = integrate(function, (x, lower, upper))
     if value.has(Integral):
         raise ValueError(f"could not integrate {check['function']}")
+    return value
+
+
+def _defined_on(check: dict, x: Symbol, stretch) -> bool:
+    try:
+        return stretch.is_subset(written_domain(check["function"], x, stretch)) is True
+    except NotImplementedError:
+        return False
+
+
+def _improper_value(check: dict, function: Expr, x: Symbol, low: Expr, high: Expr) -> Expr:
+    """An improper integral from ``low`` up to ``high``: an infinite limit, or a function with no
+    value at a limit. Three things must all hold, or it is an error and never a pass:
+
+    - the function as written is defined everywhere strictly between the limits (1/x^2 from -1
+      to 1 is not an integral the antiderivative can be trusted with);
+    - an antiderivative has a finite real limit at each end, and the value is their difference.
+      It is an antiderivative on the whole stretch by proof, not on SymPy's word: its derivative
+      is exactly the function, it is defined all the way between the limits, and it is built
+      only from functions that are continuous wherever they are defined (no floor, sign or
+      piecewise part that could hide a jump);
+    - a numeric integral over the same stretch does not disagree. That check can only refuse.
+
+    The engine's own definite integral is not asked: for some of these it does not finish.
+    """
+    name = f"the integral of {check['function']} from {check['lower']} to {check['upper']}"
+    inside = Interval.open(low, high)
+    if not _defined_on(check, x, inside):
+        raise ValueError(f"{check['function']} is not defined everywhere between "
+                         f"{check['lower']} and {check['upper']}")
+    antiderivative = integrate(function, x)
+    try:
+        trusted = (not antiderivative.has(Integral, *JUMPS)
+                   and inside.is_subset(expr_domain(antiderivative, x, inside)) is True
+                   and same_on(differentiate(antiderivative, x), function, x, inside))
+    except NotImplementedError:          # a domain SymPy cannot write down (Si, Ei and the like)
+        trusted = False
+    if not trusted:
+        raise ValueError(f"could not integrate {check['function']}")
+    ends = [limit(antiderivative, x, high, "-"), limit(antiderivative, x, low, "+")]
+    if any(end.free_symbols - function.free_symbols or end.is_real is not True
+           or end.has(Limit, AccumBounds, oo, -oo, zoo, nan) for end in ends):
+        raise ValueError(f"{name} does not have a finite value (it does not converge, or the "
+                         "engine cannot show that it does)")
+    value = ends[0] - ends[1]
+    if not value.free_symbols:
+        try:
+            numeric = mpmath.quad(lambdify(x, function, "mpmath"),
+                                  [mpmath.mpf(str(N(low, 30))) if low.is_finite else -mpmath.inf,
+                                   mpmath.mpf(str(N(high, 30))) if high.is_finite else mpmath.inf])
+            agrees = abs(complex(numeric) - complex(N(value, 30))) <= 1e-6 * max(1, abs(N(value)))
+        except (ValueError, TypeError, ZeroDivisionError, ArithmeticError,
+                mpmath.libmp.NoConvergence):
+            agrees = False
+        if not agrees:
+            raise ValueError(f"a numeric check of {name} does not agree with the exact value")
     return value
 
 
@@ -680,7 +843,7 @@ def derivative(check: dict) -> str | None:
             return None
         return (f"{check['answer']} is not the {name} of {check['function']} "
                 f"at {x} = {check['at']}")
-    if not same(derived, answer):
+    if not same_on(derived, answer, x, _function_domain(check, x)):
         return f"{check['answer']} is not the {name} of {check['function']}"
     return undefined_somewhere(
         check, x, lambda window: written_domain(check["function"], x, window) & expr_domain(
@@ -702,16 +865,40 @@ def integral(check: dict) -> str | None:
             return None
         return (f"{check['answer']} is not the integral of {check['function']} "
                 f"from {check['lower']} to {check['upper']}")
-    if not same(differentiate(answer, x), function):
-        return f"{check['answer']} is not an integral of {check['function']}"
+    wrong = f"{check['answer']} is not an integral of {check['function']}"
+    needs_domain = (f"{check['answer']} is not defined everywhere {check['function']} is: "
+                    "state the domain the integral is meant on")
+    everywhere = same(differentiate(answer, x), function)
+    domain = _function_domain(check, x, _stated_domain(check))
+    if not everywhere and not same_on(differentiate(answer, x), function, x, domain):
+        # Right on the stretch where the answer exists, and no value on the rest: the item has
+        # to say where it is meant (arcosh(x/4) + c for x > 4), as for ln(x) + c. An answer
+        # that is wrong where it does exist is simply wrong.
+        if _right_where_it_exists(check, differentiate(answer, x), function, x, domain):
+            raise ValueError(needs_domain)
+        return wrong
     # The answer must be defined wherever the function is, or the item must say where it is
     # meant: ln(x) + c integrates 1/x only for x > 0.
     if not _covers(check, typed_answer(check), function, answer, x):
-        raise ValueError(f"{check['answer']} is not defined everywhere {check['function']} is: "
-                         "state the domain the integral is meant on")
+        if not everywhere:
+            # Its derivative matched on the stated domain only, and it has no value there.
+            return wrong
+        raise ValueError(needs_domain)
     if check.get("constant", True) and not _has_constant(answer, function, x):
         return f"{check['answer']} has no constant of integration"
     return None
+
+
+def _right_where_it_exists(check: dict, derived: Expr, function: Expr, x: Symbol, domain) -> bool:
+    """The answer's derivative is the function on the part of the domain where the answer as
+    typed has a value, and that part is a real stretch of the domain (not nothing, not points)."""
+    try:
+        where = domain & written_domain(typed_answer(check), x)
+    except (NotImplementedError, ValueError):
+        return False
+    if where.is_empty is not False or where.is_FiniteSet or where == domain:
+        return False
+    return same_on(derived, function, x, where)
 
 
 def _covers(check: dict, typed: str, function: Expr, answer: Expr, x: Symbol) -> bool:

@@ -1073,6 +1073,363 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Change both numbers to denary (or line up their exponents), subtract, then normalise.
 - Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-h-fp-align-shift (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Before adding A and B, where A has mantissa 10100001 and exponent 0010, and B has mantissa 10011001 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 3
+- **Explanation:** A's exponent 0010 is 2 and B's exponent 1111 is -1. B's exponent is smaller by 3, so B's mantissa moves 3 places right: 10011001 becomes 11110011001, while A's mantissa 10100001 stays as it is, and both numbers then have exponent 2.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Before adding A and B, where A has mantissa 01100100 and exponent 0101, and B has mantissa 10110100 and exponent 0001, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0101 is 5 and B's exponent 0001 is 1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10110100 becomes 111110110100, while A's mantissa 01100100 stays as it is, and both numbers then have exponent 5.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Before adding A and B, where A has mantissa 01000110 and exponent 0010, and B has mantissa 10100011 and exponent 0101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** A 3
+- **Explanation:** A's exponent 0010 is 2 and B's exponent 0101 is 5. A's exponent is smaller by 3, so A's mantissa moves 3 places right: 01000110 becomes 00001000110, while B's mantissa 10100011 stays as it is, and both numbers then have exponent 5.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Before adding A and B, where A has mantissa 10010000 and exponent 0001, and B has mantissa 01111010 and exponent 1101, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0001 is 1 and B's exponent 1101 is -3. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01111010 becomes 000001111010, while A's mantissa 10010000 stays as it is, and both numbers then have exponent 1.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Before adding A and B, where A has mantissa 10111111 and exponent 0011, and B has mantissa 10100110 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 10100110 becomes 111110100110, while A's mantissa 10111111 stays as it is, and both numbers then have exponent 3.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Before adding A and B, where A has mantissa 01011000 and exponent 0011, and B has mantissa 01100011 and exponent 1111, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 4
+- **Explanation:** A's exponent 0011 is 3 and B's exponent 1111 is -1. B's exponent is smaller by 4, so B's mantissa moves 4 places right: 01100011 becomes 000001100011, while A's mantissa 01011000 stays as it is, and both numbers then have exponent 3.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Before adding A and B, where A has mantissa 01000101 and exponent 0100, and B has mantissa 01101010 and exponent 0011, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
+
+- **Answer:** B 1
+- **Explanation:** A's exponent 0100 is 4 and B's exponent 0011 is 3. B's exponent is smaller by 1, so B's mantissa moves 1 places right: 01101010 becomes 001101010, while A's mantissa 01000101 stays as it is, and both numbers then have exponent 4.
+- **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-h-fp-precision-loss (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Add A and B, where A has mantissa 01000111 and exponent 1111, and B has mantissa 01111111 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.01171875
+- **Explanation:** A is 0.27734375 and B is 1.984375, so the exact sum is 2.26171875. Stored with the extra bits cut off it is mantissa 01001000 and exponent 0010, worth 2.25. 2.26171875 - 2.25 = 0.01171875.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Add A and B, where A has mantissa 01000001 and exponent 0001, and B has mantissa 01001011 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.015625
+- **Explanation:** A is 1.015625 and B is 4.6875, so the exact sum is 5.703125. Stored with the extra bits cut off it is mantissa 01011011 and exponent 0011, worth 5.6875. 5.703125 - 5.6875 = 0.015625.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Add A and B, where A has mantissa 01011011 and exponent 0011, and B has mantissa 01000101 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.03125
+- **Explanation:** A is 5.6875 and B is 2.15625, so the exact sum is 7.84375. Stored with the extra bits cut off it is mantissa 01111101 and exponent 0011, worth 7.8125. 7.84375 - 7.8125 = 0.03125.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Add A and B, where A has mantissa 01100110 and exponent 1111, and B has mantissa 01011110 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0234375
+- **Explanation:** A is 0.3984375 and B is 11.75, so the exact sum is 12.1484375. Stored with the extra bits cut off it is mantissa 01100001 and exponent 0100, worth 12.125. 12.1484375 - 12.125 = 0.0234375.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Add A and B, where A has mantissa 01010110 and exponent 0100, and B has mantissa 01101111 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.09375
+- **Explanation:** A is 10.75 and B is 3.46875, so the exact sum is 14.21875. Stored with the extra bits cut off it is mantissa 01110001 and exponent 0100, worth 14.125. 14.21875 - 14.125 = 0.09375.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Add A and B, where A has mantissa 01000001 and exponent 0000, and B has mantissa 01000010 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0078125
+- **Explanation:** A is 0.5078125 and B is 8.25, so the exact sum is 8.7578125. Stored with the extra bits cut off it is mantissa 01000110 and exponent 0100, worth 8.75. 8.7578125 - 8.75 = 0.0078125.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Add A and B, where A has mantissa 01100011 and exponent 0011, and B has mantissa 01110100 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The exact sum is stored normalised in this format, with any mantissa bits that do not fit cut off. How much less than the exact sum is the stored value? Give the answer in denary.
+
+- **Answer:** 0.0625
+- **Explanation:** A is 6.1875 and B is 3.625, so the exact sum is 9.8125. Stored with the extra bits cut off it is mantissa 01001110 and exponent 0100, worth 9.75. 9.8125 - 9.75 = 0.0625.
+- **Hint:** Find the exact sum in denary, write it normalised, and see which bits do not fit in the mantissa.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-fp-precision-loss-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-h-fp-sum-denary (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. Give A + B in denary, where A has mantissa 01000110 and exponent 1111, and B has mantissa 01010100 and exponent 0011. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 5.5234375
+- **Explanation:** A is 0.2734375 and B is 5.25. A + B is 5.5234375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Give A + B in denary, where A has mantissa 10111101 and exponent 0010, and B has mantissa 01101011 and exponent 0001. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -0.421875
+- **Explanation:** A is -2.09375 and B is 1.671875. A + B is -0.421875.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Give A + B in denary, where A has mantissa 01001011 and exponent 0011, and B has mantissa 01100101 and exponent 0010. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 7.84375
+- **Explanation:** A is 4.6875 and B is 3.15625. A + B is 7.84375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Give A + B in denary, where A has mantissa 01010000 and exponent 0100, and B has mantissa 10001001 and exponent 0000. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 9.0703125
+- **Explanation:** A is 10 and B is -0.9296875. A + B is 9.0703125.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Give A + B in denary, where A has mantissa 10001010 and exponent 0010, and B has mantissa 10101101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -14.0625
+- **Explanation:** A is -3.6875 and B is -10.375. A + B is -14.0625.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Give A + B in denary, where A has mantissa 01111100 and exponent 0011, and B has mantissa 10100101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** -3.625
+- **Explanation:** A is 7.75 and B is -11.375. A + B is -3.625.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Give A + B in denary, where A has mantissa 01100110 and exponent 1111, and B has mantissa 01100101 and exponent 0100. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 13.0234375
+- **Explanation:** A is 0.3984375 and B is 12.625. A + B is 13.0234375.
+- **Hint:** Work out each number's value from its mantissa and exponent, then add.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-h-t-fp-sum-denary-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-which-normalised (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. Which one of these mantissas is normalised: 10000101, 11110110, 00010111 or 00100010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **10000101** | 11110110 | 00010111 | 00100010
+- **Explanation:** A normalised mantissa's first two bits differ. 10000101 starts 10, so it is normalised; 11110110 starts 11, 00010111 starts 00 and 00100010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which one of these mantissas is normalised: 11100000, 01110111, 00101111 or 11011110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 11100000 | **01110111** | 00101111 | 11011110
+- **Explanation:** A normalised mantissa's first two bits differ. 01110111 starts 01, so it is normalised; 11100000 starts 11, 00101111 starts 00 and 11011110 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which one of these mantissas is normalised: 01101111, 11010010, 00001100 or 11101001? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **01101111** | 11010010 | 00001100 | 11101001
+- **Explanation:** A normalised mantissa's first two bits differ. 01101111 starts 01, so it is normalised; 11010010 starts 11, 00001100 starts 00 and 11101001 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which one of these mantissas is normalised: 00001000, 11001101, 00111000 or 01100000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 00001000 | 11001101 | 00111000 | **01100000**
+- **Explanation:** A normalised mantissa's first two bits differ. 01100000 starts 01, so it is normalised; 00001000 starts 00, 11001101 starts 11 and 00111000 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which one of these mantissas is normalised: 01100010, 00000101, 11110010 or 00101010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **01100010** | 00000101 | 11110010 | 00101010
+- **Explanation:** A normalised mantissa's first two bits differ. 01100010 starts 01, so it is normalised; 00000101 starts 00, 11110010 starts 11 and 00101010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which one of these mantissas is normalised: 11101100, 01100101, 11101111 or 00010010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** 11101100 | **01100101** | 11101111 | 00010010
+- **Explanation:** A normalised mantissa's first two bits differ. 01100101 starts 01, so it is normalised; 11101100 starts 11, 11101111 starts 11 and 00010010 starts 00, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which one of these mantissas is normalised: 10001001, 00001100, 00111100 or 11001011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+
+- **Answer:** **10001001** | 00001100 | 00111100 | 11001011
+- **Explanation:** A normalised mantissa's first two bits differ. 10001001 starts 10, so it is normalised; 00001100 starts 00, 00111100 starts 00 and 11001011 starts 11, so they are not.
+- **Hint:** Look at the first two bits of each mantissa.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-g-t-fp-which-normalised-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-largest-value (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.875
+- **Explanation:** The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 011, worth 3, so the largest number is 0.984375 × 2^3 = 7.875.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 30720
+- **Explanation:** The largest mantissa is 01111, worth 0.9375, and the largest exponent is 01111, worth 15, so the largest number is 0.9375 × 2^15 = 30720.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 124
+- **Explanation:** The largest mantissa is 011111, worth 0.96875, and the largest exponent is 0111, worth 7, so the largest number is 0.96875 × 2^7 = 124.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 7 bits and the exponent is 5 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 32256
+- **Explanation:** The largest mantissa is 0111111, worth 0.984375, and the largest exponent is 01111, worth 15, so the largest number is 0.984375 × 2^15 = 32256.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 127
+- **Explanation:** The largest mantissa is 01111111, worth 0.9921875, and the largest exponent is 0111, worth 7, so the largest number is 0.9921875 × 2^7 = 127.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 6 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.75
+- **Explanation:** The largest mantissa is 011111, worth 0.96875, and the largest exponent is 011, worth 3, so the largest number is 0.96875 × 2^3 = 7.75.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 8, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the largest positive number this floating point format can hold? In this floating point format the mantissa is 5 bits and the exponent is 3 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 7.5
+- **Explanation:** The largest mantissa is 01111, worth 0.9375, and the largest exponent is 011, worth 3, so the largest number is 0.9375 × 2^3 = 7.5.
+- **Hint:** Use the largest positive mantissa and the largest positive exponent.
+- Seed 9, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-largest-value-09`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-compare (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10111010 and exponent 0100? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is -1.53125 and B is -8.75, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which is larger, A or B, where A has mantissa 01111100 and exponent 1110, and B has mantissa 01110111 and exponent 1111? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is 0.2421875 and B is 0.46484375, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which is larger, A or B, where A has mantissa 01111111 and exponent 0000, and B has mantissa 01100011 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is 0.9921875 and B is 6.1875, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which is larger, A or B, where A has mantissa 10100011 and exponent 0100, and B has mantissa 10010100 and exponent 0011? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is -11.625 and B is -6.75, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which is larger, A or B, where A has mantissa 01001001 and exponent 0011, and B has mantissa 01001110 and exponent 0000? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is 4.5625 and B is 0.609375, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which is larger, A or B, where A has mantissa 10011110 and exponent 0001, and B has mantissa 10101000 and exponent 0010? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A is -1.53125 and B is -2.75, so A is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which is larger, A or B, where A has mantissa 10111000 and exponent 0011, and B has mantissa 10101011 and exponent 1110? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter.
+
+- **Answer:** B
+- **Explanation:** A is -4.5 and B is -0.166015625, so B is larger.
+- **Hint:** Work out each number's value from its mantissa and its exponent; the bigger mantissa is not always the bigger number.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-compare-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-g-fp-precision-gap (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. What is the difference between the number with mantissa 01111101 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.00390625
+- **Explanation:** The next larger mantissa after 01111101 is 01111110, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the difference between the number with mantissa 01010100 and exponent 0001 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.015625
+- **Explanation:** The next larger mantissa after 01010100 is 01010101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0001 is 1, so the gap is 0.0078125 × 2^1 = 0.015625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the difference between the number with mantissa 01111011 and exponent 0101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.25
+- **Explanation:** The next larger mantissa after 01111011 is 01111100, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0101 is 5, so the gap is 0.0078125 × 2^5 = 0.25.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the difference between the number with mantissa 01100100 and exponent 0010 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.03125
+- **Explanation:** The next larger mantissa after 01100100 is 01100101, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0010 is 2, so the gap is 0.0078125 × 2^2 = 0.03125.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the difference between the number with mantissa 01110001 and exponent 0000 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.0078125
+- **Explanation:** The next larger mantissa after 01110001 is 01110010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 0000 is 0, so the gap is 0.0078125 × 2^0 = 0.0078125.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the difference between the number with mantissa 01000111 and exponent 1101 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.0009765625
+- **Explanation:** The next larger mantissa after 01000111 is 01001000, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1101 is -3, so the gap is 0.0078125 × 2^-3 = 0.0009765625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the difference between the number with mantissa 01001001 and exponent 1111 and the next larger number with the same exponent? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the answer in denary.
+
+- **Answer:** 0.00390625
+- **Explanation:** The next larger mantissa after 01001001 is 01001010, one unit of the last place more; one unit of the last place is worth 1/128 = 0.0078125, and the exponent 1111 is -1, so the gap is 0.0078125 × 2^-1 = 0.00390625.
+- **Hint:** The next larger mantissa is one unit of the last place more; work out what that unit is worth after the exponent moves the binary point.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-fp-precision-gap-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
 
 ### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
@@ -2756,6 +3113,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
 - Seed 11, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-11`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-b-recursion-call-count (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 41
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(7) are 3, 5, 9, 15, 25, 41, and f(7) means 41 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 9
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(5) are 3, 5, 9, and f(5) means 9 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 25
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(6) are 3, 5, 9, 15, 25, and f(6) means 25 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 15
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(5) are 3, 5, 9, 15, and f(5) means 15 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 9
+- **Explanation:** A call with n <= 1 makes no more calls; any other call makes two more, so the call counts for f(2) to f(4) are 3, 5, 9, and f(4) means 9 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 25
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(7) are 3, 5, 9, 15, 25, and f(7) means 25 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 8, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many times is the function f called in total, counting the first call, when this program runs?
+
+- **Answer:** 5
+- **Explanation:** A call with n <= 2 makes no more calls; any other call makes two more, so the call counts for f(3) to f(4) are 3, 5, and f(4) means 5 calls in all.
+- **Hint:** Draw the tree of calls: every call above the base case makes two more calls.
+- Seed 12, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-call-count-12`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-missing-base (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. This program prints 55. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 30
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 5, so f(3) is start + 5 × (2 + 3) = start + 25; 55 - 25 = 30.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program prints 77. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 35
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(5) is start + 3 × (2 + 3 + 4 + 5) = start + 42; 77 - 42 = 35.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program prints 70. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 43
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(4) is start + 3 × (2 + 3 + 4) = start + 27; 70 - 27 = 43.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program prints 13. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 3
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 2, so f(3) is start + 2 × (2 + 3) = start + 10; 13 - 10 = 3.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program prints 30. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 12
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 2, so f(4) is start + 2 × (2 + 3 + 4) = start + 18; 30 - 18 = 12.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program prints 61. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 34
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 3, so f(4) is start + 3 × (2 + 3 + 4) = start + 27; 61 - 27 = 34.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program prints 50. The global variable start holds a whole number from 0 to 99. What is start?
+
+- **Answer:** 14
+- **Explanation:** f(1) returns start, and each f(k) above it adds k × 4, so f(4) is start + 4 × (2 + 3 + 4) = start + 36; 50 - 36 = 14.
+- **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
 
 ### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
@@ -3317,6 +3776,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-1-2-4-c-lmc-machine-code (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 801
+- **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 801
+- **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 809
+- **Explanation:** Mailbox 5 holds BRP showb; BRP is 800 and showb is mailbox 9, so it holds 800 + 9 = 809.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 206
+- **Explanation:** Mailbox 2 holds SUB step; SUB is 200 and step is mailbox 6, so it holds 200 + 6 = 206.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 505
+- **Explanation:** Mailbox 0 holds LDA start; LDA is 500 and start is mailbox 5, so it holds 500 + 5 = 505.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4?
+
+- **Answer:** 208
+- **Explanation:** Mailbox 4 holds SUB extra; SUB is 200 and extra is mailbox 8, so it holds 200 + 8 = 208.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 512
+- **Explanation:** Mailbox 6 holds LDA first; LDA is 500 and first is mailbox 12, so it holds 500 + 12 = 512.
+- **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 6
+- **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 12, 9, 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 6 passes count holds 6.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 3
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 7, 1, -5; after it reaches -5, below zero, BRP does not branch, so after 3 passes count holds 3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -2
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 10, 4, -2; after it reaches -2, below zero, BRP does not branch, so after 3 passes n holds -2.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -1
+- **Explanation:** Each pass takes 4 from n and adds 1 to count. n becomes 11, 7, 3, -1; after it reaches -1, below zero, BRP does not branch, so after 4 passes n holds -1.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 3
+- **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 6, 0, -6; after it reaches -6, below zero, BRP does not branch, so after 3 passes count holds 3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** 4
+- **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 4 passes count holds 4.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+
+- **Answer:** -3
+- **Explanation:** Each pass takes 5 from n and adds 1 to count. n becomes 7, 2, -3; after it reaches -3, below zero, BRP does not branch, so after 3 passes n holds -3.
+- **Hint:** Write down n and count after each pass of the loop.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-missing-input (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. Given the input 20 first, this Little Man Computer program outputs 32. What was its second input?
+
+- **Answer:** 19
+- **Explanation:** Its output is the second input + 20 - 7, so the second input is 32 - 20 + 7 = 19.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Given the input 41 first, this Little Man Computer program outputs 69. What was its second input?
+
+- **Answer:** 32
+- **Explanation:** Its output is the second input + 41 - 4, so the second input is 69 - 41 + 4 = 32.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Given the input 19 first, this Little Man Computer program outputs 35. What was its second input?
+
+- **Answer:** 36
+- **Explanation:** Its output is the second input + 19 - 20, so the second input is 35 - 19 + 20 = 36.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Given the input 30 first, this Little Man Computer program outputs 70. What was its second input?
+
+- **Answer:** 41
+- **Explanation:** Its output is the second input + 30 - 1, so the second input is 70 - 30 + 1 = 41.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Given the input 33 first, this Little Man Computer program outputs 32. What was its second input?
+
+- **Answer:** 9
+- **Explanation:** Its output is the second input + 33 - 10, so the second input is 32 - 33 + 10 = 9.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Given the input 10 first, this Little Man Computer program outputs 16. What was its second input?
+
+- **Answer:** 19
+- **Explanation:** Its output is the second input + 10 - 13, so the second input is 16 - 10 + 13 = 19.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Given the input 45 first, this Little Man Computer program outputs 81. What was its second input?
+
+- **Answer:** 39
+- **Explanation:** Its output is the second input + 45 - 3, so the second input is 81 - 45 + 3 = 39.
+- **Hint:** Work out what the program does with its two inputs, then undo it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-missing-input-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-2-1-d-fcfs-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
 
 ### 1. Processes A, B, C and D arrive at times 0, 3, 4 and 8 and need 3, 7, 3 and 2 units of processor time. With first come first served scheduling and no time to switch between processes, at what time does process D finish?
@@ -3572,6 +4184,261 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Keep a queue of letters and the time each still needs; take one turn at a time from the front.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-round-robin-finish-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-2-1-d-sched-waiting (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 2 and 4 and need 9, 5, 3 and 4 units of processor time.
+
+- **Answer:** 8
+- **Explanation:** The processor runs A from 0 to 9, C from 9 to 12, D from 12 to 16 and B from 16 to 21, so process D finishes at time 16; it arrived at 4 and needs 4, so it waits 16 - 4 - 4 = 8.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many time units does process C spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 7, 3, 2 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 7, C from 7 to 9, B from 9 to 12 and D from 12 to 16, so process C finishes at time 9; it arrived at 3 and needs 2, so it waits 9 - 3 - 2 = 4.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 5 and need 6, 1, 2 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 6, B from 6 to 7, C from 7 to 9 and D from 9 to 13, so process D finishes at time 13; it arrived at 5 and needs 4, so it waits 13 - 5 - 4 = 4.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 9, 1, 5 and 3 units of processor time.
+
+- **Answer:** 6
+- **Explanation:** The processor runs A from 0 to 9, B from 9 to 10, D from 10 to 13 and C from 13 to 18, so process D finishes at time 13; it arrived at 4 and needs 3, so it waits 13 - 4 - 3 = 6.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many time units does process C spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 6, 3, 5 and 1 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 6, D from 6 to 7, B from 7 to 10 and C from 10 to 15, so process C finishes at time 15; it arrived at 3 and needs 5, so it waits 15 - 3 - 5 = 7.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many time units does process B spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 5 and need 8, 6, 2 and 5 units of processor time.
+
+- **Answer:** 14
+- **Explanation:** The processor runs A from 0 to 8, C from 8 to 10, D from 10 to 15 and B from 15 to 21, so process B finishes at time 21; it arrived at 1 and needs 6, so it waits 21 - 1 - 6 = 14.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many time units does process D spend waiting, between arriving and finishing, with shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 2 and 3 and need 7, 5, 2 and 6 units of processor time.
+
+- **Answer:** 11
+- **Explanation:** The processor runs A from 0 to 7, C from 7 to 9, B from 9 to 14 and D from 14 to 20, so process D finishes at time 20; it arrived at 3 and needs 6, so it waits 20 - 3 - 6 = 11.
+- **Hint:** Draw the time line; the waiting time runs from arriving to finishing, less the time the process needs.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sched-waiting-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sched-which-algorithm (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 2 to 4, C from 4 to 5, B from 5 to 7, A from 7 to 13 and D from 13 to 20? Processes A, B, C and D arrive at times 0, 2, 4 and 7 and need 8, 4, 1 and 7 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest remaining time
+- **Explanation:** First come first served would run A from 0 to 8, B from 8 to 12, C from 12 to 13 and D from 13 to 20; shortest job first would run A from 0 to 8, C from 8 to 9, B from 9 to 13 and D from 13 to 20; shortest remaining time would run A from 0 to 2, B from 2 to 4, C from 4 to 5, B from 5 to 7, A from 7 to 13 and D from 13 to 20. Only shortest remaining time gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 3 to 9, C from 9 to 13 and D from 13 to 14? Processes A, B, C and D arrive at times 0, 3, 4 and 6 and need 2, 6, 4 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** first come first served
+- **Explanation:** First come first served would run A from 0 to 2, B from 3 to 9, C from 9 to 13 and D from 13 to 14; shortest job first would run A from 0 to 2, B from 3 to 9, D from 9 to 10 and C from 10 to 14; shortest remaining time would run A from 0 to 2, B from 3 to 4, C from 4 to 6, D from 6 to 7, C from 7 to 9 and B from 9 to 14. Only first come first served gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 4, B from 4 to 9, D from 9 to 11 and C from 11 to 19? Processes A, B, C and D arrive at times 0, 2, 5 and 6 and need 4, 5, 8 and 2 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 4, B from 4 to 9, C from 9 to 17 and D from 17 to 19; shortest job first would run A from 0 to 4, B from 4 to 9, D from 9 to 11 and C from 11 to 19; shortest remaining time would run A from 0 to 4, B from 4 to 6, D from 6 to 8, B from 8 to 11 and C from 11 to 19. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 2, B from 2 to 9, C from 9 to 15 and D from 15 to 19? Processes A, B, C and D arrive at times 0, 1, 2 and 3 and need 2, 7, 6 and 4 units of processor time. There is no time to switch between processes.
+
+- **Answer:** first come first served
+- **Explanation:** First come first served would run A from 0 to 2, B from 2 to 9, C from 9 to 15 and D from 15 to 19; shortest job first would run A from 0 to 2, C from 2 to 8, D from 8 to 12 and B from 12 to 19; shortest remaining time would run A from 0 to 2, C from 2 to 3, D from 3 to 7, C from 7 to 12 and B from 12 to 19. Only first come first served gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 3, B from 3 to 10, D from 10 to 11 and C from 11 to 15? Processes A, B, C and D arrive at times 0, 2, 4 and 5 and need 3, 7, 4 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 3, B from 3 to 10, C from 10 to 14 and D from 14 to 15; shortest job first would run A from 0 to 3, B from 3 to 10, D from 10 to 11 and C from 11 to 15; shortest remaining time would run A from 0 to 3, B from 3 to 4, C from 4 to 5, D from 5 to 6, C from 6 to 9 and B from 9 to 15. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 1, B from 1 to 3, A from 3 to 9, D from 9 to 15 and C from 15 to 23? Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 7, 2, 8 and 6 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest remaining time
+- **Explanation:** First come first served would run A from 0 to 7, B from 7 to 9, C from 9 to 17 and D from 17 to 23; shortest job first would run A from 0 to 7, B from 7 to 9, D from 9 to 15 and C from 15 to 23; shortest remaining time would run A from 0 to 1, B from 1 to 3, A from 3 to 9, D from 9 to 15 and C from 15 to 23. Only shortest remaining time gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which scheduling algorithm, first come first served, shortest job first or shortest remaining time, gives this run: A from 0 to 4, C from 4 to 9, D from 9 to 10 and B from 10 to 17? Processes A, B, C and D arrive at times 0, 2, 3 and 5 and need 4, 7, 5 and 1 units of processor time. There is no time to switch between processes.
+
+- **Answer:** shortest job first
+- **Explanation:** First come first served would run A from 0 to 4, B from 4 to 11, C from 11 to 16 and D from 16 to 17; shortest job first would run A from 0 to 4, C from 4 to 9, D from 9 to 10 and B from 10 to 17; shortest remaining time would run A from 0 to 4, C from 4 to 5, D from 5 to 6, C from 6 to 10 and B from 10 to 17. Only shortest job first gives the run in the question.
+- **Hint:** Work out the run each algorithm would give, then compare.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-which-algorithm-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sched-sjf-saving (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 9, 8 and 7 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 6, B from 6 to 15, C from 15 to 23 and D from 23 to 30, so the waits of A, B, C and D are 0, 6, 15 and 23, average 11. Shortest job first: The processor runs A from 0 to 6, D from 6 to 13, C from 13 to 21 and B from 21 to 30, so the waits of A, B, C and D are 0, 21, 13 and 6, average 10. 11 - 10 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 5, 1 and 3 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 6
+- **Explanation:** First come first served: The processor runs A from 0 to 9, B from 9 to 14, C from 14 to 15 and D from 15 to 18, so the waits of A, B, C and D are 0, 9, 14 and 15, average 9.5. Shortest job first: The processor runs C from 0 to 1, D from 1 to 4, B from 4 to 9 and A from 9 to 18, so the waits of A, B, C and D are 9, 4, 0 and 1, average 3.5. 9.5 - 3.5 = 6.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 7, 8 and 3 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 3
+- **Explanation:** First come first served: The processor runs A from 0 to 6, B from 6 to 13, C from 13 to 21 and D from 21 to 24, so the waits of A, B, C and D are 0, 6, 13 and 21, average 10. Shortest job first: The processor runs D from 0 to 3, A from 3 to 9, B from 9 to 16 and C from 16 to 24, so the waits of A, B, C and D are 3, 9, 16 and 0, average 7. 10 - 7 = 3.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 2, 4, 9 and 5 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 2, B from 2 to 6, C from 6 to 15 and D from 15 to 20, so the waits of A, B, C and D are 0, 2, 6 and 15, average 5.75. Shortest job first: The processor runs A from 0 to 2, B from 2 to 6, D from 6 to 11 and C from 11 to 20, so the waits of A, B, C and D are 0, 2, 11 and 6, average 4.75. 5.75 - 4.75 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 2, 9 and 8 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 5, B from 5 to 7, C from 7 to 16 and D from 16 to 24, so the waits of A, B, C and D are 0, 5, 7 and 16, average 7. Shortest job first: The processor runs B from 0 to 2, A from 2 to 7, D from 7 to 15 and C from 15 to 24, so the waits of A, B, C and D are 2, 0, 15 and 7, average 6. 7 - 6 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 2, 4 and 8 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 1
+- **Explanation:** First come first served: The processor runs A from 0 to 5, B from 5 to 7, C from 7 to 11 and D from 11 to 19, so the waits of A, B, C and D are 0, 5, 7 and 11, average 5.75. Shortest job first: The processor runs B from 0 to 2, C from 2 to 6, A from 6 to 11 and D from 11 to 19, so the waits of A, B, C and D are 6, 0, 2 and 11, average 4.75. 5.75 - 4.75 = 1.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. By how many time units does the average waiting time fall if shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, replaces first come first served scheduling? Processes A, B, C and D all arrive at time 0, queued in that order, and need 1, 8, 7 and 2 units of processor time. There is no time to switch between processes.
+
+- **Answer:** 3
+- **Explanation:** First come first served: The processor runs A from 0 to 1, B from 1 to 9, C from 9 to 16 and D from 16 to 18, so the waits of A, B, C and D are 0, 1, 9 and 16, average 6.5. Shortest job first: The processor runs A from 0 to 1, D from 1 to 3, C from 3 to 10 and B from 10 to 18, so the waits of A, B, C and D are 0, 10, 3 and 1, average 3.5. 6.5 - 3.5 = 3.
+- **Hint:** Work out each process's wait under each algorithm, average each set, then subtract.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-sched-sjf-saving-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-rr-switches (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 3, 4, 4 and 9 units of processor time.
+
+- **Answer:** 6
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20: 7 turns, so the processor switches 6 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 7, 1 and 3 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18: 8 turns, so the processor switches 7 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 1, 4, 5 and 3 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13: 5 turns, so the processor switches 4 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 3, 8 and 6 units of processor time.
+
+- **Answer:** 7
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23: 8 turns, so the processor switches 7 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 3, 3 and 8 units of processor time.
+
+- **Answer:** 5
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19: 6 turns, so the processor switches 5 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 3, 4 and 4 units of processor time.
+
+- **Answer:** 4
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18: 5 turns, so the processor switches 4 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 7, 5 and 5 units of processor time.
+
+- **Answer:** 8
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22: 9 turns, so the processor switches 8 times.
+- **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-srt-running-at (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Which process is running from time 7 to time 8, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 5, 4 and 5 units of processor time.
+
+- **Answer:** C
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 6, C from 6 to 10, D from 10 to 15 and A from 15 to 22, so from 7 to 8 process C runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which process is running from time 10 to time 11, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 3, 1, 8 and 5 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 4, C from 4 to 6, D from 6 to 11 and C from 11 to 17, so from 10 to 11 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which process is running from time 12 to time 13, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 3, 5 and 7 and need 9, 1, 6 and 4 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 4, A from 4 to 10, D from 10 to 14 and C from 14 to 20, so from 12 to 13 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which process is running from time 15 to time 16, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 8, 2, 8 and 7 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 3, A from 3 to 10, D from 10 to 17 and C from 17 to 25, so from 15 to 16 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which process is running from time 14 to time 15, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 1, 8 and 7 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 9, D from 9 to 16 and C from 16 to 24, so from 14 to 15 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which process is running from time 8 to time 9, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 1, 6, 2 and 9 units of processor time.
+
+- **Answer:** B
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 3, C from 3 to 5, B from 5 to 9 and D from 9 to 18, so from 8 to 9 process B runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which process is running from time 13 to time 14, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 2, 4 and 7 and need 9, 6, 2 and 4 units of processor time.
+
+- **Answer:** D
+- **Explanation:** The processor runs A from 0 to 2, B from 2 to 4, C from 4 to 6, B from 6 to 10, D from 10 to 14 and A from 14 to 21, so from 13 to 14 process D runs.
+- **Hint:** Track how much time each arrived process has left, and check again at every arrival.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-srt-running-at-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-3-2-d-and-count (alevel-cs-ocr-1-3-2-d, 7 questions)
 
 ### 1. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, office, 260, 50), (2, Ink, craft, 380, 40), (3, Eraser, office, 460, 25), (4, Pencil, craft, 310, 35) and (5, Pen, office, 320, 10). Price is in pence. How many rows does this query return?
@@ -3826,6 +4693,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** The rows where Stock < 30 are Tape and Paint, so they are deleted and 3 rows are left.
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-which-condition (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Which condition, A, B, C or D, makes this query return exactly Pen, Glue and Ink? A: Price > 250; B: Stock < 10; C: Category = 'office'; D: Price < 170. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Tape, stationery, 430, 35), (2, Card, office, 440, 10), (3, Pen, office, 70, 15), (4, Glue, craft, 110, 15) and (5, Ink, stationery, 60, 20). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 250) picks Tape and Card; B (Stock < 10) picks no rows; C (Category = 'office') picks Card and Pen; D (Price < 170) picks Pen, Glue and Ink, so only D returns exactly Pen, Glue and Ink.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which condition, A, B, C or D, makes this query return exactly Ruler and Tape? A: Price > 340; B: Stock < 15; C: Category = 'office'; D: Price < 140. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 180, 25), (2, Ruler, stationery, 460, 35), (3, Card, craft, 270, 5), (4, Tape, stationery, 390, 0) and (5, Marker, office, 210, 45). Price is in pence. Give the letter.
+
+- **Answer:** A
+- **Explanation:** A (Price > 340) picks Ruler and Tape; B (Stock < 15) picks Card and Tape; C (Category = 'office') picks Marker; D (Price < 140) picks no rows, so only A returns exactly Ruler and Tape.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which condition, A, B, C or D, makes this query return exactly Glue? A: Price > 270; B: Stock < 35; C: Category = 'craft'; D: Price < 190. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, craft, 170, 0), (2, Paint, office, 110, 55), (3, Card, office, 250, 30), (4, Ruler, stationery, 220, 25) and (5, Eraser, stationery, 200, 10). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 270) picks no rows; B (Stock < 35) picks Glue, Card, Ruler and Eraser; C (Category = 'craft') picks Glue; D (Price < 190) picks Glue and Paint, so only C returns exactly Glue.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which condition, A, B, C or D, makes this query return exactly Glue, Ink and Ruler? A: Price > 280; B: Stock < 35; C: Category = 'stationery'; D: Price < 180. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Pencil, office, 460, 35), (2, Eraser, craft, 210, 10), (3, Glue, stationery, 140, 25), (4, Ink, stationery, 290, 60) and (5, Ruler, stationery, 200, 10). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 280) picks Pencil and Ink; B (Stock < 35) picks Eraser, Glue and Ruler; C (Category = 'stationery') picks Glue, Ink and Ruler; D (Price < 180) picks Glue, so only C returns exactly Glue, Ink and Ruler.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which condition, A, B, C or D, makes this query return exactly Stapler, Pen and Paint? A: Price > 390; B: Stock < 10; C: Category = 'craft'; D: Price < 250. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, office, 80, 25), (2, Pen, office, 220, 55), (3, Paint, stationery, 170, 0), (4, Marker, office, 400, 30) and (5, Ruler, office, 330, 5). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 390) picks Marker; B (Stock < 10) picks Paint and Ruler; C (Category = 'craft') picks no rows; D (Price < 250) picks Stapler, Pen and Paint, so only D returns exactly Stapler, Pen and Paint.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which condition, A, B, C or D, makes this query return exactly Ruler and Stapler? A: Price > 300; B: Stock < 10; C: Category = 'stationery'; D: Price < 200. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 270, 45), (2, Folder, craft, 390, 15), (3, Ruler, office, 90, 10), (4, Stapler, office, 160, 30) and (5, Ink, stationery, 410, 55). Price is in pence. Give the letter.
+
+- **Answer:** D
+- **Explanation:** A (Price > 300) picks Folder and Ink; B (Stock < 10) picks no rows; C (Category = 'stationery') picks Card and Ink; D (Price < 200) picks Ruler and Stapler, so only D returns exactly Ruler and Stapler.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which condition, A, B, C or D, makes this query return exactly Stapler and Eraser? A: Price > 250; B: Stock < 40; C: Category = 'stationery'; D: Price < 100. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Stapler, stationery, 60, 35), (2, Folder, office, 370, 45), (3, Glue, craft, 440, 25), (4, Eraser, stationery, 430, 10) and (5, Tape, office, 140, 45). Price is in pence. Give the letter.
+
+- **Answer:** C
+- **Explanation:** A (Price > 250) picks Folder, Glue and Eraser; B (Stock < 40) picks Stapler, Glue and Eraser; C (Category = 'stationery') picks Stapler and Eraser; D (Price < 100) picks Stapler, so only C returns exactly Stapler and Eraser.
+- **Hint:** Try each condition on every row and see which gives exactly the items asked for, no more and no fewer.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-which-condition-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-join-town (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. This query returns exactly Eraser, Paint and Ruler. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 2), (2, Folder, 3), (3, Ink, 3), (4, Paint, 2) and (5, Ruler, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Eraser, Paint and Ruler have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This query returns exactly Glue and Ink. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Glue, 3), (2, Paint, 1), (3, Ink, 3), (4, Marker, 1) and (5, Card, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** York
+- **Explanation:** Glue and Ink have SupplierID 3, and Supplier 3 is in York, so the WHERE clause names York.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This query returns exactly Tape and Ink. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Ruler, 3), (3, Eraser, 3), (4, Ink, 2) and (5, Pencil, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Tape and Ink have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This query returns exactly Paint and Pen. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Paint, 2), (2, Marker, 3), (3, Pen, 2), (4, Ink, 3) and (5, Pencil, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Paint and Pen have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This query returns exactly Glue, Ink and Pen. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 1), (2, Glue, 2), (3, Eraser, 1), (4, Ink, 2) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Glue, Ink and Pen have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This query returns exactly Glue and Tape. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Pencil, 3), (2, Glue, 2), (3, Tape, 2), (4, Folder, 1) and (5, Marker, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** Hull
+- **Explanation:** Glue and Tape have SupplierID 2, and Supplier 2 is in Hull, so the WHERE clause names Hull.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This query returns exactly Eraser and Tape. Which town does its WHERE clause name? Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 3), (2, Pencil, 2), (3, Paint, 2), (4, Tape, 3) and (5, Ink, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York).
+
+- **Answer:** York
+- **Explanation:** Eraser and Tape have SupplierID 3, and Supplier 3 is in York, so the WHERE clause names York.
+- **Hint:** Find the SupplierID the returned products share, then look that supplier up.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-3-2-d-t-sql-join-town-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-3-1-b-rle-encode (alevel-cs-ocr-1-3-1-b, 7 questions)
 

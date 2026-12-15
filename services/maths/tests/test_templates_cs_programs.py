@@ -36,6 +36,10 @@ RECORDS = {
                      "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
+    "recursion-call-count": "f is called that many times in all, and the call counts the "
+                            "explanation lists for each n are right.",
+    "recursion-missing-base": "that base value makes the program print the stated number, and "
+                              "the values of f the explanation lists are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -61,6 +65,12 @@ RECORDS = {
                      "explanation states is right.",
     "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
                   "explanation states are right.",
+    "lmc-machine-code": "the mailbox holds that number once assembled, and the opcode and "
+                        "address the explanation states are right.",
+    "lmc-mailbox-after": "the mailbox holds that value when the program halts, and the values "
+                         "the explanation says it takes are right.",
+    "lmc-missing-input": "that second input makes the program output the stated number, and the "
+                         "working the explanation states is right.",
 }
 
 
@@ -357,3 +367,74 @@ def test_a_wrong_name_in_a_scope_explanation_is_caught(slug):
             it["explanation"] = t[:m.start()] + "totals" + t[m.end():]
             return it
         assert first and _recheck(template, seed, change), seed
+
+
+# Lead 2026-12-11: more forms on 1.2.4 (c), each its own family.
+LMC_FORMS = {"lmc-machine-code": "cs-lmc-machine-code", "lmc-mailbox-after": "cs-lmc-memory",
+             "lmc-missing-input": "cs-lmc-missing-input"}
+
+
+@pytest.mark.parametrize("slug", list(LMC_FORMS))
+def test_each_new_lmc_form_has_its_own_family(slug):
+    assert _template(slug).look_alike == LMC_FORMS[slug]
+
+
+def test_the_machine_code_is_what_the_engine_assembles():
+    from app.cs import lmc
+    for item in generate(_template("lmc-machine-code"), 7, NOW):
+        k = int(re.search(r"into mailbox (\d+)\?", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(lmc.assemble(item["code"])[k])]
+        assert lmc.assemble(item["code"])[k] >= 100  # an instruction with an address
+
+
+def test_the_mailbox_after_is_what_the_engine_leaves():
+    from app.cs import lmc
+    for item in generate(_template("lmc-mailbox-after"), 7, NOW):
+        label = re.search(r"mailbox (\w+) hold when", item["prompt"]).group(1)
+        address = [ln.split()[0] for ln in item["code"].split("\n") if not ln.startswith(" ")]
+        lines = item["code"].split("\n")
+        k = next(i for i, ln in enumerate(lines) if ln.startswith(label + " "))
+        assert item["answer"]["accepted"] == [str(lmc.run(item["code"], []).memory[k])]
+        assert address
+
+
+def test_the_missing_input_makes_the_stated_output():
+    from app.cs import lmc
+    for item in generate(_template("lmc-missing-input"), 7, NOW):
+        first, out = map(int, re.search(r"input (\d+) first, this Little Man Computer program "
+                                        r"outputs (-?\d+)", item["prompt"]).groups())
+        second = int(item["answer"]["accepted"][0])
+        assert lmc.run(item["code"], [first, second]).output == [out]
+
+
+# Lead 2026-12-11: more forms on 2.2.1 (b), each its own family.
+RECURSION_FORMS = {"recursion-call-count": "cs-recursion-calls",
+                   "recursion-missing-base": "cs-recursion-missing-base"}
+
+
+@pytest.mark.parametrize("slug", list(RECURSION_FORMS))
+def test_each_new_recursion_form_has_its_own_family(slug):
+    assert _template(slug).look_alike == RECURSION_FORMS[slug]
+
+
+def _calls(n, stop):
+    return 1 if n <= stop else 1 + _calls(n - 1, stop) + _calls(n - 2, stop)
+
+
+def test_the_call_count_follows_the_two_branch_recursion():
+    seen = set()
+    for item in generate(_template("recursion-call-count"), 7, NOW):
+        stop = int(re.search(r"if n <= (\d+) then", item["code"]).group(1))
+        n = int(re.search(r"^print\(f\((\d+)\)\)$", item["code"], re.M).group(1))
+        assert item["answer"]["accepted"] == [str(_calls(n, stop))]
+        seen.add(item["answer"]["accepted"][0])
+    assert len(seen) >= 4
+
+
+def test_the_missing_base_makes_the_program_print_the_stated_number():
+    from app.cs import pseudocode
+    for item in generate(_template("recursion-missing-base"), 7, NOW):
+        out = re.search(r"prints (-?\d+)\.", item["prompt"]).group(1)
+        start = item["answer"]["accepted"][0]
+        assert pseudocode.run(f"global start = {start}\n" + item["code"]).output == [out]
+        assert "return start" in item["code"]
