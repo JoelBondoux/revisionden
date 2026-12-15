@@ -227,3 +227,34 @@ describe('the top-up carries on from the cards as they were spread (stand-in rev
     expect(picked).toHaveLength(8);
   });
 });
+
+describe('look-alike families in the daily set (F44)', () => {
+  it('keeps twins on different learning points apart in the top-up when another kind is left', () => {
+    const q = (itemId: string, group: string, family: string) => ({
+      itemId,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group,
+      family,
+    });
+    const picked = selectDailySet({
+      topics: [topic('cs', 'computing', 40, 1)],
+      candidates: [
+        q('fcfs', 'lp-fcfs', 'sched'),
+        q('sjf', 'lp-sjf', 'sched'),
+        q('srt', 'lp-srt', 'sched'),
+        q('def', 'lp-def', 'define'),
+        q('rr', 'lp-rr', 'sched'),
+        q('dec', 'lp-dec', 'decompose'),
+      ],
+      now: NOW,
+      rng: createRng(2),
+    });
+    const fam = picked.map((c) => c.family);
+    expect(picked).toHaveLength(5);
+    for (let i = 1; i < fam.length; i++) {
+      // Three of the five are scheduling; two others can always go between them.
+      expect(fam[i], fam.join(',')).not.toBe(fam[i - 1]);
+    }
+  });
+});

@@ -100,6 +100,8 @@ export interface ItemBody {
   code?: string;
   /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
   codeLanguage?: ProgramLanguage;
+  /** F44: content's look-alike family (`look_alike`, S5): items that read alike, kept apart. */
+  lookAlike?: string;
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -132,6 +134,13 @@ export function itemBody(item: ContentItem): ItemBody {
     code: item.code,
     // Only a language the app can caption and read aloud is kept (ProgramLanguageSchema).
     codeLanguage: ProgramLanguageSchema.safeParse(item.code_language).data,
+    // F44: a look-alike family name (kebab-case, at most 40 characters), else nothing.
+    lookAlike:
+      typeof item.look_alike === 'string' &&
+      /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(item.look_alike) &&
+      item.look_alike.length <= 40
+        ? item.look_alike
+        : undefined,
   });
 }
 
