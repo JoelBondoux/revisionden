@@ -304,3 +304,32 @@ def test_any_function_the_ordinary_reader_knows_takes_a_number_worked_from_matri
 @pytest.mark.parametrize("expression", ["ln(0)", "ln(-1)", "arcsin(2)", "tan(pi/2)", "sin(x)", "cos([[1]])"])
 def test_such_a_function_has_no_value_outside_the_real_numbers_and_takes_no_letter_or_matrix(expression):
     assert refused(value(expression=expression, answer="1"))
+
+
+@pytest.mark.parametrize("answer", [
+    "x + ln(y) - ln(y) = 1",            # says nothing where y is not positive
+    "x + tan(z) - tan(z) = 1",
+    "x + sqrt(y) - sqrt(y) = 1",
+    "x + 0*|y| = 1",
+])
+def test_a_plane_answer_with_a_function_of_a_coordinate_is_refused_even_where_it_cancels(answer):
+    assert refused(run_check({"id": "p", "kind": "plane_equation", "plane": "x = 1", "answer": answer}))
+
+
+def test_a_plane_answer_may_hold_a_function_of_a_number():
+    assert run_check({"id": "p", "kind": "plane_equation", "plane": "x = 1",
+                      "answer": "sqrt(4)*x + ln(1)*y = 2"})["ok"]
+
+
+@pytest.mark.parametrize("expression", ["norm([[sqrt(-1)], [1]])", "norm([[1], [ln(-1)]])"])
+def test_the_magnitude_of_a_vector_with_an_entry_that_is_not_real_has_no_value(expression):
+    assert refused(value(expression=expression, answer="0"))
+
+
+@pytest.mark.parametrize("answer", [
+    "[[1], [2], [3]] + s*sqrt(-1)*[[2], [0], [-1]]",              # not a real direction
+    "[[1 + 2sqrt(-1)], [2], [3 - sqrt(-1)]] + s*[[2], [0], [-1]]",  # not a real point
+])
+def test_a_line_answer_with_numbers_that_are_not_real_is_not_the_line(answer):
+    assert not run_check({"id": "l", "kind": "line_equation",
+                          "line": "[[1], [2], [3]] + t*[[2], [0], [-1]]", "answer": answer})["ok"]

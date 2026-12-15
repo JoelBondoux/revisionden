@@ -197,7 +197,8 @@ worked maths with `method: "expression"`).
   `where` as `matrix_choice` does; the answer and the lines of working are read without the
   names, so an answer cannot be "A".
 - Numbers worked from vectors (S6, 2026-12-11): `norm(v)` is the magnitude of a row or column
-  vector of numbers (refused for a vector with a letter, or for a matrix that is not a vector);
+  vector of real numbers (refused for a vector with a letter or an entry that is not real, or for
+  a matrix that is not a vector);
   `abs(n)` is the modulus of a number (letters allowed); and any function the ordinary reader
   knows (`sqrt`, `arccos`, `cos`, `ln`, ...: one list, `equivalence.is_name`) takes one number
   with no letter in it, not a matrix, and has a value only where the result is a real number
@@ -220,7 +221,8 @@ worked maths with `method: "expression"`).
   or `normal` and `point` (vectors of three numbers, which may be named with `where`). The answer
   is a typed equation in x, y and z, arranged any way. It is right when it is of degree one and is
   the expected equation times a number that is not zero. An equation that divides by a letter
-  (`x/x`) or holds a number that is not real is refused, not marked. So is one too large to
+  (`x/x`), takes a function or a root of a letter (`ln(y) - ln(y)`), or holds a number that is not
+  real is refused, not marked. So is one too large to
   multiply out (the size rule of the `equation` check: 500 terms, degree 50, counted as written).
 - Not checked here: a line as a Cartesian equation or as `(r - a) x b = 0`, and a plane in vector
   form (`r . n = d`, or a point plus two parameters). Those are not accepted as typed answers yet.

@@ -359,6 +359,9 @@ def _scalar(name: str, arguments: list[Value]) -> Value:
             raise ValueError("norm(...) needs a row or column vector")
         if vector.free_symbols:
             raise ValueError("norm(...) needs a vector of numbers")
+        # A magnitude is of real numbers: with sqrt(-1) as an entry the squares would cancel.
+        if any(entry.has(zoo, nan, oo, -oo) or entry.is_real is not True for entry in vector):
+            raise NotDefined("norm(...) has a value only for a vector of real numbers")
         return simplify(sqrt(sum(entry**2 for entry in vector)))
     (number,) = _numbers(name, arguments, (1,))
     if name == "abs":

@@ -50,7 +50,10 @@ def _point_and_direction(value, letter: Symbol) -> tuple[list[Expr], list[Expr]]
     direction = [entry.coeff_monomial(letter) for entry in entries]
     if all(is_zero(part) for part in direction):
         return None
-    return [entry.coeff_monomial(1) for entry in entries], direction
+    point = [entry.coeff_monomial(1) for entry in entries]
+    if any(part.is_real is not True for part in [*point, *direction]):
+        return None                              # a line of real points only
+    return point, direction
 
 
 def _expected_line(check: dict) -> tuple[ImmutableMatrix, list[Expr], list[Expr]]:
@@ -100,14 +103,21 @@ def line_equation(check: dict) -> str | None:
 def _side(text: str) -> Expr:
     """One side of a plane's equation, read by the one A-Level reader and accepted only when
     every part of it as written is a real number wherever the letters are: no division by a
-    letter (x/x is not 1) and no number that is not real, even where it would cancel."""
+    letter (x/x is not 1), no function of a letter, and no number that is not real, even where
+    it would cancel."""
     value = read(text)
     for part in preorder_traversal(read(text, evaluate=False)):
         if part.free_symbols:
+            # With a letter in it, a part is a letter, a sum, a product or a whole power: no
+            # division by a letter, and no function of one (ln(y) - ln(y) is not 0 where y is
+            # not positive, so the equation would not be the whole plane).
             if part.is_Pow:
                 power = worked_out(part.exp)
-                if not (power.is_Integer and power > 0):
-                    raise ValueError("an equation of a plane does not divide by a letter")
+                if part.exp.free_symbols or not (power.is_Integer and power > 0):
+                    raise ValueError("an equation of a plane does not divide by a letter "
+                                     "or take a root of one")
+            elif not (part.is_Symbol or part.is_Add or part.is_Mul):
+                raise ValueError("an equation of a plane does not take a function of a letter")
             continue
         number = worked_out(part)
         if number.has(zoo, nan, oo, -oo) or number.is_real is not True:
