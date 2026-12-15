@@ -422,6 +422,22 @@ declare no facts:
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
 
+More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing and has its own family; column addition is course content, so
+they declare no facts:
+
+- `binary-missing-addend` (`cs-bin-missing-addend`): "10000011 plus which 8-bit unsigned binary
+  number makes 10110000?" Drawn only when some column carries (so the answer is not just the bits
+  that differ). The recheck works out both values by place values, subtracts, converts back by
+  repeated division and checks the denary values and difference the explanation gives.
+- `binary-carries` (`cs-bin-carries`): "When the 8-bit unsigned binary numbers 01101011 and
+  01111110 are added, how many columns carry a 1 into the next column?" At least two columns
+  carry and the sum fits in 8 bits. The recheck adds column by column itself and checks the sum,
+  the carries and the count the explanation gives.
+- Not built: an overflow question (the specification's wording for 1.4.1 (d) does not name
+  overflow) and a missing number in a two's complement subtraction (it feels like the missing
+  addend).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 
@@ -440,6 +456,22 @@ ceiling 6). Each asks a different thing and has its own family:
   explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More shift and mask forms on 1.4.1 (i) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and declares the same fact as its forward form:
+
+- `mask-which-op` (`cs-mask-which-op`, multiple choice, `MASK_RULES`): "Which operation turns the
+  8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?" Drawn only
+  when the three operations give three different results. The recheck works out all three with
+  Python's own bit operators, checks exactly one matches and is marked, and checks the three
+  results the explanation states.
+- `shift-before` (`cs-shift-before`, `SHIFT_FILL`): "An 8-bit register is given a logical shift
+  left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold
+  before the shift?" Logical shifts left and right only (an arithmetic shift right cannot be
+  undone this way). The recheck checks the filled bits are 0s, shifts back with Python's
+  operators and checks the earlier value the explanation gives.
+- Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
+  back) and "what does a left shift multiply by" (a rule recall, not a working).
 
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
@@ -647,14 +679,26 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 1 relation, 4 templates, 20 items; the physics course now has 64 templates
-     and 320 items:
+     look-alike family. 2 relations, 8 templates, 40 items; the physics course now has 68 templates
+     and 340 items:
 
-  | Relation                                                                      | Leaf                 | Tier |
-  | ----------------------------------------------------------------------------- | -------------------- | ---- |
-  | gravitational potential energy = mass × height × gravitational field strength | `gcse-physics-1-1-1` | both |
+  | Relation                                                                         | Leaf                 | Tier |
+  | -------------------------------------------------------------------------------- | -------------------- | ---- |
+  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both |
+  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both |
 
-  The field strength is given in the question for "a planet"; no real planet is named.
+  The field strength is given in the question for "a planet"; no real planet is named. A
+  specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
+  no material is named, since a material's value is a fact that needs its own source. The
+  units checker gained `specific_heat_capacity` (J/kg °C).
+
+  One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
+  to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
+  rounded and no answer carries a tolerance: at most two of the three factors may be
+  decimals, so the product always ends within two decimal places, and a relation that could
+  need more is refused when it is declared. The engine expression is written in fractions,
+  the second check works in whole tenths and hundredths, and a decimal relation is one
+  difficulty step harder. No committed relation uses decimals yet.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

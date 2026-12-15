@@ -312,7 +312,8 @@
     "expected_seconds": 240,
     "prompt": "Use an integrating factor to find the general solution of dy/dx + 2y = e^x. Give y in terms of x, with c for the arbitrary constant.",
     "answer": {
-      "expression": "exp(x)/3 + c*exp(-2*x)"
+      "expression": "exp(x)/3 + c*exp(-2*x)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -395,7 +396,8 @@
     "expected_seconds": 240,
     "prompt": "Use an integrating factor to find the general solution of dy/dx + y/x = x, for x > 0. Give y in terms of x, with c for the arbitrary constant.",
     "answer": {
-      "expression": "x^2/3 + c/x"
+      "expression": "x^2/3 + c/x",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -478,7 +480,8 @@
     "expected_seconds": 240,
     "prompt": "Use an integrating factor to find the general solution of dy/dx + y = e^(-x). Give y in terms of x, with c for the arbitrary constant.",
     "answer": {
-      "expression": "(x + c)*exp(-x)"
+      "expression": "(x + c)*exp(-x)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",
@@ -561,7 +564,8 @@
     "expected_seconds": 240,
     "prompt": "Use an integrating factor to find the general solution of dy/dx - y = e^(2x). Give y in terms of x, with c for the arbitrary constant.",
     "answer": {
-      "expression": "exp(2*x) + c*exp(x)"
+      "expression": "exp(2*x) + c*exp(x)",
+      "subject": "y"
     },
     "verify": {
       "method": "differential_equation",

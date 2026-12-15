@@ -682,6 +682,14 @@ leaf's shortened quote); 65 of 65 quotes exact (`pnpm content:quote-check`, 2026
   since added in #899): a second order differential equation (general or particular solution);
   a pair of coupled equations.
 - The 7 standard results these items rest on are in the standard-results file below.
+- **Two changes after review of this PR (2026-12-15).** The 16 first order items that ask for a
+  solution (I1-0005 to I1-0008, I2 and I3) now name the answer's subject (`y`, `v`, `T`, `P` or
+  `m`), so a correct answer typed as "y = ..." is read; without it the engine cannot read an
+  answer written as an equation. The four integrating-factor items name none. And the standard
+  result on particular integrals now says the trial function is multiplied by x when its form is
+  already part of the complementary function (y'' - y = e^x needs kxe^x), and that the trial
+  method is for a polynomial, exponential or sine or cosine on the right; the simple harmonic
+  motion result now states ω > 0.
 
 ## Standard results: declared once, and no item leaves draft yet (2026-12-11)
 

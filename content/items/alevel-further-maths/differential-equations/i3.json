@@ -8,7 +8,8 @@
     "expected_seconds": 240,
     "prompt": "A particle moves in a straight line. Its velocity v m/s at time t seconds satisfies dv/dt = 10 - 2v, and v = 0 when t = 0. Find v in terms of t.",
     "answer": {
-      "expression": "5*(1 - exp(-2*t))"
+      "expression": "5*(1 - exp(-2*t))",
+      "subject": "v"
     },
     "verify": {
       "method": "differential_equation",
@@ -91,7 +92,8 @@
     "expected_seconds": 240,
     "prompt": "A particle moves in a straight line. Its velocity v m/s at time t seconds satisfies dv/dt = -3v, and v = 12 when t = 0. Find v in terms of t.",
     "answer": {
-      "expression": "12*exp(-3*t)"
+      "expression": "12*exp(-3*t)",
+      "subject": "v"
     },
     "verify": {
       "method": "differential_equation",
@@ -173,7 +175,8 @@
     "expected_seconds": 240,
     "prompt": "A particle falls from rest. Its velocity v m/s at time t seconds satisfies dv/dt = 8 - 4v. Find v in terms of t.",
     "answer": {
-      "expression": "2*(1 - exp(-4*t))"
+      "expression": "2*(1 - exp(-4*t))",
+      "subject": "v"
     },
     "verify": {
       "method": "differential_equation",
@@ -256,7 +259,8 @@
     "expected_seconds": 240,
     "prompt": "The temperature T °C of a drink at time t minutes satisfies dT/dt = -(T - 20)/10, and T = 80 when t = 0. Find T in terms of t.",
     "answer": {
-      "expression": "20 + 60*exp(-t/10)"
+      "expression": "20 + 60*exp(-t/10)",
+      "subject": "T"
     },
     "verify": {
       "method": "differential_equation",
@@ -339,7 +343,8 @@
     "expected_seconds": 240,
     "prompt": "The size P of a population at time t years satisfies dP/dt = P/2, and P = 100 when t = 0. Find P in terms of t.",
     "answer": {
-      "expression": "100*exp(t/2)"
+      "expression": "100*exp(t/2)",
+      "subject": "P"
     },
     "verify": {
       "method": "differential_equation",
@@ -421,7 +426,8 @@
     "expected_seconds": 240,
     "prompt": "A tank holds salt solution. The mass m kg of salt in the tank at time t minutes satisfies dm/dt = 6 - m/5, and m = 0 when t = 0. Find m in terms of t.",
     "answer": {
-      "expression": "30*(1 - exp(-t/5))"
+      "expression": "30*(1 - exp(-t/5))",
+      "subject": "m"
     },
     "verify": {
       "method": "differential_equation",

@@ -1,0 +1,647 @@
+[
+  {
+    "id": "alevel-maths-e9-0101",
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
+    "expected_seconds": 100,
+    "prompt": "In a model, the depth of water in a harbour is d = 6 + 2.5sin(30x) metres, where x is the time in hours after midnight and the angle is in degrees. Find the greatest depth of water, in metres.",
+    "answer": {
+      "value": "8.5"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "6 + 2.5sin(30x)",
+      "unit": "degrees",
+      "find": "maximum"
+    },
+    "marks": 2,
+    "hint": "The sine or cosine part of the model swings between -1 and 1. Use that for the highest and lowest values, and the number multiplying x for how long one full cycle takes.",
+    "explanation": "The greatest value of sin(30x) is 1, so the greatest depth is 6 + 2.5 × 1 = 8.5 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.",
+        "ask": "What are the greatest and least values of sin x and cos x, and so of a + b sin x when b is positive?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "1 + 2sin(x)",
+          "unit": "degrees",
+          "find": "maximum",
+          "answer": "3"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:42Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:08Z",
+          "notes": "model answered \"8.5 m\"; expected \"8.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:12Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFkdvHOxJZ8EZsFSGW2LRpxeTX9): unsupported_claim (hint): The hint says 'the number multiplying x' can be used 'for how long one full cycle takes'. This introduces a period claim about sin(30x) that is not stated in the declared fact or the quoted source, and the engine checked only the answer, not this claim.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.) | run 2 (chatcmpl-EsiFm8fyy7RE6qfzndrbl8f5vw23q): unsupported_claim (hint): The hint says 'the number multiplying x' can be used 'for how long one full cycle takes'. This is a new factual claim about the period of sin(30x) that is not backed by the quoted source. It is also unnecessary for finding the greatest depth.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0102",
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
+    "expected_seconds": 110,
+    "prompt": "In a model, the depth of water in a harbour is d = 6 + 2.5sin(30x) metres, where x is the time in hours after midnight and the angle is in degrees. Find the time, in hours, between one high tide and the next.",
+    "answer": {
+      "value": "12"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "6 + 2.5sin(30x)",
+      "unit": "degrees",
+      "find": "period"
+    },
+    "marks": 2,
+    "hint": "The sine or cosine part of the model swings between -1 and 1. Use that for the highest and lowest values, and the number multiplying x for how long one full cycle takes.",
+    "explanation": "High tides are one full cycle apart. sin repeats every 360°, so one cycle takes 360 ÷ 30 = 12 hours.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.",
+        "ask": "What are the periods of the graphs of sin x, cos x and tan x in degrees, and what happens to the period when x is replaced by kx?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "sin(2x)",
+          "unit": "degrees",
+          "find": "period",
+          "answer": "180"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:43Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:14Z",
+          "notes": "model answered \"12 hours\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:16Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFqqHnxFIPpGrc74hjEDXmyzOv7): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.) | run 2 (chatcmpl-EsiFrpTJLcQE3XEit799TQkOHjbXu): no problems found; relied on declared fact 1 (The graphs of y = sin x and y = cos x repeat every 360° and the graph of y = tan x repeats every 180°. Replacing x by kx divides the period by k.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0103",
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
+    "expected_seconds": 110,
+    "prompt": "In a model, the height of a seat on a big wheel is h = 12 - 10cos(6x) metres, where x is the time in seconds after the ride starts and the angle is in degrees. Find the least height of the seat, in metres.",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "method": "trig_graph",
+      "function": "12 - 10cos(6x)",
+      "unit": "degrees",
+      "find": "minimum"
+    },
+    "marks": 2,
+    "hint": "The sine or cosine part of the model swings between -1 and 1. Use that for the highest and lowest values, and the number multiplying x for how long one full cycle takes.",
+    "explanation": "The cosine is subtracted, so h is least when cos(6x) is greatest, which is 1. The least height is 12 - 10 × 1 = 2 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.",
+        "ask": "What are the greatest and least values of sin x and cos x, and so of a + b sin x when b is positive?",
+        "engine": {
+          "kind": "trig_graph",
+          "function": "1 + 2sin(x)",
+          "unit": "degrees",
+          "find": "maximum",
+          "answer": "3"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_graph); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:43Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:18Z",
+          "notes": "model answered \"2 m\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:23Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFupLrpAOi3mQQ5iEmpxKPOC1uy): unsupported_claim (hint): The hint says 'the number multiplying x' can be used 'for how long one full cycle takes'. This introduces a claim about the period of cos(6x) in degrees, but that claim is not established by the checked answer and is not stated in the quoted source.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.) | run 2 (chatcmpl-EsiFxIsCN6KN7mlITDkSOi4a2NUms): unsupported_claim (hint): The hint says 'the number multiplying x' can be used 'for how long one full cycle takes'. This introduces a claim about the period of cos(6x) in degrees, but no quoted source states that relationship, and the maths engine checked only the answer.; relied on declared fact 1 (sin x and cos x take every value from -1 to 1 and no others, so a + b sin x and a + b cos x (b positive) have greatest value a + b and least value a - b.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0104",
+    "relies_on": ["alevel-maths-result-cos-addition"],
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
+    "expected_seconds": 150,
+    "prompt": "A particle moves along a line with velocity v = 3cos t + 4sin t metres per second, where t is the time in seconds and the angle is in radians. By writing v in the form R cos(t - α), find the greatest velocity of the particle, in metres per second.",
+    "answer": {
+      "value": "5"
+    },
+    "verify": {
+      "method": "harmonic_form",
+      "expression": "3cos(t) + 4sin(t)",
+      "target": "cos_minus",
+      "unit": "radians",
+      "find": "maximum",
+      "variable": "t"
+    },
+    "marks": 3,
+    "hint": "Write v as R cos(t - α). The greatest value of a cosine is 1, so the greatest velocity is R.",
+    "explanation": "R^2 = 3^2 + 4^2 = 25, so R = 5 and v = 5cos(t - α). The greatest value of cos(t - α) is 1, so the greatest velocity is 5 metres per second.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.",
+        "ask": "How is a cos x + b sin x written in the form R cos(x - α), with a and b positive?",
+        "engine": {
+          "kind": "harmonic_form",
+          "expression": "cos(x) + sin(x)",
+          "target": "cos_minus",
+          "unit": "degrees",
+          "find": "alpha",
+          "answer": "45"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method harmonic_form); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:44Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:25Z",
+          "notes": "model answered \"5 m/s\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:28Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiG1c5qrK5s4hbBNg0wJAEt50jku): unsupported_claim (hint): The hint states, \"The greatest value of a cosine is 1,\" which is a factual mathematical claim not established by the engine record and not supported by the quoted source.; unsupported_claim (explanation): The explanation states, \"The greatest value of cos(t - α) is 1,\" which is a factual mathematical claim not supported by the quoted source.; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.) | run 2 (chatcmpl-EsiG45YbOhHFCk1zU9yyAJKFvUato): no problems found; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0105",
+    "relies_on": [
+      "alevel-maths-result-cosine-rule",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-60"
+    ],
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
+    "expected_seconds": 170,
+    "prompt": "Two forces of 5 N and 8 N act on a particle, and the angle between them is 60°. Drawn nose to tail, the forces and their resultant make a triangle in which the angle between the 5 N and 8 N sides is 120°. Find the size of the resultant, in newtons. Give your answer correct to 3 significant figures.",
+    "answer": {
+      "value": "11.4",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "triangle",
+      "a": "5",
+      "b": "8",
+      "C": "120",
+      "unit": "degrees",
+      "find": "c"
+    },
+    "marks": 3,
+    "hint": "Draw the two vectors nose to tail. They make a triangle with the resultant as the third side, so use the cosine rule with the angle inside the triangle.",
+    "explanation": "By the cosine rule, R^2 = 5^2 + 8^2 - 2 × 5 × 8 × cos 120° = 89 + 40 = 129. So R = √129 = 11.4 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:45Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:31Z",
+          "notes": "model answered \"11.4 N\"; expected \"11.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:38Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiG80VnbW18B4KN5sr6XW4XrCwhC): unsupported_claim (question): The statement that when the forces are drawn nose to tail, the angle between the 5 N and 8 N sides in the triangle is 120° is a new factual claim not supported by the quoted source. The source only supports solving problems involving forces/vectors using trigonometric functions; it does not state this specific geometrical fact.; unsupported_claim (hint): The hint says to use 'the angle inside the triangle', which relies on the unstated factual claim that the relevant interior angle is the one in the triangle formed nose to tail (here 120°). That geometrical claim is not supported by the quoted source or a declared fact.; unsupported_claim (explanation): The explanation applies the cosine rule using 120°, which relies on the factual claim that the included angle in the triangle formed by the two forces and the resultant is 120°. No quoted source states this claim, and it is not a declared fact.; not counted: computation (explanation) backed by declared_fact 1: The simplification '5^2 + 8^2 - 2 × 5 × 8 × cos 120° = 89 + 40' is correct.; not counted: computation (explanation): The calculation 'R = √129 = 11.4 N to 3 significant figures' is correct.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiGDrtY0vQR7zth9GMxm9So0vUms): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0106",
+    "relies_on": [
+      "alevel-maths-result-cosine-rule",
+      "alevel-maths-result-exact-values-quarter-turns"
+    ],
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
+    "expected_seconds": 170,
+    "prompt": "Two forces of 6 N and 10 N act on a particle, and the angle between them is 90°. Drawn nose to tail, the forces and their resultant make a triangle in which the angle between the 6 N and 10 N sides is 90°. Find the size of the resultant, in newtons. Give your answer correct to 3 significant figures.",
+    "answer": {
+      "value": "11.7",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "triangle",
+      "a": "6",
+      "b": "10",
+      "C": "90",
+      "unit": "degrees",
+      "find": "c"
+    },
+    "marks": 3,
+    "hint": "Draw the two vectors nose to tail. They make a triangle with the resultant as the third side, so use the cosine rule with the angle inside the triangle.",
+    "explanation": "By the cosine rule, R^2 = 6^2 + 10^2 - 2 × 6 × 10 × cos 90° = 136 - 0 = 136. So R = √136 = 11.7 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:46Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:40Z",
+          "notes": "model answered \"11.7 N\"; expected \"11.7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGHdasBdCgRRyQQg9Om6X63DAbc): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiGI1nEv7CZMb8FBGz93ajlQtBph): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e9-0107",
+    "relies_on": ["alevel-maths-result-cosine-rule"],
+    "topic": "alevel-maths-e9",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
+    "expected_seconds": 170,
+    "prompt": "A boat sails 7 km in a straight line, turns, and sails 10 km in a straight line. The angle between the two legs of the journey, measured inside the triangle they make with the line back to the start, is 100°. Find the distance of the boat from its starting point, in km. Give your answer correct to 3 significant figures.",
+    "answer": {
+      "value": "13.2",
+      "significant_figures": 3
+    },
+    "verify": {
+      "method": "triangle",
+      "a": "7",
+      "b": "10",
+      "C": "100",
+      "unit": "degrees",
+      "find": "c"
+    },
+    "marks": 3,
+    "hint": "Draw the two vectors nose to tail. They make a triangle with the resultant as the third side, so use the cosine rule with the angle inside the triangle.",
+    "explanation": "By the cosine rule, d^2 = 7^2 + 10^2 - 2 × 7 × 10 × cos 100° = 149 - 140cos 100° = 173.3... So d = 13.2 km to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E9",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+        "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E9); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:46Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:45Z",
+          "notes": "model answered \"13.7 km\"; expected \"13.2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:53Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGLBEg6od8HPf4kXAxiUmErS9pu): unsupported_claim (question): The question states that the given 100° is 'the angle between the two legs of the journey, measured inside the triangle they make with the line back to the start'. This is a substantive mathematical claim about how the diagram is formed and where the 100° lies, but no quoted source states this wording or this convention; the only quoted source is a broad specification statement about using trigonometric functions in context.; computation (explanation): The step '149 - 140cos 100° = 173.3...' is numerically inaccurate. Using the cosine rule expression gives 149 - 140cos(100°) ≈ 173.3107449, which rounds to 173.31... rather than 173.3... (uses Substituting the given values into the cosine rule and evaluating); not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation claims 'By the cosine rule' for this triangle setup, but the only quoted source does not state the cosine rule. This claim is backed by a declared fact, not by a quoted source, so under the instructions it must be reported as unsupported_claim.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiGQmB1PaWscHsdGblP4YyyabK71): unsupported_claim (question): The question states that the angle between the two legs, measured inside the triangle, is 100°. This factual setup claim is not supported by any quoted source or declared fact.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation claims that the two given sides and the included interior angle can be solved 'by the cosine rule'. Although the cosine rule is a declared fact, the claim that it applies to this specific triangle setup here is an unstated factual application not quoted from a source.; not counted: computation (explanation): The step '149 - 140cos 100° = 173.3...' is numerically correct.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).); confidence medium"
+        }
+      ]
+    }
+  }
+]

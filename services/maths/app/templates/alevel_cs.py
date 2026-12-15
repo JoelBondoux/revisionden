@@ -353,6 +353,69 @@ def _check_add(p, item):
     return _answer_errors(item, format(int(m.group(1), 2) + int(m.group(2), 2), "08b"))
 
 
+# ---- more forms on 1.4.1 (d) (lead 2026-12-15): each asks a different thing ----
+
+def _write_missing_addend(p):
+    a, b = p["a"], p["b"]
+    x, y = bases.to_binary(a, 8), bases.to_binary(b, 8)
+    total = bases.add_unsigned(x, y).result
+    return _short(
+        f"{x} plus which 8-bit unsigned binary number makes {total}? Give the answer as 8 bits.",
+        [y, _nibbles(y)],
+        "Change both numbers to denary, subtract, then change the difference back to binary.",
+        f"{total} is {a + b} and {x} is {a} in denary; {a + b} - {a} = {b}, which is {y} in "
+        "8-bit binary.")
+
+
+def _check_missing_addend(p, item):
+    x, total = _match(r"([01]{8}) plus which 8-bit unsigned binary number makes ([01]{8})\? Give "
+                      r"the answer as 8 bits\.", item["prompt"]).groups()
+    vx, vt = _place_value(x), _place_value(total)
+    if vt <= vx:
+        return ["the total is not larger than the first number"]
+    expected = _by_division(vt - vx, 2, 8)
+    errors = _answer_errors(item, expected)
+    said = _explained(item, r"^([01]{8}) is (\d+) and ([01]{8}) is (\d+) in denary; (\d+) - (\d+) "
+                            r"= (\d+), which is ([01]{8}) in 8-bit binary\.$")
+    if not said or said.groups() != (total, str(vt), x, str(vx), str(vt), str(vx), str(vt - vx),
+                                     expected):
+        errors.append("the explanation's denary values, difference or binary form is wrong")
+    return errors
+
+
+def _write_carries(p):
+    x, y = bases.to_binary(p["a"], 8), bases.to_binary(p["b"], 8)
+    added = bases.add_unsigned(x, y)
+    count = added.carries.count("1") + int(added.carry_out)
+    return _short(
+        f"When the 8-bit unsigned binary numbers {x} and {y} are added, how many columns carry a "
+        "1 into the next column?",
+        [str(count)],
+        "Add column by column from the right and keep track of each carry.",
+        f"The sum is {added.result}. The carries into the columns, written in place, are "
+        f"{added.carries}: {_plural(count, 'column')} {'carries' if count == 1 else 'carry'} a 1.")
+
+
+def _check_carries(p, item):
+    x, y = _match(r"When the 8-bit unsigned binary numbers ([01]{8}) and ([01]{8}) are added, how "
+                  r"many columns carry a 1 into the next column\?", item["prompt"]).groups()
+    carry, into, digits = 0, "", ""
+    for a, b in zip(reversed(x), reversed(y)):
+        into = str(carry) + into
+        column = int(a) + int(b) + carry
+        digits = str(column % 2) + digits
+        carry = column // 2
+    if carry:
+        return ["the sum does not fit in 8 bits"]
+    count = into.count("1")
+    errors = _answer_errors(item, str(count))
+    said = _explained(item, r"^The sum is ([01]{8})\. The carries into the columns, written in "
+                            r"place, are ([01]{8}): (\d+) columns? carr")
+    if not said or said.groups() != (digits, into, str(count)):
+        errors.append("the explanation's carries, sum or count is wrong")
+    return errors
+
+
 def _write_sub(p):
     a, b = p["a"], p["b"]
     x, y = bases.to_twos_complement(a, 8), bases.to_twos_complement(b, 8)
@@ -1270,6 +1333,94 @@ def _check_mask(p, item):
     return _answer_errors(item, format(value, "08b"))
 
 
+# ---- more forms on 1.4.1 (i) (lead 2026-12-15): each asks a different thing ----
+
+_OPTIONS = ["AND", "OR", "XOR"]
+
+
+def _all_ops(bits: str, mask: str) -> dict:
+    return {op: bases.apply_mask(bits, mask, op) for op in _OPTIONS}
+
+
+def _write_mask_which(p):
+    op = _OPS[p["op"]]
+    bits, mask = bases.to_binary(p["n"], 8), bases.to_binary(p["mask"], 8)
+    outs = _all_ops(bits, mask)
+    return {
+        "prompt": f"Which operation turns the 8-bit binary number {bits} into {outs[op]} with the "
+                  f"mask {mask}: AND, OR or XOR?",
+        "options": list(_OPTIONS),
+        "answer": {"option": _OPTIONS.index(op)},
+        "hint": "Work out all three, bit by bit, and see which one matches.",
+        "explanation": f"{bits} AND {mask} = {outs['AND']}, OR gives {outs['OR']} and XOR gives "
+                       f"{outs['XOR']}, so the operation is {op}.",
+    }
+
+
+def _check_mask_which(p, item):
+    bits, result, mask = _match(r"Which operation turns the 8-bit binary number ([01]{8}) into "
+                                r"([01]{8}) with the mask ([01]{8}): AND, OR or XOR\?",
+                                item["prompt"]).groups()
+    if item["options"] != _OPTIONS:
+        return ["the options are not AND, OR and XOR"]
+    a, b = int(bits, 2), int(mask, 2)
+    outs = {"AND": format(a & b, "08b"), "OR": format(a | b, "08b"), "XOR": format(a ^ b, "08b")}
+    fits = [op for op in _OPTIONS if outs[op] == result]
+    if len(fits) != 1:
+        return [f"{len(fits)} operations give the stated result"]
+    errors = []
+    if item["answer"]["option"] != _OPTIONS.index(fits[0]):
+        errors.append("the marked option is not the operation that gives the result")
+    said = _explained(item, r"^([01]{8}) AND ([01]{8}) = ([01]{8}), OR gives ([01]{8}) and XOR "
+                            r"gives ([01]{8}), so the operation is (AND|OR|XOR)\.$")
+    if not said or said.groups() != (bits, mask, outs["AND"], outs["OR"], outs["XOR"], fits[0]):
+        errors.append("the explanation's results or choice are wrong")
+    return errors
+
+
+def _shift_before_bits(p) -> str:
+    """An 8-bit number whose bits shifted out by a logical shift of ``k`` are all 0s."""
+    k, direction = p["k"], ("left", "right")[p["dir"]]
+    n = p["n"] % 2 ** (8 - k)
+    return bases.to_binary(n if direction == "left" else n << k, 8)
+
+
+def _write_shift_before(p):
+    k, direction = p["k"], ("left", "right")[p["dir"]]
+    before = _shift_before_bits(p)
+    after = bases.shift(before, k, direction=direction, kind="logical")
+    back = "right" if direction == "left" else "left"
+    return _short(
+        f"An 8-bit register is given a logical shift {direction} by {_plural(k, 'place')} and "
+        f"then holds {after}. The {_plural(k, 'bit')} shifted out "
+        f"{'was a 0' if k == 1 else 'were 0s'}. What did it hold before the shift?",
+        [before, _nibbles(before)],
+        "Shift the bits back the other way and put back the bits that were lost.",
+        f"Shifting {after} back {back} by {_plural(k, 'place')} and putting back the lost "
+        f"{'0' if k == 1 else '0s'} shows that before the shift it held {before}.")
+
+
+def _check_shift_before(p, item):
+    m = _match(r"An 8-bit register is given a logical shift (left|right) by (\d) places? and then "
+               r"holds ([01]{8})\. The \d bits? shifted out (?:was a 0|were 0s)\. What did it "
+               r"hold before the shift\?", item["prompt"])
+    direction, k, after = m.group(1), int(m.group(2)), int(m.group(3), 2)
+    if direction == "left":
+        if after % 2 ** k:
+            return ["the low bits a left shift fills with 0s are not 0"]
+        before = after >> k
+    else:
+        if after >> (8 - k):
+            return ["the high bits a right shift fills with 0s are not 0"]
+        before = (after << k) & 0xFF
+    expected = format(before, "08b")
+    errors = _answer_errors(item, expected)
+    said = _explained(item, r"before the shift it held ([01]{8})\.$")
+    if not said or said.group(1) != expected:
+        errors.append("the explanation's earlier value is wrong")
+    return errors
+
+
 # ---- the templates ----
 
 ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and "
@@ -1425,6 +1576,18 @@ TEMPLATES = [
        [IntParam("a", 17, 200), IntParam("b", 17, 200)],
        [Rule("the sum fits in 8 bits", lambda p: p["a"] + p["b"] <= 255)],
        difficulty=2, seconds=120),
+    _t("binary-missing-addend", "d", _write_missing_addend, _check_missing_addend,
+       [IntParam("a", 17, 200), IntParam("b", 17, 200)],
+       [Rule("the total fits in 8 bits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("some column carries", lambda p: p["a"] & p["b"] != 0)],
+       difficulty=3, seconds=120),
+    _t("binary-carries", "d", _write_carries, _check_carries,
+       [IntParam("a", 17, 200), IntParam("b", 17, 200)],
+       [Rule("the sum fits in 8 bits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("at least two columns carry",
+             lambda p: bases.add_unsigned(bases.to_binary(p["a"], 8),
+                                          bases.to_binary(p["b"], 8)).carries.count("1") >= 2)],
+       difficulty=2, seconds=90),
     _t("twos-complement-subtraction", "d", _write_sub, _check_sub,
        [IntParam("a", -60, 60, exclude=(0,)), IntParam("b", -60, 60, exclude=(0,))],
        [Rule("the numbers are different", lambda p: p["a"] != p["b"])],
@@ -1557,6 +1720,16 @@ TEMPLATES = [
            bases.to_binary(p["n"], 8), bases.to_binary(p["mask"], 8), _OPS[p["op"]])
            != bases.to_binary(p["n"], 8))],
        difficulty=2, seconds=90, facts=(MASK_RULES,)),
+    _t("mask-which-op", "i", _write_mask_which, _check_mask_which,
+       [IntParam("n", 1, 254), IntParam("mask", 1, 254), IntParam("op", 1, 3)],
+       [Rule("the three operations give three different results",
+             lambda p: len(set(_all_ops(bases.to_binary(p["n"], 8),
+                                        bases.to_binary(p["mask"], 8)).values())) == 3)],
+       difficulty=2, seconds=90, facts=(MASK_RULES,), kind="multiple_choice"),
+    _t("shift-before", "i", _write_shift_before, _check_shift_before,
+       [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("dir", 0, 1)],
+       [Rule("the number is not all 0s", lambda p: "1" in _shift_before_bits(p))],
+       difficulty=2, seconds=90, facts=(SHIFT_FILL,)),
 ]
 
 # Strand 2: Boolean algebra (1.4.3), in its own module.
@@ -1587,6 +1760,10 @@ OWN_LOOK_ALIKE = {
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"),
 
+    # 1.4.1 (d)
+    "cs-bin-missing-addend": ("binary-missing-addend",),
+    "cs-bin-carries": ("binary-carries",),
+
     # 1.4.1 (e)
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
     "cs-hex-largest": ("hexadecimal-largest",),
@@ -1603,6 +1780,10 @@ OWN_LOOK_ALIKE = {
     "cs-fp-align": ("fp-align-shift",),
     "cs-fp-precision": ("fp-precision-loss",),
     "cs-fp-denary": ("fp-sum-denary",),
+
+    # 1.4.1 (i)
+    "cs-mask-which-op": ("mask-which-op",),
+    "cs-shift-before": ("shift-before",),
 }
 
 # Each topic module declares its own families; no family may be declared twice.
