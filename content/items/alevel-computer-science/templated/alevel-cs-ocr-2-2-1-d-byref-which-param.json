@@ -1,0 +1,499 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-01",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 14, then 16. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 4\nendprocedure\nx = 14\ny = 4\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["extra"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 14 + 4 = 18 and y would stay 4; if extra were byRef, x would stay 14 and y would become 4 × 4 = 16. The output is 14, then 16, so extra is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-02",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 14, then 4. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 3\nendprocedure\nx = 10\ny = 4\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["amount"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 10 + 4 = 14 and y would stay 4; if extra were byRef, x would stay 10 and y would become 4 × 3 = 12. The output is 14, then 4, so amount is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-03",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 5, then 8. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 2\nendprocedure\nx = 5\ny = 4\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["extra"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 5 + 4 = 9 and y would stay 4; if extra were byRef, x would stay 5 and y would become 4 × 2 = 8. The output is 5, then 8, so extra is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-04",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 20, then 5. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 2\nendprocedure\nx = 15\ny = 5\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["amount"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 15 + 5 = 20 and y would stay 5; if extra were byRef, x would stay 15 and y would become 5 × 2 = 10. The output is 20, then 5, so amount is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-05",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 23, then 8. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 2\nendprocedure\nx = 15\ny = 8\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["amount"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 15 + 8 = 23 and y would stay 8; if extra were byRef, x would stay 15 and y would become 8 × 2 = 16. The output is 23, then 8, so amount is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-06",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 17, then 3. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 4\nendprocedure\nx = 14\ny = 3\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["amount"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 14 + 3 = 17 and y would stay 3; if extra were byRef, x would stay 14 and y would become 3 × 4 = 12. The output is 17, then 3, so amount is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-which-param-07",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-which-param",
+    "expected_seconds": 120,
+    "prompt": "In this program one parameter of change is byRef and the other is byVal. The output is 11, then 4. Which parameter is byRef?",
+    "look_alike": "cs-byref-which",
+    "code": "procedure change(amount, extra)\n    amount = amount + extra\n    extra = extra * 4\nendprocedure\nx = 7\ny = 4\nchange(x, y)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["amount"] },
+    "marks": 1,
+    "hint": "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+    "explanation": "If amount were byRef, x would become 7 + 4 = 11 and y would stay 4; if extra were byRef, x would stay 7 and y would become 4 × 4 = 16. The output is 11, then 4, so amount is byRef.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-which-param", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-which-param v1",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-which-param (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T06:27:50Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that only that parameter being byRef gives the stated output, and the values the explanation gives for each case are right."
+        }
+      ]
+    }
+  }
+]

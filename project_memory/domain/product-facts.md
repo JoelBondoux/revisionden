@@ -1670,6 +1670,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
   `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
   `cs-recursion-missing-base`); 14 draft items needing individual approval.
+
+- A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
+  `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,
+  `cs-function-missing-arg`); 14 draft items needing individual approval.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

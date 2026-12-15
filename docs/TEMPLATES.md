@@ -494,6 +494,16 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
 
+More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
+families first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `byref-which-param` (`cs-byref-which`): one parameter of `change(amount, extra)` is byRef and
+  the other byVal; given the output, which is byRef? The engine runs both headers and needs
+  exactly one to give the output; the recheck works out both cases itself. Parameter names are
+  words so a one-letter answer never shows up inside the hint.
+- `function-missing-arg` (`cs-function-missing-arg`): `print(area(a, k) + area(c, d))` prints a
+  stated number; what is k (1 to 20)? The engine tries every candidate and needs exactly one.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no
