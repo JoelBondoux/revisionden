@@ -3,6 +3,11 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
+import {
+  ENGINE_COMPUTED_METHODS,
+  ENGINE_SOLUTION_METHODS,
+  liveExpectedAnswer,
+} from '../../packages/core/src/live-expected.ts';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
 import { factHash, factTableErrors } from './fact-tables.mjs';
@@ -43,36 +48,12 @@ const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
 const engineWorked = (item) =>
   MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 // Verify methods whose answer is a list of solutions, not one expression.
-const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection']);
+const SOLUTION_METHODS = new Set(ENGINE_SOLUTION_METHODS);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py). The verify block is sent as it is, under
-// kind = method.
-const COMPUTED_METHODS = new Set([
-  'derivative',
-  'integral',
-  'compose',
-  'inverse',
-  'partial_fractions',
-  'derivative_roots',
-  'tangent',
-  'implicit_derivative',
-  'parametric_derivative',
-  'differential_equation',
-  'line',
-  'circle',
-  'circle_tangent',
-  'intersection',
-  'cartesian',
-  'binomial',
-  'choose',
-  'sequence',
-  'series_sum',
-  'arithmetic',
-  'geometric',
-  'triangle',
-  'sector',
-  'trig_graph',
-]);
+// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, vectors.py).
+// The verify block is sent as it is, under kind = method. F47: one list, in packages/core
+// (live-expected.ts), shared with live marking.
+const COMPUTED_METHODS = new Set(ENGINE_COMPUTED_METHODS);
 
 async function filesUnder(dir) {
   try {
@@ -978,18 +959,10 @@ export function liveAnswerChecks(items) {
         : COMPUTED_METHODS.has(verify.method)
           ? { euler: true, real: true }
           : {};
-    let expected;
-    if (answer.expression.includes('=')) {
-      // An equation is compared as a relation: only the reading of e applies to it. Complex
-      // mode has no equation reader, so no live check there.
-      if (verify.mode === 'complex') continue;
-      expected = { equation: answer.expression, ...(live.euler ? { euler: true } : {}) };
-    } else {
-      const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-      expected = { expression: answer.expression, ...live };
-      if (form) expected.form = form;
-      if (answer.subject) expected.subject = answer.subject;
-    }
+    // F47: the expected answer live marking sends (core liveExpectedAnswer), so the two agree. Null
+    // where the engine has no live check (a complex-mode equation, a typed line or plane).
+    const expected = liveExpectedAnswer(answer, verify);
+    if (expected === null) continue;
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
@@ -1026,6 +999,8 @@ export function mathsChecks(items) {
               ? 'roots_value'
               : (method ?? 'value'),
         ...(complex || matrix || roots ? { expression: item.verify.expression } : fields),
+        // F47: the vectors or matrices the question names (matrix mode only).
+        ...(matrix && item.verify.where ? { where: item.verify.where } : {}),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -1064,10 +1039,13 @@ export function mathsChecks(items) {
         continue;
       }
       if (matrix) {
+        // F47: the vectors or matrices the question names go with its expression.
+        const names = verify.where ? { where: verify.where } : {};
         checks.push({
           id: item.id,
           kind: 'matrix_value',
           expression: verify.expression,
+          ...names,
           answer: answer.expression,
         });
         if (item.steps) {
@@ -1075,7 +1053,7 @@ export function mathsChecks(items) {
             id: `${item.id}#steps`,
             kind: 'working',
             lines: item.steps,
-            expected: { mode: 'matrix', expression: verify.expression },
+            expected: { mode: 'matrix', expression: verify.expression, ...names },
           });
         }
         continue;

@@ -1123,9 +1123,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
   live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
-  `expected.real` so live marking can read an A-Level item the way content checking did; the
-  app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  `expected.real` so live marking can read an A-Level item the way content checking did; since
+  F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
+  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`derivative_roots`) only where that is proved (polynomials, a
   polynomial in one wave, and what identities reduce to those); otherwise it returns the outcome
   `completeness_not_proved`, never a pass. Such items are not supported yet: they fail content
@@ -1287,12 +1287,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   ruling of that date; `services/maths/app/vectors.py`). The engine has `norm(v)` (magnitude of a
   vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
   one list of names) of a number with no letter, in matrix expressions;
-  `matrix_value` and the expected side of `/check-working` take `where` (named matrices, at most
-  10; the answer is read without them); and two check kinds for a typed answer, `line_equation`
+  `matrix_value` and content checking's working check take `where` (named matrices, at most
+  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
+  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
-  expected equation in x, y and z times any number but zero). Engine only so far: the item schema
-  and `scripts/content/validate.mjs` do not yet let an item use `where` in matrix mode or the two
-  kinds, so no item uses them. A Cartesian line and a plane in vector form are not checked.
+  expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
+  them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
+  `line_equation` and `plane_equation` (schema and `scripts/content/validate.mjs`). Live marking
+  leaves a typed line or plane unmarked (no route yet). A Cartesian line and a plane in vector form are not checked.
 - Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
   `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
   of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that

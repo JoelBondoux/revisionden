@@ -615,10 +615,28 @@
                 },
                 "mode": {
                   "$ref": "#/$defs/maths_mode"
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
                 }
               },
               "additionalProperties": false,
-              "description": "Calculation the maths engine evaluates and compares with answer.value."
+              "description": "Calculation the maths engine evaluates and compares with answer.value.",
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["where"]
+                  },
+                  "then": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "matrix"
+                      }
+                    }
+                  }
+                }
+              ]
             },
             {
               "type": "object",
@@ -1326,6 +1344,9 @@
                 },
                 "mode": {
                   "$ref": "#/$defs/maths_mode"
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
                 }
               },
               "additionalProperties": false,
@@ -1387,6 +1408,19 @@
                     "properties": {
                       "form": {
                         "enum": ["factorised", "expanded"]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["where"]
+                  },
+                  "then": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "matrix"
                       }
                     }
                   }
@@ -1934,6 +1968,79 @@
               },
               "additionalProperties": false,
               "description": "answer.expression is the nth term as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "line"],
+              "properties": {
+                "method": {
+                  "const": "line_equation"
+                },
+                "line": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The expected line: a point plus a parameter times a direction, in matrix notation (vectors written by rows), optionally after r =."
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$",
+                  "description": "The expected line's parameter (default t). The answer may use any one letter."
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
+                }
+              },
+              "additionalProperties": false,
+              "description": "F47 (S6 #890): a typed vector equation of a line. Right when it is a vector of the same shape, of degree one in its one letter, with a non-zero direction that is a multiple of the expected one, through a point on the expected line. Checked in content only: the app leaves a typed line unmarked live until the engine has a route for it."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "plane_equation"
+                },
+                "plane": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The expected plane as an equation in x, y and z."
+                },
+                "normal": {
+                  "$ref": "#/$defs/maths",
+                  "description": "A normal vector (three numbers, or a name in where)."
+                },
+                "point": {
+                  "$ref": "#/$defs/maths",
+                  "description": "A point on the plane (three numbers, or a name in where)."
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
+                }
+              },
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": ["plane"],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["normal"]
+                      },
+                      {
+                        "required": ["point"]
+                      },
+                      {
+                        "required": ["where"]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "required": ["normal", "point"],
+                  "not": {
+                    "required": ["plane"]
+                  }
+                }
+              ],
+              "description": "F47 (S6 #890): a typed equation of a plane in x, y and z. Right when it is of degree one and is the expected equation times a number that is not zero. The expected plane is an equation, or a normal and a point. Checked in content only: the app leaves a typed plane unmarked live until the engine has a route for it."
             }
           ]
         },
@@ -2157,6 +2264,17 @@
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
+    },
+    "matrix_names": {
+      "type": "object",
+      "maxProperties": 10,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/maths"
+      },
+      "description": "F47: vectors or matrices the question names, each with a single letter (at most 10), written by rows; matrix mode only. The answer and the pupil's lines are read without the names."
     }
   }
 }
