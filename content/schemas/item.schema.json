@@ -220,6 +220,8 @@
                   "complex_expression",
                   "complex_solve",
                   "differential_equation",
+                  "second_order_equation",
+                  "coupled_equations",
                   "line",
                   "circle",
                   "circle_tangent",
@@ -1715,6 +1717,138 @@
             },
             {
               "type": "object",
+              "required": ["method", "coefficients"],
+              "properties": {
+                "method": {
+                  "const": "second_order_equation"
+                },
+                "coefficients": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The numbers a, b, c of a y'' + b y' + c y = rhs."
+                },
+                "rhs": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "object",
+                    "required": ["at"],
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/maths"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/maths"
+                      },
+                      "gradient": {
+                        "$ref": "#/$defs/maths"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": ["value"]
+                      },
+                      {
+                        "required": ["gradient"]
+                      }
+                    ]
+                  },
+                  "description": "Two conditions that fix one solution: the value or the gradient at a value of the variable."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives y in terms of x and solves a y'' + b y' + c y = rhs (rhs defaults to 0): the particular solution the two conditions fix, or without them the general solution with exactly two arbitrary constants."
+            },
+            {
+              "type": "object",
+              "required": ["method", "matrix", "find"],
+              "properties": {
+                "method": {
+                  "const": "coupled_equations"
+                },
+                "matrix": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "$ref": "#/$defs/maths"
+                    }
+                  },
+                  "description": "[[a, b], [c, d]] of dx/dt = a x + b y + f and dy/dt = c x + d y + g."
+                },
+                "forcing": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[f, g], functions of the variable; both 0 when left out."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependents": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z]$"
+                  }
+                },
+                "find": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$",
+                  "description": "Which of the two dependents answer.expression gives."
+                },
+                "initial": {
+                  "type": "object",
+                  "required": ["at", "values"],
+                  "properties": {
+                    "at": {
+                      "$ref": "#/$defs/maths"
+                    },
+                    "values": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "$ref": "#/$defs/maths"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The values of both dependents at one value of the variable."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives one of a coupled pair of first order equations in terms of the variable: the particular solution from the starting values, or without them the general solution with exactly two arbitrary constants."
+            },
+            {
+              "type": "object",
               "required": ["method"],
               "properties": {
                 "method": {
@@ -2077,6 +2211,8 @@
                       "implicit_derivative",
                       "parametric_derivative",
                       "differential_equation",
+                      "second_order_equation",
+                      "coupled_equations",
                       "line",
                       "circle",
                       "circle_tangent",
