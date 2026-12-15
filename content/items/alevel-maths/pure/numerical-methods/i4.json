@@ -57,6 +57,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:17Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -120,6 +128,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:19Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -178,6 +194,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:20Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -241,6 +265,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:21Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }

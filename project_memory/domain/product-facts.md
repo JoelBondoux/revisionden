@@ -1233,7 +1233,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   items each; integration (H1 to H8), 54 draft items in
   `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; numerical
   methods (I1 to I4), 37 draft items in `content/items/alevel-maths/pure/numerical-methods/`, 11
-  learning points with at least 3 items each; sequences and series (D1 to D6), 61 draft items in
+  learning points with at least 3 items each (the owner approved all 37 on 2026-12-15, a
+  `human-approval` check on each; they stay draft until the rest of the verification pipeline
+  runs); sequences and series (D1 to D6), 61 draft items in
   `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
   each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
   24 learning points with at least 3 items each. Every item has a hint and an explanation, and every

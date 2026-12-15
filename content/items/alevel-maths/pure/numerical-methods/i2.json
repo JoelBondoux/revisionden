@@ -47,6 +47,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:49Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -105,6 +113,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:51Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -157,6 +173,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:52Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -216,6 +240,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:53Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -280,6 +312,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:54Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -343,6 +383,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:56Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -406,6 +454,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:57Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -464,6 +520,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:48:59Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -522,6 +586,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:00Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -590,6 +662,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:01Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -648,6 +728,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:02Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -711,6 +799,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T12:49:04Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -774,6 +870,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T16:46:34Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -837,6 +941,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T16:46:35Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:48:13Z",
+          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
