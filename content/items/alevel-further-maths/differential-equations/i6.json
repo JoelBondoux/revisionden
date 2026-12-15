@@ -1,0 +1,495 @@
+[
+  {
+    "id": "alevel-fm-i6-0001",
+    "topic": "alevel-fm-core-i6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-form-of-the-solution",
+    "expected_seconds": 75,
+    "prompt": "Which form does the general solution of d²y/dx² + 5 dy/dx + 4y = 0 take?",
+    "options": [
+      "y = Ae^(px) + Be^(qx), with p and q real and different",
+      "y = (A + Bx)e^(px)",
+      "y = e^(px)(A cos qx + B sin qx)",
+      "y = A + Bx"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 5m + 4 = 0. The discriminant is 5² - 4 × 4 = 9, which is positive: two different real roots, so two exponential terms.",
+    "hint": "Work out the discriminant of the auxiliary equation: positive, zero or negative?",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). The discriminant is 9. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:25Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0002",
+    "topic": "alevel-fm-core-i6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-form-of-the-solution",
+    "expected_seconds": 75,
+    "prompt": "Which form does the general solution of d²y/dx² + 4 dy/dx + 4y = 0 take?",
+    "options": [
+      "y = Ae^(px) + Be^(qx), with p and q real and different",
+      "y = (A + Bx)e^(px)",
+      "y = e^(px)(A cos qx + B sin qx)",
+      "y = A + Bx"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 4m + 4 = 0. The discriminant is 4² - 4 × 4 = 0: one repeated real root, so (A + Bx)e^(px).",
+    "hint": "Work out the discriminant of the auxiliary equation: positive, zero or negative?",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). The discriminant is 0. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:26Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0003",
+    "topic": "alevel-fm-core-i6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-form-of-the-solution",
+    "expected_seconds": 75,
+    "prompt": "Which form does the general solution of d²y/dx² + 2 dy/dx + 10y = 0 take?",
+    "options": [
+      "y = Ae^(px) + Be^(qx), with p and q real and different",
+      "y = (A + Bx)e^(px)",
+      "y = e^(px)(A cos qx + B sin qx)",
+      "y = A + Bx"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 2m + 10 = 0. The discriminant is 2² - 4 × 10 = -36, which is negative: complex roots p ± qi, so an exponential times a sine and cosine.",
+    "hint": "Work out the discriminant of the auxiliary equation: positive, zero or negative?",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). The discriminant is -36. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:27Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0004",
+    "topic": "alevel-fm-core-i6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-form-of-the-solution",
+    "expected_seconds": 75,
+    "prompt": "Which form does the general solution of d²y/dx² - 6 dy/dx + 9y = 0 take?",
+    "options": [
+      "y = Ae^(px) + Be^(qx), with p and q real and different",
+      "y = (A + Bx)e^(px)",
+      "y = e^(px)(A cos qx + B sin qx)",
+      "y = A + Bx"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² - 6m + 9 = 0. The discriminant is (-6)² - 4 × 9 = 0: one repeated real root, so (A + Bx)e^(px).",
+    "hint": "Work out the discriminant of the auxiliary equation: positive, zero or negative?",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). The discriminant is 0. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:28Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0005",
+    "topic": "alevel-fm-core-i6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-critical-value-of-a-constant",
+    "expected_seconds": 120,
+    "prompt": "The general solution of d²y/dx² + 6 dy/dx + ky = 0 has the form (A + Bx)e^(px). Find the value of k.",
+    "answer": {
+      "value": "9",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "6^2/4"
+    },
+    "marks": 1,
+    "explanation": "That form needs a repeated root, so the discriminant of m² + 6m + k = 0 is 0: 36 - 4k = 0, so k = 9.",
+    "hint": "A repeated root means the discriminant of the auxiliary equation is 0.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). 36 - 4k = 0 gives k = 9. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:29Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0006",
+    "topic": "alevel-fm-core-i6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-critical-value-of-a-constant",
+    "expected_seconds": 120,
+    "prompt": "The general solution of d²y/dx² + 2 dy/dx + ky = 0 contains sine and cosine terms exactly when k is greater than a certain number. Find that number.",
+    "answer": {
+      "value": "1"
+    },
+    "verify": {
+      "expression": "2^2/4"
+    },
+    "marks": 1,
+    "explanation": "Sine and cosine terms need complex roots, so the discriminant of m² + 2m + k = 0 is negative: 4 - 4k < 0, so k > 1. The number is 1.",
+    "hint": "Complex roots need a negative discriminant.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). 4 - 4k < 0 gives k > 1. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:31Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i6-0007",
+    "topic": "alevel-fm-core-i6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i6-lp-critical-value-of-a-constant",
+    "expected_seconds": 120,
+    "prompt": "The general solution of d²y/dx² + k dy/dx + 16y = 0, where k > 0, has the form (A + Bx)e^(px). Find the value of k.",
+    "answer": {
+      "value": "8",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "sqrt(4*16)"
+    },
+    "marks": 1,
+    "explanation": "That form needs a repeated root, so the discriminant of m² + km + 16 = 0 is 0: k² - 64 = 0, and k > 0, so k = 8.",
+    "hint": "A repeated root means the discriminant of the auxiliary equation is 0.",
+    "relies_on": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I6 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+        "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I6). k² = 64 with k > 0 gives k = 8. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:32Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]
