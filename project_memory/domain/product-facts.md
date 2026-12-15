@@ -1012,6 +1012,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
   location only: no DfE subject content line or annex topic covers compression. All 35 list
   `facts` and need individual human approval.
+- A-Level CS compression forms (S5, 2026-12-15): 1.3.1 (b) has six families, adding
+  `rle-wrong-pair` (the one wrong pair in a student's run length encoding), `rle-which-shorter`
+  (multiple choice: which of three texts takes fewer bytes once encoded), `dict-build` (number a
+  text's words in first-seen order, then encode) and `dict-saving` (bytes saved when letters take a
+  byte each, spaces none, and each number a byte), each its own family (`cs-rle-wrong-pair`,
+  `cs-rle-which-shorter`, `cs-dict-build`, `cs-dict-saving`), 28 draft items that list `facts`
+  and need individual human approval.
 - A-Level Computer Science items, strand 6b (S5, 2026-12-10): 35 draft template items on linked
   lists and hash tables (1.4.2 (c)), from `app/templates/alevel_cs_structures.py` with the CS
   engine's `app/cs/structures.py`: traverse a linked list, the pointer after an insert in order or
