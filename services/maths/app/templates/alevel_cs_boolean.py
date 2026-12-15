@@ -384,6 +384,177 @@ def _check_kmap(letters):
     return check
 
 
+# ---- further forms on 1.4.3 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+# Both forms use three-letter maps from fixed lists, one item per entry, and no two entries are the
+# same pattern with the letters renamed or flipped (lead, 2026-12-15: no repeated shapes). A mask
+# holds the map's 1s, bit i for row i of A, B, C in counting order.
+FEWEST_MAPS = (85, 37, 39, 90, 87, 7, 23, 30, 61, 105)
+# (mask, group): the group's fixed letters as 0 or 1, None where the letter changes. Every group
+# is a different set of cells and as large as its map allows; three wrap round from the first
+# column to the last and four do not, so wrapping is no giveaway.
+GROUP_MAPS = ((39, (0, None, 0)), (122, (1, None, 0)), (87, (None, None, 0)),
+              (225, (1, 1, None)), (182, (None, 0, 1)), (26, (0, None, 1)),
+              (246, (1, None, None)))
+_ROWS3 = list(product((0, 1), repeat=3))
+
+
+def _map_text(ones: set) -> str:
+    lines = "; ".join(f"A = {a}: " + " ".join("1" if (a, int(c[0]), int(c[1])) in ones else "0"
+                                              for c in GRAY) for a in (0, 1))
+    return ("The rows are A; the columns are BC in the order 00, 01, 11, 10. " + lines + ".")
+
+
+def _mask_cells(mask: int) -> set:
+    return {r for i, r in enumerate(_ROWS3) if mask >> i & 1}
+
+
+def _read_map(prompt: str) -> set | None:
+    m = re.search(r"The rows are A; the columns are BC in the order 00, 01, 11, 10\. A = 0: "
+                  r"([01](?: [01]){3}); A = 1: ([01](?: [01]){3})\.", prompt)
+    if not m:
+        return None
+    return {(a, int(c[0]), int(c[1])) for a, row in ((0, m.group(1)), (1, m.group(2)))
+            for c, v in zip(GRAY, row.split()) if v == "1"}
+
+
+def _all_groups() -> list[frozenset]:
+    """Every valid group of a three-letter map: the cells that agree on some fixed letters. In
+    the map's Gray-code order these are exactly the rectangles of 1, 2, 4 or 8 cells, wrapping
+    round the edges."""
+    return [frozenset(r for r in _ROWS3 if all(s is None or r[k] == s for k, s in enumerate(spec)))
+            for spec in product((0, 1, None), repeat=3)]
+
+
+def _term_cells(term: str) -> frozenset:
+    return frozenset(r for r in _ROWS3 if _value(_tree(term), dict(zip("ABC", r))))
+
+
+def _fewest_groups(ones: set) -> int:
+    """By exhaustive search, not app.cs.logic: the smallest number of valid groups of 1s whose
+    cells together are exactly the 1s."""
+    inside = [g for g in _all_groups() if g <= ones]
+    for n in range(1, len(ones) + 1):
+        if any(frozenset().union(*c) == ones for c in combinations(inside, n)):
+            return n
+    raise ValueError("no cover")
+
+
+def _fewest_text(ones: set, terms: list[str]) -> str:
+    n = len(terms)
+    why = {1: "One group is enough.", 2: "No single valid group covers every 1."}.get(
+        n, f"No {n - 1} valid groups cover every 1.")
+    return (f"The smallest set of groups is {', '.join(terms)}, which together cover every 1 and "
+            f"hold only 1s. {why} So the answer is {n}.")
+
+
+def _write_fewest_groups(p):
+    ones = _mask_cells(FEWEST_MAPS[p["map"]])
+    terms = _terms(logic.simplify(_minterms_expr(FEWEST_MAPS[p["map"]], "ABC")))
+    terms = [" ∧ ".join(t) for t in terms]
+    return {
+        "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? "
+                  + _map_text(ones) + " Groups follow the usual rules, may overlap and may wrap "
+                  "round the edges.",
+        "answer": {"accepted": [str(len(terms))]},
+        "hint": "Start with the largest groups you can make, remembering that the first and last "
+                "columns are next to each other.",
+        "explanation": _fewest_text(ones, terms),
+    }
+
+
+def _check_fewest_groups(p, item):
+    ones = _read_map(item["prompt"])
+    if not ones:
+        return ["the map does not read as expected"]
+    n = _fewest_groups(ones)
+    errors = [] if item["answer"]["accepted"] == [str(n)] else [
+        f"answer {item['answer']['accepted']}, recomputed {n}"]
+    m = re.search(r"The smallest set of groups is (.+?), which together", item["explanation"])
+    terms = m.group(1).split(", ") if m else []
+    groups = [_term_cells(t) for t in terms]
+    if (len(terms) != n or any(not g or g not in _all_groups() or not g <= ones for g in groups)
+            or frozenset().union(*groups) != ones):
+        return errors + ["the explanation's groups are not a valid smallest cover"]
+    if item["explanation"] != _fewest_text(ones, terms):
+        errors.append("the explanation's wording does not match its groups")
+    return errors
+
+
+def _group_cells(spec) -> frozenset:
+    return frozenset(r for r in _ROWS3 if all(s is None or r[k] == s for k, s in enumerate(spec)))
+
+
+def _cells_text(cells) -> str:
+    in_order = sorted(cells, key=lambda r: (r[0], GRAY.index(f"{r[1]}{r[2]}")))
+    named = [f"(A = {a}, BC = {b}{c})" for a, b, c in in_order]
+    return ", ".join(named[:-1]) + " and " + named[-1]
+
+
+def _group_term_parts(p):
+    mask, spec = GROUP_MAPS[p["map"]]
+    fixed = [(x, v) for x, v in zip("ABC", spec) if v is not None]
+    right = " ∧ ".join(x if v else f"¬{x}" for x, v in fixed)
+    if len(fixed) == 2:
+        (x, _), (y, _) = fixed
+        every = [f"{sx}{x} ∧ {sy}{y}" for sx in ("", "¬") for sy in ("", "¬")]
+    else:
+        x = fixed[0][0]
+        y = "ABC"[("ABC".index(x) + 1 + p["turn"] % 2) % 3]
+        every = [x, f"¬{x}", y, f"¬{y}"]
+    wrong = [o for o in every if o != right]
+    k = p["turn"] % 3
+    # The right option's place follows the map's place in the list, so across the seven items
+    # no place holds it more than twice (lead, 2026-12-15).
+    return mask, spec, right, _place(right, wrong[k:] + wrong[:k], p["map"] % 4)
+
+
+def _group_term_text(spec, right, size, ones) -> str:
+    same = " and ".join(f"{x} = {v}" for x, v in zip("ABC", spec) if v is not None)
+    changing = [x for x, v in zip("ABC", spec) if v is None]
+    change = " and ".join(changing) + (" change" if len(changing) > 1 else " changes")
+    return (f"The group covers {size} of the map's {ones} 1s. In every cell of the group {same}, "
+            f"while {change}, so the group gives {right}: each letter that stays the same "
+            "appears, with NOT when it is 0.")
+
+
+def _write_group_term(p):
+    mask, spec, right, (options, answer) = _group_term_parts(p)
+    return {
+        "prompt": "Which product term does one group of this Karnaugh map of Q give? "
+                  + _map_text(_mask_cells(mask)) + " The group is the cells "
+                  + _cells_text(_group_cells(spec)) + ".",
+        "options": options,
+        "answer": {"option": answer},
+        "hint": "Look at which letters keep the same value in every cell of the group.",
+        "explanation": _group_term_text(spec, right, len(_group_cells(spec)),
+                                        len(_mask_cells(mask))),
+    }
+
+
+def _check_group_term(p, item):
+    ones = _read_map(item["prompt"])
+    m = re.search(r"The group is the cells (.+)\.$", item["prompt"])
+    if not ones or not m:
+        return ["the map or the group does not read as expected"]
+    group = frozenset((int(a), int(bc[0]), int(bc[1]))
+                      for a, bc in re.findall(r"A = ([01]), BC = ([01]{2})", m.group(1)))
+    if len(group) not in (2, 4) or group not in _all_groups():
+        return ["the named cells are not one valid group of 2 or 4 cells"]
+    if not group <= ones:
+        return ["the group includes a cell that holds 0"]
+    if any(group < g and g <= ones for g in _all_groups()):
+        return ["a larger group of 1s contains the named cells"]
+    target = [1 if r in group else 0 for r in _ROWS3]
+    errors = _only_right_option(item, target, "ABC")
+    spec = tuple(next(iter({r[k] for r in group})) if len({r[k] for r in group}) == 1 else None
+                 for k in range(3))
+    right = item["options"][item["answer"]["option"]]
+    if item.get("explanation") != _group_term_text(spec, right, len(group), len(ones)):
+        errors.append("the explanation's letters or count of 1s are wrong")
+    return errors
+
+
 # ---- 1.4.3 (c) De Morgan's laws and the named rules ----
 
 PAIRS = [("A", "B"), ("A", "C"), ("B", "C")]
@@ -1157,6 +1328,12 @@ ESTABLISHED = {
                       "expressions differ, it is the answer, the values the explanation gives for "
                       "every combination are right, and the rewrite the explanation gives has the "
                       "same truth table as the first expression.",
+    "kmap-fewest-groups": "no fewer valid groups cover every 1 in the map, and the groups the "
+                          "explanation gives are valid, hold only 1s and cover every 1.",
+    "kmap-group-term": "the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, "
+                       "wrapping round the edges allowed) that no larger group of 1s contains, the "
+                       "marked option, and no other option, is 1 on exactly those cells, and the "
+                       "number of 1s the explanation gives is right.",
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
 # 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
@@ -1168,6 +1345,9 @@ METHOD["gate-circuit-output"] = "working each gate out in turn with Python's own
 METHOD["boolean-which-row"] = "the sentence's own rule, applied to each option's row"
 METHOD["gate-find-input"] = "working each gate out in turn with Python's own bit operators"
 METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"
+METHOD["kmap-fewest-groups"] = (f"{_AST}, and a search of every set of valid groups for the "
+                                "fewest that cover the 1s")
+METHOD["kmap-group-term"] = f"{_AST}, and a check of the named cells against every valid group"
 
 
 def _with_facts(write, facts):
@@ -1232,6 +1412,12 @@ TEMPLATES = [
         IntParam("g3", 0, len(BLOCKS4)), _POS], [Rule("the map simplifies to at most 3 terms",
                                               _kmap_ok("ABCD", 3))],
        difficulty=4, seconds=240, marks=2, facts=(NOTATION, KMAP_GROUPS)),
+    _t("kmap-fewest-groups", "b", _write_fewest_groups, _check_fewest_groups,
+       [IntParam("map", 0, len(FEWEST_MAPS) - 1)],
+       seconds=120, kind="short_answer", facts=(NOTATION, KMAP_GROUPS)),
+    _t("kmap-group-term", "b", _write_group_term, _check_group_term,
+       [IntParam("map", 0, len(GROUP_MAPS) - 1), IntParam("turn", 0, 5)],
+       seconds=90, facts=(NOTATION, KMAP_GROUPS)),
     _t("de-morgan", "c", _write_de_morgan, _check_equivalent_to,
        [IntParam("pair", 0, 2), IntParam("nots", 0, 3), IntParam("op", 1, 2), _POS],
        [_options_exist(_de_morgan_options)], facts=(NOTATION, DE_MORGAN, DOUBLE_NEGATION)),
@@ -1280,6 +1466,8 @@ LOOK_ALIKE = {
 
     # 1.4.3 (b)
     "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
+    "cs-kmap-fewest-groups": ("kmap-fewest-groups",),
+    "cs-kmap-group-term": ("kmap-group-term",),
 
     # 1.4.3 (c)
     "cs-rule-apply": ("rule-apply",),
