@@ -453,6 +453,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
+  from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
+  (find each quantity), whole numbers only, one look-alike family per relation. First relation:
+  gravitational potential energy = mass × height × gravitational field strength on leaf
+  `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
+  `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
+  lists: 64 templates, 320 draft items.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
@@ -1065,6 +1072,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
+  `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
+  hint and an explanation. For all 52 the maths engine differentiates or integrates the function
+  in the question itself (improper integrals, volumes of revolution, mean values, partial
+  fractions with a quadratic factor, inverse trigonometric derivatives, trigonometric
+  substitution). The 8 improper integrals moved to the engine's own integral on 2026-12-15, once
+  it could take an infinite limit or a limit where the function has no value; before that it
+  only evaluated a limiting value written for it. Every key was also checked numerically
+  by a second method. No blind answer, adversarial review or fact check was run (no model-paid
+  run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, further vectors (S7, 2026-12-11): 71 draft items for F1 to F5 in
   `content/items/alevel-further-maths/vectors/`, 16 learning points, each item with a hint and an
   explanation. All 71 are worked out by the maths engine: 23 numbers in matrix mode (a vector is
@@ -1128,7 +1146,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
   point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
-  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
+  are refused, c e^x passes). Second order and coupled equations (S6, 2026-12-15,
+  `services/maths/app/differential.py`): `second_order_equation` checks a solution of
+  a y'' + b y' + c y = f(x) with number coefficients, and `coupled_equations` checks one of a pair
+  x' = a x + b y + f, y' = c x + d y + g. A particular solution needs two conditions that fix
+  exactly one solution (else the check is refused); a general solution needs exactly two
+  arbitrary constants that can give every solution, written as A u + B v + p or as amplitude and
+  phase (R sin(wt + k)); A^2 or e^A in place of a constant is not passed. Not decided, so
+  refused: a letter in a coefficient, a right-hand side not defined for every x, and (a limit
+  of the reader) a root inside an exponent such as e^(x sqrt(2)). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -1430,7 +1456,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   answer, commuted products and sums and swapped equation sides (never coordinates or
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
-  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min). `answer.kind: "hex"`
+  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
   and `a = x` either way round). Repeated alternatives on a final line count once, and a line
@@ -1671,12 +1699,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
   Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
   (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS binary forms (S5, 2026-12-15): 1.4.1 (b) has five families, adding
+  `binary-largest` (multiple choice: which of four 8-bit numbers is largest; the top two share
+  their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
+  `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
+  `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has four families, adding
+  `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
+  three results always differ) and `shift-before` (what an 8-bit register held before a logical
+  shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
+  `cs-shift-before`), 14 draft items with facts that need individual approval.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family

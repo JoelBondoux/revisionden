@@ -58,6 +58,42 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ),
   ...same(['litres per minute'], ['litres per minute', 'litre per minute', 'l/min', 'L/min']),
   ...same(['km per minute'], ['km per minute', 'km/min']),
+  // F46: GCSE physics units (S8). Symbols stay case-sensitive: "j" or "n" is not accepted for J
+  // or N. A bare "C" is coulombs (content uses it), so it never stands for degrees Celsius.
+  ...same(
+    ['°c'],
+    ['°C', '° C', 'degrees C', 'degree C', 'deg C', 'degrees Celsius', 'degree Celsius'],
+  ),
+  ...same(
+    ['j/kg °c', 'j/kg°c'],
+    [
+      'J/kg °C',
+      'J/kg°C',
+      'J/kg/°C',
+      'J/(kg °C)',
+      'J/(kg°C)',
+      'J kg^-1 °C^-1',
+      'J kg⁻¹ °C⁻¹',
+      'J per kg per °C',
+      'joules per kilogram per degree Celsius',
+      'joules per kilogram per degrees Celsius',
+    ],
+  ),
+  ...same(['j'], ['J', 'joules', 'joule']),
+  ...same(['kj'], ['kJ', 'kilojoules', 'kilojoule']),
+  ...same(['kj/kg'], ['kJ/kg', 'kilojoules per kilogram', 'kilojoule per kilogram']),
+  ...same(['n'], ['N', 'newtons', 'newton']),
+  ...same(['n/kg'], ['N/kg', 'newtons per kilogram', 'newton per kilogram']),
+  ...same(['n/m'], ['N/m', 'newtons per metre', 'newtons per meter', 'newton per metre']),
+  ...same(['n m', 'nm'], ['N m', 'Nm', 'N·m', 'newton metres', 'newton metre', 'newton meters']),
+  ...same(['w'], ['W', 'watts', 'watt']),
+  ...same(['pa'], ['Pa', 'pascals', 'pascal']),
+  ...same(['hz'], ['Hz', 'hertz']),
+  ...same(['a'], ['A', 'amps', 'amp', 'amperes', 'ampere']),
+  ...same(['v'], ['V', 'volts', 'volt']),
+  ...same(['c'], ['C', 'coulombs', 'coulomb']),
+  ...same(['ω'], ['Ω', 'ohms', 'ohm']),
+  ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
 };
 
 /** The same spellings under each way the unit may be written in content (lower case keys). */

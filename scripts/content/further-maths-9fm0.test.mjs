@@ -141,10 +141,10 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
-test('every further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
+test('every further calculus (E), further vectors (F), polar coordinates (G) and hyperbolic functions (H) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (['F', 'G', 'H'].includes(strandOf(node.id)))
+    if (['E', 'F', 'G', 'H'].includes(strandOf(node.id)))
       assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
@@ -182,6 +182,32 @@ test('hyperbolic answers (H) are worked out by the engine from the question, not
   }
 });
 
+const calculus = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'E').map(({ data }) => data);
+
+test('further calculus answers (E) all come from the engine differentiating or integrating', () => {
+  const all = calculus();
+  assert.ok(all.length >= 52, `only ${all.length} strand E items`);
+  for (const data of all) {
+    assert.ok(['numeric', 'worked_maths'].includes(data.type), data.id);
+    assert.equal(data.verify.mode, undefined, data.id);
+    assert.ok(['derivative', 'integral'].includes(data.verify.method), data.id);
+    if (data.topic === 'alevel-fm-core-e1') {
+      // Improper integrals: the engine integrates the function between the limits as asked
+      // (an infinite limit, or a limit where the function has no value). No typed-in value.
+      assert.equal(data.verify.method, 'integral', data.id);
+      assert.equal(data.verify.expression, undefined, data.id);
+      assert.ok(data.verify.lower !== undefined && data.verify.upper !== undefined, data.id);
+      for (const record of data.verification.checks)
+        assert.doesNotMatch(
+          record.notes,
+          /does not (take the limit|integrate)|cannot take a limit/,
+          data.id,
+        );
+    }
+  }
+});
+
 const polar = () =>
   items.filter(({ data }) => strandOf(data.topic) === 'G').map(({ data }) => data);
 
@@ -199,8 +225,39 @@ test('polar answers (G) are numbers the engine works out, and areas are integrat
   }
 });
 
-test('the engine refuses a wrong answer to every typed vectors, polar and hyperbolic item', async () => {
-  const wrong = [...vectors(), ...polar(), ...hyperbolic()]
+// A hint written with √ and ² gives the answer away as surely as one written with sqrt and ^2.
+const plain = (text) =>
+  text
+    .replaceAll('√', 'sqrt')
+    .replaceAll('²', '^2')
+    .replaceAll('³', '^3')
+    .replaceAll('⁴', '^4')
+    .replace(/[\s*()]/g, '')
+    .toLowerCase();
+
+test('a further calculus hint (E) promises an inverse tangent only when the answer has one', () => {
+  for (const data of calculus()) {
+    if (
+      data.answer.expression === undefined ||
+      !/gives a logarithm and an inverse tangent/.test(data.hint ?? '')
+    )
+      continue;
+    assert.match(data.answer.expression, /arctan/, `${data.id}: ${data.hint}`);
+  }
+});
+
+test('no further calculus hint (E) contains the expression the question asks for', () => {
+  for (const data of calculus()) {
+    if (data.answer.expression === undefined || !data.hint) continue;
+    assert.ok(
+      !plain(data.hint).includes(plain(data.answer.expression)),
+      `${data.id}: ${data.hint}`,
+    );
+  }
+});
+
+test('the engine refuses a wrong answer to every typed calculus, vectors, polar and hyperbolic item', async () => {
+  const wrong = [...calculus(), ...vectors(), ...polar(), ...hyperbolic()]
     .filter((data) => data.type !== 'multiple_choice')
     .map((data) => {
       const answer = { ...data.answer };

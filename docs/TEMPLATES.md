@@ -403,6 +403,25 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More binary forms on 1.4.1 (b) (lead 2026-12-15: topics furthest below 10 families first). Each
+asks a different thing and has its own family; binary place values are course content, so they
+declare no facts:
+
+- `binary-largest` (`cs-bin-largest`, multiple choice): "Which of these 8-bit unsigned binary
+  numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?" The top two share
+  their left-hand four bits, so the right-hand four decide. The recheck reads the numbers back,
+  checks they are the options, works out each value by place values and checks the marked option
+  and the denary values the explanation gives.
+- `binary-leftmost-one` (`cs-bin-leftmost-one`, numeric): "In the 8-bit unsigned binary number
+  11001111, what is the leftmost 1 worth in denary?" Another 1 always sits to its right. The
+  recheck works out the place as a power of two and checks the explanation's place value.
+- `bits-needed` (`cs-bits-needed`): "How many bits are needed to write the denary number 27 in
+  unsigned binary?" (4 to 10 bits). The recheck converts by repeated division and checks the
+  reach of one bit fewer (all 1s, summed as powers of two) and the binary form the explanation
+  gives.
+- Not built: the largest number k bits can hold (it reads like the two's complement "largest
+  value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 
@@ -421,6 +440,22 @@ ceiling 6). Each asks a different thing and has its own family:
   explanation gives; each capacity used (F, FF, FFF, FFFF) is a declared fact with a `cs_base` proof.
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
+
+More shift and mask forms on 1.4.1 (i) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and declares the same fact as its forward form:
+
+- `mask-which-op` (`cs-mask-which-op`, multiple choice, `MASK_RULES`): "Which operation turns the
+  8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?" Drawn only
+  when the three operations give three different results. The recheck works out all three with
+  Python's own bit operators, checks exactly one matches and is marked, and checks the three
+  results the explanation states.
+- `shift-before` (`cs-shift-before`, `SHIFT_FILL`): "An 8-bit register is given a logical shift
+  left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold
+  before the shift?" Logical shifts left and right only (an arithmetic shift right cannot be
+  undone this way). The recheck checks the filled bits are 0s, shifts back with Python's
+  operators and checks the earlier value the explanation gives.
+- Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
+  back) and "what does a left shift multiply by" (a rule recall, not a working).
 
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
@@ -623,6 +658,19 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   own source; this keeps the ruling that g is stated in the question, never stored). The three
   ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
   `gravitational_field_strength` (N/kg).
+
+  Three-factor relations (`services/maths/app/templates/gcse_physics_products.py`, 2026-12-15):
+  a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
+  1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
+     Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
+     look-alike family. 1 relation, 4 templates, 20 items; the physics course now has 64 templates
+     and 320 items:
+
+  | Relation                                                                      | Leaf                 | Tier |
+  | ----------------------------------------------------------------------------- | -------------------- | ---- |
+  | gravitational potential energy = mass × height × gravitational field strength | `gcse-physics-1-1-1` | both |
+
+  The field strength is given in the question for "a planet"; no real planet is named.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

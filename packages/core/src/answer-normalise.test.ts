@@ -205,3 +205,26 @@ describe('spelt-out units on short answers (F25)', () => {
     expect(markShortAnswer(key(['°']), '60 radians')).toEqual(no);
   });
 });
+
+describe('physics unit spellings in short answers (F46, Codex review of #895)', () => {
+  // Short answers accept the same spellings as numeric answers, written with superscripts or a
+  // raised dot too.
+  it.each([
+    ['J/kg °C', '4200 J kg⁻¹ °C⁻¹'],
+    ['J/kg °C', '4200 J kg^-1 °C^-1'],
+    ['J/kg °C', '4200 J/kg°C'],
+    ['J/kg °C', '4200 joules per kilogram per degree Celsius'],
+    ['N m', '12 N·m'],
+    ['kg m/s', '15 kg·m/s'],
+    ['°C', '25 degrees C'],
+    ['N/kg', '9.8 newtons per kilogram'],
+  ])('a %s answer written "%s" is right', (unit, answer) => {
+    const value = answer.match(/^[\d.]+/)![0];
+    expect(markShortAnswer({ accepted: [value], units: [unit] }, answer).correct).toBe(true);
+  });
+
+  it('a different unit stays wrong', () => {
+    expect(markShortAnswer({ accepted: ['25'], units: ['°C'] }, '25 C').correct).toBe(false);
+    expect(markShortAnswer({ accepted: ['3'], units: ['kJ'] }, '3 J').correct).toBe(false);
+  });
+});
