@@ -194,7 +194,7 @@ methods the letter e is Euler's number.
 **Numerical methods** (`services/maths/app/numerical.py`: `trapezium`, `newton_raphson`). The engine does the arithmetic the
 question describes, so the writer never supplies the estimate. Every given is a number as written (no letter that cancels,
 real in every part) or the check is an error. Newton-Raphson carries nothing as an approximation (lead ruling 2026-12-15): a step between fractions is exact however
-long they are, and any other step keeps the point as the exact expression it is (x_2 for cos x - x from 1 is
+long they are, and any other step keeps the point as the exact expression it is (x*2 for cos x - x from 1 is
 1 - (cos 1 - 1)/(-sin 1 - 1)), with the next step worked out from that. For such a point the two decisions a step needs
 are made by SymPy's strict evaluation (figures that are right, or an error): that the point is inside the domain, clear
 of every edge, and that the gradient is not zero. A point that cannot be told from a domain edge, or a gradient that
@@ -206,7 +206,7 @@ digits are and however close to a rounding boundary it lies, and a trapezium est
 logarithms) is worked out to figures that are right until it is clear of a boundary, or is an error. An approximation is
 never rounded or compared. What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as
 written, no point or value above 10^100 (found in floating point before any exact work), Newton-Raphson fractions of at most 2,000 digits, a Newton-Raphson point that is not a fraction of at most 300 operations (it roughly quadruples at every step, so about three steps of a short function; the next size is estimated before a step is worked out, which keeps a check inside live marking's 5 seconds), and at most 2,000 figures to decide one rounding; the check budget covers the rest.
-Iteration x_(n+1) = g(x_n) uses `sequence` (`first`, `next`); a change of sign is the fact kind `sign_change`.
+Iteration x*(n+1) = g(x_n) uses `sequence` (`first`, `next`); a change of sign is the fact kind `sign_change`.
 
 **Coordinate geometry methods** (`services/maths/app/coordinate.py`; the letters are always x and
 y, a point is `["3", "4"]`). The writer gives how the line, circle or curve is defined in the

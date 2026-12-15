@@ -1624,6 +1624,57 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-physics-result-deceleration",
+      "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
+      "ask": "What is meant by the deceleration of an object?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-15",
+            "at": "2026-12-15T16:00:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names decelerations (page 37, and page 45 as a rate of change of speed) but does not define the term, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-15T14:15:27Z",
+            "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-15",
+            "at": "2026-12-15T17:48:13Z",
+            "notes": "The owner read this definition as worded, with the question that asks it, and approved it in the lead session on 2026-12-15 (decision 0008). Wording unchanged since the owner read it."
+          }
+        ]
+      }
     }
   ]
 }
