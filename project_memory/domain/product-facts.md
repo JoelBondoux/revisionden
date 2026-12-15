@@ -1368,7 +1368,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   is an error). Away from fractions the function must be smooth (not |x|) with a domain made of
   stretches (not tan x). A zero gradient, a gradient or a domain edge that cannot be told from the
   point, a step outside the domain (the last one included), a fraction of more than 2,000 digits
-  or a point of more than 1,000 operations (about four steps of a short function) is an error. Both hand an
+  or a point of more than 300 operations (about three steps of a short function; sized so a check fits live marking's 5 seconds) is an error. Both hand an
   exact value to the one rounding rule, which is exact, so a value is rounded however large it is
   and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
   two cases were refused); an approximation is never rounded or compared. Bounds: a function of

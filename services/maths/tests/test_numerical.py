@@ -478,12 +478,43 @@ def test_a_function_whose_domain_cannot_be_decided_at_the_point_is_refused():
 
 
 def test_a_point_that_outgrows_the_size_bound_is_refused():
-    # What bounds the work: the point as an expression roughly quadruples at every step.
+    # What bounds the work: the point as an expression roughly quadruples at every step
+    # (7, 35, 146, 590 operations here), and the bound is 300.
     fields = {"function": "cos(x) - x", "start": "1", "decimal_places": 6}
-    assert newton("0.739085", steps=4, **fields)["ok"]
-    for steps in (6, 10):
+    assert newton("0.739085", steps=3, **fields)["ok"]
+    for steps in (4, 6, 10):
         result = newton("0.739085", steps=steps, **fields)
         assert refused(result) and "too large to follow exactly" in result["error"], result
+
+
+def test_a_step_that_would_outgrow_the_bound_is_refused_before_it_is_built(monkeypatch):
+    """Live marking has 5 seconds. Building a point only to find it too large cost up to 26
+    seconds (sqrt(x) - x + 1, five steps), so the size of the next point is estimated first:
+    the point goes in once for every x in the function and its gradient."""
+    from app import numerical
+    built = []
+    real = numerical.value_at
+    monkeypatch.setattr(numerical, "value_at", lambda *a, **k: built.append(a[2]) or real(*a, **k))
+    result = newton("1", function="sqrt(x) - x + 1", start="2", steps=5, decimal_places=6)
+    assert refused(result) and "too large to follow exactly" in result["error"], result
+    # Three steps are worked out (a height and a gradient each): 9, 46 and 194 operations. The
+    # fourth would be about 800, and is refused before either is asked for.
+    assert len(built) == 6, len(built)
+
+
+def test_the_slowest_checks_fit_the_live_marking_budget():
+    """A measurement kept as a test: the functions that were slowest when the bound was 1,000
+    operations (7.6 seconds followed, 26 refused). Generous, so that a slow machine passes."""
+    import time
+    slowest = 0.0
+    for function in ("sqrt(x) - x + 1", "e^(-x) - x", "x*e^x - cos(x)*ln(x+2) + sqrt(x+1)/(x^2+1)",
+                     "sin(x)cos(2x)sin(3x)cos(4x)sin(5x)cos(6x)sin(7x)cos(8x) - x*e^x*ln(x+3)",
+                     "x^5 - e^x*sin(x) + ln(x+1)*cos(x) - sqrt(x+2)"):
+        for steps in (2, 3, 5):
+            began = time.perf_counter()
+            newton("1", function=function, start="1.5", steps=steps, decimal_places=6)
+            slowest = max(slowest, time.perf_counter() - began)
+    assert slowest < 4, slowest
 
 
 SWEEP = [

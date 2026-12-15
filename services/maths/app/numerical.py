@@ -17,7 +17,8 @@ included), is an error.
 What bounds the work: at most 100 strips and 10 steps; a function of at most 200 operations and
 degree 50 as written; no point or value above 1e100 (found in floating point before any exact
 work); Newton-Raphson fractions of at most 2,000 digits; and a Newton-Raphson point that is not
-a fraction of at most 1,000 operations (it roughly quadruples at every step). Rounding is the engine's one rule
+a fraction of at most 300 operations (it roughly quadruples at every step, and the next size
+is estimated before a step is worked out, so live marking's 5 seconds are kept). Rounding is the engine's one rule
 (``content_check._rounded``), which is exact and has its own bound (2,000 figures); both methods
 hand it an exact value, never an approximation.
 """
@@ -39,7 +40,7 @@ MAX_STEPS = 10
 MAX_SIZE = 200            # operations in the function as written
 MAX_VALUE = 1e100         # a value above this is refused before any exact work
 MAX_EXACT_DIGITS = 2000   # a Newton-Raphson fraction longer than this is not followed
-MAX_POINT_SIZE = 1000     # operations in a Newton-Raphson point that is not a fraction
+MAX_POINT_SIZE = 300      # operations in a Newton-Raphson point that is not a fraction
 SIGN_FIGURES = 15         # figures that must be right before a sign is read from them
 MAX_WORKING = 2000        # significant figures SymPy may use to get those figures right
 
@@ -218,6 +219,10 @@ def _whole_domain(make):
                          "that is not a fraction cannot be placed in it") from err
 
 
+_TOO_LARGE = ("the point is too large to follow exactly: more than "
+              f"{MAX_POINT_SIZE} operations after a step")
+
+
 def _iterate(check: dict) -> Expr:
     """The value after the steps, exactly.
 
@@ -243,7 +248,15 @@ def _iterate(check: dict) -> Expr:
             _inside(_whole_domain(lambda: written_domain(text, x)), x, point, "the function")
         return value_at(function, x, point, written=text)
 
+    # The point goes into the next one once for every x in the function and its gradient, and
+    # once as itself.
+    copies = 1 + sum(part == x for expr in (function, gradient) for part in preorder_traversal(expr))
     for _ in range(steps):
+        # What bounds the work: a step whose point would be too large is not worked out at all
+        # (working it out only to refuse it took up to 26 seconds). Twice the bound, because
+        # parts of an estimate can cancel; the point itself is held to the bound below.
+        if not point.is_Rational and copies * count_ops(point) > 2 * MAX_POINT_SIZE:
+            raise ValueError(_TOO_LARGE)
         height = height_at(point)
         _not_too_large(gradient, x, point, "the gradient")
         if not point.is_Rational:
@@ -263,8 +276,7 @@ def _iterate(check: dict) -> Expr:
                                  f"{MAX_EXACT_DIGITS} digits")
         elif point.is_real is not True or count_ops(point) > MAX_POINT_SIZE:
             # ... and a point that is not a fraction roughly quadruples.
-            raise ValueError("the point is too large to follow exactly: more than "
-                             f"{MAX_POINT_SIZE} operations after a step")
+            raise ValueError(_TOO_LARGE)
     # The value after the last step is an approximation to a root of the function as written,
     # so it is in the function's domain like every point before it.
     height_at(point)
