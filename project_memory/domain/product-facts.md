@@ -1061,11 +1061,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
   `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
-  hint and an explanation. For 44 the maths engine differentiates or integrates the function in
-  the question itself (volumes of revolution, mean values, partial fractions with a quadratic
-  factor, inverse trigonometric derivatives, trigonometric substitution). The 8 improper
-  integrals are not integrated by the engine, which has no limits: it only evaluates the limiting
-  value written for it, and each item's record says so. Every key was also checked numerically
+  hint and an explanation. For all 52 the maths engine differentiates or integrates the function
+  in the question itself (improper integrals, volumes of revolution, mean values, partial
+  fractions with a quadratic factor, inverse trigonometric derivatives, trigonometric
+  substitution). The 8 improper integrals moved to the engine's own integral on 2026-12-15, once
+  it could take an infinite limit or a limit where the function has no value; before that it
+  only evaluated a limiting value written for it. Every key was also checked numerically
   by a second method. No blind answer, adversarial review or fact check was run (no model-paid
   run without a recorded owner approval). Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.

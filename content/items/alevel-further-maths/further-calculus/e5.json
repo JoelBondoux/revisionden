@@ -17,7 +17,7 @@
     },
     "marks": 1,
     "explanation": "Let y = arcsin x, so sin y = x. Differentiate with respect to x: cos y dy/dx = 1, so dy/dx = 1/cos y. For y between -π/2 and π/2, cos y = √(1 - sin² y) = √(1 - x²). So dy/dx = 1/√(1 - x²).",
-    "hint": "The derivatives of arcsin x, arccos x and arctan x are 1/√(1 - x²), -1/√(1 - x²) and 1/(1 + x²). Use the chain rule or product rule where needed.",
+    "hint": "Write y = arcsin x as sin y = x. Differentiate both sides with respect to x, then write cos y in terms of x.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E5 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -91,7 +91,7 @@
     },
     "marks": 1,
     "explanation": "Let y = arccos x, so cos y = x. Differentiate with respect to x: -sin y dy/dx = 1, so dy/dx = -1/sin y. For y between 0 and π, sin y = √(1 - cos² y) = √(1 - x²). So dy/dx = -1/√(1 - x²).",
-    "hint": "The derivatives of arcsin x, arccos x and arctan x are 1/√(1 - x²), -1/√(1 - x²) and 1/(1 + x²). Use the chain rule or product rule where needed.",
+    "hint": "Write y = arccos x as cos y = x. Differentiate both sides with respect to x, then write sin y in terms of x.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E5 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
