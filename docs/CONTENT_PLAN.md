@@ -301,6 +301,11 @@ four hexadecimal numbers is largest (multiple choice), what one digit is worth i
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
 approval.
 
+Shift and mask forms (lead 2026-12-15, toward 10 families on 1.4.1 (i)): 14 draft items, which
+operation (AND, OR or XOR) a mask used (multiple choice) and what a register held before a
+logical shift, taking 1.4.1 (i) from two families to four. Both declare facts and need
+individual human approval.
+
 Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
 items, which mantissa is normalised, the largest number a format holds, which of two numbers is
 larger, and the gap to the next larger number. All list `facts` and need individual human

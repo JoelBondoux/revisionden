@@ -422,6 +422,22 @@ ceiling 6). Each asks a different thing and has its own family:
 - Not built (they do not ask a different thing): converting to or from binary or denary (that is
   1.4.1 (f)), counting on by one (addition again), subtraction (the missing addend's set-up).
 
+More shift and mask forms on 1.4.1 (i) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and declares the same fact as its forward form:
+
+- `mask-which-op` (`cs-mask-which-op`, multiple choice, `MASK_RULES`): "Which operation turns the
+  8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?" Drawn only
+  when the three operations give three different results. The recheck works out all three with
+  Python's own bit operators, checks exactly one matches and is marked, and checks the three
+  results the explanation states.
+- `shift-before` (`cs-shift-before`, `SHIFT_FILL`): "An 8-bit register is given a logical shift
+  left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold
+  before the shift?" Logical shifts left and right only (an arithmetic shift right cannot be
+  undone this way). The recheck checks the filled bits are 0s, shifts back with Python's
+  operators and checks the earlier value the explanation gives.
+- Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
+  back) and "what does a left shift multiply by" (a rule recall, not a working).
+
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
 (`FORM_ESTABLISHED`, version 1):
