@@ -4042,7 +4042,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and it is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² = 2 × deceleration × distance, and deceleration = initial velocity² ÷ (2 × distance) = 24² ÷ (2 × 72) = 4 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for 24² ÷ (2 × 72); A1 for 4
-- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road at 12 m/s brakes with uniform deceleration and comes to rest after travelling 72 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4050,7 +4050,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and it is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² = 2 × deceleration × distance, and deceleration = initial velocity² ÷ (2 × distance) = 12² ÷ (2 × 72) = 1 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for 12² ÷ (2 × 72); A1 for 1
-- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road at 24 m/s brakes with uniform deceleration and comes to rest after travelling 36 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4058,7 +4058,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and it is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² = 2 × deceleration × distance, and deceleration = initial velocity² ÷ (2 × distance) = 24² ÷ (2 × 36) = 8 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for 24² ÷ (2 × 36); A1 for 8
-- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road at 12 m/s brakes with uniform deceleration and comes to rest after travelling 24 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4066,7 +4066,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and it is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² = 2 × deceleration × distance, and deceleration = initial velocity² ÷ (2 × distance) = 12² ÷ (2 × 24) = 3 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for 12² ÷ (2 × 24); A1 for 3
-- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road at 28 m/s brakes with uniform deceleration and comes to rest after travelling 56 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4074,4 +4074,4 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and it is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² = 2 × deceleration × distance, and deceleration = initial velocity² ÷ (2 × distance) = 28² ÷ (2 × 56) = 7 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for 28² ÷ (2 × 56); A1 for 7
-- Seed 14, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-14`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 14, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-deceleration-14`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.

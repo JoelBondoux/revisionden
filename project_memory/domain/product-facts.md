@@ -473,7 +473,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   right, with the note "A deceleration is written as a positive number: 4 m/s², not −4 m/s².";
   a positive answer is required only where the question asks for the magnitude or size.
   Third template (after F53): find the deceleration (difficulty 3, two marks, 5 draft items;
-  the family is 3 templates, 15 items). The stored answer is positive and
+  the owner approved all 5 on 2026-12-15, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; the family is 3 templates, 15 items). The stored answer is positive and
   `answer.also_accept` lists its negative with that note; no question asks for a magnitude or
   size. `packages/core/src/s8-physics-marking.test.ts` pins it: 4 right with no note, −4
   right with the note, a negative distance wrong.
