@@ -275,6 +275,63 @@ def _check_bits_needed(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _count_ones_text(n: int, bits: str) -> str:
+    parts = " + ".join(str(v) for v, b in zip(_PLACES, bits) if b == "1")
+    k = bits.count("1")
+    return (f"{n} = {parts}, so in 8-bit binary it is {bits}, which has {k} "
+            f"{'1' if k == 1 else '1s'}.")
+
+
+def _write_count_ones(p):
+    bits = bases.to_binary(p["n"], 8)
+    return _short(
+        f"How many 1s are there when {p['n']} is written as an 8-bit binary number?",
+        [str(bits.count("1"))],
+        "Write the number as a sum of place values, largest first, then count how many you used.",
+        _count_ones_text(p["n"], bits))
+
+
+def _check_count_ones(p, item):
+    n = int(_match(r"How many 1s are there when (\d+) is written as an 8-bit binary number\?",
+                   item["prompt"]).group(1))
+    bits = _by_division(n, 2, 8)
+    if len(bits) != 8:
+        return [f"{n} does not fit in 8 bits"]
+    errors = _answer_errors(item, str(bits.count("1")))
+    if item.get("explanation") != _count_ones_text(n, bits):
+        errors.append("the explanation's place values, binary form or count are wrong")
+    return errors
+
+
+def _next_text(x: str, n: int, y: str) -> str:
+    return f"{x} is {n} in denary; {n} + 1 = {n + 1}, which is {y} in 8-bit binary."
+
+
+def _write_bin_next(p):
+    x = bases.to_binary(p["n"], 8)
+    y = bases.add_unsigned(x, "00000001").result
+    return _short(
+        f"In 8-bit binary, what number comes straight after {x}? Give the answer as 8 bits.",
+        [y, _nibbles(y)],
+        "Add 1 to the rightmost bit and carry wherever a column goes past 1.",
+        _next_text(x, p["n"], y))
+
+
+def _check_bin_next(p, item):
+    x = _match(r"In 8-bit binary, what number comes straight after ([01]{8})\? Give the answer "
+               r"as 8 bits\.", item["prompt"]).group(1)
+    n = _place_value(x)
+    if n == 255:
+        return ["11111111 has no next number in 8 bits"]
+    y = _by_division(n + 1, 2, 8)
+    errors = _answer_errors(item, y)
+    if item.get("explanation") != _next_text(x, n, y):
+        errors.append("the explanation's denary values or binary form are wrong")
+    return errors
+
+
 # ---- 1.4.1 (c) negative numbers ----
 
 def _write_den_twos(p):
@@ -1495,6 +1552,114 @@ def _check_shift_before(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (g) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _missing_exp_text(mantissa: str, mval: Fraction, value: Fraction, e: int) -> str:
+    return (f"The mantissa {mantissa} is worth {_decimal(mval)}; {_decimal(value)} ÷ "
+            f"{_decimal(mval)} = {_decimal(Fraction(2) ** e)} = 2^{e}, so the exponent is {e}.")
+
+
+def _write_fp_missing_exp(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    value = floating.decode(mantissa, exponent)
+    # the engine tries every 4-bit exponent and needs exactly one to give the value
+    fits = [e for e in range(-8, 8)
+            if floating.decode(mantissa, bases.to_twos_complement(e, 4)) == value]
+    if fits != [p["e"]]:
+        raise ValueError(f"the exponent is not unique: {fits}")
+    return _short(
+        f"A floating point number has mantissa {mantissa}. What exponent, in denary, makes it "
+        f"worth {_decimal(value)}? {FP_FORMAT}",
+        [str(p["e"])],
+        "Work out what the mantissa alone is worth, then the power of two that scales it to the "
+        "value.",
+        _missing_exp_text(mantissa, floating.decode(mantissa, "0000"), value, p["e"]))
+
+
+def _check_fp_missing_exp(p, item):
+    mantissa, value = _match(r"A floating point number has mantissa ([01]{8})\. What exponent, "
+                             r"in denary, makes it worth (-?[\d.]+)\? " + re.escape(FP_FORMAT),
+                             item["prompt"]).groups()
+    mval, target = _mantissa_value(mantissa), Fraction(value)
+    if mval == 0:
+        return ["a zero mantissa cannot be scaled to the value"]
+    fits = [e for e in range(-8, 8) if mval * Fraction(2) ** e == target]
+    if len(fits) != 1:
+        return [f"{len(fits)} exponents give the value, not exactly one"]
+    errors = _answer_errors(item, str(fits[0]))
+    if item.get("explanation") != _missing_exp_text(mantissa, mval, target, fits[0]):
+        errors.append("the explanation's mantissa value, ratio or power is wrong")
+    return errors
+
+
+_SAME_ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+
+def _same_value_wrong_exponents(p) -> tuple[int, int]:
+    """The two wrong options' exponents. Which set is drawn decides whether the right option's
+    exponent is the largest, the middle or the smallest, so it never gives the answer away."""
+    e, k = p["e"], p["k"]
+    right = e + k
+    return ((e, e - k), (e, right + 1), (right + 1, right + 2))[p["spread"]]
+
+
+def _same_value_options(p) -> tuple[list[str], int]:
+    m, e, k = p["m"], p["e"], p["k"]
+    small = bases.to_twos_complement(m >> k, 8)
+    right = f"{small} {bases.to_twos_complement(e + k, 4)}"
+    wrong = [f"{small} {bases.to_twos_complement(x, 4)}" for x in _same_value_wrong_exponents(p)]
+    order = _SAME_ORDERS[p["order"]]
+    options = [([right] + wrong)[i] for i in order]
+    return options, options.index(right)
+
+
+def _same_value_text(number: str, value: Fraction, options, values, answer: str) -> str:
+    listed = "; ".join(f"{o} is worth {_decimal(v)}" for o, v in zip(options, values))
+    return (f"The number is worth {_decimal(value)}. {listed}, so the option worth "
+            f"{_decimal(value)} is {answer}.")
+
+
+def _write_fp_same_value(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    value = floating.decode(mantissa, exponent)
+    options, answer = _same_value_options(p)
+    values = [floating.decode(*o.split()) for o in options]
+    if values.count(value) != 1:
+        raise ValueError("not exactly one option has the same value")
+    return {
+        "prompt": f"Which of these is worth the same as the floating point number with mantissa "
+                  f"{mantissa} and exponent {exponent}: {options[0]}, {options[1]} or "
+                  f"{options[2]}? Each option is a mantissa, then an exponent. {FP_FORMAT}",
+        "options": options,
+        "answer": {"option": answer},
+        "hint": "Work out the value of the number, then of each option; a mantissa that is not "
+                "normalised can still give the same value.",
+        "explanation": _same_value_text(f"{mantissa} {exponent}", value, options, values,
+                                        options[answer]),
+    }
+
+
+def _check_fp_same_value(p, item):
+    m = _match(r"Which of these is worth the same as the floating point number with mantissa "
+               r"([01]{8}) and exponent ([01]{4}): ([01]{8} [01]{4}), ([01]{8} [01]{4}) or "
+               r"([01]{8} [01]{4})\? Each option is a mantissa, then an exponent\. "
+               + re.escape(FP_FORMAT), item["prompt"])
+    value = _fp_value(m.group(1), m.group(2))
+    options = [m.group(3), m.group(4), m.group(5)]
+    if item.get("options") != options:
+        return ["the options are not the three the question gives"]
+    values = [_fp_value(*o.split()) for o in options]
+    if values.count(value) != 1:
+        return [f"{values.count(value)} options have the same value, not exactly one"]
+    answer = values.index(value)
+    errors = ([] if item["answer"].get("option") == answer
+              else ["the marked option is not the one with the same value"])
+    expected = _same_value_text("", value, options, values, options[answer])
+    if item.get("explanation") != expected:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
 # ---- further forms on 1.4.1 (i) (lead 2026-12-15, second set): new families only ----
 
 _BIT_NAMES = ("1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s")
@@ -1710,6 +1875,11 @@ FORM_ESTABLISHED = {
                   "states are right.",
     "fp-precision-gap": "the answer is the last mantissa bit's worth after the exponent is "
                         "applied, and the exponent and gap the explanation states are right.",
+    "fp-missing-exponent": "the answer is the only exponent that makes the mantissa worth the "
+                           "stated value, and the mantissa's value, the ratio and the power the "
+                           "explanation states are right.",
+    "fp-same-value": "exactly one option is worth the same as the given number, it is the marked "
+                     "option, and every value the explanation states is right.",
 }
 
 
@@ -1756,6 +1926,14 @@ TEMPLATES = [
        difficulty=1, seconds=30, kind="numeric"),
     _t("bits-needed", "b", _write_bits_needed, _check_bits_needed,
        [IntParam("k", 4, 10), IntParam("r", 0, 511)], difficulty=2, seconds=60),
+    _t("binary-count-ones", "b", _write_count_ones, _check_count_ones,
+       [IntParam("n", 20, 255), IntParam("k", 2, 6)],
+       [Rule("the number has the drawn count of 1s, two to six",
+             lambda p: format(p["n"], "b").count("1") == p["k"])],
+       difficulty=1, seconds=60),
+    _t("binary-next", "b", _write_bin_next, _check_bin_next, [IntParam("n", 3, 254)],
+       [Rule("the carry runs through at least two 1s", lambda p: p["n"] % 4 == 3)],
+       difficulty=1, seconds=45),
     _t("denary-to-twos-complement", "c", _write_den_twos, _check_den_twos,
        [IntParam("n", -128, -1)], difficulty=2, seconds=90, facts=(TWOS_PLACES, TWOS_NEGATE)),
     _t("twos-complement-to-denary", "c", _write_twos_den, _check_twos_den,
@@ -1907,6 +2085,17 @@ TEMPLATES = [
              lambda p: (p["m"] > p["m2"]) != (_value_of(p) > _value_of(p, "m2", "e2"))
              and _value_of(p) != _value_of(p, "m2", "e2"))],
        difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-missing-exponent", "g", _write_fp_missing_exp, _check_fp_missing_exp,
+       [_MANTISSA, IntParam("e", -4, 5)], [_NORMALISED],
+       difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-same-value", "g", _write_fp_same_value, _check_fp_same_value,
+       [IntParam("m", 64, 127), IntParam("e", -3, 4), IntParam("k", 1, 2), IntParam("order", 0, 5),
+        IntParam("spread", 0, 2)],
+       [Rule("the mantissa can move right without losing bits", lambda p: p["m"] % 2 ** p["k"] == 0),
+        Rule("all three exponents fit in 4 bits",
+             lambda p: all(-8 <= x <= 7 for x in (p["e"] + p["k"], *_same_value_wrong_exponents(p))))],
+       difficulty=3, seconds=150, kind="multiple_choice",
+       facts=(MANTISSA_PLACES, EXPONENT_PLACES, NORMALISED)),
     _t("fp-precision-gap", "g", _write_fp_gap, _check_fp_gap,
        [IntParam("m", 64, 126), IntParam("e", -3, 5)], difficulty=4, seconds=150,
        kind="numeric"),
@@ -1967,6 +2156,8 @@ OWN_LOOK_ALIKE = {
     "cs-bin-largest": ("binary-largest",),
     "cs-bin-leftmost-one": ("binary-leftmost-one",),
     "cs-bits-needed": ("bits-needed",),
+    "cs-bin-count-ones": ("binary-count-ones",),
+    "cs-bin-next": ("binary-next",),
 
     # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
@@ -1990,6 +2181,8 @@ OWN_LOOK_ALIKE = {
     "cs-fp-largest": ("fp-largest-value",),
     "cs-fp-compare": ("fp-compare",),
     "cs-fp-gap": ("fp-precision-gap",),
+    "cs-fp-missing-exponent": ("fp-missing-exponent",),
+    "cs-fp-same-value": ("fp-same-value",),
 
     # 1.4.1 (h)
     "cs-fp-align": ("fp-align-shift",),

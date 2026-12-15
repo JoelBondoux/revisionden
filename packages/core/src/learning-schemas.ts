@@ -158,6 +158,8 @@ export const FeedbackSchema = z.object({
   explanation: text.optional(),
   /** For maths working: the 0-based line that first goes wrong, or null if none. */
   firstWrongLine: z.number().int().min(0).nullable().optional(),
+  /** F53: a right answer that matched an also-accepted value, with the item's short note. */
+  note: text.optional(),
 });
 export type Feedback = z.infer<typeof FeedbackSchema>;
 
