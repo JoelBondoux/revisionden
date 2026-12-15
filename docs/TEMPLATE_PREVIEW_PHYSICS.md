@@ -2521,3 +2521,171 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
 - **Marks (2):** M1 for 420 ÷ 20; A1 for 21
 - Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-gravitational-potential-energy (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg is raised through a height of 10 m. The gravitational field strength is 12 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 240 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 2 × 10 × 12 = 240 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 2 × 10 × 12; A1 for 240
+- Seed 1, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 10 kg is raised through a height of 8 m. The gravitational field strength is 6 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 480 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 10 × 8 × 6 = 480 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 10 × 8 × 6; A1 for 480
+- Seed 2, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 2 kg is raised through a height of 6 m. The gravitational field strength is 2 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 24 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 2 × 6 × 2 = 24 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 2 × 6 × 2; A1 for 24
+- Seed 3, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 12 kg is raised through a height of 3 m. The gravitational field strength is 6 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 216 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 12 × 3 × 6 = 216 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 12 × 3 × 6; A1 for 216
+- Seed 4, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 18 kg is raised through a height of 12 m. The gravitational field strength is 18 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 3888 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 18 × 12 × 18 = 3888 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 18 × 12 × 18; A1 for 3888
+- Seed 5, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-mass (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object gains 1000 J of gravitational potential energy when it is raised through a height of 10 m. The gravitational field strength is 10 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 10 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 1000 ÷ (10 × 10) = 10 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 1000 ÷ (10 × 10); A1 for 10
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object gains 360 J of gravitational potential energy when it is raised through a height of 3 m. The gravitational field strength is 20 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 360 ÷ (3 × 20) = 6 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 360 ÷ (3 × 20); A1 for 6
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object gains 960 J of gravitational potential energy when it is raised through a height of 8 m. The gravitational field strength is 20 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 960 ÷ (8 × 20) = 6 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 960 ÷ (8 × 20); A1 for 6
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object gains 792 J of gravitational potential energy when it is raised through a height of 11 m. The gravitational field strength is 4 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 18 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 792 ÷ (11 × 4) = 18 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 792 ÷ (11 × 4); A1 for 18
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object gains 240 J of gravitational potential energy when it is raised through a height of 10 m. The gravitational field strength is 2 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 12 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 240 ÷ (10 × 2) = 12 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 240 ÷ (10 × 2); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-height (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg gains 144 J of gravitational potential energy when it is raised. The gravitational field strength is 6 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 144 ÷ (2 × 6) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 144 ÷ (2 × 6); A1 for 12
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 10 kg gains 1440 J of gravitational potential energy when it is raised. The gravitational field strength is 12 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 1440 ÷ (10 × 12) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 1440 ÷ (10 × 12); A1 for 12
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 12 kg gains 960 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 4 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 960 ÷ (12 × 20) = 4 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 960 ÷ (12 × 20); A1 for 4
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 8 kg gains 704 J of gravitational potential energy when it is raised. The gravitational field strength is 8 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 11 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 704 ÷ (8 × 8) = 11 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 704 ÷ (8 × 8); A1 for 11
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 18 kg gains 4320 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 4320 ÷ (18 × 20) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 4320 ÷ (18 × 20); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-gravitational-field-strength (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg gains 44 J of gravitational potential energy when it is raised through a height of 11 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 44 ÷ (2 × 11) = 2 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 44 ÷ (2 × 11); A1 for 2
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 4 kg gains 800 J of gravitational potential energy when it is raised through a height of 10 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 20 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 800 ÷ (4 × 10) = 20 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 800 ÷ (4 × 10); A1 for 20
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 4 kg gains 96 J of gravitational potential energy when it is raised through a height of 3 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 8 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 96 ÷ (4 × 3) = 8 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 96 ÷ (4 × 3); A1 for 8
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 14 kg gains 896 J of gravitational potential energy when it is raised through a height of 8 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 8 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 896 ÷ (14 × 8) = 8 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 896 ÷ (14 × 8); A1 for 8
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 14 kg gains 2016 J of gravitational potential energy when it is raised through a height of 12 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 12 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 2016 ÷ (14 × 12) = 12 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 2016 ÷ (14 × 12); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

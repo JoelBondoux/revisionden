@@ -43,7 +43,8 @@ from sympy import (
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    defined_wherever, letter, parts_domain, read, real_here, same, value_at, worked_out,
+    defined_wherever, letter, number_as_written, parts_domain, read, real_here, same, value_at,
+    worked_out,
     written_here,
 )
 from app.equivalence import is_zero, restricted_parts
@@ -87,17 +88,16 @@ def _letters(text: str) -> set:
 
 
 def _real(text, name: str) -> Expr:
+    """A given that must be a number: the one rule for a number as written
+    (``calculus.number_as_written``), reported under the given's own name."""
     if isinstance(text, bool) or not isinstance(text, (int, float, str)):
         raise ValueError(f"{name} must be a number")
-    number = read(str(text))
-    if _letters(str(text)):               # as written: x/x is not the number 1
-        raise ValueError(f"{name} must be a real number, with no letter in it")
-    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
+    read(str(text))                       # the reader's own refusals, in its own words
     try:
-        written_here(str(text), {}, name)
-        return real_here(number, what=name)
+        return number_as_written(text)
     except ValueError as err:
-        raise ValueError(f"{name} must be a real number") from err
+        letters = ", with no letter in it" if _letters(str(text)) else ""
+        raise ValueError(f"{name} must be a real number{letters}") from err
 
 
 def _at_whole(expr: Expr, letter: Symbol, k: int, what: str, written: str | None = None) -> Expr:
@@ -121,10 +121,7 @@ def _find(check: dict, allowed: tuple[str, ...]) -> str:
 def _compare(check: dict, value: Expr, what: str) -> str | None:
     # A number as written, like the givens: no letter in it (35x/x is not 35), and real in
     # every part (120 + sqrt(-1) - sqrt(-1) is not 120).
-    if _letters(check["answer"]):
-        raise ValueError(f"{check['answer']} must be a number, with no letter in it")
-    written_here(check["answer"], {}, check["answer"])
-    if same(value, read(check["answer"])):
+    if same(value, number_as_written(check["answer"])):
         return None
     return f"{check['answer']} is not {what}"
 

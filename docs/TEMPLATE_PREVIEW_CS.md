@@ -1787,6 +1787,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Line the two numbers up and combine each pair of bits: AND gives 1 only where both bits are 1.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-i-mask-which-op (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. Which operation turns the 8-bit binary number 11110110 into 11111110 with the mask 01111000: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 11110110 AND 01111000 = 01110000, OR gives 11111110 and XOR gives 10001110, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which operation turns the 8-bit binary number 11111000 into 11111101 with the mask 10110101: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 11111000 AND 10110101 = 10110000, OR gives 11111101 and XOR gives 01001101, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which operation turns the 8-bit binary number 10111101 into 11111101 with the mask 11111000: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 10111101 AND 11111000 = 10111000, OR gives 11111101 and XOR gives 01000101, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which operation turns the 8-bit binary number 00111100 into 00101100 with the mask 10101111: AND, OR or XOR?
+
+- **Answer:** **AND** | OR | XOR
+- **Explanation:** 00111100 AND 10101111 = 00101100, OR gives 10111111 and XOR gives 10010011, so the operation is AND.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which operation turns the 8-bit binary number 10111010 into 11011011 with the mask 01100001: AND, OR or XOR?
+
+- **Answer:** AND | OR | **XOR**
+- **Explanation:** 10111010 AND 01100001 = 00100000, OR gives 11111011 and XOR gives 11011011, so the operation is XOR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which operation turns the 8-bit binary number 10111101 into 01010011 with the mask 11101110: AND, OR or XOR?
+
+- **Answer:** AND | OR | **XOR**
+- **Explanation:** 10111101 AND 11101110 = 10101100, OR gives 11111111 and XOR gives 01010011, so the operation is XOR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which operation turns the 8-bit binary number 00101001 into 01111011 with the mask 01011011: AND, OR or XOR?
+
+- **Answer:** AND | **OR** | XOR
+- **Explanation:** 00101001 AND 01011011 = 00001001, OR gives 01111011 and XOR gives 01110010, so the operation is OR.
+- **Hint:** Work out all three, bit by bit, and see which one matches.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-i-shift-before (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. An 8-bit register is given a logical shift left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00010010
+- **Explanation:** Shifting 10010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00010010.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. An 8-bit register is given a logical shift left by 2 places and then holds 00100100. The 2 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00001001
+- **Explanation:** Shifting 00100100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00001001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. An 8-bit register is given a logical shift right by 1 place and then holds 00111110. The 1 bit shifted out was a 0. What did it hold before the shift?
+
+- **Answer:** 01111100
+- **Explanation:** Shifting 00111110 back left by 1 place and putting back the lost 0 shows that before the shift it held 01111100.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. An 8-bit register is given a logical shift left by 3 places and then holds 00010000. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00000010
+- **Explanation:** Shifting 00010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00000010.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. An 8-bit register is given a logical shift left by 1 place and then holds 00110010. The 1 bit shifted out was a 0. What did it hold before the shift?
+
+- **Answer:** 00011001
+- **Explanation:** Shifting 00110010 back right by 1 place and putting back the lost 0 shows that before the shift it held 00011001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. An 8-bit register is given a logical shift right by 3 places and then holds 00000010. The 3 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00010000
+- **Explanation:** Shifting 00000010 back left by 3 places and putting back the lost 0s shows that before the shift it held 00010000.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. An 8-bit register is given a logical shift left by 2 places and then holds 10000100. The 2 bits shifted out were 0s. What did it hold before the shift?
+
+- **Answer:** 00100001
+- **Explanation:** Shifting 10000100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00100001.
+- **Hint:** Shift the bits back the other way and put back the bits that were lost.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-a-define-a-problem (alevel-cs-ocr-1-4-3-a, 7 questions)
 
 ### 1. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 when B and A are both 1, and also whenever C is 1. Which expression defines Q?

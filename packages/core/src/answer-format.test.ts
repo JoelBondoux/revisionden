@@ -283,3 +283,56 @@ describe('spelt-out units (F25)', () => {
     expect(withoutUnit('40 N/m', 'N/m²')).toBe('40 N/m');
   });
 });
+
+describe('GCSE physics units (F46)', () => {
+  // Units S8's physics items use (dev and drafts #888, #893), written the ways pupils write them.
+  it.each([
+    [
+      '°C',
+      ['25 °C', '25°C', '25 degrees C', '25 deg C', '25 degrees Celsius', '25 degree celsius'],
+    ],
+    [
+      'J/kg °C',
+      [
+        '4200 J/kg °C',
+        '4200 J/kg°C',
+        '4200 J/kg/°C',
+        '4200 J/(kg °C)',
+        '4200 J kg^-1 °C^-1',
+        '4200 J kg⁻¹ °C⁻¹',
+        '4200 J per kg per °C',
+        '4200 joules per kilogram per degree Celsius',
+      ],
+    ],
+    ['J', ['50 J', '50J', '50 joules', '50 joule', '50 Joules']],
+    ['kJ', ['3 kJ', '3 kilojoules', '3 kilojoule']],
+    ['kJ/kg', ['340 kJ/kg', '340 kilojoules per kilogram']],
+    ['N', ['20 N', '20 newtons', '20 newton', '20 Newtons']],
+    ['N/kg', ['9.8 N/kg', '9.8 newtons per kilogram', '9.8 newton per kilogram']],
+    ['N/m', ['25 N/m', '25 newtons per metre', '25 newtons per meter']],
+    ['N m', ['12 N m', '12 Nm', '12 N·m', '12 newton metres', '12 newton metre']],
+    ['W', ['60 W', '60 watts', '60 watt']],
+    ['Pa', ['500 Pa', '500 pascals', '500 pascal']],
+    ['Hz', ['50 Hz', '50 hertz']],
+    ['A', ['2 A', '2 amps', '2 amp', '2 amperes', '2 ampere']],
+    ['V', ['12 V', '12 volts', '12 volt']],
+    ['C', ['6 C', '6 coulombs', '6 coulomb']],
+    ['Ω', ['10 Ω', '10 ohms', '10 ohm']],
+    ['kg m/s', ['15 kg m/s', '15 kgm/s', '15 kg·m/s']],
+  ])('accepts the spellings of %s', (unit, answers) => {
+    const value = answers[0]!.match(/^[\d.]+/)![0];
+    for (const answer of answers) expect(withoutUnit(answer, unit), answer).toBe(value);
+  });
+
+  it('keeps symbols case-sensitive and a different unit wrong', () => {
+    // "j", "n" and "w" are not safe stand-ins for J, N and W: left in place, so marked wrong.
+    expect(withoutUnit('50 j', 'J')).toBe('50 j');
+    expect(withoutUnit('3 kj', 'kJ')).toBe('3 kj');
+    expect(withoutUnit('20 n', 'N')).toBe('20 n');
+    // A bare "C" is coulombs in content, never degrees Celsius.
+    expect(withoutUnit('25 C', '°C')).toBe('25 C');
+    expect(withoutUnit('6 °C', 'C')).toBe('6 °C');
+    expect(withoutUnit('9.8 N', 'N/kg')).toBe('9.8 N');
+    expect(withoutUnit('3 J', 'kJ')).toBe('3 J');
+  });
+});
