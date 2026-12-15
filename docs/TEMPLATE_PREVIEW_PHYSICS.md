@@ -2689,3 +2689,171 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
 - **Marks (2):** M1 for 2016 ÷ (14 × 12); A1 for 12
 - Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-change-in-thermal-energy (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 4 kg. The specific heat capacity of its material is 300 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 15 °C. Give your answer in joules (J).
+
+- **Answer:** 18000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 4 × 300 × 15 = 18000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 4 × 300 × 15; A1 for 18000
+- Seed 1, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 6 kg. The specific heat capacity of its material is 200 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 30 °C. Give your answer in joules (J).
+
+- **Answer:** 36000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 6 × 200 × 30 = 36000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 6 × 200 × 30; A1 for 36000
+- Seed 2, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 5 kg. The specific heat capacity of its material is 800 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 15 °C. Give your answer in joules (J).
+
+- **Answer:** 60000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 5 × 800 × 15 = 60000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 5 × 800 × 15; A1 for 60000
+- Seed 3, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 5 kg. The specific heat capacity of its material is 200 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 5 °C. Give your answer in joules (J).
+
+- **Answer:** 5000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 5 × 200 × 5 = 5000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 5 × 200 × 5; A1 for 5000
+- Seed 4, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 9 kg. The specific heat capacity of its material is 800 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 5 °C. Give your answer in joules (J).
+
+- **Answer:** 36000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 9 × 800 × 5 = 36000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 9 × 800 × 5; A1 for 36000
+- Seed 5, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-mass (gcse-physics-8-4-2, 5 questions)
+
+### 1. The specific heat capacity of a block's material is 500 J/kg °C. The thermal energy of the block changes by 60000 J when its temperature rises by 15 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 8 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 60000 ÷ (500 × 15) = 8 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 60000 ÷ (500 × 15); A1 for 8
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The specific heat capacity of a block's material is 900 J/kg °C. The thermal energy of the block changes by 13500 J when its temperature rises by 5 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 13500 ÷ (900 × 5) = 3 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 13500 ÷ (900 × 5); A1 for 3
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The specific heat capacity of a block's material is 800 J/kg °C. The thermal energy of the block changes by 28000 J when its temperature rises by 5 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 7 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 28000 ÷ (800 × 5) = 7 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 28000 ÷ (800 × 5); A1 for 7
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The specific heat capacity of a block's material is 900 J/kg °C. The thermal energy of the block changes by 54000 J when its temperature rises by 20 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 54000 ÷ (900 × 20) = 3 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 54000 ÷ (900 × 20); A1 for 3
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The specific heat capacity of a block's material is 600 J/kg °C. The thermal energy of the block changes by 90000 J when its temperature rises by 25 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 90000 ÷ (600 × 25) = 6 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 90000 ÷ (600 × 25); A1 for 6
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-specific-heat-capacity (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 10 kg. Its thermal energy changes by 40000 J when its temperature rises by 10 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 400 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 40000 ÷ (10 × 10) = 400 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 40000 ÷ (10 × 10); A1 for 400
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 9 kg. Its thermal energy changes by 108000 J when its temperature rises by 20 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 600 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 108000 ÷ (9 × 20) = 600 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 108000 ÷ (9 × 20); A1 for 600
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 2 kg. Its thermal energy changes by 24000 J when its temperature rises by 20 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 600 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 24000 ÷ (2 × 20) = 600 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 24000 ÷ (2 × 20); A1 for 600
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 3 kg. Its thermal energy changes by 21000 J when its temperature rises by 10 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 700 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 21000 ÷ (3 × 10) = 700 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 21000 ÷ (3 × 10); A1 for 700
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 6 kg. Its thermal energy changes by 63000 J when its temperature rises by 15 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 700 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 63000 ÷ (6 × 15) = 700 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 63000 ÷ (6 × 15); A1 for 700
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 6 kg. The specific heat capacity of its material is 800 J/kg °C. The thermal energy of the block changes by 144000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 30 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 144000 ÷ (6 × 800) = 30 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 144000 ÷ (6 × 800); A1 for 30
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 7 kg. The specific heat capacity of its material is 400 J/kg °C. The thermal energy of the block changes by 42000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 15 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 42000 ÷ (7 × 400) = 15 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 42000 ÷ (7 × 400); A1 for 15
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 5 kg. The specific heat capacity of its material is 100 J/kg °C. The thermal energy of the block changes by 15000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 30 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 15000 ÷ (5 × 100) = 30 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 15000 ÷ (5 × 100); A1 for 30
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 4 kg. The specific heat capacity of its material is 500 J/kg °C. The thermal energy of the block changes by 40000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 20 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 40000 ÷ (4 × 500) = 20 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 40000 ÷ (4 × 500); A1 for 20
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 5 kg. The specific heat capacity of its material is 900 J/kg °C. The thermal energy of the block changes by 90000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 20 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 90000 ÷ (5 × 900) = 20 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 90000 ÷ (5 × 900); A1 for 20
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

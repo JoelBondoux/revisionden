@@ -459,7 +459,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 64 templates, 320 draft items.
+  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
+  templates, 20 draft items, family `heat-capacity-four-ways`), relying on
+  `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
@@ -1108,15 +1112,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
   fact check was run (no model-paid run without a recorded owner approval). Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
-- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
-  in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
-  with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
-  integrals and numbers; real answers, no mode) and each key was recomputed numerically by a
-  second method; 13 multiple-choice items (domains, ranges, graphs and the logarithmic forms in
-  a letter) are listed for individual review. No blind answer, adversarial review or fact check
-  was run: no model-paid run is made without a recorded owner approval and a ledger (lead,
-  2026-12-11). The engine does not accept the arcosh form of an integral or derivative, so no
-  item asks for one. Detail: `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 80 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 18 learning points, each item
+  with a hint and an explanation. 67 are worked out by the maths engine (equations, derivatives,
+  stationary points, integrals and numbers; real answers, no mode); 13 multiple-choice items
+  (domains, ranges, graphs and the logarithmic forms in a letter) are listed for individual
+  review. The first 74 were written before the engine read the arcosh form of an integral; once
+  S6's #840 was on `dev`, 6 were added (three arcosh integrals on a stated domain, three
+  stationary points). No blind answer, adversarial review or fact check was run: no model-paid
+  run is made without a recorded owner approval and a ledger (lead, 2026-12-11). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -1159,9 +1164,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
   live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
-  `expected.real` so live marking can read an A-Level item the way content checking did; the
-  app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  `expected.real` so live marking can read an A-Level item the way content checking did; since
+  F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
+  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
   (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
   returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:
@@ -1227,7 +1232,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   impossible triangles are errors and the ambiguous case must say acute or obtuse), `sector`
   (two of radius, angle, arc length and area give the rest, plus perimeter and segment area) and
   `trig_graph` (period, amplitude, greatest and least value of a + b sin(cx + d), or cos or
-  tan; it must be one plain wave as written, so 3 + 2sin(x)*x/x is an error). Every angle
+  tan; it must be one plain wave as written, so 3 + 2sin(x)\*x/x is an error). Every angle
   states its unit, degrees or radians. An answer is real in every part as written, like the
   givens (review, 2026-12-10): 6 + sqrt(-1) - sqrt(-1) is an error, not 6, and so is a graph's
   function with such a part. A field that holds a number has no letter in it as written (3x/x
@@ -1334,12 +1339,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   ruling of that date; `services/maths/app/vectors.py`). The engine has `norm(v)` (magnitude of a
   vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
   one list of names) of a number with no letter, in matrix expressions;
-  `matrix_value` and the expected side of `/check-working` take `where` (named matrices, at most
-  10; the answer is read without them); and two check kinds for a typed answer, `line_equation`
+  `matrix_value` and content checking's working check take `where` (named matrices, at most
+  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
+  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
-  expected equation in x, y and z times any number but zero). Engine only so far: the item schema
-  and `scripts/content/validate.mjs` do not yet let an item use `where` in matrix mode or the two
-  kinds, so no item uses them. A Cartesian line and a plane in vector form are not checked.
+  expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
+  them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
+  `line_equation` and `plane_equation` (schema and `scripts/content/validate.mjs`). Live marking
+  leaves a typed line or plane unmarked (no route yet). A Cartesian line and a plane in vector form are not checked.
 - Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
   `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
   of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
@@ -1699,6 +1706,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
+  `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
+  carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
@@ -1709,7 +1720,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
   three results always differ) and `shift-before` (what an 8-bit register held before a logical
   shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
-  `cs-shift-before`), 14 draft items with facts that need individual approval.
+  `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
+  (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
+  verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
