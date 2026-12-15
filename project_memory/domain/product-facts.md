@@ -1923,8 +1923,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
   (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
-  needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
-  honest families, so it is a short-lesson candidate for the owner.
+  needing individual approval. S5's estimate (lead asked 2026-12-11) was about 6 honest families;
+  superseded 2026-12-15: the lead confirmed (g) targets 10, and it now has seven (next entry).
+- A-Level CS further floating point representation forms (S5, 2026-12-15): 1.4.1 (g) has seven
+  families, adding `fp-missing-exponent` (the exponent that makes a mantissa worth a stated value)
+  and `fp-same-value` (multiple choice: which pair is worth the same as a normalised number),
+  each its own family (`cs-fp-missing-exponent`, `cs-fp-same-value`); 14 draft items needing
+  individual approval.
 
 - A-Level CS scheduling forms (S5, 2026-12-11): 1.2.1 (d) has six families, adding
   `sched-waiting`, `sched-which-algorithm`, `sched-sjf-saving`, `rr-switches` and
