@@ -126,7 +126,7 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
   and `small_angle` take the expression. Numerical methods: `trapezium` takes the function, limits and
   number of strips (or the ordinates and strip width) and `newton_raphson` the function, start and number of steps;
-  an iteration x_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
+  an iteration x\_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -252,7 +252,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-It also holds one draft definition, deceleration, waiting for the owner's individual approval.
+It also holds one definition, deceleration, which the owner approved on 2026-12-15.
 `content/items/gcse-physics/templated/` holds the first 480 draft physics calculation items (96
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
@@ -304,6 +304,10 @@ Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items,
 8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
 denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
 the course).
+
+Further binary forms (lead 2026-12-15, 1.4.1 (b) from five families to seven): 14 draft items,
+how many 1s a number has in 8-bit binary and the binary number that comes straight after a given
+one. No facts (place values are on the course).
 
 Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from

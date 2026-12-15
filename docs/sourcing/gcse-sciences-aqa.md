@@ -158,7 +158,8 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   definition** (decision 0008), needed before any braking question. The DfE document names
   decelerations (page 37; also page 45, as a rate of change of speed) but does not define the
   term, so the row rests on the page 37 bullet (quote check: exact) and needs the owner's
-  individual approval, which only the lead records. No item relies on it yet.
+  individual approval, which only the lead records. The owner approved it as worded on
+  2026-12-15, so it is verified. No item relies on it yet.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
@@ -189,7 +190,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   the second form of the DfE electrical power line, whole amperes and ohms, the current found
   by an exact square root. Braking to rest (2026-12-15): the same uniform-acceleration
   equation for a car that comes to rest, asking for the distance or the initial velocity;
-  these also rely on the draft deceleration definition. `docs/TEMPLATES.md`, preview
+  these also rely on the deceleration definition. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.

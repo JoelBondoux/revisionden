@@ -452,9 +452,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
   positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s²." The DfE subject
   content names decelerations (page 37) but does not define the term, so the row rests on that
-  bullet (quote check exact) and needs the owner's individual approval (decision 0008), not yet
-  given. The physics file is 29 results: 28 verified equations and this draft. No braking
-  question is written until it is approved.
+  bullet (quote check exact) and needed the owner's individual approval (decision 0008); the owner
+  approved it as worded on 2026-12-15 (a `human-approval` check), so it is verified. The physics
+  file is 29 results, all verified. Braking questions can now rely on it; marking of a negative
+  deceleration follows the owner's ruling of 2026-12-15 (F53).
+- GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform
+  deceleration, from `services/maths/app/templates/gcse_physics_braking.py` on leaf
+  `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
+  `gcse-physics-result-deceleration`. 2 templates, 10 draft items, look-alike family
+  `braking-to-rest`: the distance the car travels while braking (difficulty 3, two marks) and
+  the initial velocity by an exact square root (4, three marks). Initial velocity 4 to 30 m/s,
+  deceleration 1 to 8 m/s² given as a positive number, distance 4 to 200 m, whole numbers,
+  nothing rounded; no zero or minus sign in a question; no answer is 2 or a number its question
+  gives; answers within a template all differ; no question is another of the family run
+  backwards (a later template refuses the number pairs earlier items use); a deceleration
+  appears in at most two of a template's items. Owner ruling (2026-12-15, relayed by the
+  lead): where a question asks for "the deceleration", 4 m/s² is right and −4 m/s² is also
+  right, with the note "A deceleration is written as a positive number: 4 m/s², not −4 m/s².";
+  a positive answer is required only where the question asks for the magnitude or size. No
+  find-the-deceleration item exists until the marker change (F53) is merged.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
@@ -480,23 +496,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   given in its question (the current and the resistance are never the same number), and the
   answers within a template are all different (`Template.distinct_answers` in
   `services/maths/app/templates/core.py`: the generator skips a seed whose answer repeats an
-  earlier item's; off by default, so no other template changes).
-- GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform
-  deceleration, from `services/maths/app/templates/gcse_physics_braking.py` on leaf
-  `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and the draft
-  `gcse-physics-result-deceleration`. 2 templates, 10 draft items, look-alike family
-  `braking-to-rest`: the distance the car travels while braking (difficulty 3, two marks) and
-  the initial velocity by an exact square root (4, three marks). Initial velocity 4 to 30 m/s,
-  deceleration 1 to 8 m/s² given as a positive number, distance 4 to 200 m, whole numbers,
-  nothing rounded; no zero or minus sign in a question; no answer is 2 or a number its question
-  gives; answers within a template all differ; no question is another of the family run
-  backwards (a later template refuses the number pairs earlier items use); a deceleration
-  appears in at most two of a template's items. Owner ruling (2026-12-15, relayed by the lead):
-  where a question asks for "the deceleration", 4 m/s² is right and −4 m/s² is also right,
-  with the note "A deceleration is written as a positive number: 4 m/s², not −4 m/s²."; a
-  positive answer is required only where the question asks for the magnitude or size. The
-  marker cannot do this yet (`markNumeric` returns only right or wrong and a numeric answer
-  holds one value), so no find-the-deceleration item exists until that changes.
+  earlier item's; off by default, so no other template changes). The owner approved all 15 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
   velocity² = 2 × acceleration × distance, from
   `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
@@ -1397,11 +1397,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   numeric check kinds. `trapezium` gives the trapezium rule estimate from a function, its limits and
   1 to 100 equal strips, or from 2 to 101 ordinates and the strip width; the function as written
   must be defined and real on the whole interval. `newton_raphson` gives the value after 1 to 10
-  steps of x - f(x)/f'(x) from a start, in exact fractions only (lead ruling 2026-12-15): every
-  point, height and gradient must be a fraction, and then each step is exact. A step that meets
-  anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
-  a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  steps of x - f(x)/f'(x) from a start, with nothing carried as an approximation (lead ruling
+  2026-12-15). A step between fractions is exact arithmetic. Since 2026-12-15 any other step (cos 1,
+  e^0.5, a surd) is followed too: the point stays the exact expression it is, and only the one
+  rounding rule turns the last point into figures, so e^x - 3x and cos x - x can be checked. Such a
+  value is compared only to `decimal_places` or `significant_figures` (a tolerance or no rounding
+  is an error). Away from fractions the function must be smooth (not |x|) with a domain made of
+  stretches (not tan x). A zero gradient, a gradient or a domain edge that cannot be told from the
+  point, a step outside the domain (the last one included), a fraction of more than 2,000 digits
+  or a point of more than 300 operations (about three steps of a short function; sized so a check fits live marking's 5 seconds) is an error. Both hand an
   exact value to the one rounding rule, which is exact, so a value is rounded however large it is
   and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
   two cases were refused); an approximation is never rounded or compared. Bounds: a function of
@@ -1601,7 +1605,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and an answer of more than 28 figures could not be compared. Now a fraction is rounded in whole
   number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures SymPy
   confirms are right, and to more of them (up to 2,000) until what is unknown is smaller than its
-  distance from a boundary; a value exactly on a boundary without looking it is simplified first;
+  distance from a boundary; a value exactly on a boundary without looking it is simplified first, when it is small (at most 60 operations; simplifying a large one can take minutes, so it is refused);
   one that still cannot be decided, or cannot be worked out (a hidden zero), is an error.
   Significant figures find the first figure exactly. The answer is read to every digit it has, with
   no fixed precision (an answer that is not a terminating decimal, 1/3, is never a rounded value); a
@@ -1887,6 +1891,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS further binary forms (S5, 2026-12-15): 1.4.1 (b) has seven families, adding
+  `binary-count-ones` (how many 1s a number has in 8-bit binary) and `binary-next` (the 8-bit
+  number straight after one ending in at least two 1s), each its own family (`cs-bin-count-ones`,
+  `cs-bin-next`), 14 draft items with no facts. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
