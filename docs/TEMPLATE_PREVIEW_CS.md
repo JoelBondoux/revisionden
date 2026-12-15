@@ -3674,6 +3674,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Work out what f adds on its way down to f(1), then take that from the printed number.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-missing-base-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-2-2-1-b-recursion-never-stops (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. Which of the calls f(11), f(14) and f(21) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 21
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(11) goes 11, 8, 5, 2; f(14) goes 14, 11, 8, 5, 2; f(21) goes 21, 18, 15, 12, 9, 6, 3, 0 and on, never equal to 2, so the call that never stops is f(21).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of the calls f(6), f(8) and f(14) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 6
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(6) goes 6, 3, 0 and on, never equal to 2; f(8) goes 8, 5, 2; f(14) goes 14, 11, 8, 5, 2, so the call that never stops is f(6).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of the calls f(7), f(16) and f(20) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 20
+- **Explanation:** Only a call with n = 1 stops, and each call takes 3 off n: f(7) goes 7, 4, 1; f(16) goes 16, 13, 10, 7, 4, 1; f(20) goes 20, 17, 14, 11, 8, 5, 2, -1 and on, never equal to 1, so the call that never stops is f(20).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of the calls f(14), f(20) and f(22) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 20
+- **Explanation:** Only a call with n = 2 stops, and each call takes 4 off n: f(14) goes 14, 10, 6, 2; f(20) goes 20, 16, 12, 8, 4, 0 and on, never equal to 2; f(22) goes 22, 18, 14, 10, 6, 2, so the call that never stops is f(20).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of the calls f(5), f(9) and f(12) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 5
+- **Explanation:** Only a call with n = 0 stops, and each call takes 3 off n: f(5) goes 5, 2, -1 and on, never equal to 0; f(9) goes 9, 6, 3, 0; f(12) goes 12, 9, 6, 3, 0, so the call that never stops is f(5).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of the calls f(7), f(17) and f(20) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 7
+- **Explanation:** Only a call with n = 2 stops, and each call takes 3 off n: f(7) goes 7, 4, 1 and on, never equal to 2; f(17) goes 17, 14, 11, 8, 5, 2; f(20) goes 20, 17, 14, 11, 8, 5, 2, so the call that never stops is f(7).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of the calls f(9), f(16) and f(19) never reaches its base case? Give the number passed to f.
+
+- **Answer:** 9
+- **Explanation:** Only a call with n = 1 stops, and each call takes 3 off n: f(9) goes 9, 6, 3, 0 and on, never equal to 1; f(16) goes 16, 13, 10, 7, 4, 1; f(19) goes 19, 16, 13, 10, 7, 4, 1, so the call that never stops is f(9).
+- **Hint:** Follow each call, taking the step off n each time, and see whether n ever equals the value the base case tests for.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-never-stops-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 21, 17, 13, 9, 5
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(21), f(17), f(13), f(9), f(5) and f(1), and f(1) is the base case, so the calls waiting are 21, 17, 13, 9, 5.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 11, 9, 7, 5
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(11), f(9), f(7), f(5) and f(3), and f(3) is the base case, so the calls waiting are 11, 9, 7, 5.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 11, 7, 3
+- **Explanation:** A call with n <= 1 returns at once; any other call waits for f(n - 4). The calls are f(11), f(7), f(3) and f(-1), and f(-1) is the base case, so the calls waiting are 11, 7, 3.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 18, 14, 10, 6
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(18), f(14), f(10), f(6) and f(2), and f(2) is the base case, so the calls waiting are 18, 14, 10, 6.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 12, 8, 4
+- **Explanation:** A call with n <= 2 returns at once; any other call waits for f(n - 4). The calls are f(12), f(8), f(4) and f(0), and f(0) is the base case, so the calls waiting are 12, 8, 4.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 10, 8, 6, 4
+- **Explanation:** A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(10), f(8), f(6), f(4) and f(2), and f(2) is the base case, so the calls waiting are 10, 8, 6, 4.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.
+
+- **Answer:** 15, 12, 9, 6, 3
+- **Explanation:** A call with n <= 2 returns at once; any other call waits for f(n - 3). The calls are f(15), f(12), f(9), f(6), f(3) and f(0), and f(0) is the base case, so the calls waiting are 15, 12, 9, 6, 3.
+- **Hint:** Follow the calls down: each one waits for the call it makes to return.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-b-recursion-unwind (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 3, 6, 9
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 4, 6, 8
+- **Explanation:** Each call with n > 0 calls up(n - 2) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 4, 6, 8.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 1, 4, 7, 10, 13
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7, 10, 13.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 1, 4, 7
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 5, 8, 11, 14, 17
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -1, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 5, 8, 11, 14, 17.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 2, 6, 10, 14, 18
+- **Explanation:** Each call with n > 0 calls up(n - 4) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 6, 10, 14, 18.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 9, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-09`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In what order does this program print its numbers? Give them in order, separated by commas.
+
+- **Answer:** 3, 6, 9, 12
+- **Explanation:** Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9, 12.
+- **Hint:** Each call makes its own call before it prints, so work out the deepest call first.
+- Seed 10, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursion-unwind-10`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
 
 ### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
@@ -4132,6 +4285,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** If amount were byRef, x would become 7 + 4 = 11 and y would stay 4; if extra were byRef, x would stay 7 and y would become 4 × 4 = 16. The output is 11, then 4, so amount is byRef.
 - **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-byref-swapped-calls (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 32, 103
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 7 × 3 = 32 and y stays 7. In change(y, x), a refers to y, so y becomes 7 + 32 × 3 = 103 and x stays 32. The program prints 32, then 103.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 17, 37
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 3 × 2 = 17 and y stays 3. In change(y, x), a refers to y, so y becomes 3 + 17 × 2 = 37 and x stays 17. The program prints 17, then 37.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 27, 86
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 5 × 3 = 27 and y stays 5. In change(y, x), a refers to y, so y becomes 5 + 27 × 3 = 86 and x stays 27. The program prints 27, then 86.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 8, 18
+- **Explanation:** In change(x, y), a refers to x, so x becomes 4 + 2 × 2 = 8 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 8 × 2 = 18 and x stays 8. The program prints 8, then 18.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 21, 67
+- **Explanation:** In change(x, y), a refers to x, so x becomes 9 + 4 × 3 = 21 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 21 × 3 = 67 and x stays 21. The program prints 21, then 67.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 16, 34
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 2 × 2 = 16 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 16 × 2 = 34 and x stays 16. The program prints 16, then 34.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 18, 40
+- **Explanation:** In change(x, y), a refers to x, so x becomes 10 + 4 × 2 = 18 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 18 × 2 = 40 and x stays 18. The program prints 18, then 40.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-nested-call (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 26
+- **Explanation:** The inner call runs first: shift(9) returns 13, then scale(13) returns 26, so the program prints 26.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 64
+- **Explanation:** The inner call runs first: shift(9) returns 16, then scale(16) returns 64, so the program prints 64.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 40
+- **Explanation:** The inner call runs first: shift(6) returns 8, then scale(8) returns 40, so the program prints 40.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 27
+- **Explanation:** The inner call runs first: scale(5) returns 20, then shift(20) returns 27, so the program prints 27.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 30
+- **Explanation:** The inner call runs first: shift(3) returns 6, then scale(6) returns 30, so the program prints 30.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 65
+- **Explanation:** The inner call runs first: shift(6) returns 13, then scale(13) returns 65, so the program prints 65.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 16
+- **Explanation:** The inner call runs first: scale(6) returns 12, then shift(12) returns 16, so the program prints 16.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-true-count (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 13 means 3, 6, 9 and 12, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 2, which for i from 1 to 17 means 2, 5, 8, 11, 14 and 17, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 16 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 16 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 15 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 18 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 18 means 3, 6, 9, 12, 15 and 18, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-d-function-missing-arg (alevel-cs-ocr-2-2-1-d, 7 questions)
 

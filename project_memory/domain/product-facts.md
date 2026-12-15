@@ -453,13 +453,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
+  input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
+  items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
+  efficiency is a decimal from 0.1 to 0.9 with no unit (not a percentage): that answer has no
+  unit and no units check, and the question ends "Give your answer as a decimal." Energies are
+  whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
+  items use `gcse-physics-1-2-4-lp-core`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 76 templates, 380 draft items. Second relation (2026-12-15): change in thermal energy =
+  lists: 79 templates, 395 draft items. Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -481,8 +488,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08; seventh batch 2026-12-15): 300 draft template items in
-  `content/items/gcse-physics/templated/` from 60 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; efficiency 2026-12-15): 315 draft template items in
+  `content/items/gcse-physics/templated/` from 63 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
@@ -1523,7 +1530,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -1824,10 +1831,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
   `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
   `cs-recursion-missing-base`); 14 draft items needing individual approval.
+- A-Level CS further recursion forms (S5, 2026-12-15): 2.2.1 (b) has six families, adding
+  `recursion-never-stops` (which of three calls never reaches its base case),
+  `recursion-waiting-calls` (the calls still waiting when the base case starts) and
+  `recursion-unwind` (the print order when each call prints after its recursive call), each its
+  own family (`cs-recursion-never-stops`, `cs-recursion-waiting`, `cs-recursion-unwind`); 21 draft
+  items needing individual approval, two declaring the new `CALL_FACT`.
 
 - A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
   `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,
   `cs-function-missing-arg`); 14 draft items needing individual approval.
+- A-Level CS further parameter and function forms (S5, 2026-12-15): 2.2.1 (d) has six families,
+  adding `byref-swapped-calls` (a byRef procedure called with its arguments swapped),
+  `function-nested-call` (one function's result passed into another) and `function-true-count`
+  (how many times a MOD test function returns true in a loop), each its own family
+  (`cs-byref-swapped`, `cs-function-nested`, `cs-function-true-count`); 21 draft items needing
+  individual approval.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes
