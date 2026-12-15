@@ -1889,6 +1889,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
+## alevel-cs-ocr-1-4-1-i-mask-design (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. Write the 8-bit mask that, used with AND, clears the 4s bit of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 11111011
+- **Explanation:** With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has a 0 in the 4s place and 1s elsewhere: 11111011.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Write the 8-bit mask that, used with XOR, flips the 16s bit of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 00010000
+- **Explanation:** With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has a 1 in the 16s place and 0s elsewhere: 00010000.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Write the 8-bit mask that, used with AND, clears the 1s and 2s bits of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 11111100
+- **Explanation:** With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has 0s in the 1s and 2s places and 1s elsewhere: 11111100.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Write the 8-bit mask that, used with AND, clears the 64s bit of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 10111111
+- **Explanation:** With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has a 0 in the 64s place and 1s elsewhere: 10111111.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Write the 8-bit mask that, used with XOR, flips the 16s and 32s bits of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 00110000
+- **Explanation:** With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has 1s in the 16s and 32s places and 0s elsewhere: 00110000.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Write the 8-bit mask that, used with XOR, flips the 32s bit of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 00100000
+- **Explanation:** With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has a 1 in the 32s place and 0s elsewhere: 00100000.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Write the 8-bit mask that, used with OR, sets the 2s, 4s and 8s bits of any 8-bit number and leaves the other bits unchanged.
+
+- **Answer:** 00001110
+- **Explanation:** With OR, a 0 in the mask leaves a bit unchanged and a 1 sets it to 1, so the mask has 1s in the 2s, 4s and 8s places and 0s elsewhere: 00001110.
+- **Hint:** Decide, for this operation, which mask bit leaves a bit alone and which acts on it.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-i-t-mask-design-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-i-shift-which-way (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. A logical shift of 1, 2 or 3 places turns the 8-bit number 00100000 into 00000100. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** right 3
+- **Explanation:** Shifted left by 1, 2 and 3 places, 00100000 gives 01000000, 10000000 and 00000000; shifted right it gives 00010000, 00001000 and 00000100. Only right 3 gives 00000100.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A logical shift of 1, 2 or 3 places turns the 8-bit number 00100101 into 00010010. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** right 1
+- **Explanation:** Shifted left by 1, 2 and 3 places, 00100101 gives 01001010, 10010100 and 00101000; shifted right it gives 00010010, 00001001 and 00000100. Only right 1 gives 00010010.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A logical shift of 1, 2 or 3 places turns the 8-bit number 11011110 into 01111000. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** left 2
+- **Explanation:** Shifted left by 1, 2 and 3 places, 11011110 gives 10111100, 01111000 and 11110000; shifted right it gives 01101111, 00110111 and 00011011. Only left 2 gives 01111000.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A logical shift of 1, 2 or 3 places turns the 8-bit number 10110000 into 00101100. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** right 2
+- **Explanation:** Shifted left by 1, 2 and 3 places, 10110000 gives 01100000, 11000000 and 10000000; shifted right it gives 01011000, 00101100 and 00010110. Only right 2 gives 00101100.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A logical shift of 1, 2 or 3 places turns the 8-bit number 00011101 into 00001110. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** right 1
+- **Explanation:** Shifted left by 1, 2 and 3 places, 00011101 gives 00111010, 01110100 and 11101000; shifted right it gives 00001110, 00000111 and 00000011. Only right 1 gives 00001110.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A logical shift of 1, 2 or 3 places turns the 8-bit number 01000111 into 00111000. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** left 3
+- **Explanation:** Shifted left by 1, 2 and 3 places, 01000111 gives 10001110, 00011100 and 00111000; shifted right it gives 00100011, 00010001 and 00001000. Only left 3 gives 00111000.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A logical shift of 1, 2 or 3 places turns the 8-bit number 00101100 into 00010110. Which way was it shifted, and by how many places? Give left or right, a space, then the number of places.
+
+- **Answer:** right 1
+- **Explanation:** Shifted left by 1, 2 and 3 places, 00101100 gives 01011000, 10110000 and 01100000; shifted right it gives 00010110, 00001011 and 00000101. Only right 1 gives 00010110.
+- **Hint:** Try each direction and each number of places, and compare with the result.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-which-way-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-a-define-a-problem (alevel-cs-ocr-1-4-3-a, 7 questions)
 
 ### 1. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 when B and A are both 1, and also whenever C is 1. Which expression defines Q?

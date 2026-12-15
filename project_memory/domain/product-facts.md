@@ -1789,6 +1789,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
   (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
   verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
+- A-Level CS further shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has six families, adding
+  `mask-design` (the AND, OR or XOR mask that clears, sets or flips named bits; `MASK_RULES`) and
+  `shift-which-way` (which way and how far a logical shift of 1 to 3 places moved a number;
+  `SHIFT_FILL`), each its own family (`cs-mask-design`, `cs-shift-which-way`); 14 draft items
+  needing individual approval. The 14 owner-approved 1.4.1 (i) items are unchanged.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family

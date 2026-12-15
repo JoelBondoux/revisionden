@@ -1421,6 +1421,123 @@ def _check_shift_before(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (i) (lead 2026-12-15, second set): new families only ----
+
+_BIT_NAMES = ("1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s")
+_DESIGN = {"AND": ("clears", "clears it"), "OR": ("sets", "sets it to 1"),
+           "XOR": ("flips", "flips it")}
+
+
+def _named_bits(places) -> str:
+    names = [_BIT_NAMES[i] for i in places]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def _design_mask(op: str, places) -> str:
+    """The mask, built place by place: AND keeps with 1 and clears with 0; OR and XOR leave a
+    bit alone with 0 and act on it with 1."""
+    target = "0" if op == "AND" else "1"
+    other = "1" if op == "AND" else "0"
+    return "".join(target if 7 - i in places else other for i in range(8))
+
+
+def _design_text(op: str, places, mask: str) -> str:
+    keep, act = ("1", "0") if op == "AND" else ("0", "1")
+    where = "place" if len(places) == 1 else "places"
+    return (f"With {op}, a {keep} in the mask leaves a bit unchanged and a {act} "
+            f"{_DESIGN[op][1]}, so the mask has {f'a {act}' if len(places) == 1 else act + 's'} "
+            f"in the {_named_bits(places)} {where} "
+            f"and {keep}s elsewhere: {mask}.")
+
+
+def _design_places(p) -> list[int]:
+    return list(range(p["lo"], p["lo"] + p["w"]))
+
+
+def _write_mask_design(p):
+    op, places = _OPS[p["op"]], _design_places(p)
+    mask = _design_mask(op, places)
+    # the engine applies the mask to every byte and checks only the named bits change as asked
+    for n in range(256):
+        bits = bases.to_binary(n, 8)
+        out = bases.apply_mask(bits, mask, op)
+        for i in range(8):
+            if 7 - i not in places and out[i] != bits[i]:
+                raise ValueError("the mask changes a bit it should leave alone")
+    return _short(
+        f"Write the 8-bit mask that, used with {op}, {_DESIGN[op][0]} the {_named_bits(places)} "
+        f"{'bit' if len(places) == 1 else 'bits'} of any 8-bit number and leaves the other bits "
+        "unchanged.",
+        [mask, _nibbles(mask)],
+        "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+        _design_text(op, places, mask))
+
+
+def _check_mask_design(p, item):
+    op, action, named = _match(r"Write the 8-bit mask that, used with (AND|OR|XOR), (clears|sets|"
+                               r"flips) the ([\w, ]+?) bits? of any 8-bit number and leaves the "
+                               r"other bits unchanged\.", item["prompt"]).groups()
+    if _DESIGN[op][0] != action:
+        return [f"{op} cannot {action} bits"]
+    places = sorted(_BIT_NAMES.index(w) for w in re.split(r", | and ", named))
+    given = item["answer"]["accepted"][0].replace(" ", "")
+    errors = []
+    # the recheck tries the given mask on every byte with Python's own operators
+    fn = {"AND": lambda a, b: a & b, "OR": lambda a, b: a | b, "XOR": lambda a, b: a ^ b}[op]
+    for n in range(256):
+        out = fn(n, int(given, 2))
+        for i in range(8):
+            before, after = n >> i & 1, out >> i & 1
+            want = before if i not in places else {"AND": 0, "OR": 1, "XOR": 1 - before}[op]
+            if after != want:
+                errors.append(f"the mask gives the wrong bit in the {_BIT_NAMES[i]} place")
+                break
+        if errors:
+            break
+    if item.get("explanation") != _design_text(op, places, given):
+        errors.append("the explanation's rule, places or mask are wrong")
+    return errors
+
+
+def _which_way_text(x: str, y: str) -> tuple[str, str]:
+    left = [format(int(x, 2) << k & 255, "08b") for k in (1, 2, 3)]
+    right = [format(int(x, 2) >> k, "08b") for k in (1, 2, 3)]
+    fits = [f"left {k}" for k, v in zip((1, 2, 3), left) if v == y] + \
+        [f"right {k}" for k, v in zip((1, 2, 3), right) if v == y]
+    answer = fits[0] if len(fits) == 1 else ""
+    return (f"Shifted left by 1, 2 and 3 places, {x} gives {left[0]}, {left[1]} and {left[2]}; "
+            f"shifted right it gives {right[0]}, {right[1]} and {right[2]}. Only {answer} gives "
+            f"{y}."), answer
+
+
+def _write_shift_which_way(p):
+    direction = ("left", "right")[p["dir"]]
+    x = bases.to_binary(p["n"], 8)
+    y = bases.shift(x, p["k"], direction=direction, kind="logical")
+    explanation, _ = _which_way_text(x, y)
+    answer = f"{direction} {p['k']}"
+    return _short(
+        f"A logical shift of 1, 2 or 3 places turns the 8-bit number {x} into {y}. Which way was "
+        "it shifted, and by how many places? Give left or right, a space, then the number of "
+        "places.",
+        [answer, answer.replace(" ", ", ")],
+        "Try each direction and each number of places, and compare with the result.",
+        explanation)
+
+
+def _check_shift_which_way(p, item):
+    x, y = _match(r"A logical shift of 1, 2 or 3 places turns the 8-bit number ([01]{8}) into "
+                  r"([01]{8})\. Which way was it shifted, and by how many places\? Give left or "
+                  r"right, a space, then the number of places\.", item["prompt"]).groups()
+    explanation, answer = _which_way_text(x, y)
+    if not answer:
+        return ["not exactly one shift gives the result"]
+    errors = _answer_errors(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's shifted values are wrong")
+    return errors
+
+
 # ---- the templates ----
 
 ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and "
@@ -1730,6 +1847,17 @@ TEMPLATES = [
        [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("dir", 0, 1)],
        [Rule("the number is not all 0s", lambda p: "1" in _shift_before_bits(p))],
        difficulty=2, seconds=90, facts=(SHIFT_FILL,)),
+    _t("mask-design", "i", _write_mask_design, _check_mask_design,
+       [IntParam("op", 1, 3), IntParam("lo", 0, 6), IntParam("w", 1, 3)],
+       [Rule("the named bits fit in 8 bits", lambda p: p["lo"] + p["w"] <= 8)],
+       difficulty=3, seconds=120, facts=(MASK_RULES,)),
+    _t("shift-which-way", "i", _write_shift_which_way, _check_shift_which_way,
+       [IntParam("n", 1, 255), IntParam("k", 1, 3), IntParam("dir", 0, 1)],
+       [Rule("exactly one shift gives the result",
+             lambda p: bool(_which_way_text(bases.to_binary(p["n"], 8), bases.shift(
+                 bases.to_binary(p["n"], 8), p["k"], direction=("left", "right")[p["dir"]],
+                 kind="logical"))[1]))],
+       difficulty=2, seconds=90, facts=(SHIFT_FILL,)),
 ]
 
 # Strand 2: Boolean algebra (1.4.3), in its own module.
@@ -1784,6 +1912,8 @@ OWN_LOOK_ALIKE = {
     # 1.4.1 (i)
     "cs-mask-which-op": ("mask-which-op",),
     "cs-shift-before": ("shift-before",),
+    "cs-mask-design": ("mask-design",),
+    "cs-shift-which-way": ("shift-which-way",),
 }
 
 # Each topic module declares its own families; no family may be declared twice.
