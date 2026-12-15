@@ -1,0 +1,715 @@
+[
+  {
+    "id": "alevel-maths-j5-0101",
+    "topic": "alevel-maths-j5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j5-lp-vector-problems-in-geometry",
+    "expected_seconds": 110,
+    "prompt": "A, B and C are the points (0, 1), (2, 4) and (6, 10). Which statement is true?",
+    "options": [
+      "A, B and C do not lie on a straight line, because the vectors AB and BC are not parallel",
+      "A, B and C lie on a straight line, because the vector BC is 2 times the vector AB",
+      "A, B and C lie on a straight line, because the vector AC is 2 times the vector AB",
+      "A, B and C lie on a straight line, because the vector BC is 3 times the vector AB"
+    ],
+    "answer": { "option": 1 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["not parallel(B - A, C - B)"],
+        ["C - B = 2*(B - A)"],
+        ["C - A = 2*(B - A)"],
+        ["C - B = 3*(B - A)"]
+      ],
+      "where": { "A": "[[0], [1]]", "B": "[[2], [4]]", "C": "[[6], [10]]" }
+    },
+    "marks": 1,
+    "hint": "Find the vectors AB and BC. If one is a multiple of the other they are parallel, and they share the point B.",
+    "explanation": "AB = 2i + 3j and BC = 4i + 6j = 2AB. The two vectors are parallel and both pass through B, so the three points are on one straight line. AC = 6i + 9j is 3 times AB, not 2 times.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      },
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:55Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0102",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j5-lp-vector-problems-in-geometry",
+    "expected_seconds": 120,
+    "prompt": "The points A (1, 2), B (4, k) and C (7, 10) lie on a straight line. Find the value of k.",
+    "answer": { "value": "6", "subject": "k" },
+    "verify": { "expression": "(2 + 10)/2" },
+    "marks": 3,
+    "hint": "For three points on a line, the vector AB is a multiple of the vector BC. Compare the i components first.",
+    "explanation": "AB = 3i + (k - 2)j and BC = 3i + (10 - k)j. The i components are equal, so the two vectors must be equal: k - 2 = 10 - k, which gives 2k = 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:57Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0103",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j5-lp-vector-problems-in-geometry",
+    "expected_seconds": 100,
+    "prompt": "A triangle has vertices A (3, 1), B (6, 3) and C (4, 6). Find the length of the side BC, correct to 3 significant figures.",
+    "answer": { "value": "3.61", "significant_figures": 3 },
+    "verify": {
+      "expression": "norm(C - B)",
+      "mode": "matrix",
+      "where": { "B": "[[6], [3]]", "C": "[[4], [6]]" }
+    },
+    "marks": 2,
+    "hint": "Find the vector from B to C, then its magnitude. Round only at the end.",
+    "explanation": "BC = -2i + 3j, so its length is √(4 + 9) = √13 = 3.6055... The side AB = 3i + 2j has the same length, so the triangle is isosceles.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The distance between two points is the magnitude of the vector from one to the other.",
+        "ask": "How is the distance between two points found from their position vectors?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:58Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0104",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
+    "expected_seconds": 90,
+    "prompt": "Two forces, (3i + 2j) N and (-2i + 4j) N, act on a particle. Find the magnitude of the resultant force, correct to 3 significant figures.",
+    "answer": { "value": "6.08", "significant_figures": 3, "unit": "N" },
+    "verify": {
+      "expression": "norm(F + G)",
+      "mode": "matrix",
+      "where": { "F": "[[3], [2]]", "G": "[[-2], [4]]" }
+    },
+    "marks": 2,
+    "hint": "Add the two forces to get the resultant, then find its magnitude. Round only at the end.",
+    "explanation": "The resultant is (3 - 2)i + (2 + 4)j = i + 6j, and its magnitude is √(1 + 36) = √37 = 6.0827...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces is their vector sum; the forces are in equilibrium when the resultant is the zero vector.",
+        "ask": "What is the resultant of several forces, and when are they in equilibrium?"
+      },
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:59Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0105",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
+    "expected_seconds": 90,
+    "prompt": "Three forces, (5i - 3j) N, (-i + 5j) N and (pi + qj) N, act on a particle which is in equilibrium. Find the value of q.",
+    "answer": { "value": "-2", "subject": "q" },
+    "verify": {
+      "expression": "entry(-(F + G), 2, 1)",
+      "mode": "matrix",
+      "where": { "F": "[[5], [-3]]", "G": "[[-1], [5]]" }
+    },
+    "marks": 2,
+    "hint": "In equilibrium the three forces add up to the zero vector. Add the j components and make the total zero.",
+    "explanation": "The j components must add to zero: -3 + 5 + q = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces is their vector sum; the forces are in equilibrium when the resultant is the zero vector.",
+        "ask": "What is the resultant of several forces, and when are they in equilibrium?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:01Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0106",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
+    "expected_seconds": 110,
+    "prompt": "Two forces, (2i + 5j) N and (4i - j) N, act on a particle. Find the angle that the resultant force makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
+    "answer": { "value": "33.7", "decimal_places": 1, "unit": "°" },
+    "verify": { "expression": "arctan(4/6)*180/pi" },
+    "marks": 3,
+    "hint": "Add the forces first. Then draw the right-angled triangle made by the components of the resultant and use tan.",
+    "explanation": "The resultant is 6i + 4j. Both components are positive, so tan θ = 4/6 and θ = 33.69...°",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces is their vector sum; the forces are in equilibrium when the resultant is the zero vector.",
+        "ask": "What is the resultant of several forces, and when are they in equilibrium?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:02Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0107",
+    "topic": "alevel-maths-j5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
+    "expected_seconds": 90,
+    "prompt": "Two forces, (4i - 3j + 2k) N and (-5i + j + 2k) N, act on a particle. A third force keeps the particle in equilibrium. Which is the third force?",
+    "options": ["(-i - 2j + 4k) N", "(9i - 4j) N", "(i + 2j + 4k) N", "(i + 2j - 4k) N"],
+    "answer": { "option": 3 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["F + G + [[-1], [-2], [4]] = [[0], [0], [0]]"],
+        ["F + G + [[9], [-4], [0]] = [[0], [0], [0]]"],
+        ["F + G + [[1], [2], [4]] = [[0], [0], [0]]"],
+        ["F + G + [[1], [2], [-4]] = [[0], [0], [0]]"]
+      ],
+      "where": { "F": "[[4], [-3], [2]]", "G": "[[-5], [1], [2]]" }
+    },
+    "marks": 1,
+    "hint": "Add the two given forces. The third force must cancel their sum exactly.",
+    "explanation": "The two forces add to -i - 2j + 4k. The third force must be the opposite of this, i + 2j - 4k, so that all three add to zero. -i - 2j + 4k is the resultant of the first two, not the force that balances it.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces is their vector sum; the forces are in equilibrium when the resultant is the zero vector.",
+        "ask": "What is the resultant of several forces, and when are they in equilibrium?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:03Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0108",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j5-lp-vectors-in-context",
+    "expected_seconds": 100,
+    "prompt": "A boat sails from a harbour. Its first displacement is (4i + 5j) km and its second is (-i + 8j) km. Find how far the boat is from the harbour, correct to 3 significant figures.",
+    "answer": { "value": "13.3", "significant_figures": 3, "unit": "km" },
+    "verify": {
+      "expression": "norm(p + q)",
+      "mode": "matrix",
+      "where": { "p": "[[4], [5]]", "q": "[[-1], [8]]" }
+    },
+    "marks": 2,
+    "hint": "Add the two displacements to find where the boat is, then find the magnitude of that vector.",
+    "explanation": "The total displacement is 3i + 13j, and its magnitude is √(9 + 169) = √178 = 13.341...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:04Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0109",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j5-lp-vectors-in-context",
+    "expected_seconds": 70,
+    "prompt": "A particle has velocity (6i - 8j) m/s. Find its speed.",
+    "answer": { "value": "10", "unit": "m/s" },
+    "verify": { "expression": "norm(v)", "mode": "matrix", "where": { "v": "[[6], [-8]]" } },
+    "marks": 2,
+    "hint": "Speed is the magnitude of the velocity vector.",
+    "explanation": "The speed is √(6² + (-8)²) = √(36 + 64) = √100.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:06Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j5-0110",
+    "topic": "alevel-maths-j5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j5-lp-vectors-in-context",
+    "expected_seconds": 120,
+    "prompt": "A particle starts at the point with position vector (5i + j) m and moves with constant velocity (3i - 2j) m/s. Find its distance from the origin after 4 seconds, correct to 3 significant figures.",
+    "answer": { "value": "18.4", "significant_figures": 3, "unit": "m" },
+    "verify": {
+      "expression": "norm(r + 4*v)",
+      "mode": "matrix",
+      "where": { "r": "[[5], [1]]", "v": "[[3], [-2]]" }
+    },
+    "marks": 3,
+    "hint": "Position after a time is the starting position plus time times velocity. Then find the magnitude of that position vector.",
+    "explanation": "After 4 seconds the position vector is (5 + 12)i + (1 - 8)j = 17i - 7j. Its magnitude is √(289 + 49) = √338 = 18.384...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+        "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:32:07Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

@@ -387,3 +387,60 @@ test('A-Level Maths standard results are engine proofs or definitions, and trigo
   const used = new Set(relying.flatMap((d) => d.relies_on));
   for (const id of results.keys()) assert.ok(used.has(id), `${id} backs no item`);
 });
+
+test('vectors (J1 to J5) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 5; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-j${n}`) >= 8, `J${n} has too few items`);
+  }
+});
+
+test('every vectors answer is worked out by the engine from the vectors in the question', () => {
+  const strand = items.filter((d) => /^alevel-maths-j\d$/.test(d.topic));
+  const numeric = strand.filter((d) => d.type === 'numeric');
+  assert.ok(numeric.length >= 30, `only ${numeric.length} numeric items`);
+  for (const d of numeric) {
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+    assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    // A question about named vectors gives the engine those vectors, not the writer's arithmetic.
+    if (d.verify.where) assert.equal(d.verify.mode, 'matrix', d.id);
+  }
+  // A choice between vectors is proved by the engine: the key true, every other option false.
+  const proved = strand.filter((d) => d.type === 'multiple_choice' && d.verify?.options);
+  assert.ok(proved.length >= 8, `only ${proved.length} engine-proved choices`);
+  for (const d of proved) {
+    assert.equal(d.verify.mode, 'matrix', d.id);
+    assert.equal(d.verify.options.length, d.options.length, d.id);
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+  }
+  const unproved = strand.filter((d) => d.type === 'multiple_choice' && !d.verify?.options);
+  assert.ok(unproved.length <= 3, `${unproved.length} choices have no engine proof`);
+});
+
+test('no two vectors items are built on the same vector', () => {
+  // A learner should not meet the same vector twice (3i - 4j, then 3i - 4j again), nor a strand
+  // of 3-4-5 triangles. Every vector an item gives the engine is collected, entry by entry.
+  const strand = items.filter((d) => /^alevel-maths-j\d$/.test(d.topic));
+  const shape = (text) => [...text.matchAll(/\[(-?[\d./]+)\]/g)].map((m) => m[1]).join(',');
+  const seen = new Map();
+  for (const d of strand) {
+    const given = Object.values(d.verify?.where ?? {});
+    for (const key of new Set(given.map(shape))) {
+      assert.ok(
+        !seen.has(key),
+        `${d.id} and ${seen.get(key)} both use a vector with entries ${key}`,
+      );
+      seen.set(key, d.id);
+    }
+  }
+  assert.ok(seen.size >= 40, `only ${seen.size} vectors collected`);
+  // At most two items rest on a 3-4-5 triangle or a multiple of it.
+  const pythagorean = strand.filter((d) => {
+    const text = `${d.prompt} ${JSON.stringify(d.verify ?? {})}`;
+    return (
+      /\b(3i [-+] 4j|4i [-+] 3j|6i [-+] 8j|8i [-+] 6j)\b(?! [-+] \d*k)/.test(text) ||
+      /\[\[-?3\], \[-?4\]\]|\[\[-?4\], \[-?3\]\]|\[\[-?6\], \[-?8\]\]/.test(text)
+    );
+  });
+  assert.ok(pythagorean.length <= 2, `${pythagorean.map((d) => d.id)} all use a 3-4-5 triangle`);
+});
