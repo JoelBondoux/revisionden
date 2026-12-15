@@ -1538,12 +1538,19 @@ def _check_fp_missing_exp(p, item):
 _SAME_ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
 
 
+def _same_value_wrong_exponents(p) -> tuple[int, int]:
+    """The two wrong options' exponents. Which set is drawn decides whether the right option's
+    exponent is the largest, the middle or the smallest, so it never gives the answer away."""
+    e, k = p["e"], p["k"]
+    right = e + k
+    return ((e, e - k), (e, right + 1), (right + 1, right + 2))[p["spread"]]
+
+
 def _same_value_options(p) -> tuple[list[str], int]:
     m, e, k = p["m"], p["e"], p["k"]
     small = bases.to_twos_complement(m >> k, 8)
     right = f"{small} {bases.to_twos_complement(e + k, 4)}"
-    wrong = [f"{small} {bases.to_twos_complement(e, 4)}",
-             f"{small} {bases.to_twos_complement(e - k, 4)}"]
+    wrong = [f"{small} {bases.to_twos_complement(x, 4)}" for x in _same_value_wrong_exponents(p)]
     order = _SAME_ORDERS[p["order"]]
     options = [([right] + wrong)[i] for i in order]
     return options, options.index(right)
@@ -1900,9 +1907,11 @@ TEMPLATES = [
        [_MANTISSA, IntParam("e", -4, 5)], [_NORMALISED],
        difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
     _t("fp-same-value", "g", _write_fp_same_value, _check_fp_same_value,
-       [IntParam("m", 64, 127), IntParam("e", -3, 4), IntParam("k", 1, 2), IntParam("order", 0, 5)],
+       [IntParam("m", 64, 127), IntParam("e", -3, 4), IntParam("k", 1, 2), IntParam("order", 0, 5),
+        IntParam("spread", 0, 2)],
        [Rule("the mantissa can move right without losing bits", lambda p: p["m"] % 2 ** p["k"] == 0),
-        Rule("all three exponents fit in 4 bits", lambda p: -8 <= p["e"] - p["k"] and p["e"] + p["k"] <= 7)],
+        Rule("all three exponents fit in 4 bits",
+             lambda p: all(-8 <= x <= 7 for x in (p["e"] + p["k"], *_same_value_wrong_exponents(p))))],
        difficulty=3, seconds=150, kind="multiple_choice",
        facts=(MANTISSA_PLACES, EXPONENT_PLACES, NORMALISED)),
     _t("fp-precision-gap", "g", _write_fp_gap, _check_fp_gap,

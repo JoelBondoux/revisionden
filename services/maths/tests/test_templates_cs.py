@@ -1307,3 +1307,14 @@ def test_a_wrong_number_in_a_further_fp_representation_explanation_is_caught(slu
     for seed in range(1, 6):
         item = _bump_first(pattern)(make_item(template, seed, NOW))
         assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_the_right_same_value_option_is_not_given_away_by_its_exponent():
+    # The right option's exponent must not always be the largest (or the smallest) of the three,
+    # or a student could pick it without working anything out.
+    ranks = set()
+    for item in generate(_fp_template("fp-same-value"), 7, NOW):
+        exponents = [_bits_value(o.split()[1]) for o in item["options"]]
+        right = exponents[item["answer"]["option"]]
+        ranks.add(sorted(exponents).index(right))
+    assert len(ranks) >= 2, ranks

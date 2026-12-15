@@ -534,8 +534,10 @@ families). Each has its own family and opening, records what its recheck establi
   and checks the ratio and power the explanation gives.
 - `fp-same-value` (`cs-fp-same-value`, multiple choice): which of three mantissa and exponent
   pairs is worth the same as a normalised number. The right one is the number with its mantissa
-  moved right 1 or 2 places (no bits lost) and its exponent raised to match; the others move the
-  mantissa but keep or lower the exponent. The recheck values every option itself.
+  moved right 1 or 2 places (no bits lost) and its exponent raised to match; the others use the
+  same moved mantissa with other exponents, drawn so the right one's exponent is sometimes the
+  largest, sometimes the middle and sometimes the smallest (it never gives the answer away). The
+  recheck values every option itself.
 
 More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
 in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one

@@ -1789,52 +1789,52 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-4-1-g-fp-same-value (alevel-cs-ocr-1-4-1-g, 7 questions)
 
-### 1. Which of these is worth the same as the floating point number with mantissa 01101010 and exponent 1111: 00110101 1110, 00110101 0000 or 00110101 1111? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 1. Which of these is worth the same as the floating point number with mantissa 01101010 and exponent 1111: 00110101 0010, 00110101 0000 or 00110101 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00110101 1110 | **00110101 0000** | 00110101 1111
-- **Explanation:** The number is worth 0.4140625. 00110101 1110 is worth 0.103515625; 00110101 0000 is worth 0.4140625; 00110101 1111 is worth 0.20703125, so the option worth 0.4140625 is 00110101 0000.
+- **Answer:** 00110101 0010 | **00110101 0000** | 00110101 0001
+- **Explanation:** The number is worth 0.4140625. 00110101 0010 is worth 1.65625; 00110101 0000 is worth 0.4140625; 00110101 0001 is worth 0.828125, so the option worth 0.4140625 is 00110101 0000.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. Which of these is worth the same as the floating point number with mantissa 01011000 and exponent 0001: 00010110 0011, 00010110 0001 or 00010110 1111? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 2. Which of these is worth the same as the floating point number with mantissa 01011000 and exponent 0001: 00010110 0011, 00010110 0001 or 00010110 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** **00010110 0011** | 00010110 0001 | 00010110 1111
-- **Explanation:** The number is worth 1.375. 00010110 0011 is worth 1.375; 00010110 0001 is worth 0.34375; 00010110 1111 is worth 0.0859375, so the option worth 1.375 is 00010110 0011.
+- **Answer:** **00010110 0011** | 00010110 0001 | 00010110 0100
+- **Explanation:** The number is worth 1.375. 00010110 0011 is worth 1.375; 00010110 0001 is worth 0.34375; 00010110 0100 is worth 2.75, so the option worth 1.375 is 00010110 0011.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. Which of these is worth the same as the floating point number with mantissa 01000010 and exponent 0010: 00100001 0001, 00100001 0010 or 00100001 0011? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 3. Which of these is worth the same as the floating point number with mantissa 01101000 and exponent 0000: 00110100 0000, 00110100 0001 or 00110100 1111? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00100001 0001 | 00100001 0010 | **00100001 0011**
-- **Explanation:** The number is worth 2.0625. 00100001 0001 is worth 0.515625; 00100001 0010 is worth 1.03125; 00100001 0011 is worth 2.0625, so the option worth 2.0625 is 00100001 0011.
+- **Answer:** 00110100 0000 | **00110100 0001** | 00110100 1111
+- **Explanation:** The number is worth 0.8125. 00110100 0000 is worth 0.40625; 00110100 0001 is worth 0.8125; 00110100 1111 is worth 0.203125, so the option worth 0.8125 is 00110100 0001.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. Which of these is worth the same as the floating point number with mantissa 01111110 and exponent 1111: 00111111 1111, 00111111 1110 or 00111111 0000? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 4. Which of these is worth the same as the floating point number with mantissa 01000100 and exponent 0001: 00100010 0011, 00100010 0010 or 00100010 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00111111 1111 | 00111111 1110 | **00111111 0000**
-- **Explanation:** The number is worth 0.4921875. 00111111 1111 is worth 0.24609375; 00111111 1110 is worth 0.123046875; 00111111 0000 is worth 0.4921875, so the option worth 0.4921875 is 00111111 0000.
+- **Answer:** 00100010 0011 | **00100010 0010** | 00100010 0100
+- **Explanation:** The number is worth 1.0625. 00100010 0011 is worth 2.125; 00100010 0010 is worth 1.0625; 00100010 0100 is worth 4.25, so the option worth 1.0625 is 00100010 0010.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. Which of these is worth the same as the floating point number with mantissa 01111110 and exponent 0000: 00111111 0000, 00111111 1111 or 00111111 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 5. Which of these is worth the same as the floating point number with mantissa 01000010 and exponent 1110: 00100001 1111, 00100001 0000 or 00100001 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00111111 0000 | 00111111 1111 | **00111111 0001**
-- **Explanation:** The number is worth 0.984375. 00111111 0000 is worth 0.4921875; 00111111 1111 is worth 0.24609375; 00111111 0001 is worth 0.984375, so the option worth 0.984375 is 00111111 0001.
+- **Answer:** **00100001 1111** | 00100001 0000 | 00100001 0001
+- **Explanation:** The number is worth 0.12890625. 00100001 1111 is worth 0.12890625; 00100001 0000 is worth 0.2578125; 00100001 0001 is worth 0.515625, so the option worth 0.12890625 is 00100001 1111.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-05`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. Which of these is worth the same as the floating point number with mantissa 01010100 and exponent 1111: 00101010 1110, 00101010 1111 or 00101010 0000? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 6. Which of these is worth the same as the floating point number with mantissa 01010100 and exponent 1111: 00101010 0010, 00101010 0001 or 00101010 0000? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00101010 1110 | 00101010 1111 | **00101010 0000**
-- **Explanation:** The number is worth 0.328125. 00101010 1110 is worth 0.08203125; 00101010 1111 is worth 0.1640625; 00101010 0000 is worth 0.328125, so the option worth 0.328125 is 00101010 0000.
+- **Answer:** 00101010 0010 | 00101010 0001 | **00101010 0000**
+- **Explanation:** The number is worth 0.328125. 00101010 0010 is worth 1.3125; 00101010 0001 is worth 0.65625; 00101010 0000 is worth 0.328125, so the option worth 0.328125 is 00101010 0000.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. Which of these is worth the same as the floating point number with mantissa 01010110 and exponent 0001: 00101011 0000, 00101011 0010 or 00101011 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
+### 7. Which of these is worth the same as the floating point number with mantissa 01010110 and exponent 0001: 00101011 0011, 00101011 0010 or 00101011 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
-- **Answer:** 00101011 0000 | **00101011 0010** | 00101011 0001
-- **Explanation:** The number is worth 1.34375. 00101011 0000 is worth 0.3359375; 00101011 0010 is worth 1.34375; 00101011 0001 is worth 0.671875, so the option worth 1.34375 is 00101011 0010.
+- **Answer:** 00101011 0011 | **00101011 0010** | 00101011 0001
+- **Explanation:** The number is worth 1.34375. 00101011 0011 is worth 2.6875; 00101011 0010 is worth 1.34375; 00101011 0001 is worth 0.671875, so the option worth 1.34375 is 00101011 0010.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-07`. Checks: grounded-writing pass, maths-engine pass.
 
