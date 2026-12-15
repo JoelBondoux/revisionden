@@ -528,10 +528,10 @@ Further floating point representation forms on 1.4.1 (g) (lead 2026-12-15: (g) t
 families). Each has its own family and opening, records what its recheck established
 (`FORM_ESTABLISHED`) and declares the place-value facts:
 
-- `fp-missing-exponent` (`cs-fp-missing-exponent`): "A floating point number has mantissa
-  10001111. What exponent, in denary, makes it worth -0.220703125?" The engine tries all 16
-  exponents and needs exactly one; the recheck divides the value by the mantissa's own value and
-  checks the ratio and power the explanation gives.
+- `fp-missing-exponent` (`cs-fp-missing-exponent`): "A floating point number has
+  mantissa 10001111. What exponent, in denary, makes it worth -0.220703125?" The engine tries all
+  16 exponents and needs exactly one; the recheck divides the value by the mantissa's own value
+  and checks the ratio and power the explanation gives.
 - `fp-same-value` (`cs-fp-same-value`, multiple choice): which of three mantissa and exponent
   pairs is worth the same as a normalised number. The right one is the number with its mantissa
   moved right 1 or 2 places (no bits lost) and its exponent raised to match; the others move the
