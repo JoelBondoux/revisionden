@@ -19,6 +19,11 @@ first line that does not follow from the line before (`null` when every step is 
   joined by `or` or commas) with exactly these values.
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
+- `{"expression": "(2x + 1)/((x - 1)(x + 2))", "form": "partial_fractions"}` (S6, 2026-12-15):
+  the final line must pass the `partial_fractions` content check against that fraction (equal
+  to it, written as partial fractions, defined wherever it is), so the fraction copied
+  unchanged is not right. `variable` (one letter, default x) names the letter; it is refused
+  with any other form, and the form is refused with a `mode` or with `solutions`.
 - `{"equation": "y = 2x + 1"}` for an answer that is itself an equation, right in any form
   (`2y = 4x + 2`): only the last line is marked, as the same relation (`app/equation.py`).
 

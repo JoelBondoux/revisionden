@@ -308,7 +308,15 @@ def _expanded(line: Line) -> bool:
     return expand(line.expression) == line.expression
 
 
-def _in_form(line: Line, form: str | None, read=parse) -> bool:
+def _in_form(line: Line, form: str | None, read=parse, expected: dict | None = None) -> bool:
+    if form == "partial_fractions":
+        # The content check itself (app/partial_fractions.py), so live marking and content
+        # checking cannot disagree: equal to the fraction, written as partial fractions, and
+        # defined wherever the fraction is.
+        from app.partial_fractions import partial_fractions
+
+        return partial_fractions({"expression": expected["expression"], "answer": line.text,
+                                  "variable": expected.get("variable", "x")}) is None
     if form in FORMS:
         return in_form(line.text, form)
     if form == "factorised":
@@ -340,7 +348,7 @@ def _final_answer_correct(line: Line, expected: dict, read=parse) -> bool:
     if line.is_equation:
         return False
     return _same_values(line.expression, read(expected["expression"])) and _in_form(
-        line, expected.get("form"), read
+        line, expected.get("form"), read, expected
     )
 
 

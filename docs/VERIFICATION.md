@@ -363,7 +363,10 @@ Two rules hold for every one of these methods:
   section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
   other item send what is sent today. **Until F27 part two lands the app does not send these
   options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
-  wrong. They stay drafts until then.
+  wrong. They stay drafts until then. For a `partial_fractions` item the app also sends
+  `form: "partial_fractions"` (and `variable` when it is not x): the route then marks the final
+  line with the content check itself, so the unsplit fraction is not accepted (engine side
+  S6, 2026-12-15; the app side is F48).
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
