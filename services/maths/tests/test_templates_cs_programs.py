@@ -47,6 +47,12 @@ RECORDS = {
                                "and the base test and step the explanation gives are right.",
     "recursion-unwind": "the program prints those numbers in that order, and the stopping test "
                         "and step the explanation gives are right.",
+    "byref-swapped-calls": "the program prints those two numbers, and the value each call gives "
+                           "its byRef variable, as the explanation states, is right.",
+    "function-nested-call": "the program prints that number, and the inner and outer return "
+                            "values the explanation gives are right.",
+    "function-true-count": "the program prints that count, and the values of i the explanation "
+                           "lists are exactly those that make check return true.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -537,3 +543,51 @@ def test_the_unwinding_prints_in_increasing_order():
         assert item["answer"]["accepted"][0] == ", ".join(out)
         assert [int(x) for x in out] == sorted(int(x) for x in out) and 3 <= len(out) <= 6
         assert item["code"].index("up(n - ") < item["code"].index("print(n)")
+
+
+# Lead 2026-12-15: three more forms on 2.2.1 (d) toward 10 families, each its own family and
+# opening.
+MORE_PARAMS = {"byref-swapped-calls": "cs-byref-swapped",
+               "function-nested-call": "cs-function-nested",
+               "function-true-count": "cs-function-true-count"}
+
+
+@pytest.mark.parametrize("slug", list(MORE_PARAMS))
+def test_each_further_parameter_form_has_its_own_family_and_opening(slug):
+    template = _template(slug)
+    assert template.look_alike == MORE_PARAMS[slug]
+    on_topic = [t for t in PROGRAMS if t.topic == template.topic]
+    openings = {}
+    for t in on_topic:
+        words = " ".join(make_item(t, 1, NOW)["prompt"].lower().split()[:6])
+        openings.setdefault(re.sub(r"\d+", "#", words), set()).add(t.look_alike)
+    assert all(len(f) == 1 for f in openings.values()), openings
+    assert len(on_topic) >= 7
+
+
+def test_the_swapped_calls_change_a_different_variable_each_time():
+    from app.cs import pseudocode
+    for item in generate(_template("byref-swapped-calls"), 7, NOW):
+        code = item["code"]
+        assert "change(x, y)\nchange(y, x)" in code and "a:byRef, b:byVal" in code
+        x, y = (int(v) for v in pseudocode.run(code).output)
+        x0 = int(re.search(r"^x = (\d+)$", code, re.M).group(1))
+        y0 = int(re.search(r"^y = (\d+)$", code, re.M).group(1))
+        assert x != x0 and y != y0
+        assert item["answer"]["accepted"] == [f"{x}, {y}"]
+
+
+def test_the_nested_call_runs_the_inner_function_first():
+    from app.cs import pseudocode
+    for item in generate(_template("function-nested-call"), 7, NOW):
+        inner = re.search(r"^print\(\w+\((\w+)\(", item["code"], re.M).group(1)
+        assert item["explanation"].startswith(f"The inner call runs first: {inner}(")
+        assert item["answer"]["accepted"] == pseudocode.run(item["code"]).output
+
+
+def test_the_true_count_is_the_number_of_values_with_that_remainder():
+    for item in generate(_template("function-true-count"), 7, NOW):
+        k, r = map(int, re.search(r"return n MOD (\d+) == (\d+)", item["code"]).groups())
+        top = int(re.search(r"for i = 1 to (\d+)", item["code"]).group(1))
+        hits = [i for i in range(1, top + 1) if i % k == r]
+        assert item["answer"]["accepted"] == [str(len(hits))] and 3 <= len(hits) <= 6
