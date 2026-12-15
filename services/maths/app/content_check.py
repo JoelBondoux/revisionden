@@ -53,7 +53,7 @@ from sympy import N, Rational, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
-    partial_fractions, polynomial_roots, sequences, trigonometry,
+    partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
@@ -308,6 +308,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **matrices.KINDS,
     **matrix_choice.KINDS,
     **polynomial_roots.KINDS,
+    **vectors.KINDS,
 }
 
 
