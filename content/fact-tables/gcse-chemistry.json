@@ -1,0 +1,2035 @@
+{
+  "subject": "gcse-chemistry",
+  "rows": [
+    {
+      "id": "gcse-chemistry-fact-3-1-1-001",
+      "draft_row": 1,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of water is H2O.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:57:55Z",
+            "notes": "Water is correctly represented by the chemical formula H2O at GCSE level, and learning to write formulae of simple covalent compounds includes common examples such as water. (chatcmpl-Etcgsih1iKqHPst77TycvcT1nagpp)",
+            "statement_sha256": "517028458929f867da7a63ba16b68e2a3286fe54d7f3aacc7d3fa11bccf006e1",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:01Z",
+            "notes": "Water is a simple covalent compound, so knowing its chemical formula is H2O directly addresses the requirement to write the formulae of such compounds using chemical symbols. (I-gaa4XTLfPSjMcP2ZWY4AU)",
+            "statement_sha256": "517028458929f867da7a63ba16b68e2a3286fe54d7f3aacc7d3fa11bccf006e1",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:48Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 1 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "517028458929f867da7a63ba16b68e2a3286fe54d7f3aacc7d3fa11bccf006e1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-002",
+      "draft_row": 2,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of carbon dioxide is CO2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:10Z",
+            "notes": "CO2 is the correct chemical formula for carbon dioxide, and teaching students to use chemical symbols to write the formulae of simple covalent compounds includes examples like carbon dioxide. (chatcmpl-Etch7O4m2zwR7HhtXNztPxEk4869O)",
+            "statement_sha256": "84d23d0c3c4d8ee9a26f53cd742460a69268817e0ca14b05563e5705582ce106",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:17Z",
+            "notes": "Carbon dioxide is a simple covalent compound so knowing its chemical formula directly aligns with the requirement to write the formulae of simple covalent compounds. (Mugaa9ykO8Lj-sAPjpaOwAQ)",
+            "statement_sha256": "84d23d0c3c4d8ee9a26f53cd742460a69268817e0ca14b05563e5705582ce106",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:48Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 2 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "84d23d0c3c4d8ee9a26f53cd742460a69268817e0ca14b05563e5705582ce106"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-003",
+      "draft_row": 3,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of methane is CH4.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:19Z",
+            "notes": "Methane is correctly written as CH4 at GCSE level, and learning to write the formulae of simple covalent compounds clearly includes methane. (chatcmpl-EtchFlmwvRF80tNO01QTaXFZPx6by)",
+            "statement_sha256": "89d762341a610dfc06f0cfd37e6aa125dd76c906a08c2b8c6ad92bf28d95a5ce",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:22Z",
+            "notes": "Methane is a simple covalent compound, so knowing its chemical formula is directly covered by the curriculum statement. (O-gaa5ygDtLT_PUPy8zxmAM)",
+            "statement_sha256": "89d762341a610dfc06f0cfd37e6aa125dd76c906a08c2b8c6ad92bf28d95a5ce",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 3 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "89d762341a610dfc06f0cfd37e6aa125dd76c906a08c2b8c6ad92bf28d95a5ce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-004",
+      "draft_row": 4,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of ammonia is NH3.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:25Z",
+            "notes": "Ammonia is correctly written as NH3 at GCSE level, and knowing and writing the formula of a simple covalent compound is covered by using chemical symbols to write formulae of elements and simple covalent compounds. (chatcmpl-EtchLULsTX1UvFAcoYzZv4s2m2Mxs)",
+            "statement_sha256": "1e6470b42f019719417b0a2737b1dad9c55276fb2fb52467f668e75cbeb5b050",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:28Z",
+            "notes": "Ammonia is a simple covalent compound, so knowing and writing its formula directly aligns with the requirement to write the formulae of such compounds. (Qegaa-fHDLuY_uMPma6Y-QQ)",
+            "statement_sha256": "1e6470b42f019719417b0a2737b1dad9c55276fb2fb52467f668e75cbeb5b050",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 4 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "1e6470b42f019719417b0a2737b1dad9c55276fb2fb52467f668e75cbeb5b050"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-005",
+      "draft_row": 5,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of hydrogen chloride is HCl.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:30Z",
+            "notes": "HCl is the correct chemical formula for hydrogen chloride, and writing the formulae of simple covalent compounds is explicitly covered by the quoted curriculum line. (chatcmpl-EtchQpLlSZJRxZUK9dopLMOV1mzlS)",
+            "statement_sha256": "d0412de14782b9b093b5bba33cf194206aa75d98d7de07823d738a8d277e6639",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:34Z",
+            "notes": "Hydrogen chloride is a simple covalent compound, so identifying its formula as HCl directly matches the requirement to write formulae for simple covalent compounds. (Rugaa-mmD_fSjMcP6In6gAw)",
+            "statement_sha256": "d0412de14782b9b093b5bba33cf194206aa75d98d7de07823d738a8d277e6639",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 5 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "d0412de14782b9b093b5bba33cf194206aa75d98d7de07823d738a8d277e6639"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-006",
+      "draft_row": 6,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of sodium chloride is NaCl.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:36Z",
+            "notes": "NaCl is the correct formula for sodium chloride at GCSE level, and writing the formula of an ionic compound from chemical symbols is exactly covered by the quoted curriculum line. (chatcmpl-EtchWnj18mLen4b4QYHEqAMKnV7jf)",
+            "statement_sha256": "14563593b6b8f961963c8b316f6cef75416083a2d17fb0b61586d65096a1bd23",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:42Z",
+            "notes": "Sodium chloride is a simple ionic compound, so stating its formula directly aligns with the curriculum requirement to write formulae using chemical symbols. (TOgaa6HlHMDQjMcP-Yr6qA4)",
+            "statement_sha256": "14563593b6b8f961963c8b316f6cef75416083a2d17fb0b61586d65096a1bd23",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 6 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "14563593b6b8f961963c8b316f6cef75416083a2d17fb0b61586d65096a1bd23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-007",
+      "draft_row": 7,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of sodium hydroxide is NaOH.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:44Z",
+            "notes": "NaOH is the correct chemical formula for sodium hydroxide, and writing the formula of an ionic compound is directly covered by using chemical symbols to write formulae of simple compounds. (chatcmpl-EtchfeEgqwgikqylRRHWRNhwGi0lG)",
+            "statement_sha256": "cef871519134efc50d1d855481aef2b3d0387c48124c64fb0af2b8e15427cb66",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:48Z",
+            "notes": "Sodium hydroxide is a simple ionic compound, so its formula falls directly under using chemical symbols to write the formulae of simple ionic compounds. (Vegaa_YZuNT6wA_8tsRw)",
+            "statement_sha256": "cef871519134efc50d1d855481aef2b3d0387c48124c64fb0af2b8e15427cb66",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 7 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "cef871519134efc50d1d855481aef2b3d0387c48124c64fb0af2b8e15427cb66"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-008",
+      "draft_row": 8,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of magnesium oxide is MgO.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:50Z",
+            "notes": "Magnesium oxide is correctly represented by the ionic formula MgO, and learning to write formulae of simple ionic compounds from chemical symbols is directly covered by this curriculum line. (chatcmpl-Etchki6lzO0N0P2R8OWCBcMYdFQ25)",
+            "statement_sha256": "b3051205c82f52aaf9016bf5761209c12038b5fe73182779d59a965880f05b6d",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:53Z",
+            "notes": "Magnesium oxide is a simple ionic compound, so writing its formula using chemical symbols falls directly under the curriculum line. (Wugaa8SwG-DcjMcP56v1mA0)",
+            "statement_sha256": "b3051205c82f52aaf9016bf5761209c12038b5fe73182779d59a965880f05b6d",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:49Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 8 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "b3051205c82f52aaf9016bf5761209c12038b5fe73182779d59a965880f05b6d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-009",
+      "draft_row": 9,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of magnesium chloride is MgCl2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:58:56Z",
+            "notes": "MgCl2 is the correct formula for magnesium chloride because magnesium forms Mg2+ ions and chloride forms Cl- ions, and writing such ionic formulae is exactly covered by using chemical symbols to write the formulae of simple ionic compounds. (chatcmpl-EtchqN5LohwZnAzVnyT63JiE9AIrr)",
+            "statement_sha256": "35b41ac9c042b554b866dd0aa7798851754861df17adeec85e406e40393d4204",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:58:59Z",
+            "notes": "Magnesium chloride is a simple ionic compound, so writing its formula falls directly under the requirement to write the formulae of simple ionic compounds. (YOgaa7bHBoS639IPi_mloAI)",
+            "statement_sha256": "35b41ac9c042b554b866dd0aa7798851754861df17adeec85e406e40393d4204",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 9 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "35b41ac9c042b554b866dd0aa7798851754861df17adeec85e406e40393d4204"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-010",
+      "draft_row": 10,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of calcium carbonate is CaCO3.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:01Z",
+            "notes": "CaCO3 is the correct chemical formula for calcium carbonate, and writing the formula of an ionic compound from chemical symbols is directly covered by the quoted curriculum line. (chatcmpl-EtchwcPWCWHf2TeIMHTGw40PL9wSI)",
+            "statement_sha256": "697015321edd588774dbddd6fa2fc926c3e78099317fe7dc6f67332110def2cb",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:05Z",
+            "notes": "Calcium carbonate is a simple ionic compound, so knowing and writing its chemical formula directly aligns with the requirement. (Zegaa4CtI_b8-sAPwI-bgAE)",
+            "statement_sha256": "697015321edd588774dbddd6fa2fc926c3e78099317fe7dc6f67332110def2cb",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 10 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "697015321edd588774dbddd6fa2fc926c3e78099317fe7dc6f67332110def2cb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-011",
+      "draft_row": 11,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of calcium oxide is CaO.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:06Z",
+            "notes": "Calcium oxide is correctly represented by the ionic formula CaO, and writing the formulae of simple ionic compounds is explicitly covered by the cited curriculum line. (chatcmpl-Etci1XtfG9PL5tuDPQxwB6VkCmBQy)",
+            "statement_sha256": "87571cdbb9f1cfc3c4118e251f829d4b4e4a2743c5af3bb7f4c43d4715602bad",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:10Z",
+            "notes": "Calcium oxide is a simple ionic compound, so knowing its chemical formula aligns with the requirement to write formulae for such compounds. (augaa9G_OsDN_PUPtPCZoAQ)",
+            "statement_sha256": "87571cdbb9f1cfc3c4118e251f829d4b4e4a2743c5af3bb7f4c43d4715602bad",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 11 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "87571cdbb9f1cfc3c4118e251f829d4b4e4a2743c5af3bb7f4c43d4715602bad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-012",
+      "draft_row": 12,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of calcium chloride is CaCl2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:12Z",
+            "notes": "Calcium chloride is correctly written as CaCl2 because calcium forms Ca2+ ions and chloride forms Cl- ions, and writing formulae of simple ionic compounds is directly covered by this curriculum line. (chatcmpl-Etci65ETYvyTOgDVCxTGOZuqJHxt1)",
+            "statement_sha256": "f16b876530d88ed07006317558f896584abd4ced817c08c91fdcd0ea81395cb7",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:15Z",
+            "notes": "Calcium chloride is a simple ionic compound, so deriving and writing its formula is directly covered by this curriculum statement. (cOgaa7ToD82X_uMPjZaf-Ao)",
+            "statement_sha256": "f16b876530d88ed07006317558f896584abd4ced817c08c91fdcd0ea81395cb7",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 12 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "f16b876530d88ed07006317558f896584abd4ced817c08c91fdcd0ea81395cb7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-013",
+      "draft_row": 13,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of sulfuric acid is H2SO4.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:17Z",
+            "notes": "H2SO4 is the correct formula for sulfuric acid at GCSE level, and writing/recognising this chemical formula fits the requirement to use chemical symbols to write formulae of substances, including common acids and compounds. (chatcmpl-EtciB9bsbRdzEAe7E9TJ2FX9kL89V)",
+            "statement_sha256": "8c73c84453b7982996d681b462fb9c801b83a3c447f0483732f42fb0a7d84425",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:22Z",
+            "notes": "Sulfuric acid is a common compound, and writing its formula is a standard requirement when learning to use chemical symbols for compounds. (degaa97lM5XZ39IPk--EsAc)",
+            "statement_sha256": "8c73c84453b7982996d681b462fb9c801b83a3c447f0483732f42fb0a7d84425",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 13 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "8c73c84453b7982996d681b462fb9c801b83a3c447f0483732f42fb0a7d84425"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-014",
+      "draft_row": 14,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of copper(II) oxide is CuO.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:24Z",
+            "notes": "CuO is the correct formula for copper(II) oxide, and writing the formula of an ionic compound from its chemical symbols is directly covered by the cited curriculum line. (chatcmpl-EtciJBJAfY9JLgAT816h8aB6XXyDh)",
+            "statement_sha256": "c32c335bba2b41a82ce011363fd6015aff8402463e112d19063e7b7313e4a1e2",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:28Z",
+            "notes": "Copper(II) oxide is a simple ionic compound, and the curriculum requires students to use chemical symbols to write the formulae of such compounds. (fegaa5nUAa7Z39IP_tWy4Q0)",
+            "statement_sha256": "c32c335bba2b41a82ce011363fd6015aff8402463e112d19063e7b7313e4a1e2",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:50Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 14 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "c32c335bba2b41a82ce011363fd6015aff8402463e112d19063e7b7313e4a1e2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-015",
+      "draft_row": 15,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of copper(II) sulfate is CuSO4.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:30Z",
+            "notes": "CuSO4 is the correct formula for copper(II) sulfate at GCSE level, and writing the formula of this ionic compound is covered by using chemical symbols to write formulae of ionic compounds. (chatcmpl-EtciOIIOFARVyZbdO9CPM7IeQtzAO)",
+            "statement_sha256": "feb45bac360e743a35bdcd7e5048476f2aecc413c70ea39064640d6055ea7cfb",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:36Z",
+            "notes": "Copper(II) sulfate is a standard ionic compound, so knowing its chemical formula directly demonstrates the ability to write the formulae of simple ionic compounds. (gugaa472Er7TjrEPt-yPgQU)",
+            "statement_sha256": "feb45bac360e743a35bdcd7e5048476f2aecc413c70ea39064640d6055ea7cfb",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 15 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "feb45bac360e743a35bdcd7e5048476f2aecc413c70ea39064640d6055ea7cfb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-016",
+      "draft_row": 16,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of aluminium oxide is Al2O3.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:38Z",
+            "notes": "Aluminium oxide is correctly written as Al2O3 at GCSE level, and writing the formula of an ionic compound from chemical symbols is directly covered by the curriculum line on formulae of elements and simple covalent and ionic compounds. (chatcmpl-EtciXbCNut07pzyYqnSNGcjgRaCzL)",
+            "statement_sha256": "4f79aafe31f1c5cd3e123fc319b463e2edc92edae67857320698da130f7b1d2a",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:43Z",
+            "notes": "Aluminium oxide is a simple ionic compound, so knowing its chemical formula directly aligns with the requirement to write the formulae of simple ionic compounds. (iugaa_rXL7_N_PUP9J3KyAo)",
+            "statement_sha256": "4f79aafe31f1c5cd3e123fc319b463e2edc92edae67857320698da130f7b1d2a",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 16 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "4f79aafe31f1c5cd3e123fc319b463e2edc92edae67857320698da130f7b1d2a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-017",
+      "draft_row": 17,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of ethene is C2H4.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:45Z",
+            "notes": "Ethene is correctly given the molecular formula C2H4 at GCSE level, and writing/recognising this molecular formula fits the curriculum line about using chemical symbols to write formulae of simple covalent compounds. (chatcmpl-EtcidyS0GHkGN2tHpzwIfgmgPGjpF)",
+            "statement_sha256": "9494340fd622645533723fea0be7b5d8a03004ea505ef922c8f02eedaaca2bcd",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:52Z",
+            "notes": "Ethene is a simple covalent compound, so stating its chemical formula as C2H4 directly exemplifies using chemical symbols to write the formulae of simple covalent compounds. (kegaa9G-B6-7sOIPtsPimQc)",
+            "statement_sha256": "9494340fd622645533723fea0be7b5d8a03004ea505ef922c8f02eedaaca2bcd",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 17 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "9494340fd622645533723fea0be7b5d8a03004ea505ef922c8f02eedaaca2bcd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-018",
+      "draft_row": 18,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of ethanol is C2H5OH.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T17:59:53Z",
+            "notes": "Ethanol is correctly written as C2H5OH at GCSE level, and writing the formula of a simple covalent compound fits the curriculum line about using chemical symbols to write formulae. (chatcmpl-EtcimliszkrU6yFKOaBXas72BnLlY)",
+            "statement_sha256": "fa2bd1accd3a8fc082f4bb2614cee3d5140b3632e88e2b346c67893c408e3730",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T17:59:59Z",
+            "notes": "Ethanol is a simple covalent compound, and the statement demonstrates writing its formula using chemical symbols. (mugaa4_eBMCV_uMP-K68yQk)",
+            "statement_sha256": "fa2bd1accd3a8fc082f4bb2614cee3d5140b3632e88e2b346c67893c408e3730",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 18 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "fa2bd1accd3a8fc082f4bb2614cee3d5140b3632e88e2b346c67893c408e3730"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-019",
+      "draft_row": 19,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of hydrogen is H2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:00Z",
+            "notes": "At GCSE level hydrogen is taught as a diatomic element, so its formula is H2, and writing the formula of an element is directly covered by using chemical symbols to write formulae of elements. (chatcmpl-EtcitEKlXBz5lNr8f05uxVQlG9qnh)",
+            "statement_sha256": "cd6f3da56255397dc069e06c7b8e4d2b83d865959942db375d7e8e408a93d62c",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:05Z",
+            "notes": "Writing the diatomic formula for hydrogen gas directly demonstrates using chemical symbols to write the formula of an element. (oOgaa7nrMIS639IPi_mloAI)",
+            "statement_sha256": "cd6f3da56255397dc069e06c7b8e4d2b83d865959942db375d7e8e408a93d62c",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:51Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 19 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "cd6f3da56255397dc069e06c7b8e4d2b83d865959942db375d7e8e408a93d62c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-020",
+      "draft_row": 20,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of oxygen is O2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:07Z",
+            "notes": "At GCSE level oxygen is taught as a diatomic element with the formula O₂, and this is directly covered by using chemical symbols to write the formulae of elements. (chatcmpl-EtcizgzORNGuoQpVEaC2S0Spbs9W7)",
+            "statement_sha256": "965e0e7b34431bf8f84e1b774f4a73eec74503be6181743560e886fb50d74541",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:10Z",
+            "notes": "Writing the formula of elemental oxygen as O2 directly applies the use of chemical symbols to write the formula of an element. (p-gaa-33DsaM_PUPsY6ukA0)",
+            "statement_sha256": "965e0e7b34431bf8f84e1b774f4a73eec74503be6181743560e886fb50d74541",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 20 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "965e0e7b34431bf8f84e1b774f4a73eec74503be6181743560e886fb50d74541"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-1-021",
+      "draft_row": 21,
+      "topic": "gcse-chemistry-3-1-1",
+      "statement": "The formula of nitrogen is N2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use chemical symbols to write the formulae of elements and simple covalent and ionic compounds",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:12Z",
+            "notes": "At GCSE, nitrogen is taught as a diatomic element in its standard molecular form, so its formula is N2; this is directly covered by learning to use chemical symbols to write the formulae of elements. (chatcmpl-Etcj4kzmuDceV0n3ME23Yo533IxbQ)",
+            "statement_sha256": "ebc0967b83da2efe79b89767c8da7a1b69e9805174868637068b44e2d60e7103",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:17Z",
+            "notes": "Knowing that elemental nitrogen exists as a diatomic molecule and writing its formula as N2 directly aligns with the requirement to write the formulae of elements. (rOgaa_miKYWu_PUPwqXe0AY)",
+            "statement_sha256": "ebc0967b83da2efe79b89767c8da7a1b69e9805174868637068b44e2d60e7103",
+            "scope_quote_sha256": "43c04d749d376603b8518184cb4fc0f60aa914813e2bc1594098085917b6a295"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "49a8b437e3b6ebef2c58f9366758a1ff79d39f139e2332584db85353bfb2f9a2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 21 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "ebc0967b83da2efe79b89767c8da7a1b69e9805174868637068b44e2d60e7103"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-001",
+      "draft_row": 23,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for magnesium burning in oxygen is 2Mg + O2 → 2MgO.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:28Z",
+            "notes": "2Mg + O2 → 2MgO is the correct balanced equation for magnesium reacting with oxygen, and writing or recognising such balanced chemical equations is directly covered by the cited curriculum line. (chatcmpl-EtcjLNhr2HVErdF11vv70NyILzgUK)",
+            "statement_sha256": "fab4eba778026857c54c65ab51c9b11cc7a8dee687d539f07a1f7a289c7a8207",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:32Z",
+            "notes": "The statement correctly provides the balanced equation for a common reaction, directly demonstrating the use of element symbols and the conservation of mass to write balanced chemical equations. (vOgaa76JMPzS_PUPwoaP0A8)",
+            "statement_sha256": "fab4eba778026857c54c65ab51c9b11cc7a8dee687d539f07a1f7a289c7a8207",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 23 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "fab4eba778026857c54c65ab51c9b11cc7a8dee687d539f07a1f7a289c7a8207"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-002",
+      "draft_row": 24,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for the thermal decomposition of calcium carbonate is CaCO3 → CaO + CO2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:34Z",
+            "notes": "This is the correctly balanced symbol equation for the thermal decomposition of calcium carbonate, and writing or recognising such balanced chemical equations is directly covered by the quoted curriculum line. (chatcmpl-EtcjRTnYL8dyM1E49ygaZUlud5KD4)",
+            "statement_sha256": "e7b411484137b02400aa9c73e619586558d93ef8ded22d252f1343b0461300f2",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:39Z",
+            "notes": "The statement provides a correctly balanced chemical equation using the standard chemical formulae for the decomposition of a common compound, directly aligning with the curriculum requirement. (wugaa4mEMKac_uMP09yp-Q8)",
+            "statement_sha256": "e7b411484137b02400aa9c73e619586558d93ef8ded22d252f1343b0461300f2",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 24 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "e7b411484137b02400aa9c73e619586558d93ef8ded22d252f1343b0461300f2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-003",
+      "draft_row": 25,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for the complete combustion of methane is CH4 + 2O2 → CO2 + 2H2O.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:41Z",
+            "notes": "This is the correct balanced symbol equation for complete combustion of methane, and writing or recognising such balanced chemical equations is directly covered by the curriculum line about using conservation of mass to write balanced equations. (chatcmpl-EtcjXCHzbt0QfEek7X8sTjcj1KecS)",
+            "statement_sha256": "17673df48e0ca837a7aa873417722e13cf1db32261815e01a07b619fb0b3125f",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:48Z",
+            "notes": "The statement correctly provides a balanced chemical equation for a common chemical reaction, directly demonstrating the use of chemical formulas and the conservation of mass. (yegaa-GsL-nRjMcPlrGo8A4)",
+            "statement_sha256": "17673df48e0ca837a7aa873417722e13cf1db32261815e01a07b619fb0b3125f",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 25 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "17673df48e0ca837a7aa873417722e13cf1db32261815e01a07b619fb0b3125f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-004",
+      "draft_row": 26,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N2 + 3H2 ⇌ 2NH3.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:50Z",
+            "notes": "This is the correct balanced reversible equation for the Haber process, and teaching pupils to write and recognise such balanced chemical equations is directly covered by the curriculum line on using formulae and conservation of mass to write balanced equations. (chatcmpl-Etcjg9cViFKHBxTJA99bsoyrL9NIq)",
+            "statement_sha256": "ebe771e404391f4e1cad01f17be435d195af8f16aaa433de1af5f8afb1fe0f5f",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:00:54Z",
+            "notes": "The statement provides a balanced chemical equation for a common reaction, which directly aligns with the requirement to write balanced chemical equations using symbols of common elements and compounds. (0ugaa9OfGuDU_uMPpPydwAo)",
+            "statement_sha256": "ebe771e404391f4e1cad01f17be435d195af8f16aaa433de1af5f8afb1fe0f5f",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:52Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 26 is word for word the statement shown. Recorded by the lead. The owner noted for this row that the reversible arrow is the preferred form because the Haber process is an equilibrium reaction; the statement already uses it and is unchanged.",
+            "statement_sha256": "ebe771e404391f4e1cad01f17be435d195af8f16aaa433de1af5f8afb1fe0f5f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-005",
+      "draft_row": 27,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:00:56Z",
+            "notes": "This is the standard balanced neutralisation equation for hydrochloric acid and sodium hydroxide, and writing or recognising such balanced chemical equations is directly covered by the quoted curriculum line. (chatcmpl-EtcjmNXUetC5Yoa5JbvdApUzmsz3Y)",
+            "statement_sha256": "6e175601fddca8b7cbc221f9ae52f495aec91c9cd6807c5b2187064599307080",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:01:02Z",
+            "notes": "The statement provides a completely correct and balanced chemical equation for a common neutralisation reaction, directly aligning with the requirement to write balanced chemical equations using the symbols of common compounds. (2Ogaa_uJDrqBjrEP8oy-wA4)",
+            "statement_sha256": "6e175601fddca8b7cbc221f9ae52f495aec91c9cd6807c5b2187064599307080",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 27 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "6e175601fddca8b7cbc221f9ae52f495aec91c9cd6807c5b2187064599307080"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-006",
+      "draft_row": 28,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for magnesium reacting with hydrochloric acid is Mg + 2HCl → MgCl2 + H2.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:01:04Z",
+            "notes": "This is the correct balanced equation for magnesium reacting with hydrochloric acid, and writing or checking such balanced chemical equations is directly covered by the curriculum line about using formulae and conservation of mass to write balanced equations. (chatcmpl-EtcjuhBsNpg1GCcTqIG7ZQzAdXMj2)",
+            "statement_sha256": "6ffc69c144290bf5d79ee50281900a79b4bb6cb233603bd58b3c35e79bc64c76",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:01:09Z",
+            "notes": "The statement correctly provides a balanced chemical equation for a reaction involving a common element and compound, which directly aligns with the requirement to write balanced chemical equations. (4Ogaa7v3EcvMjrEP8rje2Qs)",
+            "statement_sha256": "6ffc69c144290bf5d79ee50281900a79b4bb6cb233603bd58b3c35e79bc64c76",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 28 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "6ffc69c144290bf5d79ee50281900a79b4bb6cb233603bd58b3c35e79bc64c76"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-007",
+      "draft_row": 29,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:01:11Z",
+            "notes": "This is the correct balanced neutralisation equation for copper(II) oxide and sulfuric acid, and writing or recognising such balanced chemical equations is directly covered by the curriculum line about using formulae and balanced equations. (chatcmpl-Etck1p1TrTATRbgEI0I4jY7OnNyYr)",
+            "statement_sha256": "53636f6445b0db0b852546289d943ff2e622670cf7026733d8472c392dd2e09d",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:01:20Z",
+            "notes": "The statement provides a correctly balanced chemical equation using the formulae of common compounds, which directly demonstrates the required skill. (5-gaa7i-K_rZ-8YPrfXNmAs)",
+            "statement_sha256": "53636f6445b0db0b852546289d943ff2e622670cf7026733d8472c392dd2e09d",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 29 is word for word the statement shown. Recorded by the lead.",
+            "statement_sha256": "53636f6445b0db0b852546289d943ff2e622670cf7026733d8472c392dd2e09d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-3-008",
+      "draft_row": 30,
+      "topic": "gcse-chemistry-3-1-3",
+      "statement": "The balanced equation for ethene reacting with steam to make ethanol is C2H4 + H2O → C2H5OH.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 23)",
+          "quote": "use the names and symbols of common elements and compounds and the principle of conservation of mass to write formulae and balanced chemical equations and half equations",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-10",
+        "sources": ["dfe"]
+      },
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-10T18:01:22Z",
+            "notes": "This equation is balanced and correctly represents hydration of ethene to ethanol, and writing/checking such balanced chemical equations is directly covered by the curriculum line about using conservation of mass to write formulae and balanced chemical equations. (chatcmpl-EtckD6CSiQO1jMaZeHEMT8x4qPWht)",
+            "statement_sha256": "6a4fe0a3cf8c2e7c1cab045aa57cffcd424d323834e8c914b9f6d2f64520d21e",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:gemini-3.1-pro-preview",
+            "tool_version": "gemini-3.1-pro-preview",
+            "at": "2026-12-10T18:01:27Z",
+            "notes": "The statement provides a correctly balanced chemical equation using chemical formulas, directly applying the principle of conservation of mass as required by the curriculum. (8ugaa-aaOubX-8YPmpDxkQs)",
+            "statement_sha256": "6a4fe0a3cf8c2e7c1cab045aa57cffcd424d323834e8c914b9f6d2f64520d21e",
+            "scope_quote_sha256": "457306e650f5d214e5dea68ac24971c2bcc581327c14669dfcbd3ea9e2762235"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-10T18:20:53Z",
+            "notes": "citation 1: found on page 23",
+            "quotes_sha256": "4779a9011c30dbcf1011030c8cca336a5c1269c9630f471a2a605786e0845118"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-10",
+            "at": "2026-12-10T18:20:00Z",
+            "notes": "Owner review in the lead session, 2026-12-10 about 18:20 UTC: the owner read the 30 draft rows on a review page and replied \"Approve rows 1-21 and 23-30 as worded\"; draft row 30 is word for word the statement shown. Recorded by the lead. The owner noted for this row that ethanol may be written as C2H5OH or C2H6O and that both are chemically equivalent; the statement keeps C2H5OH and is unchanged, and marking treats C2H6O as the same formula.",
+            "statement_sha256": "6a4fe0a3cf8c2e7c1cab045aa57cffcd424d323834e8c914b9f6d2f64520d21e"
+          }
+        ]
+      }
+    }
+  ]
+}

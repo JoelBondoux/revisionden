@@ -106,7 +106,9 @@ def test_stationary_points_are_only_where_the_function_itself_is_defined():
     ("integral", {"function": "1/x", "lower": "-1", "upper": "1", "answer": "0"}),
     ("integral", {"function": "1/x^2", "lower": "-1", "upper": "1", "answer": "-2"}),
     ("integral", {"function": "ln(x)", "lower": "-2", "upper": "-1", "answer": "0"}),
-    ("integral", {"function": "1/sqrt(x)", "lower": "0", "upper": "1", "answer": "2"}),
+    # 1/sqrt(x) from 0 to 1 was here: it is an improper integral that converges (to 2), and is
+    # accepted since improper integrals are checked (tests/test_calculus_improper.py, which also
+    # holds the ones that do not converge).
     ("compose", {"functions": {"f": "ln(x)", "g": "x - 5"}, "composite": "fg", "at": "1",
                  "answer": "0"}),
     ("parametric_derivative", {"x": "ln(t)", "y": "t^2", "at": "-1", "answer": "2"}),
@@ -130,7 +132,8 @@ def test_values_inside_the_domain_still_work():
 
 
 def test_a_point_that_is_not_a_plain_number_is_an_error():
-    assert "not defined" in error("derivative", function="x^2", at="a", answer="2a")
+    assert "must be a number" in error("derivative", function="x^2", at="a", answer="2a")
+    assert "must be a number" in error("derivative", function="x^2", at="1 + 0/a", answer="2")
 
 
 # --- the same two rules for differential equations ---------------------------------------------

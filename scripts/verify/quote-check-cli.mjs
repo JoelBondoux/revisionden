@@ -1,14 +1,15 @@
 #!/usr/bin/env node
-// pnpm content:quote-check [--content <dir>] [--only <id>] [--write] [--refresh] [--json]
+// pnpm content:quote-check [--content <dir>] [--only <id>] [--write [--all]] [--refresh] [--json]
 // Fetches every cited source (official hosts only), confirms each quote at its stated location
-// and prints the result. --write records the quote-check and source SHA-256 in draft content.
+// and prints the result. --write records the quote-check and source SHA-256 in draft content;
+// over the whole folder it needs --all (otherwise use --only <id>).
 // Sources are cached outside the repository (REVISIONDEN_SOURCE_CACHE, default
 // ~/.cache/revisionden/sources): exam board documents are never committed.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadContent } from '../content/validate.mjs';
-import { replaceInFile } from './content-files.mjs';
+import { replaceInFile, wholeFolderWriteAllowed } from './content-files.mjs';
 import { entriesOf } from './record.mjs';
 import { applyQuoteCheck, quoteCheckContent } from './quote-check.mjs';
 import { createSourceStore, REPO_ROOT } from './sources.mjs';
@@ -31,6 +32,7 @@ export async function run(argv, deps = {}) {
         content: { type: 'string' },
         only: { type: 'string' },
         write: { type: 'boolean' },
+        all: { type: 'boolean' },
         refresh: { type: 'boolean' },
         json: { type: 'boolean' },
       },
@@ -40,9 +42,14 @@ export async function run(argv, deps = {}) {
     return 2;
   }
   const root = resolve(values.content ?? `${REPO_ROOT}/content`);
+  const content = await loadContent(root);
+  const writable = [...entriesOf(content)].filter(
+    (e) => e.citations.length && e.data.verification?.status !== 'verified',
+  );
+  if (!wholeFolderWriteAllowed(values, writable, { err, noun: ['entry', 'entries'] })) return 2;
   const base = deps.store ?? createSourceStore();
   const store = values.refresh ? { get: (url) => base.get(url, { refresh: true }) } : base;
-  const results = await quoteCheckContent(await loadContent(root), {
+  const results = await quoteCheckContent(content, {
     store,
     now,
     only: values.only,
@@ -68,9 +75,9 @@ export async function run(argv, deps = {}) {
   }
 
   if (values.write) {
-    const content = await loadContent(root);
+    const fresh = await loadContent(root);
     for (const r of results) {
-      const data = [...entriesOf(content, { only: r.id })].find((e) => e.kind === r.kind).data;
+      const data = [...entriesOf(fresh, { only: r.id })].find((e) => e.kind === r.kind).data;
       try {
         await replaceInFile(root, r.file, applyQuoteCheck(data, r));
       } catch (e) {

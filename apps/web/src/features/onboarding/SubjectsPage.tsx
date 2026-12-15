@@ -344,7 +344,7 @@ export function SubjectsPage() {
   const [error, setError] = useState<string>();
   const views = useSubjectViews();
   // W36 part 2: an existing study pair, as the server reports it (`clashesWith`).
-  const clash = reportedClash(subjects);
+  const clash = reportedClash(subjects, views);
   const studyIds = subjects.filter((s) => enrolmentKind(s) === 'study').map((s) => s.subjectId);
 
   const reload = useCallback(

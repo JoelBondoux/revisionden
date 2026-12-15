@@ -9,7 +9,7 @@
 import { Hono } from 'hono';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 import { z } from 'zod';
-import { createRng, selectRecallItems, type Candidate } from '@revisionden/core';
+import { createRng, lookAlikeGroup, selectRecallItems, type Candidate } from '@revisionden/core';
 import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { selectableItem, toLearnItem } from '../learning/items';
@@ -57,6 +57,7 @@ export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDep
       itemId: s.item.id,
       topicId: s.item.topicId,
       kind: 'question',
+      group: lookAlikeGroup(s.item),
     }));
     const picked = selectRecallItems({
       lessonTopicIds,

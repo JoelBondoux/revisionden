@@ -1,0 +1,779 @@
+[
+  {
+    "id": "alevel-fm-c2-0001",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c2-lp-identity-matrix",
+    "expected_seconds": 25,
+    "prompt": "Which of these is the 2 × 2 identity matrix I?",
+    "options": [
+      "Rows (1, 1) and (1, 1)",
+      "Rows (0, 1) and (1, 0)",
+      "Rows (1, 0) and (0, 1)",
+      "Rows (0, 0) and (0, 0)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "M": "identity(2)"
+      },
+      "options": [
+        ["[[1, 1], [1, 1]] = M"],
+        ["[[0, 1], [1, 0]] = M"],
+        ["[[1, 0], [0, 1]] = M"],
+        ["[[0, 0], [0, 0]] = M"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "The identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0) and (0, 1). Multiplying by it leaves a matrix unchanged.",
+    "hint": "The identity matrix leaves any matrix unchanged when you multiply by it. It has 1s down one diagonal and 0s elsewhere.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.3 (page 15)",
+        "quote": "identity matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: rows (1, 0) and (0, 1) leave sample matrices unchanged on both sides; the other options do not. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:05Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:40Z",
+          "notes": "unsupported_claim (hint): The hint states that the identity matrix 'leaves any matrix unchanged when you multiply by it' and that it 'has 1s down one diagonal and 0s elsewhere'. The quoted sources only support 'Understand and use zero and identity matrices' and the notation term 'identity matrix'; they do not explicitly state these properties, so these factual claims are not backed by the provided sources.; unsupported_claim (explanation): The explanation states that the identity matrix has 1s on the leading diagonal and 0s everywhere else, and that multiplying by it leaves a matrix unchanged. These are correct mathematical properties, but they are not explicitly supported by the quoted sources provided."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0002",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c2-lp-identity-matrix",
+    "expected_seconds": 25,
+    "prompt": "A is any 2 × 2 matrix and I is the 2 × 2 identity matrix. What is AI?",
+    "options": ["A", "I", "The zero matrix", "2A"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * identity(2) = A"],
+        ["A * identity(2) = identity(2)"],
+        ["A * identity(2) = zero(2)"],
+        ["A * identity(2) = 2 * A"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Multiplying by the identity matrix leaves a matrix unchanged, just as multiplying a number by 1 does. So AI = A (and IA = A too).",
+    "hint": "The identity matrix does for matrix multiplication what the number 1 does for ordinary multiplication.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.3 (page 15)",
+        "quote": "identity matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: AI = A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:09Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:07Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:41Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0003",
+    "topic": "alevel-fm-core-c2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c2-lp-identity-matrix",
+    "expected_seconds": 45,
+    "prompt": "A is the 2 × 2 matrix with rows (3, 7) and (-2, 5) and I is the 2 × 2 identity matrix. Find the entry in row 2, column 1 of IA.",
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "expression": "entry([[1, 0], [0, 1]] * [[3, 7], [-2, 5]], 2, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Row 2 of I is (0, 1) and column 1 of A is (3, -2), so the entry is 0 × 3 + 1 × (-2) = -2. This is just the row 2, column 1 entry of A, because IA = A.",
+    "hint": "You can multiply row 2 of I by column 1 of A. Or think about what multiplying by I does to A.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.3 (page 15)",
+        "quote": "identity matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: (IA) row 2, column 1 = -2. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:09Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:08Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0004",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c2-lp-identity-matrix",
+    "expected_seconds": 30,
+    "prompt": "Which of these is the 3 × 3 identity matrix?",
+    "options": [
+      "Rows (1, 1, 1), (1, 1, 1) and (1, 1, 1)",
+      "Rows (1, 0, 0), (0, 1, 0) and (0, 0, 1)",
+      "Rows (0, 0, 1), (0, 1, 0) and (1, 0, 0)",
+      "Rows (0, 0, 0), (0, 0, 0) and (0, 0, 0)"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "M": "identity(3)"
+      },
+      "options": [
+        ["[[1, 1, 1], [1, 1, 1], [1, 1, 1]] = M"],
+        ["[[1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
+        ["[[0, 0, 1], [0, 1, 0], [1, 0, 0]] = M"],
+        ["[[0, 0, 0], [0, 0, 0], [0, 0, 0]] = M"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "The 3 × 3 identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0, 0), (0, 1, 0) and (0, 0, 1).",
+    "hint": "It has the same pattern as the 2 × 2 identity matrix: 1s down the leading diagonal and 0s elsewhere.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.3 (page 15)",
+        "quote": "identity matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: the 3 × 3 matrix with 1s on the leading diagonal leaves a sample matrix unchanged; the anti-diagonal option does not. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:09Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:10Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:43Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0005",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c2-lp-zero-matrix",
+    "expected_seconds": 25,
+    "prompt": "A is any 2 × 2 matrix and 0 is the 2 × 2 zero matrix. What is A + 0?",
+    "options": ["A", "The zero matrix", "The identity matrix", "2A"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A + zero(2) = A"],
+        ["A + zero(2) = zero(2)"],
+        ["A + zero(2) = identity(2)"],
+        ["A + zero(2) = 2 * A"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Every entry of the zero matrix is 0, and matrices are added entry by entry. Adding 0 to each entry of A changes nothing, so A + 0 = A.",
+    "hint": "Every entry of the zero matrix is 0. What happens when you add 0 to each entry of A?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.2 (page 15)",
+        "quote": "zero matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A + 0 = A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:09Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0006",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c2-lp-zero-matrix",
+    "expected_seconds": 30,
+    "prompt": "A is any 2 × 2 matrix and 0 is the 2 × 2 zero matrix. What is the product A0?",
+    "options": ["The zero matrix", "A", "The identity matrix", "It cannot be worked out"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * zero(2) = zero(2)"],
+        ["A * zero(2) = A"],
+        ["A * zero(2) = identity(2)"],
+        ["not defined(A * zero(2))"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Each entry of the product is a row of A times a column of the zero matrix. Every term is something times 0, so every entry is 0: the product is the zero matrix.",
+    "hint": "Each entry of the product is a row of A times a column whose entries are all 0. What does every term come to?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.2 (page 15)",
+        "quote": "zero matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A0 = 0. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:10Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:45Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c2-0007",
+    "topic": "alevel-fm-core-c2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c2-lp-zero-matrix",
+    "expected_seconds": 90,
+    "prompt": "A is the 2 × 2 matrix with rows (2, 4) and (1, 2). B is the 2 × 2 matrix with rows (2, -4) and (-1, 2). Which statement about AB is true?",
+    "options": [
+      "AB is the identity matrix",
+      "AB cannot be the zero matrix, because neither A nor B is the zero matrix",
+      "AB has rows (4, -16) and (-1, 4)",
+      "AB is the zero matrix, even though neither A nor B is the zero matrix"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[2, 4], [1, 2]]",
+        "B": "[[2, -4], [-1, 2]]"
+      },
+      "options": [
+        ["A * B = identity(2)"],
+        ["A * B != zero(2)"],
+        ["A * B = [[4, -16], [-1, 4]]"],
+        ["A * B = zero(2)", "A != zero(2)", "B != zero(2)"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Row 1 of A: 2 × 2 + 4 × (-1) = 0 and 2 × (-4) + 4 × 2 = 0. Row 2 of A: 1 × 2 + 2 × (-1) = 0 and 1 × (-4) + 2 × 2 = 0. So AB is the zero matrix, although neither A nor B is zero.",
+    "hint": "Work out AB row by column. With matrices, a product can be zero in a way that never happens with ordinary numbers.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+        "quote": "Understand and use zero and identity matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.2 (page 15)",
+        "quote": "zero matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: AB = 0 with A and B both non-zero. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:10Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:14Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:48Z",
+          "notes": "unsupported_claim (hint): The hint states, \"With matrices, a product can be zero in a way that never happens with ordinary numbers.\" This is a new factual claim about matrix multiplication versus ordinary numbers, but the cited sources only support understanding and using zero and identity matrices, and the term zero matrix. They do not support this broader claim.; unsupported_claim (explanation): The explanation states, \"So AB is the zero matrix, although neither A nor B is zero.\" The conclusion that neither matrix is the zero matrix is true from the given matrices, but this claim is not backed by the quoted official sources, which only support understanding and using zero and identity matrices and the notation 'zero matrix'."
+        }
+      ]
+    }
+  }
+]

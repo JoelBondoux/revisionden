@@ -899,7 +899,12 @@ test('every bank item passes with its own key, and fails with its letter or form
       if (dropped && (await blind(item, dropped)).result === 'pass')
         wrong.push(`${item.id} "${dropped}"`);
     }
-    if (item.type === 'worked_maths' && typeof item.answer.expression === 'string') {
+    // Worked answers that opt in to complex mode or matrices (S7) are decided by the maths engine
+    // alone and fail closed without it; this sweep runs with no engine, so they have their own
+    // sweep with the real one in scripts/content/blind-answer-engine.test.mjs. Numeric items that
+    // opt in are still compared as numbers, so they stay in this sweep.
+    const engineOnly = item.type === 'worked_maths' && item.verify?.mode !== undefined;
+    if (!engineOnly && item.type === 'worked_maths' && typeof item.answer.expression === 'string') {
       if ((await blind(item, item.answer.expression)).result !== 'pass') own.push(item.id);
       const form = item.answer.form ?? item.verify?.form;
       const decimal = form && /fraction/.test(form) ? asDecimal(item.answer.expression) : null;

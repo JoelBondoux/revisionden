@@ -31,6 +31,8 @@ const QUANTITY_DIMS = {
   power: D(2, 1, -3),
   pressure: D(-1, 1, -2),
   density: D(-3, 1),
+  // S8: a concentration by mass (g/dm³) has the dimension of density, so it comes after it.
+  mass_concentration: D(-3, 1),
   frequency: D(0, 0, -1),
   current: D(0, 0, 0, 1),
   charge: D(0, 0, 1, 1),
@@ -43,6 +45,10 @@ const QUANTITY_DIMS = {
   // error message names a unit by the first quantity of its dimension.
   moment: D(2, 1, -2),
   spring_constant: D(0, 1, -2),
+  // S8: energy per kilogram (J/kg), for a change of state.
+  specific_latent_heat: D(2, 0, -2),
+  // S8: force per kilogram (N/kg). It has the dimension of acceleration, so it comes after it.
+  gravitational_field_strength: D(1, 0, -2),
   money: D(0, 0, 0, 0, 0, 0, 0, 1),
   ratio: NONE,
   angle: NONE,

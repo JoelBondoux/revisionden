@@ -150,26 +150,33 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   potential energy passed only one run of two while its statement still began "In a gravity
   field," (words the short quote does not contain); the lead ruled to drop them, and the
   earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
-- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Signed off by the owner on 2026-12-08; the lead recorded a `human-approval` check on each
+  (#671), so all 28 are verified.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 210 draft template items from 42 templates (14 equations, each asked three ways). Batch 1:
+- 300 draft template items from 60 templates (20 relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
   difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
   power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
   pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
-  potential difference. `docs/TEMPLATES.md`, preview
+  potential difference. Decimals batch: force = extension × spring constant, and potential
+  difference and charge flow again with a current to one decimal place. Sixth batch
+  (2026-12-11): moment = force × distance (separate-only) and thermal energy for a change of
+  state = mass × specific latent heat, with no material named. Seventh batch (2026-12-15):
+  weight = mass × gravitational field strength, with the field strength given in the question
+  and no planet named. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
-  exact on all 210. Engine check, recheck and units check pass on all 210.
-- Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
-- Still to do before any can be released: the standard results' sign-off, the tier flags'
-  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+  exact on all 255. Engine check, recheck and units check pass on all 255.
+- Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
+  AQA document, no AQA wording, no constants.
+- Still to do before any can be released: the tier flags' sign-off (the
+  equations' sign-off is done), the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
 
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
@@ -193,15 +200,38 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
   calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
   (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
-  owner signed off all 22 chemistry results the same day.
+  owner signed off all 22 chemistry results the same day. On 2026-12-11 the owner approved
+  adding the symbol: "For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken
+  as 35.5." (value unchanged).
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.
 - Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
   from iupac.org is used.
-- Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
-  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
-  exist yet.
+- Still to do: CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier.
+- First chemistry items (2026-12-08): 15 draft percentage-yield items from 3 templates in
+  `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
+  percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
+  units check and quote check pass on all 15.
+- Second batch (2026-12-10): 35 more draft items from 7 templates (concentration in g/dm³,
+  DfE-C7.3.5; moles from mass, DfE-C7.3.2; gas volume at room temperature and pressure,
+  DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
+  equations are facts awaiting a source and the owner's approval, so relative formula mass from
+  a formula and atom economy wait.
+- Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
+  DfE-C7.5.1). Same checks pass on all 15.
+- Fourth batch (2026-12-11): 15 draft items from 3 templates, relative formula mass
+  (DfE-C7.2.3). Each states one owner-approved formula row word for word and uses only
+  owner-approved relative atomic masses. The four rows with chlorine are included: the owner
+  approved the chlorine result naming its symbol (Cl) on 2026-12-11.
+- Fifth batch (2026-12-11): 12 draft items from 3 templates, atom economy (DfE-C8.7.4), from the
+  8 owner-approved balanced equations and the owner-approved relative atomic masses. Three
+  equations need rounding; the question says "to 1 decimal place".
+  Reading of the definition (confirmed by the lead, 2026-12-11): the desired product is counted
+  as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
+  methane equation). This is the standard meaning of atom economy and what the approved
+  definition's wording covers; it is why a one-product equation gives 100%.
 
 ## Open
 
@@ -221,7 +251,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher (210 done, draft; the equations with
+   engine-checked template items, Foundation and Higher (255 done, draft; the equations with
    squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.

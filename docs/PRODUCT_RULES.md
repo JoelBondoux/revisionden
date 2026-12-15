@@ -87,6 +87,15 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Look-alikes (F42, owner bug report 2026-12-09): items on one learning point, which includes
+    every seed of a template (for example seven Little Man Computer programs that differ only in
+    their numbers), are look-alikes. Topic, unit and subject lessons, the starting test, the
+    5-a-day and recall give one of each kind before any repeat, and never two look-alikes back
+    to back while another kind is left. A repeat comes only when nothing else is, so no item is
+    dropped (`spreadLookAlikes`, `lookAlikeGroup` in `packages/core/src/look-alikes.ts`). The
+    3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
+    order before. To keep two look-alike cards apart, a question can go between them; otherwise
+    due cards still come first.
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
@@ -726,6 +735,14 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   right now, so this one's skipped. No XP lost." and Continue moves on.
 - Implemented in `selectableItem` and `markItem` (`apps/api/src/learning/items.ts`),
   `UnmarkedAttemptResponseSchema` in core and `LessonPlayer.tsx`.
+- **Time cap (F43).** Every call to the maths engine is cut off after 8 seconds, reply included
+  (`MATHS_ENGINE_TIMEOUT_MS`, an abort signal in `createMathsEngineClient`). An engine that is too
+  slow, cannot be reached, replies with an error or sends a reply that cannot be read takes the
+  same path as no engine: the answer is unmarked (`{ unmarked: true, itemId }`), nothing is
+  saved (no attempt, XP, streak, combo, mastery or flashcard change) and it is never counted as
+  wrong. The lesson shows the same line ("We can't mark typed working right now, so this one's
+  skipped. No XP lost.") and Continue moves on. Before F43 an unreachable engine gave the pupil
+  a "Something went wrong" error. A line the engine cannot read (F27) is unchanged.
 
 ## A line of typed working the engine cannot read (F27, owner ruling 2026-12-01)
 

@@ -1,0 +1,527 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-01",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 6\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(8)\nscale(total)\naddOn(4)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["18"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(8) changes the global total to 6 + 8 = 14; scale works on its own parameter total, so the global total stays 14; addOn(4) changes it to 14 + 4 = 18, so the global total ends as 18.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-02",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 9\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(5)\nscale(total)\naddOn(6)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["20"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(5) changes the global total to 9 + 5 = 14; scale works on its own parameter total, so the global total stays 14; addOn(6) changes it to 14 + 6 = 20, so the global total ends as 20.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-03",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 4\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(7)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["16"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(5) changes the global total to 4 + 5 = 9; scale works on its own parameter total, so the global total stays 9; addOn(7) changes it to 9 + 7 = 16, so the global total ends as 16.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-04",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 3\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(5)\nscale(total)\naddOn(3)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["11"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(5) changes the global total to 3 + 5 = 8; scale works on its own parameter total, so the global total stays 8; addOn(3) changes it to 8 + 3 = 11, so the global total ends as 11.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-05",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 8\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(9)\nscale(total)\naddOn(3)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["20"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(9) changes the global total to 8 + 9 = 17; scale works on its own parameter total, so the global total stays 17; addOn(3) changes it to 17 + 3 = 20, so the global total ends as 20.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-06",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 2\nendprocedure\naddOn(6)\nscale(total)\naddOn(2)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["15"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(2) changes it to 13 + 2 = 15, so the global total ends as 15.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-c-t-global-final-value-07",
+    "topic": "alevel-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-c-lp-global-final-value",
+    "expected_seconds": 120,
+    "prompt": "After this program runs, what value does the global variable total hold? The parameter total of scale is local to scale.",
+    "look_alike": "cs-scope-final-value",
+    "code": "global total = 7\nprocedure addOn(n)\n    total = total + n\nendprocedure\nprocedure scale(total)\n    total = total * 3\nendprocedure\naddOn(6)\nscale(total)\naddOn(4)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["17"] },
+    "marks": 1,
+    "hint": "Follow each call in order, and ask whether it changes the global total or only a local copy.",
+    "explanation": "addOn(6) changes the global total to 7 + 6 = 13; scale works on its own parameter total, so the global total stays 13; addOn(4) changes it to 13 + 4 = 17, so the global total ends as 17.",
+    "facts": [
+      {
+        "statement": "A parameter is local to its subroutine: changing it does not change a global variable with the same name.",
+        "ask": "Does changing a subroutine's parameter change a global variable with the same name?"
+      },
+      {
+        "statement": "A subroutine that changes a global variable, and has no local variable or parameter of the same name, changes the global variable itself.",
+        "ask": "Does a subroutine that assigns to a global variable (with no local of that name) change it?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-global-final-value", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-c-global-final-value v1",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-c-global-final-value (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T20:15:12Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the global total ends with that value, and the values the explanation gives after each call are right."
+        }
+      ]
+    }
+  }
+]

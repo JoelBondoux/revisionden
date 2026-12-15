@@ -1,0 +1,574 @@
+[
+  {
+    "id": "alevel-fm-c8-0001",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 60,
+    "prompt": "Three simultaneous linear equations in x, y and z each represent a plane. They are written as Mv = b, and det M is not 0. How do the three planes meet?",
+    "options": [
+      "Along a line",
+      "Not at all",
+      "They are all the same plane",
+      "At exactly one point"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "explanation": "When det M is not 0, M has an inverse and v = M^-1 b is the one and only solution. A single solution (x, y, z) is a single point, so the three planes meet at exactly one point.",
+    "hint": "When the determinant is not 0, M has an inverse. How many solutions does multiplying b by that inverse give?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on a sample system with det M = 2: exactly one solution. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:54Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:07Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c8-0002",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 75,
+    "prompt": "Three simultaneous linear equations in x, y and z are written as Mv = b, and det M = 0. What can you say about the solutions?",
+    "options": [
+      "There is either no solution or infinitely many solutions, never exactly one",
+      "There is exactly one solution",
+      "There are exactly two solutions",
+      "There is always no solution"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "explanation": "When det M = 0 the planes do not meet at a single point. Either they have no point in common (no solution: the equations are inconsistent), or they share a whole line or plane of points (infinitely many solutions).",
+    "hint": "With det M = 0 there is no inverse, so the planes cannot meet at a single point. What other arrangements of three planes are there?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on two sample systems with det M = 0: one has no solution, the other a one-parameter family of solutions. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:11Z",
+          "notes": "unsupported_claim (hint): The hint introduces specific geometric claims not supported by the quoted source, namely that det M = 0 implies 'there is no inverse' and therefore 'the planes cannot meet at a single point'. The only cited source supports geometric interpretation of solutions/failure of solution, but does not state determinant/inverse criteria.; unsupported_claim (explanation): The explanation relies on the unsupported algebraic claim 'When det M = 0 the planes do not meet at a single point'. The cited source does not provide the determinant criterion linking singular M to the geometry of the three planes.; unsupported_claim (explanation): The explanation adds unsupported geometric detail that in the infinite-solution case the three equations 'share a whole line or plane of points'. While mathematically plausible, this specific classification is not backed by the quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c8-0003",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 90,
+    "prompt": "Consider the equations x + y + z = 1, x + y + z = 2 and x - y = 0. How do the three planes meet?",
+    "options": [
+      "The three planes meet at exactly one point",
+      "The three planes meet along a line",
+      "Two of the planes are parallel and never meet, so there is no solution",
+      "Two of the planes are the same plane"
+    ],
+    "answer": { "option": 2 },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "M": "[[1, 1, 1], [1, 1, 1], [1, -1, 0]]",
+        "u": "[[1], [2], [0]]",
+        "P": "[[1, 1, 1, 1], [1, 1, 1, 2]]"
+      },
+      "options": [
+        ["det(M) != 0"],
+        ["consistent(M, u)", "rank(M) = 2"],
+        ["parallel(row(M, 1)^T, row(M, 2)^T)", "rank(P) = 2", "not consistent(M, u)"],
+        ["rank(P) = 1"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "The first two equations have the same left-hand side but different right-hand sides, so they are parallel planes that never meet. No point can satisfy both, so the three equations have no solution.",
+    "hint": "Compare the first two equations. Can x + y + z equal two different numbers at once?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the system has no solution. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:57Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:12Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c8-0004",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 90,
+    "prompt": "Consider the equations x + y + z = 3, 2x + 2y + 2z = 6 and x - y = 0. How do the three planes meet?",
+    "options": [
+      "Two of the planes are the same plane, and the third cuts it in a line: infinitely many solutions",
+      "The three planes meet at exactly one point",
+      "Two of the planes are parallel and never meet, so there is no solution",
+      "The three planes form a triangular prism, so there is no solution"
+    ],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]",
+        "u": "[[3], [6], [0]]",
+        "P": "[[1, 1, 1, 3], [2, 2, 2, 6]]"
+      },
+      "options": [
+        ["rank(P) = 1", "consistent(M, u)", "rank(M) = 2"],
+        ["det(M) != 0"],
+        ["not consistent(M, u)", "rank(P) = 2"],
+        ["not consistent(M, u)", "not parallel(row(M, 1)^T, row(M, 2)^T)"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "The second equation is the first multiplied by 2, so they are the same plane. The third plane, x = y, cuts that plane in a line. Every point on the line is a solution, so there are infinitely many.",
+    "hint": "Compare the first two equations. Is one of them just a multiple of the other?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = y = (3 - z)/2 for any z, a line of points. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:14Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the third plane is x = y and that it cuts the coincident plane in a line, giving infinitely many solutions. Source 1 supports interpreting geometrically the solution or failure of solution of three simultaneous linear equations, but it does not explicitly back these specific mathematical claims. Under the requirement that any factual claim in the explanation needs a quoted source, these claims are unsupported by the provided source.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c8-0005",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 120,
+    "prompt": "Consider the equations x + y = 1, y + z = 1 and x - z = 1. No two of these planes are parallel. How do the three planes meet?",
+    "options": [
+      "They meet at exactly one point",
+      "No point lies on all three: each pair of planes meets in a line, and the three lines are parallel (the planes form a triangular prism)",
+      "They meet along a common line (a sheaf)",
+      "They are all the same plane"
+    ],
+    "answer": { "option": 1 },
+    "verify": {
+      "mode": "matrix",
+      "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [1]]" },
+      "options": [
+        ["det(M) != 0"],
+        [
+          "det(M) = 0",
+          "not consistent(M, u)",
+          "not parallel(row(M, 1)^T, row(M, 2)^T)",
+          "not parallel(row(M, 1)^T, row(M, 3)^T)",
+          "not parallel(row(M, 2)^T, row(M, 3)^T)"
+        ],
+        ["consistent(M, u)", "rank(M) = 2"],
+        ["rank(M) = 1"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Subtracting the second equation from the first gives x - z = 0, but the third says x - z = 1. That is a contradiction, so no point lies on all three planes. No two are parallel, so each pair meets in a line, and the three lines are parallel to one another. This arrangement is called a triangular prism.",
+    "hint": "Subtract the second equation from the first and compare the result with the third equation.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: no solution, det M = 0, and no two normal vectors are parallel (each pair has rank 2). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:35:02Z",
+          "notes": "model answered \"2\"; expected \"1\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c8-0006",
+    "topic": "alevel-fm-core-c8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-c8-lp-three-planes",
+    "expected_seconds": 120,
+    "prompt": "Consider the equations x + y = 1, y + z = 1 and x - z = 0. No two of these planes are parallel. How do the three planes meet?",
+    "options": [
+      "They meet along a common line (a sheaf): infinitely many solutions",
+      "They meet at exactly one point",
+      "They form a triangular prism, so there is no solution",
+      "Two of the planes are the same plane"
+    ],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [0]]" },
+      "options": [
+        [
+          "consistent(M, u)",
+          "rank(M) = 2",
+          "not parallel(row(M, 1)^T, row(M, 2)^T)",
+          "not parallel(row(M, 1)^T, row(M, 3)^T)",
+          "not parallel(row(M, 2)^T, row(M, 3)^T)"
+        ],
+        ["det(M) != 0"],
+        ["not consistent(M, u)"],
+        [
+          "parallel(row(M, 1)^T, row(M, 2)^T) or parallel(row(M, 1)^T, row(M, 3)^T) or parallel(row(M, 2)^T, row(M, 3)^T)"
+        ]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Subtracting the second equation from the first gives x - z = 0, which is exactly the third equation. So the third plane contains the line where the first two meet. All three planes pass through that one line (a sheaf), and every point on it is a solution.",
+    "hint": "Subtract the second equation from the first and compare the result with the third equation.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+        "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = z, y = 1 - z for any z, a line of points; det M = 0. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:19Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:03Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:24Z",
+          "notes": "unsupported_claim (question): The stem states 'No two of these planes are parallel.' Although true for these equations, this extra claim is not backed by the quoted source. The only cited source supports interpreting geometric solutions of three simultaneous linear equations, not asserting this specific geometric property.; unsupported_claim (explanation): The explanation uses the term '(a sheaf)' and claims the third plane contains the line where the first two meet and that all three pass through one line. These are mathematically correct here, but they are factual claims not backed by the quoted source provided. The source only supports interpreting geometrically the solution/failure of solution of three simultaneous linear equations, not this specific terminology or intermediate geometric claim.; confidence medium"
+        }
+      ]
+    }
+  }
+]

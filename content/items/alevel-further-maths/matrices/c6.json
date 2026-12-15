@@ -1,0 +1,1521 @@
+[
+  {
+    "id": "alevel-fm-c6-0001",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-singular-matrices",
+    "expected_seconds": 75,
+    "prompt": "Which of these 2 × 2 matrices is singular?",
+    "options": [
+      "Rows (2, 4) and (1, 3)",
+      "Rows (1, 0) and (0, 1)",
+      "Rows (2, 4) and (1, 2)",
+      "Rows (3, 1) and (1, 3)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["det([[2, 4], [1, 3]]) = 0"],
+        ["det([[1, 0], [0, 1]]) = 0"],
+        ["det([[2, 4], [1, 2]]) = 0"],
+        ["det([[3, 1], [1, 3]]) = 0"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A singular matrix has determinant 0. For rows (2, 4) and (1, 2): 2 × 2 - 4 × 1 = 0, so it is singular. The others have determinants 2, 1 and 8.",
+    "hint": "A matrix is singular when its determinant is 0. Work out ad - bc for each one.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the determinants are 0, 2, 1 and 8. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:15Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:18Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:34Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0002",
+    "topic": "alevel-fm-core-c6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-singular-matrices",
+    "expected_seconds": 75,
+    "prompt": "The 2 × 2 matrix with rows (k, 3) and (4, 6) is singular. Find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "3*4/6"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 6k - 12 = 0", "A1 for k = 2"],
+    "explanation": "The determinant is k × 6 - 3 × 4 = 6k - 12. A singular matrix has determinant 0, so 6k - 12 = 0 and k = 2.",
+    "hint": "A singular matrix has determinant 0. Write down the determinant in terms of k and solve.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: det = 6k - 12, which is 0 only when k = 2. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:15Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:20Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:35Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0003",
+    "topic": "alevel-fm-core-c6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-singular-matrices",
+    "expected_seconds": 90,
+    "prompt": "The 2 × 2 matrix with rows (2, k) and (k, 8) is singular, and k is positive. Find the value of k.",
+    "answer": {
+      "value": "4",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "sqrt(2*8)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 16 - k^2 = 0", "A1 for k = 4"],
+    "explanation": "The determinant is 2 × 8 - k × k = 16 - k^2. Setting 16 - k^2 = 0 gives k = 4 or k = -4. k is positive, so k = 4.",
+    "hint": "A singular matrix has determinant 0. Write down the determinant in terms of k, set it equal to 0 and choose the positive solution.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: det = 16 - k^2, with roots ±4; the positive root is 4. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:15Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:22Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:36Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0004",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c6-lp-singular-matrices",
+    "expected_seconds": 40,
+    "prompt": "What does it mean for a square matrix to be singular?",
+    "options": [
+      "Its determinant is 1, so it is its own inverse",
+      "Every entry is 0",
+      "Its determinant is 0, so it has no inverse",
+      "It has only one row"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "A singular matrix is one whose determinant is 0. Finding an inverse means dividing by the determinant, so a singular matrix has no inverse. A non-singular matrix has a non-zero determinant and does have an inverse.",
+    "hint": "It is about the determinant, and about whether the matrix can be 'undone'.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A square matrix is singular when its determinant is 0; a singular matrix has no inverse.",
+        "ask": "What does it mean for a square matrix to be singular, in terms of its determinant and its inverse?"
+      }
+    ],
+    "needs_human_approval": true,
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on the example rows (2, 4) and (1, 2): determinant 0 and not invertible (rank 1). 'Singular' is a standard definition the DfE statement names but does not define, so the item is listed for individual approval. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:15Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:23Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:37Z",
+          "notes": "no problems found; relied on declared fact 1 (A square matrix is singular when its determinant is 0; a singular matrix has no inverse.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0005",
+    "topic": "alevel-fm-core-c6",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-2-by-2-matrix",
+    "expected_seconds": 90,
+    "prompt": "Find the inverse of the 2 × 2 matrix with rows (2, 1) and (5, 3). Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[3, -1], [-5, 2]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[2, 1], [5, 3]]^-1",
+      "mode": "matrix"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for the determinant 1 and the swap-and-negate step",
+      "A1 for rows (3, -1) and (-5, 2)"
+    ],
+    "explanation": "The determinant is 2 × 3 - 1 × 5 = 1. Swap 2 and 3, change the signs of 1 and 5, and divide by 1: the inverse has rows (3, -1) and (-5, 2). Check: row 1 of the product is 2 × 3 + 1 × (-5) = 1 and 2 × (-1) + 1 × 2 = 0.",
+    "hint": "Find the determinant. Then swap the two entries on the leading diagonal, change the signs of the other two, and divide by the determinant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the inverse is rows (3, -1) and (-5, 2), and none of the wrong options multiplies with the matrix to give I. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:41:28Z",
+          "notes": "model answered \"[[3, -1], [-5, 2]]\"; expected \"[[3, -1], [-5, 2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:38Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0006",
+    "topic": "alevel-fm-core-c6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-2-by-2-matrix",
+    "expected_seconds": 100,
+    "prompt": "Find the inverse of the 2 × 2 matrix with rows (4, 2) and (1, 1). Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[1/2, -1], [-1/2, 2]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[4, 2], [1, 1]]^-1",
+      "mode": "matrix"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for the determinant 2 and the swap-and-negate step",
+      "A1 for rows (1/2, -1) and (-1/2, 2)"
+    ],
+    "explanation": "The determinant is 4 × 1 - 2 × 1 = 2. Swapping and changing signs gives rows (1, -2) and (-1, 4). Dividing every entry by 2 gives rows (1/2, -1) and (-1/2, 2).",
+    "hint": "Find the determinant. Then swap the two entries on the leading diagonal, change the signs of the other two, and divide every entry by the determinant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the inverse is rows (1/2, -1) and (-1/2, 2); the undivided matrix gives 2I, not I. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:41:31Z",
+          "notes": "model answered \"[[1/2, -1], [-1/2, 2]]\"; expected \"[[1/2, -1], [-1/2, 2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:39Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0007",
+    "topic": "alevel-fm-core-c6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-2-by-2-matrix",
+    "expected_seconds": 90,
+    "prompt": "A is the 2 × 2 matrix with rows (3, 1) and (2, 2). Find the entry in row 1, column 1 of A^-1. Give your answer as a decimal.",
+    "answer": {
+      "value": "0.5"
+    },
+    "verify": {
+      "expression": "entry([[3, 1], [2, 2]]^-1, 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the determinant 4", "A1 for 0.5"],
+    "explanation": "The determinant is 3 × 2 - 1 × 2 = 4. Swapping the diagonal entries puts 2 in the top left, and dividing by the determinant gives 2/4 = 0.5.",
+    "hint": "Find the determinant. The top-left entry of the inverse is the bottom-right entry of A divided by the determinant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the top-left entry of the inverse is 1/2. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:29Z",
+          "notes": "model answered \"0.5\"; expected \"0.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:40Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0008",
+    "topic": "alevel-fm-core-c6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-2-by-2-matrix",
+    "expected_seconds": 100,
+    "prompt": "Find the inverse of the 2 × 2 matrix with rows (1, 2) and (3, 4). Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[-2, 1], [3/2, -1/2]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[1, 2], [3, 4]]^-1",
+      "mode": "matrix"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for the determinant -2 and the swap-and-negate step",
+      "A1 for rows (-2, 1) and (3/2, -1/2)"
+    ],
+    "explanation": "The determinant is 1 × 4 - 2 × 3 = -2. Swapping and changing signs gives rows (4, -2) and (-3, 1). Dividing every entry by -2 gives rows (-2, 1) and (3/2, -1/2).",
+    "hint": "Find the determinant, which is negative here. Swap the leading diagonal, change the signs of the other two entries, and divide every entry by the determinant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the inverse is rows (-2, 1) and (3/2, -1/2); none of the wrong options multiplies with the matrix to give I. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:41:33Z",
+          "notes": "model answered \"[[-2, 1], [3/2, -1/2]]\"; expected \"[[-2, 1], [3/2, -1/2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:41Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0009",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-properties-of-inverses",
+    "expected_seconds": 40,
+    "prompt": "A is a non-singular square matrix and I is the identity matrix of the same size. What is the product of A and its inverse, AA^-1?",
+    "options": ["A", "I", "The zero matrix", "A^2"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * A^-1 = A"],
+        ["A * A^-1 = identity(2)"],
+        ["A * A^-1 = zero(2)"],
+        ["A * A^-1 = A^2"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "The inverse of A is the matrix that undoes A: multiplying A by its inverse, in either order, gives the identity matrix. So AA^-1 = I.",
+    "hint": "The inverse 'undoes' A. Which matrix represents doing nothing?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: AA^-1 = A^-1 A = I. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:33Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:43Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0010",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-properties-of-inverses",
+    "expected_seconds": 60,
+    "prompt": "A and B are non-singular square matrices of the same size. Which of these is always equal to the inverse of the product AB?",
+    "options": ["A^-1 B^-1", "AB", "B^-1 A^-1", "A^-1 + B^-1"],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]",
+        "B": "[[p, q], [r, s]]"
+      },
+      "options": [
+        ["A^-1 * B^-1 = (A * B)^-1"],
+        ["A * B = (A * B)^-1"],
+        ["B^-1 * A^-1 = (A * B)^-1"],
+        ["A^-1 + B^-1 = (A * B)^-1"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Multiply AB by B^-1 A^-1: (AB)(B^-1 A^-1) = A(BB^-1)A^-1 = AIA^-1 = AA^-1 = I. So the inverse of AB is B^-1 A^-1: the order reverses.",
+    "hint": "To undo 'B then A' you must undo A first and then undo B. Think about the order that puts the matrices in.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on sample matrices: (AB)^-1 = B^-1 A^-1, and it differs from A^-1 B^-1. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:17Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T12:45:36Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:34Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0011",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-properties-of-inverses",
+    "expected_seconds": 40,
+    "prompt": "A is a non-singular square matrix. What is the inverse of A^-1?",
+    "options": ["A^-1", "A", "The identity matrix", "-A"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["(A^-1)^-1 = A^-1"],
+        ["(A^-1)^-1 = A"],
+        ["(A^-1)^-1 = identity(2)"],
+        ["(A^-1)^-1 = -A"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A^-1 undoes A, and A undoes A^-1, because AA^-1 = A^-1 A = I. So the inverse of A^-1 is A itself.",
+    "hint": "The inverse of a matrix is the matrix that undoes it. What undoes A^-1?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: the inverse of A^-1 is A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:17Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:35Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:45Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0012",
+    "topic": "alevel-fm-core-c6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-properties-of-inverses",
+    "expected_seconds": 60,
+    "prompt": "A is a 2 × 2 matrix with determinant 4. Find the determinant of A^-1. Give your answer as a decimal.",
+    "answer": {
+      "value": "0.25"
+    },
+    "verify": {
+      "expression": "1/4"
+    },
+    "marks": 1,
+    "explanation": "AA^-1 = I, and I has determinant 1. Scale factors multiply, so det A × det A^-1 = 1. With det A = 4, det A^-1 = 1/4 = 0.25.",
+    "hint": "A followed by its inverse does nothing, so the two area scale factors must multiply to give 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on two matrices with determinant 4: the inverse has determinant 1/4. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:17Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:36Z",
+          "notes": "model answered \"0.25\"; expected \"0.25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:47Z",
+          "notes": "unsupported_claim (hint): The hint states that \"A followed by its inverse does nothing, so the two area scale factors must multiply to give 1.\" The quoted sources support properties of inverse matrices and inverse notation, but they do not explicitly support the determinant-as-area-scale-factor interpretation or the claim that these scale factors multiply to 1.; unsupported_claim (explanation): The explanation states \"I has determinant 1\" and \"Scale factors multiply\". These are mathematical claims needed for the reasoning, but the quoted sources only mention properties of inverse matrices and inverse notation; they do not explicitly provide determinant properties or the determinant-as-scale-factor interpretation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0013",
+    "topic": "alevel-fm-core-c6",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-3-by-3-matrix",
+    "expected_seconds": 75,
+    "prompt": "Find the inverse of the 3 × 3 matrix with rows (1, 0, 0), (0, 2, 0) and (0, 0, 4). Write your answer by rows, like [[1, 0, 0], [0, 1, 0], [0, 0, 1]].",
+    "answer": {
+      "expression": "[[1, 0, 0], [0, 1/2, 0], [0, 0, 1/4]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[1, 0, 0], [0, 2, 0], [0, 0, 4]]^-1",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "The matrix sends (x, y, z) to (x, 2y, 4z). To undo that, divide y by 2 and z by 4: the inverse has rows (1, 0, 0), (0, 1/2, 0) and (0, 0, 1/4). Multiplying the two matrices gives the identity.",
+    "hint": "The matrix multiplies x by 1, y by 2 and z by 4. What must the inverse do to undo that?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices] and 3 x 3 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the product with rows (1, 0, 0), (0, 1/2, 0), (0, 0, 1/4) is I; the wrong options do not give I. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:17Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:41:35Z",
+          "notes": "model answered \"[[1, 0, 0], [0, 1/2, 0], [0, 0, 1/4]]\"; expected \"[[1, 0, 0], [0, 1/2, 0], [0, 0, 1/4]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:48Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0014",
+    "topic": "alevel-fm-core-c6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-3-by-3-matrix",
+    "expected_seconds": 120,
+    "prompt": "A is the 3 × 3 matrix with rows (1, 2, 0), (0, 1, 0) and (0, 0, 1). Find the entry in row 1, column 2 of A^-1.",
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "expression": "entry([[1, 2, 0], [0, 1, 0], [0, 0, 1]]^-1, 1, 2)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "A sends (x, y, z) to (x + 2y, y, z). To undo it, subtract twice the second coordinate from the first: (x, y, z) goes to (x - 2y, y, z). So A^-1 has rows (1, -2, 0), (0, 1, 0) and (0, 0, 1), and the entry is -2.",
+    "hint": "A sends (x, y, z) to (x + 2y, y, z). Work out what the inverse must do to get back, or use your calculator's matrix mode and check by multiplying.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices] and 3 x 3 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the inverse is rows (1, -2, 0), (0, 1, 0), (0, 0, 1). The engine expression is the cofactor for that entry divided by the determinant, 1. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:18Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:40Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:49Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c6-0015",
+    "topic": "alevel-fm-core-c6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c6-lp-inverse-of-a-3-by-3-matrix",
+    "expected_seconds": 40,
+    "prompt": "A 3 × 3 matrix A has determinant 0. What can you say about A^-1?",
+    "options": [
+      "A^-1 is the zero matrix",
+      "A^-1 is the identity matrix",
+      "A^-1 does not exist",
+      "A^-1 = A"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "A matrix with determinant 0 is singular. Finding the inverse would mean dividing by the determinant, which is 0 here, so the inverse does not exist.",
+    "hint": "Finding an inverse involves dividing by the determinant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+        "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices] and 3 x 3 matrices",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix A: mathematical notation, 8 Matrices (Further Mathematics only), notation 8.4 (page 15)",
+        "quote": "the inverse of the matrix M",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on a sample 3 × 3 matrix with determinant 0: it has rank 2 and no inverse. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:18Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 15 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:19:41Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:53Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'A matrix with determinant 0 is singular.' The provided sources mention using inverses of non-singular matrices and the notation for inverse, but they do not state or define that determinant 0 means singular.; unsupported_claim (explanation): The explanation states that finding the inverse would mean dividing by the determinant, and since it is 0 the inverse does not exist. The provided sources do not give this rule or formula, so this factual claim is not backed by the quoted sources.; unsupported_claim (hint): The hint says 'Finding an inverse involves dividing by the determinant.' This is a factual mathematical claim, but the quoted sources do not support it."
+        }
+      ]
+    }
+  }
+]

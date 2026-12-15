@@ -1,0 +1,1216 @@
+[
+  {
+    "id": "alevel-fm-c1-0001",
+    "topic": "alevel-fm-core-c1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c1-lp-adding-and-subtracting",
+    "expected_seconds": 40,
+    "prompt": "A is the 2 × 2 matrix with rows (2, -1) and (4, 3). B is the 2 × 2 matrix with rows (5, 0) and (-2, 6). Find the entry in row 2, column 1 of A + B.",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "entry([[2, -1], [4, 3]] + [[5, 0], [-2, 6]], 2, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Add matching entries. Row 2, column 1 of A is 4 and of B is -2, so the entry in A + B is 4 + (-2) = 2.",
+    "hint": "Matrices are added entry by entry. Find the row 2, column 1 entry of each matrix and add them.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: (A + B) row 2, column 1 = 2. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:43Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0002",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c1-lp-adding-and-subtracting",
+    "expected_seconds": 50,
+    "prompt": "A is the 2 × 2 matrix with rows (2, -1) and (4, 3). B is the 2 × 2 matrix with rows (5, 0) and (-2, 6). Find A - B. Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[-3, -1], [6, -3]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[2, -1], [4, 3]] - [[5, 0], [-2, 6]]",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Subtract matching entries: 2 - 5 = -3, -1 - 0 = -1, 4 - (-2) = 6 and 3 - 6 = -3. So A - B has rows (-3, -1) and (6, -3).",
+    "hint": "Subtract entry by entry: each entry of B is taken from the entry of A in the same position.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: A - B = rows (-3, -1) and (6, -3); the wrong options are different matrices. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:45Z",
+          "notes": "model answered \"[[-3, -1], [6, -3]]\"; expected \"[[-3, -1], [6, -3]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0003",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-adding-and-subtracting",
+    "expected_seconds": 60,
+    "prompt": "A is the 2 × 2 matrix with rows (2, -1) and (4, 3). B is the 2 × 2 matrix with rows (5, 0) and (-2, 6). Find 2A + B. Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[9, -2], [6, 12]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2[[2, -1], [4, 3]] + [[5, 0], [-2, 6]]",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "2A has rows (4, -2) and (8, 6). Adding B entry by entry: 4 + 5 = 9, -2 + 0 = -2, 8 + (-2) = 6 and 6 + 6 = 12. So 2A + B has rows (9, -2) and (6, 12).",
+    "hint": "Double every entry of A first. Then add B entry by entry.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: 2A + B = rows (9, -2) and (6, 12); the wrong options are different matrices. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:47Z",
+          "notes": "model answered \"[[9, -2], [6, 12]]\"; expected \"[[9, -2], [6, 12]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0004",
+    "topic": "alevel-fm-core-c1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-adding-and-subtracting",
+    "expected_seconds": 40,
+    "prompt": "A is a 2 × 3 matrix (2 rows, 3 columns), B is a 2 × 3 matrix and C is a 3 × 2 matrix. Which of these sums can be worked out?",
+    "options": ["A + C only", "A + B only", "A + B and A + C", "None of them"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(2, 3)",
+        "C": "zero(3, 2)"
+      },
+      "options": [
+        ["defined(A + C)", "not defined(A + B)"],
+        ["defined(A + B)", "not defined(A + C)", "not defined(B + C)"],
+        ["defined(A + B)", "defined(A + C)"],
+        ["not defined(A + B)", "not defined(A + C)", "not defined(B + C)"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Matrices are added entry by entry, so they must be the same size. A and B are both 2 × 3, so A + B works. C is 3 × 2, a different size, so A + C cannot be worked out.",
+    "hint": "Two matrices can be added only when they have the same number of rows and the same number of columns.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked: a 2 × 3 and a 3 × 2 matrix have different shapes, so only A + B is conformable for addition. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:48Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:24Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0005",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-by-a-scalar",
+    "expected_seconds": 40,
+    "prompt": "A is the 2 × 2 matrix with rows (1, -2) and (0, 4). Find 3A. Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[3, -6], [0, 12]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3[[1, -2], [0, 4]]",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Multiply every entry by 3: 3 × 1 = 3, 3 × (-2) = -6, 3 × 0 = 0 and 3 × 4 = 12. So 3A has rows (3, -6) and (0, 12).",
+    "hint": "Multiplying a matrix by a number multiplies every entry by that number.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: 3A = rows (3, -6) and (0, 12). Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:50Z",
+          "notes": "model answered \"[[3, -6], [0, 12]]\"; expected \"[[3, -6], [0, 12]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:25Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0006",
+    "topic": "alevel-fm-core-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-by-a-scalar",
+    "expected_seconds": 50,
+    "prompt": "k is a number. k times the matrix with rows (2, 5) and (-1, 3) equals the matrix with rows (-6, -15) and (3, -9). Find the value of k.",
+    "answer": {
+      "value": "-3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "-6/2"
+    },
+    "marks": 1,
+    "explanation": "Compare the top-left entries: 2k = -6, so k = -3. Check with another entry: 5 × (-3) = -15, which matches.",
+    "hint": "Every entry has been multiplied by the same number. Compare one pair of matching entries, then check with another pair.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: -3 times the matrix gives rows (-6, -15) and (3, -9). The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:07Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:51Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:26Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0007",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-by-a-scalar",
+    "expected_seconds": 40,
+    "prompt": "A is the 2 × 2 matrix with rows (4, 0) and (-1, 3). Find -2A. Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[-8, 0], [2, -6]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-2[[4, 0], [-1, 3]]",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Multiply every entry by -2: -2 × 4 = -8, -2 × 0 = 0, -2 × (-1) = 2 and -2 × 3 = -6. So -2A has rows (-8, 0) and (2, -6).",
+    "hint": "Multiply every entry by -2. Take care with the entry that is already negative.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: -2A = rows (-8, 0) and (2, -6). Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:53Z",
+          "notes": "model answered \"[[-8, 0], [2, -6]]\"; expected \"[[-8, 0], [2, -6]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:27Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0008",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 90,
+    "prompt": "A is the 2 × 2 matrix with rows (1, 2) and (3, 4). B is the 2 × 2 matrix with rows (0, 1) and (5, -1). Find the product AB. Write your answer by rows, like [[1, 2], [3, 4]].",
+    "answer": {
+      "expression": "[[10, -1], [20, -1]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[1, 2], [3, 4]] * [[0, 1], [5, -1]]",
+      "mode": "matrix"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for a correct row-by-column method", "A1 for rows (10, -1) and (20, -1)"],
+    "explanation": "Row 1 of A with the columns of B: 1 × 0 + 2 × 5 = 10 and 1 × 1 + 2 × (-1) = -1. Row 2 of A: 3 × 0 + 4 × 5 = 20 and 3 × 1 + 4 × (-1) = -1. So AB has rows (10, -1) and (20, -1).",
+    "hint": "Each entry of AB comes from a row of A and a column of B: multiply matching numbers and add.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: AB = rows (10, -1) and (20, -1); BA and the entry-by-entry product are different. Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:55Z",
+          "notes": "model answered \"[[10, -1], [20, -1]]\"; expected \"[[10, -1], [20, -1]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:29Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0009",
+    "topic": "alevel-fm-core-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 60,
+    "prompt": "A is the 2 × 2 matrix with rows (2, -1) and (0, 3). B is the 2 × 2 matrix with rows (4, 1) and (2, 5). Find the entry in row 1, column 2 of the product AB.",
+    "answer": {
+      "value": "-3"
+    },
+    "verify": {
+      "expression": "entry([[2, -1], [0, 3]] * [[4, 1], [2, 5]], 1, 2)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Row 1 of A is (2, -1) and column 2 of B is (1, 5). The entry is 2 × 1 + (-1) × 5 = 2 - 5 = -3.",
+    "hint": "Use row 1 of A and column 2 of B. Multiply the matching numbers and add.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: (AB) row 1, column 2 = -3. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:57Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:30Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0010",
+    "topic": "alevel-fm-core-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 60,
+    "prompt": "A is the 2 × 2 matrix with rows (1, 2) and (3, 4). v is the column vector with entries 5 (top) and 6 (bottom). Find Av. Write your answer as a column, like [[1], [2]].",
+    "answer": {
+      "expression": "[[17], [39]]"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "[[1, 2], [3, 4]] * [[5], [6]]",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Top entry: 1 × 5 + 2 × 6 = 17. Bottom entry: 3 × 5 + 4 × 6 = 39. So Av is the column vector with entries 17 and 39.",
+    "hint": "Each entry of Av comes from one row of A and the column v: multiply matching numbers and add.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: A(5, 6) = (17, 39). Numbers in the hint and explanation were checked by hand against the same working. The typed matrix answer is checked by the maths engine (verify.domain: matrix).",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (verify.domain: matrix)",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:17:59Z",
+          "notes": "model answered \"[[17], [39]]\"; expected \"[[17], [39]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:32Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0011",
+    "topic": "alevel-fm-core-c1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 40,
+    "prompt": "A is a 2 × 3 matrix (2 rows, 3 columns) and B is a 3 × 4 matrix. What size is the product AB?",
+    "options": ["3 × 3", "4 × 2", "AB cannot be worked out", "2 × 4"],
+    "answer": {
+      "option": 3
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(3, 4)"
+      },
+      "options": [
+        ["rows(A * B) = 3", "cols(A * B) = 3"],
+        ["rows(A * B) = 4", "cols(A * B) = 2"],
+        ["not defined(A * B)"],
+        ["rows(A * B) = 2", "cols(A * B) = 4"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "A has 3 columns and B has 3 rows, so AB can be worked out. It has as many rows as A (2) and as many columns as B (4): it is 2 × 4.",
+    "hint": "AB works when the number of columns of A equals the number of rows of B. The answer takes its rows from A and its columns from B.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: a 2 × 3 matrix times a 3 × 4 matrix has shape 2 × 4. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:00Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:33Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0012",
+    "topic": "alevel-fm-core-c1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 50,
+    "prompt": "A is a 2 × 3 matrix (2 rows, 3 columns) and B is a 2 × 2 matrix. Which products can be worked out?",
+    "options": ["AB only", "Both AB and BA", "Neither AB nor BA", "BA only"],
+    "answer": {
+      "option": 3
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(2, 2)"
+      },
+      "options": [
+        ["defined(A * B)", "not defined(B * A)"],
+        ["defined(A * B)", "defined(B * A)"],
+        ["not defined(A * B)", "not defined(B * A)"],
+        ["defined(B * A)", "not defined(A * B)"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "For AB: A has 3 columns but B has 2 rows, so AB cannot be worked out. For BA: B has 2 columns and A has 2 rows, so BA works (and is 2 × 3).",
+    "hint": "A product XY works only when the number of columns of X equals the number of rows of Y. Test AB and BA separately.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: BA has shape 2 × 3; for AB the 3 columns of A do not match the 2 rows of B. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:02Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:36Z",
+          "notes": "outside_specification (question): The item asks students to determine whether matrix products are defined from the dimensions of two matrices. The only cited source says students should 'Add, subtract and multiply conformable matrices' but does not explicitly support assessing the conformability condition itself from given dimensions without carrying out a multiplication.; unsupported_claim (hint): The hint states the rule 'A product XY works only when the number of columns of X equals the number of rows of Y.' This mathematical claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation relies on the conformability rule for matrix multiplication ('A has 3 columns but B has 2 rows, so AB cannot be worked out' and 'B has 2 columns and A has 2 rows, so BA works'). That rule is not supported by the quoted source.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c1-0013",
+    "topic": "alevel-fm-core-c1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c1-lp-multiplying-matrices",
+    "expected_seconds": 100,
+    "prompt": "A is the 2 × 2 matrix with rows (1, 1) and (0, 1). B is the 2 × 2 matrix with rows (1, 0) and (1, 1). Which statement is true?",
+    "options": [
+      "AB = BA: both have rows (2, 1) and (1, 1)",
+      "AB = BA: both have rows (1, 1) and (1, 2)",
+      "AB and BA are different: AB has rows (2, 1) and (1, 1) and BA has rows (1, 1) and (1, 2)",
+      "AB and BA are different: AB has rows (1, 1) and (1, 2) and BA has rows (2, 1) and (1, 1)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[1, 1], [0, 1]]",
+        "B": "[[1, 0], [1, 1]]"
+      },
+      "options": [
+        ["A * B = B * A", "A * B = [[2, 1], [1, 1]]"],
+        ["A * B = B * A", "A * B = [[1, 1], [1, 2]]"],
+        ["A * B != B * A", "A * B = [[2, 1], [1, 1]]", "B * A = [[1, 1], [1, 2]]"],
+        ["A * B != B * A", "A * B = [[1, 1], [1, 2]]", "B * A = [[2, 1], [1, 1]]"]
+      ]
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for working out AB or BA correctly",
+      "A1 for both products and the conclusion"
+    ],
+    "explanation": "AB: row 1 gives 1 × 1 + 1 × 1 = 2 and 1 × 0 + 1 × 1 = 1; row 2 gives 1 and 1. BA: row 1 gives 1 and 1; row 2 gives 1 × 1 + 1 × 0 = 1 and 1 × 1 + 1 × 1 = 2. They are different, so the order of multiplication matters.",
+    "hint": "Work out AB and BA separately, row by column. Do not assume the order of multiplying makes no difference.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+        "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: AB = rows (2, 1) and (1, 1); BA = rows (1, 1) and (1, 2). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:17:08Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:18:04Z",
+          "notes": "model answered \"3\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:37Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

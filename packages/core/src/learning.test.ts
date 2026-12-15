@@ -362,6 +362,18 @@ describe('starting test', () => {
     ).toHaveLength(2);
   });
 
+  it('takes one of each kind of question in a topic before a look-alike (F42)', () => {
+    const lmc = (n: number) => ({ ...item(`lmc${n}`, 't'), group: 'lp-lmc' });
+    const picked = pickStartingTest(
+      [lmc(1), lmc(2), lmc(3), { ...item('bin', 't'), group: 'lp-bin' }],
+      {
+        count: 2,
+        rng: createRng(5),
+      },
+    );
+    expect(picked).toContain('bin');
+  });
+
   it('is repeatable for the same seed', () => {
     const items = ['a', 'b', 'c', 'd', 'e'].map((t) => item(`${t}1`, t));
     const first = pickStartingTest(items, { count: 3, rng: createRng(9) });
