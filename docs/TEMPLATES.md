@@ -343,6 +343,27 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+More compression forms on 1.3.1 (b) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and opens differently from the strand 6a forms;
+each states its convention and declares how its coding method works in `facts`, so it needs
+individual approval:
+
+- `rle-wrong-pair` (`cs-rle-wrong-pair`): "A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B
+  using run length encoding ... Which pair is it?" One run's count is one too high or too low and
+  that pair appears once. The recheck finds the runs itself, compares the two encodings pair by
+  pair and checks exactly one pair differs, then checks the right encoding the explanation gives.
+- `rle-which-shorter` (`cs-rle-which-shorter`, multiple choice): "Three texts are to be stored
+  using run length encoding. ... Which text takes fewer bytes once encoded: EABBB, ABBBC or
+  CCCDDDEEEE?" Each text has three runs; one is 8 or more characters and the others 5 or fewer, so
+  none ties. The recheck counts each text's runs and sizes and checks exactly one saves bytes.
+- `dict-build` (`cs-dict-build`): "A dictionary is built from the text "box red bag big red big"
+  by numbering each different word in the order it first appears, counting from 1. Encode the
+  text ..." The engine's new `dict_build` gives the dictionary; the recheck builds its own lookup
+  word by word and checks the dictionary and numbers the explanation gives.
+- `dict-saving` (`cs-dict-saving`): "Dictionary coding is used to store the text "..." ... How many
+  bytes are saved?" Letters take one byte each and spaces are not stored; each number takes one
+  byte; the dictionary is not counted. The recheck counts letters and words itself.
+
 ## Look-alike families (S5, 2026-12-10)
 
 A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
@@ -545,6 +566,22 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
 
+Further recursion forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening, and declares its facts (two declare
+the new `CALL_FACT`: a subroutine waits for a call it makes to return, then carries on):
+
+- `recursion-never-stops` (`cs-recursion-never-stops`): "Which of the calls f(11), f(14) and
+  f(21) never reaches its base case?" for a function whose base case tests n == base and whose
+  recursive call takes k off n. The engine runs each call and exactly one ends in its "too many
+  nested calls" error; the recheck decides by remainders instead and checks each path of n the
+  explanation follows.
+- `recursion-waiting-calls` (`cs-recursion-waiting`): which calls are still waiting when the call
+  that reaches the base case starts. The engine traces the calls by printing n as each starts;
+  the recheck lists every value above the base by a range.
+- `recursion-unwind` (`cs-recursion-unwind`): "In what order does this program print its
+  numbers?" for a procedure that prints after its recursive call, so the numbers come out
+  smallest first. The recheck sorts the values above 0 and checks the stopping value.
+
 More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
 families first), in `alevel_cs_programs.py`. Each has its own family:
 
@@ -622,6 +659,26 @@ key ends up) and `hash-search` (how many places a search examines).
   the topic tree quotes for 1.4.2 (b). No model checks yet (no live model calls).
 - Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
   hash questions (`cs-hash-table`).
+
+More linked list and hash table forms on 1.4.2 (c) (lead 2026-12-15: topics furthest below 10
+families first). Each asks a different thing, has its own family and opens differently from the
+strand 6b forms; each states its conventions and declares how its structure works in `facts`, so
+it needs individual approval:
+
+- `list-wrong-pointer` (`cs-list-wrong-pointer`): "One pointer in the following linked list is
+  wrong. ... Which place holds the wrong pointer?" The list is alphabetical and one pointer skips
+  the next item (or ends the list early). The recheck sorts the items, works out the pointer each
+  place should hold and checks exactly one differs.
+- `list-new-start` (`cs-list-new-start`): "What is the start pointer after Bat is added to the
+  following linked list? ..." The new item comes before every item, so it takes the
+  lowest-numbered free place and the start pointer. Declares a new fact on inserting at the front
+  (`START_FACT`).
+- `hash-displaced` (`cs-hash-displaced`): "Linear probing moves some keys away from their hashed
+  place. ... How many of the keys are not stored in place key MOD 7?" At least one key is moved
+  and at least one is not. The recheck inserts every key with its own probe.
+- `hash-key-in-place` (`cs-hash-key-in-place`): "Which key is stored in place 0 of the following
+  hash table? ..." The key asked about was moved there by a collision. The recheck rebuilds the
+  table and checks the place of every key the explanation gives.
 
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 

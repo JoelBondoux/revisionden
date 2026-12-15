@@ -1,0 +1,528 @@
+[
+  {
+    "id": "alevel-maths-f5-0101",
+    "topic": "alevel-maths-f5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f5-lp-solving-a-to-the-x-equals-b",
+    "expected_seconds": 80,
+    "prompt": "Solve 2^x = 7. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "2.81", "significant_figures": 3, "subject": "x" },
+    "verify": { "expression": "log(7)/log(2)" },
+    "marks": 2,
+    "hint": "Take logarithms of both sides, then use the power law to bring x down.",
+    "explanation": "Taking logarithms: x log 2 = log 7, so x = log 7 ÷ log 2 = 2.807... This is 2.81 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 2^x = 7 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:41Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0102",
+    "topic": "alevel-maths-f5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f5-lp-solving-a-to-the-x-equals-b",
+    "expected_seconds": 80,
+    "prompt": "Solve 5^x = 0.3. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "-0.748", "significant_figures": 3, "subject": "x" },
+    "verify": { "expression": "log(0.3)/log(5)" },
+    "marks": 2,
+    "hint": "Take logarithms of both sides, then use the power law to bring x down. Expect a negative answer, because 0.3 is less than 1.",
+    "explanation": "Taking logarithms: x log 5 = log 0.3, so x = log 0.3 ÷ log 5 = -0.7480... This is -0.748 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 5^x = 0.3 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:43Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0103",
+    "topic": "alevel-maths-f5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f5-lp-solving-a-to-the-x-equals-b",
+    "expected_seconds": 110,
+    "prompt": "Solve 3^(2x - 1) = 20. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "1.86", "significant_figures": 3, "subject": "x" },
+    "verify": { "expression": "(log(20)/log(3) + 1)/2" },
+    "marks": 3,
+    "hint": "Take logarithms of both sides and bring the whole power (2x - 1) down. Then solve the linear equation for x.",
+    "explanation": "Taking logarithms: (2x - 1) log 3 = log 20, so 2x - 1 = log 20 ÷ log 3 = 2.7268... Then x = (2.7268... + 1) ÷ 2 = 1.8634... This is 1.86 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 3^(2x - 1) = 20 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:44Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0104",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f5-lp-exact-solutions-with-ln",
+    "expected_seconds": 60,
+    "prompt": "Solve e^(3x) = 20. Give your answer in exact form.",
+    "answer": { "solutions": ["ln(20)/3"] },
+    "verify": { "method": "solve", "equation": "e^(3x) = 20", "real": true, "euler": true },
+    "marks": 2,
+    "hint": "Take the natural logarithm of both sides, then divide.",
+    "explanation": "Taking ln of both sides: 3x = ln 20, so x = ln(20)/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:45Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0105",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f5-lp-exact-solutions-with-ln",
+    "expected_seconds": 70,
+    "prompt": "Solve 4e^(2x) = 12. Give your answer in exact form.",
+    "answer": { "solutions": ["ln(3)/2"] },
+    "verify": { "method": "solve", "equation": "4e^(2x) = 12", "real": true, "euler": true },
+    "marks": 2,
+    "hint": "Get e^(2x) on its own first, then take the natural logarithm of both sides.",
+    "explanation": "Dividing by 4: e^(2x) = 3. Taking ln of both sides: 2x = ln 3, so x = ln(3)/2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:46Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0106",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f5-lp-exact-solutions-with-ln",
+    "expected_seconds": 90,
+    "prompt": "Solve e^(2x + 1) = 7. Give your answer in exact form.",
+    "answer": { "solutions": ["(ln(7) - 1)/2"] },
+    "verify": { "method": "solve", "equation": "e^(2x + 1) = 7", "real": true, "euler": true },
+    "marks": 3,
+    "hint": "Take the natural logarithm of both sides, then solve the linear equation for x.",
+    "explanation": "Taking ln of both sides: 2x + 1 = ln 7, so 2x = ln 7 - 1 and x = (ln 7 - 1)/2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:48Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0107",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f5-lp-equations-that-are-quadratics-in-a-power",
+    "expected_seconds": 150,
+    "prompt": "Solve e^(2x) - 5e^x + 6 = 0. Give your answers in exact form.",
+    "answer": { "solutions": ["ln(2)", "ln(3)"] },
+    "verify": {
+      "method": "solve",
+      "equation": "e^(2x) - 5e^x + 6 = 0",
+      "real": true,
+      "euler": true
+    },
+    "marks": 4,
+    "hint": "e^(2x) is (e^x)^2, so the equation is a quadratic in e^x. Let u = e^x.",
+    "explanation": "Let u = e^x. Then u^2 - 5u + 6 = 0, so (u - 2)(u - 3) = 0 and u = 2 or u = 3. So e^x = 2 or e^x = 3, giving x = ln 2 or x = ln 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:49Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0108",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f5-lp-equations-that-are-quadratics-in-a-power",
+    "expected_seconds": 150,
+    "prompt": "Solve 3^(2x) - 10 × 3^x + 9 = 0.",
+    "answer": { "solutions": ["0", "2"] },
+    "verify": { "method": "solve", "equation": "3^(2x) - 10*3^x + 9 = 0", "real": true },
+    "marks": 4,
+    "hint": "The first term is the square of 3^x, so the equation is a quadratic in 3^x. Let u = 3^x.",
+    "explanation": "Let u = 3^x. Then u^2 - 10u + 9 = 0, so (u - 1)(u - 9) = 0 and u = 1 or u = 9. 3^x = 1 gives x = 0, and 3^x = 9 gives x = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:50Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f5-0109",
+    "topic": "alevel-maths-f5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-f5-lp-equations-that-are-quadratics-in-a-power",
+    "expected_seconds": 160,
+    "prompt": "Solve e^(2x) - 2e^x - 3 = 0. Give your answer in exact form.",
+    "answer": { "solutions": ["ln(3)"] },
+    "verify": {
+      "method": "solve",
+      "equation": "e^(2x) - 2e^x - 3 = 0",
+      "real": true,
+      "euler": true
+    },
+    "marks": 4,
+    "hint": "Let u = e^x to get a quadratic in u. Remember that e^x is always positive.",
+    "explanation": "Let u = e^x. Then u^2 - 2u - 3 = 0, so (u - 3)(u + 1) = 0 and u = 3 or u = -1. e^x is always positive, so e^x = -1 has no solution. e^x = 3 gives x = ln 3, the only solution.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+        "quote": "Solve equations of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F5); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:51Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

@@ -28,6 +28,7 @@
     "marks": 1,
     "explanation": "A singular matrix has determinant 0. For rows (2, 4) and (1, 2): 2 × 2 - 4 × 1 = 0, so it is singular. The others have determinants 2, 1 and 8.",
     "hint": "A matrix is singular when its determinant is 0. Work out ad - bc for each one.",
+    "relies_on": ["alevel-further-maths-result-singular-matrix"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -118,6 +119,7 @@
     "mark_scheme": ["M1 for 6k - 12 = 0", "A1 for k = 2"],
     "explanation": "The determinant is k × 6 - 3 × 4 = 6k - 12. A singular matrix has determinant 0, so 6k - 12 = 0 and k = 2.",
     "hint": "A singular matrix has determinant 0. Write down the determinant in terms of k and solve.",
+    "relies_on": ["alevel-further-maths-result-singular-matrix"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -208,6 +210,7 @@
     "mark_scheme": ["M1 for 16 - k^2 = 0", "A1 for k = 4"],
     "explanation": "The determinant is 2 × 8 - k × k = 16 - k^2. Setting 16 - k^2 = 0 gives k = 4 or k = -4. k is positive, so k = 4.",
     "hint": "A singular matrix has determinant 0. Write down the determinant in terms of k, set it equal to 0 and choose the positive solution.",
+    "relies_on": ["alevel-further-maths-result-singular-matrix"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -299,6 +302,7 @@
     "marks": 1,
     "explanation": "A singular matrix is one whose determinant is 0. Finding an inverse means dividing by the determinant, so a singular matrix has no inverse. A non-singular matrix has a non-zero determinant and does have an inverse.",
     "hint": "It is about the determinant, and about whether the matrix can be 'undone'.",
+    "relies_on": ["alevel-further-maths-result-singular-matrix"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "facts": [
@@ -392,6 +396,10 @@
     ],
     "explanation": "The determinant is 2 × 3 - 1 × 5 = 1. Swap 2 and 3, change the signs of 1 and 5, and divide by 1: the inverse has rows (3, -1) and (-5, 2). Check: row 1 of the product is 2 × 3 + 1 × (-5) = 1 and 2 × (-1) + 1 × 2 = 0.",
     "hint": "Find the determinant. Then swap the two entries on the leading diagonal, change the signs of the other two, and divide by the determinant.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-2-by-2",
+      "alevel-further-maths-result-determinant-2-by-2"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -498,6 +506,10 @@
     ],
     "explanation": "The determinant is 4 × 1 - 2 × 1 = 2. Swapping and changing signs gives rows (1, -2) and (-1, 4). Dividing every entry by 2 gives rows (1/2, -1) and (-1/2, 2).",
     "hint": "Find the determinant. Then swap the two entries on the leading diagonal, change the signs of the other two, and divide every entry by the determinant.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-2-by-2",
+      "alevel-further-maths-result-determinant-2-by-2"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -600,6 +612,10 @@
     "mark_scheme": ["M1 for the determinant 4", "A1 for 0.5"],
     "explanation": "The determinant is 3 × 2 - 1 × 2 = 4. Swapping the diagonal entries puts 2 in the top left, and dividing by the determinant gives 2/4 = 0.5.",
     "hint": "Find the determinant. The top-left entry of the inverse is the bottom-right entry of A divided by the determinant.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-2-by-2",
+      "alevel-further-maths-result-determinant-2-by-2"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -706,6 +722,10 @@
     ],
     "explanation": "The determinant is 1 × 4 - 2 × 3 = -2. Swapping and changing signs gives rows (4, -2) and (-3, 1). Dividing every entry by -2 gives rows (-2, 1) and (3/2, -1/2).",
     "hint": "Find the determinant, which is negative here. Swap the leading diagonal, change the signs of the other two entries, and divide every entry by the determinant.",
+    "relies_on": [
+      "alevel-further-maths-result-inverse-2-by-2",
+      "alevel-further-maths-result-determinant-2-by-2"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -816,6 +836,7 @@
     "marks": 1,
     "explanation": "The inverse of A is the matrix that undoes A: multiplying A by its inverse, in either order, gives the identity matrix. So AA^-1 = I.",
     "hint": "The inverse 'undoes' A. Which matrix represents doing nothing?",
+    "relies_on": ["alevel-further-maths-result-inverse-of-a-product"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -927,6 +948,7 @@
     "marks": 1,
     "explanation": "Multiply AB by B^-1 A^-1: (AB)(B^-1 A^-1) = A(BB^-1)A^-1 = AIA^-1 = AA^-1 = I. So the inverse of AB is B^-1 A^-1: the order reverses.",
     "hint": "To undo 'B then A' you must undo A first and then undo B. Think about the order that puts the matrices in.",
+    "relies_on": ["alevel-further-maths-result-inverse-of-a-product"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1037,6 +1059,7 @@
     "marks": 1,
     "explanation": "A^-1 undoes A, and A undoes A^-1, because AA^-1 = A^-1 A = I. So the inverse of A^-1 is A itself.",
     "hint": "The inverse of a matrix is the matrix that undoes it. What undoes A^-1?",
+    "relies_on": ["alevel-further-maths-result-inverse-of-a-product"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1137,6 +1160,7 @@
     "marks": 1,
     "explanation": "AA^-1 = I, and I has determinant 1. Scale factors multiply, so det A × det A^-1 = 1. With det A = 4, det A^-1 = 1/4 = 0.25.",
     "hint": "A followed by its inverse does nothing, so the two area scale factors must multiply to give 1.",
+    "relies_on": ["alevel-further-maths-result-inverse-of-a-product"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1239,6 +1263,10 @@
     "marks": 1,
     "explanation": "The matrix sends (x, y, z) to (x, 2y, 4z). To undo that, divide y by 2 and z by 4: the inverse has rows (1, 0, 0), (0, 1/2, 0) and (0, 0, 1/4). Multiplying the two matrices gives the identity.",
     "hint": "The matrix multiplies x by 1, y by 2 and z by 4. What must the inverse do to undo that?",
+    "relies_on": [
+      "alevel-further-maths-result-singular-matrix",
+      "alevel-further-maths-result-determinant-3-by-3"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1340,6 +1368,10 @@
     "marks": 1,
     "explanation": "A sends (x, y, z) to (x + 2y, y, z). To undo it, subtract twice the second coordinate from the first: (x, y, z) goes to (x - 2y, y, z). So A^-1 has rows (1, -2, 0), (0, 1, 0) and (0, 0, 1), and the entry is -2.",
     "hint": "A sends (x, y, z) to (x + 2y, y, z). Work out what the inverse must do to get back, or use your calculator's matrix mode and check by multiplying.",
+    "relies_on": [
+      "alevel-further-maths-result-singular-matrix",
+      "alevel-further-maths-result-determinant-3-by-3"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1443,6 +1475,10 @@
     "marks": 1,
     "explanation": "A matrix with determinant 0 is singular. Finding the inverse would mean dividing by the determinant, which is 0 here, so the inverse does not exist.",
     "hint": "Finding an inverse involves dividing by the determinant.",
+    "relies_on": [
+      "alevel-further-maths-result-singular-matrix",
+      "alevel-further-maths-result-determinant-3-by-3"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

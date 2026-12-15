@@ -16,6 +16,7 @@
     "marks": 1,
     "explanation": "|z| = √((-6)^2 + 8^2) = √(36 + 64) = √100 = 10.",
     "hint": "The modulus is the distance of the point from the origin on an Argand diagram. Use Pythagoras on the real and imaginary parts.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -105,6 +106,7 @@
     "marks": 1,
     "explanation": "|z| = √(1^2 + (-1)^2) = √2 = 1.41421..., which is 1.41 to 3 significant figures.",
     "hint": "Use Pythagoras on the real and imaginary parts, then round at the end.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -193,6 +195,7 @@
     "marks": 1,
     "explanation": "|7 + 24i| = √(7^2 + 24^2) = √(49 + 576) = √625 = 25.",
     "hint": "The modulus is the distance from the origin. Use Pythagoras on the real and imaginary parts.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -283,6 +286,7 @@
     "marks": 1,
     "explanation": "|2 - 3i| = √(2^2 + (-3)^2) = √(4 + 9) = √13.",
     "hint": "Square the real part and the imaginary part, add them, then take the square root.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -373,6 +377,7 @@
     "marks": 1,
     "explanation": "1 + i is at (1, 1), in the first quadrant. The angle with the positive real axis has tan θ = 1/1, so arg z = π/4.",
     "hint": "Plot the point and find the angle its line from the origin makes with the positive real axis, measured anticlockwise.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -463,6 +468,7 @@
     "marks": 1,
     "explanation": "-1 + √3 i is at (-1, √3), in the second quadrant. The acute angle with the negative real axis has tan = √3/1, so it is π/3. The argument is π - π/3 = 2π/3.",
     "hint": "Sketch the point first to see which quadrant it is in. Find the acute angle with the real axis, then adjust for the quadrant.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -553,6 +559,7 @@
     "marks": 1,
     "explanation": "-2 - 2i is at (-2, -2), in the third quadrant. The acute angle with the negative real axis is π/4. Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4. (5π/4 is the same direction but is outside the principal range.)",
     "hint": "Sketch the point first. It is below the real axis, so the principal argument is negative.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -643,6 +650,7 @@
     "marks": 1,
     "explanation": "-5 is on the negative real axis, half a turn from the positive real axis, so arg z = π. (-π points the same way but is not in the range -π < arg z ≤ π.)",
     "hint": "Where is -5 on an Argand diagram? Find the angle from the positive real axis round to that direction.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -733,6 +741,7 @@
     "marks": 1,
     "explanation": "3 + 4i is at (3, 4), in the first quadrant, so tan θ = 4/3 and θ = 0.92729... radians, which is 0.927 to 3 significant figures. (53.1 is the same angle in degrees.)",
     "hint": "The point is in the first quadrant, so the argument is the angle whose tangent is (imaginary part)/(real part). Make sure your calculator is in radians.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -824,6 +833,7 @@
     "marks": 1,
     "explanation": "r = √((√3)^2 + 1^2) = √4 = 2. The point (√3, 1) is in the first quadrant with tan θ = 1/√3, so θ = π/6. So z = 2(cos(π/6) + i sin(π/6)).",
     "hint": "Find the modulus r with Pythagoras and the argument θ from a sketch, then write r(cos θ + i sin θ).",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -907,6 +917,7 @@
     "marks": 1,
     "explanation": "r = √((-1)^2 + 1^2) = √2. The point (-1, 1) is in the second quadrant, at an acute angle π/4 to the negative real axis, so θ = π - π/4 = 3π/4. So z = √2(cos(3π/4) + i sin(3π/4)).",
     "hint": "Find the modulus r with Pythagoras. Sketch the point to get the right quadrant for the argument θ.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -998,6 +1009,7 @@
     "marks": 1,
     "explanation": "-3i is at (0, -3), on the negative imaginary axis. Its distance from the origin is 3 and it is a quarter turn clockwise from the positive real axis, so θ = -π/2. So z = 3(cos(-π/2) + i sin(-π/2)).",
     "hint": "Where is -3i on an Argand diagram? Its distance from the origin is r, and the angle round from the positive real axis is θ.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1089,6 +1101,7 @@
     "marks": 1,
     "explanation": "cos(π/2) = 0 and sin(π/2) = 1, so z = 4(0 + i × 1) = 4i.",
     "hint": "Work out cos(π/2) and sin(π/2) exactly, then multiply out the bracket.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1178,6 +1191,7 @@
     "marks": 1,
     "explanation": "Re(z) = 6 cos(π/3) = 6 × 1/2 = 3.",
     "hint": "Multiply out the bracket. The real part is the modulus times the cosine of the argument.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1267,6 +1281,7 @@
     "marks": 1,
     "explanation": "Im(z) = 10 sin(-π/6) = 10 × (-1/2) = -5.",
     "hint": "Multiply out the bracket. The imaginary part is the modulus times the sine of the argument.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1356,6 +1371,7 @@
     "marks": 1,
     "explanation": "Re(z) = 2√2 cos(3π/4) = 2√2 × (-√2/2) = -(2 × 2)/2 = -2.",
     "hint": "The real part is the modulus times the cosine of the argument. Think about the sign of cosine in the second quadrant.",
+    "relies_on": ["alevel-further-maths-result-modulus-and-argument"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [

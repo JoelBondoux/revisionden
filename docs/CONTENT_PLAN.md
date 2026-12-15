@@ -337,6 +337,11 @@ Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items,
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
 
+Further recursion forms (lead 2026-12-15, 2.2.1 (b) from 3 families to 6): 21 draft items, the
+call that never reaches its base case, the calls still waiting when the base case starts, and
+the print order when each call prints after its recursive call. All list `facts` and need
+individual human approval.
+
 Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
 which parameter is byRef given the output and a missing argument worked back from the output.
 All list `facts` and need individual human approval.
@@ -364,10 +369,20 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
+
 Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
 draft: linked-list traversal, insertion and deletion, and hash table placement and search with
 linear probing, each question stating its conventions. They cite OCR by location and quote the
 DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
+Linked list and hash table forms (lead 2026-12-15, toward 10 families on 1.4.2 (c)): 28 draft
+items, the wrong pointer in an alphabetical linked list, the start pointer after a new first item,
+how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
+two families to six. All 28 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

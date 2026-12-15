@@ -215,6 +215,7 @@ RULE_TEMPLATES = {
     "digit-sum", "array-maximum",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
     # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes",
@@ -229,8 +230,10 @@ RULE_TEMPLATES = {
     "sql-which-condition", "sql-join-town",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
+    "rle-wrong-pair", "rle-which-shorter", "dict-build", "dict-saving",
     # Strand 6b (linked lists and hash tables): each item declares how its structure works.
     "list-traverse", "list-insert", "list-delete", "hash-place", "hash-search",
+    "list-wrong-pointer", "list-new-start", "hash-displaced", "hash-key-in-place",
 }
 SOMETIMES = set()
 
@@ -455,6 +458,10 @@ LOOK_ALIKE = {
     # 1.3.1 (b)
     "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
     "cs-dict-coding": {"dict-encode", "dict-decode"},
+    "cs-rle-wrong-pair": {"rle-wrong-pair"},
+    "cs-rle-which-shorter": {"rle-which-shorter"},
+    "cs-dict-build": {"dict-build"},
+    "cs-dict-saving": {"dict-saving"},
 
     # 1.3.2 (d)
     "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
@@ -494,6 +501,10 @@ LOOK_ALIKE = {
     # 1.4.2 (c)
     "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
     "cs-hash-table": {"hash-place", "hash-search"},
+    "cs-list-wrong-pointer": {"list-wrong-pointer"},
+    "cs-list-new-start": {"list-new-start"},
+    "cs-hash-displaced": {"hash-displaced"},
+    "cs-hash-key-in-place": {"hash-key-in-place"},
 
     # 1.4.3 (a)
     "cs-boolean-which-row": {"boolean-which-row"},
@@ -507,6 +518,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": {"recursion-call-count"},
     "cs-recursion-missing-base": {"recursion-missing-base"},
+    "cs-recursion-never-stops": {"recursion-never-stops"},
+    "cs-recursion-waiting": {"recursion-waiting-calls"},
+    "cs-recursion-unwind": {"recursion-unwind"},
 
     # 2.2.1 (c)
     "cs-scope-final-value": {"global-final-value"},

@@ -1,0 +1,516 @@
+[
+  {
+    "id": "alevel-maths-f7-0101",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f7-lp-exponential-growth",
+    "expected_seconds": 80,
+    "prompt": "The number of fish in a lake, P, after t years is modelled by P = 500e^(0.06t). Find the number of fish the model predicts when t = 8. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "808", "significant_figures": 3 },
+    "verify": { "expression": "500e^(0.06*8)", "euler": true },
+    "marks": 2,
+    "hint": "Put the given time into the formula. Work out the power of e first, and round only at the end.",
+    "explanation": "When t = 8 the power is 0.06 × 8 = 0.48, so P = 500e^0.48 = 808.03... This is 808 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:03Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0102",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f7-lp-exponential-growth",
+    "expected_seconds": 140,
+    "prompt": "£2000 is invested in an account that pays continuous compound interest. After t years its value in pounds is V = 2000e^(0.03t). Find the value of t when V = 3000. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "13.5", "significant_figures": 3, "subject": "t" },
+    "verify": { "expression": "ln(3000/2000)/0.03", "euler": true },
+    "marks": 3,
+    "hint": "Put V = 3000 into the formula and get the power of e on its own. Then take the natural logarithm of both sides.",
+    "explanation": "3000 = 2000e^(0.03t), so e^(0.03t) = 1.5. Taking ln of both sides: 0.03t = ln 1.5, so t = ln 1.5 ÷ 0.03 = 13.51... This is 13.5 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 2000e^(0.03t) = 3000 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:04Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0103",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-f7-lp-exponential-growth",
+    "expected_seconds": 150,
+    "prompt": "The number of cells in a culture after t hours is N = Ae^(kt), where A and k are constants. N = 100 when t = 0 and N = 300 when t = 5. Find the value of k, correct to 3 significant figures.",
+    "answer": { "value": "0.220", "significant_figures": 3, "subject": "k" },
+    "verify": { "expression": "ln(300/100)/5", "euler": true },
+    "marks": 3,
+    "hint": "Use t = 0 to find A. Then put in the second pair of values and take the natural logarithm of both sides.",
+    "explanation": "When t = 0, N = A, so A = 100. Then 300 = 100e^(5k), so e^(5k) = 3 and 5k = ln 3. So k = ln 3 ÷ 5 = 0.2197... This is 0.220 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 100e^(5k) = 300 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:05Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0104",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f7-lp-exponential-decay-and-half-life",
+    "expected_seconds": 130,
+    "prompt": "The mass M grams of a radioactive substance after t years is M = 50e^(-0.02t). Find the time taken for the mass to fall to half of its starting value. Give your answer in years, correct to 3 significant figures.",
+    "answer": { "value": "34.7", "significant_figures": 3, "unit": "years" },
+    "verify": { "expression": "ln(2)/0.02", "euler": true },
+    "marks": 3,
+    "hint": "The starting mass is 50 g, so solve 25 = 50e^(-0.02t). Get the power of e on its own, then take the natural logarithm.",
+    "explanation": "The starting mass is 50 g, so half is 25 g. 25 = 50e^(-0.02t) gives e^(-0.02t) = 0.5, so -0.02t = ln 0.5 = -ln 2. Then t = ln 2 ÷ 0.02 = 34.65... This is 34.7 years to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of 50e^(-0.02t) = 25 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:07Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0105",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f7-lp-exponential-decay-and-half-life",
+    "expected_seconds": 80,
+    "prompt": "The concentration C mg/l of a drug in the blood t hours after a dose is modelled by C = 8e^(-0.25t). Find C when t = 6. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "1.79", "significant_figures": 3, "subject": "C" },
+    "verify": { "expression": "8e^(-0.25*6)", "euler": true },
+    "marks": 2,
+    "hint": "Put the given time into the formula. Work out the power of e first, and round only at the end.",
+    "explanation": "When t = 6 the power is -0.25 × 6 = -1.5, so C = 8e^(-1.5) = 1.785... This is 1.79 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:08Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0106",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-f7-lp-exponential-decay-and-half-life",
+    "expected_seconds": 140,
+    "prompt": "The mass of a radioactive substance after t years is M = M_0 e^(-kt), where M_0 is the starting mass and k is a constant. The mass halves every 12 years. Find the value of k, correct to 3 significant figures.",
+    "answer": { "value": "0.0578", "significant_figures": 3, "subject": "k" },
+    "verify": { "expression": "ln(2)/12", "euler": true },
+    "marks": 3,
+    "hint": "After 12 years M is half of M_0. Put this into the formula, cancel M_0, and take the natural logarithm of both sides.",
+    "explanation": "When t = 12, M = M_0/2, so 1/2 = e^(-12k). Taking ln of both sides: -12k = ln(1/2) = -ln 2, so k = ln 2 ÷ 12 = 0.05776... This is 0.0578 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine: verify.expression is this session's rearrangement, and at build time the engine's solve check confirmed it is the only real solution of e^(-12k) = 1/2 as the question gives it; the engine then rounds it. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:09Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0107",
+    "topic": "alevel-maths-f7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f7-lp-long-term-behaviour-and-limits-of-a-model",
+    "expected_seconds": 60,
+    "prompt": "The temperature T °C of a drink t minutes after it is poured is modelled by T = 20 + 60e^(-0.1t). Find the temperature of the drink when it is poured.",
+    "answer": { "value": "80", "unit": "°C" },
+    "verify": { "expression": "20 + 60e^(-0.1*0)", "euler": true },
+    "marks": 1,
+    "hint": "The drink is poured at t = 0.",
+    "explanation": "When t = 0, e^0 = 1, so T = 20 + 60 × 1 = 80. The drink is poured at 80 °C.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:11Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0108",
+    "topic": "alevel-maths-f7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f7-lp-long-term-behaviour-and-limits-of-a-model",
+    "expected_seconds": 70,
+    "prompt": "The temperature T °C of a drink t minutes after it is poured is modelled by T = 20 + 60e^(-0.1t). What does the model predict as t becomes very large?",
+    "options": [
+      "T gets closer and closer to 0",
+      "T gets closer and closer to 80",
+      "T keeps falling without limit",
+      "T gets closer and closer to 20"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Think about what happens to e^(-0.1t) when t is very large.",
+    "explanation": "As t becomes very large, e^(-0.1t) gets closer and closer to 0, so 60e^(-0.1t) does too and T gets closer and closer to 20. The drink cools towards 20 °C.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "For a positive constant k, e^(-kt) is positive and gets closer and closer to 0 as t becomes very large.",
+        "ask": "What happens to e^(-kt), with k positive, as t becomes very large?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:12Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f7-0109",
+    "topic": "alevel-maths-f7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f7-lp-long-term-behaviour-and-limits-of-a-model",
+    "expected_seconds": 80,
+    "prompt": "The number of rabbits on a small island after t years is modelled by P = 500e^(0.06t). Why is this model unlikely to be suitable for large values of t?",
+    "options": [
+      "It predicts that the number of rabbits falls to zero",
+      "It predicts that there are no rabbits when t = 0",
+      "It predicts that the number of rabbits grows without limit, but the island has limited food and space",
+      "It predicts a negative number of rabbits"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Think about what happens to e^(0.06t) as t gets larger and larger, and whether that could really happen on a small island.",
+    "explanation": "e^(0.06t) keeps growing as t increases, so the model predicts more and more rabbits without any limit. A small island has limited food and space, so the real number cannot keep growing like this. The other statements are false: P = 500 when t = 0, and P is always positive and increasing.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F7",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "For a positive constant k, e^(kt) increases without limit as t increases.",
+        "ask": "What happens to e^(kt), with k positive, as t increases?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+        "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F7); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:13Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
