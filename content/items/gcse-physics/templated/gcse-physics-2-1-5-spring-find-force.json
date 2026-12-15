@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-2-1-5-t-spring-find-force-01",
+    "topic": "gcse-physics-2-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-5-lp-spring-substitute",
+    "expected_seconds": 60,
+    "prompt": "A spring has a spring constant of 20 N/m. Its extension is 0.7 m. Calculate the force exerted by the spring. Give your answer in newtons (N).",
+    "answer": { "value": "14", "unit": "N" },
+    "verify": { "expression": "(7/10) * 20" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.7 × 20", "A1 for 14"],
+    "hint": "Use the equation force = extension × spring constant.",
+    "explanation": "Force = extension × spring constant = 0.7 × 20 = 14 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-spring-force"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force exerted by a spring = extension x spring constant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-5-spring-find-force", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-5-spring-find-force v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-2-1-5-spring-find-force (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:06Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:07Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-5-t-spring-find-force-02",
+    "topic": "gcse-physics-2-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-5-lp-spring-substitute",
+    "expected_seconds": 60,
+    "prompt": "A spring has a spring constant of 70 N/m. Its extension is 0.4 m. Calculate the force exerted by the spring. Give your answer in newtons (N).",
+    "answer": { "value": "28", "unit": "N" },
+    "verify": { "expression": "(2/5) * 70" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.4 × 70", "A1 for 28"],
+    "hint": "Use the equation force = extension × spring constant.",
+    "explanation": "Force = extension × spring constant = 0.4 × 70 = 28 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-spring-force"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force exerted by a spring = extension x spring constant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-5-spring-find-force", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-5-spring-find-force v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-2-1-5-spring-find-force (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:07Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:08Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-5-t-spring-find-force-03",
+    "topic": "gcse-physics-2-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-5-lp-spring-substitute",
+    "expected_seconds": 60,
+    "prompt": "A spring has a spring constant of 160 N/m. Its extension is 0.4 m. Calculate the force exerted by the spring. Give your answer in newtons (N).",
+    "answer": { "value": "64", "unit": "N" },
+    "verify": { "expression": "(2/5) * 160" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.4 × 160", "A1 for 64"],
+    "hint": "Use the equation force = extension × spring constant.",
+    "explanation": "Force = extension × spring constant = 0.4 × 160 = 64 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-spring-force"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force exerted by a spring = extension x spring constant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-5-spring-find-force", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-5-spring-find-force v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-2-1-5-spring-find-force (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:08Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:09Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-5-t-spring-find-force-04",
+    "topic": "gcse-physics-2-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-5-lp-spring-substitute",
+    "expected_seconds": 60,
+    "prompt": "A spring has a spring constant of 40 N/m. Its extension is 0.2 m. Calculate the force exerted by the spring. Give your answer in newtons (N).",
+    "answer": { "value": "8", "unit": "N" },
+    "verify": { "expression": "(1/5) * 40" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.2 × 40", "A1 for 8"],
+    "hint": "Use the equation force = extension × spring constant.",
+    "explanation": "Force = extension × spring constant = 0.2 × 40 = 8 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-spring-force"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force exerted by a spring = extension x spring constant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-5-spring-find-force", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-5-spring-find-force v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-2-1-5-spring-find-force (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:09Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:10Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-5-t-spring-find-force-05",
+    "topic": "gcse-physics-2-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-5-lp-spring-substitute",
+    "expected_seconds": 60,
+    "prompt": "A spring has a spring constant of 150 N/m. Its extension is 0.5 m. Calculate the force exerted by the spring. Give your answer in newtons (N).",
+    "answer": { "value": "75", "unit": "N" },
+    "verify": { "expression": "(1/2) * 150" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 150", "A1 for 75"],
+    "hint": "Use the equation force = extension × spring constant.",
+    "explanation": "Force = extension × spring constant = 0.5 × 150 = 75 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-spring-force"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force exerted by a spring = extension x spring constant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-5-spring-find-force", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-5-spring-find-force v1",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Generated from template gcse-physics-2-1-5-spring-find-force (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T11:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:10Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:23:11Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

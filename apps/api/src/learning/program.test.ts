@@ -98,4 +98,34 @@ describe('programs with questions in the API (W29)', () => {
       codeLanguage: 'pseudocode',
     });
   });
+
+  // S5 #729: SQL questions (A-Level Computer Science) keep their query and its language.
+  it('keeps a SQL query as code on the question and on a card made from it', () => {
+    const query = ['SELECT name', 'FROM Pupil', 'WHERE age > 15;'].join('\n');
+    const sql = { ...content, code: query, code_language: 'sql' };
+    expect(itemBody(sql)).toMatchObject({ code: query, codeLanguage: 'sql' });
+    const sqlRow = { ...row, body: itemBody(sql) } as unknown as ItemRow;
+    expect(LearnItemSchema.parse(toLearnItem(sqlRow, 'SQL'))).toMatchObject({
+      codeLanguage: 'sql',
+    });
+    const loaded = {
+      card: {
+        id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4f',
+        origin: 'wrong_answer',
+        repetitions: 0,
+        intervalDays: 0,
+        ease: 2.5,
+        dueAt: new Date('2026-12-01T09:00:00Z'),
+      },
+      item: sqlRow,
+      topic: { id: 'test-cs-topic', title: 'SQL', subjectId: 'test-cs' },
+    } as unknown as Loaded;
+    expect(
+      FlashcardSchema.parse(toFlashcard(loaded, new Date('2026-12-01T09:00:00Z'))),
+    ).toMatchObject({ code: query, codeLanguage: 'sql' });
+  });
+
+  it('drops a language the app does not know, and keeps the program', () => {
+    expect(itemBody({ ...content, code_language: 'python' })).not.toHaveProperty('codeLanguage');
+  });
 });

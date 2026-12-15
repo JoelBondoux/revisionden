@@ -1,0 +1,3 @@
+### Added
+
+- S4 (content, lead's go-ahead 2026-12-09): three shared GCSE standard results on the engine route, for gaps found by the third review pilot. Co-interior angles on parallel lines add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two interior angles opposite it. All three cite DfE G3 (page 9), passed the quote check and the maths engine, and stay draft until the owner signs them off. g3-0105, g3-0112 and g6-0107 now name them in `relies_on`. The sign-off list (`docs/STANDARD_RESULTS_SIGNOFF.md`) is regenerated.

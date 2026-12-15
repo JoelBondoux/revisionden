@@ -110,7 +110,9 @@ answer. Mastery, XP and streaks are updated by core functions.
 
 **Marking.** Short answers: rules first, then a small model. Long answers and homework: the
 student's transcription plus the mark scheme go to the marking model; the result is labelled as
-marked by AI. Maths lines go to the maths engine, not to AI.
+marked by AI. Maths lines go to the maths engine, not to AI. Every call to the maths engine has
+an 8-second time cap (F43); past it, or if the engine cannot be reached, the answer is left
+unmarked and nothing is saved, never marked wrong.
 
 **Uploads.** Files go to R2 with a lifecycle rule that deletes them within 24 hours; the API
 deletes them as soon as the user confirms what was read.

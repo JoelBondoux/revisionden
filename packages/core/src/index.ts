@@ -61,3 +61,5 @@ export * from './past-papers';
 export * from './program';
 export * from './tier';
 export * from './interest-subjects';
+export * from './course-view';
+export * from './look-alikes';

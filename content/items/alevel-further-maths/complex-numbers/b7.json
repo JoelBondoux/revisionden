@@ -1,0 +1,1149 @@
+[
+  {
+    "id": "alevel-fm-b7-0001",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-circles",
+    "expected_seconds": 40,
+    "prompt": "Describe the locus of points z on an Argand diagram that satisfy |z - 3 - 2i| = 5.",
+    "options": [
+      "A circle, centre (-3, -2), radius 5",
+      "A circle, centre (3, 2), radius 25",
+      "A circle, centre (3, 2), radius 5",
+      "A half-line starting at (3, 2)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "|z - 3 - 2i| = |z - (3 + 2i)| is the distance from z to the point 3 + 2i. The points whose distance from (3, 2) is 5 form a circle, centre (3, 2), radius 5.",
+    "hint": "Write the equation as |z - a| = r. Then |z - a| is the distance from z to the point a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |x + iy - 3 - 2i|^2 = (x - 3)^2 + (y - 2)^2, so the locus is the circle centre (3, 2), radius 5. That |z - a| = r is a circle is cited from the DfE formulae list. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:36Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:44Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:45Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0002",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-circles",
+    "expected_seconds": 40,
+    "prompt": "Describe the locus of points z on an Argand diagram that satisfy |z + 1 - 4i| = 2.",
+    "options": [
+      "A circle, centre (1, -4), radius 2",
+      "A circle, centre (-1, 4), radius 2",
+      "A circle, centre (-1, 4), radius 4",
+      "A circle, centre (1, 4), radius 2"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "|z + 1 - 4i| = |z - (-1 + 4i)|, the distance from z to the point -1 + 4i. So the locus is a circle, centre (-1, 4), radius 2.",
+    "hint": "Rewrite the equation as |z - a| = r first. Take care with the signs when you find a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |x + iy + 1 - 4i|^2 = (x + 1)^2 + (y - 4)^2, a circle centre (-1, 4), radius 2. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:36Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:46Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0003",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b7-lp-circles",
+    "expected_seconds": 60,
+    "prompt": "Find the Cartesian equation of the locus |z - 2i| = 3.",
+    "options": [
+      "x^2 + (y - 2)^2 = 9",
+      "x^2 + (y + 2)^2 = 9",
+      "(x - 2)^2 + y^2 = 9",
+      "x^2 + (y - 2)^2 = 3"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "With z = x + iy, z - 2i = x + i(y - 2), so |z - 2i| = √(x^2 + (y - 2)^2). Setting this equal to 3 and squaring gives x^2 + (y - 2)^2 = 9.",
+    "hint": "Put z = x + iy, write down the modulus using Pythagoras, then square both sides.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |x + iy - 2i|^2 = x^2 + (y - 2)^2, so the equation is x^2 + (y - 2)^2 = 9. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:36Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:49Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0004",
+    "topic": "alevel-fm-core-b7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b7-lp-circles",
+    "expected_seconds": 60,
+    "prompt": "The locus |z - 4 + 3i| = r is a circle that passes through the origin. Find the value of r.",
+    "answer": {
+      "value": "5",
+      "subject": "r"
+    },
+    "verify": {
+      "expression": "sqrt(4^2 + 3^2)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for centre (4, -3) or |-4 + 3i|", "A1 for 5"],
+    "explanation": "|z - 4 + 3i| = |z - (4 - 3i)|, so the centre is (4, -3). The origin is on the circle, so r is the distance from (4, -3) to (0, 0): √(4^2 + 3^2) = √25 = 5.",
+    "hint": "Find the centre of the circle. The radius is the distance from the centre to any point on the circle, including the origin.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |0 - 4 + 3i| = 5. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:36Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:26Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0005",
+    "topic": "alevel-fm-core-b7",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b7-lp-circles",
+    "expected_seconds": 90,
+    "prompt": "z lies on the circle |z - 6 - 8i| = 4. Find the greatest possible value of |z|.",
+    "answer": {
+      "value": "14"
+    },
+    "verify": {
+      "expression": "sqrt(6^2 + 8^2) + 4"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the distance from the origin to the centre, 10",
+      "M1 for adding the radius",
+      "A1 for 14"
+    ],
+    "explanation": "The centre is (6, 8), which is √(6^2 + 8^2) = 10 from the origin, and the radius is 4. The furthest point of the circle from the origin is on the line through the origin and the centre, on the far side: 10 + 4 = 14.",
+    "hint": "|z| is the distance from the origin. Sketch the circle and the line from the origin through its centre. Where on the circle is furthest from the origin?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: the centre is 10 from the origin, so the greatest |z| is 10 + 4 = 14 (triangle inequality), reached at z = 1.4(6 + 8i), which is on the circle. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:36Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:54Z",
+          "notes": "model answered \"14\"; expected \"14\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0006",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-regions",
+    "expected_seconds": 40,
+    "prompt": "Describe the region of an Argand diagram given by |z - 1| > 2.",
+    "options": [
+      "Inside the circle with centre (1, 0) and radius 2",
+      "Outside the circle with centre (1, 0) and radius 2",
+      "Outside the circle with centre (-1, 0) and radius 2",
+      "On the circle with centre (1, 0) and radius 2"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "|z - 1| is the distance from z to the point (1, 0). The points more than 2 away from (1, 0) are those outside the circle with centre (1, 0) and radius 2.",
+    "hint": "|z - 1| is the distance from z to the point 1. What does it mean for that distance to be more than 2?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |x + iy - 1|^2 = (x - 1)^2 + y^2; distance greater than 2 means outside that circle. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:37Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:56Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0007",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-regions",
+    "expected_seconds": 40,
+    "prompt": "Describe the region of an Argand diagram given by |z + 2i| ≤ 3.",
+    "options": [
+      "On or inside the circle with centre (0, 2) and radius 3",
+      "On or inside the circle with centre (0, -2) and radius 3",
+      "Outside the circle with centre (0, -2) and radius 3",
+      "On or inside the circle with centre (-2, 0) and radius 3"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "|z + 2i| = |z - (-2i)| is the distance from z to the point (0, -2). The points at most 3 away from (0, -2) are those on or inside the circle with centre (0, -2) and radius 3.",
+    "hint": "Rewrite |z + 2i| as |z - a| to find the centre. Then think about what 'distance at most 3' means.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |x + iy + 2i|^2 = x^2 + (y + 2)^2; distance at most 3 means on or inside that circle. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:37Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:59Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0008",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b7-lp-regions",
+    "expected_seconds": 75,
+    "prompt": "Does z = 3 + 4i lie in the region |z - 1 - i| < 4?",
+    "options": [
+      "No: its distance from 1 + i is √13, which is more than 4",
+      "No: |3 + 4i| = 5, which is more than 4",
+      "Yes: its distance from 1 + i is 5, which is less than 4",
+      "Yes: its distance from 1 + i is √13, which is less than 4"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "(3 + 4i) - (1 + i) = 2 + 3i, and |2 + 3i| = √(4 + 9) = √13, which is about 3.61. That is less than 4, so the point is in the region.",
+    "hint": "The region is all points less than 4 away from 1 + i. Find the distance from 3 + 4i to 1 + i.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a circle radius r centred at a",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: |(3 + 4i) - (1 + i)| = √13 ≈ 3.606 < 4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:37Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:01Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0009",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-half-lines",
+    "expected_seconds": 45,
+    "prompt": "Describe the locus of points z on an Argand diagram that satisfy arg(z - 2) = π/4.",
+    "options": [
+      "A full straight line through (2, 0) with gradient 1",
+      "A half-line starting at (-2, 0), at an angle π/4 to the positive real direction",
+      "A half-line starting at (2, 0), at an angle π/4 to the positive real direction",
+      "A circle with centre (2, 0) and radius π/4"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "z - 2 is the step from the point (2, 0) to z. Its argument is π/4, so z lies in the direction π/4 from (2, 0). That gives a half-line starting at (2, 0), not a full line: points on the other side have argument -3π/4.",
+    "hint": "z - 2 is the step from the point 2 to z. The equation fixes the direction of that step, not its length.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a half line drawn from a at angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy on sample points: arg((3 + i) - 2) = π/4, while the point 1 - i on the other side of (2, 0) gives -3π/4. That arg(z - a) = θ is a half-line from a is cited from the DfE formulae list. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:37Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:03Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:04Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0010",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b7-lp-half-lines",
+    "expected_seconds": 40,
+    "prompt": "The locus arg(z + 1 - i) = π/2 is a half-line. At which point does it start?",
+    "options": ["(1, -1)", "(-1, -1)", "(1, 1)", "(-1, 1)"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "z + 1 - i = z - (-1 + i), so the half-line starts at the point -1 + i, which is (-1, 1).",
+    "hint": "Rewrite z + 1 - i as z - a. The half-line starts at the point a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a half line drawn from a at angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: z - (-1 + i) = z + 1 - i, so a = -1 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:37Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:06Z",
+          "notes": "model answered \"1\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:08Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the locus starts at the point -1 + i, which is a specific mathematical claim about loci. The quoted sources only give the general form that arg(z − a) is a half line drawn from a at a given angle; they do not explicitly support the algebraic rearrangement z + 1 − i = z − (−1 + i) or the coordinate identification (-1, 1). Under the instruction that any factual claim in the explanation needs a quoted source, this step is unsupported by the provided sources.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0011",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b7-lp-half-lines",
+    "expected_seconds": 60,
+    "prompt": "Which of these points lies on the half-line arg(z - 1) = π/4?",
+    "options": ["-1 - 2i", "1 + 2i", "2 + 2i", "3 + 2i"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "For z = 3 + 2i, z - 1 = 2 + 2i, which has argument π/4. The others fail: -1 - 2i gives -2 - 2i (argument -3π/4), 1 + 2i gives 2i (argument π/2), and 2 + 2i gives 1 + 2i (argument about 1.11).",
+    "hint": "For each point, work out z - 1 and check whether its argument is π/4 (real and imaginary parts equal and positive).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a half line drawn from a at angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy: the arguments of z - 1 for the four options are π/4, -3π/4, π/2 and 1.107. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:11Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:11Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b7-0012",
+    "topic": "alevel-fm-core-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b7-lp-half-lines",
+    "expected_seconds": 60,
+    "prompt": "Find the Cartesian equation of the locus arg z = π/4.",
+    "options": [
+      "y = x, for all values of x",
+      "y = -x, for x > 0 only",
+      "y = x, for x > 0 only",
+      "x = π/4"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "For z = x + iy, an argument of π/4 needs y/x = tan(π/4) = 1, so y = x. But points with x < 0 on that line have argument -3π/4, and the origin has no argument. So the locus is y = x for x > 0 only.",
+    "hint": "Put z = x + iy. An argument of π/4 means tan θ = 1, but check which part of the line really has that argument.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B7 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+        "quote": "Construct and interpret simple loci in the Argand diagram such as",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Appendix B: mathematical formulae and identities, Pure Mathematics, Complex Numbers, Loci in the Argand diagram (page 20)",
+        "quote": "is a half line drawn from a at angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["answer"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B7). Checked with SymPy on sample points: arg(2 + 2i) = π/4 and arg(-2 - 2i) = -3π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 20 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:13Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  }
+]

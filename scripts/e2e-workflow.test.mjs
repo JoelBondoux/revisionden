@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  mkdtempSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -129,9 +136,9 @@ test('every Playwright system install in the painted sweep first drops the runne
   const steps = painted.split(/\n(?= {6}- )/);
   steps.forEach((s, i) => {
     if (!s.includes('playwright install --with-deps')) return;
-    assert.match(steps[i - 1], /- name: Drop the unsigned Microsoft apt source/);
-    assert.match(steps[i - 1], /packages\.microsoft\.com/);
-    assert.match(steps[i - 1], /\/etc\/apt\/sources\.list\.d/);
+    // scripts/apt-sources.sh drops it (G12) and makes sure an Ubuntu source is left (G20).
+    assert.match(steps[i - 1], /- name: Check the apt sources/);
+    assert.match(steps[i - 1], /run: bash scripts\/apt-sources\.sh$/m);
   });
 });
 
@@ -143,9 +150,9 @@ test('every Playwright system install first drops the runner image Microsoft apt
   const steps = workflow.split(/\n(?= {6}- )/);
   steps.forEach((s, i) => {
     if (!s.includes('playwright install --with-deps')) return;
-    assert.match(steps[i - 1], /- name: Drop the unsigned Microsoft apt source/);
-    assert.match(steps[i - 1], /packages\.microsoft\.com/);
-    assert.match(steps[i - 1], /\/etc\/apt\/sources\.list\.d/);
+    // scripts/apt-sources.sh drops it (G12) and makes sure an Ubuntu source is left (G20).
+    assert.match(steps[i - 1], /- name: Check the apt sources/);
+    assert.match(steps[i - 1], /run: bash scripts\/apt-sources\.sh$/m);
   });
 });
 
@@ -165,7 +172,7 @@ test('every Playwright system install in every workflow is retried with a time l
       installs += 1;
       assert.match(
         line,
-        /run: bash scripts\/retry\.sh 3 20 --timeout 240 --before-retry 'bash scripts\/apt-unstick\.sh' pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
+        /run: bash scripts\/retry\.sh 3 20 --timeout 240 --before-retry 'bash scripts\/apt-unstick\.sh; bash scripts\/apt-sources\.sh' pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
         `${name}: ${line.trim()}`,
       );
     }
@@ -306,4 +313,63 @@ test('apt-unstick kills a leftover apt, repairs dpkg and moves apt (sources and 
   // A second stall, now on the Azure mirror, moves on to the main archive.
   execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
   assert.match(readFileSync(mirrors, 'utf8'), /http:\/\/archive\.ubuntu\.com\/ubuntu\//);
+});
+
+function aptSources(files, osRelease = 'VERSION_CODENAME=resolute\n') {
+  const dir = mkdtempSync(join(tmpdir(), 'apt-sources-'));
+  mkdirSync(join(dir, 'sources.list.d'));
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
+  writeFileSync(join(dir, 'os-release'), osRelease);
+  const script = new URL('./apt-sources.sh', import.meta.url).pathname;
+  const out = execFileSync('bash', [script, dir], {
+    env: { ...process.env, SUDO: '', OS_RELEASE: join(dir, 'os-release') },
+    encoding: 'utf8',
+  });
+  const added = join(dir, 'sources.list.d', 'ci-ubuntu.sources');
+  return { dir, out, added: existsSync(added) ? readFileSync(added, 'utf8') : undefined };
+}
+
+const microsoft = 'Types: deb\nURIs: https://packages.microsoft.com/ubuntu/26.04/prod\n';
+const ubuntuMirror = 'Types: deb\nURIs: mirror+file:/etc/apt/apt-mirrors.txt\nSuites: resolute\n';
+
+test('apt-sources adds the Azure Ubuntu mirror when the runner has no Ubuntu apt source (G20)', () => {
+  // Trains #769 and #772 (image 20261207.23.1): apt-get update fetched nothing at all, not even
+  // the mirror list, so every font package was "Unable to locate" in all three attempts.
+  const { dir, out, added } = aptSources({ 'sources.list.d/microsoft-prod.sources': microsoft });
+  assert.ok(
+    !existsSync(join(dir, 'sources.list.d/microsoft-prod.sources')),
+    'Microsoft source dropped (G12)',
+  );
+  assert.match(out, /::warning::No Ubuntu apt source/);
+  assert.match(added, /^URIs: http:\/\/azure\.archive\.ubuntu\.com\/ubuntu\/$/m);
+  assert.match(added, /^Suites: resolute resolute-updates resolute-backports resolute-security$/m);
+  assert.match(added, /^Components: main restricted universe multiverse$/m);
+  assert.match(added, /^Signed-By: \/usr\/share\/keyrings\/ubuntu-archive-keyring\.gpg$/m);
+});
+
+test('apt-sources leaves a working Ubuntu source alone, even in a file that also lists Microsoft (G20)', () => {
+  const { dir, added } = aptSources({
+    'sources.list.d/ubuntu.sources': ubuntuMirror + '\n' + microsoft,
+    'apt-mirrors.txt': 'http://azure.archive.ubuntu.com/ubuntu/\tpriority:1\n',
+  });
+  assert.equal(added, undefined);
+  assert.ok(
+    existsSync(join(dir, 'sources.list.d/ubuntu.sources')),
+    'never deletes the Ubuntu sources',
+  );
+});
+
+test('apt-sources treats an empty mirror list as no Ubuntu source (G20)', () => {
+  const { added } = aptSources({
+    'sources.list.d/ubuntu.sources': ubuntuMirror,
+    'apt-mirrors.txt': '',
+  });
+  assert.match(added, /azure\.archive\.ubuntu\.com/);
+});
+
+test('apt-sources ignores commented-out Ubuntu lines (G20)', () => {
+  const { added } = aptSources({
+    'sources.list': '# deb http://archive.ubuntu.com/ubuntu resolute main\n',
+  });
+  assert.match(added, /azure\.archive\.ubuntu\.com/);
 });

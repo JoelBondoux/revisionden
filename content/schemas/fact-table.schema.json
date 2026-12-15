@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JoelBondoux/revisionden/content/schemas/fact-table.schema.json",
+  "title": "Fact table",
+  "description": "Fact rows for one subject (decision 0010; curriculum route, decision 0015; docs/VERIFICATION.md section 3, \"Fact tables\"). A row is one short true statement that a person approves once; code, never a model, later turns verified rows into questions. File: content/fact-tables/<subject>.json.",
+  "type": "object",
+  "required": ["subject", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "subject": {
+      "$ref": "#/$defs/id",
+      "description": "Id of a subject in content/subjects/."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "row": {
+      "type": "object",
+      "required": ["id", "topic", "statement", "tier", "source_route", "citations", "verification"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "<subject>-fact-<name>."
+        },
+        "draft_row": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The row's number in the draft batches the owner read (docs/drafts), so an approval given by row number can be matched to the row."
+        },
+        "topic": {
+          "$ref": "#/$defs/id",
+          "description": "A leaf of the subject's topic tree. Combined or separate is read from the leaf, never stored on the row."
+        },
+        "statement": {
+          "$ref": "#/$defs/text",
+          "description": "The sentence a person approves: plain GCSE wording, one fact. Checks store its SHA-256 (statement_sha256), so a reworded row's earlier checks stop counting."
+        },
+        "tier": {
+          "enum": ["foundation", "higher"],
+          "description": "foundation: both tiers. higher: Higher only. Never wider than the leaf."
+        },
+        "source_route": {
+          "enum": ["dfe", "official", "curriculum"],
+          "description": "How the row is backed. dfe: the DfE subject content states it. official: another permitted official source states it. curriculum: no permitted source states it; it cites the DfE line it falls under and rests on the owner's approval and two model checks (\"curriculum-cited, human-approved\")."
+        },
+        "held": {
+          "type": "boolean",
+          "description": "True while the row may not be used, for example because it rests on a source whose terms a person still has to clear. A held row cannot be verified and no generator may use it."
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "sources_searched": {
+          "type": "object",
+          "required": ["date", "sources"],
+          "additionalProperties": false,
+          "description": "For the curriculum route: where a stating source was looked for and not found.",
+          "properties": {
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "superseded": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Earlier wording or citations of this row with the checks run on them, kept for the record. Nothing here counts towards verification.",
+          "items": {
+            "type": "object",
+            "required": ["date", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "statement": {
+                "$ref": "#/$defs/text"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/citation"
+                }
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/check"
+                }
+              }
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "required": ["status", "version", "checks"],
+          "additionalProperties": false,
+          "description": "Audit record. A verified row never changes: an edit needs a new version and new checks.",
+          "properties": {
+            "status": {
+              "enum": ["draft", "verified", "quarantined", "retired"]
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/check"
+              }
+            }
+          }
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "description": "As a citation in common.schema.json, without supports and with a role.",
+      "required": ["role", "source_type", "publisher", "title", "document_ref", "url", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": ["states", "scope", "partial"],
+          "description": "states: the source states the fact in its own words. scope: the DfE subject content line the fact falls under (it shows the fact is on the course, not that it is true). partial: a quote that only partly states the fact; it never counts as stating it."
+        },
+        "source_type": {
+          "enum": [
+            "specification",
+            "mark_scheme",
+            "examiner_report",
+            "sample_assessment",
+            "dfe_subject_content",
+            "ofqual",
+            "required_practical",
+            "grade_boundaries",
+            "legislation",
+            "other_authoritative",
+            "location"
+          ],
+          "description": "location: a document cited by its code and section only, with no quote (for example a Pearson specification, whose terms reserve text and data mining; docs/VERIFICATION.md section 2)."
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Document code and version or year, for example 1MA1 issue 2."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Page, section or specification point."
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Short verbatim excerpt (at most 50 words) copied from the source."
+        },
+        "retrieved_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "ISO date the quote was copied from the source."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the source file in the private archive."
+        }
+      },
+      "dependentRequired": {
+        "quote": ["retrieved_at"],
+        "retrieved_at": ["quote"]
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["name", "result", "tool", "tool_version", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^(quote-check|human-approval|model-fact-check:[a-z0-9]+(-[a-z0-9]+)*)$",
+          "description": "quote-check: each quote is in its cited document, word for word. human-approval: the owner approved this row (recorded by the lead, never by a build session). model-fact-check:<provider>: that provider's model judged the statement correct at GCSE level and within the quoted DfE line, without being told of any approval."
+        },
+        "result": {
+          "enum": ["pass", "fail"]
+        },
+        "tool": {
+          "$ref": "#/$defs/text"
+        },
+        "tool_version": {
+          "$ref": "#/$defs/text"
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "statement_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the statement the check was run on. A human-approval or model check counts only while it matches the row's statement."
+        },
+        "scope_quote_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the DfE scope quote a model check was run against. It counts only while it matches the row's scope citation."
+        },
+        "quotes_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "On a quote-check: SHA-256 over every quote on the row with its address, its location and its file's recorded SHA-256, as the check read them. A verified row's quote check must match the row's current quotes."
+        }
+      }
+    }
+  }
+}

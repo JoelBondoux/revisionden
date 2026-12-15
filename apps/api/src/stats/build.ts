@@ -161,10 +161,31 @@ export async function buildDashboard(
 
   const trendSince = now.getTime() - TREND_DAYS * DAY_MS;
   const subjects = await Promise.all(
-    subjectMastery(studyAnswers, now.getTime(), trendSince).map(async (m) => ({
-      ...m,
-      name: subjectName(m.subjectId),
-      ...(await adapters.grades(student.id, m.subjectId)),
+    subjectMastery(studyAnswers, now.getTime(), trendSince).map(async (m) => {
+      const course = data.courseOf?.(m.subjectId);
+      // F40: a science reached through Combined Science has no grade of its own.
+      if (course) {
+        return {
+          ...m,
+          name: subjectName(m.subjectId),
+          predictedGrade: null,
+          targetGrade: null,
+          course,
+        };
+      }
+      return {
+        ...m,
+        name: subjectName(m.subjectId),
+        ...(await adapters.grades(student.id, m.subjectId)),
+      };
+    }),
+  );
+  const pairedGrades = await Promise.all(
+    (data.pairedCourses ?? []).map(async (c) => ({
+      subjectId: c.subjectId,
+      name: subjectName(c.subjectId),
+      drawsOn: c.drawsOn,
+      ...(await adapters.grades(student.id, c.subjectId)),
     })),
   );
 
@@ -183,6 +204,7 @@ export async function buildDashboard(
     },
     studyTime: { weeks, planMinutes: plan?.minutes ?? null },
     subjects,
+    pairedGrades,
     weakSpots: weakSpotTrend(studyAnswers, now.getTime(), trendSince).map((w) => ({
       ...w,
       title: data.topicTitles.get(w.topicId) ?? w.topicId,

@@ -49,8 +49,12 @@ with `NODE_USE_ENV_PROXY=1`):
 
 ```bash
 NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=dummy VERIFY_GEMINI_MODEL=gemini-2.5-pro \
-  pnpm content:model-check --blind gemini --review gemini --write
+  pnpm content:model-check --blind gemini --review gemini --write \
+  --budget 0.50 --max-output-tokens 4000 --prices prices.json --ledger review.spend.json
 ```
+
+The review is capped: `--budget` is the spend the owner approved (see `docs/VERIFICATION.md`
+section 9).
 
 **Review queue**
 
@@ -161,12 +165,14 @@ prove it, or citation N if an official quote states it) and run
     pnpm content:model-check --fact-check openai --write
 A fact that fails keeps needs_human_approval: true.
 
-Run every item through the pipeline and record results with --write:
+Run every new or changed item through the pipeline and record results with --write (one
+--only <id> per item; a whole-folder --write needs --all and rewrites every draft's check times):
   pnpm content:validate                      (schema, links, maths engine)
-  pnpm content:quote-check --write           (step 2)
-  pnpm content:exact-check --write           (units and similar, where an `exact` block applies)
+  pnpm content:quote-check --only <id> --write   (step 2)
+  pnpm content:exact-check --only <id> --write   (units and similar, where an `exact` block applies)
   NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=dummy VERIFY_GEMINI_MODEL=gemini-2.5-pro \
-    pnpm content:model-check --blind gemini --review gemini --write   (steps 3 and 4)
+    pnpm content:model-check --blind gemini --review gemini --write \
+    --budget <approved US$> --max-output-tokens 4000 --prices <file> --ledger <file>   (steps 3, 4)
 Record grounded-writing yourself as you write. Fix and re-run anything that fails, or leave it
 out with the reason in your PR. Never weaken a check to get a pass. Near-match quotes: list them
 in the PR for a person to confirm. Keep items draft; the owner approves through the review

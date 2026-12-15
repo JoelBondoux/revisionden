@@ -127,8 +127,28 @@ export const ParentDashboardSchema = z
         change: z.number().int(),
         predictedGrade: z.string().nullable(),
         targetGrade: z.string().nullable(),
+        /**
+         * F40: the combined subject this science is reached through. Its own grades are then
+         * null: the grade belongs to the pair (`pairedGrades`).
+         */
+        course: z.string().optional(),
       }),
     ),
+    /**
+     * F40 (owner 2026-12-09): each study combined subject's grade, shown once beside its science
+     * rows. Optional so older mocks still parse; the API always sends it.
+     */
+    pairedGrades: z
+      .array(
+        z.object({
+          subjectId: z.string(),
+          name: z.string(),
+          drawsOn: z.array(z.string()),
+          predictedGrade: z.string().nullable(),
+          targetGrade: z.string().nullable(),
+        }),
+      )
+      .optional(),
     weakSpots: z.array(
       z.object({
         topicId: z.string(),

@@ -307,6 +307,30 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
     expect(picker).toHaveTextContent('Curious about another subject? Try one just for fun.');
   });
 
+  it('labels a science reached through Combined Science in Subject selection (W36)', async () => {
+    const combined = [
+      { subjectId: 'gcse-maths', subject: 'Maths', hasContent: true },
+      {
+        subjectId: 'gcse-physics',
+        subject: 'Physics',
+        hasContent: true,
+        course: 'gcse-combined-science',
+      },
+    ];
+    mapsBySubject({
+      default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects: combined },
+    });
+    renderRoute('/map');
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Maths · Higher, change subject' }),
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Your subjects' });
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Add or change subjects' }));
+    const picker = await screen.findByRole('region', { name: 'Pick a subject' });
+    expect(within(picker).getByRole('button', { name: 'Physics Combined Science' })).toBeVisible();
+    expect(within(picker).getByRole('button', { name: 'Maths' })).toBeVisible();
+  });
+
   it('goes back from Subject selection without changing anything', async () => {
     mapsBySubject({ default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects } });
     renderRoute('/map');

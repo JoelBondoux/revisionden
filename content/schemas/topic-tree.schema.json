@@ -23,28 +23,29 @@
       "enum": ["provisional", "checked"],
       "description": "Whether a person has checked the Higher-only flags of this tree against the source's page images. While provisional, no item in the tree can be verified."
     },
-    "specification": {
+    "level_flags": {
       "type": "object",
-      "required": ["code", "title", "url"],
+      "required": ["status", "source"],
       "properties": {
-        "code": {
-          "type": "string",
-          "minLength": 1
+        "status": {
+          "enum": ["provisional", "checked"],
+          "description": "Whether a person has checked the A-Level-only flags of this tree against the source's pages. While provisional, no item in the tree can be verified."
         },
-        "title": {
+        "source": {
           "type": "string",
-          "minLength": 1
-        },
-        "url": {
-          "type": "string",
-          "pattern": "^https://"
-        },
-        "version": {
-          "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Where the A-Level-only flags were read from, and how (for example bold text in the DfE subject content, read from the PDF's font data on a given date)."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "The A-Level-only flags of an A-Level tree: where they come from and whether a person has checked them. Required when any topic or learning point is a_level_only."
+    },
+    "specification": {
+      "$ref": "#/$defs/specification"
+    },
+    "combined_specification": {
+      "$ref": "#/$defs/specification",
+      "description": "The DfE combined-science subject content, which combined_only topics cite. Required when the tree has a combined_only topic."
     },
     "notes": {
       "type": "string"
@@ -93,9 +94,17 @@
           "type": "boolean",
           "description": "True when the whole topic is assessed only at Higher tier (bold in the DfE subject content type key)."
         },
+        "a_level_only": {
+          "type": "boolean",
+          "description": "True when the whole topic is assessed only in the full A-Level, not at AS (A-Level subjects only; see level_flags)."
+        },
         "separate_only": {
           "type": "boolean",
           "description": "True when the topic is in the separate science but not in Combined Science (it is in the DfE single-science subject content and not in the combined-science one)."
+        },
+        "combined_only": {
+          "type": "boolean",
+          "description": "True when the topic is in Combined Science but in no separate science (it is in the DfE combined-science subject content only). Hidden from the separate view; applies to every topic below it."
         },
         "board_spec_ref": {
           "type": "array",
@@ -121,6 +130,10 @@
               "separate_only": {
                 "type": "boolean",
                 "description": "True when this point is not in Combined Science although its topic is."
+              },
+              "a_level_only": {
+                "type": "boolean",
+                "description": "True when this point is assessed only in the full A-Level, not at AS, although its topic is not."
               }
             },
             "additionalProperties": false
@@ -150,6 +163,9 @@
             "title": {
               "$ref": "#/$defs/title"
             },
+            "combined_only": {
+              "$ref": "#/$defs/leaf/properties/combined_only"
+            },
             "children": {
               "type": "array",
               "minItems": 1,
@@ -177,6 +193,9 @@
             "title": {
               "$ref": "#/$defs/title"
             },
+            "combined_only": {
+              "$ref": "#/$defs/leaf/properties/combined_only"
+            },
             "children": {
               "type": "array",
               "minItems": 1,
@@ -188,6 +207,29 @@
           "additionalProperties": false
         }
       ]
+    },
+    "specification": {
+      "type": "object",
+      "required": ["code", "title", "url"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

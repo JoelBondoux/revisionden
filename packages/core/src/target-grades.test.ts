@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  AWARD_GRADE_SCALES,
   GRADE_SCALES,
   gradeScaleFor,
   isAllowedTarget,
@@ -71,6 +72,73 @@ describe('grade scales', () => {
     expect(supports).toEqual(
       expect.arrayContaining([
         'grade scale 9 to 1',
+        'grade U',
+        'foundation tier grades',
+        'higher tier grades',
+      ]),
+    );
+  });
+});
+
+/**
+ * Lead ruling (2026-12-09): the GCSE double-award scale (Combined Science), keyed off the
+ * content subject's `award`, never a subject id, and the same for every board (Ofqual's rule).
+ */
+describe('the double-award scale (Combined Science)', () => {
+  const combined = (tier: 'foundation' | 'higher' | 'none' | 'not_sure', board = 'AQA') => ({
+    subjectId: 'gcse-combined-science',
+    board,
+    tier,
+  });
+  const ALL = ['9-9', '9-8', '8-8', '8-7', '7-7', '7-6', '6-6', '6-5', '5-5', '5-4', '4-4', '4-3'];
+  const LOW = ['3-3', '3-2', '2-2', '2-1', '1-1'];
+
+  it('gives all 17 paired grades and U while the tier is not chosen, best first', () => {
+    expect(gradeScaleFor(combined('not_sure'), 'double')).toEqual([...ALL, ...LOW, 'U']);
+    expect(gradeScaleFor(combined('none'), 'double')).toEqual([...ALL, ...LOW, 'U']);
+  });
+
+  it('gives the foundation tier 5-5 to 1-1 and U', () => {
+    expect(gradeScaleFor(combined('foundation'), 'double')).toEqual([
+      '5-5',
+      '5-4',
+      '4-4',
+      '4-3',
+      ...LOW,
+      'U',
+    ]);
+  });
+
+  it('gives the higher tier 9-9 to 4-4, the allowed 4-3, and U', () => {
+    expect(gradeScaleFor(combined('higher'), 'double')).toEqual([...ALL, 'U']);
+  });
+
+  it('is the same for every board, and needs the award: no award means no scale', () => {
+    expect(gradeScaleFor(combined('higher', 'not_sure'), 'double')).toEqual([...ALL, 'U']);
+    expect(gradeScaleFor(combined('higher', 'OCR'), 'double')).toEqual([...ALL, 'U']);
+    expect(gradeScaleFor(combined('higher'))).toBeNull();
+    expect(gradeScaleFor(combined('higher'), null)).toBeNull();
+  });
+
+  it('accepts a paired grade on the tier and refuses a single grade or one off the tier', () => {
+    expect(isAllowedTarget(combined('higher'), '7-6', 'double')).toBe(true);
+    expect(isAllowedTarget(combined('higher'), '7', 'double')).toBe(false);
+    expect(isAllowedTarget(combined('foundation'), '6-6', 'double')).toBe(false);
+    expect(isAllowedTarget(combined('higher'), '7-6')).toBe(false);
+  });
+
+  it('cites the 17-point scale, unclassified and each tier to Ofqual on gov.uk', () => {
+    const citations = AWARD_GRADE_SCALES.flatMap((s) => s.citations);
+    for (const c of citations) {
+      expect(c.source_type).toBe('ofqual');
+      expect(c.publisher).toBe('Ofqual');
+      expect(c.url).toMatch(/^https:\/\/(www\.gov\.uk|assets\.publishing\.service\.gov\.uk)\//);
+      expect(c.quote.split(/\s+/).length).toBeLessThanOrEqual(50);
+      expect(c.sha256).toMatch(/^[0-9a-f]{64}$/);
+    }
+    expect(citations.flatMap((c) => c.supports)).toEqual(
+      expect.arrayContaining([
+        'double award grade scale 9-9 to 1-1',
         'grade U',
         'foundation tier grades',
         'higher tier grades',

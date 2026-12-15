@@ -4,9 +4,10 @@
  */
 import { and, asc, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import type { Card } from '@revisionden/core';
-import { enrolments, flashcards, items, topics, type Database } from '@revisionden/db';
+import { flashcards, items, topics, type Database } from '@revisionden/db';
 import type { ItemRow } from './items';
 import { pickableFor } from './tier-filter';
+import { studentCourse } from './course-view';
 
 type CardRow = typeof flashcards.$inferSelect;
 type TopicRow = typeof topics.$inferSelect;
@@ -47,10 +48,10 @@ export function flashcardStore(db: Database, servable: SQL) {
    * the pupil's tier excludes are never added (F30); cards they already hold are kept.
    */
   async function addNewDeckCards(studentId: string, now: Date) {
-    const subjects = await db
-      .select({ subjectId: enrolments.subjectId })
-      .from(enrolments)
-      .where(eq(enrolments.studentId, studentId));
+    // F40: the content subjects the pupil takes (a Combined pupil's sciences).
+    const subjects = (await studentCourse(db, studentId)).subjectIds.map((subjectId) => ({
+      subjectId,
+    }));
     if (subjects.length === 0) return;
     const deck = await db
       .select({ itemId: items.id, topicId: items.topicId })

@@ -1,0 +1,11 @@
+{
+  "id": "alevel-physics",
+  "name": "Physics",
+  "level": "A-Level",
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "7408"
+    }
+  ]
+}

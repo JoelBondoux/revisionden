@@ -1,0 +1,1 @@
+ALTER TABLE "subject_views" ADD COLUMN "award" text;

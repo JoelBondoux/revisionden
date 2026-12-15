@@ -134,3 +134,45 @@ test('combineRuns refuses fewer than two runs, so one run is never a pass', asyn
   assert.throws(() => combineRuns([], { unstable: 'x' }), /at least two runs/);
   assert.throws(() => combineRuns([one], { unstable: 'x' }), /at least two runs/);
 });
+
+test('a rerun check replaces the earlier one where it stands, so other checks keep their order', () => {
+  const check = (name, at) => ({
+    name,
+    result: 'pass',
+    tool: 't',
+    tool_version: '1',
+    at,
+    notes: 'n',
+  });
+  const start = {
+    ...draft,
+    verification: {
+      ...draft.verification,
+      checks: [check('a', 'T1'), check('b', 'T1'), check('c', 'T1')],
+    },
+  };
+  const out = withCheck(start, check('a', 'T2'));
+  assert.deepEqual(
+    out.verification.checks.map((c) => [c.name, c.at]),
+    [
+      ['a', 'T2'],
+      ['b', 'T1'],
+      ['c', 'T1'],
+    ],
+  );
+});
+
+test('a new check is added at the end', () => {
+  const out = withCheck(draft, {
+    name: 'z',
+    result: 'pass',
+    tool: 't',
+    tool_version: '1',
+    at: 'T',
+    notes: '',
+  });
+  assert.deepEqual(
+    out.verification.checks.map((c) => c.name),
+    ['z'],
+  );
+});

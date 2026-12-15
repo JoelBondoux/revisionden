@@ -1,6 +1,7 @@
 # Design note: GCSE Combined Science alongside the three separate sciences
 
-Status: **proposal, docs only** (S8, 2026-12-08). Nothing here is built. It follows the owner's
+Status: **proposal; the content part is built** (S8, 2026-12-09: the subject entry and the one
+Combined-only biology leaf; the schema is S5's, #712; the app's views are not built). It follows the owner's
 decision of 2026-12-08, recorded by the lead: **"Offer combined and separate."** So RevisionDen
 offers GCSE Combined Science and GCSE Biology, Chemistry and Physics. The standing limits of
 decision 0014 still hold: DfE first, no AQA document is read, no paid checks on science items.
@@ -22,6 +23,9 @@ decision 0014 still hold: DfE first, no AQA document is read, no paid checks on 
 | Biology   | 143    | 107         | 36            | 8                              |
 | Total     | 427    | 312         | 115           | 35                             |
 
+The table counts the single-science document's bullets. Since 2026-12-09 the Biology tree has a
+144th leaf, the Combined-only one described below, so the Combined view is 313 leaves.
+
 Two leaves stay in Combined but lose a learning point (one in Physics, DfE-P3.3.3; one in
 Chemistry, DfE-C2.5.4). Thirty-five sections or sub-sections are wholly separate only (for example Space physics
 and Organic chemistry), so they vanish from the Combined view rather than showing empty.
@@ -29,7 +33,8 @@ and Organic chemistry), so they vanish from the Combined view rather than showin
 One known gap: the DfE combined document has one biology maths bullet (percentiles, under
 Ecosystems) with no twin in the single-science document. The Combined view needs that one leaf
 added to the Biology tree, marked as Combined's own, or left out on purpose. Proposal: add it as
-a leaf with a new flag `combined_only: true`, cited to the DfE combined document.
+a leaf with a new flag `combined_only: true`, cited to the DfE combined document. Done on
+2026-12-09: leaf `gcse-biology-6-6-7`.
 
 ## Proposal
 
