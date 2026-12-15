@@ -374,6 +374,11 @@ draft: linked-list traversal, insertion and deletion, and hash table placement a
 linear probing, each question stating its conventions. They cite OCR by location and quote the
 DfE line on complex data structures. All 35 list `facts` and need individual human approval.
 
+Linked list and hash table forms (lead 2026-12-15, toward 10 families on 1.4.2 (c)): 28 draft
+items, the wrong pointer in an alphabetical linked list, the start pointer after a new first item,
+how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
+two families to six. All 28 list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
