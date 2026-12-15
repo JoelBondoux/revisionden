@@ -6,13 +6,13 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
     "expected_seconds": 120,
-    "prompt": "Applying distribution to B ∧ (C ∨ A) gives which of these?",
+    "prompt": "Applying distribution to (B ∧ A) ∨ (B ∧ C) gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 3 },
-    "options": ["(C ∧ B) ∨ (C ∧ A)", "(B ∨ C) ∧ (B ∨ A)", "(B ∧ C) ∧ (B ∧ A)", "(B ∧ C) ∨ (B ∧ A)"],
+    "answer": { "option": 0 },
+    "options": ["B ∧ (A ∨ C)", "B ∧ (A ∧ C)", "B ∨ (A ∨ C)", "A ∧ (B ∨ C)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By distribution, B ∧ (C ∨ A) becomes (B ∧ C) ∨ (B ∧ A). The two have the same truth table, and each other option differs from it on at least one row.",
+    "explanation": "By distribution, (B ∧ A) ∨ (B ∧ C) becomes B ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -56,14 +56,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -71,7 +71,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -84,13 +84,13 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
     "expected_seconds": 120,
-    "prompt": "Applying distribution to C ∧ (B ∨ A) gives which of these?",
+    "prompt": "Applying distribution to (B ∨ C) ∧ (B ∨ A) gives which of these?",
     "look_alike": "cs-rule-apply",
     "answer": { "option": 1 },
-    "options": ["(C ∧ B) ∧ (C ∧ A)", "(C ∧ B) ∨ (C ∧ A)", "(C ∧ B) ∨ (B ∧ A)", "(C ∧ B) ∨ (C ∨ A)"],
+    "options": ["B ∧ (C ∨ A)", "B ∨ (C ∧ A)", "A ∨ (B ∧ C)", "B ∨ (C ∨ A)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By distribution, C ∧ (B ∨ A) becomes (C ∧ B) ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.",
+    "explanation": "By distribution, (B ∨ C) ∧ (B ∨ A) becomes B ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -134,14 +134,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -149,241 +149,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
-        }
-      ]
-    }
-  },
-  {
-    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-03",
-    "topic": "alevel-cs-ocr-1-4-3-c",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
-    "expected_seconds": 120,
-    "prompt": "Applying distribution to A ∨ (B ∧ C) gives which of these?",
-    "look_alike": "cs-rule-apply",
-    "answer": { "option": 1 },
-    "options": ["(A ∨ B) ∧ (B ∨ C)", "(A ∨ B) ∧ (A ∨ C)", "(A ∨ B) ∧ (A ∧ C)", "(B ∨ A) ∧ (B ∨ C)"],
-    "marks": 1,
-    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By distribution, A ∨ (B ∧ C) becomes (A ∨ B) ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.",
-    "facts": [
-      {
-        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
-        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
-      },
-      {
-        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
-        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
-      },
-      {
-        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
-        "ask": "What do De Morgan's laws say in Boolean algebra?"
-      }
-    ],
-    "needs_human_approval": true,
-    "source_ref": "OCR H446 specification 1.4.3(c)",
-    "checked_by": ["maths-engine", "author"],
-    "citations": [
-      {
-        "source_type": "location",
-        "publisher": "Cambridge OCR",
-        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
-        "document_ref": "H446 Version 3.0 (April 2026)",
-        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
-        "supports": ["question"]
-      },
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "GCE AS and A level subject content for computer science",
-        "document_ref": "DFE-00359-2014 (April 2014)",
-        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
-        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
-        "quote": "Boolean algebra",
-        "retrieved_at": "2026-12-01",
-        "supports": ["question"],
-        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
-      }
-    ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 3 },
-    "verification": {
-      "status": "draft",
-      "version": 2,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "result": "pass",
-          "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
-        },
-        {
-          "name": "maths-engine",
-          "result": "pass",
-          "tool": "revisionden-cs-engine",
-          "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
-        }
-      ]
-    }
-  },
-  {
-    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-04",
-    "topic": "alevel-cs-ocr-1-4-3-c",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
-    "expected_seconds": 120,
-    "prompt": "Applying one of De Morgan's laws to ¬(A ∧ C) ∨ B gives which of these?",
-    "look_alike": "cs-rule-apply",
-    "answer": { "option": 0 },
-    "options": ["(¬A ∨ ¬C) ∨ B", "(¬A ∧ ¬C) ∧ B", "(¬A ∨ ¬B) ∨ C", "(¬C ∧ ¬B) ∨ A"],
-    "marks": 1,
-    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By one of De Morgan's laws, ¬(A ∧ C) ∨ B becomes (¬A ∨ ¬C) ∨ B. The two have the same truth table, and each other option differs from it on at least one row.",
-    "facts": [
-      {
-        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
-        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
-      },
-      {
-        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
-        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
-      },
-      {
-        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
-        "ask": "What do De Morgan's laws say in Boolean algebra?"
-      }
-    ],
-    "needs_human_approval": true,
-    "source_ref": "OCR H446 specification 1.4.3(c)",
-    "checked_by": ["maths-engine", "author"],
-    "citations": [
-      {
-        "source_type": "location",
-        "publisher": "Cambridge OCR",
-        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
-        "document_ref": "H446 Version 3.0 (April 2026)",
-        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
-        "supports": ["question"]
-      },
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "GCE AS and A level subject content for computer science",
-        "document_ref": "DFE-00359-2014 (April 2014)",
-        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
-        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
-        "quote": "Boolean algebra",
-        "retrieved_at": "2026-12-01",
-        "supports": ["question"],
-        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
-      }
-    ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 4 },
-    "verification": {
-      "status": "draft",
-      "version": 2,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "result": "pass",
-          "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
-        },
-        {
-          "name": "maths-engine",
-          "result": "pass",
-          "tool": "revisionden-cs-engine",
-          "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
-        }
-      ]
-    }
-  },
-  {
-    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-05",
-    "topic": "alevel-cs-ocr-1-4-3-c",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
-    "expected_seconds": 120,
-    "prompt": "Applying distribution to A ∨ (C ∧ B) gives which of these?",
-    "look_alike": "cs-rule-apply",
-    "answer": { "option": 0 },
-    "options": ["(A ∨ C) ∧ (A ∨ B)", "(A ∨ C) ∧ (A ∧ B)", "(C ∨ A) ∧ (C ∨ B)", "(A ∧ C) ∨ (A ∧ B)"],
-    "marks": 1,
-    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By distribution, A ∨ (C ∧ B) becomes (A ∨ C) ∧ (A ∨ B). The two have the same truth table, and each other option differs from it on at least one row.",
-    "facts": [
-      {
-        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
-        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
-      },
-      {
-        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
-        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
-      },
-      {
-        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
-        "ask": "What do De Morgan's laws say in Boolean algebra?"
-      }
-    ],
-    "needs_human_approval": true,
-    "source_ref": "OCR H446 specification 1.4.3(c)",
-    "checked_by": ["maths-engine", "author"],
-    "citations": [
-      {
-        "source_type": "location",
-        "publisher": "Cambridge OCR",
-        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
-        "document_ref": "H446 Version 3.0 (April 2026)",
-        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
-        "supports": ["question"]
-      },
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "GCE AS and A level subject content for computer science",
-        "document_ref": "DFE-00359-2014 (April 2014)",
-        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
-        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
-        "quote": "Boolean algebra",
-        "retrieved_at": "2026-12-01",
-        "supports": ["question"],
-        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
-      }
-    ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 5 },
-    "verification": {
-      "status": "draft",
-      "version": 2,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "result": "pass",
-          "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
-        },
-        {
-          "name": "maths-engine",
-          "result": "pass",
-          "tool": "revisionden-cs-engine",
-          "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -396,13 +162,13 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
     "expected_seconds": 120,
-    "prompt": "Applying association to (A ∧ B) ∧ C gives which of these?",
+    "prompt": "Applying association to (¬C ∧ A) ∧ B gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 2 },
-    "options": ["A ∧ (B ∨ C)", "A ∨ (B ∨ C)", "A ∧ (B ∧ C)", "B ∧ (A ∨ C)"],
+    "answer": { "option": 0 },
+    "options": ["¬C ∧ (A ∧ B)", "C ∧ (¬A ∧ B)", "¬C ∨ (A ∧ B)", "C ∧ (A ∧ ¬B)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By association, (A ∧ B) ∧ C becomes A ∧ (B ∧ C). The two have the same truth table, and each other option differs from it on at least one row.",
+    "explanation": "By association, (¬C ∧ A) ∧ B becomes ¬C ∧ (A ∧ B). The two have the same truth table, and each other option differs from it on at least one row.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -446,14 +212,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -461,7 +227,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -474,13 +240,13 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
     "expected_seconds": 120,
-    "prompt": "Applying one of De Morgan's laws to ¬(C ∨ A) ∧ B gives which of these?",
+    "prompt": "Applying one of De Morgan's laws to ¬(B ∧ A) ∧ C gives which of these?",
     "look_alike": "cs-rule-apply",
     "answer": { "option": 2 },
-    "options": ["(¬C ∧ ¬A) ∨ B", "(¬C ∨ ¬A) ∨ B", "(¬C ∧ ¬A) ∧ B", "(¬C ∧ ¬B) ∧ A"],
+    "options": ["(¬B ∧ ¬A) ∨ C", "(¬B ∨ ¬C) ∧ A", "(¬B ∨ ¬A) ∧ C", "(¬B ∧ ¬A) ∧ C"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
-    "explanation": "By one of De Morgan's laws, ¬(C ∨ A) ∧ B becomes (¬C ∧ ¬A) ∧ B. The two have the same truth table, and each other option differs from it on at least one row.",
+    "explanation": "By one of De Morgan's laws, ¬(B ∧ A) ∧ C becomes (¬B ∨ ¬A) ∧ C. The two have the same truth table, and each other option differs from it on at least one row.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -524,14 +290,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 8 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -539,7 +305,241 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:28:35Z",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-10",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
+    "expected_seconds": 120,
+    "prompt": "Applying distribution to A ∧ (B ∨ C) gives which of these?",
+    "look_alike": "cs-rule-apply",
+    "answer": { "option": 2 },
+    "options": ["(B ∧ A) ∨ (B ∧ C)", "(A ∧ B) ∧ (A ∧ C)", "(A ∧ B) ∨ (A ∧ C)", "(A ∧ B) ∨ (A ∨ C)"],
+    "marks": 1,
+    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
+    "explanation": "By distribution, A ∧ (B ∨ C) becomes (A ∧ B) ∨ (A ∧ C). The two have the same truth table, and each other option differs from it on at least one row.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 10 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 10) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-12",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
+    "expected_seconds": 120,
+    "prompt": "Applying association to (¬C ∨ B) ∨ A gives which of these?",
+    "look_alike": "cs-rule-apply",
+    "answer": { "option": 3 },
+    "options": ["¬C ∧ (B ∨ A)", "C ∨ (B ∨ ¬A)", "¬C ∨ (B ∧ A)", "¬C ∨ (B ∨ A)"],
+    "marks": 1,
+    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
+    "explanation": "By association, (¬C ∨ B) ∨ A becomes ¬C ∨ (B ∨ A). The two have the same truth table, and each other option differs from it on at least one row.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 12 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 12) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-c-t-rule-apply-16",
+    "topic": "alevel-cs-ocr-1-4-3-c",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-apply",
+    "expected_seconds": 120,
+    "prompt": "Applying one of De Morgan's laws to ¬(B ∨ C) ∨ A gives which of these?",
+    "look_alike": "cs-rule-apply",
+    "answer": { "option": 0 },
+    "options": ["(¬B ∧ ¬C) ∨ A", "(¬B ∨ ¬C) ∧ A", "(¬B ∧ ¬A) ∨ C", "(¬B ∨ ¬C) ∨ A"],
+    "marks": 1,
+    "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
+    "explanation": "By one of De Morgan's laws, ¬(B ∨ C) ∨ A becomes (¬B ∧ ¬C) ∨ A. The two have the same truth table, and each other option differs from it on at least one row.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "Commutation: A ∧ B ≡ B ∧ A and A ∨ B ≡ B ∨ A. Association: (A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨. Distribution: A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) and A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
+        "ask": "What do the commutation, association and distribution rules say in Boolean algebra?"
+      },
+      {
+        "statement": "De Morgan's laws: ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and ¬(A ∨ B) is equivalent to ¬A ∧ ¬B.",
+        "ask": "What do De Morgan's laws say in Boolean algebra?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 16 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
+          "at": "2026-12-15T16:03:43Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 16) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]

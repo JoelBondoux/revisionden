@@ -2503,105 +2503,105 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-4-3-c-rule-apply (alevel-cs-ocr-1-4-3-c, 7 questions)
 
-### 1. Applying distribution to B ∧ (C ∨ A) gives which of these?
+### 1. Applying distribution to (B ∧ A) ∨ (B ∧ C) gives which of these?
 
-- **Answer:** (C ∧ B) ∨ (C ∧ A) | (B ∨ C) ∧ (B ∨ A) | (B ∧ C) ∧ (B ∧ A) | **(B ∧ C) ∨ (B ∧ A)**
-- **Explanation:** By distribution, B ∧ (C ∨ A) becomes (B ∧ C) ∨ (B ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Answer:** **B ∧ (A ∨ C)** | B ∧ (A ∧ C) | B ∨ (A ∨ C) | A ∧ (B ∨ C)
+- **Explanation:** By distribution, (B ∧ A) ∨ (B ∧ C) becomes B ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. Applying distribution to C ∧ (B ∨ A) gives which of these?
+### 2. Applying distribution to (B ∨ C) ∧ (B ∨ A) gives which of these?
 
-- **Answer:** (C ∧ B) ∧ (C ∧ A) | **(C ∧ B) ∨ (C ∧ A)** | (C ∧ B) ∨ (B ∧ A) | (C ∧ B) ∨ (C ∨ A)
-- **Explanation:** By distribution, C ∧ (B ∨ A) becomes (C ∧ B) ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Answer:** B ∧ (C ∨ A) | **B ∨ (C ∧ A)** | A ∨ (B ∧ C) | B ∨ (C ∨ A)
+- **Explanation:** By distribution, (B ∨ C) ∧ (B ∨ A) becomes B ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. Applying distribution to A ∨ (B ∧ C) gives which of these?
+### 3. Applying association to (¬C ∧ A) ∧ B gives which of these?
 
-- **Answer:** (A ∨ B) ∧ (B ∨ C) | **(A ∨ B) ∧ (A ∨ C)** | (A ∨ B) ∧ (A ∧ C) | (B ∨ A) ∧ (B ∨ C)
-- **Explanation:** By distribution, A ∨ (B ∧ C) becomes (A ∨ B) ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.
-- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-03`. Checks: grounded-writing pass, maths-engine pass.
-
-### 4. Applying one of De Morgan's laws to ¬(A ∧ C) ∨ B gives which of these?
-
-- **Answer:** **(¬A ∨ ¬C) ∨ B** | (¬A ∧ ¬C) ∧ B | (¬A ∨ ¬B) ∨ C | (¬C ∧ ¬B) ∨ A
-- **Explanation:** By one of De Morgan's laws, ¬(A ∧ C) ∨ B becomes (¬A ∨ ¬C) ∨ B. The two have the same truth table, and each other option differs from it on at least one row.
-- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-04`. Checks: grounded-writing pass, maths-engine pass.
-
-### 5. Applying distribution to A ∨ (C ∧ B) gives which of these?
-
-- **Answer:** **(A ∨ C) ∧ (A ∨ B)** | (A ∨ C) ∧ (A ∧ B) | (C ∨ A) ∧ (C ∨ B) | (A ∧ C) ∨ (A ∧ B)
-- **Explanation:** By distribution, A ∨ (C ∧ B) becomes (A ∨ C) ∧ (A ∨ B). The two have the same truth table, and each other option differs from it on at least one row.
-- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-05`. Checks: grounded-writing pass, maths-engine pass.
-
-### 6. Applying association to (A ∧ B) ∧ C gives which of these?
-
-- **Answer:** A ∧ (B ∨ C) | A ∨ (B ∨ C) | **A ∧ (B ∧ C)** | B ∧ (A ∨ C)
-- **Explanation:** By association, (A ∧ B) ∧ C becomes A ∧ (B ∧ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Answer:** **¬C ∧ (A ∧ B)** | C ∧ (¬A ∧ B) | ¬C ∨ (A ∧ B) | C ∧ (A ∧ ¬B)
+- **Explanation:** By association, (¬C ∧ A) ∧ B becomes ¬C ∧ (A ∧ B). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-07`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. Applying one of De Morgan's laws to ¬(C ∨ A) ∧ B gives which of these?
+### 4. Applying one of De Morgan's laws to ¬(B ∧ A) ∧ C gives which of these?
 
-- **Answer:** (¬C ∧ ¬A) ∨ B | (¬C ∨ ¬A) ∨ B | **(¬C ∧ ¬A) ∧ B** | (¬C ∧ ¬B) ∧ A
-- **Explanation:** By one of De Morgan's laws, ¬(C ∨ A) ∧ B becomes (¬C ∧ ¬A) ∧ B. The two have the same truth table, and each other option differs from it on at least one row.
+- **Answer:** (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∧ A | **(¬B ∨ ¬A) ∧ C** | (¬B ∧ ¬A) ∧ C
+- **Explanation:** By one of De Morgan's laws, ¬(B ∧ A) ∧ C becomes (¬B ∨ ¬A) ∧ C. The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-08`. Checks: grounded-writing pass, maths-engine pass.
 
+### 5. Applying distribution to A ∧ (B ∨ C) gives which of these?
+
+- **Answer:** (B ∧ A) ∨ (B ∧ C) | (A ∧ B) ∧ (A ∧ C) | **(A ∧ B) ∨ (A ∧ C)** | (A ∧ B) ∨ (A ∨ C)
+- **Explanation:** By distribution, A ∧ (B ∨ C) becomes (A ∧ B) ∨ (A ∧ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-10`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Applying association to (¬C ∨ B) ∨ A gives which of these?
+
+- **Answer:** ¬C ∧ (B ∨ A) | C ∨ (B ∨ ¬A) | ¬C ∨ (B ∧ A) | **¬C ∨ (B ∨ A)**
+- **Explanation:** By association, (¬C ∨ B) ∨ A becomes ¬C ∨ (B ∨ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 12, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-12`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Applying one of De Morgan's laws to ¬(B ∨ C) ∨ A gives which of these?
+
+- **Answer:** **(¬B ∧ ¬C) ∨ A** | (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∨ A
+- **Explanation:** By one of De Morgan's laws, ¬(B ∨ C) ∨ A becomes (¬B ∧ ¬C) ∨ A. The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 16, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-16`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-c-rule-wrong-row (alevel-cs-ocr-1-4-3-c, 7 questions)
 
-### 1. A student rewrites ¬(A ∨ C) ∨ B as (¬A ∨ ¬C) ∨ B. When A = 0, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
+### 1. A student rewrites ¬(A ∧ C) ∧ B as (¬A ∧ ¬C) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
 
-- **Answer:** 01
-- **Explanation:** With A = 0, taking B then C as two bits, the two expressions give: 00 gives 1 and 1; 01 gives 0 and 1; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By one of De Morgan's laws, ¬(A ∨ C) ∨ B is equivalent to (¬A ∧ ¬C) ∨ B.
-- **Hint:** Keep A = 0 and try the four pairs of values for B and C, working out both expressions each time.
+- **Answer:** 11
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(A ∧ C) ∧ B is equivalent to (¬A ∨ ¬C) ∧ B.
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. A student rewrites ¬(B ∧ A) ∧ C as (¬B ∧ ¬A) ∧ C. When A = 0, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
+### 2. A student rewrites ¬(B ∧ C) ∨ A as (¬B ∨ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
 
-- **Answer:** 11
-- **Explanation:** With A = 0, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(B ∧ A) ∧ C is equivalent to (¬B ∨ ¬A) ∧ C.
-- **Hint:** Keep A = 0 and try the four pairs of values for B and C, working out both expressions each time.
+- **Answer:** 01
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 1 and 1; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By one of De Morgan's laws, ¬(B ∧ C) ∨ A is equivalent to (¬B ∨ ¬C) ∨ A.
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. A student rewrites C ∧ (B ∨ A) as (C ∧ B) ∨ A. When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+### 3. A student rewrites B ∧ (C ∨ A) as (B ∧ C) ∨ A. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
 
 - **Answer:** 10
-- **Explanation:** With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 1; 11 gives 1 and 1. They differ only for 10. By distribution, C ∧ (B ∨ A) is equivalent to (C ∧ B) ∨ (C ∧ A).
-- **Hint:** Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.
+- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 1 and 1. They differ only for 10. By distribution, B ∧ (C ∨ A) is equivalent to (B ∧ C) ∨ (B ∧ A).
+- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. A student rewrites ¬(C ∧ A) ∧ B as (¬C ∧ ¬A) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
-
-- **Answer:** 11
-- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(C ∧ A) ∧ B is equivalent to (¬C ∨ ¬A) ∧ B.
-- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-04`. Checks: grounded-writing pass, maths-engine pass.
-
-### 5. A student rewrites A ∧ (B ∨ C) as (A ∧ B) ∨ C. When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+### 4. A student rewrites C ∨ (A ∧ B) as (C ∨ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
 
 - **Answer:** 01
-- **Explanation:** With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 1; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, A ∧ (B ∨ C) is equivalent to (A ∧ B) ∨ (A ∧ C).
+- **Explanation:** With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, C ∨ (A ∧ B) is equivalent to (C ∨ A) ∧ (C ∨ B).
+- **Hint:** Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A student rewrites (A ∨ B) ∧ (A ∨ C) as A ∧ (B ∨ C). When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, (A ∨ B) ∧ (A ∨ C) is equivalent to A ∨ (B ∧ C).
 - **Hint:** Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-08`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. A student rewrites ¬(C ∧ A) ∧ B as (¬C ∧ ¬A) ∧ B. When C = 1, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
-
-- **Answer:** 01
-- **Explanation:** With C = 1, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 0 and 0; 11 gives 0 and 0. They differ only for 01. By one of De Morgan's laws, ¬(C ∧ A) ∧ B is equivalent to (¬C ∨ ¬A) ∧ B.
-- **Hint:** Keep C = 1 and try the four pairs of values for A and B, working out both expressions each time.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-06`. Checks: grounded-writing pass, maths-engine pass.
-
-### 7. A student rewrites A ∨ (C ∧ B) as (A ∨ C) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).
+### 6. A student rewrites ¬(C ∨ A) ∧ B as (¬C ∧ A) ∧ B. When A = 1, what values of B and C make the two give different results? Give B then C as two bits (for example 01).
 
 - **Answer:** 10
-- **Explanation:** With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 1 and 0; 11 gives 1 and 1. They differ only for 10. By distribution, A ∨ (C ∧ B) is equivalent to (A ∨ C) ∧ (A ∨ B).
-- **Hint:** Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-07`. Checks: grounded-writing pass, maths-engine pass.
+- **Explanation:** With A = 1, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 0 and 1; 11 gives 0 and 0. They differ only for 10. By one of De Morgan's laws, ¬(C ∨ A) ∧ B is equivalent to (¬C ∧ ¬A) ∧ B.
+- **Hint:** Keep A = 1 and try the four pairs of values for B and C, working out both expressions each time.
+- Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-10`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A student rewrites (C ∧ B) ∨ (C ∧ A) as C ∨ (B ∧ A). When B = 0, what values of A and C make the two give different results? Give A then C as two bits (for example 01).
+
+- **Answer:** 01
+- **Explanation:** With B = 0, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 1; 10 gives 0 and 0; 11 gives 1 and 1. They differ only for 01. By distribution, (C ∧ B) ∨ (C ∧ A) is equivalent to C ∧ (B ∨ A).
+- **Hint:** Keep B = 0 and try the four pairs of values for A and C, working out both expressions each time.
+- Seed 12, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-12`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-d-truth-table (alevel-cs-ocr-1-4-3-d, 7 questions)
 

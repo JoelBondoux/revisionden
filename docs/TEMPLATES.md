@@ -222,8 +222,10 @@ so it needs individual approval:
 - `rule-apply` (`cs-rule-apply`, `multiple_choice`): "Applying distribution to B ∧ (C ∨ A) gives
   which of these?" The rule is distribution (expanding a bracket), association, or one of De
   Morgan's laws on a bracket inside a larger expression. The wrong options are the usual slips
-  (the wrong operation, the wrong letter repeated, a NOT left out), and every option has the same
-  letters, brackets and length as the right one, so none stands out (lead, 2026-12-15). The
+  (the wrong operation, the wrong letter repeated, a NOT left out), every option has the same
+  letters, brackets and length as the right one, and at least one wrong option uses exactly the
+  right one's operators, so none stands out (lead, 2026-12-15; an association question puts a NOT
+  on one letter so this is possible). The
   recheck reads every option with its own evaluator and checks exactly one has the expression's
   truth table.
 - `rule-wrong-row` (`cs-rule-wrong-row`, `short_answer`): "A student rewrites ¬(A ∨ C) ∨ B as
@@ -233,6 +235,10 @@ so it needs individual approval:
   letters shows the difference (lead, 2026-12-15: one right answer); the recheck tries all four
   pairs itself, checks every value the explanation gives and that the explanation's correct
   rewrite has the first expression's truth table.
+
+Both forms draw from a fixed list of expression shapes (10 for `rule-apply`, 8 for
+`rule-wrong-row`), one item per shape, so no two items in a family are the same expression with
+its letters reordered (lead, 2026-12-15); a test checks it.
 
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 

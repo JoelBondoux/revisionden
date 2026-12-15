@@ -108,6 +108,25 @@ def test_each_engine_record_says_exactly_what_its_recheck_established(slug):
         assert engine["notes"].endswith("The recheck established that " + RECORDS[slug])
 
 
+def _shape(expr):
+    """The expression with its letters renamed in order of first use, so A ∨ (B ∧ C) and
+    A ∨ (C ∧ B) have the same shape."""
+    names = {}
+    return re.sub(r"[ABC]", lambda m: names.setdefault(m.group(0), "xyz"[len(names)]), expr)
+
+
+def _first_expression(item):
+    m = re.match(r"(?:Applying .+? to (.+) gives which|A student rewrites (.+?) as )", item["prompt"])
+    return m.group(1) or m.group(2)
+
+
+@pytest.mark.parametrize("slug", FORMS)
+def test_no_two_items_in_a_family_share_an_expression_with_letters_reordered(slug):
+    # Lead 2026-12-15: no identically feeling question twice.
+    shapes = [_shape(_first_expression(i)) for i in generate(_template(slug), 7, NOW)]
+    assert len(set(shapes)) == len(shapes), shapes
+
+
 # ---- rule-apply: which option the named rule turns the expression into ----
 
 APPLY = r"Applying (.+?) to (.+) gives which of these\?"
@@ -129,6 +148,19 @@ def test_no_option_stands_out_by_its_length():
     # item is written with the same letters, brackets and operations count.
     for item in generate(_template("rule-apply"), 7, NOW):
         assert len({len(o) for o in item["options"]}) == 1, item["options"]
+
+
+def _operators(option):
+    return sorted(ch for ch in option if ch in "¬∧∨")
+
+
+def test_another_option_uses_the_same_operators_as_the_right_one():
+    # Lead 2026-12-15: the right option must not be the only one with its operators (an all-AND
+    # right answer among options with OR in them gives it away).
+    for item in generate(_template("rule-apply"), 7, NOW):
+        right = item["options"][item["answer"]["option"]]
+        others = [o for i, o in enumerate(item["options"]) if i != item["answer"]["option"]]
+        assert any(_operators(o) == _operators(right) for o in others), item["options"]
 
 
 def test_the_right_option_is_not_always_in_the_same_place():

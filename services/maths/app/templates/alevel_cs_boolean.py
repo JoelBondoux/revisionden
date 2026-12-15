@@ -529,37 +529,70 @@ def _check_rule(p, item):
 
 # ---- further forms on 1.4.3 (c) (lead 2026-12-15: toward 10 families), each its own family ----
 
+# Both forms draw from a fixed list of expression shapes, one item per shape, so no two items in a
+# family are the same expression with its letters reordered (lead, 2026-12-15: no identically
+# feeling question twice). Each shape has its own letters.
+_OPS = (("∧", "∨"), ("∨", "∧"))
+
+
+def _shape_letters(k: int) -> tuple[str, str, str]:
+    return list(permutations("ABC"))[k % 6]
+
+
 # rule-apply: the rule is named, and the student picks what it turns the expression into. Every
-# option is written with the same letters, brackets and number of operations as the right one, so
-# no option stands out by its length or shape (lead, 2026-12-15).
-_APPLY_RULES = ("distribution", "association", "one of De Morgan's laws")
+# option has the same letters, brackets and length as the right one, and at least one wrong option
+# uses exactly the right one's operators, so none stands out (lead, 2026-12-15).
+def _apply_shape(k: int):
+    x, y, z = _shape_letters(k)
+    op, other = _OPS[k % 2]
+    kind = k // 2
+    if kind == 0:  # distribution, expanding
+        return ("distribution", f"{x} {op} ({y} {other} {z})",
+                f"({x} {op} {y}) {other} ({x} {op} {z})",
+                [f"({x} {op} {y}) {other} ({y} {op} {z})", f"({x} {other} {y}) {op} ({x} {other} {z})",
+                 f"({y} {op} {x}) {other} ({y} {op} {z})", f"({x} {op} {y}) {op} ({x} {op} {z})",
+                 f"({x} {op} {y}) {other} ({x} {other} {z})"])
+    if kind == 1:  # distribution, taking out the common letter
+        return ("distribution", f"({x} {op} {y}) {other} ({x} {op} {z})",
+                f"{x} {op} ({y} {other} {z})",
+                [f"{y} {op} ({x} {other} {z})", f"{x} {other} ({y} {op} {z})",
+                 f"{z} {op} ({x} {other} {y})", f"{x} {op} ({y} {op} {z})",
+                 f"{x} {other} ({y} {other} {z})"])
+    if kind == 2:  # association, with a NOT so a wrong option can use the same operators
+        return ("association", f"(¬{x} {op} {y}) {op} {z}", f"¬{x} {op} ({y} {op} {z})",
+                [f"{x} {op} (¬{y} {op} {z})", f"¬{x} {other} ({y} {op} {z})",
+                 f"{x} {op} ({y} {op} ¬{z})", f"¬{x} {op} ({y} {other} {z})",
+                 f"¬{x} {other} ({y} {other} {z})"])
+    if kind == 3:  # De Morgan, the bracket joined to the last letter by the other operation
+        return ("one of De Morgan's laws", f"¬({x} {op} {y}) {other} {z}",
+                f"(¬{x} {other} ¬{y}) {other} {z}",
+                [f"(¬{x} {other} ¬{z}) {other} {y}", f"(¬{x} {op} ¬{y}) {other} {z}",
+                 f"(¬{y} {other} ¬{z}) {other} {x}", f"(¬{x} {other} ¬{y}) {op} {z}",
+                 f"(¬{x} {op} ¬{y}) {op} {z}"])
+    # De Morgan, the bracket joined to the last letter by the same operation
+    return ("one of De Morgan's laws", f"¬({x} {op} {y}) {op} {z}",
+            f"(¬{x} {other} ¬{y}) {op} {z}",
+            [f"(¬{x} {other} ¬{z}) {op} {y}", f"(¬{x} {op} ¬{y}) {op} {z}",
+             f"(¬{y} {other} ¬{z}) {op} {x}", f"(¬{x} {other} ¬{y}) {other} {z}",
+             f"(¬{x} {op} ¬{y}) {other} {z}"])
+
+
+APPLY_SHAPES = 10
+
+
+def _operators(text: str) -> list[str]:
+    return sorted(ch for ch in text if ch in "¬∧∨")
 
 
 def _apply_parts(p):
-    x, y, z = list(permutations("ABC"))[p["perm"]]
-    op, other = ("∧", "∨") if p["op"] == 1 else ("∨", "∧")
-    if p["rule"] == 0:
-        before = f"{x} {op} ({y} {other} {z})"
-        right = f"({x} {op} {y}) {other} ({x} {op} {z})"
-        candidates = [f"({x} {other} {y}) {op} ({x} {other} {z})",
-                      f"({x} {op} {y}) {op} ({x} {op} {z})",
-                      f"({x} {op} {y}) {other} ({y} {op} {z})",
-                      f"({x} {op} {y}) {other} ({x} {other} {z})",
-                      f"({y} {op} {x}) {other} ({y} {op} {z})"]
-    elif p["rule"] == 1:
-        before = f"({x} {op} {y}) {op} {z}"
-        right = f"{x} {op} ({y} {op} {z})"
-        candidates = [f"{x} {other} ({y} {op} {z})", f"{x} {op} ({y} {other} {z})",
-                      f"{x} {other} ({y} {other} {z})", f"{y} {op} ({x} {other} {z})",
-                      f"{z} {other} ({x} {op} {y})"]
-    else:
-        before = f"¬({x} {op} {y}) {other} {z}"
-        right = f"(¬{x} {other} ¬{y}) {other} {z}"
-        candidates = [f"(¬{x} {op} ¬{y}) {other} {z}", f"(¬{x} {other} ¬{y}) {op} {z}",
-                      f"(¬{x} {op} ¬{y}) {op} {z}", f"(¬{x} {other} ¬{z}) {other} {y}",
-                      f"(¬{y} {op} ¬{z}) {other} {x}"]
-    wrong = _wrong_options(right, before, candidates, p["perm"] + p["op"])
-    return _APPLY_RULES[p["rule"]], before, right, _place(right, wrong, p["pos"])
+    rule, before, right, candidates = _apply_shape(p["shape"])
+    wrong = _wrong_options(right, before, candidates, p["turn"])
+    return rule, before, right, _place(right, wrong, p["pos"])
+
+
+def _same_operators_option(p) -> bool:
+    _, _, right, (options, answer) = _apply_parts(p)
+    return any(_operators(o) == _operators(right) for i, o in enumerate(options) if i != answer)
 
 
 def _write_rule_apply(p):
@@ -584,29 +617,22 @@ def _check_rule_apply(p, item):
 # rule-wrong-row: a student misapplies a rule. One letter's value is given, chosen so that exactly
 # one combination of the other two letters shows the two expressions differ (lead, 2026-12-15:
 # exactly one right answer).
-_WRONG_RULES = ("distribution", "distribution", "one of De Morgan's laws",
-                "one of De Morgan's laws")
-
-
-def _wrong_row_parts(p):
-    x, y, z = list(permutations("ABC"))[p["perm"]]
-    op, other = ("∧", "∨") if p["op"] == 1 else ("∨", "∧")
+def _wrong_shape(k: int):
+    x, y, z = _shape_letters(k + 3)
+    op, other = _OPS[k % 2]
     return {
-        0: (f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
+        0: ("distribution", f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
             f"({x} {op} {y}) {other} ({x} {op} {z})"),
-        1: (f"({x} {op} {y}) {other} ({x} {op} {z})", f"{x} {other} ({y} {op} {z})",
-            f"{x} {op} ({y} {other} {z})"),
-        2: (f"¬({x} {op} {y}) {op} {z}", f"(¬{x} {op} ¬{y}) {op} {z}",
-            f"(¬{x} {other} ¬{y}) {op} {z}"),
-        3: (f"¬({x} {op} {y}) {op} {z}", f"(¬{x} {other} {y}) {op} {z}",
-            f"(¬{x} {other} ¬{y}) {op} {z}"),
-    }[p["rule"]]
+        1: ("distribution", f"({x} {op} {y}) {other} ({x} {op} {z})",
+            f"{x} {other} ({y} {op} {z})", f"{x} {op} ({y} {other} {z})"),
+        2: ("one of De Morgan's laws", f"¬({x} {op} {y}) {op} {z}",
+            f"(¬{x} {op} ¬{y}) {op} {z}", f"(¬{x} {other} ¬{y}) {op} {z}"),
+        3: ("one of De Morgan's laws", f"¬({x} {op} {y}) {other} {z}",
+            f"(¬{x} {other} {y}) {other} {z}", f"(¬{x} {other} ¬{y}) {other} {z}"),
+    }[k // 2]
 
 
-def _given(p) -> tuple[str, int, str, str]:
-    fixed = "ABC"[p["fixed"]]
-    first, second = (k for k in "ABC" if k != fixed)
-    return fixed, p["value"], first, second
+WRONG_SHAPES = 8
 
 
 def _combinations(x, y, fixed, value, first, second):
@@ -614,14 +640,19 @@ def _combinations(x, y, fixed, value, first, second):
     out = []
     for bits in ("00", "01", "10", "11"):
         row = {fixed: value, first: int(bits[0]), second: int(bits[1])}
-        values = {k: row[k] for k in "ABC"}
-        out.append((bits, _value(_tree(x), values), _value(_tree(y), values)))
+        out.append((bits, _value(_tree(x), row), _value(_tree(y), row)))
     return out
 
 
-def _one_combination(p) -> bool:
-    x, y, _ = _wrong_row_parts(p)
-    return sum(u != v for _, u, v in _combinations(x, y, *_given(p))) == 1
+def _given(x, y, k):
+    """The first letter and value, starting from one that depends on the shape, for which exactly
+    one pair of values of the other two letters makes the expressions differ."""
+    choices = [(f, v) for f in "ABC" for v in (0, 1)]
+    for fixed, value in choices[k % 6:] + choices[:k % 6]:
+        first, second = (c for c in "ABC" if c != fixed)
+        if sum(u != v for _, u, v in _combinations(x, y, fixed, value, first, second)) == 1:
+            return fixed, value, first, second
+    raise ValueError("no letter and value give exactly one difference")
 
 
 def _wrong_row_text(x, y, right, rule, fixed, value, first, second):
@@ -634,8 +665,8 @@ def _wrong_row_text(x, y, right, rule, fixed, value, first, second):
 
 
 def _write_rule_wrong_row(p):
-    x, y, right = _wrong_row_parts(p)
-    fixed, value, first, second = _given(p)
+    rule, x, y, right = _wrong_shape(p["shape"])
+    fixed, value, first, second = _given(x, y, p["shape"])
     [answer] = [b for b, u, v in _combinations(x, y, fixed, value, first, second) if u != v]
     return {
         "prompt": f"A student rewrites {x} as {y}. When {fixed} = {value}, what values of {first} "
@@ -644,8 +675,7 @@ def _write_rule_wrong_row(p):
         "answer": {"accepted": [answer]},
         "hint": f"Keep {fixed} = {value} and try the four pairs of values for {first} and "
                 f"{second}, working out both expressions each time.",
-        "explanation": _wrong_row_text(x, y, right, _WRONG_RULES[p["rule"]], fixed, value, first,
-                                       second),
+        "explanation": _wrong_row_text(x, y, right, rule, fixed, value, first, second),
     }
 
 
@@ -1197,13 +1227,12 @@ TEMPLATES = [
         IntParam("turn", 0, 3)],
        facts=(NOTATION, RULES, DE_MORGAN, DOUBLE_NEGATION)),
     _t("rule-apply", "c", _write_rule_apply, _check_rule_apply,
-       [IntParam("rule", 0, 2), _PERM, IntParam("op", 1, 2), _POS],
-       [_options_exist(_apply_parts)], seconds=120, facts=(NOTATION, RULES, DE_MORGAN)),
+       [IntParam("shape", 0, APPLY_SHAPES - 1), IntParam("turn", 0, 4), _POS],
+       [_options_exist(_apply_parts),
+        Rule("another option uses the right one's operators", _same_operators_option)],
+       seconds=120, facts=(NOTATION, RULES, DE_MORGAN)),
     _t("rule-wrong-row", "c", _write_rule_wrong_row, _check_rule_wrong_row,
-       [IntParam("rule", 0, 3), _PERM, IntParam("op", 1, 2), IntParam("fixed", 0, 2),
-        IntParam("value", 0, 1)],
-       [Rule("exactly one combination of the other two letters makes the two differ",
-             _one_combination)],
+       [IntParam("shape", 0, WRONG_SHAPES - 1)],
        seconds=120, kind="short_answer", facts=(NOTATION, RULES, DE_MORGAN)),
     _t("truth-table", "d", _write_truth_table, _check_truth_table,
        [IntParam("shape", 0, len(SHAPES) - 1), IntParam("nots", 0, 7)],
