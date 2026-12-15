@@ -2857,3 +2857,171 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
 - **Marks (2):** M1 for 90000 ÷ (5 × 900); A1 for 20
 - Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-7-2-4-conductor-find-force (gcse-physics-7-2-4, 5 questions)
+
+### 1. A wire carries a current at right angles to a magnetic field. The magnetic flux density is 6 T, the current is 9 A and the length of wire in the field is 2 m. Calculate the force on the wire. Give your answer in newtons (N).
+
+- **Answer:** 108 N
+- **Explanation:** Force = magnetic flux density × current × length = 6 × 9 × 2 = 108 N.
+- **Hint:** Use the equation force = magnetic flux density × current × length.
+- **Marks (2):** M1 for 6 × 9 × 2; A1 for 108
+- Seed 1, difficulty 1, `gcse-physics-7-2-4-t-conductor-find-force-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A wire carries a current at right angles to a magnetic field. The magnetic flux density is 2 T, the current is 5 A and the length of wire in the field is 4 m. Calculate the force on the wire. Give your answer in newtons (N).
+
+- **Answer:** 40 N
+- **Explanation:** Force = magnetic flux density × current × length = 2 × 5 × 4 = 40 N.
+- **Hint:** Use the equation force = magnetic flux density × current × length.
+- **Marks (2):** M1 for 2 × 5 × 4; A1 for 40
+- Seed 2, difficulty 1, `gcse-physics-7-2-4-t-conductor-find-force-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A wire carries a current at right angles to a magnetic field. The magnetic flux density is 4 T, the current is 4 A and the length of wire in the field is 7 m. Calculate the force on the wire. Give your answer in newtons (N).
+
+- **Answer:** 112 N
+- **Explanation:** Force = magnetic flux density × current × length = 4 × 4 × 7 = 112 N.
+- **Hint:** Use the equation force = magnetic flux density × current × length.
+- **Marks (2):** M1 for 4 × 4 × 7; A1 for 112
+- Seed 3, difficulty 1, `gcse-physics-7-2-4-t-conductor-find-force-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A wire carries a current at right angles to a magnetic field. The magnetic flux density is 3 T, the current is 10 A and the length of wire in the field is 3 m. Calculate the force on the wire. Give your answer in newtons (N).
+
+- **Answer:** 90 N
+- **Explanation:** Force = magnetic flux density × current × length = 3 × 10 × 3 = 90 N.
+- **Hint:** Use the equation force = magnetic flux density × current × length.
+- **Marks (2):** M1 for 3 × 10 × 3; A1 for 90
+- Seed 4, difficulty 1, `gcse-physics-7-2-4-t-conductor-find-force-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A wire carries a current at right angles to a magnetic field. The magnetic flux density is 5 T, the current is 7 A and the length of wire in the field is 8 m. Calculate the force on the wire. Give your answer in newtons (N).
+
+- **Answer:** 280 N
+- **Explanation:** Force = magnetic flux density × current × length = 5 × 7 × 8 = 280 N.
+- **Hint:** Use the equation force = magnetic flux density × current × length.
+- **Marks (2):** M1 for 5 × 7 × 8; A1 for 280
+- Seed 5, difficulty 1, `gcse-physics-7-2-4-t-conductor-find-force-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-7-2-4-conductor-find-magnetic-flux-density (gcse-physics-7-2-4, 5 questions)
+
+### 1. A wire carries a current of 10 A at right angles to a magnetic field. The length of wire in the field is 3 m and the force on the wire is 150 N. Calculate the magnetic flux density. Give your answer in tesla (T).
+
+- **Answer:** 5 T
+- **Explanation:** Force = magnetic flux density × current × length, so magnetic flux density = force ÷ (current × length) = 150 ÷ (10 × 3) = 5 T.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make magnetic flux density the subject.
+- **Marks (2):** M1 for 150 ÷ (10 × 3); A1 for 5
+- Seed 1, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-magnetic-flux-density-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A wire carries a current of 9 A at right angles to a magnetic field. The length of wire in the field is 4 m and the force on the wire is 108 N. Calculate the magnetic flux density. Give your answer in tesla (T).
+
+- **Answer:** 3 T
+- **Explanation:** Force = magnetic flux density × current × length, so magnetic flux density = force ÷ (current × length) = 108 ÷ (9 × 4) = 3 T.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make magnetic flux density the subject.
+- **Marks (2):** M1 for 108 ÷ (9 × 4); A1 for 3
+- Seed 2, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-magnetic-flux-density-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A wire carries a current of 4 A at right angles to a magnetic field. The length of wire in the field is 3 m and the force on the wire is 60 N. Calculate the magnetic flux density. Give your answer in tesla (T).
+
+- **Answer:** 5 T
+- **Explanation:** Force = magnetic flux density × current × length, so magnetic flux density = force ÷ (current × length) = 60 ÷ (4 × 3) = 5 T.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make magnetic flux density the subject.
+- **Marks (2):** M1 for 60 ÷ (4 × 3); A1 for 5
+- Seed 3, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-magnetic-flux-density-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A wire carries a current of 3 A at right angles to a magnetic field. The length of wire in the field is 4 m and the force on the wire is 60 N. Calculate the magnetic flux density. Give your answer in tesla (T).
+
+- **Answer:** 5 T
+- **Explanation:** Force = magnetic flux density × current × length, so magnetic flux density = force ÷ (current × length) = 60 ÷ (3 × 4) = 5 T.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make magnetic flux density the subject.
+- **Marks (2):** M1 for 60 ÷ (3 × 4); A1 for 5
+- Seed 4, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-magnetic-flux-density-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A wire carries a current of 3 A at right angles to a magnetic field. The length of wire in the field is 6 m and the force on the wire is 36 N. Calculate the magnetic flux density. Give your answer in tesla (T).
+
+- **Answer:** 2 T
+- **Explanation:** Force = magnetic flux density × current × length, so magnetic flux density = force ÷ (current × length) = 36 ÷ (3 × 6) = 2 T.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make magnetic flux density the subject.
+- **Marks (2):** M1 for 36 ÷ (3 × 6); A1 for 2
+- Seed 5, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-magnetic-flux-density-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-7-2-4-conductor-find-current (gcse-physics-7-2-4, 5 questions)
+
+### 1. A wire carries a current at right angles to a magnetic field of magnetic flux density 2 T. The length of wire in the field is 2 m and the force on the wire is 20 N. Calculate the current in the wire. Give your answer in amperes (A).
+
+- **Answer:** 5 A
+- **Explanation:** Force = magnetic flux density × current × length, so current = force ÷ (magnetic flux density × length) = 20 ÷ (2 × 2) = 5 A.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 20 ÷ (2 × 2); A1 for 5
+- Seed 1, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-current-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A wire carries a current at right angles to a magnetic field of magnetic flux density 4 T. The length of wire in the field is 6 m and the force on the wire is 96 N. Calculate the current in the wire. Give your answer in amperes (A).
+
+- **Answer:** 4 A
+- **Explanation:** Force = magnetic flux density × current × length, so current = force ÷ (magnetic flux density × length) = 96 ÷ (4 × 6) = 4 A.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 96 ÷ (4 × 6); A1 for 4
+- Seed 2, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-current-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A wire carries a current at right angles to a magnetic field of magnetic flux density 5 T. The length of wire in the field is 8 m and the force on the wire is 80 N. Calculate the current in the wire. Give your answer in amperes (A).
+
+- **Answer:** 2 A
+- **Explanation:** Force = magnetic flux density × current × length, so current = force ÷ (magnetic flux density × length) = 80 ÷ (5 × 8) = 2 A.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 80 ÷ (5 × 8); A1 for 2
+- Seed 3, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-current-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A wire carries a current at right angles to a magnetic field of magnetic flux density 3 T. The length of wire in the field is 8 m and the force on the wire is 216 N. Calculate the current in the wire. Give your answer in amperes (A).
+
+- **Answer:** 9 A
+- **Explanation:** Force = magnetic flux density × current × length, so current = force ÷ (magnetic flux density × length) = 216 ÷ (3 × 8) = 9 A.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 216 ÷ (3 × 8); A1 for 9
+- Seed 4, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-current-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A wire carries a current at right angles to a magnetic field of magnetic flux density 5 T. The length of wire in the field is 3 m and the force on the wire is 30 N. Calculate the current in the wire. Give your answer in amperes (A).
+
+- **Answer:** 2 A
+- **Explanation:** Force = magnetic flux density × current × length, so current = force ÷ (magnetic flux density × length) = 30 ÷ (5 × 3) = 2 A.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make current the subject.
+- **Marks (2):** M1 for 30 ÷ (5 × 3); A1 for 2
+- Seed 5, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-current-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-7-2-4-conductor-find-length (gcse-physics-7-2-4, 5 questions)
+
+### 1. A wire carries a current of 7 A at right angles to a magnetic field of magnetic flux density 6 T. The force on the wire is 168 N. Calculate the length of wire in the field. Give your answer in metres (m).
+
+- **Answer:** 4 m
+- **Explanation:** Force = magnetic flux density × current × length, so length = force ÷ (magnetic flux density × current) = 168 ÷ (6 × 7) = 4 m.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
+- **Marks (2):** M1 for 168 ÷ (6 × 7); A1 for 4
+- Seed 1, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-length-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A wire carries a current of 5 A at right angles to a magnetic field of magnetic flux density 3 T. The force on the wire is 105 N. Calculate the length of wire in the field. Give your answer in metres (m).
+
+- **Answer:** 7 m
+- **Explanation:** Force = magnetic flux density × current × length, so length = force ÷ (magnetic flux density × current) = 105 ÷ (3 × 5) = 7 m.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
+- **Marks (2):** M1 for 105 ÷ (3 × 5); A1 for 7
+- Seed 2, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-length-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A wire carries a current of 2 A at right angles to a magnetic field of magnetic flux density 4 T. The force on the wire is 16 N. Calculate the length of wire in the field. Give your answer in metres (m).
+
+- **Answer:** 2 m
+- **Explanation:** Force = magnetic flux density × current × length, so length = force ÷ (magnetic flux density × current) = 16 ÷ (4 × 2) = 2 m.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
+- **Marks (2):** M1 for 16 ÷ (4 × 2); A1 for 2
+- Seed 3, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-length-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A wire carries a current of 5 A at right angles to a magnetic field of magnetic flux density 3 T. The force on the wire is 75 N. Calculate the length of wire in the field. Give your answer in metres (m).
+
+- **Answer:** 5 m
+- **Explanation:** Force = magnetic flux density × current × length, so length = force ÷ (magnetic flux density × current) = 75 ÷ (3 × 5) = 5 m.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
+- **Marks (2):** M1 for 75 ÷ (3 × 5); A1 for 5
+- Seed 4, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-length-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A wire carries a current of 5 A at right angles to a magnetic field of magnetic flux density 5 T. The force on the wire is 125 N. Calculate the length of wire in the field. Give your answer in metres (m).
+
+- **Answer:** 5 m
+- **Explanation:** Force = magnetic flux density × current × length, so length = force ÷ (magnetic flux density × current) = 125 ÷ (5 × 5) = 5 m.
+- **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
+- **Marks (2):** M1 for 125 ÷ (5 × 5); A1 for 5
+- Seed 5, difficulty 2, `gcse-physics-7-2-4-t-conductor-find-length-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

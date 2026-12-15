@@ -23,9 +23,10 @@ RESULTS = {r["id"]: r for r in json.loads(
     (REPO / "content/standard-results/gcse-physics.json").read_text())["results"]}
 COURSE = build.COURSES["gcse-physics"]
 QUANTITY_KINDS = {"energy", "mass", "length", "gravitational_field_strength",
-                  "specific_heat_capacity", "temperature"}
+                  "specific_heat_capacity", "temperature",
+                  "force", "magnetic_flux_density", "current"}
 # The largest number a question of each relation may show.
-LARGEST = {"gpe": 5000, "heat-capacity": 300000}
+LARGEST = {"gpe": 5000, "heat-capacity": 300000, "conductor": 5000}
 WHOLE = r"[1-9]\d*"
 
 
@@ -49,7 +50,7 @@ def _broken(template, change):
 
 
 def test_the_three_factor_relations_built_so_far():
-    assert [p.slug for p in PRODUCTS] == ["gpe", "heat-capacity"]
+    assert [p.slug for p in PRODUCTS] == ["gpe", "heat-capacity", "conductor"]
 
 
 def test_each_relation_gives_four_templates_with_their_own_ids():
@@ -62,6 +63,10 @@ def test_each_relation_gives_four_templates_with_their_own_ids():
         "gcse-physics-8-4-2-heat-capacity-find-mass",
         "gcse-physics-8-4-2-heat-capacity-find-specific-heat-capacity",
         "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
+        "gcse-physics-7-2-4-conductor-find-force",
+        "gcse-physics-7-2-4-conductor-find-magnetic-flux-density",
+        "gcse-physics-7-2-4-conductor-find-current",
+        "gcse-physics-7-2-4-conductor-find-length",
     ]
     assert not {t.id for t in TEMPLATES} & {t.id for t in TWO_FACTOR}
 
@@ -80,7 +85,9 @@ def test_each_template_sits_on_a_physics_leaf_and_quotes_only_the_dfe_content(te
     assert equation == RESULTS[result_id]["citations"][0]
     assert all("aqa" not in c["url"] for c in template.citations)
     assert template.source_ref == f"DfE GCSE physics subject content {leaf['spec_ref'][0]}"
-    assert not leaf.get("higher_only") and not leaf.get("separate_only")
+    # Only the force on a conductor is Higher tier (its leaf says so); nothing is separate-only.
+    assert bool(leaf.get("higher_only")) == ("-conductor-find-" in template.id)
+    assert not leaf.get("separate_only")
 
 
 @ALL
@@ -141,7 +148,7 @@ def test_the_four_ways_of_asking_one_relation_share_a_look_alike_family():
     for template in TEMPLATES:
         families.setdefault(template.look_alike, []).append(template.id)
         assert make_item(template, 1, NOW)["look_alike"] == template.look_alike
-    assert sorted(families) == ["gpe-four-ways", "heat-capacity-four-ways"]
+    assert sorted(families) == ["conductor-four-ways", "gpe-four-ways", "heat-capacity-four-ways"]
     assert all(len(ids) == 4 for ids in families.values())
 
 
@@ -167,6 +174,21 @@ def test_a_heat_capacity_question_names_no_material_and_uses_the_school_units(te
             "change-in-temperature": ("°C", "temperature")}[template.id.split("-find-")[1]]
     item = make_item(template, 1, NOW)
     assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
+
+
+WIRE = pytest.mark.parametrize("template", [t for t in TEMPLATES if "-conductor-find-" in t.id],
+                               ids=lambda t: t.id)
+
+
+@WIRE
+def test_a_conductor_question_says_the_wire_is_at_right_angles_to_the_field(template):
+    """The DfE equation holds only for a conductor at right angles to the field."""
+    unit = {"force": ("N", "force"), "magnetic-flux-density": ("T", "magnetic_flux_density"),
+            "current": ("A", "current"), "length": ("m", "length")}[template.id.split("-find-")[1]]
+    for seed in range(1, COURSE.count + 1):
+        item = make_item(template, seed, NOW)
+        assert "at right angles to a magnetic field" in item["prompt"]
+        assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
 
 
 # Standing row: what bounds the work? The second check multiplies by repeated addition.

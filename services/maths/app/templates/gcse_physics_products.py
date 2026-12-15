@@ -192,6 +192,31 @@ PRODUCTS = (
                   "Calculate the change in temperature of the block."),
         },
     ),
+    # Higher tier (the leaf says so). The equation holds only for a conductor at right angles
+    # to the field, so every question says so.
+    Product(
+        slug="conductor", topic="gcse-physics-7-2-4",
+        result="gcse-physics-result-force-on-conductor",
+        family="conductor-four-ways",
+        y=Quantity("force", "N", "newtons (N)", "force"),
+        a=Quantity("magnetic flux density", "T", "tesla (T)", "magnetic_flux_density", 2, 6),
+        b=Quantity("current", "A", "amperes (A)", "current", 2, 10),
+        c=Quantity("length", "m", "metres (m)", "length", 2, 8),
+        ask={
+            "y": ("A wire carries a current at right angles to a magnetic field. The magnetic "
+                  "flux density is {a} T, the current is {b} A and the length of wire in the "
+                  "field is {c} m. Calculate the force on the wire."),
+            "a": ("A wire carries a current of {b} A at right angles to a magnetic field. The "
+                  "length of wire in the field is {c} m and the force on the wire is {y} N. "
+                  "Calculate the magnetic flux density."),
+            "b": ("A wire carries a current at right angles to a magnetic field of magnetic "
+                  "flux density {a} T. The length of wire in the field is {c} m and the force "
+                  "on the wire is {y} N. Calculate the current in the wire."),
+            "c": ("A wire carries a current of {b} A at right angles to a magnetic field of "
+                  "magnetic flux density {a} T. The force on the wire is {y} N. Calculate the "
+                  "length of wire in the field."),
+        },
+    ),
 )
 
 TEMPLATES = [_template(rel, unknown) for rel in PRODUCTS for unknown in _KEYS]

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gcse-physics-7-2-4-t-conductor-find-force-01",
+    "topic": "gcse-physics-7-2-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-4-lp-conductor-substitute",
+    "expected_seconds": 75,
+    "prompt": "A wire carries a current at right angles to a magnetic field. The magnetic flux density is 6 T, the current is 9 A and the length of wire in the field is 2 m. Calculate the force on the wire. Give your answer in newtons (N).",
+    "look_alike": "conductor-four-ways",
+    "answer": { "value": "108", "unit": "N" },
+    "verify": { "expression": "6 * 9 * 2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 6 × 9 × 2", "A1 for 108"],
+    "hint": "Use the equation force = magnetic flux density × current × length.",
+    "explanation": "Force = magnetic flux density × current × length = 6 × 9 × 2 = 108 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-force-on-conductor"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-7-2-4-conductor-find-force", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-2-4-conductor-find-force v1",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Generated from template gcse-physics-7-2-4-conductor-find-force (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:42Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:43Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-4-t-conductor-find-force-02",
+    "topic": "gcse-physics-7-2-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-4-lp-conductor-substitute",
+    "expected_seconds": 75,
+    "prompt": "A wire carries a current at right angles to a magnetic field. The magnetic flux density is 2 T, the current is 5 A and the length of wire in the field is 4 m. Calculate the force on the wire. Give your answer in newtons (N).",
+    "look_alike": "conductor-four-ways",
+    "answer": { "value": "40", "unit": "N" },
+    "verify": { "expression": "2 * 5 * 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2 × 5 × 4", "A1 for 40"],
+    "hint": "Use the equation force = magnetic flux density × current × length.",
+    "explanation": "Force = magnetic flux density × current × length = 2 × 5 × 4 = 40 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-force-on-conductor"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-7-2-4-conductor-find-force", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-2-4-conductor-find-force v1",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Generated from template gcse-physics-7-2-4-conductor-find-force (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:44Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:45Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-4-t-conductor-find-force-03",
+    "topic": "gcse-physics-7-2-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-4-lp-conductor-substitute",
+    "expected_seconds": 75,
+    "prompt": "A wire carries a current at right angles to a magnetic field. The magnetic flux density is 4 T, the current is 4 A and the length of wire in the field is 7 m. Calculate the force on the wire. Give your answer in newtons (N).",
+    "look_alike": "conductor-four-ways",
+    "answer": { "value": "112", "unit": "N" },
+    "verify": { "expression": "4 * 4 * 7" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 4 × 4 × 7", "A1 for 112"],
+    "hint": "Use the equation force = magnetic flux density × current × length.",
+    "explanation": "Force = magnetic flux density × current × length = 4 × 4 × 7 = 112 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-force-on-conductor"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-7-2-4-conductor-find-force", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-2-4-conductor-find-force v1",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Generated from template gcse-physics-7-2-4-conductor-find-force (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:45Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:46Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-4-t-conductor-find-force-04",
+    "topic": "gcse-physics-7-2-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-4-lp-conductor-substitute",
+    "expected_seconds": 75,
+    "prompt": "A wire carries a current at right angles to a magnetic field. The magnetic flux density is 3 T, the current is 10 A and the length of wire in the field is 3 m. Calculate the force on the wire. Give your answer in newtons (N).",
+    "look_alike": "conductor-four-ways",
+    "answer": { "value": "90", "unit": "N" },
+    "verify": { "expression": "3 * 10 * 3" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 3 × 10 × 3", "A1 for 90"],
+    "hint": "Use the equation force = magnetic flux density × current × length.",
+    "explanation": "Force = magnetic flux density × current × length = 3 × 10 × 3 = 90 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-force-on-conductor"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-7-2-4-conductor-find-force", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-2-4-conductor-find-force v1",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Generated from template gcse-physics-7-2-4-conductor-find-force (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:47Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:48Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-4-t-conductor-find-force-05",
+    "topic": "gcse-physics-7-2-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-4-lp-conductor-substitute",
+    "expected_seconds": 75,
+    "prompt": "A wire carries a current at right angles to a magnetic field. The magnetic flux density is 5 T, the current is 7 A and the length of wire in the field is 8 m. Calculate the force on the wire. Give your answer in newtons (N).",
+    "look_alike": "conductor-four-ways",
+    "answer": { "value": "280", "unit": "N" },
+    "verify": { "expression": "5 * 7 * 8" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 5 × 7 × 8", "A1 for 280"],
+    "hint": "Use the equation force = magnetic flux density × current × length.",
+    "explanation": "Force = magnetic flux density × current × length = 5 × 7 × 8 = 280 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-force-on-conductor"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-7-2-4-conductor-find-force", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-2-4-conductor-find-force v1",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Generated from template gcse-physics-7-2-4-conductor-find-force (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T03:06:22Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:49Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:06:50Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

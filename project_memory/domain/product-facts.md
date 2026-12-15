@@ -459,11 +459,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  lists: 72 templates, 360 draft items. Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
-  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`.
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`. Third relation
+  (2026-12-15): force on a conductor = magnetic flux density × current × length on the
+  Higher-only leaf `gcse-physics-7-2-4` (4 templates, 20 draft items, family
+  `conductor-four-ways`), relying on `gcse-physics-result-force-on-conductor`; every question
+  says the wire is at right angles to the field; whole numbers (2 to 6 T, 2 to 10 A, 2 to 8 m);
+  the units checker knows `magnetic_flux_density` and the unit T.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
