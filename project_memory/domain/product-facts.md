@@ -1134,12 +1134,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fact-check. None is verified: the list has not been signed off by the owner, and the quote and
   fact-check routes need model checks that have not been run (no model-paid run without a
   recorded owner approval).
+- A-Level Further Maths items, typed second order and coupled solutions (S7, 2026-12-15): 19 more
+  draft items in the same folder (I4-0009 to I4-0015, I5-0008 to I5-0010, I7-0010 to I7-0012,
+  I8-0008 to I8-0010, I9-0008 to I9-0010), so strand I has 84 items and 22 learning points. Each
+  asks for a general or particular solution typed as an expression and is checked by the
+  engine's `second_order_equation` or `coupled_equations` check, which puts the answer into the
+  equation; no value is typed in for it. Each key was also checked with a computer algebra
+  system, and the engine refuses each key plus 1. No blind answer, adversarial review or fact
+  check was run.
 - A-Level Further Maths items, differential equations (S7, 2026-12-11): 65 draft items for I1 to
   I9 in `content/items/alevel-further-maths/differential-equations/`, 19 learning points, each
   item with a hint and an explanation. The 20 first order items are checked by the maths engine
   substituting the answer into the equation. The second order topics are only partly
   engine-checked (they were written before the engine's second order and coupled checks, and
-  none asks for a typed solution; typed items that use those checks follow separately): 4 auxiliary equations are solved by the
+  none asks for a typed solution): 4 auxiliary equations are solved by the
   engine, 20 numeric answers are arithmetic it evaluates, and 21 multiple-choice items are
   listed for individual review. Every key was checked with a computer algebra system when
   written. No blind answer, adversarial review or fact check was run. Detail:
@@ -1344,9 +1352,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   point, height and gradient must be a fraction, and then each step is exact. A step that meets
   anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
   a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), a fraction of more than 2,000 digits, a rounding too
-  close to call (an exact value that is off a boundary by less than the 50 figures the shared
-  rounding reads) or a value too large for the rounding asked for is an error. Bounds: a function of
+  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  exact value to the one rounding rule, which is exact, so a value is rounded however large it is
+  and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
+  two cases were refused); an approximation is never rounded or compared. Bounds: a function of
   at most 200 operations and degree 50 as written, no point or value above 10^100. Iteration uses
   `sequence` (`first`, `next`) and a change of sign the fact kind `sign_change`.
   `docs/VERIFICATION.md`, "Numerical methods".
@@ -1854,6 +1863,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
   (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
   verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
+- A-Level CS further shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has six families, adding
+  `mask-design` (the AND, OR or XOR mask that clears, sets or flips named bits; `MASK_RULES`) and
+  `shift-which-way` (which way and how far a logical shift of 1 to 3 places moved a number;
+  `SHIFT_FILL`), each its own family (`cs-mask-design`, `cs-shift-which-way`); 14 draft items
+  needing individual approval. The 14 owner-approved 1.4.1 (i) items are unchanged.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family

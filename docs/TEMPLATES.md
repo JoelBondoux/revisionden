@@ -507,6 +507,19 @@ Each asks a different thing, has its own family and declares the same fact as it
 - Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
   back) and "what does a left shift multiply by" (a rule recall, not a working).
 
+Further shift and mask forms on 1.4.1 (i) (lead 2026-12-15, second set: new families only; the
+14 owner-approved items stay as they are):
+
+- `mask-design` (`cs-mask-design`, `MASK_RULES`): "Write the 8-bit mask that, used with AND,
+  clears the 1s and 2s bits of any 8-bit number and leaves the other bits unchanged." AND clears,
+  OR sets and XOR flips one to three neighbouring bits. The engine applies the mask to all 256
+  bytes; the recheck tries the given mask on every byte with Python's own operators and checks the
+  rule, places and mask the explanation gives.
+- `shift-which-way` (`cs-shift-which-way`, `SHIFT_FILL`): "A logical shift of 1, 2 or 3 places
+  turns the 8-bit number 00100101 into 00010010. Which way was it shifted, and by how many
+  places?" Drawn only when exactly one of the six shifts fits. The recheck tries all six itself
+  and checks the six results the explanation lists.
+
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
 (`FORM_ESTABLISHED`, version 1):

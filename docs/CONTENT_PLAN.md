@@ -328,6 +328,11 @@ seven): 14 draft items, the exponent that makes a mantissa worth a stated value,
 three mantissa and exponent pairs is worth the same as a normalised number (multiple choice).
 All list `facts` and need individual human approval.
 
+Further shift and mask forms (lead 2026-12-15, 1.4.1 (i) from four families to six): 14 draft
+items, designing a mask that clears, sets or flips named bits, and which way and how far a
+logical shift moved a number. New families only: the 14 owner-approved items are unchanged, and
+the new ones go to the owner as drafts. Both declare facts and need individual human approval.
+
 Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
 items, which mantissa is normalised, the largest number a format holds, which of two numbers is
 larger, and the gap to the next larger number. All list `facts` and need individual human

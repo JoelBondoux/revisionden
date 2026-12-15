@@ -200,14 +200,15 @@ def test_the_start_or_an_earlier_step_is_not_the_answer():
     assert wrong(newton("2.0946", steps=1, decimal_places=4, **CUBIC))
 
 
-def test_a_numerical_value_on_a_rounding_boundary_is_not_decided():
+def test_an_approximation_is_never_rounded_or_compared(monkeypatch):
+    # Both methods work in exact values. If an approximation ever reached the comparison it
+    # would be refused, not rounded as though its figures were the value's.
     from sympy import Float
     from app import numerical
-    with pytest.raises(ValueError, match="rounding boundary"):
-        numerical._comparable(Float("0.12345", 60), {"decimal_places": 4})
-    with pytest.raises(ValueError, match="rounding boundary"):
-        numerical._comparable(Float("123.5", 60), {"significant_figures": 3})
-    assert numerical._comparable(Float("0.12346", 60), {"decimal_places": 4}) == Float("0.12346", 60)
+    monkeypatch.setattr(numerical, "_iterate", lambda check: Float("0.12345", 60))
+    for rounding in ({}, {"decimal_places": 4}, {"significant_figures": 3}, {"tolerance": 0.001}):
+        result = newton("0.1235", **CUBIC, **rounding)
+        assert refused(result) and "not exact" in result["error"], result
 
 
 def test_both_are_a_level_methods_with_a_value_for_rounding():
@@ -234,18 +235,20 @@ def test_a_step_between_fractions_is_exact_however_long_they_are():
 
 def test_a_value_whose_accuracy_cannot_be_established_is_refused():
     # A difference that is zero, but that no number of figures can tell from zero, is not a
-    # value: the engine says so instead of returning whatever is left.
-    from sympy import cos, sin
-    from app import numerical
-    with pytest.raises(ValueError, match="accurately"):
-        numerical._to(sin(1) ** 2 + cos(1) ** 2 - 1, 30)
+    # value: the engine says so instead of rounding whatever is left.
+    table = {"ordinates": ["sin(1)^2 + cos(1)^2", "-1"], "width": "2"}
+    for answer in ("0.000", "0.001"):
+        result = trapezium(answer, decimal_places=3, **table)
+        assert refused(result) and "accurately" in result["error"], result
 
 
-def test_a_value_too_large_for_the_rounding_asked_for_is_refused():
-    # Rounding is decided on 50 significant figures: a value with more than that before the
-    # rounded digit is not compared.
-    assert refused(trapezium("2000000000000000000000000000000000000000000000",
-                             ordinates=["10^45", "10^45"], width="2", decimal_places=0))
+def test_a_large_exact_value_is_rounded_at_any_digit():
+    # The rounding is whole number arithmetic, so a fraction is rounded wherever its digits are:
+    # 2 x 10^45 to 0 places is itself. (Before the rounding was exact, this was refused.)
+    big = {"ordinates": ["10^45", "10^45"], "width": "2"}
+    assert trapezium("2" + "0" * 45, decimal_places=0, **big)["ok"]
+    assert wrong(trapezium("2" + "0" * 44 + "1", decimal_places=0, **big))
+    assert trapezium("2" + "0" * 45, significant_figures=3, **big)["ok"]
     assert trapezium("2000000", ordinates=["10^6", "10^6"], width="2", decimal_places=0)["ok"]
 
 
@@ -283,15 +286,14 @@ def test_a_surd_estimate_that_nearly_cancels_is_settled_before_it_is_rounded():
     assert wrong(trapezium("0." + "0" * 45 + "501", decimal_places=48, **table))
 
 
-# --- fourth pass (Codex on #957): an exact value closer to a boundary than the rounding sees ------
+# --- an exact value however close to a rounding boundary (the rounding is exact since #965) -------
 
-def test_an_exact_value_too_close_to_a_rounding_boundary_is_not_decided():
-    # 1/2 - 10^-80 rounds to 0, but the shared rounding works on 50 figures, where it is 0.5 and
-    # rounds to 1. Until that rounding is exact, a value it cannot tell from a boundary is refused.
+def test_an_exact_value_just_off_a_rounding_boundary_is_rounded_the_right_way():
+    # 1/2 - 10^-80 rounds to 0. The rounding once worked on 50 figures, where it is 0.5, so these
+    # were refused; it is exact now, and they are decided.
     table = {"ordinates": ["1/2 - 1/(10^40*10^40)", "1/2 - 1/(10^40*10^40)"], "width": "1"}
-    for answer in ("0", "1"):
-        result = trapezium(answer, decimal_places=0, **table)
-        assert refused(result) and "rounding boundary" in result["error"], result
+    assert trapezium("0", decimal_places=0, **table)["ok"]
+    assert wrong(trapezium("1", decimal_places=0, **table))
     assert trapezium("1/2 - 1/(10^40*10^40)", **table)["ok"]           # compared exactly: fine
     # Exactly on the boundary is decided (half rounds up), and so is anything clearly off it.
     assert trapezium("1", decimal_places=0, ordinates=["1/2", "1/2"], width="1")["ok"]
@@ -300,23 +302,32 @@ def test_an_exact_value_too_close_to_a_rounding_boundary_is_not_decided():
     # The same for Newton-Raphson, whose exact steps can land as close: from 1/2 - 10^-80 the
     # function x - (1/2 - 10^-80) steps to itself.
     near = "x - (1/2 - 1/(10^40*10^40))"
-    assert refused(newton("0", function=near, start="3", decimal_places=0))
-    assert refused(newton("1", function=near, start="3", decimal_places=0))
-    # ... and with significant figures: 1.5 - 10^-80 to 1 figure.
-    assert refused(trapezium("2", significant_figures=1,
-                             ordinates=["3/2 - 1/(10^40*10^40)", "3/2 - 1/(10^40*10^40)"], width="1"))
+    assert newton("0", function=near, start="3", decimal_places=0)["ok"]
+    assert wrong(newton("1", function=near, start="3", decimal_places=0))
+    # ... and with significant figures: 1.5 - 10^-80 to 1 figure is 1, and 1.5 + 10^-80 is 2.
+    below = ["3/2 - 1/(10^40*10^40)"] * 2
+    above = ["3/2 + 1/(10^40*10^40)"] * 2
+    assert trapezium("1", significant_figures=1, ordinates=below, width="1")["ok"]
+    assert wrong(trapezium("2", significant_figures=1, ordinates=below, width="1"))
+    assert trapezium("2", significant_figures=1, ordinates=above, width="1")["ok"]
+    assert wrong(trapezium("1", significant_figures=1, ordinates=above, width="1"))
 
 
-def test_the_first_figure_of_a_number_is_found_exactly():
-    from sympy import Rational
-    from app import numerical
-    for text, power in [("123.4", 2), ("100", 2), ("99.999", 1), ("1", 0), ("0.05", -2),
-                        ("0.1", -1), ("0.0999999999999999999999999", -2), ("999999999999999999999999.9", 23)]:
-        assert numerical._magnitude(Rational(text)) == power, text
-        assert numerical._magnitude(-Rational(text)) == power, text
-    # ... so two significant figures of 0.0999...9 are 0.10, decided at the right digit
+def test_a_surd_estimate_just_off_a_rounding_boundary_is_rounded_the_right_way():
+    # Not a fraction, and off the boundary by 10^-80: sqrt(1/4 + 10^-80) is just over 1/2.
+    over = {"ordinates": ["sqrt(1/4 + 1/(10^40*10^40))"] * 2, "width": "1"}
+    assert trapezium("1", decimal_places=0, **over)["ok"]
+    assert wrong(trapezium("0", decimal_places=0, **over))
+    under = {"ordinates": ["sqrt(1/4 - 1/(10^40*10^40))"] * 2, "width": "1"}
+    assert trapezium("0", decimal_places=0, **under)["ok"]
+    assert wrong(trapezium("1", decimal_places=0, **under))
+
+
+def test_significant_figures_of_a_number_just_under_a_power_of_ten():
+    # two significant figures of 0.0999...9 are 0.10, decided at the right digit
     nines = "0.0" + "9" * 25
     assert trapezium("0.10", significant_figures=2, ordinates=[nines, nines], width="1")["ok"]
+    assert wrong(trapezium("0.099", significant_figures=2, ordinates=[nines, nines], width="1"))
 
 
 # --- fifth pass (Codex on #957): agreement is judged at the scale the answer is rounded at --------
@@ -385,3 +396,22 @@ def test_a_tolerance_is_compared_against_the_exact_estimate_not_an_approximation
     assert wrong(trapezium("2.72", tolerance=0.001, **table))
     assert trapezium("e", **table)["ok"]                                # compared exactly
     assert trapezium("2.718", decimal_places=3, **table)["ok"]           # rounding still settles
+
+
+@pytest.mark.parametrize("gap", [5, 29, 30, 31, 47, 48, 49, 50, 51, 60, 80, 200])
+@pytest.mark.parametrize("rounding, boundary, down, up", [
+    ({"decimal_places": 0}, "5/2", "2", "3"),
+    ({"decimal_places": 2}, "1005/1000", "1.00", "1.01"),
+    ({"significant_figures": 3}, "1235", "1230", "1240"),
+    ({"significant_figures": 2}, "995/100000", "0.0099", "0.010"),
+])
+def test_either_side_of_a_boundary_is_decided_at_every_distance(gap, rounding, boundary, down, up):
+    # The old rounding held 50 figures: the gaps here run from well inside that to well past it.
+    step = "1/(" + "*".join(["10^40"] * (gap // 40) + [f"10^{gap % 40}"]) + ")"
+    for sign, right, other in (("-", down, up), ("+", up, down)):
+        table = {"ordinates": [f"{boundary} {sign} {step}"] * 2, "width": "1"}
+        assert trapezium(right, **rounding, **table)["ok"], (sign, gap)
+        assert wrong(trapezium(other, **rounding, **table)), (sign, gap)
+        fields = {"function": f"x - ({boundary} {sign} {step})", "start": "7"}
+        assert newton(right, **rounding, **fields)["ok"], (sign, gap)
+        assert wrong(newton(other, **rounding, **fields)), (sign, gap)

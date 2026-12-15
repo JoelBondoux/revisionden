@@ -197,7 +197,7 @@ RULE_TEMPLATES = {
     "fp-missing-exponent", "fp-same-value",
     "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
-    "mask-which-op", "shift-before",
+    "mask-which-op", "shift-before", "mask-design", "shift-which-way",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
     "hexadecimal-to-denary", "hexadecimal-largest", "hexadecimal-digit-value",
@@ -504,6 +504,8 @@ LOOK_ALIKE = {
     # 1.4.1 (i)
     "cs-mask-which-op": {"mask-which-op"},
     "cs-shift-before": {"shift-before"},
+    "cs-mask-design": {"mask-design"},
+    "cs-shift-which-way": {"shift-which-way"},
 
     # 1.4.2 (c)
     "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
@@ -1247,6 +1249,73 @@ def test_the_borrow_count_matches_column_subtraction_and_is_at_least_two():
                                                               i["explanation"])}),
 ])
 def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15 (second set): more forms on 1.4.1 (i), new families only; the approved items
+# stay as they are.
+SHIFT_MASK_MORE = {"mask-design": "cs-mask-design", "shift-which-way": "cs-shift-which-way"}
+
+
+@pytest.mark.parametrize("slug", list(SHIFT_MASK_MORE))
+def test_each_further_shift_or_mask_form_has_its_own_family_and_opening(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-i"
+    assert template.look_alike == SHIFT_MASK_MORE[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+    for item in generate(template, 2, NOW):
+        assert item["facts"] and item["needs_human_approval"] is True
+
+
+_PLACE_NAMES = ["1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s"]
+
+
+def test_the_designed_mask_does_exactly_what_the_question_asks_for_every_byte():
+    ops = {"AND": lambda a, b: a & b, "OR": lambda a, b: a | b, "XOR": lambda a, b: a ^ b}
+    effects = {"AND": "clears", "OR": "sets", "XOR": "flips"}
+    seen = set()
+    for item in generate(_template("mask-design"), 7, NOW):
+        op = re.search(r"used with (AND|OR|XOR),", item["prompt"]).group(1)
+        assert effects[op] in item["prompt"]
+        named = re.search(r" the ([\w, ]+?) bits? of any", item["prompt"]).group(1)
+        places = {_PLACE_NAMES.index(w) for w in re.split(r", | and ", named)}
+        mask = int(item["answer"]["accepted"][0], 2)
+        for n in range(256):
+            out = ops[op](n, mask)
+            for i in range(8):
+                before, after = n >> i & 1, out >> i & 1
+                if i not in places:
+                    assert after == before
+                else:
+                    assert after == {"AND": 0, "OR": 1, "XOR": 1 - before}[op]
+        seen.add(op)
+    assert seen == {"AND", "OR", "XOR"}
+
+
+def test_exactly_one_shift_turns_the_first_number_into_the_second():
+    for item in generate(_template("shift-which-way"), 7, NOW):
+        x, y = re.search(r"turns the 8-bit number ([01]{8}) into ([01]{8})\.", item["prompt"]).groups()
+        fits = []
+        for k in (1, 2, 3):
+            if format(int(x, 2) << k & 255, "08b") == y:
+                fits.append(f"left {k}")
+            if format(int(x, 2) >> k, "08b") == y:
+                fits.append(f"right {k}")
+        assert fits == [item["answer"]["accepted"][0]]
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("mask-design", lambda i: {**i, "explanation": re.sub(r"([01]{8})\.$", "00000000.",
+                                                          i["explanation"])}),
+    ("shift-which-way", lambda i: {**i, "explanation": re.sub(r"gives ([01]{8})",
+                                                              "gives 00000000",
+                                                              i["explanation"], count=1)}),
+])
+def test_a_wrong_value_in_a_further_shift_or_mask_explanation_is_caught(slug, change):
     for seed in range(1, 6):
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
