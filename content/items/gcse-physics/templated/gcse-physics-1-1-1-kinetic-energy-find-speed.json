@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-speed-01",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A trolley of mass 8 kg has a kinetic energy of 576 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "12", "unit": "m/s" },
+    "verify": { "expression": "sqrt(576 / ((1/2) * 8))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 576 ÷ (0.5 × 8)", "M1 for √144", "A1 for 12"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.",
+    "explanation": "Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 576 ÷ (0.5 × 8) = 144, so speed = √144 = 12 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-kinetic-energy-find-speed", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-speed v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-speed (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:21Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:22Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-speed-02",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A trolley of mass 18 kg has a kinetic energy of 729 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "9", "unit": "m/s" },
+    "verify": { "expression": "sqrt(729 / ((1/2) * 18))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 729 ÷ (0.5 × 18)", "M1 for √81", "A1 for 9"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.",
+    "explanation": "Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 729 ÷ (0.5 × 18) = 81, so speed = √81 = 9 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-kinetic-energy-find-speed", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-speed v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-speed (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:22Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:23Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-speed-03",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A trolley of mass 19 kg has a kinetic energy of 237.5 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "5", "unit": "m/s" },
+    "verify": { "expression": "sqrt((475/2) / ((1/2) * 19))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 237.5 ÷ (0.5 × 19)", "M1 for √25", "A1 for 5"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.",
+    "explanation": "Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 237.5 ÷ (0.5 × 19) = 25, so speed = √25 = 5 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-kinetic-energy-find-speed", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-speed v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-speed (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:24Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:25Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-speed-05",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A trolley of mass 18 kg has a kinetic energy of 81 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "3", "unit": "m/s" },
+    "verify": { "expression": "sqrt(81 / ((1/2) * 18))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 81 ÷ (0.5 × 18)", "M1 for √9", "A1 for 3"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.",
+    "explanation": "Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 81 ÷ (0.5 × 18) = 9, so speed = √9 = 3 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-kinetic-energy-find-speed", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-speed v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-speed (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:26Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:27Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-speed-06",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A trolley of mass 2 kg has a kinetic energy of 100 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "10", "unit": "m/s" },
+    "verify": { "expression": "sqrt(100 / ((1/2) * 2))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 100 ÷ (0.5 × 2)", "M1 for √100", "A1 for 10"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.",
+    "explanation": "Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 100 ÷ (0.5 × 2) = 100, so speed = √100 = 10 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-1-kinetic-energy-find-speed", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-speed v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-speed (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:27Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:28Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

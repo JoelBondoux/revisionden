@@ -460,13 +460,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unit and no units check, and the question ends "Give your answer as a decimal." Energies are
   whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
   items use `gcse-physics-1-2-4-lp-core`.
+- GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
+  come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
+  (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
+  look-alike family per relation. The root is exact by construction (b is a parameter), only the
+  positive root is asked for, nothing is rounded, and a relation whose result could need more
+  than two decimal places is refused when declared. First relation: kinetic energy = 0.5 × mass ×
+  speed² on leaf `gcse-physics-1-1-1` (3 templates, 15 draft items, family
+  `kinetic-energy-three-ways`, mass 2 to 20 kg, speed 2 to 12 m/s), relying on
+  `gcse-physics-result-kinetic-energy`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 79 templates, 395 draft items. Second relation (2026-12-15): change in thermal energy =
+  lists: 82 templates, 410 draft items (with the squared-term list below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
