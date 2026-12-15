@@ -1,0 +1,169 @@
+"""GCSE Physics three-factor templates (S8): the DfE Appendix 1 equations y = a x b x c.
+
+Decision 0014: built from the DfE subject content only (Open Government Licence v3.0); no AQA
+document is read or cited. Each relation gives four templates: find y (substitute) and find a,
+b or c (rearrange). Every parameter is a whole number of at least 2, and y is always their
+product, so every answer is an exact whole number and nothing is ever divided by zero.
+
+The answer is checked twice: by the maths engine (the item's ``verify`` expression) and by
+``recheck``, which reads the numbers back out of the question text and works the answer out again
+by a different route (repeated addition, or division checked by multiplying back).
+"""
+
+import re
+from dataclasses import dataclass
+
+from app.templates.core import IntParam, Template
+from app.templates.gcse_physics import Quantity, Source, _leaf, _result, _times
+
+_KEYS = ("y", "a", "b", "c")
+_WHOLE = r"[1-9]\d*"
+
+
+@dataclass(frozen=True)
+class Product:
+    """y = a x b x c, with one question sentence for each unknown ({y}, {a}, {b}, {c} are the
+    numbers). ``family`` is the look-alike family the four templates share."""
+
+    slug: str
+    topic: str
+    result: str
+    family: str
+    y: Quantity
+    a: Quantity
+    b: Quantity
+    c: Quantity
+    ask: dict
+
+
+def _source(rel: Product) -> Source:
+    leaf = _leaf(rel.topic)
+    citations = ({**leaf["citations"][0], "supports": ["question"]},
+                 _result(rel.result)["citations"][0])
+    return Source("physics", leaf, citations, (rel.result,))
+
+
+def _pattern(sentence: str) -> re.Pattern:
+    """The sentence as a pattern that reads its whole numbers back."""
+    escaped = re.escape(sentence)
+    for key in _KEYS:
+        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_WHOLE})")
+    return re.compile(escaped)
+
+
+def _template(rel: Product, unknown: str) -> Template:
+    src = _source(rel)
+    target: Quantity = getattr(rel, unknown)
+    names = {key: getattr(rel, key).name for key in _KEYS}
+    others = [key for key in ("a", "b", "c") if key != unknown]
+    ending = f" Give your answer in {target.unit_words}."
+    sentence = rel.ask[unknown] + ending
+    equation = f"{names['y']} = {names['a']} × {names['b']} × {names['c']}"
+    substitutes = unknown == "y"
+
+    def values(p: dict) -> dict:
+        return {"a": p["a"], "b": p["b"], "c": p["c"], "y": p["a"] * p["b"] * p["c"]}
+
+    def write(p: dict) -> dict:
+        v = values(p)
+        answer = str(v[unknown])
+        if substitutes:
+            expression = f"{v['a']} * {v['b']} * {v['c']}"
+            sum_ = f"{v['a']} × {v['b']} × {v['c']}"
+            working = f"{equation} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}."
+        else:
+            first, second = others
+            expression = f"{v['y']} / ({v[first]} * {v[second]})"
+            sum_ = f"{v['y']} ÷ ({v[first]} × {v[second]})"
+            form = f"{names[unknown]} = {names['y']} ÷ ({names[first]} × {names[second]})"
+            working = f"{equation}, so {form} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
+        return {
+            "prompt": sentence.format(**v),
+            "answer": {"value": answer, "unit": target.unit},
+            "verify": {"expression": expression},
+            "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
+            "hint": hint,
+            "explanation": working[0].upper() + working[1:] + ".",
+            "exact": {"quantity": target.kind},
+            "relies_on": list(src.relies_on),
+        }
+
+    pattern = _pattern(sentence)
+
+    def recheck(p: dict, item: dict) -> list[str]:
+        match = pattern.fullmatch(item["prompt"])
+        if not match:
+            return ["the question is not in the expected words"]
+        given = {key: int(text) for key, text in match.groupdict().items()}
+        expected = values(p)
+        errors = []
+        if given != {key: expected[key] for key in given}:
+            errors.append("the question's numbers are not the parameters")
+        if substitutes:
+            answer = _times(_times(given["a"], given["b"]), given["c"])
+        else:
+            divisor = _times(given[others[0]], given[others[1]])
+            answer, left_over = divmod(given["y"], divisor)
+            if left_over or _times(divisor, answer) != given["y"]:
+                errors.append("dividing and multiplying back do not agree")
+        value = item["answer"]["value"]
+        if not re.fullmatch(_WHOLE, value) or int(value) != answer:
+            errors.append(f"answer {value!r} is not {answer}")
+        if item["answer"].get("unit") != target.unit:
+            errors.append(f"the answer's unit is not {target.unit}")
+        return errors
+
+    kind = "substitute" if substitutes else "rearrange"
+    return Template(
+        id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
+        version=1,
+        topic=rel.topic,
+        learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
+        type="numeric",
+        difficulty=1 if substitutes else 2,
+        expected_seconds=75 if substitutes else 120,
+        marks=2,
+        source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
+        citations=src.citations,
+        params=tuple(IntParam(key, q.low, q.high, step=q.step)
+                     for key, q in (("a", rel.a), ("b", rel.b), ("c", rel.c))),
+        rules=(),
+        write=write,
+        recheck=recheck,
+        tags=("calculation", kind),
+        look_alike=rel.family,
+    )
+
+
+# The gravitational field strength is given as a number for "a planet": the value on a named
+# planet is a fact that would need its own source, so no planet is named (lead, 2026-12-15).
+PRODUCTS = (
+    Product(
+        slug="gpe", topic="gcse-physics-1-1-1",
+        result="gcse-physics-result-gravitational-potential-energy",
+        family="gpe-four-ways",
+        y=Quantity("gravitational potential energy", "J", "joules (J)", "energy"),
+        a=Quantity("mass", "kg", "kilograms (kg)", "mass", 2, 20, 2),
+        b=Quantity("height", "m", "metres (m)", "length", 2, 12),
+        c=Quantity("gravitational field strength", "N/kg", "newtons per kilogram (N/kg)",
+                   "gravitational_field_strength", 2, 20, 2),
+        ask={
+            "y": ("On a planet, an object of mass {a} kg is raised through a height of {b} m. "
+                  "The gravitational field strength is {c} N/kg. Calculate the gravitational "
+                  "potential energy gained by the object."),
+            "a": ("On a planet, an object gains {y} J of gravitational potential energy when "
+                  "it is raised through a height of {b} m. The gravitational field strength "
+                  "is {c} N/kg. Calculate the mass of the object."),
+            "b": ("On a planet, an object of mass {a} kg gains {y} J of gravitational "
+                  "potential energy when it is raised. The gravitational field strength is "
+                  "{c} N/kg. Calculate the height the object is raised through."),
+            "c": ("On a planet, an object of mass {a} kg gains {y} J of gravitational "
+                  "potential energy when it is raised through a height of {b} m. Calculate "
+                  "the gravitational field strength."),
+        },
+    ),
+)
+
+TEMPLATES = [_template(rel, unknown) for rel in PRODUCTS for unknown in _KEYS]
