@@ -73,6 +73,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -151,6 +159,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -229,6 +245,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -307,6 +331,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -385,6 +417,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -463,6 +503,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -541,6 +589,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T14:21:31Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that exactly one option is worth the same as the given number, it is the marked option, and every value the explanation states is right."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(g) 'missing exponent' and 'same value' floating-point templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }

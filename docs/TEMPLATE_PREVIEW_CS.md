@@ -1743,49 +1743,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** -2
 - **Explanation:** The mantissa 10001111 is worth -0.8828125; -0.220703125 ÷ -0.8828125 = 0.25 = 2^-2, so the exponent is -2.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. A floating point number has mantissa 01001010. What exponent, in denary, makes it worth 0.0361328125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** -4
 - **Explanation:** The mantissa 01001010 is worth 0.578125; 0.0361328125 ÷ 0.578125 = 0.0625 = 2^-4, so the exponent is -4.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. A floating point number has mantissa 01001001. What exponent, in denary, makes it worth 0.5703125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 0
 - **Explanation:** The mantissa 01001001 is worth 0.5703125; 0.5703125 ÷ 0.5703125 = 1 = 2^0, so the exponent is 0.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. A floating point number has mantissa 01100111. What exponent, in denary, makes it worth 3.21875? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 2
 - **Explanation:** The mantissa 01100111 is worth 0.8046875; 3.21875 ÷ 0.8046875 = 4 = 2^2, so the exponent is 2.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. A floating point number has mantissa 01011010. What exponent, in denary, makes it worth 0.0439453125? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** -4
 - **Explanation:** The mantissa 01011010 is worth 0.703125; 0.0439453125 ÷ 0.703125 = 0.0625 = 2^-4, so the exponent is -4.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. A floating point number has mantissa 01100000. What exponent, in denary, makes it worth 6? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 3
 - **Explanation:** The mantissa 01100000 is worth 0.75; 6 ÷ 0.75 = 8 = 2^3, so the exponent is 3.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. A floating point number has mantissa 10111001. What exponent, in denary, makes it worth -0.27734375? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** -1
 - **Explanation:** The mantissa 10111001 is worth -0.5546875; -0.27734375 ÷ -0.5546875 = 0.5 = 2^-1, so the exponent is -1.
 - **Hint:** Work out what the mantissa alone is worth, then the power of two that scales it to the value.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-missing-exponent-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-g-fp-same-value (alevel-cs-ocr-1-4-1-g, 7 questions)
 
@@ -1794,49 +1794,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00110101 0010 | **00110101 0000** | 00110101 0001
 - **Explanation:** The number is worth 0.4140625. 00110101 0010 is worth 1.65625; 00110101 0000 is worth 0.4140625; 00110101 0001 is worth 0.828125, so the option worth 0.4140625 is 00110101 0000.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. Which of these is worth the same as the floating point number with mantissa 01011000 and exponent 0001: 00010110 0011, 00010110 0001 or 00010110 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** **00010110 0011** | 00010110 0001 | 00010110 0100
 - **Explanation:** The number is worth 1.375. 00010110 0011 is worth 1.375; 00010110 0001 is worth 0.34375; 00010110 0100 is worth 2.75, so the option worth 1.375 is 00010110 0011.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. Which of these is worth the same as the floating point number with mantissa 01101000 and exponent 0000: 00110100 0000, 00110100 0001 or 00110100 1111? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 00110100 0000 | **00110100 0001** | 00110100 1111
 - **Explanation:** The number is worth 0.8125. 00110100 0000 is worth 0.40625; 00110100 0001 is worth 0.8125; 00110100 1111 is worth 0.203125, so the option worth 0.8125 is 00110100 0001.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. Which of these is worth the same as the floating point number with mantissa 01000100 and exponent 0001: 00100010 0011, 00100010 0010 or 00100010 0100? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 00100010 0011 | **00100010 0010** | 00100010 0100
 - **Explanation:** The number is worth 1.0625. 00100010 0011 is worth 2.125; 00100010 0010 is worth 1.0625; 00100010 0100 is worth 4.25, so the option worth 1.0625 is 00100010 0010.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. Which of these is worth the same as the floating point number with mantissa 01000010 and exponent 1110: 00100001 1111, 00100001 0000 or 00100001 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** **00100001 1111** | 00100001 0000 | 00100001 0001
 - **Explanation:** The number is worth 0.12890625. 00100001 1111 is worth 0.12890625; 00100001 0000 is worth 0.2578125; 00100001 0001 is worth 0.515625, so the option worth 0.12890625 is 00100001 1111.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. Which of these is worth the same as the floating point number with mantissa 01010100 and exponent 1111: 00101010 0010, 00101010 0001 or 00101010 0000? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 00101010 0010 | 00101010 0001 | **00101010 0000**
 - **Explanation:** The number is worth 0.328125. 00101010 0010 is worth 1.3125; 00101010 0001 is worth 0.65625; 00101010 0000 is worth 0.328125, so the option worth 0.328125 is 00101010 0000.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. Which of these is worth the same as the floating point number with mantissa 01010110 and exponent 0001: 00101011 0011, 00101011 0010 or 00101011 0001? Each option is a mantissa, then an exponent. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa.
 
 - **Answer:** 00101011 0011 | **00101011 0010** | 00101011 0001
 - **Explanation:** The number is worth 1.34375. 00101011 0011 is worth 2.6875; 00101011 0010 is worth 1.34375; 00101011 0001 is worth 0.671875, so the option worth 1.34375 is 00101011 0010.
 - **Hint:** Work out the value of the number, then of each option; a mantissa that is not normalised can still give the same value.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-fp-same-value-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-g-fp-precision-gap (alevel-cs-ocr-1-4-1-g, 7 questions)
 
