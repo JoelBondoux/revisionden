@@ -191,8 +191,41 @@ worked maths with `method: "expression"`).
   `sheary(k)`; in three dimensions `rotationx(angle)`, `rotationy(angle)`, `rotationz(angle)`
   (right-handed: a quarter turn about z takes the x-axis to the y-axis) and `mirrorx()`,
   `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
-- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters). Any other single
-  letter is an unknown, so `[[a, b], [c, d]]` stands for any 2 by 2 matrix.
+- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters, at most 10, a
+  later one may use an earlier one). Any other single letter is an unknown, so `[[a, b], [c, d]]`
+  stands for any 2 by 2 matrix. `matrix_value` and the expected side of `/check-working` take
+  `where` as `matrix_choice` does; the answer and the lines of working are read without the
+  names, so an answer cannot be "A".
+- Numbers worked from vectors (S6, 2026-12-11): `norm(v)` is the magnitude of a row or column
+  vector of real numbers (refused for a vector with a letter or an entry that is not real, or for
+  a matrix that is not a vector);
+  `abs(n)` is the modulus of a number (letters allowed); and any function the ordinary reader
+  knows (`sqrt`, `arccos`, `cos`, `ln`, ...: one list, `equivalence.is_name`) takes one number
+  with no letter in it, not a matrix, and has a value only where the result is a real number
+  (`sqrt` of a negative number and `arccos` outside -1 to 1 are not defined); `pi` is the
+  number. A dot product is a 1 by 1 matrix, not a number, so it is read with `entry`: the angle
+  between two vectors is `arccos(entry(u^T*v, 1, 1)/(norm(u)*norm(v)))`, in radians.
+
+### Equations of a line and of a plane (`line_equation`, `plane_equation`)
+
+`app/vectors.py` (S6). Both are engine check kinds for a typed answer.
+
+- `line_equation`: `line` is the expected line, a point plus a parameter times a direction
+  (`[[1], [2], [3]] + t*[[2], [0], [-1]]`; the vectors may be named with `where`); `parameter` is
+  its letter (default `t`). The answer is typed the same way, optionally after `r =`, with any
+  one letter as its parameter. It is right when it is a vector of the same shape, of degree one
+  at most in its one letter, whose direction is not zero and is a multiple of the expected
+  direction, through a point on the expected line. Any point on the line and any multiple of the
+  direction are accepted; a point alone, a plane (two letters) and a curve are wrong.
+- `plane_equation`: the expected plane is `plane` (an equation in x, y and z, `2x + 3y - z = 5`)
+  or `normal` and `point` (vectors of three numbers, which may be named with `where`). The answer
+  is a typed equation in x, y and z, arranged any way. It is right when it is of degree one and is
+  the expected equation times a number that is not zero. An equation that divides by a letter
+  (`x/x`), takes a function or a root of a letter (`ln(y) - ln(y)`), or holds a number that is not
+  real is refused, not marked. So is one too large to
+  multiply out (the size rule of the `equation` check: 500 terms, degree 50, counted as written).
+- Not checked here: a line as a Cartesian equation or as `(r - a) x b = 0`, and a plane in vector
+  form (`r . n = d`, or a point plus two parameters). Those are not accepted as typed answers yet.
 
 ### Multiple choice worked out by the engine (`matrix_choice`)
 

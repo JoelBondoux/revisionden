@@ -239,6 +239,8 @@
                   "equation",
                   "matrix_value",
                   "matrix_choice",
+                  "line_equation",
+                  "plane_equation",
                   "roots_value",
                   "roots_expression"
                 ]
