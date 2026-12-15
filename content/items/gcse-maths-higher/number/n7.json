@@ -374,6 +374,7 @@
   },
   {
     "id": "gcse-maths-h-n7-0006",
+    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n7",
     "type": "numeric",
     "difficulty": 2,
@@ -560,6 +561,7 @@
   },
   {
     "id": "gcse-maths-h-n7-0008",
+    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n7",
     "type": "numeric",
     "difficulty": 3,

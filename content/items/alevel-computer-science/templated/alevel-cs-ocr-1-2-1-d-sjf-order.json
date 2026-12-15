@@ -1,0 +1,485 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-01",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 7, 3, 9 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["B, D, A, C", "BDAC", "B,D,A,C"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs B from 0 to 3, D from 3 to 7, A from 7 to 14 and C from 14 to 23, so the processes finish in the order B, D, A, C.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-02",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 4, 3 and 8 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["C, B, D, A", "CBDA", "C,B,D,A"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs C from 0 to 3, B from 3 to 7, D from 7 to 15 and A from 15 to 24, so the processes finish in the order C, B, D, A.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-03",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 6, 5, 7 and 4 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["D, B, A, C", "DBAC", "D,B,A,C"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs D from 0 to 4, B from 4 to 9, A from 9 to 15 and C from 15 to 22, so the processes finish in the order D, B, A, C.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-04",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 1, 3 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["B, C, D, A", "BCDA", "B,C,D,A"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs B from 0 to 1, C from 1 to 4, D from 4 to 10 and A from 10 to 19, so the processes finish in the order B, C, D, A.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-05",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 8, 7, 3 and 2 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["D, C, B, A", "DCBA", "D,C,B,A"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs D from 0 to 2, C from 2 to 5, B from 5 to 12 and A from 12 to 20, so the processes finish in the order D, C, B, A.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-06",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 7, 4, 2 and 6 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["C, B, D, A", "CBDA", "C,B,D,A"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs C from 0 to 2, B from 2 to 6, D from 6 to 12 and A from 12 to 19, so the processes finish in the order C, B, D, A.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-sjf-order-07",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-sjf-order",
+    "expected_seconds": 90,
+    "prompt": "Processes A, B, C and D all arrive at time 0 and need 9, 4, 2 and 3 units of processor time. With shortest job first scheduling, where the waiting process that needs the least time runs next and runs to the end once it starts, and no time to switch between processes, in what order do the processes finish? Give the letters separated by commas.",
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["C, D, B, A", "CDBA", "C,D,B,A"] },
+    "marks": 1,
+    "hint": "With every process waiting from the start, sort them by the time they need.",
+    "explanation": "The processor runs C from 0 to 2, D from 2 to 5, B from 5 to 9 and A from 9 to 18, so the processes finish in the order C, D, B, A.",
+    "facts": [
+      {
+        "statement": "Shortest job first scheduling runs, of the processes waiting, the one that needs the least processor time, and lets it run to the end.",
+        "ask": "Which waiting process does shortest job first scheduling run next, and can it be interrupted?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-sjf-order", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-sjf-order v1",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-sjf-order (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-09T14:39:04Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processes finish in that order, and the run times the explanation lists are right."
+        }
+      ]
+    }
+  }
+]

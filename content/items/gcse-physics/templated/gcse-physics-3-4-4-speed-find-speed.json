@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-speed-01",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A cyclist travels 60 m in 20 s at a steady speed. Calculate the speed of the cyclist. Give your answer in metres per second (m/s).",
+    "answer": { "value": "3", "unit": "m/s" },
+    "verify": { "expression": "60 / 20" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 ÷ 20", "A1 for 3"],
+    "hint": "Use the equation distance travelled = speed × time, then rearrange it to make speed the subject.",
+    "explanation": "Distance travelled = speed × time, so speed = distance travelled ÷ time = 60 ÷ 20 = 3 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-3-4-4-speed-find-speed", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-speed v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-speed (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:26Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:08Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-speed-02",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A cyclist travels 70 m in 35 s at a steady speed. Calculate the speed of the cyclist. Give your answer in metres per second (m/s).",
+    "answer": { "value": "2", "unit": "m/s" },
+    "verify": { "expression": "70 / 35" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 70 ÷ 35", "A1 for 2"],
+    "hint": "Use the equation distance travelled = speed × time, then rearrange it to make speed the subject.",
+    "explanation": "Distance travelled = speed × time, so speed = distance travelled ÷ time = 70 ÷ 35 = 2 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-3-4-4-speed-find-speed", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-speed v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-speed (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:26Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:09Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-speed-03",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A cyclist travels 250 m in 50 s at a steady speed. Calculate the speed of the cyclist. Give your answer in metres per second (m/s).",
+    "answer": { "value": "5", "unit": "m/s" },
+    "verify": { "expression": "250 / 50" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 250 ÷ 50", "A1 for 5"],
+    "hint": "Use the equation distance travelled = speed × time, then rearrange it to make speed the subject.",
+    "explanation": "Distance travelled = speed × time, so speed = distance travelled ÷ time = 250 ÷ 50 = 5 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-3-4-4-speed-find-speed", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-speed v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-speed (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:27Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:10Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-speed-04",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A cyclist travels 330 m in 110 s at a steady speed. Calculate the speed of the cyclist. Give your answer in metres per second (m/s).",
+    "answer": { "value": "3", "unit": "m/s" },
+    "verify": { "expression": "330 / 110" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 330 ÷ 110", "A1 for 3"],
+    "hint": "Use the equation distance travelled = speed × time, then rearrange it to make speed the subject.",
+    "explanation": "Distance travelled = speed × time, so speed = distance travelled ÷ time = 330 ÷ 110 = 3 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-3-4-4-speed-find-speed", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-speed v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-speed (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:27Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:10Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-speed-05",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A cyclist travels 630 m in 105 s at a steady speed. Calculate the speed of the cyclist. Give your answer in metres per second (m/s).",
+    "answer": { "value": "6", "unit": "m/s" },
+    "verify": { "expression": "630 / 105" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 630 ÷ 105", "A1 for 6"],
+    "hint": "Use the equation distance travelled = speed × time, then rearrange it to make speed the subject.",
+    "explanation": "Distance travelled = speed × time, so speed = distance travelled ÷ time = 630 ÷ 105 = 6 m/s.",
+    "exact": { "quantity": "speed" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-3-4-4-speed-find-speed", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-speed v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-speed (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:27Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:11Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

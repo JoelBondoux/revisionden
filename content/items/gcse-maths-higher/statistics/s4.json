@@ -1141,11 +1141,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:38Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'The middle value is 3.' The claim that the median is the middle value relies on the standard definition of median, which is declared in Decision 0008 rather than quoted in the sources. This is acceptable only because of the declared standard definition; no additional unsupported claim is present if that definition is relied on."
+          "at": "2026-12-08T06:33:08Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj32UbndvpzypvAUG5D4efI914Zq): no problems found; not counted: unsupported_claim (explanation) backed by definition: The explanation states that the median is found as the middle value ('The middle value is 3.'), but this factual claim about what median means is not supported by a quoted source; it relies on the declared standard definition instead.; not counted: unsupported_claim (hint) backed by definition: The hint 'Middle value.' makes the factual claim that the median is the middle value, but this is not supported by a quoted source; it relies on the declared standard definition instead. | run 2 (chatcmpl-Esj35k29gzluJIjZAslIFqKp86IK5): no problems found"
         }
       ]
     }

@@ -1,0 +1,654 @@
+[
+  {
+    "id": "alevel-fm-f4-0001",
+    "topic": "alevel-fm-core-f4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-check-with-the-scalar-product",
+    "expected_seconds": 60,
+    "prompt": "Which of these vectors is perpendicular to (1, 2, 3)?",
+    "options": ["(1, 1, 1)", "(3, 2, 1)", "(3, 0, -1)", "(2, 1, 0)"],
+    "answer": {
+      "option": 2
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[1], [2], [3]]"
+      },
+      "options": [
+        ["A^T * [[1], [1], [1]] = [[0]]", "[[1], [1], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[3], [2], [1]] = [[0]]", "[[3], [2], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[3], [0], [-1]] = [[0]]", "[[3], [0], [-1]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [1], [0]] = [[0]]", "[[2], [1], [0]] != [[0], [0], [0]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (1, 2, 3) · (3, 0, -1) = 1 × 3 + 2 × 0 + 3 × (-1) = 0, so these are perpendicular. The other scalar products are 6, 10, 4, none of which is 0.",
+    "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The engine works out each scalar product; only (3, 0, -1) gives 0. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:54Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0002",
+    "topic": "alevel-fm-core-f4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-check-with-the-scalar-product",
+    "expected_seconds": 60,
+    "prompt": "Which of these vectors is perpendicular to (2, -1, 4)?",
+    "options": ["(1, 6, 1)", "(2, 1, 4)", "(1, 2, 1)", "(4, 0, 2)"],
+    "answer": {
+      "option": 0
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[2], [-1], [4]]"
+      },
+      "options": [
+        ["A^T * [[1], [6], [1]] = [[0]]", "[[1], [6], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [1], [4]] = [[0]]", "[[2], [1], [4]] != [[0], [0], [0]]"],
+        ["A^T * [[1], [2], [1]] = [[0]]", "[[1], [2], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[4], [0], [2]] = [[0]]", "[[4], [0], [2]] != [[0], [0], [0]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (2, -1, 4) · (1, 6, 1) = 2 × 1 + (-1) × 6 + 4 × 1 = 0, so these are perpendicular. The other scalar products are 19, 4, 16, none of which is 0.",
+    "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The engine works out each scalar product; only (1, 6, 1) gives 0. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:55Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0003",
+    "topic": "alevel-fm-core-f4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-check-with-the-scalar-product",
+    "expected_seconds": 60,
+    "prompt": "Which of these vectors is perpendicular to (3, 1, -2)?",
+    "options": ["(3, 1, 2)", "(1, 1, 1)", "(2, 2, 3)", "(2, 0, 3)"],
+    "answer": {
+      "option": 3
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[3], [1], [-2]]"
+      },
+      "options": [
+        ["A^T * [[3], [1], [2]] = [[0]]", "[[3], [1], [2]] != [[0], [0], [0]]"],
+        ["A^T * [[1], [1], [1]] = [[0]]", "[[1], [1], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [2], [3]] = [[0]]", "[[2], [2], [3]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [0], [3]] = [[0]]", "[[2], [0], [3]] != [[0], [0], [0]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (3, 1, -2) · (2, 0, 3) = 3 × 2 + 1 × 0 + (-2) × 3 = 0, so these are perpendicular. The other scalar products are 6, 2, 2, none of which is 0.",
+    "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The engine works out each scalar product; only (2, 0, 3) gives 0. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:56Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0004",
+    "topic": "alevel-fm-core-f4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-check-with-the-scalar-product",
+    "expected_seconds": 60,
+    "prompt": "Which of these vectors is perpendicular to (1, -4, 2)?",
+    "options": ["(1, 4, 2)", "(2, 1, 1)", "(4, 1, 1)", "(2, 1, -1)"],
+    "answer": {
+      "option": 1
+    },
+    "verify": {
+      "mode": "matrix",
+      "where": {
+        "A": "[[1], [-4], [2]]"
+      },
+      "options": [
+        ["A^T * [[1], [4], [2]] = [[0]]", "[[1], [4], [2]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [1], [1]] = [[0]]", "[[2], [1], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[4], [1], [1]] = [[0]]", "[[4], [1], [1]] != [[0], [0], [0]]"],
+        ["A^T * [[2], [1], [-1]] = [[0]]", "[[2], [1], [-1]] != [[0], [0], [0]]"]
+      ]
+    },
+    "marks": 1,
+    "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (1, -4, 2) · (2, 1, 1) = 1 × 2 + (-4) × 1 + 2 × 1 = 0, so these are perpendicular. The other scalar products are -11, 2, -4, none of which is 0.",
+    "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The engine works out each scalar product; only (2, 1, 1) gives 0. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:57Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0005",
+    "topic": "alevel-fm-core-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-find-an-unknown-component",
+    "expected_seconds": 90,
+    "prompt": "The vectors (3, 2, k) and (2, -1, 4) are perpendicular. Find the value of k.",
+    "answer": {
+      "value": "-1",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "-((3)*(2) + (2)*(-1))/(4)"
+    },
+    "marks": 1,
+    "explanation": "Perpendicular vectors have scalar product 0. The known components give 4, and the remaining pair gives 4k. So 4 + 4k = 0 and k = -1.",
+    "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The scalar product is 4 + 4k, which is 0 when k = -1. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:59Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0006",
+    "topic": "alevel-fm-core-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-find-an-unknown-component",
+    "expected_seconds": 90,
+    "prompt": "The vectors (k, 3, 1) and (2, 4, -2) are perpendicular. Find the value of k.",
+    "answer": {
+      "value": "-5",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "-((3)*(4) + (1)*(-2))/(2)"
+    },
+    "marks": 1,
+    "explanation": "Perpendicular vectors have scalar product 0. The known components give 10, and the remaining pair gives 2k. So 10 + 2k = 0 and k = -5.",
+    "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The scalar product is 10 + 2k, which is 0 when k = -5. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:00Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0007",
+    "topic": "alevel-fm-core-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-find-an-unknown-component",
+    "expected_seconds": 90,
+    "prompt": "The vectors (1, k, 5) and (4, 2, -2) are perpendicular. Find the value of k.",
+    "answer": {
+      "value": "3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "-((1)*(4) + (5)*(-2))/(2)"
+    },
+    "marks": 1,
+    "explanation": "Perpendicular vectors have scalar product 0. The known components give -6, and the remaining pair gives 2k. So -6 + 2k = 0 and k = 3.",
+    "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The scalar product is -6 + 2k, which is 0 when k = 3. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:01Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f4-0008",
+    "topic": "alevel-fm-core-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f4-lp-find-an-unknown-component",
+    "expected_seconds": 90,
+    "prompt": "The vectors (2, 5, k) and (3, -2, 2) are perpendicular. Find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "-((2)*(3) + (5)*(-2))/(2)"
+    },
+    "marks": 1,
+    "explanation": "Perpendicular vectors have scalar product 0. The known components give -4, and the remaining pair gives 2k. So -4 + 2k = 0 and k = 2.",
+    "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+        "quote": "Check whether vectors are perpendicular by using the scalar product",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F4). The scalar product is -4 + 2k, which is 0 when k = 2. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:50:02Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  }
+]

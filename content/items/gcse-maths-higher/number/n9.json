@@ -322,6 +322,7 @@
   },
   {
     "id": "gcse-maths-h-n9-0004",
+    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 3,

@@ -515,6 +515,7 @@
   },
   {
     "id": "gcse-maths-h-a21-0106",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a21",
     "type": "numeric",
     "difficulty": 3,

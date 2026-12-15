@@ -469,6 +469,7 @@
   },
   {
     "id": "gcse-maths-h-a22-0106",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a22",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -554,6 +555,7 @@
   },
   {
     "id": "gcse-maths-h-a22-0107",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a22",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -724,6 +726,7 @@
   },
   {
     "id": "gcse-maths-h-a22-0109",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a22",
     "type": "worked_maths",
     "difficulty": 2,

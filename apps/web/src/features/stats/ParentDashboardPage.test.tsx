@@ -137,6 +137,122 @@ describe('Parent stats dashboard', () => {
     );
   });
 
+  it('shows subjects for fun in their own table with no grade columns (F36)', async () => {
+    await open();
+    const fun = screen.getByRole('region', { name: 'For fun' });
+    const table = within(fun).getByRole('table', { name: 'Subjects for fun' });
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual(['Subject', 'Mastery', 'Last 4 weeks']);
+    expect(within(table).getByRole('rowheader', { name: 'Drama' })).toBeInTheDocument();
+    expect(table).toHaveTextContent('22%');
+    expect(table).toHaveTextContent('+5');
+    expect(fun).toHaveTextContent('15 min this week · 67% accuracy');
+    expect(fun).toHaveTextContent('Not counted in grades or in the study figures above.');
+    expect(
+      within(screen.getByRole('region', { name: 'Subjects table' })).queryByText('Drama'),
+    ).toBeNull();
+  });
+
+  it('hides For fun when the child has no subjects for fun', async () => {
+    server.use(
+      http.get('*/v1/students/:id/dashboard', () =>
+        HttpResponse.json({
+          ...demoDashboard(),
+          forFun: { subjects: [], activeMinutes: 0, accuracy: null },
+        }),
+      ),
+    );
+    await open();
+    expect(screen.queryByRole('region', { name: 'For fun' })).toBeNull();
+  });
+
+  it('shows a Combined pupil three science rows and the paired grade once (W36)', async () => {
+    const science = (subjectId: string, name: string, mastery: number) => ({
+      subjectId,
+      name,
+      mastery,
+      predictedGrade: null,
+      targetGrade: null,
+      change: 0,
+      course: 'gcse-combined-science',
+    });
+    server.use(
+      http.get('*/v1/students/:id/dashboard', () =>
+        HttpResponse.json({
+          ...demoDashboard(),
+          subjects: [
+            science('gcse-biology', 'Biology', 40),
+            science('gcse-chemistry', 'Chemistry', 30),
+            science('gcse-physics', 'Physics', 20),
+          ],
+          pairedGrades: [
+            {
+              subjectId: 'gcse-combined-science',
+              name: 'Combined Science',
+              drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+              predictedGrade: null,
+              targetGrade: null,
+            },
+          ],
+        }),
+      ),
+    );
+    await open();
+    const table = screen.getByRole('table', { name: 'Subjects' });
+    const rows = within(table)
+      .getAllByRole('rowheader')
+      .map((h) => h.textContent);
+    expect(rows).toEqual(['Biology', 'Chemistry', 'Physics', 'Combined Science (paired grade)']);
+    for (const name of ['Biology', 'Chemistry', 'Physics']) {
+      const row = within(table).getByRole('rowheader', { name }).closest('tr')!;
+      expect(row).toHaveTextContent('In the Combined Science grade');
+    }
+    const paired = within(table)
+      .getByRole('rowheader', { name: 'Combined Science (paired grade)' })
+      .closest('tr')!;
+    expect(paired).toHaveTextContent('Not set up yet');
+    expect(within(table).getAllByText(/Combined Science \(paired grade\)/)).toHaveLength(1);
+  });
+
+  it('updates the paired grade row as soon as its target is saved (W36)', async () => {
+    const paired = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      predictedGrade: null,
+      targetGrade: null,
+    };
+    const target = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      parentTarget: null as string | null,
+      studentTarget: null,
+      grades: ['9-9', '7-6', 'U'],
+    };
+    server.use(
+      http.get('*/v1/students/:id/dashboard', () =>
+        HttpResponse.json({ ...demoDashboard(), pairedGrades: [paired] }),
+      ),
+      http.get('*/v1/students/:id/target-grades', () => HttpResponse.json({ subjects: [target] })),
+      http.put('*/v1/students/:id/target-grades/:subjectId', () =>
+        HttpResponse.json({ subjects: [{ ...target, parentTarget: '7-6' }] }),
+      ),
+    );
+    await open();
+    const panel = await screen.findByRole('region', { name: 'Target grades' }, LOAD);
+    await userEvent.selectOptions(
+      within(panel).getByLabelText('Combined Science: your target'),
+      '7-6',
+    );
+    const row = within(screen.getByRole('table', { name: 'Subjects' }))
+      .getByRole('rowheader', { name: 'Combined Science (paired grade)' })
+      .closest('tr')!;
+    await vi.waitFor(() => expect(row).toHaveTextContent('Target 7-6'));
+  });
+
   it('saves as PDF in the browser', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     await open();

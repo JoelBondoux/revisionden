@@ -2,6 +2,7 @@
   "name": "@revisionden/api",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "API on Cloudflare Workers (Hono).",
   "scripts": {

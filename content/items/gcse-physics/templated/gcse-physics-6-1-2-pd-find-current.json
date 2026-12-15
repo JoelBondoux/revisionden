@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-6-1-2-t-pd-find-current-01",
+    "topic": "gcse-physics-6-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-1-2-lp-pd-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The potential difference across a resistor of resistance 47 Ω is 94 V. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "answer": { "value": "2", "unit": "A" },
+    "verify": { "expression": "94 / 47" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 94 ÷ 47", "A1 for 2"],
+    "hint": "Use the equation potential difference = current × resistance, then rearrange it to make current the subject.",
+    "explanation": "Potential difference = current × resistance, so current = potential difference ÷ resistance = 94 ÷ 47 = 2 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-potential-difference"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-2-pd-find-current", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-2-pd-find-current v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-2-pd-find-current (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:03Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:04Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-2-t-pd-find-current-02",
+    "topic": "gcse-physics-6-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-1-2-lp-pd-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The potential difference across a resistor of resistance 21 Ω is 189 V. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "answer": { "value": "9", "unit": "A" },
+    "verify": { "expression": "189 / 21" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 189 ÷ 21", "A1 for 9"],
+    "hint": "Use the equation potential difference = current × resistance, then rearrange it to make current the subject.",
+    "explanation": "Potential difference = current × resistance, so current = potential difference ÷ resistance = 189 ÷ 21 = 9 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-potential-difference"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-2-pd-find-current", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-2-pd-find-current v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-2-pd-find-current (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:04Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:05Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-2-t-pd-find-current-04",
+    "topic": "gcse-physics-6-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-1-2-lp-pd-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The potential difference across a resistor of resistance 5 Ω is 30 V. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "answer": { "value": "6", "unit": "A" },
+    "verify": { "expression": "30 / 5" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 30 ÷ 5", "A1 for 6"],
+    "hint": "Use the equation potential difference = current × resistance, then rearrange it to make current the subject.",
+    "explanation": "Potential difference = current × resistance, so current = potential difference ÷ resistance = 30 ÷ 5 = 6 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-potential-difference"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-2-pd-find-current", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-2-pd-find-current v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-2-pd-find-current (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:05Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:06Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-2-t-pd-find-current-05",
+    "topic": "gcse-physics-6-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-1-2-lp-pd-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The potential difference across a resistor of resistance 50 Ω is 250 V. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "answer": { "value": "5", "unit": "A" },
+    "verify": { "expression": "250 / 50" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 250 ÷ 50", "A1 for 5"],
+    "hint": "Use the equation potential difference = current × resistance, then rearrange it to make current the subject.",
+    "explanation": "Potential difference = current × resistance, so current = potential difference ÷ resistance = 250 ÷ 50 = 5 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-potential-difference"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-2-pd-find-current", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-2-pd-find-current v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-2-pd-find-current (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:06Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:07Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-1-2-t-pd-find-current-06",
+    "topic": "gcse-physics-6-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-1-2-lp-pd-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The potential difference across a resistor of resistance 4 Ω is 16 V. Calculate the current through the resistor. Give your answer in amperes (A).",
+    "answer": { "value": "4", "unit": "A" },
+    "verify": { "expression": "16 / 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 16 ÷ 4", "A1 for 4"],
+    "hint": "Use the equation potential difference = current × resistance, then rearrange it to make current the subject.",
+    "explanation": "Potential difference = current × resistance, so current = potential difference ÷ resistance = 16 ÷ 4 = 4 A.",
+    "exact": { "quantity": "current" },
+    "relies_on": ["gcse-physics-result-potential-difference"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-6-1-2-pd-find-current", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-1-2-pd-find-current v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-1-2-pd-find-current (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:07Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:07Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

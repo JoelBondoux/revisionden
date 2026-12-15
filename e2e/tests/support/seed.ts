@@ -12,6 +12,7 @@ import { recallHandlers } from '../../../apps/web/src/features/recall/mocks';
 import { rewardsHandlers } from '../../../apps/web/src/features/rewards/mocks';
 import { cardsDue, topicMap } from '../../../apps/web/src/mocks/data';
 import { dailyLimitHandlers, statsHandlers } from '../../../apps/web/src/features/stats/mocks';
+import { whatsNewHandlers } from '../../../apps/web/src/features/whats-new/mocks';
 
 /*
  * W21: a seeded app for screen-wide checks. Every API call is answered by the web app's own mock
@@ -180,6 +181,7 @@ const FEATURES: RequestHandler[] = [
   ...programmeHandlers,
   ...recallHandlers,
   ...rewardsHandlers,
+  ...whatsNewHandlers,
   ...statsHandlers,
   ...dailyLimitHandlers,
 ];

@@ -1,0 +1,447 @@
+[
+  {
+    "id": "gcse-physics-6-4-1-t-energy-power-time-find-power-01",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-1-lp-energy-power-time-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A heater transfers 1530 J of energy in 18 s. Calculate the power of the heater. Give your answer in watts (W).",
+    "answer": { "value": "85", "unit": "W" },
+    "verify": { "expression": "1530 / 18" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1530 ÷ 18", "A1 for 85"],
+    "hint": "Use the equation energy transferred = power × time, then rearrange it to make power the subject.",
+    "explanation": "Energy transferred = power × time, so power = energy transferred ÷ time = 1530 ÷ 18 = 85 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-energy-transferred"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-energy-power-time-find-power",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-energy-power-time-find-power v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-4-1-energy-power-time-find-power (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:37Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:38Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-energy-power-time-find-power-02",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-1-lp-energy-power-time-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A heater transfers 2175 J of energy in 29 s. Calculate the power of the heater. Give your answer in watts (W).",
+    "answer": { "value": "75", "unit": "W" },
+    "verify": { "expression": "2175 / 29" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2175 ÷ 29", "A1 for 75"],
+    "hint": "Use the equation energy transferred = power × time, then rearrange it to make power the subject.",
+    "explanation": "Energy transferred = power × time, so power = energy transferred ÷ time = 2175 ÷ 29 = 75 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-energy-transferred"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-energy-power-time-find-power",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-energy-power-time-find-power v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-4-1-energy-power-time-find-power (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:38Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:39Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-energy-power-time-find-power-03",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-1-lp-energy-power-time-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A heater transfers 1360 J of energy in 16 s. Calculate the power of the heater. Give your answer in watts (W).",
+    "answer": { "value": "85", "unit": "W" },
+    "verify": { "expression": "1360 / 16" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1360 ÷ 16", "A1 for 85"],
+    "hint": "Use the equation energy transferred = power × time, then rearrange it to make power the subject.",
+    "explanation": "Energy transferred = power × time, so power = energy transferred ÷ time = 1360 ÷ 16 = 85 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-energy-transferred"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-energy-power-time-find-power",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-energy-power-time-find-power v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-4-1-energy-power-time-find-power (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:39Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:40Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-energy-power-time-find-power-04",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-1-lp-energy-power-time-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A heater transfers 420 J of energy in 14 s. Calculate the power of the heater. Give your answer in watts (W).",
+    "answer": { "value": "30", "unit": "W" },
+    "verify": { "expression": "420 / 14" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 420 ÷ 14", "A1 for 30"],
+    "hint": "Use the equation energy transferred = power × time, then rearrange it to make power the subject.",
+    "explanation": "Energy transferred = power × time, so power = energy transferred ÷ time = 420 ÷ 14 = 30 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-energy-transferred"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-energy-power-time-find-power",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-energy-power-time-find-power v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-4-1-energy-power-time-find-power (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:40Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:41Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-1-t-energy-power-time-find-power-05",
+    "topic": "gcse-physics-6-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-1-lp-energy-power-time-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A heater transfers 1610 J of energy in 23 s. Calculate the power of the heater. Give your answer in watts (W).",
+    "answer": { "value": "70", "unit": "W" },
+    "verify": { "expression": "1610 / 23" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1610 ÷ 23", "A1 for 70"],
+    "hint": "Use the equation energy transferred = power × time, then rearrange it to make power the subject.",
+    "explanation": "Energy transferred = power × time, so power = energy transferred ÷ time = 1610 ÷ 23 = 70 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-energy-transferred"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-6-4-1-energy-power-time-find-power",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-6-4-1-energy-power-time-find-power v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-6-4-1-energy-power-time-find-power (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:41Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:00:42Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

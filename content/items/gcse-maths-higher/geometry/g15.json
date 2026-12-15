@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g15-0101",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -101,6 +102,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0102",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -201,6 +203,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0103",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -295,6 +298,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0104",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -373,8 +377,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:33Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'East is a quarter turn clockwise from north (90°)'. The quoted source supports use of bearings, and the declared definition supports that bearings are measured clockwise from north and written with three figures, but there is no quoted or declared support here for the specific compass fact that due east is 90° clockwise from north.; confidence medium"
+          "at": "2026-12-08T06:31:35Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1XOcBAkGhtWTi2lXBo8aGtA80U): unsupported_claim (explanation): The explanation states that east is a quarter turn clockwise from north (90°), but no quoted source or declared fact provided here states that due east is 90° clockwise from north.; relied on standard result gcse-maths-result-bearings (declared fact 1) | run 2 (chatcmpl-Esj1ZtVqoadDeZxsawgfxHT0cvmy3): unsupported_claim (explanation): The explanation says 'East is a quarter turn clockwise from north (90°)'. The quoted sources and declared fact define bearings as measured clockwise from north and written with three figures, but they do not state that due east is 90° from north.; relied on standard result gcse-maths-result-bearings (declared fact 1)"
         }
       ]
     }
@@ -662,6 +666,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0108",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,
@@ -699,6 +704,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-bearings": "6b76cea1a7d09dc8163970ca254cc591dbcf57fa90a8d780b7f279628f0161ad"
+      },
       "version": 1,
       "checks": [
         {
@@ -738,14 +746,15 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:35Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:31:37Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj1bUdDD38LagxoQmuVQ5sy6dmnv): no problems found; relied on standard result gcse-maths-result-bearings (declared fact 1) | run 2 (chatcmpl-Esj1cxz6veWZgYOHOQi05N7cXEkVf): no problems found; relied on standard result gcse-maths-result-bearings (declared fact 1)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-g15-0109",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,
@@ -830,6 +839,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0110",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,

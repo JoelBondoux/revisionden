@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { createMathsEngineClient, MathsEngineError, UnreadableLineError } from './maths-engine';
+import {
+  createMathsEngineClient,
+  MATHS_ENGINE_TIMEOUT_MS,
+  MathsEngineError,
+  MathsEngineTimeoutError,
+  UnreadableLineError,
+} from './maths-engine';
 
 describe('maths engine client', () => {
   it('posts the lines and the expected answer, and reads the result', async () => {
@@ -46,5 +52,48 @@ describe('maths engine client', () => {
     const err = await engine.checkWorking(['x = 1', 'x @ 2'], { expression: 'x' }).catch((e) => e);
     expect(err).toBeInstanceOf(UnreadableLineError);
     expect(err).toMatchObject({ line: 1 });
+  });
+});
+
+/** F43 (S6 via the lead): a call to the maths engine never waits longer than the time cap. */
+describe('maths engine time cap', () => {
+  /** A fetch that never answers until it is aborted, as a stuck engine would. */
+  const stuck: typeof fetch = (_url, init) =>
+    new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(init.signal!.reason));
+    });
+
+  it('gives up after the cap and says it took too long', async () => {
+    const engine = createMathsEngineClient('https://maths.example.com', stuck, { timeoutMs: 20 });
+    const started = Date.now();
+    const err = await engine.checkWorking(['x = 2'], { expression: 'x' }).catch((e) => e);
+    expect(err).toBeInstanceOf(MathsEngineTimeoutError);
+    expect(err).toBeInstanceOf(MathsEngineError);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('sends an abort signal with every call', async () => {
+    let signal: AbortSignal | null | undefined;
+    const engine = createMathsEngineClient('https://maths.example.com', async (_url, init) => {
+      signal = init?.signal;
+      return Response.json({ first_wrong_line: null, final_answer_correct: true });
+    });
+    await engine.checkWorking(['x = 2'], { expression: 'x' });
+    expect(signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('has a cap of a few seconds by default', () => {
+    expect(MATHS_ENGINE_TIMEOUT_MS).toBeGreaterThanOrEqual(2000);
+    expect(MATHS_ENGINE_TIMEOUT_MS).toBeLessThanOrEqual(10_000);
+  });
+
+  it('treats a reply it cannot read as an engine failure, never as a mark', async () => {
+    const engine = createMathsEngineClient(
+      'https://maths.example.com',
+      async () => new Response('<html>busy</html>', { status: 200 }),
+    );
+    const err = await engine.checkWorking(['x = 2'], { expression: 'x' }).catch((e) => e);
+    expect(err).toBeInstanceOf(MathsEngineError);
+    expect(err).not.toBeInstanceOf(MathsEngineTimeoutError);
   });
 });

@@ -222,6 +222,51 @@ describe('onboarding API client', () => {
     expect(JSON.parse(String(init?.body))).toEqual({ board: 'AQA' });
   });
 
+  it('lets the student add and remove a subject for fun (F36)', async () => {
+    const added = fakeFetch(201, {
+      studentId: STUDENT_ID,
+      subjectId: 'alevel-physics',
+      board: 'AQA',
+      tier: 'none',
+      kind: 'interest',
+    });
+    const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch: added });
+    const saved = await api.addMySubject({
+      subjectId: 'alevel-physics',
+      board: 'AQA',
+      tier: 'none',
+    });
+    expect(saved.kind).toBe('interest');
+    const [url, init] = added.mock.calls[0]!;
+    expect(String(url)).toBe('https://api.test/v1/student/subjects');
+    expect(init?.method).toBe('POST');
+    expect(JSON.parse(String(init?.body))).toEqual({
+      subjectId: 'alevel-physics',
+      board: 'AQA',
+      tier: 'none',
+    });
+
+    const removed = vi.fn(async () => new Response(null, { status: 204 }));
+    const api2 = createOnboardingApi({ baseUrl: 'https://api.test', fetch: removed });
+    await api2.removeMySubject('alevel-physics');
+    const [url2, init2] = removed.mock.calls[0]! as unknown as [URL, RequestInit];
+    expect(String(url2)).toBe('https://api.test/v1/student/subjects/alevel-physics');
+    expect(init2.method).toBe('DELETE');
+  });
+
+  it('reads which subjects a course draws on (W36)', async () => {
+    const views = [
+      {
+        subjectId: 'gcse-combined-science',
+        drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      },
+    ];
+    const fetch = fakeFetch(200, { subjects: views });
+    const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch });
+    expect(await api.getSubjectViews()).toEqual(views);
+    expect(String(fetch.mock.calls[0]![0])).toBe('https://api.test/v1/subjects');
+  });
+
   it('reads and updates the student device subjects', async () => {
     const list = fakeFetch(200, { enrolments: [], toCheckLater: 0 });
     const api = createOnboardingApi({ baseUrl: 'https://api.test', fetch: list });

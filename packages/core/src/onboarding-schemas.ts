@@ -7,6 +7,7 @@ import { ONBOARDING_YEARS } from './onboarding';
 import {
   AvatarCodeSchema,
   BoardSchema,
+  EnrolmentKindSchema,
   EnrolmentSchema,
   NicknameSchema,
   StudentSchema,
@@ -112,6 +113,24 @@ export const UpdateSubjectChoiceRequestSchema = z
   .refine((v) => v.board !== undefined || v.tier !== undefined, 'Send a board or a tier');
 export type UpdateSubjectChoiceRequest = z.infer<typeof UpdateSubjectChoiceRequestSchema>;
 
+/** PATCH /v1/students/:id/enrolments/:subjectId: a parent may also change the kind (F36). */
+export const ParentUpdateSubjectRequestSchema = z
+  .object({
+    board: BoardSchema.optional(),
+    tier: TierSchema.optional(),
+    kind: EnrolmentKindSchema.optional(),
+  })
+  .strict()
+  .refine(
+    (v) => v.board !== undefined || v.tier !== undefined || v.kind !== undefined,
+    'Send a board, a tier or a kind',
+  );
+export type ParentUpdateSubjectRequest = z.infer<typeof ParentUpdateSubjectRequestSchema>;
+
+/** POST /v1/student/subjects: a pupil adds a subject, always as an interest subject (F36). */
+export const StudentAddSubjectRequestSchema = SubjectChoiceSchema;
+export type StudentAddSubjectRequest = z.infer<typeof StudentAddSubjectRequestSchema>;
+
 /** GET /v1/student/subjects: the student's own subjects and how many are left to check. */
 export const StudentSubjectsSchema = z.object({
   enrolments: z.array(EnrolmentSchema),
@@ -119,8 +138,14 @@ export const StudentSubjectsSchema = z.object({
 });
 export type StudentSubjects = z.infer<typeof StudentSubjectsSchema>;
 
-/** POST /v1/students/:id/subjects: a parent adds a subject after onboarding (E5). */
-export const AddSubjectRequestSchema = SubjectChoiceSchema;
+/**
+ * POST /v1/students/:id/subjects: a parent adds a subject after onboarding (E5), as a study
+ * subject (the default) or an interest subject (F36).
+ */
+export const AddSubjectRequestSchema = SubjectChoiceSchema.extend({
+  /** Missing means study. */
+  kind: EnrolmentKindSchema.optional(),
+});
 export type AddSubjectRequest = z.infer<typeof AddSubjectRequestSchema>;
 
 /**
@@ -128,7 +153,26 @@ export type AddSubjectRequest = z.infer<typeof AddSubjectRequestSchema>;
  * whether any questions are ready yet ("questions coming soon" when not).
  */
 export const ParentSubjectsSchema = z.object({
-  subjects: z.array(EnrolmentSchema.extend({ hasQuestions: z.boolean() })),
+  subjects: z.array(
+    EnrolmentSchema.extend({
+      hasQuestions: z.boolean(),
+      /**
+       * F40: other study subjects this one clashes with (Combined Science and a separate science
+       * it draws on). Only an existing pair has one; the parent is asked to pick one. Missing
+       * means none.
+       */
+      clashesWith: z.array(z.string()).optional(),
+    }),
+  ),
 });
 export type ParentSubjects = z.infer<typeof ParentSubjectsSchema>;
+
+/**
+ * GET /v1/subjects (F40): every onboarding subject with the subjects it draws on (`[]` for an
+ * ordinary subject). Two subjects clash as study subjects when one draws on the other.
+ */
+export const SubjectCatalogueSchema = z.object({
+  subjects: z.array(z.object({ subjectId: z.string(), drawsOn: z.array(z.string()) })),
+});
+export type SubjectCatalogue = z.infer<typeof SubjectCatalogueSchema>;
 export type ParentSubject = ParentSubjects['subjects'][number];

@@ -5,7 +5,7 @@
  * service worker fetches the text from GET /v1/parent/notifications/latest).
  */
 import type { MiddlewareHandler } from 'hono';
-import { and, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNull, ne, notInArray, or } from 'drizzle-orm';
 import {
   familyEvents,
   parentPushSubscriptions,
@@ -31,6 +31,8 @@ interface Kind {
   message?: string;
   /** Noticed by RevisionDen, not done by a parent: shown and pushed to both parents. */
   system?: true;
+  /** Shown as new in the parent home but never pushed (F36, lead ruling on #622). */
+  noPush?: true;
 }
 
 export const EVENT_KINDS = {
@@ -41,7 +43,21 @@ export const EVENT_KINDS = {
   // E5: the parent's Subjects page. Important, so the other parent is told.
   subject_added: { what: 'added a subject for {nickname}', important: true },
   subject_removed: { what: 'removed a subject from {nickname}', important: true },
-  subject_changed: { what: 'changed a board or tier for {nickname}', important: true },
+  subject_changed: { what: 'changed a subject for {nickname}', important: true },
+  subject_added_by_student: {
+    what: 'noticed {nickname} adding a subject for interest',
+    important: true,
+    message: '{nickname} added a subject just for interest',
+    system: true,
+    noPush: true,
+  },
+  subject_removed_by_student: {
+    what: 'noticed {nickname} removing an interest subject',
+    important: true,
+    message: '{nickname} removed a subject they took for interest',
+    system: true,
+    noPush: true,
+  },
   avatar_changed: { what: "changed {nickname}'s avatar", important: false },
   device_link_started: { what: 'started linking a device for {nickname}', important: false },
   device_unlinked: { what: 'unlinked a device from {nickname}', important: false },
@@ -112,6 +128,11 @@ export const EVENT_KINDS = {
 } satisfies Record<string, Kind>;
 
 export type EventKind = keyof typeof EVENT_KINDS;
+
+/** Kinds shown as new in the parent home but never pushed. */
+const NO_PUSH_KINDS: string[] = Object.entries(EVENT_KINDS as Record<string, Kind>)
+  .filter(([, k]) => k.noPush)
+  .map(([kind]) => kind);
 
 export const parentLabel = (position: number | null) =>
   position === null ? null : `Parent ${position}`;
@@ -338,6 +359,7 @@ export async function runFamilyEventNotifications(deps: {
       and(
         eq(familyEvents.important, true),
         isNull(familyEvents.pushedAt),
+        notInArray(familyEvents.kind, NO_PUSH_KINDS),
         gt(familyEvents.createdAt, new Date(now.getTime() - PUSH_WINDOW_MS)),
       ),
     );

@@ -58,6 +58,44 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ),
   ...same(['litres per minute'], ['litres per minute', 'litre per minute', 'l/min', 'L/min']),
   ...same(['km per minute'], ['km per minute', 'km/min']),
+  // F46: GCSE physics units (S8). Symbols stay case-sensitive: "j" or "n" is not accepted for J
+  // or N. A bare "C" is coulombs (content uses it), so it never stands for degrees Celsius.
+  ...same(
+    ['°c'],
+    ['°C', '° C', 'degrees C', 'degree C', 'deg C', 'degrees Celsius', 'degree Celsius'],
+  ),
+  ...same(
+    ['j/kg °c', 'j/kg°c'],
+    [
+      'J/kg °C',
+      'J/kg°C',
+      'J/kg/°C',
+      'J/(kg °C)',
+      'J/(kg°C)',
+      'J kg^-1 °C^-1',
+      'J kg⁻¹ °C⁻¹',
+      'J per kg per °C',
+      'joules per kilogram per degree Celsius',
+      'joules per kilogram per degrees Celsius',
+    ],
+  ),
+  ...same(['j'], ['J', 'joules', 'joule']),
+  ...same(['kj'], ['kJ', 'kilojoules', 'kilojoule']),
+  ...same(['kj/kg'], ['kJ/kg', 'kilojoules per kilogram', 'kilojoule per kilogram']),
+  ...same(['n'], ['N', 'newtons', 'newton']),
+  ...same(['n/kg'], ['N/kg', 'newtons per kilogram', 'newton per kilogram']),
+  ...same(['n/m'], ['N/m', 'newtons per metre', 'newtons per meter', 'newton per metre']),
+  ...same(['n m', 'nm'], ['N m', 'Nm', 'N·m', 'newton metres', 'newton metre', 'newton meters']),
+  ...same(['w'], ['W', 'watts', 'watt']),
+  ...same(['pa'], ['Pa', 'pascals', 'pascal']),
+  ...same(['hz'], ['Hz', 'hertz']),
+  ...same(['a'], ['A', 'amps', 'amp', 'amperes', 'ampere']),
+  ...same(['v'], ['V', 'volts', 'volt']),
+  ...same(['c'], ['C', 'coulombs', 'coulomb']),
+  ...same(['ω'], ['Ω', 'ohms', 'ohm']),
+  ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
+  // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
+  ...same(['t'], ['T', 'teslas', 'tesla']),
 };
 
 /** The same spellings under each way the unit may be written in content (lower case keys). */
@@ -334,4 +372,18 @@ function sameDecimal(a: string, b: string): boolean {
 /** A rounded answer: written to the asked accuracy, with exactly the key's value. */
 export function meetsRounding(given: string, expected: string, rounding: Rounding): boolean {
   return showsRounding(given, rounding) && sameDecimal(given, expected);
+}
+
+/**
+ * F51: a percentage typed for a decimal answer ("80%" for 0.8), as the decimal it stands for,
+ * written to the same accuracy ("80%" is "0.80", "12.5%" is "0.125"), or null when `text` is not
+ * a percentage. The decimal point moves two places in the text, so rounding is judged as typed.
+ */
+export function percentAsDecimal(text: string): string | null {
+  const m = /^(\d+)(?:\.(\d+))?\s*%$/.exec(text.trim());
+  if (!m) return null;
+  const decimals = (m[2] ?? '').length + 2;
+  const digits = `${m[1]}${m[2] ?? ''}`.padStart(decimals + 1, '0');
+  const whole = digits.slice(0, -decimals).replace(/^0+(?=\d)/, '');
+  return `${whole}.${digits.slice(-decimals)}`;
 }

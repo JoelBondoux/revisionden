@@ -185,6 +185,40 @@ describe('Family activity log', () => {
     expect(api.markSeen).toHaveBeenCalled();
     expect(screen.queryByText('1 new change by the other parent')).not.toBeInTheDocument();
   });
+
+  it('tells the parent in the new-since-last-visit notice when the child adds or removes a subject for fun (F36)', async () => {
+    const event = (id: string, kind: string, what: string) => ({
+      id,
+      kind,
+      by: 'RevisionDen',
+      you: false,
+      what,
+      important: true,
+      createdAt: '2026-11-24T10:00:00.000Z',
+      isNew: true,
+    });
+    const api = fakeApi({
+      events: vi.fn(async () => ({
+        events: [
+          event('3', 'subject_added_by_student', 'noticed nova adding a subject for interest'),
+          event('4', 'subject_removed_by_student', 'noticed nova removing an interest subject'),
+          { ...event('5', 'limit_changed', "changed nova's daily limit"), by: 'Parent 2' },
+        ],
+        newFromOtherParent: 3,
+      })),
+    });
+    render(<FamilyLog api={api} />);
+    const notice = await screen.findByRole('status');
+    expect(notice).toHaveTextContent('3 new changes since your last visit');
+    expect(
+      within(notice).getByText('RevisionDen noticed nova adding a subject for interest'),
+    ).toBeInTheDocument();
+    expect(
+      within(notice).getByText('RevisionDen noticed nova removing an interest subject'),
+    ).toBeInTheDocument();
+    await userEvent.click(within(notice).getByRole('button', { name: 'Mark as seen' }));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
 });
 
 describe('Removal notice', () => {

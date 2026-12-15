@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-2-3-1-t-pressure-find-force-01",
+    "topic": "gcse-physics-2-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-1-lp-pressure-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The pressure on a surface of area 3 m² is 185 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).",
+    "answer": { "value": "555", "unit": "N" },
+    "verify": { "expression": "185 * 3" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 185 × 3", "A1 for 555"],
+    "hint": "Use the equation pressure = force ÷ area, then rearrange it to make force the subject.",
+    "explanation": "Pressure = force ÷ area, so force = pressure × area = 185 × 3 = 555 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "pressure = force normal to a surface ÷ area of that surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-3-1-pressure-find-force", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-3-1-pressure-find-force v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-2-3-1-pressure-find-force (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:33Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:34Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-1-t-pressure-find-force-02",
+    "topic": "gcse-physics-2-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-1-lp-pressure-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The pressure on a surface of area 20 m² is 60 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).",
+    "answer": { "value": "1200", "unit": "N" },
+    "verify": { "expression": "60 * 20" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 × 20", "A1 for 1200"],
+    "hint": "Use the equation pressure = force ÷ area, then rearrange it to make force the subject.",
+    "explanation": "Pressure = force ÷ area, so force = pressure × area = 60 × 20 = 1200 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "pressure = force normal to a surface ÷ area of that surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-3-1-pressure-find-force", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-3-1-pressure-find-force v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-2-3-1-pressure-find-force (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:34Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:35Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-1-t-pressure-find-force-03",
+    "topic": "gcse-physics-2-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-1-lp-pressure-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The pressure on a surface of area 18 m² is 75 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).",
+    "answer": { "value": "1350", "unit": "N" },
+    "verify": { "expression": "75 * 18" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 75 × 18", "A1 for 1350"],
+    "hint": "Use the equation pressure = force ÷ area, then rearrange it to make force the subject.",
+    "explanation": "Pressure = force ÷ area, so force = pressure × area = 75 × 18 = 1350 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "pressure = force normal to a surface ÷ area of that surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-3-1-pressure-find-force", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-3-1-pressure-find-force v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-2-3-1-pressure-find-force (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:35Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:36Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-1-t-pressure-find-force-04",
+    "topic": "gcse-physics-2-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-1-lp-pressure-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The pressure on a surface of area 6 m² is 45 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).",
+    "answer": { "value": "270", "unit": "N" },
+    "verify": { "expression": "45 * 6" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 45 × 6", "A1 for 270"],
+    "hint": "Use the equation pressure = force ÷ area, then rearrange it to make force the subject.",
+    "explanation": "Pressure = force ÷ area, so force = pressure × area = 45 × 6 = 270 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "pressure = force normal to a surface ÷ area of that surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-3-1-pressure-find-force", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-3-1-pressure-find-force v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-2-3-1-pressure-find-force (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:36Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:37Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-1-t-pressure-find-force-05",
+    "topic": "gcse-physics-2-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-1-lp-pressure-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The pressure on a surface of area 4 m² is 170 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).",
+    "answer": { "value": "680", "unit": "N" },
+    "verify": { "expression": "170 * 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 170 × 4", "A1 for 680"],
+    "hint": "Use the equation pressure = force ÷ area, then rearrange it to make force the subject.",
+    "explanation": "Pressure = force ÷ area, so force = pressure × area = 170 × 4 = 680 N.",
+    "exact": { "quantity": "force" },
+    "relies_on": ["gcse-physics-result-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "pressure = force normal to a surface ÷ area of that surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-3-1-pressure-find-force", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-3-1-pressure-find-force v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-2-3-1-pressure-find-force (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:37Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:38Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

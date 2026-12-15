@@ -1,0 +1,541 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-01",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift left by 3 places and then holds 10010000. The 3 bits shifted out were 0s. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00010010", "0001 0010"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 10010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00010010.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-02",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift left by 2 places and then holds 00100100. The 2 bits shifted out were 0s. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00001001", "0000 1001"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 00100100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00001001.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-03",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift right by 1 place and then holds 00111110. The 1 bit shifted out was a 0. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["01111100", "0111 1100"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 00111110 back left by 1 place and putting back the lost 0 shows that before the shift it held 01111100.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-04",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift left by 3 places and then holds 00010000. The 3 bits shifted out were 0s. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00000010", "0000 0010"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 00010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00000010.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-05",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift left by 1 place and then holds 00110010. The 1 bit shifted out was a 0. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00011001", "0001 1001"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 00110010 back right by 1 place and putting back the lost 0 shows that before the shift it held 00011001.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-06",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift right by 3 places and then holds 00000010. The 3 bits shifted out were 0s. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00010000", "0001 0000"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 00000010 back left by 3 places and putting back the lost 0s shows that before the shift it held 00010000.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-shift-before-07",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-shift-before",
+    "expected_seconds": 90,
+    "prompt": "An 8-bit register is given a logical shift left by 2 places and then holds 10000100. The 2 bits shifted out were 0s. What did it hold before the shift?",
+    "look_alike": "cs-shift-before",
+    "answer": { "accepted": ["00100001", "0010 0001"] },
+    "marks": 1,
+    "hint": "Shift the bits back the other way and put back the bits that were lost.",
+    "explanation": "Shifting 10000100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00100001.",
+    "facts": [
+      {
+        "statement": "In a logical shift the bits moved off the end are lost and the empty places are filled with 0s; in an arithmetic shift right the empty places are filled with copies of the sign bit.",
+        "ask": "When binary bits are shifted, what happens to the bits moved off the end, and what fills the empty places in a logical shift and in an arithmetic shift right?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-shift-before", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-shift-before v1",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-shift-before (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T01:26:37Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

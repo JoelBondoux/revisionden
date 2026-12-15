@@ -4,10 +4,15 @@ import { MemoryRouter } from 'react-router-dom';
 import { DEFAULT_AVATAR, encodeAvatar } from '@revisionden/core';
 import { BottomNav, navItemsFor } from './BottomNav';
 
-function renderAt(path: string, cardsDue?: number, avatarCode?: string | null) {
+function renderAt(
+  path: string,
+  cardsDue?: number,
+  avatarCode?: string | null,
+  somethingNew?: boolean,
+) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <BottomNav cardsDue={cardsDue} avatarCode={avatarCode} />
+      <BottomNav cardsDue={cardsDue} avatarCode={avatarCode} somethingNew={somethingNew} />
     </MemoryRouter>,
   );
 }
@@ -43,6 +48,17 @@ describe('BottomNav', () => {
     expect(me).toHaveAttribute('href', '/settings');
     // The name starts with the word on screen, for voice control.
     expect(nameStartsWithText(me)).toBe(true);
+  });
+
+  it('shows a dot on Me, named for screen readers, when there is something new (W10)', () => {
+    const { container, unmount } = renderAt('/home', 0, AVATAR, true);
+    const me = screen.getByRole('link', { name: /^Me,/ });
+    expect(me).toHaveAccessibleName('Me, settings and personalisation, something new for you');
+    expect(nameStartsWithText(me)).toBe(true);
+    expect(container.querySelector('.main-nav__dot')).not.toBeNull();
+    unmount();
+    const plain = renderAt('/home', 0, AVATAR, false);
+    expect(plain.container.querySelector('.main-nav__dot')).toBeNull();
   });
 
   it('marks Me as the current page on Settings and on Progress, including its sub-pages', () => {

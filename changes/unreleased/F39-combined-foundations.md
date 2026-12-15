@@ -1,0 +1,3 @@
+### Added
+
+- F39 (Combined Science foundations; owner 2026-12-08 and 2026-12-09, lead rulings): content sync now stores whether a topic or item is in the separate science only or in Combined Science only (`separate_only` / `combined_only`, inherited from the topics above, and from a separate-only learning point), and each subject's `draws_on` (a new `subject_views` table, migration 0039). New rules decide which content subjects a pupil's enrolments cover and which items each course shows (`courseRoutes`, `itemShownInCourse` in core; `courseAllowedItem` in the API). No screen uses them yet; F40 wires them in. The owner's decision that a Combined pupil's progress shows three science rows is recorded in `docs/PRODUCT_RULES.md`.

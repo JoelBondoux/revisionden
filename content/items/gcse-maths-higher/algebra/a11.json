@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-a11-0101",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a11",
     "type": "worked_maths",
     "difficulty": 2,
@@ -1004,6 +1005,7 @@
   },
   {
     "id": "gcse-maths-h-a11-0201",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a11",
     "type": "numeric",
     "difficulty": 4,

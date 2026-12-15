@@ -120,10 +120,28 @@ RECURSION_FACT = _fact(
     "A recursive subroutine calls itself on a smaller case until it reaches a base case, which "
     "does not call itself.",
     "What is a recursive subroutine, and what stops the recursion?")
+CALL_FACT = _fact(
+    "When a subroutine calls another subroutine, it waits until that call returns and then "
+    "carries on from the statement after the call.",
+    "What does a subroutine do while a subroutine it has called is running?")
 SCOPE_FACT = _fact(
     "A parameter is local to its subroutine: changing it does not change a global variable with "
     "the same name.",
     "Does changing a subroutine's parameter change a global variable with the same name?")
+GLOBAL_FACT = _fact(
+    "A subroutine that changes a global variable, and has no local variable or parameter of the "
+    "same name, changes the global variable itself.",
+    "Does a subroutine that assigns to a global variable (with no local of that name) change it?")
+LOCAL_FACT = _fact(
+    "A variable first assigned inside a subroutine, when no global variable has that name, is "
+    "local to the subroutine: it exists only while the subroutine runs, so the main program "
+    "cannot use it.",
+    "Can the main program use a variable that was first assigned inside a subroutine?")
+LMC_CODES_FACT = _fact(
+    "In Little Man Computer machine code, ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is "
+    "6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number; INP is 901, OUT is 902 and "
+    "HLT is 000, and a DAT mailbox holds its value.",
+    "In Little Man Computer, what number does each instruction assemble to?")
 BYREF_FACT = _fact(
     "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
     "byVal parameter is a copy, so changing it does not.",
@@ -449,6 +467,81 @@ def _check_shadow(p, item):
     return errors
 
 
+def _global_working(g, k, a1, a2):
+    first, final = g + a1, g + a1 + a2
+    return (f"addOn({a1}) changes the global total to {g} + {a1} = {first}; scale works on its "
+            f"own parameter total, so the global total stays {first}; addOn({a2}) changes it to "
+            f"{first} + {a2} = {final}, so the global total ends as {final}."), final
+
+
+def _write_global(p):
+    g, k, a1, a2 = p["g"], p["k"], p["a1"], p["a2"]
+    program = (f"global total = {g}\nprocedure addOn(n)\n    total = total + n\nendprocedure\n"
+               f"procedure scale(total)\n    total = total * {k}\nendprocedure\naddOn({a1})\n"
+               f"scale(total)\naddOn({a2})")
+    final = pseudocode.run(program).variables["total"]
+    explanation, _ = _global_working(g, k, a1, a2)
+    return _short(
+        "After this program runs, what value does the global variable total hold? The parameter "
+        "total of scale is local to scale.\n\n" + program,
+        str(final),
+        "Follow each call in order, and ask whether it changes the global total or only a local "
+        "copy.",
+        explanation)
+
+
+def _check_global(p, item):
+    src = _program(item)
+    g = int(_find(r"^global total = (-?\d+)$", src).group(1))
+    k = int(_find(r"^    total = total \* (-?\d+)$", src).group(1))
+    a1, a2 = (int(x) for x in re.findall(r"^addOn\((-?\d+)\)$", src, re.M))
+    explanation, final = _global_working(g, k, a1, a2)
+    errors = _same(item, str(final))
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's values after each call are wrong")
+    return errors
+
+
+def _start_program(k, a1, a2, start="start"):
+    return (f"global total = {start}\nprocedure addOn(n)\n    total = total + n\nendprocedure\n"
+            f"procedure scale(total)\n    total = total * {k}\nendprocedure\naddOn({a1})\n"
+            f"scale(total)\naddOn({a2})")
+
+
+def _write_start(p):
+    s, k, a1, a2 = p["g"], p["k"], p["a1"], p["a2"]
+    target = pseudocode.run(_start_program(k, a1, a2, s)).variables["total"]
+    # The engine finds the start by running the program for each candidate start value.
+    starts = [c for c in range(0, 100)
+              if pseudocode.run(_start_program(k, a1, a2, c)).variables["total"] == target]
+    if starts != [s]:
+        raise ValueError(f"the start is not unique: {starts}")
+    return _short(
+        f"This program ends with the global variable total equal to {target}. What whole number "
+        "is start? The parameter total of scale is local to scale.\n\n"
+        + _start_program(k, a1, a2),
+        str(s),
+        "Work backwards: which calls change the global total, and by how much?",
+        f"Only addOn changes the global total: it adds {a1} and then {a2}, {a1 + a2} in all, "
+        f"while scale changes only its own parameter, so start = {target} - {a1 + a2} = {s}.")
+
+
+def _check_start(p, item):
+    src = _program(item)
+    if not src.startswith("global total = start\n"):
+        return ["the program does not start total at start"]
+    a1, a2 = (int(x) for x in re.findall(r"^addOn\((-?\d+)\)$", src, re.M))
+    target = int(re.search(r"equal to (-?\d+)\.", item["prompt"]).group(1))
+    s = target - a1 - a2
+    errors = _same(item, str(s))
+    expected = (f"Only addOn changes the global total: it adds {a1} and then {a2}, {a1 + a2} in "
+                f"all, while scale changes only its own parameter, so start = {target} - "
+                f"{a1 + a2} = {s}.")
+    if item.get("explanation") != expected:
+        errors.append("the explanation's additions or subtraction are wrong")
+    return errors
+
+
 # ---- 2.2.1 (d) modularity and parameter passing ----
 
 def _write_by_ref(p):
@@ -596,7 +689,739 @@ def _check_lmc_bigger(p, item):
     return errors
 
 
+# ---- more forms on 1.2.4 (c) (lead 2026-12-11): each its own family ----
+
+def _lmc_shape(p) -> str:
+    if p["shape"] == 0:
+        return ("        INP\n        STA first\n        INP\n        ADD first\n"
+                f"        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT {p['c']}")
+    if p["shape"] == 1:
+        return ("        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\n"
+                f"start   DAT {p['c'] + 10}\nstep    DAT {p['c'] % 5 + 2}")
+    return ("        INP\n        STA first\n        INP\n        STA second\n"
+            "        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\n"
+            "showb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT")
+
+
+OPCODES = {"ADD": 100, "SUB": 200, "STA": 300, "LDA": 500, "BRA": 600, "BRZ": 700, "BRP": 800}
+
+
+def _operand_mailboxes(source: str) -> list[int]:
+    lines = source.split("\n")
+    return [k for k, ln in enumerate(lines) if ln.split()[-2:-1] and ln.split()[-2] in OPCODES]
+
+
+def _machine_text(source: str, k: int) -> tuple[str, str]:
+    """The recheck's own assembler for one mailbox: labels are the words at the start of lines."""
+    lines = source.split("\n")
+    labels = {ln.split()[0]: n for n, ln in enumerate(lines) if not ln.startswith(" ")}
+    mnemonic, label = lines[k].split()[-2:]
+    code, address = OPCODES[mnemonic], labels[label]
+    value = code + address
+    return (f"Mailbox {k} holds {mnemonic} {label}; {mnemonic} is {code} and {label} is mailbox "
+            f"{address}, so it holds {code} + {address} = {value}."), str(value)
+
+
+def _machine_prompt(p, source, k) -> str:
+    rule = f" {BRP_RULE}" if "BRP" in source else ""
+    return (f"When this Little Man Computer program is assembled into mailboxes numbered from 0, "
+            f"what number goes into mailbox {k}?{rule}\n\n{source}")
+
+
+def _write_lmc_machine(p):
+    source = _lmc_shape(p)
+    choices = _operand_mailboxes(source)
+    k = choices[p["pick"] % len(choices)]
+    explanation, _ = _machine_text(source, k)
+    return _short(_machine_prompt(p, source, k), str(lmc.assemble(source)[k]),
+                  "Count the lines from 0 to find each label's mailbox, then put the "
+                  "instruction's code in front of it.", explanation)
+
+
+def _check_lmc_machine(p, item):
+    k = int(_find(r"what number goes into mailbox (\d+)\?", item["prompt"]).group(1))
+    explanation, value = _machine_text(_program(item), k)
+    errors = _same(item, value)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's opcode, address or sum is wrong")
+    return errors
+
+
+def _loop_source(start: int, step: int) -> str:
+    return ("loop    LDA n\n        SUB step\n        STA n\n        LDA count\n"
+            "        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\n"
+            f"n       DAT {start}\nstep    DAT {step}\ncount   DAT 0\none     DAT 1")
+
+
+def _loop_text(start: int, step: int, label: str) -> tuple[str, str]:
+    values = list(range(start - step, -step - 1, -step))
+    values = values[:next(i for i, v in enumerate(values) if v < 0) + 1]
+    passes, final = len(values), values[-1]
+    answer = passes if label == "count" else final
+    return (f"Each pass takes {step} from n and adds 1 to count. n becomes {_commas(values)}; "
+            f"after it reaches {final}, below zero, BRP does not branch, so after {passes} passes "
+            f"{label} holds {answer}."), str(answer)
+
+
+def _write_lmc_memory(p):
+    start, step = p["start"], p["step"]
+    label = ("count", "n")[p["which"]]
+    source = _loop_source(start, step)
+    k = source.split("\n").index(next(ln for ln in source.split("\n") if ln.startswith(label + " ")))
+    held = lmc.run(source, []).memory[k]
+    explanation, _ = _loop_text(start, step, label)
+    return _short(
+        f"What does mailbox {label} hold when this Little Man Computer program halts? "
+        f"{BRP_RULE}\n\n{source}",
+        str(held), "Write down n and count after each pass of the loop.", explanation)
+
+
+def _check_lmc_memory(p, item):
+    label = _find(r"What does mailbox (\w+) hold when", item["prompt"]).group(1)
+    src = _program(item)
+    start = int(_find(r"^n       DAT (\d+)$", src).group(1))
+    step = int(_find(r"^step    DAT (\d+)$", src).group(1))
+    explanation, answer = _loop_text(start, step, label)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives n or the pass count are wrong")
+    return errors
+
+
+def _write_lmc_missing(p):
+    a, b, c = p["a"], p["b"], p["c"]
+    source = _lmc_shape({"shape": 0, "c": c})
+    out = _lmc_out(source, [a, b])[-1]
+    return _short(
+        f"Given the input {a} first, this Little Man Computer program outputs {out}. What was "
+        f"its second input?\n\n{source}",
+        str(b), "Work out what the program does with its two inputs, then undo it.",
+        f"Its output is the second input + {a} - {c}, so the second input is {out} - {a} + {c} = "
+        f"{b}.")
+
+
+def _check_lmc_missing(p, item):
+    a, out = map(int, _find(r"input (-?\d+) first, this Little Man Computer program outputs "
+                            r"(-?\d+)\.", item["prompt"]).groups())
+    c = int(_find(r"^extra   DAT (-?\d+)$", _program(item)).group(1))
+    b = out - a + c
+    errors = _same(item, str(b))
+    if item.get("explanation") != (f"Its output is the second input + {a} - {c}, so the second input "
+                                   f"is {out} - {a} + {c} = {b}."):
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (b) (lead 2026-12-11): each its own family ----
+
+def _tree_program(stop: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {stop} then\n        return 1\n    else\n"
+            f"        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _calls_text(stop: int, n: int) -> tuple[str, str]:
+    counts = {k: 1 for k in range(stop - 1, stop + 1)}
+    for k in range(stop + 1, n + 1):
+        counts[k] = 1 + counts[k - 1] + counts[k - 2]
+    listed = [counts[k] for k in range(stop + 1, n + 1)]
+    return (f"A call with n <= {stop} makes no more calls; any other call makes two more, so "
+            f"the call counts for f({stop + 1}) to f({n}) are {_commas(listed)}, and f({n}) means "
+            f"{counts[n]} calls in all."), str(counts[n])
+
+
+def _write_call_count(p):
+    stop, n = p["stop"], p["n"]
+    program = _tree_program(stop, n)
+    # the engine counts the calls itself: the same program with a global counter added
+    counted = ("global calls = 0\n" + program.replace("function f(n)\n",
+                                                      "function f(n)\n    calls = calls + 1\n"))
+    total = pseudocode.run(counted).variables["calls"]
+    explanation, _ = _calls_text(stop, n)
+    return _short(
+        "How many times is the function f called in total, counting the first call, when this "
+        f"program runs?\n\n{program}",
+        str(total),
+        "Draw the tree of calls: every call above the base case makes two more calls.",
+        explanation)
+
+
+def _check_call_count(p, item):
+    src = _program(item)
+    stop = int(_find(r"^    if n <= (\d+) then$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, total = _calls_text(stop, n)
+    errors = _same(item, total)
+    if item.get("explanation") != explanation:
+        errors.append("the call counts the explanation lists are wrong")
+    return errors
+
+
+def _base_program(m: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= 1 then\n        return start\n    else\n"
+            f"        return n * {m} + f(n - 1)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _base_text(m: int, n: int, out: int) -> tuple[str, str]:
+    add = m * sum(range(2, n + 1))
+    return (f"f(1) returns start, and each f(k) above it adds k × {m}, so f({n}) is start + "
+            f"{m} × ({' + '.join(str(k) for k in range(2, n + 1))}) = start + {add}; "
+            f"{out} - {add} = {out - add}."), str(out - add)
+
+
+def _write_missing_base(p):
+    m, n, start = p["m"], p["n"], p["start"]
+    program = _base_program(m, n)
+    out = int(pseudocode.run(f"global start = {start}\n" + program).output[-1])
+    # the engine finds start by running the program for each candidate
+    starts = [c for c in range(0, 100)
+              if pseudocode.run(f"global start = {c}\n" + program).output == [str(out)]]
+    if starts != [start]:
+        raise ValueError(f"start is not unique: {starts}")
+    explanation, _ = _base_text(m, n, out)
+    return _short(
+        f"This program prints {out}. The global variable start holds a whole number from 0 to "
+        f"99. What is start?\n\n{program}",
+        str(start),
+        "Work out what f adds on its way down to f(1), then take that from the printed number.",
+        explanation)
+
+
+def _check_missing_base(p, item):
+    out = int(_find(r"^This program prints (-?\d+)\.", item["prompt"]).group(1))
+    src = _program(item)
+    m = int(_find(r"^        return n \* (\d+) \+ f\(n - 1\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, start = _base_text(m, n, out)
+    errors = _same(item, start)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's sum or subtraction is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _never_program(base: int, k: int) -> str:
+    return (f"function f(n)\n    if n == {base} then\n        return 0\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction")
+
+
+def _path(n: int, base: int, k: int) -> list[int]:
+    """n, n - k, ... down to the base value, or to the first value below it."""
+    out = [n]
+    while out[-1] > base:
+        out.append(out[-1] - k)
+    return out
+
+
+def _never_text(calls, base: int, k: int, stuck: int) -> str:
+    parts = []
+    for n in calls:
+        path = _path(n, base, k)
+        if path[-1] == base:
+            parts.append(f"f({n}) goes {_commas(path)}")
+        else:
+            parts.append(f"f({n}) goes {_commas(path)} and on, never equal to {base}")
+    return (f"Only a call with n = {base} stops, and each call takes {k} off n: "
+            f"{'; '.join(parts)}, so the call that never stops is f({stuck}).")
+
+
+def _never_calls(p) -> list[int]:
+    good = [p["base"] + p[g] * p["k"] for g in ("g1", "g2")]
+    return sorted(good + [p["base"] + p["q"] * p["k"] + p["r"]])
+
+
+def _write_never_stops(p):
+    base, k = p["base"], p["k"]
+    program = _never_program(base, k)
+    calls = _never_calls(p)
+    stuck = []
+    for n in calls:  # the engine runs each call; an endless recursion stops with an error
+        try:
+            pseudocode.run(program + f"\nprint(f({n}))")
+        except pseudocode.PseudocodeError:
+            stuck.append(n)
+    if len(stuck) != 1:
+        raise ValueError(f"{len(stuck)} calls never stop: {stuck}")
+    return _short(
+        f"Which of the calls f({calls[0]}), f({calls[1]}) and f({calls[2]}) never reaches its "
+        "base case? Give the number passed to f.\n\n" + program,
+        str(stuck[0]),
+        "Follow each call, taking the step off n each time, and see whether n ever equals the "
+        "value the base case tests for.",
+        _never_text(calls, base, k, stuck[0]))
+
+
+def _check_never_stops(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n == (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    calls = [int(x) for x in re.search(r"Which of the calls f\((-?\d+)\), f\((-?\d+)\) and "
+                                       r"f\((-?\d+)\)", item["prompt"]).groups()]
+    stuck = [n for n in calls if n < base or (n - base) % k]  # by remainders, not by running
+    if len(stuck) != 1:
+        return [f"{len(stuck)} of the calls never reach the base case, not exactly one"]
+    errors = _same(item, str(stuck[0]))
+    if item.get("explanation") != _never_text(calls, base, k, stuck[0]):
+        errors.append("the explanation's values of n are wrong")
+    return errors
+
+
+def _waiting_program(base: int, k: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {base} then\n        return n\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _waiting_text(base: int, k: int, waiting, last: int) -> str:
+    return (f"A call with n <= {base} returns at once; any other call waits for f(n - {k}). The "
+            f"calls are f({'), f('.join(str(w) for w in waiting)}) and f({last}), and f({last}) "
+            f"is the base case, so the calls waiting are {_commas(waiting)}.")
+
+
+def _write_waiting(p):
+    base, k, n = p["base"], p["k"], p["n"]
+    program = _waiting_program(base, k, n)
+    # the engine traces the calls: the same program printing n as each call starts
+    traced = program.replace("function f(n)\n", "function f(n)\n    print(n)\n")
+    entered = [int(x) for x in _run(traced)[:-1]]
+    waiting, last = entered[:-1], entered[-1]
+    return _short(
+        "When this program runs, which calls of f are still waiting to finish at the moment the "
+        "call that reaches the base case starts? Give the numbers passed to them, first call "
+        "first, separated by commas.\n\n" + program,
+        _commas(waiting),
+        "Follow the calls down: each one waits for the call it makes to return.",
+        _waiting_text(base, k, waiting, last))
+
+
+def _check_waiting(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n <= (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    waiting = list(range(n, base, -k))  # every value above the base, by a range
+    last = waiting[-1] - k if waiting else n
+    errors = _same(item, _commas(waiting))
+    if item.get("explanation") != _waiting_text(base, k, waiting, last):
+        errors.append("the explanation's calls or base test are wrong")
+    return errors
+
+
+def _unwind_program(k: int, n: int) -> str:
+    return (f"procedure up(n)\n    if n > 0 then\n        up(n - {k})\n        print(n)\n"
+            f"    endif\nendprocedure\nup({n})")
+
+
+def _unwind_text(k: int, printed, stop: int) -> str:
+    return (f"Each call with n > 0 calls up(n - {k}) before it prints, so nothing is printed "
+            f"until the call with n = {stop}, which is not more than 0, returns; the waiting "
+            f"calls then print on the way back, so the program prints {_commas(printed)}.")
+
+
+def _write_unwind(p):
+    k, n = p["k"], p["n"]
+    program = _unwind_program(k, n)
+    out = _run(program)
+    return _short(
+        "In what order does this program print its numbers? Give them in order, separated by "
+        "commas.\n\n" + program,
+        ", ".join(out),
+        "Each call makes its own call before it prints, so work out the deepest call first.",
+        _unwind_text(k, [int(x) for x in out], int(out[0]) - k))
+
+
+def _check_unwind(p, item):
+    src = _program(item)
+    k = int(_find(r"^        up\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^up\((\d+)\)$", src).group(1))
+    if src.index("up(n - ") > src.index("print(n)"):
+        return ["the program prints before its recursive call"]
+    printed = sorted(range(n, 0, -k))  # every value above 0, smallest first
+    errors = _same(item, _commas(printed))
+    if item.get("explanation") != _unwind_text(k, printed, printed[0] - k):
+        errors.append("the explanation's stopping value or order is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (d) (lead 2026-12-11): each its own family ----
+
+def _change_program(x: int, y: int, k: int, header: str = "procedure change(amount, extra)") -> str:
+    return (f"{header}\n    amount = amount + extra\n    extra = extra * {k}\n"
+            f"endprocedure\nx = {x}\ny = {y}\nchange(x, y)\nprint(x)\nprint(y)")
+
+
+HEADERS = {"amount": "procedure change(amount:byRef, extra:byVal)",
+           "extra": "procedure change(amount:byVal, extra:byRef)"}
+
+
+def _byref_text(x: int, y: int, k: int, out: tuple[int, int]) -> tuple[str, str]:
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    name = next(n for n, c in cases.items() if c == out)
+    return (f"If amount were byRef, x would become {x} + {y} = {x + y} and y would stay {y}; if "
+            f"extra were byRef, x would stay {x} and y would become {y} × {k} = {y * k}. The "
+            f"output is {out[0]}, then {out[1]}, so {name} is byRef."), name
+
+
+def _write_byref_which(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    name = ("amount", "extra")[p["ref"]]
+    out = tuple(int(v) for v in _run(_change_program(x, y, k, HEADERS[name])))
+    others = [n for n, h in HEADERS.items()
+              if n != name and tuple(int(v) for v in _run(_change_program(x, y, k, h))) == out]
+    if others:
+        raise ValueError("both choices give the same output")
+    explanation, _ = _byref_text(x, y, k, out)
+    return _short(
+        f"In this program one parameter of change is byRef and the other is byVal. The output is "
+        f"{out[0]}, then {out[1]}. Which parameter is byRef?\n\n{_change_program(x, y, k)}",
+        name,
+        "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+        explanation)
+
+
+def _check_byref_which(p, item):
+    out = tuple(int(v) for v in _find(r"The output is (-?\d+), then (-?\d+)\.",
+                                      item["prompt"]).groups())
+    src = _program(item)
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    k = int(_find(r"^    extra = extra \* (\d+)$", src).group(1))
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    fits = [n for n, c in cases.items() if c == out]
+    if len(fits) != 1:
+        return [f"{len(fits)} parameters fit the output, not exactly one"]
+    explanation, name = _byref_text(x, y, k, out)
+    errors = _same(item, name)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives for each case are wrong")
+    return errors
+
+
+def _arg_program(a: int, c: int, d: int) -> str:
+    return (f"function area(w, h)\n    return w * h\nendfunction\n"
+            f"print(area({a}, k) + area({c}, {d}))")
+
+
+def _arg_text(a: int, c: int, d: int, out: int) -> tuple[str, str]:
+    rest = out - c * d
+    return (f"area({a}, k) returns {a} × k and area({c}, {d}) returns {c * d}, so {a} × k = "
+            f"{out} - {c * d} = {rest}, and k = {rest} ÷ {a} = {rest // a}."), str(rest // a)
+
+
+def _write_missing_arg(p):
+    a, k, c, d = p["a"], p["k"], p["c"], p["d"]
+    program = _arg_program(a, c, d)
+    out = int(_run(f"k = {k}\n" + program)[-1])
+    # the engine finds k by running the program for each candidate
+    ks = [v for v in range(1, 21) if _run(f"k = {v}\n" + program) == [str(out)]]
+    if ks != [k]:
+        raise ValueError(f"k is not unique: {ks}")
+    explanation, _ = _arg_text(a, c, d, out)
+    return _short(
+        f"This program prints {out}. The variable k holds a whole number from 1 to 20. What is "
+        f"k?\n\n{program}",
+        str(k), "Work out the call you can, then undo the other one.", explanation)
+
+
+def _check_missing_arg(p, item):
+    out = int(_find(r"^This program prints (\d+)\.", item["prompt"]).group(1))
+    a, c, d = map(int, _find(r"^print\(area\((\d+), k\) \+ area\((\d+), (\d+)\)\)$",
+                             _program(item)).groups())
+    if (out - c * d) % a:
+        return ["no whole number k gives the stated output"]
+    explanation, k = _arg_text(a, c, d, out)
+    errors = _same(item, k)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (d) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _swap_program(x: int, y: int, k: int) -> str:
+    return (f"procedure change(a:byRef, b:byVal)\n    a = a + b * {k}\nendprocedure\n"
+            f"x = {x}\ny = {y}\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)")
+
+
+def _swap_text(x: int, y: int, k: int) -> tuple[str, str]:
+    x1 = x + y * k
+    y1 = y + x1 * k
+    return (f"In change(x, y), a refers to x, so x becomes {x} + {y} × {k} = {x1} and y stays "
+            f"{y}. In change(y, x), a refers to y, so y becomes {y} + {x1} × {k} = {y1} and x "
+            f"stays {x1}. The program prints {x1}, then {y1}."), f"{x1}, {y1}"
+
+
+def _write_swapped(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    program = _swap_program(x, y, k)
+    out = _run(program)
+    explanation, _ = _swap_text(x, y, k)
+    return _short(
+        "The procedure change is called twice, with its arguments swapped the second time. What "
+        "does the program print? Give the two numbers in order, separated by commas.\n\n"
+        + program,
+        ", ".join(out),
+        "In each call, only the variable passed to a can change; b is a copy.",
+        explanation)
+
+
+def _check_swapped(p, item):
+    src = _program(item)
+    if not re.search(r"^procedure change\(a:byRef, b:byVal\)$", src, re.M):
+        return ["the parameters are not a:byRef, b:byVal"]
+    if "change(x, y)\nchange(y, x)" not in src:
+        return ["the calls are not change(x, y) then change(y, x)"]
+    k = int(_find(r"^    a = a \+ b \* (\d+)$", src).group(1))
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    explanation, answer = _swap_text(x, y, k)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's values after each call are wrong")
+    return errors
+
+
+def _nested_program(m: int, k: int, scale_inside: bool) -> str:
+    call = "shift(scale(n))" if scale_inside else "scale(shift(n))"
+    return (f"function scale(n)\n    return n * {m}\nendfunction\n"
+            f"function shift(n)\n    return n + {k}\nendfunction\nprint({call})")
+
+
+def _nested_text(m: int, k: int, n: int, scale_inside: bool) -> tuple[str, str]:
+    if scale_inside:
+        mid, out = n * m, n * m + k
+        steps = f"scale({n}) returns {mid}, then shift({mid}) returns {out}"
+    else:
+        mid, out = n + k, (n + k) * m
+        steps = f"shift({n}) returns {mid}, then scale({mid}) returns {out}"
+    return f"The inner call runs first: {steps}, so the program prints {out}.", str(out)
+
+
+def _write_nested(p):
+    m, k, n, inside = p["m"], p["k"], p["n"], bool(p["order"])
+    program = _nested_program(m, k, inside).replace("(n))", f"({n}))")
+    explanation, _ = _nested_text(m, k, n, inside)
+    return _short(
+        "This program passes the result of one function straight into another. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out the inner call first, then give its result to the outer function.",
+        explanation)
+
+
+def _check_nested(p, item):
+    src = _program(item)
+    m = int(_find(r"^    return n \* (\d+)$", src).group(1))
+    k = int(_find(r"^    return n \+ (\d+)$", src).group(1))
+    outer, inner, n = _find(r"^print\((\w+)\((\w+)\((\d+)\)\)\)$", src).groups()
+    if {outer, inner} != {"scale", "shift"}:
+        return ["the print does not nest scale and shift"]
+    explanation, out = _nested_text(m, k, int(n), inner == "scale")
+    errors = _same(item, out)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's return values are wrong")
+    return errors
+
+
+def _count_program(k: int, r: int, top: int) -> str:
+    return (f"function check(n)\n    return n MOD {k} == {r}\nendfunction\ncount = 0\n"
+            f"for i = 1 to {top}\n    if check(i) then\n        count = count + 1\n"
+            f"    endif\nnext i\nprint(count)")
+
+
+def _count_text(k: int, r: int, top: int, hits) -> str:
+    return (f"check(i) is true when i MOD {k} is {r}, which for i from 1 to {top} means "
+            f"{_list([str(h) for h in hits])}, so the program prints {len(hits)}.")
+
+
+def _write_true_count(p):
+    k, r, top = p["k"], p["r"], p["top"]
+    program = _count_program(k, r, top)
+    # the engine traces which values pass: the same program printing i when check is true
+    traced = program.replace("        count = count + 1\n",
+                             "        count = count + 1\n        print(i)\n")
+    hits = [int(v) for v in _run(traced)[:-1]]
+    return _short(
+        "This program counts how many times the function check returns true. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out which values of i make check return true, then count them.",
+        _count_text(k, r, top, hits))
+
+
+def _check_true_count(p, item):
+    src = _program(item)
+    k, r = map(int, _find(r"^    return n MOD (\d+) == (\d+)$", src).groups())
+    top = int(_find(r"^for i = 1 to (\d+)$", src).group(1))
+    hits = list(range(r if r else k, top + 1, k))  # by a range of the right remainder
+    errors = _same(item, str(len(hits)))
+    if item.get("explanation") != _count_text(k, r, top, hits):
+        errors.append("the explanation's values of i are wrong")
+    return errors
+
+
 # ---- the templates ----
+
+# ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
+
+PARAMS = ("a", "b", "m", "n", "p", "q")
+LOCALS = ("temp", "part", "step", "extra")
+SECONDS = ("bonus", "score", "level", "count")
+PROCS = ("addOn", "boost", "grow", "nudge", "lift", "bump")
+
+
+def _list(words) -> str:
+    words = list(words)
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _are(words) -> str:
+    return "is" if len(list(words)) == 1 else "are"
+
+
+def _local_program(p):
+    p1, p2 = PARAMS[p["i"]], PARAMS[p["j"]]
+    loc, second = LOCALS[p["l"]], SECONDS[p["s"]]
+    top = f"global total = {p['g']}\n" + (f"global {second} = 0\n" if p["shared"] else "")
+    return (top + f"procedure tally({p1}, {p2})\n    {loc} = {p1} * {p2}\n"
+            f"    {second} = {loc} + 1\n    total = total + {loc}\nendprocedure\n"
+            f"tally({p['x']}, {p['y']})\nprint(total)"), (p1, p2), (loc, second)
+
+
+def _reads(program: str, name: str) -> bool:
+    """The engine's answer to "can the main program use ``name`` after the call?"."""
+    try:
+        pseudocode.run(program + f"\nprint({name})")
+        return True
+    except pseudocode.PseudocodeError:
+        return False
+
+
+def _local_explanation(params, assigned, global_names):
+    local = [n for n in assigned if n not in global_names]
+    shared = [n for n in assigned if n in global_names] + ["total"]
+    return (f"{_list(params)} are parameters and {_list(local)} {_are(local)} first assigned "
+            f"inside tally, so they are local; {_list(shared)} {_are(shared)} global.")
+
+
+def _write_local_names(p):
+    program, params, assigned = _local_program(p)
+    local = sorted(n for n in (*params, *assigned) if not _reads(program, n))
+    globals_ = {n for n in assigned if _reads(program, n)}
+    return _short(
+        "Which variables are local to the procedure tally? Parameters count as local. Give the "
+        "names in alphabetical order, separated by commas.\n\n" + program,
+        ", ".join(local),
+        "A parameter is local; so is a variable first assigned inside the procedure, unless a "
+        "global variable already has that name.",
+        _local_explanation(params, assigned, globals_))
+
+
+def _check_local_names(p, item):
+    src = _program(item)
+    params = _find(r"^procedure tally\((\w+), (\w+)\)$", src).groups()
+    assigned = tuple(n for n in re.findall(r"^    (\w+) = ", src, re.M) if n != "total")
+    declared = set(re.findall(r"^global (\w+) =", src, re.M))
+    local = sorted(set(params) | {n for n in assigned if n not in declared})
+    errors = _same(item, ", ".join(local))
+    if item.get("explanation") != _local_explanation(params, assigned, declared - {"total"}):
+        errors.append("the explanation's local and global names are wrong")
+    return errors
+
+
+def _error_program(p):
+    prints = ["print(total)", "print(num)", "print(extra)"]
+    order = [prints[k] for k in ((0, 1, 2), (0, 2, 1), (1, 0, 2), (2, 0, 1), (1, 2, 0),
+                                 (2, 1, 0))[p["order"]]]
+    return (f"global total = {p['g']}\nprocedure addUp(num)\n    extra = num * {p['k']}\n"
+            f"    total = total + extra\nendprocedure\naddUp({p['a']})\n" + "\n".join(order))
+
+
+def _error_explanation(name):
+    return ("num is the parameter of addUp and extra is a local variable of addUp, so neither "
+            "exists once addUp has finished; total is global. The first of them the main "
+            f"program uses is {name}.")
+
+
+def _write_error_variable(p):
+    program = _error_program(p)
+    try:
+        pseudocode.run(program)
+        raise ValueError("the program ran without an error")
+    except pseudocode.PseudocodeError as stop:
+        name = re.search(r"(\w+) is not defined", str(stop)).group(1)
+    return _short(
+        "This program stops with an error at the first statement that uses a variable outside "
+        "its scope. Which variable is it? The parameter num of addUp is local to addUp.\n\n"
+        + program,
+        name,
+        "Ask which variables still exist in the main program once the procedure has finished.",
+        _error_explanation(name))
+
+
+def _check_error_variable(p, item):
+    src = _program(item)
+    declared = set(re.findall(r"^global (\w+) =", src, re.M))
+    printed = re.findall(r"^print\((\w+)\)$", src, re.M)
+    first = next((n for n in printed if n not in declared), None)
+    if first is None:
+        return ["every printed variable is global, so nothing stops the program"]
+    errors = _same(item, first)
+    if item.get("explanation") != _error_explanation(first):
+        errors.append("the explanation's variables or stopping name are wrong")
+    return errors
+
+
+def _which_program(p):
+    names = [PROCS[k] for k in (p["u"], p["v"], p["w"])]
+    blocks = {
+        "global": f"procedure {names[0]}(n)\n    total = total + n\nendprocedure",
+        "param": f"procedure {names[1]}(total)\n    total = total + {p['a']}\nendprocedure",
+        "local": f"procedure {names[2]}(n)\n    sum = n + {p['b']}\nendprocedure",
+    }
+    kinds = [("global", "param", "local"), ("param", "global", "local"),
+             ("local", "param", "global"), ("param", "local", "global"),
+             ("global", "local", "param"), ("local", "global", "param")][p["order"]]
+    return (f"global total = {p['g']}\n" + "\n".join(blocks[k] for k in kinds)), names
+
+
+def _which_explanation(changer, shadow, other):
+    return (f"{changer} assigns to total and has no parameter or local variable called total, so "
+            f"it changes the global total; {shadow} changes only its own parameter total; "
+            f"{other} changes only its local variable sum.")
+
+
+def _write_which_changes(p):
+    program, names = _which_program(p)
+    start = pseudocode.run(program).variables["total"]
+    changers = [n for n in names
+                if pseudocode.run(program + f"\n{n}(5)").variables["total"] != start]
+    if changers != [names[0]]:
+        raise ValueError(f"expected only {names[0]} to change total, got {changers}")
+    return _short(
+        "Which one of these procedures changes the global variable total when it is called? "
+        "A parameter is local to its procedure.\n\n" + program,
+        names[0],
+        "For each procedure, ask whether the total it changes is the global one or its own.",
+        _which_explanation(*names))
+
+
+def _check_which_changes(p, item):
+    src = _program(item)
+    blocks = re.findall(r"^procedure (\w+)\((\w+)\)\n((?:    .+\n?)+)endprocedure", src, re.M)
+    if len(blocks) != 3:
+        return ["the program does not have three procedures"]
+    roles = {}
+    for name, param, body in blocks:
+        writes_total = re.search(r"^    total = ", body, re.M) is not None
+        roles["param" if param == "total" else "global" if writes_total else "local"] = name
+    if set(roles) != {"global", "param", "local"}:
+        return ["the procedures are not one of each kind"]
+    errors = _same(item, roles["global"])
+    if item.get("explanation") != _which_explanation(roles["global"], roles["param"],
+                                                     roles["local"]):
+        errors.append("what the explanation says each procedure changes is wrong")
+    return errors
+
 
 ESTABLISHED = {
     "for-loop-total": "the program prints that number, and total takes the values the "
@@ -614,12 +1439,44 @@ ESTABLISHED = {
                      "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
+    "recursion-call-count": "f is called that many times in all, and the call counts the "
+                            "explanation lists for each n are right.",
+    "recursion-missing-base": "that base value makes the program print the stated number, and "
+                              "the values of f the explanation lists are right.",
+    "recursion-never-stops": "exactly one of the calls never reaches the base case, it is the "
+                             "answer, and the values of n the explanation follows for each call "
+                             "are right.",
+    "recursion-waiting-calls": "those calls are waiting, in that order, when the base case starts, "
+                               "and the base test and step the explanation gives are right.",
+    "recursion-unwind": "the program prints those numbers in that order, and the stopping test "
+                        "and step the explanation gives are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
                         "global's values the explanation states are right.",
+    "global-final-value": "the global total ends with that value, and the values the explanation "
+                          "gives after each call are right.",
+    "scope-start-value": "that start makes the global total end at the question's value, and the "
+                         "additions and subtraction the explanation gives are right.",
+    "scope-local-names": "those are exactly the parameters and the variables first assigned "
+                         "inside the procedure without global, and the names the explanation "
+                         "gives as local and as global are right.",
+    "scope-error-variable": "the program stops at that variable, and the parameter and local "
+                            "variable the explanation names are the procedure's own.",
+    "scope-which-changes": "only that procedure changes the global total, and what the "
+                           "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
+    "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
+                         "the explanation gives for each case are right.",
+    "byref-swapped-calls": "the program prints those two numbers, and the value each call gives "
+                           "its byRef variable, as the explanation states, is right.",
+    "function-nested-call": "the program prints that number, and the inner and outer return "
+                            "values the explanation gives are right.",
+    "function-true-count": "the program prints that count, and the values of i the explanation "
+                           "lists are exactly those that make check return true.",
+    "function-missing-arg": "that argument makes the program print the stated number, and the "
+                            "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
                       "explanation states are right.",
     "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
@@ -628,6 +1485,12 @@ ESTABLISHED = {
                      "explanation states is right.",
     "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
                   "explanation states are right.",
+    "lmc-machine-code": "the mailbox holds that number once assembled, and the opcode and "
+                        "address the explanation states are right.",
+    "lmc-mailbox-after": "the mailbox holds that value when the program halts, and the values "
+                         "the explanation says it takes are right.",
+    "lmc-missing-input": "that second input makes the program output the stated number, and the "
+                         "working the explanation states is right.",
 }
 
 
@@ -711,15 +1574,77 @@ TEMPLATES = [
        [_p("n", 9, 20), _p("step", 2, 4)],
        [Rule("it prints three to six numbers", lambda p: 3 <= -(-p["n"] // p["step"]) <= 6)],
        facts=(RECURSION_FACT,)),
+    _t("recursion-call-count", "b", "2-2-1", _write_call_count, _check_call_count,
+       [_p("stop", 1, 2), _p("n", 4, 7)],
+       [Rule("at least two levels of calls above the base case", lambda p: p["n"] >= p["stop"] + 2)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-missing-base", "b", "2-2-1", _write_missing_base, _check_missing_base,
+       [_p("m", 2, 5), _p("n", 3, 5), _p("start", 0, 60)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-never-stops", "b", "2-2-1", _write_never_stops, _check_never_stops,
+       [_p("base", 0, 2), _p("k", 2, 4), _p("g1", 2, 6), _p("g2", 2, 6), _p("q", 1, 6),
+        _p("r", 1, 3)],
+       [Rule("the step leaves a remainder, and the three calls are different",
+             lambda p: p["r"] < p["k"] and len(set(_never_calls(p))) == 3)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-waiting-calls", "b", "2-2-1", _write_waiting, _check_waiting,
+       [_p("base", 1, 3), _p("k", 2, 4), _p("n", 10, 25)],
+       [Rule("three to five calls wait", lambda p: 3 <= len(range(p["n"], p["base"], -p["k"])) <= 5)],
+       facts=(RECURSION_FACT, FUNCTION_FACT, CALL_FACT), difficulty=3, seconds=150),
+    _t("recursion-unwind", "b", "2-2-1", _write_unwind, _check_unwind,
+       [_p("k", 2, 4), _p("n", 7, 18)],
+       [Rule("it prints three to six numbers", lambda p: 3 <= len(range(p["n"], 0, -p["k"])) <= 6)],
+       facts=(RECURSION_FACT, CALL_FACT), difficulty=3, seconds=150),
     _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
        facts=(SCOPE_FACT,)),
+    _t("global-final-value", "c", "2-2-1", _write_global, _check_global,
+       [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
+       [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT)),
+    _t("scope-start-value", "c", "2-2-1", _write_start, _check_start,
+       [_p("g", 2, 9), _p("k", 2, 3), _p("a1", 2, 9), _p("a2", 2, 9)],
+       [Rule("the two additions differ", lambda p: p["a1"] != p["a2"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT)),
+    _t("scope-local-names", "c", "2-2-1", _write_local_names, _check_local_names,
+       [_p("g", 2, 9), _p("i", 0, 5), _p("j", 0, 5), _p("l", 0, 3), _p("s", 0, 3),
+        _p("shared", 0, 1), _p("x", 2, 6), _p("y", 2, 6)],
+       [Rule("the two parameters differ", lambda p: p["i"] != p["j"])],
+       facts=(SCOPE_FACT, GLOBAL_FACT, LOCAL_FACT), difficulty=2, seconds=90),
+    _t("scope-error-variable", "c", "2-2-1", _write_error_variable, _check_error_variable,
+       [_p("g", 2, 9), _p("k", 2, 5), _p("a", 2, 9), _p("order", 0, 5)],
+       facts=(SCOPE_FACT, LOCAL_FACT), difficulty=2, seconds=90),
+    _t("scope-which-changes", "c", "2-2-1", _write_which_changes, _check_which_changes,
+       [_p("g", 2, 9), _p("a", 2, 9), _p("b", 2, 9), _p("u", 0, 5), _p("v", 0, 5),
+        _p("w", 0, 5), _p("order", 0, 5)],
+       [Rule("the three procedure names differ",
+             lambda p: len({p["u"], p["v"], p["w"]}) == 3)],
+       facts=(SCOPE_FACT, GLOBAL_FACT, LOCAL_FACT), difficulty=2, seconds=90),
     _t("by-ref-and-by-val", "d", "2-2-1", _write_by_ref, _check_by_ref,
        [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4)], facts=(BYREF_FACT,)),
     _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
        [_p("a", 2, 9), _p("b", 2, 9), _p("c", 2, 9), _p("d", 2, 9)], facts=(FUNCTION_FACT,),
        difficulty=1, seconds=60),
+    _t("byref-which-param", "d", "2-2-1", _write_byref_which, _check_byref_which,
+       [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4), _p("ref", 0, 1)],
+       facts=(BYREF_FACT,), difficulty=3, seconds=120),
+    _t("byref-swapped-calls", "d", "2-2-1", _write_swapped, _check_swapped,
+       [_p("x", 2, 12), _p("y", 2, 9), _p("k", 2, 3)],
+       [Rule("x and y start different", lambda p: p["x"] != p["y"])],
+       facts=(BYREF_FACT,), difficulty=3, seconds=150),
+    _t("function-nested-call", "d", "2-2-1", _write_nested, _check_nested,
+       [_p("m", 2, 5), _p("k", 2, 9), _p("n", 2, 9), _p("order", 0, 1)],
+       facts=(FUNCTION_FACT,)),
+    _t("function-true-count", "d", "2-2-1", _write_true_count, _check_true_count,
+       [_p("k", 3, 5), _p("r", 0, 4), _p("top", 10, 20)],
+       [Rule("the remainder is below the divisor and three to six values pass",
+             lambda p: p["r"] < p["k"]
+             and 3 <= len(range(p["r"] if p["r"] else p["k"], p["top"] + 1, p["k"])) <= 6)],
+       facts=(FUNCTION_FACT, MOD_FACT, FOR_FACT, IF_FACT)),
+    _t("function-missing-arg", "d", "2-2-1", _write_missing_arg, _check_missing_arg,
+       [_p("a", 2, 9), _p("k", 1, 20), _p("c", 2, 9), _p("d", 2, 9)],
+       facts=(FUNCTION_FACT,), difficulty=2, seconds=90),
     _t("lmc-arithmetic", "c", "1-2-4", _write_lmc_arithmetic, _check_lmc_arithmetic,
        [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)], facts=(LMC_FACT,), engine="lmc"),
     _t("lmc-countdown", "c", "1-2-4", _write_lmc_countdown, _check_lmc_countdown,
@@ -730,4 +1655,51 @@ TEMPLATES = [
        [_p("a", 5, 90), _p("b", 5, 90)],
        [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
        facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-machine-code", "c", "1-2-4", _write_lmc_machine, _check_lmc_machine,
+       [_p("shape", 0, 2), _p("pick", 0, 5), _p("c", 1, 20)],
+       facts=(LMC_CODES_FACT,), engine="lmc", difficulty=2, seconds=90),
+    _t("lmc-mailbox-after", "c", "1-2-4", _write_lmc_memory, _check_lmc_memory,
+       [_p("start", 7, 30), _p("step", 2, 6), _p("which", 0, 1)],
+       [Rule("the loop runs three to six times", lambda p: 3 <= p["start"] // p["step"] + 1 <= 6)],
+       facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-missing-input", "c", "1-2-4", _write_lmc_missing, _check_lmc_missing,
+       [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)],
+       [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
+       facts=(LMC_FACT,), engine="lmc"),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
+    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"),
+
+    # 1.2.4 (c)
+    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
+    "cs-lmc-machine-code": ("lmc-machine-code",),
+    "cs-lmc-memory": ("lmc-mailbox-after",),
+    "cs-lmc-missing-input": ("lmc-missing-input",),
+
+    # 2.2.1 (b)
+    "cs-recursion-calls": ("recursion-call-count",),
+    "cs-recursion-missing-base": ("recursion-missing-base",),
+    "cs-recursion-never-stops": ("recursion-never-stops",),
+    "cs-recursion-waiting": ("recursion-waiting-calls",),
+    "cs-recursion-unwind": ("recursion-unwind",),
+
+    # 2.2.1 (c)
+    "cs-scope-final-value": ("global-final-value",),
+    "cs-scope-start-value": ("scope-start-value",),
+    "cs-scope-local-names": ("scope-local-names",),
+    "cs-scope-error-variable": ("scope-error-variable",),
+    "cs-scope-which-changes": ("scope-which-changes",),
+
+    # 2.2.1 (d)
+    "cs-byref-which": ("byref-which-param",),
+    "cs-function-missing-arg": ("function-missing-arg",),
+    "cs-byref-swapped": ("byref-swapped-calls",),
+    "cs-function-nested": ("function-nested-call",),
+    "cs-function-true-count": ("function-true-count",),
+}

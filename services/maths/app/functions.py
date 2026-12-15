@@ -24,7 +24,8 @@ from sympy import (
 from sympy.calculus.util import function_range
 
 from app.calculus import (
-    answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
+    CompletenessNotProved,
+    answer_of, breaks_in, differentiate, highest_power, inside, number_as_written, parts_domain, piece_domain, read, restricted_parts, roots_in,
     same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
 
@@ -65,7 +66,7 @@ def compose_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("a composite compared as a number needs at")
     _composite(check, x)   # checks the names
-    value = read(check["at"])
+    value = number_as_written(check["at"])
     for name in reversed(check["composite"]):
         # One function at a time, so a value an inner function cannot take is never passed on.
         value = value_at(read(check["functions"][name]), x, value, name,
@@ -120,7 +121,11 @@ def _turning_points(function: Expr, x: Symbol, stretch: Interval):
     candidate with the same sign on both sides (x = 0 for x^3) is not a change of direction.
     """
     gradient = differentiate(function, x)
-    candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    try:
+        candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    except CompletenessNotProved as not_proved:
+        # One to one cannot rest on a set of turning points that is not proved complete.
+        raise ValueError(str(not_proved)) from not_proved
     inside = sorted(point for point in candidates if point not in (stretch.start, stretch.end))
     marks = [stretch.start, *inside, stretch.end]
     turning = []
@@ -182,7 +187,7 @@ def inverse_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("an inverse compared as a number needs at")
     function = read(check["function"])
-    branch, target = _branch(check, function, x), read(check["at"])
+    branch, target = _branch(check, function, x), number_as_written(check["at"])
     try:
         reached = function_range(function, x, branch).contains(target)
     except (NotImplementedError, ValueError):

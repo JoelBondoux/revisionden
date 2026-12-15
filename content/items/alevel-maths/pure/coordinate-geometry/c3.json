@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "alevel-maths-c3-0101",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-parametric-to-cartesian",
+    "expected_seconds": 100,
+    "prompt": "A curve has parametric equations x = 2t, y = t^2. Find a Cartesian equation of the curve in the form y = f(x).",
+    "answer": { "expression": "y = x^2/4" },
+    "verify": { "method": "cartesian", "x": "2t", "y": "t^2" },
+    "marks": 2,
+    "hint": "Make t the subject of the simpler equation. Then substitute this expression for t into the other equation.",
+    "explanation": "From x = 2t, t = x/2. Substituting into y = t^2 gives y = (x/2)^2 = x^2/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:42Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:24Z",
+          "notes": "model answered \"y = x^2/4\"; expected \"y = x^2/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:25Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0102",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-parametric-to-cartesian",
+    "expected_seconds": 110,
+    "prompt": "A curve has parametric equations x = t + 1, y = t^2 - 3. Find a Cartesian equation of the curve in the form y = f(x).",
+    "answer": { "expression": "y = (x - 1)^2 - 3" },
+    "verify": { "method": "cartesian", "x": "t + 1", "y": "t^2 - 3" },
+    "marks": 2,
+    "hint": "Make t the subject of the simpler equation. Then substitute this expression for t into the other equation.",
+    "explanation": "From x = t + 1, t = x - 1. Substituting into y = t^2 - 3 gives y = (x - 1)^2 - 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:43Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:27Z",
+          "notes": "model answered \"y = (x - 1)^2 - 3\"; expected \"y = (x - 1)^2 - 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:29Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0103",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-parametric-to-cartesian",
+    "expected_seconds": 110,
+    "prompt": "A curve has parametric equations x = t + 1, y = 1/t, where t is not 0. Find a Cartesian equation of the curve in the form y = f(x).",
+    "answer": { "expression": "y = 1/(x - 1)" },
+    "verify": { "method": "cartesian", "x": "t + 1", "y": "1/t" },
+    "marks": 2,
+    "hint": "Make t the subject of the simpler equation. Then substitute this expression for t into the other equation.",
+    "explanation": "From x = t + 1, t = x - 1. Substituting into y = 1/t gives y = 1/(x - 1).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:45Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:31Z",
+          "notes": "model answered \"y = 1/(x - 1)\"; expected \"y = 1/(x - 1)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:32Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0104",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-parametric-to-cartesian",
+    "expected_seconds": 110,
+    "prompt": "A curve has parametric equations x = 3t, y = 6/t, where t is not 0. Find a Cartesian equation of the curve in the form y = f(x).",
+    "answer": { "expression": "y = 18/x" },
+    "verify": { "method": "cartesian", "x": "3t", "y": "6/t" },
+    "marks": 2,
+    "hint": "Make t the subject of the simpler equation. Then substitute this expression for t into the other equation.",
+    "explanation": "From x = 3t, t = x/3. Substituting into y = 6/t gives y = 6 ÷ (x/3) = 18/x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:46Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:34Z",
+          "notes": "model answered \"y = 18/x\"; expected \"y = 18/x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:36Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0105",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-eliminating-a-trigonometric-parameter",
+    "expected_seconds": 120,
+    "prompt": "A curve has parametric equations x = 3cos t, y = 3sin t. Find a Cartesian equation of the curve.",
+    "answer": { "expression": "x^2 + y^2 = 9" },
+    "verify": { "method": "cartesian", "x": "3cos(t)", "y": "3sin(t)" },
+    "marks": 3,
+    "hint": "Make cos t and sin t the subjects of the two equations. Then use cos^2 t + sin^2 t = 1 to remove t.",
+    "explanation": "Squaring and adding: x^2 + y^2 = 9cos^2 t + 9sin^2 t = 9(cos^2 t + sin^2 t) = 9. So x^2 + y^2 = 9, a circle with centre (0, 0) and radius 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos^2 t + sin^2 t = 1 for every angle t.",
+        "ask": "What does cos^2 t + sin^2 t equal for any angle t?",
+        "engine": { "kind": "identity", "equation": "cos(t)^2 + sin(t)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:47Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:38Z",
+          "notes": "model answered \"x^2 + y^2 = 9\"; expected \"x^2 + y^2 = 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:41Z",
+          "notes": "unsupported_claim (explanation): The statement 'a circle with centre (0, 0) and radius 3' is a new factual claim not backed by the quoted source or the declared facts. The source supports conversion between Cartesian and parametric forms, but does not itself supply this geometric identification, and no declared fact covers it.; relied on declared fact 1 (cos^2 t + sin^2 t = 1 for every angle t.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0106",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c3-lp-eliminating-a-trigonometric-parameter",
+    "expected_seconds": 150,
+    "prompt": "A curve has parametric equations x = 2 + 5cos t, y = 5sin t - 1. Find a Cartesian equation of the curve.",
+    "answer": { "expression": "(x - 2)^2 + (y + 1)^2 = 25" },
+    "verify": { "method": "cartesian", "x": "2 + 5cos(t)", "y": "5sin(t) - 1" },
+    "marks": 4,
+    "hint": "Make cos t and sin t the subjects of the two equations. Then use cos^2 t + sin^2 t = 1 to remove t.",
+    "explanation": "Rearranging, cos t = (x - 2)/5 and sin t = (y + 1)/5. Using cos^2 t + sin^2 t = 1: (x - 2)^2/25 + (y + 1)^2/25 = 1, so (x - 2)^2 + (y + 1)^2 = 25. This is a circle with centre (2, -1) and radius 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos^2 t + sin^2 t = 1 for every angle t.",
+        "ask": "What does cos^2 t + sin^2 t equal for any angle t?",
+        "engine": { "kind": "identity", "equation": "cos(t)^2 + sin(t)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:49Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:42Z",
+          "notes": "model answered \"(x-2)^2+(y+1)^2=25\"; expected \"(x - 2)^2 + (y + 1)^2 = 25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:43Z",
+          "notes": "no problems found; relied on declared fact 1 (cos^2 t + sin^2 t = 1 for every angle t.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0107",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c3-lp-eliminating-a-trigonometric-parameter",
+    "expected_seconds": 150,
+    "prompt": "A curve has parametric equations x = 3cos t, y = 2sin t. Find a Cartesian equation of the curve.",
+    "answer": { "expression": "x^2/9 + y^2/4 = 1" },
+    "verify": { "method": "cartesian", "x": "3cos(t)", "y": "2sin(t)" },
+    "marks": 3,
+    "hint": "Make cos t and sin t the subjects of the two equations. Then use cos^2 t + sin^2 t = 1 to remove t.",
+    "explanation": "Rearranging, cos t = x/3 and sin t = y/2. Using cos^2 t + sin^2 t = 1: x^2/9 + y^2/4 = 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos^2 t + sin^2 t = 1 for every angle t.",
+        "ask": "What does cos^2 t + sin^2 t equal for any angle t?",
+        "engine": { "kind": "identity", "equation": "cos(t)^2 + sin(t)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:50Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:47Z",
+          "notes": "no problems found; relied on declared fact 1 (cos^2 t + sin^2 t = 1 for every angle t.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:58Z",
+          "notes": "model answered \"x^2/9 + y^2/4 = 1\"; expected \"x^2/9 + y^2/4 = 1\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0108",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-the-part-of-a-curve-that-is-traced",
+    "expected_seconds": 140,
+    "prompt": "A curve has parametric equations x = t^2, y = t^4, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = x^2" },
+    "verify": { "method": "cartesian", "x": "t^2", "y": "t^4", "x_range": [["0", null]] },
+    "marks": 3,
+    "hint": "Eliminate t to find the equation. Then think about which values x can take: a square is never negative.",
+    "explanation": "Since t^4 = (t^2)^2, y = x^2. But x = t^2 is never negative, so the curve is only the part of y = x^2 with x ≥ 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:51Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:32Z",
+          "notes": "model answered \"y = x^2\"; expected \"y = x^2\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0109",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c3-lp-the-part-of-a-curve-that-is-traced",
+    "expected_seconds": 160,
+    "prompt": "A curve has parametric equations x = cos t, y = cos 2t, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = 2x^2 - 1" },
+    "verify": { "method": "cartesian", "x": "cos(t)", "y": "cos(2t)", "x_range": [["-1", "1"]] },
+    "marks": 4,
+    "hint": "Eliminate t to find the equation. Then think about which values x can take: cos t and sin t stay between -1 and 1.",
+    "explanation": "Using cos 2t = 2cos^2 t - 1 and x = cos t: y = 2x^2 - 1. Since cos t stays between -1 and 1, the curve is only the part of y = 2x^2 - 1 with -1 ≤ x ≤ 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos 2t = 2cos^2 t - 1 for every angle t.",
+        "ask": "How can cos 2t be written in terms of cos t only?",
+        "engine": { "kind": "identity", "equation": "cos(2t) = 2cos(t)^2 - 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:52Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:34Z",
+          "notes": "model answered \"y = 2x^2 - 1\"; expected \"y = 2x^2 - 1\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0110",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-the-part-of-a-curve-that-is-traced",
+    "expected_seconds": 140,
+    "prompt": "A curve has parametric equations x = t^2 + 1, y = 2t^2, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = 2x - 2" },
+    "verify": { "method": "cartesian", "x": "t^2 + 1", "y": "2t^2", "x_range": [["1", null]] },
+    "marks": 3,
+    "hint": "Eliminate t to find the equation. Then think about which values x can take: a square is never negative.",
+    "explanation": "From x = t^2 + 1, t^2 = x - 1. So y = 2(x - 1) = 2x - 2. Since t^2 is never negative, x = t^2 + 1 is never less than 1, so the curve is only the part of the line y = 2x - 2 with x ≥ 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:53Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:36Z",
+          "notes": "model answered \"y = 2x - 2\"; expected \"y = 2x - 2\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0111",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c3-lp-the-part-of-a-curve-that-is-traced",
+    "expected_seconds": 160,
+    "prompt": "A curve has parametric equations x = sin t, y = cos^2 t, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = 1 - x^2" },
+    "verify": { "method": "cartesian", "x": "sin(t)", "y": "cos(t)^2", "x_range": [["-1", "1"]] },
+    "marks": 4,
+    "hint": "Eliminate t to find the equation. Then think about which values x can take: cos t and sin t stay between -1 and 1.",
+    "explanation": "Using cos^2 t = 1 - sin^2 t and x = sin t: y = 1 - x^2. Since sin t stays between -1 and 1, the curve is only the part of y = 1 - x^2 with -1 ≤ x ≤ 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos^2 t + sin^2 t = 1 for every angle t.",
+        "ask": "What does cos^2 t + sin^2 t equal for any angle t?",
+        "engine": { "kind": "identity", "equation": "cos(t)^2 + sin(t)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:54Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:39Z",
+          "notes": "model answered \"y = 1 - x^2\"; expected \"y = 1 - x^2\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0112",
+    "topic": "alevel-maths-c3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-c3-lp-points-on-a-parametric-curve",
+    "expected_seconds": 60,
+    "prompt": "A curve has parametric equations x = t^2 + 1, y = 3t. Find the x-coordinate of the point on the curve where t = 2.",
+    "answer": { "value": "5" },
+    "verify": { "expression": "2^2 + 1" },
+    "marks": 1,
+    "hint": "Each value of t gives one point on the curve. Put the value of t into the equation for x.",
+    "explanation": "Putting t = 2 into x = t^2 + 1 gives x = 4 + 1 = 5. (The point is (5, 6), because y = 3 × 2 = 6.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:56Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:09Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:10Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0113",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-points-on-a-parametric-curve",
+    "expected_seconds": 90,
+    "prompt": "A curve has parametric equations x = 2t - 4, y = t^2 - 9. Find the values of t at the points where the curve crosses the x-axis.",
+    "answer": { "solutions": ["3", "-3"] },
+    "verify": { "method": "solve", "equation": "t^2 - 9 = 0", "variable": "t" },
+    "marks": 2,
+    "hint": "A curve crosses the x-axis where y = 0. Put the expression for y equal to 0 and solve for t.",
+    "explanation": "On the x-axis y = 0, so t^2 - 9 = 0. This gives t^2 = 9, so t = 3 or t = -3. (The points are (2, 0) and (-10, 0).)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:57Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:12Z",
+          "notes": "model answered \"-3, 3\"; expected \"3, -3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:13Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0114",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-points-on-a-parametric-curve",
+    "expected_seconds": 90,
+    "prompt": "A curve has parametric equations x = t^2 - 5t + 4, y = t + 1. Find the values of t at the points where the curve meets the y-axis.",
+    "answer": { "solutions": ["1", "4"] },
+    "verify": { "method": "solve", "equation": "t^2 - 5t + 4 = 0", "variable": "t" },
+    "marks": 2,
+    "hint": "A curve meets the y-axis where its x-coordinate is zero. Use the expression for x to write an equation in t and solve it.",
+    "explanation": "On the y-axis x = 0, so t^2 - 5t + 4 = 0. Factorising, (t - 1)(t - 4) = 0, so t = 1 or t = 4. (The points are (0, 2) and (0, 5).)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:58Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:15Z",
+          "notes": "model answered \"1, 4\"; expected \"1, 4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:16Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0115",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-cartesian-to-parametric",
+    "expected_seconds": 90,
+    "prompt": "A curve has Cartesian equation y = x^2 - 4x. The curve is to be written in parametric form using x = 2t. Find y in terms of t.",
+    "answer": { "expression": "4t^2 - 8t" },
+    "verify": { "method": "expression", "expression": "(2t)^2 - 4(2t)" },
+    "marks": 2,
+    "hint": "Replace the letter in the Cartesian equation by its expression in t. Then simplify.",
+    "explanation": "Substituting x = 2t into y = x^2 - 4x gives y = (2t)^2 - 4(2t) = 4t^2 - 8t.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:59Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:18Z",
+          "notes": "model answered \"4t^2 - 8t\"; expected \"4t^2 - 8t\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:19Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0116",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c3-lp-cartesian-to-parametric",
+    "expected_seconds": 80,
+    "prompt": "A curve has Cartesian equation y = 3/x. The curve is to be written in parametric form using x = 3t, where t is not 0. Find y in terms of t.",
+    "answer": { "expression": "1/t" },
+    "verify": { "method": "expression", "expression": "3/(3t)" },
+    "marks": 2,
+    "hint": "Replace the letter in the Cartesian equation by its expression in t. Then simplify.",
+    "explanation": "Substituting x = 3t into y = 3/x gives y = 3/(3t) = 1/t.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:00Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:21Z",
+          "notes": "model answered \"1/t\"; expected \"1/t\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c3-0117",
+    "topic": "alevel-maths-c3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c3-lp-cartesian-to-parametric",
+    "expected_seconds": 100,
+    "prompt": "A curve has Cartesian equation x = y^2/8. The curve is to be written in parametric form using y = 4t. Find x in terms of t.",
+    "answer": { "expression": "2t^2" },
+    "verify": { "method": "expression", "expression": "(4t)^2/8" },
+    "marks": 2,
+    "hint": "Replace the letter in the Cartesian equation by its expression in t. Then simplify.",
+    "explanation": "Substituting y = 4t into x = y^2/8 gives x = (4t)^2/8 = 16t^2/8 = 2t^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+        "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:01Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:24Z",
+          "notes": "model answered \"2t^2\"; expected \"2t^2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:25Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

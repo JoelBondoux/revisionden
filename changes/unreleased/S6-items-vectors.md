@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths vectors items (draft): 48 for Pure, vectors (DfE content references J1 to J5) in `content/items/alevel-maths/pure/vectors/`, 15 learning points with at least 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 48 of 48 exact. The maths engine works out all 37 numeric answers from the question's own vectors and proves the key of 10 multiple choice items (and every other option false); it refused all 47 when each was made wrong. One multiple choice item is checked by the writer only. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

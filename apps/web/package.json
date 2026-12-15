@@ -2,6 +2,7 @@
   "name": "@revisionden/web",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "The RevisionDen web app (installable PWA).",
   "scripts": {

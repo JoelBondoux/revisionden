@@ -18,6 +18,7 @@ import {
   meetsRounding,
   roundingOf,
   indexForm,
+  percentAsDecimal,
   inForm,
   standardForm,
   withoutSubject,
@@ -29,6 +30,7 @@ import {
   type Rounding,
 } from './answer-format';
 import { sameAnswer } from './answer-normalise';
+import { spreadLookAlikes } from './look-alikes';
 
 // ---------------------------------------------------------------------------------------------
 // Content gate
@@ -53,6 +55,8 @@ export interface MarkResult {
   correct: boolean;
   /** Fraction of marks, 0 to 1. */
   score: number;
+  /** F53: a short note to show with a right answer that matched an also-accepted value. */
+  note?: string;
 }
 
 const right: MarkResult = { correct: true, score: 1 };
@@ -116,28 +120,50 @@ export interface NumericKey extends Rounding {
   unit?: string;
   /** The form the question asks for (a fraction, simplest fraction, standard or index form). */
   form?: AnswerForm;
+  /**
+   * F53 (owner ruling): other values also marked right, each with a short note shown with the
+   * mark ("the deceleration" stored as 4: −4 is also right). Read like the main value.
+   */
+  also_accept?: { value: string; note: string }[];
+}
+
+/** F51: whether a numeric answer is a proportion, a plain number from 0 to 1 inclusive. */
+function isProportion(value: string): boolean {
+  const n = parseNumber(value);
+  return n !== null && n >= 0 && n <= 1;
 }
 
 export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
   if (typeof raw !== 'string' || raw.trim() === '') return wrong;
-  const answer = withoutThousands(
+  if (matchesValue(key, key.value, raw)) return right;
+  // F53 (owner ruling): another value the item also accepts, with full marks and its note.
+  const also = key.also_accept?.find((entry) => matchesValue(key, entry.value, raw));
+  return also ? { ...right, note: also.note } : wrong;
+}
+
+/** Whether `raw` is `value`, read with the item's unit, form, rounding and tolerance. */
+function matchesValue(key: NumericKey, value: string, raw: string): boolean {
+  const typed = withoutThousands(
     withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit),
   );
-  if (key.form && !inForm(answer, key.form)) return wrong;
+  // F51: a decimal answer from 0 to 1 with no unit may be typed as a percentage ("80%" for 0.8).
+  const asDecimal = !key.unit && !key.form && isProportion(value) && percentAsDecimal(typed);
+  const answer = asDecimal || typed;
+  if (key.form && !inForm(answer, key.form)) return false;
   if (key.form === 'index_form') {
-    const expected = indexForm(key.value) ?? (/^\d+$/.test(key.value) ? BigInt(key.value) : null);
-    return mark(expected !== null && indexForm(answer) === expected);
+    const expected = indexForm(value) ?? (/^\d+$/.test(value) ? BigInt(value) : null);
+    return expected !== null && indexForm(answer) === expected;
   }
   // An answer in standard form needs proper standard form (1 <= a < 10) back, not 64 × 10^7.
   const shown = standardForm(answer);
-  if (standardForm(key.value) && !shown?.proper) return wrong;
+  if (standardForm(value) && !shown?.proper) return false;
   const rounding = roundingOf(key);
-  if (rounding) return mark(meetsRounding(answer, key.value, rounding));
-  const expected = parseNumber(standardForm(key.value)?.plain ?? key.value);
-  if (expected === null) return mark(squash(answer) === squash(key.value));
+  if (rounding) return meetsRounding(answer, value, rounding);
+  const expected = parseNumber(standardForm(value)?.plain ?? value);
+  if (expected === null) return squash(answer) === squash(value);
   const given = parseNumber(shown?.plain ?? answer);
-  if (given === null) return wrong;
-  return mark(Math.abs(given - expected) <= (key.tolerance ?? 1e-9));
+  if (given === null) return false;
+  return Math.abs(given - expected) <= (key.tolerance ?? 1e-9);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -191,6 +217,8 @@ export interface StartingTestCandidate {
   topicId: string;
   difficulty: number;
   type: ItemType;
+  /** F42: its look-alike group (`lookAlikeGroup`); missing means it looks like nothing else. */
+  group?: string;
 }
 
 function shuffle<T>(values: readonly T[], rng: Rng): T[] {
@@ -216,9 +244,13 @@ export function pickStartingTest(
     byTopic.set(c.topicId, [...(byTopic.get(c.topicId) ?? []), c]);
   }
   const queues = shuffle([...byTopic.keys()], rng).map((topicId) =>
-    shuffle(byTopic.get(topicId)!, rng).sort(
-      (a, b) =>
-        Math.abs(a.difficulty - MIDDLE_DIFFICULTY) - Math.abs(b.difficulty - MIDDLE_DIFFICULTY),
+    // F42: one of each kind (closest to middle difficulty) before a look-alike.
+    spreadLookAlikes(
+      shuffle(byTopic.get(topicId)!, rng).sort(
+        (a, b) =>
+          Math.abs(a.difficulty - MIDDLE_DIFFICULTY) - Math.abs(b.difficulty - MIDDLE_DIFFICULTY),
+      ),
+      (c) => c.group ?? `item:${c.itemId}`,
     ),
   );
   const picked: string[] = [];

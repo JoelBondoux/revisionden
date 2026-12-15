@@ -230,6 +230,7 @@ describe('enrolments', () => {
       board: 'AQA',
       tier: 'higher',
       specVersion: '8300',
+      kind: 'study',
     });
     await enrol({ subjectId: 'gcse-chemistry', board: 'not_sure', tier: 'not_sure' });
     // Enrolling again in the same subject replaces it.
@@ -238,8 +239,20 @@ describe('enrolments', () => {
     const list = await t.app.request(`/v1/students/${id}/enrolments`, { headers });
     expect(EnrolmentListResponseSchema.parse(await list.json())).toEqual({
       enrolments: [
-        { studentId: id, subjectId: 'gcse-chemistry', board: 'not_sure', tier: 'not_sure' },
-        { studentId: id, subjectId: 'gcse-maths', board: 'Edexcel', tier: 'foundation' },
+        {
+          studentId: id,
+          subjectId: 'gcse-chemistry',
+          board: 'not_sure',
+          tier: 'not_sure',
+          kind: 'study',
+        },
+        {
+          studentId: id,
+          subjectId: 'gcse-maths',
+          board: 'Edexcel',
+          tier: 'foundation',
+          kind: 'study',
+        },
       ],
     });
 

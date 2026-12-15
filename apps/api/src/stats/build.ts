@@ -41,6 +41,22 @@ const TREND_DAYS = 28;
 const subjectName = (id: string) => findSubject(id)?.name ?? id;
 const minutes = (ms: number) => Math.round(ms / MINUTE_MS);
 
+/**
+ * F36: study answers count in grades and effort figures; interest answers are shown apart under
+ * For fun. XP, streaks and healthy habits (wellbeing) still count everything.
+ */
+function splitByKind(data: StudentStatsData) {
+  const interest = (subjectId: string) => data.interestSubjects?.has(subjectId) ?? false;
+  // Only subjects taken for study now count as study, so a removed interest subject's answers
+  // never become study results (Codex on #626). Without the list, every non-interest subject does.
+  const study = (subjectId: string) =>
+    data.studySubjects ? data.studySubjects.has(subjectId) : !interest(subjectId);
+  return {
+    study: data.answers.filter((a) => study(a.subjectId)),
+    fun: data.answers.filter((a) => interest(a.subjectId)),
+  };
+}
+
 const goalFor = (period: StatsPeriod) =>
   period === 'week'
     ? DEFAULT_DAILY_GOAL_XP
@@ -58,8 +74,10 @@ export async function buildStudentStats(
   const tz = data.settings.timeZone;
   const range = periodRange(period, localDate(now, tz));
   const before = previousPeriod(range);
-  const current = answerTotals(data.answers, range, tz);
-  const previous = answerTotals(data.answers, before, tz);
+  const { study, fun } = splitByKind(data);
+  const current = answerTotals(study, range, tz);
+  const previous = answerTotals(study, before, tz);
+  const funTotals = answerTotals(fun, range, tz);
   const since = zonedDayStart(range.start, tz);
   const allXp = data.days.reduce((total, d) => total + d.xp, 0);
 
@@ -73,7 +91,7 @@ export async function buildStudentStats(
       streak: { current: data.streak.current },
     },
     chart: { buckets: xpByBucket(data.days, range), goal: goalFor(period) },
-    mastery: subjectMastery(data.answers, now.getTime(), since).map((m) => ({
+    mastery: subjectMastery(study, now.getTime(), since).map((m) => ({
       ...m,
       name: subjectName(m.subjectId),
     })),
@@ -84,6 +102,14 @@ export async function buildStudentStats(
     },
     targets: await adapters.targets(studentId),
     level: await adapters.level(studentId, allXp),
+    forFun: {
+      subjects: subjectMastery(fun, now.getTime(), since).map((m) => ({
+        ...m,
+        name: subjectName(m.subjectId),
+      })),
+      answered: funTotals.answered,
+      accuracy: funTotals.accuracy,
+    },
   };
 }
 
@@ -98,11 +124,25 @@ export async function buildDashboard(
   const today = localDate(now, tz);
   const week = periodRange('week', today);
   const lastWeek = previousPeriod(week);
+  // Healthy habits are about wellbeing, so they count all practice (F36); effort figures count
+  // study subjects only, and interest practice is shown under For fun.
   const times = data.answers.map((a) => a.at);
+  const { study: studyAnswers, fun } = splitByKind(data);
   const limit = data.limitOn ?? (() => DEFAULT_DAILY_CAP_MINUTES);
-  const study = activeStudy(times, tz, limit).days;
-  const thisWeek = answerTotals(data.answers, week, tz);
-  const priorWeek = answerTotals(data.answers, lastWeek, tz);
+  const allDays = activeStudy(times, tz, limit).days;
+  const study = activeStudy(
+    studyAnswers.map((a) => a.at),
+    tz,
+    limit,
+  ).days;
+  const funDays = activeStudy(
+    fun.map((a) => a.at),
+    tz,
+    limit,
+  ).days;
+  const thisWeek = answerTotals(studyAnswers, week, tz);
+  const priorWeek = answerTotals(studyAnswers, lastWeek, tz);
+  const funWeek = answerTotals(fun, week, tz);
   const plan = await adapters.plan(student.id, week.start);
 
   const weeks = Array.from({ length: WEEKS_SHOWN }, (_, i) => {
@@ -121,10 +161,31 @@ export async function buildDashboard(
 
   const trendSince = now.getTime() - TREND_DAYS * DAY_MS;
   const subjects = await Promise.all(
-    subjectMastery(data.answers, now.getTime(), trendSince).map(async (m) => ({
-      ...m,
-      name: subjectName(m.subjectId),
-      ...(await adapters.grades(student.id, m.subjectId)),
+    subjectMastery(studyAnswers, now.getTime(), trendSince).map(async (m) => {
+      const course = data.courseOf?.(m.subjectId);
+      // F40: a science reached through Combined Science has no grade of its own.
+      if (course) {
+        return {
+          ...m,
+          name: subjectName(m.subjectId),
+          predictedGrade: null,
+          targetGrade: null,
+          course,
+        };
+      }
+      return {
+        ...m,
+        name: subjectName(m.subjectId),
+        ...(await adapters.grades(student.id, m.subjectId)),
+      };
+    }),
+  );
+  const pairedGrades = await Promise.all(
+    (data.pairedCourses ?? []).map(async (c) => ({
+      subjectId: c.subjectId,
+      name: subjectName(c.subjectId),
+      drawsOn: c.drawsOn,
+      ...(await adapters.grades(student.id, c.subjectId)),
     })),
   );
 
@@ -143,7 +204,8 @@ export async function buildDashboard(
     },
     studyTime: { weeks, planMinutes: plan?.minutes ?? null },
     subjects,
-    weakSpots: weakSpotTrend(data.answers, now.getTime(), trendSince).map((w) => ({
+    pairedGrades,
+    weakSpots: weakSpotTrend(studyAnswers, now.getTime(), trendSince).map((w) => ({
       ...w,
       title: data.topicTitles.get(w.topicId) ?? w.topicId,
     })),
@@ -151,7 +213,8 @@ export async function buildDashboard(
     rewards: await adapters.rewards(student.id),
     healthyHabits: {
       quietHourSessions: quietSessions(sessions, isQuiet),
-      daysOverCap: study.filter((d) => d.overCap && d.day >= week.start && d.day < week.end).length,
+      daysOverCap: allDays.filter((d) => d.overCap && d.day >= week.start && d.day < week.end)
+        .length,
       restDays: restDays(activeDays, week, today),
       dailyCapMinutes: limit(today),
     },
@@ -160,5 +223,13 @@ export async function buildDashboard(
       ...e,
       at: new Date(e.at).toISOString(),
     })),
+    forFun: {
+      subjects: subjectMastery(fun, now.getTime(), trendSince).map((m) => ({
+        ...m,
+        name: subjectName(m.subjectId),
+      })),
+      activeMinutes: minutes(activeMsInRange(funDays, week)),
+      accuracy: funWeek.accuracy,
+    },
   };
 }

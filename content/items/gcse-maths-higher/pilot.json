@@ -277,6 +277,7 @@
   },
   {
     "id": "gcse-maths-h-a18-0001",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "tier": "higher",
     "learning_point": "gcse-maths-h-a18-lp-factorising",
@@ -371,6 +372,7 @@
   },
   {
     "id": "gcse-maths-h-a17-0001",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a17",
     "learning_point": "gcse-maths-h-a17-lp-solve-linear",
     "type": "worked_maths",
@@ -564,6 +566,7 @@
   },
   {
     "id": "gcse-maths-h-a4-0002",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "learning_point": "gcse-maths-h-a4-lp-expand",
     "type": "worked_maths",

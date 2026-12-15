@@ -91,9 +91,26 @@ const PROGRAM_RULES: Rule[] = [
 
 const TIMES = ['', 'indented', 'indented twice'];
 
-function programLineToSpeech(line: string): string {
+/**
+ * W37: in SQL, `*` means every column and `%` is a LIKE wildcard, so they are read as words
+ * before the program and maths rules would make them "times" and "mod".
+ */
+const SQL_RULES: Rule[] = [
+  [/\*/g, ' star '],
+  [/%/g, ' wildcard '],
+];
+
+/** Languages whose leading spaces are layout, not indentation (LMC pads labels; SQL aligns clauses). */
+const NO_INDENT: readonly (ProgramLanguage | undefined)[] = ['lmc', 'sql'];
+
+function programLineToSpeech(line: string, language?: ProgramLanguage): string {
   if (line.trim() === '') return 'blank';
   let spoken = line;
+  if (language === 'sql') {
+    for (const [pattern, replacement] of SQL_RULES) {
+      spoken = spoken.replace(pattern, replacement as string);
+    }
+  }
   for (const [pattern, replacement] of PROGRAM_RULES) {
     spoken = spoken.replace(pattern, replacement as string);
   }
@@ -107,10 +124,12 @@ function programLineToSpeech(line: string): string {
 export function programToSpeech(code: string, language?: ProgramLanguage): string {
   const lines = programLines(code);
   const spoken = lines.map((line, i) => {
-    // Little Man Computer pads its label column, which is not indentation.
-    const depth = language === 'lmc' ? 0 : Math.round((line.length - line.trimStart().length) / 4);
+    // Little Man Computer pads its label column and SQL aligns its clauses: not indentation.
+    const depth = NO_INDENT.includes(language)
+      ? 0
+      : Math.round((line.length - line.trimStart().length) / 4);
     const indent = depth === 0 ? '' : `, ${TIMES[depth] ?? `indented ${depth} times`}`;
-    return `Line ${i + 1}${indent}: ${programLineToSpeech(line)}.`;
+    return `Line ${i + 1}${indent}: ${programLineToSpeech(line, language)}.`;
   });
   const count = `${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`;
   return [`${programTitle(language)}, ${count}.`, ...spoken].join(' ');

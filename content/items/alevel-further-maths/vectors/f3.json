@@ -1,0 +1,962 @@
+[
+  {
+    "id": "alevel-fm-f3-0001",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-f3-lp-scalar-product",
+    "expected_seconds": 45,
+    "prompt": "Find the scalar product of the vectors (1, 2, 3) and (2, -1, 4).",
+    "answer": {
+      "value": "12"
+    },
+    "verify": {
+      "expression": "entry([[1], [2], [3]]^T * [[2], [-1], [4]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Multiply matching components and add: 1 × 2 + 2 × (-1) + 3 × 4 = 12.",
+    "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The scalar product is 12. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:40Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0002",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-f3-lp-scalar-product",
+    "expected_seconds": 45,
+    "prompt": "Find the scalar product of the vectors (3, 0, -2) and (1, 5, 2).",
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "entry([[3], [0], [-2]]^T * [[1], [5], [2]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Multiply matching components and add: 3 × 1 + 0 × 5 + (-2) × 2 = -1.",
+    "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The scalar product is -1. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:41Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0003",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-f3-lp-scalar-product",
+    "expected_seconds": 45,
+    "prompt": "Find the scalar product of the vectors (-2, 4, 1) and (3, 2, -5).",
+    "answer": {
+      "value": "-3"
+    },
+    "verify": {
+      "expression": "entry([[-2], [4], [1]]^T * [[3], [2], [-5]], 1, 1)",
+      "mode": "matrix"
+    },
+    "marks": 1,
+    "explanation": "Multiply matching components and add: (-2) × 3 + 4 × 2 + 1 × (-5) = -3.",
+    "hint": "Multiply the x components, the y components and the z components, then add the three results.",
+    "relies_on": ["alevel-further-maths-result-scalar-product-in-components"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The scalar product is -3. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:42Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.mode: matrix)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0004",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-lines",
+    "expected_seconds": 150,
+    "prompt": "Two lines have direction vectors (1, 2, 2) and (2, 3, 6). Find the acute angle between the lines. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "17.8",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(1*2 + 2*3 + 2*6)/(sqrt(1^2 + 2^2 + 2^2)*sqrt(2^2 + 3^2 + 6^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 17.8"
+    ],
+    "explanation": "The scalar product of (1, 2, 2) and (2, 3, 6) is 20. Their magnitudes are 3 and 7. cos θ = |20|/(3 × 7) = 0.9524, so θ = 17.75°, which is 17.8° to 1 decimal place.",
+    "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 17.7528 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:44Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0005",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-lines",
+    "expected_seconds": 150,
+    "prompt": "Two lines have direction vectors (1, 2, -2) and (3, 0, 4). Find the acute angle between the lines. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "70.5",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(1*3 + 2*0 + -2*4)/(sqrt(1^2 + 2^2 + (-2)^2)*sqrt(3^2 + 0^2 + 4^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 70.5"
+    ],
+    "explanation": "The scalar product of (1, 2, -2) and (3, 0, 4) is -5. Their magnitudes are 3 and 5. cos θ = |-5|/(3 × 5) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
+    "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:45Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0006",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-lines",
+    "expected_seconds": 150,
+    "prompt": "Two lines have direction vectors (1, 0, 1) and (0, 1, 1). Find the acute angle between the lines. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "60.0",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(1*0 + 0*1 + 1*1)/(sqrt(1^2 + 0^2 + 1^2)*sqrt(0^2 + 1^2 + 1^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 60.0"
+    ],
+    "explanation": "The scalar product of (1, 0, 1) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
+    "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:46Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0007",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-planes",
+    "expected_seconds": 150,
+    "prompt": "Find the acute angle between the planes 2x - y + 2z = 3 and x + 2y + 2z = 7. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "63.6",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(2*1 + -1*2 + 2*2)/(sqrt(2^2 + (-1)^2 + 2^2)*sqrt(1^2 + 2^2 + 2^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 63.6"
+    ],
+    "explanation": "The scalar product of (2, -1, 2) and (1, 2, 2) is 4. Their magnitudes are 3 and 3. cos θ = |4|/(3 × 3) = 0.4444, so θ = 63.61°, which is 63.6° to 1 decimal place.",
+    "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 63.6122 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:47Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0008",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-planes",
+    "expected_seconds": 150,
+    "prompt": "Find the acute angle between the planes x + y = 1 and y + z = 2. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "60.0",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(1*0 + 1*1 + 0*1)/(sqrt(1^2 + 1^2 + 0^2)*sqrt(0^2 + 1^2 + 1^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 60.0"
+    ],
+    "explanation": "The scalar product of (1, 1, 0) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
+    "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:48Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0009",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-two-planes",
+    "expected_seconds": 150,
+    "prompt": "Find the acute angle between the planes x + y + z = 1 and x - y + z = 3. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "70.5",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arccos(abs(1*1 + 1*(-1) + 1*1)/(sqrt(1^2 + 1^2 + 1^2)*sqrt(1^2 + (-1)^2 + 1^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 70.5"
+    ],
+    "explanation": "The scalar product of (1, 1, 1) and (1, -1, 1) is 1. Their magnitudes are √3 and √3. cos θ = |1|/(√3 × √3) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
+    "hint": "Use the scalar product of the two normal vectors. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-equation-of-a-plane"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:49Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0010",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-a-line-and-a-plane",
+    "expected_seconds": 150,
+    "prompt": "A line has direction vector (1, 2, 2). Find the acute angle between the line and the plane 2x + y + 2z = 5. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "62.7",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arcsin(abs(1*2 + 2*1 + 2*2)/(sqrt(1^2 + 2^2 + 2^2)*sqrt(2^2 + 1^2 + 2^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 62.7"
+    ],
+    "explanation": "The scalar product of (1, 2, 2) and (2, 1, 2) is 8. Their magnitudes are 3 and 3. The angle between the line and the normal to the plane has cosine |8|/(3 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.8889) = 62.73°, which is 62.7° to 1 decimal place.",
+    "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 62.7340 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:50Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0011",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-a-line-and-a-plane",
+    "expected_seconds": 150,
+    "prompt": "A line has direction vector (1, 0, 1). Find the acute angle between the line and the plane z = 4. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "45.0",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arcsin(abs(1*0 + 0*0 + 1*1)/(sqrt(1^2 + 0^2 + 1^2)*sqrt(0^2 + 0^2 + 1^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 45.0"
+    ],
+    "explanation": "The scalar product of (1, 0, 1) and (0, 0, 1) is 1. Their magnitudes are √2 and 1. The angle between the line and the normal to the plane has cosine |1|/(√2 × 1). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.7071) = 45.00°, which is 45.0° to 1 decimal place.",
+    "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 45.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:52Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-f3-0012",
+    "topic": "alevel-fm-core-f3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-f3-lp-angle-between-a-line-and-a-plane",
+    "expected_seconds": 150,
+    "prompt": "A line has direction vector (2, 3, 6). Find the acute angle between the line and the plane x + 2y + 2z = 3. Give your answer in degrees to 1 decimal place.",
+    "answer": {
+      "value": "72.2",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "arcsin(abs(2*1 + 3*2 + 6*2)/(sqrt(2^2 + 3^2 + 6^2)*sqrt(1^2 + 2^2 + 2^2)))*180/pi"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the scalar product and both magnitudes",
+      "M1 for the correct ratio with arccos or arcsin",
+      "A1 for 72.2"
+    ],
+    "explanation": "The scalar product of (2, 3, 6) and (1, 2, 2) is 20. Their magnitudes are 7 and 3. The angle between the line and the normal to the plane has cosine |20|/(7 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.9524) = 72.25°, which is 72.2° to 1 decimal place.",
+    "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
+    "relies_on": [
+      "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+      "alevel-further-maths-result-scalar-product-and-angle"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F3 (Further vectors); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+        "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 72.2472 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "at": "2026-12-11T04:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T03:49:53Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T03:50:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T03:50:26Z"
+        }
+      ]
+    }
+  }
+]

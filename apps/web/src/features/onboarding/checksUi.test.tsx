@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import {
@@ -8,7 +8,7 @@ import {
   type OnboardedChild,
 } from '@revisionden/core';
 import { fakeOnboardingApi } from '../../test/fakeOnboardingApi';
-import type { OnboardingApi } from './api';
+import { OnboardingApiError, type OnboardingApi } from './api';
 import { MySubjectsCard, SubjectsNudge, ThingsToCheckCard } from './checksUi';
 import { OnboardingApiProvider } from './OnboardingApiContext';
 
@@ -123,6 +123,138 @@ describe('MySubjectsCard (student settings)', () => {
     expect(
       await screen.findByText('No subjects yet. Ask a parent to add them.'),
     ).toBeInTheDocument();
+  });
+});
+
+describe('MySubjectsCard: subjects for fun (F36)', () => {
+  const interest = (subjectId: string, board: string, tier: string) =>
+    ({ ...enrol(subjectId, board, tier), kind: 'interest' }) as Enrolment;
+
+  it('tags a subject for fun and offers Remove on it only', async () => {
+    const api = fakeOnboardingApi({
+      getMySubjects: vi.fn(async () => ({
+        enrolments: [
+          { ...enrol('gcse-maths', 'AQA', 'higher'), kind: 'study' } as Enrolment,
+          interest('gcse-drama', 'AQA', 'none'),
+        ],
+        toCheckLater: 0,
+      })),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    const list = await screen.findByRole('list', { name: 'My subjects' });
+    const [maths, drama] = within(list).getAllByRole('listitem');
+    expect(within(maths!).queryByText('Interest')).toBeNull();
+    expect(within(maths!).queryByRole('button', { name: /Remove/ })).toBeNull();
+    expect(within(drama!).getByText('Interest')).toBeInTheDocument();
+
+    await user.click(within(drama!).getByRole('button', { name: 'Remove Drama' }));
+    expect(within(drama!).getByText(/Your progress in Drama is kept/)).toBeInTheDocument();
+    await user.click(within(drama!).getByRole('button', { name: 'Yes, remove Drama' }));
+    expect(api.removeMySubject).toHaveBeenCalledWith('gcse-drama');
+    await vi.waitFor(() => expect(api.getMySubjects).toHaveBeenCalledTimes(2));
+  });
+
+  it('cannot send the remove twice while it is saving', async () => {
+    let finish: () => void = () => undefined;
+    const api = fakeOnboardingApi({
+      getMySubjects: vi.fn(async () => ({
+        enrolments: [interest('gcse-drama', 'AQA', 'none')],
+        toCheckLater: 0,
+      })),
+      removeMySubject: vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            finish = resolve;
+          }),
+      ),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    await user.click(await screen.findByRole('button', { name: 'Remove Drama' }));
+    const yes = screen.getByRole('button', { name: 'Yes, remove Drama' });
+    await user.click(yes);
+    expect(yes).toBeDisabled();
+    await user.click(yes);
+    expect(api.removeMySubject).toHaveBeenCalledTimes(1);
+    await act(async () => finish());
+    await vi.waitFor(() => expect(api.getMySubjects).toHaveBeenCalledTimes(2));
+    await screen.findByRole('list', { name: 'My subjects' });
+  });
+
+  it('says to ask a parent when a subject cannot be removed', async () => {
+    const api = fakeOnboardingApi({
+      getMySubjects: vi.fn(async () => ({
+        enrolments: [interest('gcse-drama', 'AQA', 'none')],
+        toCheckLater: 0,
+      })),
+      removeMySubject: vi.fn(async () => {
+        throw new OnboardingApiError('study_subject', 'Not yours to remove.', 403);
+      }),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    await user.click(await screen.findByRole('button', { name: 'Remove Drama' }));
+    await user.click(screen.getByRole('button', { name: 'Yes, remove Drama' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Only a parent can remove that subject. Ask a parent.',
+    );
+  });
+
+  it('invites the student to add any subject for fun, at either level', async () => {
+    let enrolments: Enrolment[] = [enrol('gcse-maths', 'AQA', 'higher')];
+    const api = fakeOnboardingApi({
+      getMySubjects: vi.fn(async () => ({ enrolments, toCheckLater: 0 })),
+      addMySubject: vi.fn(async (choice) => {
+        const added = { studentId: ID, ...choice, kind: 'interest' } as Enrolment;
+        enrolments = [...enrolments, added];
+        return added;
+      }),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    expect(
+      await screen.findByRole('heading', { name: 'Add a subject for fun' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/never counts towards your grades/)).toBeInTheDocument();
+    const gcse = screen.getByRole('group', { name: 'GCSE subjects for fun' });
+    expect(within(gcse).queryByRole('button', { name: 'Maths' })).toBeNull();
+    expect(within(gcse).getByRole('button', { name: 'Drama' })).toBeInTheDocument();
+    const aLevel = screen.getByRole('group', { name: 'A-Level subjects for fun' });
+
+    await user.click(within(aLevel).getByRole('button', { name: 'Physics' }));
+    const boards = screen.getByRole('radiogroup', { name: 'Physics exam board' });
+    await user.click(within(boards).getByRole('radio', { name: 'OCR' }));
+    await user.click(screen.getByRole('button', { name: 'Add Physics for fun' }));
+    expect(api.addMySubject).toHaveBeenCalledWith({
+      subjectId: 'alevel-physics',
+      board: 'OCR',
+      tier: 'none',
+    });
+    const list = await screen.findByRole('list', { name: 'My subjects' });
+    expect(await within(list).findByText('Physics')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Physics for fun' })).toBeNull();
+  });
+
+  it('keeps the choice and shows the error when adding fails', async () => {
+    const api = fakeOnboardingApi({
+      addMySubject: vi.fn(async () => {
+        throw new OnboardingApiError('already_added', 'That subject is already on your list.', 409);
+      }),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    await user.click(
+      within(await screen.findByRole('group', { name: 'GCSE subjects for fun' })).getByRole(
+        'button',
+        { name: 'History' },
+      ),
+    );
+    await user.click(screen.getByRole('button', { name: 'Add History for fun' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'That subject is already on your list.',
+    );
+    expect(screen.getByRole('button', { name: 'Add History for fun' })).toBeInTheDocument();
   });
 });
 

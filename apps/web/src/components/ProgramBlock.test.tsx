@@ -54,4 +54,15 @@ describe('a program shown with a question', () => {
       '        HLT',
     ]);
   });
+
+  it('names an SQL query as one, keeping its clause layout exactly (W37)', () => {
+    render(<ProgramBlock code={'SELECT *\n  FROM Pupils\n  WHERE Year >= 10;'} language="sql" />);
+    expect(screen.getByText('SQL query')).toBeVisible();
+    const block = screen.getByRole('region', { name: 'SQL query, 3 lines' });
+    expect([...block.querySelectorAll('.program__text')].map((l) => l.textContent)).toEqual([
+      'SELECT *',
+      '  FROM Pupils',
+      '  WHERE Year >= 10;',
+    ]);
+  });
 });

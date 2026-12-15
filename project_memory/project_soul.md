@@ -58,6 +58,12 @@ teenagers. It replaces a paid revision subscription and runs almost entirely on 
 - Pearson documents are cited by location only, never quoted or machine-processed; the quoted
   source for 1MA1 is the DfE subject content under the Open Government Licence
   (`decisions/0013-pearson-location-citations.md`).
+- GCSE sciences are built from the DfE subject content first; no AQA document is read, AQA
+  section numbers stay empty until a person supplies them, and Higher-only flags are provisional
+  until a person checks them (`decisions/0014-sciences-dfe-first.md`).
+- A biology fact-table row that no permitted source states may be verified as "curriculum-cited,
+  human-approved": DfE scope citation, the owner's approval and two model checks
+  (`decisions/0015-curriculum-cited-fact-rows.md`).
 - Canonical backlog: `docs/BACKLOG.md` (`roadmap/improvement-plan.md` points to it).
 
 ## Maintained Pages

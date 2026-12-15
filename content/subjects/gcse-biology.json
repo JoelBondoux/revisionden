@@ -1,0 +1,12 @@
+{
+  "id": "gcse-biology",
+  "name": "Biology",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "8461",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}

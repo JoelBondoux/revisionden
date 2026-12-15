@@ -12,6 +12,7 @@ describe('routes', () => {
     ['/settings', 'Me'],
     ['/settings/look-and-sound', 'Look and sound'],
     ['/settings/more', 'Subjects, family and feedback'],
+    ['/settings/whats-new', "What's new for you"],
     ['/cards', 'Cards'],
     ['/papers', 'Papers'],
     ['/onboarding', "Who's studying?"],

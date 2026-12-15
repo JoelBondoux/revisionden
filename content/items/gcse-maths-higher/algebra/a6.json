@@ -1,6 +1,10 @@
 [
   {
     "id": "gcse-maths-h-a6-0101",
+    "relies_on": [
+      "gcse-maths-result-expand-single-bracket",
+      "gcse-maths-result-expand-two-brackets"
+    ],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -81,14 +85,15 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:24Z",
-          "notes": "unsupported_claim (explanation): The explanation makes specific factual claims about the algebraic expansions and solution sets — '(x + 1)^2 = (x + 1)(x + 1) = x^2 + 2x + 1 for every x', '2(x + 4) is 2x + 8', and 'the other two are equations true only for some values' — but no quoted source is provided to support these claims, and source 1 cannot support factual claims because it is cited by location only."
+          "at": "2026-12-08T06:30:48Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj0mwsli2HM0C3Spw5kZCRVvzzTp): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2) | run 2 (chatcmpl-Esj0ofPxx6Xg0OD7cva7wZzEMA3uL): unsupported_claim (explanation): The explanation states that 'the other two are equations true only for some values.' This is a factual claim about the solution sets of x^2 = 2x and 3x + 1 = 10, but no quoted source states those specific equations are true only for some values.; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); relied on standard result gcse-maths-result-expand-two-brackets (declared fact 2)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-a6-0102",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -181,6 +186,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0103",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -268,6 +274,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0104",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a6",
     "type": "numeric",
     "difficulty": 2,
@@ -366,6 +373,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0105",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "worked_maths",
     "difficulty": 3,
@@ -597,6 +605,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0107",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "worked_maths",
     "difficulty": 3,
@@ -701,6 +710,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0108",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "extended_answer",
     "difficulty": 4,
@@ -755,6 +765,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      },
       "version": 1,
       "checks": [
         {
@@ -794,14 +807,15 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:33Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:30:51Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0rLPXDDkvnzVfaEAGdl0QZ0Zpl): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1) | run 2 (chatcmpl-Esj0sSZCfGBSsgtbevUt8ZyZgDMCu): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-a6-0109",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "extended_answer",
     "difficulty": 4,
@@ -1172,6 +1186,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0113",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a6",
     "type": "flashcard",
     "difficulty": 1,

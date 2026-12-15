@@ -868,11 +868,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:22Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:32:49Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj2jz2d2uXjF9MsB7H9RcMw2g1Ku): unsupported_claim (hint): The hint states a new factual claim: '\"Milli\" means one thousandth.' No quoted source supports this claim.; unsupported_claim (explanation): The explanation states a new factual claim: '\"Milli\" means one thousandth.' No quoted source supports this claim. | run 2 (chatcmpl-Esj2llCkIqQZQub1cgwe7WhM68RIs): unsupported_claim (hint): The hint states a new factual claim: '\"Milli\" means one thousandth.' This is not supported by any quoted official source. It is not just a method nudge; it asserts a fact about the prefix 'milli'.; unsupported_claim (explanation): The explanation states a new factual claim: '\"Milli\" means one thousandth.' This factual claim is not supported by any quoted official source."
         }
       ]
     }
@@ -1039,8 +1039,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:24Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:32:52Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj2o4dMMaNM8CFi739TyQZkAxBZV): no problems found | run 2 (chatcmpl-Esj2pOQsT5WMXZFZPWXzaNNtII1Wy): no problems found"
         }
       ]
     }

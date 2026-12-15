@@ -10,12 +10,18 @@ import {
   UpdateAvatarRequestSchema,
   UpdateSubjectChoiceRequestSchema,
   AddSubjectRequestSchema,
+  ParentUpdateSubjectRequestSchema,
+  StudentAddSubjectRequestSchema,
   validateAvatar,
+  enrolmentKind,
+  validateInterestChoice,
   validateSubjectChoices,
   type Enrolment,
+  type EnrolmentKind,
+  type ParentUpdateSubjectRequest,
+  type SubjectChoice,
   type OnboardedChild,
   type SubjectProblem,
-  type UpdateSubjectChoiceRequest,
 } from '@revisionden/core';
 import {
   devices,
@@ -26,12 +32,19 @@ import {
   topics,
   type Database,
 } from '@revisionden/db';
+import {
+  loadSubjectAwards,
+  refuseClashingChoices,
+  refuseStudyClash,
+  studyClashes,
+} from '../learning/course-view';
 import { servableItem } from '../learning/items';
 import type { AppEnv } from '../context';
 import { ApiError, notFound } from '../errors';
 import { requireFamilyStudent } from '../families';
 import { isUniqueViolation, readJson } from '../http';
 import type { Clock } from '../rate-limit';
+import { recordFamilyEvent } from '../family-events';
 import { toStudent } from './students';
 
 type StudentRow = typeof students.$inferSelect;
@@ -65,7 +78,24 @@ const toEnrolment = (e: EnrolmentRow): Enrolment => ({
   subjectId: e.subjectId,
   board: e.board as Enrolment['board'],
   tier: e.tier as Enrolment['tier'],
+  kind: e.kind,
 });
+
+/**
+ * F36: a study subject must fit the school year; an interest subject may be any offered subject
+ * at either level. Board and tier rules are the same for both. Throws 400 `invalid_subjects`.
+ */
+function checkChoice(yearGroup: number, choice: SubjectChoice, kind: EnrolmentKind) {
+  const problem =
+    kind === 'interest'
+      ? validateInterestChoice(choice)
+      : validateSubjectChoices(yearGroup, [choice])[0]?.problem;
+  if (problem) {
+    throw new ApiError(400, 'invalid_subjects', 'That subject does not fit', [
+      `${choice.subjectId}: ${SUBJECT_PROBLEMS[problem]}`,
+    ]);
+  }
+}
 
 function toOnboardedChild(
   s: StudentRow,
@@ -101,6 +131,11 @@ export function onboardingRoutes({ db, clock }: { db: Database; clock: Clock }) 
         problems.map((p) => `${p.subjectId}: ${SUBJECT_PROBLEMS[p.problem]}`),
       );
     }
+    // Every add-a-child choice is a study subject (the schema has no kind), so all are checked.
+    await refuseClashingChoices(
+      db,
+      input.subjects.map((s) => s.subjectId),
+    );
 
     let student: StudentRow;
     try {
@@ -222,24 +257,30 @@ async function findEnrolment(db: Database, studentId: string, subjectId: string)
   return row;
 }
 
-/** Applies a board or tier change after checking it fits the subject and the school year. */
+/**
+ * Applies a board, tier or (parent only, F36) kind change after checking it fits the subject and,
+ * for a study subject, the school year.
+ */
 async function saveChoice(
   db: Database,
   yearGroup: number,
   row: EnrolmentRow,
-  change: UpdateSubjectChoiceRequest,
+  change: ParentUpdateSubjectRequest,
 ) {
-  const next = { board: change.board ?? row.board, tier: change.tier ?? row.tier };
-  const problems = validateSubjectChoices(yearGroup, [
-    { subjectId: row.subjectId, ...next } as Parameters<typeof validateSubjectChoices>[1][number],
-  ]);
-  if (problems.length > 0) {
-    throw new ApiError(
-      400,
-      'invalid_subjects',
-      'That board or tier does not fit this subject',
-      problems.map((p) => `${p.subjectId}: ${SUBJECT_PROBLEMS[p.problem]}`),
-    );
+  const next = {
+    subjectId: row.subjectId,
+    board: change.board ?? row.board,
+    tier: change.tier ?? row.tier,
+  } as SubjectChoice;
+  const kind = change.kind ?? row.kind;
+  try {
+    checkChoice(yearGroup, next, kind);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    throw new ApiError(400, 'invalid_subjects', 'That board, tier or kind does not fit', e.details);
+  }
+  if (row.kind !== 'study' && kind === 'study') {
+    await refuseStudyClash(db, row.studentId, row.subjectId);
   }
   // Only the fields sent are written, so two quick picks (board, then tier) cannot undo each
   // other. Each is valid on its own: a board depends only on the subject, and so does a tier.
@@ -252,6 +293,10 @@ async function saveChoice(
     .set({
       ...(change.board ? { board: change.board } : {}),
       ...(change.tier ? { tier: change.tier } : {}),
+      ...(change.kind ? { kind: change.kind } : {}),
+      // F36: an interest subject never has a target grade, so becoming one clears both. Becoming
+      // a study subject again starts with none (they were cleared on the way in).
+      ...(change.kind === 'interest' ? { parentTargetGrade: null, studentTargetGrade: null } : {}),
     })
     .where(where)
     .returning();
@@ -259,9 +304,10 @@ async function saveChoice(
   // only ever set to null, and only while the row still has the board, tier and target checked
   // here, so a request that lost a race cannot bring back a target another one cleared.
   const saved = { ...updated! };
+  const award = (await loadSubjectAwards(db)).get(row.subjectId);
   for (const column of ['parentTargetGrade', 'studentTargetGrade'] as const) {
     const grade = updated![column];
-    if (grade === null || isAllowedTarget(updated!, grade)) continue;
+    if (grade === null || isAllowedTarget(updated!, grade, award)) continue;
     await db
       .update(enrolments)
       .set({ [column]: null })
@@ -316,26 +362,25 @@ export function parentSubjectRoutes({
       rows.map((r) => r.subjectId),
       config.serveDraftContent,
     );
+    const clashes = await studyClashes(db, rows);
     return c.json({
-      subjects: rows.map((r) => ({ ...toEnrolment(r), hasQuestions: ready.has(r.subjectId) })),
+      subjects: rows.map((r) => ({
+        ...toEnrolment(r),
+        hasQuestions: ready.has(r.subjectId),
+        ...(clashes.has(r.subjectId) ? { clashesWith: clashes.get(r.subjectId) } : {}),
+      })),
     });
   });
 
   app.post('/:id/subjects', async (c) => {
     const student = await requireFamilyStudent(db, c.var.parent.familyId, c.req.param('id'));
     const choice = await readJson(c, AddSubjectRequestSchema);
-    const problems = validateSubjectChoices(student.yearGroup, [choice]);
-    if (problems.length > 0) {
-      throw new ApiError(
-        400,
-        'invalid_subjects',
-        'That subject does not fit this school year',
-        problems.map((p) => `${p.subjectId}: ${SUBJECT_PROBLEMS[p.problem]}`),
-      );
-    }
+    const kind = enrolmentKind(choice);
+    checkChoice(student.yearGroup, choice, kind);
+    if (kind === 'study') await refuseStudyClash(db, student.id, choice.subjectId);
     const [row] = await db
       .insert(enrolments)
-      .values({ studentId: student.id, ...choice })
+      .values({ studentId: student.id, ...choice, kind })
       .onConflictDoNothing()
       .returning();
     if (!row) throw new ApiError(409, 'already_added', 'This subject is already on the list');
@@ -360,7 +405,7 @@ export function parentSubjectRoutes({
 
   app.patch('/:id/enrolments/:subjectId', async (c) => {
     const student = await requireFamilyStudent(db, c.var.parent.familyId, c.req.param('id'));
-    const change = await readJson(c, UpdateSubjectChoiceRequestSchema);
+    const change = await readJson(c, ParentUpdateSubjectRequestSchema);
     const row = await findEnrolment(db, student.id, c.req.param('subjectId'));
     return c.json(await saveChoice(db, student.yearGroup, row, change));
   });
@@ -371,7 +416,7 @@ export function parentSubjectRoutes({
  * Student routes under /v1/student: their own subjects, where they may only turn a Not sure
  * board or tier into a real one, and their own avatar.
  */
-export function studentOnboardingRoutes({ db }: { db: Database }) {
+export function studentOnboardingRoutes({ db, clock }: { db: Database; clock: Clock }) {
   const app = new Hono<AppEnv>();
   const me = async (studentId: string) => {
     const [row] = await db.select().from(students).where(eq(students.id, studentId));
@@ -386,6 +431,56 @@ export function studentOnboardingRoutes({ db }: { db: Database }) {
       .orderBy(asc(enrolments.subjectId));
     const list = rows.map(toEnrolment);
     return c.json({ enrolments: list, toCheckLater: toCheckLaterCount(list) });
+  });
+
+  /** F36: a pupil adds a subject, always just for interest. The parents are told (no push). */
+  app.post('/subjects', async (c) => {
+    const student = await me(c.var.student.studentId);
+    const choice = await readJson(c, StudentAddSubjectRequestSchema);
+    checkChoice(student.yearGroup, choice, 'interest');
+    const [row] = await db
+      .insert(enrolments)
+      .values({ studentId: student.id, ...choice, kind: 'interest' })
+      .onConflictDoNothing()
+      .returning();
+    if (!row) throw new ApiError(409, 'already_added', 'This subject is already on the list');
+    await recordFamilyEvent(db, {
+      familyId: student.familyId,
+      actorPosition: null,
+      kind: 'subject_added_by_student',
+      studentId: student.id,
+      now: clock.now(),
+    });
+    return c.json(toEnrolment(row), 201);
+  });
+
+  /** F36: a pupil may remove an interest subject, never a study one. The parents are told. */
+  app.delete('/subjects/:subjectId', async (c) => {
+    const student = await me(c.var.student.studentId);
+    const row = await findEnrolment(db, student.id, c.req.param('subjectId'));
+    if (row.kind !== 'interest') {
+      throw new ApiError(403, 'study_subject', 'Ask a parent to remove this subject.');
+    }
+    // Only an interest enrolment is removed, so a parent's change in between is never undone.
+    const [gone] = await db
+      .delete(enrolments)
+      .where(
+        and(
+          eq(enrolments.studentId, student.id),
+          eq(enrolments.subjectId, row.subjectId),
+          eq(enrolments.kind, 'interest'),
+        ),
+      )
+      .returning({ subjectId: enrolments.subjectId });
+    if (!gone) throw new ApiError(403, 'study_subject', 'Ask a parent to remove this subject.');
+    await recordFamilyEvent(db, {
+      familyId: student.familyId,
+      actorPosition: null,
+      kind: 'subject_removed_by_student',
+      studentId: student.id,
+      now: clock.now(),
+    });
+    return c.body(null, 204);
   });
 
   app.patch('/subjects/:subjectId', async (c) => {

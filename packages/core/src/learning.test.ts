@@ -6,6 +6,7 @@ import {
   localDate,
   markMultipleChoice,
   markNumeric,
+  type NumericKey,
   markShortAnswer,
   pickStartingTest,
   previewReviews,
@@ -362,6 +363,18 @@ describe('starting test', () => {
     ).toHaveLength(2);
   });
 
+  it('takes one of each kind of question in a topic before a look-alike (F42)', () => {
+    const lmc = (n: number) => ({ ...item(`lmc${n}`, 't'), group: 'lp-lmc' });
+    const picked = pickStartingTest(
+      [lmc(1), lmc(2), lmc(3), { ...item('bin', 't'), group: 'lp-bin' }],
+      {
+        count: 2,
+        rng: createRng(5),
+      },
+    );
+    expect(picked).toContain('bin');
+  });
+
   it('is repeatable for the same seed', () => {
     const items = ['a', 'b', 'c', 'd', 'e'].map((t) => item(`${t}1`, t));
     const first = pickStartingTest(items, { count: 3, rng: createRng(9) });
@@ -419,5 +432,88 @@ describe('daily goal and streak', () => {
     expect(weekStartOf('2026-11-24')).toBe('2026-11-23');
     expect(weekStartOf('2026-11-23')).toBe('2026-11-23');
     expect(weekStartOf('2026-11-29')).toBe('2026-11-23');
+  });
+});
+
+describe('a percentage for a decimal answer with no unit (F51)', () => {
+  // S8's efficiency items (#940): the answer is a decimal from 0 to 1 with no unit.
+  const right = (key: NumericKey, answer: string) => markNumeric(key, answer).correct;
+
+  it('accepts the percentage of equal value', () => {
+    for (const answer of ['80%', '80 %', '0.8', ' 80% ']) {
+      expect(right({ value: '0.8' }, answer), answer).toBe(true);
+    }
+    expect(right({ value: '0.125' }, '12.5%')).toBe(true);
+    expect(right({ value: '0.08' }, '8%')).toBe(true);
+    expect(right({ value: '1' }, '100%')).toBe(true);
+    expect(right({ value: '0' }, '0%')).toBe(true);
+  });
+
+  it('keeps a plain number with no % sign wrong', () => {
+    expect(right({ value: '0.8' }, '80')).toBe(false);
+  });
+
+  it('keeps a different percentage wrong', () => {
+    expect(right({ value: '0.8' }, '8%')).toBe(false);
+    expect(right({ value: '0.8' }, '0.8%')).toBe(false);
+  });
+
+  it('judges the percentage by the item’s own rounding', () => {
+    // 80% shows the same accuracy as 0.80; 75% is not 0.8 to 1 d.p. as written.
+    expect(right({ value: '0.80', decimal_places: 2 }, '80%')).toBe(true);
+    expect(right({ value: '0.8', decimal_places: 1 }, '75%')).toBe(false);
+    expect(right({ value: '0.67', decimal_places: 2 }, '67%')).toBe(true);
+    expect(right({ value: '0.67', significant_figures: 2 }, '67%')).toBe(true);
+    expect(right({ value: '0.8', tolerance: 0.01 }, '79.5%')).toBe(true);
+  });
+
+  it('only for values from 0 to 1 with no unit', () => {
+    expect(right({ value: '2.5' }, '250%')).toBe(false);
+    expect(right({ value: '0.8', unit: 'J' }, '80%')).toBe(false);
+    expect(right({ value: '80', unit: '%' }, '80%')).toBe(true);
+    expect(right({ value: '-0.5' }, '-50%')).toBe(false);
+  });
+});
+
+describe('also accepted answers with a note (F53, owner ruling)', () => {
+  // "The deceleration" stored as 4 m/s²: −4 is also right, with a short note. Made-up note text.
+  const note =
+    'Right. A deceleration is the size of the slowing, so it is usually given as positive.';
+  const deceleration: NumericKey = {
+    value: '4',
+    unit: 'm/s²',
+    also_accept: [{ value: '-4', note }],
+  };
+  const mark = (key: NumericKey, answer: string) => markNumeric(key, answer);
+
+  it('marks the stored value right with no note', () => {
+    expect(mark(deceleration, '4')).toEqual({ correct: true, score: 1 });
+    expect(mark(deceleration, '4 m/s²')).toEqual({ correct: true, score: 1 });
+  });
+
+  it('marks a listed value right, with full marks and its note', () => {
+    for (const answer of ['-4', '−4', '-4 m/s²', '−4 m/s^2']) {
+      expect(mark(deceleration, answer), answer).toEqual({ correct: true, score: 1, note });
+    }
+  });
+
+  it('keeps anything else wrong', () => {
+    for (const answer of ['-40', '0', '', '40', '-4 N']) {
+      expect(mark(deceleration, answer).correct, answer).toBe(false);
+    }
+  });
+
+  it('keeps an item without also_accept strict', () => {
+    expect(mark({ value: '4', unit: 'm/s²' }, '-4').correct).toBe(false);
+  });
+
+  it('judges a listed value by the same rounding as the main value', () => {
+    const rounded: NumericKey = {
+      value: '2.5',
+      decimal_places: 1,
+      also_accept: [{ value: '-2.5', note }],
+    };
+    expect(mark(rounded, '-2.5')).toEqual({ correct: true, score: 1, note });
+    expect(mark(rounded, '-2.50').correct).toBe(false);
   });
 });

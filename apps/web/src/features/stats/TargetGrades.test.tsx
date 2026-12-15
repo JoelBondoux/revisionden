@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
-import { resetTargetGradeMocks } from './mocks';
+import { demoTargets, resetTargetGradeMocks } from './mocks';
 
 /** The panels load after the dashboard, so give slow CI machines time. */
 const LOAD = { timeout: 5000 };
@@ -11,6 +11,10 @@ const LOAD = { timeout: 5000 };
 beforeEach(() => resetTargetGradeMocks());
 
 describe('target grades for the parent', () => {
+  const openMyCard = async () => {
+    renderRoute('/progress');
+    return screen.findByRole('region', { name: 'Target grades' }, LOAD);
+  };
   const openPanel = async () => {
     renderRoute('/parent/stats');
     return screen.findByRole('region', { name: 'Target grades' }, LOAD);
@@ -61,6 +65,104 @@ describe('target grades for the parent', () => {
     await userEvent.selectOptions(within(panel).getByLabelText('Maths: your target'), '7');
     const table = screen.getByRole('table', { name: 'Subjects' });
     expect(await within(table).findByText('Target 7', {}, LOAD)).toBeVisible();
+  });
+
+  it('says a subject for fun has no target grade when the server refuses one (F36)', async () => {
+    server.use(
+      http.put('*/v1/students/:id/target-grades/:subjectId', () =>
+        HttpResponse.json(
+          { error: { code: 'interest_subject', message: 'An interest subject has no target.' } },
+          { status: 422 },
+        ),
+      ),
+    );
+    const panel = await openPanel();
+    await userEvent.selectOptions(within(panel).getByLabelText('Maths: your target'), '7');
+    expect(await within(panel).findByRole('alert')).toHaveTextContent(
+      'Maths is now a subject for fun, so it has no target grade.',
+    );
+  });
+
+  it('refreshes the list after that refusal, so the subject for fun leaves it (F36)', async () => {
+    let refused = false;
+    server.use(
+      http.put('*/v1/students/:id/target-grades/:subjectId', () => {
+        refused = true;
+        return HttpResponse.json(
+          { error: { code: 'interest_subject', message: 'An interest subject has no target.' } },
+          { status: 422 },
+        );
+      }),
+      http.get('*/v1/students/:id/target-grades', () => {
+        const all = demoTargets();
+        return HttpResponse.json(
+          refused
+            ? { ...all, subjects: all.subjects.filter((t) => t.subjectId !== 'gcse-maths') }
+            : all,
+        );
+      }),
+    );
+    const panel = await openPanel();
+    await userEvent.selectOptions(within(panel).getByLabelText('Maths: your target'), '7');
+    await vi.waitFor(() => expect(within(panel).queryByLabelText('Maths: your target')).toBeNull());
+    expect(within(panel).getByRole('alert')).toHaveTextContent('Maths is now a subject for fun');
+  });
+
+  it("drops a subject for fun from the child's own targets after that refusal (F36)", async () => {
+    server.use(
+      http.put('*/v1/student/target-grades/:subjectId', () =>
+        HttpResponse.json(
+          { error: { code: 'interest_subject', message: 'An interest subject has no target.' } },
+          { status: 422 },
+        ),
+      ),
+    );
+    const card = await openMyCard();
+    await userEvent.selectOptions(within(card).getByLabelText('Maths: my target'), '7');
+    await vi.waitFor(() => expect(within(card).queryByLabelText('Maths: my target')).toBeNull());
+    expect(within(card).getByRole('alert')).toHaveTextContent('Maths is now a subject for fun');
+  });
+
+  it('offers Combined Science its paired grades and saves one (W36)', async () => {
+    const combined = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      parentTarget: null as string | null,
+      studentTarget: null,
+      grades: [
+        '9-9',
+        '9-8',
+        '8-8',
+        '8-7',
+        '7-7',
+        '7-6',
+        '6-6',
+        '6-5',
+        '5-5',
+        '5-4',
+        '4-4',
+        '4-3',
+        'U',
+      ],
+    };
+    let saved: unknown;
+    server.use(
+      http.get('*/v1/students/:id/target-grades', () =>
+        HttpResponse.json({ subjects: [combined] }),
+      ),
+      http.put('*/v1/students/:id/target-grades/:subjectId', async ({ request }) => {
+        saved = await request.json();
+        return HttpResponse.json({ subjects: [{ ...combined, parentTarget: '7-6' }] });
+      }),
+    );
+    const panel = await openPanel();
+    const select = within(panel).getByLabelText('Combined Science: your target');
+    expect(within(select).getByRole('option', { name: '7-6' })).toBeInTheDocument();
+    await userEvent.selectOptions(select, '7-6');
+    expect(await within(panel).findByRole('status')).toHaveTextContent(
+      'Combined Science target saved',
+    );
+    expect(saved).toEqual({ targetGrade: '7-6' });
   });
 
   it('shows a friendly message when the target cannot be saved', async () => {

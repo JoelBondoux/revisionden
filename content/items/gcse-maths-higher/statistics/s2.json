@@ -677,6 +677,7 @@
   },
   {
     "id": "gcse-maths-h-s2-0108",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -783,6 +784,7 @@
   },
   {
     "id": "gcse-maths-h-s2-0109",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "flashcard",
     "difficulty": 1,
@@ -864,14 +866,15 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:39Z",
-          "notes": "unsupported_claim (hint): The hint 'A full turn.' makes a new factual claim equating the pie chart total angle with a full turn. That claim is not supported by the quoted source text, and only declared fact 1 covers the total being 360°, not the 'full turn' formulation.; unsupported_claim (explanation): The explanation states 'A pie chart is a full circle', which is a new factual claim not supported by the quoted sources or the declared fact. The declared fact supports that the angles add up to 360°, but not this intermediate claim.; relied on declared fact 1 (The angles of a pie chart add up to 360°, and each sector’s angle is proportional to its frequency.)"
+          "at": "2026-12-08T06:33:03Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj2xovYQ8lQMCrByF7NhJ8nzFQdS): unsupported_claim (explanation): The explanation states that a pie chart is a full circle, but no quoted source states this claim.; relied on declared fact 1 (The angles of a pie chart add up to 360°, and each sector’s angle is proportional to its frequency.); relied on standard result gcse-maths-result-full-turn (declared fact 2) | run 2 (chatcmpl-Esj2zzFVlsc7NL7H59cng4qRQddr0): unsupported_claim (explanation): The explanation says \"A pie chart is a full circle\", which is a factual claim not stated in the quoted sources or declared facts.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states \"360°\" via \"A pie chart is a full circle: 360°.\" The supported declared fact is that the angles in a pie chart add up to 360°, not that a pie chart itself is 360°; this wording makes a new factual claim not directly backed by the quoted sources.; relied on declared fact 1 (The angles of a pie chart add up to 360°, and each sector’s angle is proportional to its frequency.); relied on standard result gcse-maths-result-full-turn (declared fact 2)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-s2-0110",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "flashcard",
     "difficulty": 1,

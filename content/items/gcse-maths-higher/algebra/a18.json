@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-a18-0101",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 2,
@@ -95,6 +96,7 @@
   },
   {
     "id": "gcse-maths-h-a18-0102",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 3,
@@ -1065,6 +1067,7 @@
   },
   {
     "id": "gcse-maths-h-a18-0112",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "flashcard",
     "difficulty": 1,
@@ -1148,6 +1151,7 @@
   },
   {
     "id": "gcse-maths-h-a18-0201",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "numeric",
     "difficulty": 4,

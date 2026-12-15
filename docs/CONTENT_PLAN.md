@@ -4,10 +4,10 @@
 
 ## Initial subject set
 
-| Level   | Subjects                                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| GCSE    | English Language, English Literature, Maths, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
-| A-Level | Maths, Further Maths, Computer Science, Physics                                                                |
+| Level   | Subjects                                                                                                                         |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
+| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                  |
 
 Exam boards and tiers are chosen in the app. Content is built only for the board and tier
 combinations actually selected, starting with the subjects that need most help.
@@ -115,16 +115,47 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 
 - A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
-  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  `parametric_derivative`, `differential_equation`, `second_order_equation`, `coupled_equations`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
-  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  the derivative yourself in `verify.expression`. Coordinate geometry works the same way: `line`,
+  `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
+  given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
+  `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
+  and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
+  `trig_graph` take the sides, angles, radius or function from the question, with the unit of
+  the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
+  and `small_angle` take the expression. Numerical methods: `trapezium` takes the function, limits and
+  number of strips (or the ordinates and strip width) and `newton_raphson` the function, start and number of steps;
+  an iteration x\_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
-Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
-`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
-mode yet. Details: `services/maths/README.md`.
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
+complex mode too. An answer that is a real number stays `numeric`; an answer that is a complex
+number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
+student answers. Details: `services/maths/README.md`.
+
+Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices by rows,
+`[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
+and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
+`worked_maths` with `answer.expression` a matrix.
+
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
+Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
+multiple choice): give every option its claims in `verify.options`, with
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
+reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
+on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
+options should be mistakes a student could really make (the other axis, the opposite turn, the
+product the other way round). See `docs/VERIFICATION.md` and `services/maths/README.md`.
 
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
@@ -165,8 +196,9 @@ Shared definitions live in `content/schemas/common.schema.json`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
-  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
-  the block's caption. Only template items may carry it, the two fields always come together, and
+  `code_language` is `pseudocode` (OCR reference pseudocode), `lmc` (Little Man Computer) or `sql`
+  (an SQL query, lead ruling 2026-12-09; the table it runs on is one prompt sentence) and is the
+  block's caption. Only template items may carry it, the two fields always come together, and
   the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
   it. An explanation that refers to the program names its line numbers (counted from 1).
 
@@ -205,6 +237,34 @@ GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel
 and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
 All pilot content is still `draft` until it passes the rest of the pipeline.
 
+## GCSE sciences (AQA; built from the DfE subject content)
+
+Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves),
+`content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) and
+`content/topic-trees/gcse-biology-aqa.json` (143 leaves) have one leaf per bullet of the
+DfE "Biology, Chemistry and Physics: GCSE subject content" (Open Government Licence v3.0): our
+own titles, the DfE bullet quoted, `separate_only` for content
+that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
+are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
+and until then no item in the tree can be released. AQA's own section numbers are left empty.
+The owner wants both Combined Science and the separate sciences offered (2026-12-08). The
+Combined Science subject is not built yet; the proposal is
+[`design/combined-science.md`](design/combined-science.md).
+`content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
+It also holds one definition, deceleration, which the owner approved on 2026-12-15.
+`content/items/gcse-physics/templated/` holds the first 485 draft physics calculation items (97
+templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
+units checker. Record:
+[`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
+`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
+yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+from the owner-approved formula rows, and atom economy from the owner-approved equations).
+
 ## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
@@ -232,15 +292,158 @@ Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template 
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
+Second kinds (lead plan, 2026-12-10): 35 draft template items, one new kind of question on each
+topic that had only one: hexadecimal addition (1.4.1 (e)), floating point subtraction (1.4.1 (h)),
+counting the rows a Boolean problem makes true (1.4.3 (a)), a gate circuit's output (1.4.3 (d)) and
+a global variable's final value (2.2.1 (c)), plus four reversed forms (28 more items: a missing
+hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a global's start
+value). Each cites as its topic's other items do. All list
+`facts` and need individual human approval.
+
+Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items, which of four
+8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
+denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
+the course).
+
+Further binary forms (lead 2026-12-15, 1.4.1 (b) from five families to seven): 14 draft items,
+how many 1s a number has in 8-bit binary and the binary number that comes straight after a given
+one. No facts (place values are on the course).
+
+Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
+missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
+two families to four. No facts (column addition is on the course).
+
+Further binary arithmetic forms (lead 2026-12-15, 1.4.1 (d) from four families to six): 14 draft
+items, the missing number in a two's complement subtraction and how many columns borrow in an
+unsigned subtraction. New families only: the 14 owner-approved items are unchanged, and the new
+ones go to the owner as drafts.
+
+Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
+four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
+many hexadecimal digits a denary number needs. All list `facts` and need individual human
+approval.
+
+Shift and mask forms (lead 2026-12-15, toward 10 families on 1.4.1 (i)): 14 draft items, which
+operation (AND, OR or XOR) a mask used (multiple choice) and what a register held before a
+logical shift, taking 1.4.1 (i) from two families to four. Both declare facts and need
+individual human approval.
+
+Further floating point representation forms (lead 2026-12-15, 1.4.1 (g) from five families to
+seven): 14 draft items, the exponent that makes a mantissa worth a stated value, and which of
+three mantissa and exponent pairs is worth the same as a normalised number (multiple choice).
+All list `facts` and need individual human approval.
+
+Further shift and mask forms (lead 2026-12-15, 1.4.1 (i) from four families to six): 14 draft
+items, designing a mask that clears, sets or flips named bits, and which way and how far a
+logical shift moved a number. New families only: the 14 owner-approved items are unchanged, and
+the new ones go to the owner as drafts. Both declare facts and need individual human approval.
+
+Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
+items, which mantissa is normalised, the largest number a format holds, which of two numbers is
+larger, and the gap to the next larger number. All list `facts` and need individual human
+approval.
+
+Scheduling forms (lead 2026-12-11, 1.2.1 (d) from 1 family to 6): 35 draft items, a process's
+waiting time, which algorithm gives a run, how much shortest job first lowers the average wait,
+how many times round robin switches, and which process runs at a given time. All list `facts` and
+
+Reversed SQL forms (lead 2026-12-11, 1.3.2 (d) from 1 family to 3): 14 draft items, which
+condition gives a stated result and which town a join's WHERE clause names. All list `facts` and
+need individual human approval.
+
+Little Man Computer forms (lead 2026-12-11, 1.2.4 (c) from 1 family to 4): 21 draft items, an
+instruction's machine code, what a loop leaves in a mailbox and a missing input. All list `facts`
+and need individual human approval.
+
+Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
+two-branch recursion makes and the base value worked back from the output. All list `facts` and
+need individual human approval.
+
+Further recursion forms (lead 2026-12-15, 2.2.1 (b) from 3 families to 6): 21 draft items, the
+call that never reaches its base case, the calls still waiting when the base case starts, and
+the print order when each call prints after its recursive call. All list `facts` and need
+individual human approval.
+
+Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
+which parameter is byRef given the output and a missing argument worked back from the output.
+All list `facts` and need individual human approval.
+
+Further parameter and function forms (lead 2026-12-15, 2.2.1 (d) from 3 families to 6): 21
+draft items, a byRef procedure called twice with its arguments swapped, one function's result
+passed straight into another, and counting how many times a true-or-false function returns
+true. All list `facts` and need individual human approval.
+
+Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
+variables are local to a procedure, which variable stops a program because it is out of scope,
+and which of three procedures changes a global variable. All list `facts` and need individual
+human approval.
+
+Floating point forms (lead 2026-12-10, toward the 1.4.1 (h) ceiling of 4): 21 draft items, which
+mantissa moves (and how far) before adding, how much is lost when a sum is stored with extra
+mantissa bits cut off, and a sum given in denary. All list `facts` and need individual human
+approval.
+
+Items, strand 5a (scheduling algorithms, 1.2.1 (d)): 35 template items (5 templates), all draft.
+They cite OCR by location and quote the DfE line "the need for and functions of systems
+software". All 35 list `facts` and need individual human approval.
+Items, strand 5b (SQL, 1.3.2 (d)): 35 template items (5 templates), all draft, with the query in
+`code` as `sql` and the table as one prompt sentence (lead ruling 2026-12-09). They cite OCR by
+location and quote the DfE line on databases. All 35 list `facts` and need individual human
+approval. The app shows the query as an "SQL query" code block (F41, W37).
+
+Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all draft: run length
+encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
+stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
+list `facts` and need individual human approval.
+
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
+
+Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
+draft: linked-list traversal, insertion and deletion, and hash table placement and search with
+linear probing, each question stating its conventions. They cite OCR by location and quote the
+DfE line on complex data structures. All 35 list `facts` and need individual human approval.
+
+Linked list and hash table forms (lead 2026-12-15, toward 10 families on 1.4.2 (c)): 28 draft
+items, the wrong pointer in an alphabetical linked list, the start pointer after a new first item,
+how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
+two families to six. All 28 list `facts` and need individual human approval.
+
+Boolean rules forms (lead 2026-12-15, toward 10 families on 1.4.3 (c)): 14 draft items, which
+option distribution, association or De Morgan's laws turns an expression into, and, with one
+letter given, the values of the other two that show a student's misapplied rule is wrong, taking
+1.4.3 (c) from two families to four. All 14 list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
-Still `draft`; no items yet.
+Still `draft`.
+
+Items, strand B (complex numbers, B1 to B11): 132 draft items in
+`content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
+exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
+(`verify.mode: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
+
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.mode: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+sourcing record for individual review.
+
+Items, strand D (roots of polynomials, D1 and D2): 28 draft items in
+`content/items/alevel-further-maths/roots-of-polynomials/`, at least 3 per learning point, all
+quotes exact. All 28 are worked out by the maths engine from the coefficients
+(`verify.mode: "roots"`): 15 numeric and 13 worked maths. No multiple choice. D3 to D6 (series)
+are not written yet.
 
 ## Citation conventions (settled while sourcing the pilot)
 

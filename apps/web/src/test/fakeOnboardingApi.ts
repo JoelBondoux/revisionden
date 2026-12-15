@@ -14,10 +14,13 @@ export function fakeOnboardingApi(overrides: Partial<OnboardingApi> = {}): Onboa
     verifyLink: vi.fn(),
     updateChildSubject: vi.fn(),
     getChildSubjects: vi.fn(async () => []),
+    getSubjectViews: vi.fn(async () => []),
     addChildSubject: vi.fn(),
     removeChildSubject: vi.fn(async () => undefined),
     getMySubjects: vi.fn(async () => ({ enrolments: [], toCheckLater: 0 })),
     updateMySubject: vi.fn(),
+    addMySubject: vi.fn(),
+    removeMySubject: vi.fn(async () => undefined),
     getMe: vi.fn(async () => ({
       id: '00000000-0000-4000-8000-0000000000a1',
       nickname: 'NovaFox',

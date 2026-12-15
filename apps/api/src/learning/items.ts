@@ -12,11 +12,19 @@ import {
   type LearnItem,
   type MarkResult,
   type NumericKey,
+  liveExpectedAnswer,
+  type LiveAnswer,
+  type LiveVerify,
 } from '@revisionden/core';
 import { items } from '@revisionden/db';
 import { ApiError } from '../errors';
 import type { ItemAnswer, ItemBody } from './content-sync';
-import { UnreadableLineError, type ExpectedAnswer, type MathsEngine } from './maths-engine';
+import {
+  MathsEngineError,
+  UnreadableLineError,
+  type ExpectedAnswer,
+  type MathsEngine,
+} from './maths-engine';
 
 export type ItemRow = typeof items.$inferSelect;
 
@@ -141,7 +149,8 @@ export interface Unreadable {
 
 /**
  * Marks an answer. Maths working goes to the maths engine; long answers are not marked yet.
- * Null when it cannot be marked now: typed working with no maths engine (F12).
+ * Null when it cannot be marked now: typed working with no maths engine (F12), or with an engine
+ * that is too slow or cannot be reached (F43).
  */
 export async function markItem(
   row: ItemRow,
@@ -173,16 +182,25 @@ export async function markItem(
     case 'worked_maths': {
       if (typeof answer !== 'object' || answer === null || !('lines' in answer)) throw wrongShape();
       if (!engine) return null;
-      const verify = answerOf(row).verify ?? {};
-      const expected: ExpectedAnswer = {
-        ...(key as ExpectedAnswer),
-        ...(verify.form ? { form: verify.form as ExpectedAnswer['form'] } : {}),
-      };
+      // F47: the same reading content checking used (mode, e and real letters, an equation as
+      // an equation). Where the engine has no live check (a typed line or plane), unmarked.
+      const live = liveExpectedAnswer(
+        key as LiveAnswer,
+        (answerOf(row).verify ?? {}) as LiveVerify,
+      );
+      if (!live) return null;
+      const expected = live as ExpectedAnswer;
       let check;
       try {
         check = await engine.checkWorking((answer as { lines: string[] }).lines, expected);
       } catch (err) {
         if (err instanceof UnreadableLineError) return { unreadableLine: err.line };
+        // F43: too slow (past the time cap) or unreachable: unmarked, as with no engine (F12).
+        // Never a wrong mark, and nothing is saved.
+        if (err instanceof MathsEngineError) {
+          console.warn(`Typed working left unmarked: ${err.message}`);
+          return null;
+        }
         throw err;
       }
       const correct = check.finalAnswerCorrect && check.firstWrongLine === null;

@@ -12,6 +12,7 @@ import { clientKey, RETRY_AFTER_SECONDS, type Clock, type RateLimiter } from './
 import type { AppEnv } from './context';
 import { ensureParent } from './families';
 import { studentRoutes } from './routes/students';
+import { subjectCatalogueRoutes } from './routes/subjects';
 import { familyRoutes, recordActivity, studentActivity } from './routes/family';
 import { familyExport } from './routes/export';
 import { familyParentRoutes, removalNotice, removedFromFamily } from './routes/family-parents';
@@ -42,6 +43,7 @@ import {
 import { learnRoutes } from './routes/learn';
 import { flashcardRoutes } from './routes/flashcards';
 import { studentDailyRoutes } from './routes/daily';
+import { studentWhatsNewRoutes } from './routes/whats-new';
 import { studentMapRoutes } from './routes/map';
 import { studentRecallRoutes } from './routes/recall';
 import { parentRewardRoutes, studentRewardRoutes } from './routes/rewards';
@@ -229,6 +231,7 @@ export function createApp(deps: AppDeps) {
     reviewRoutes(deps.db, { ...deps.verification, now: () => deps.clock.now() }),
   );
 
+  app.route('/v1/subjects', subjectCatalogueRoutes(deps));
   app.route('/v1/error-reports', errorReportRoutes(deps));
   // L14: the lead's triage token (scoped machine credential); 404 when no token hash is set.
   app.route('/v1/triage', triageRoutes(deps));
@@ -259,6 +262,7 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/student/flashcards', flashcardRoutes(deps));
   app.route('/v1/student', studentMapRoutes(deps));
   app.route('/v1/student', studentDailyRoutes(deps));
+  app.route('/v1/student', studentWhatsNewRoutes(deps));
   app.route('/v1/student', studentRecallRoutes(deps));
   app.route('/v1/student', studentFriendRoutes(deps));
   app.route('/v1/student', reportRoutes(deps.db, 'student', deps.clock));

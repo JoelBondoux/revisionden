@@ -3,8 +3,14 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
+import {
+  ENGINE_COMPUTED_METHODS,
+  ENGINE_SOLUTION_METHODS,
+  liveExpectedAnswer,
+} from '../../packages/core/src/live-expected.ts';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -22,6 +28,7 @@ const FOLDERS = {
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
   standardResults: 'standard-results',
+  factTables: 'fact-tables',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -31,25 +38,22 @@ const SCHEMA_FOR = {
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
   standardResults: 'standardResults',
+  factTables: 'factTable',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+// Items whose answer the maths engine works out: the maths types, and multiple choice that carries
+// engine claims for its options (S7, verify.mode: "matrix").
+const engineWorked = (item) =>
+  MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 // Verify methods whose answer is a list of solutions, not one expression.
-const SOLUTION_METHODS = new Set(['solve', 'derivative_roots']);
+const SOLUTION_METHODS = new Set(ENGINE_SOLUTION_METHODS);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py). The verify block is sent as it is, under kind = method.
-const COMPUTED_METHODS = new Set([
-  'derivative',
-  'integral',
-  'compose',
-  'inverse',
-  'partial_fractions',
-  'derivative_roots',
-  'tangent',
-  'implicit_derivative',
-  'parametric_derivative',
-]);
+// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py, vectors.py).
+// The verify block is sent as it is, under kind = method. F47: one list, in packages/core
+// (live-expected.ts), shared with live marking.
+const COMPUTED_METHODS = new Set(ENGINE_COMPUTED_METHODS);
 
 async function filesUnder(dir) {
   try {
@@ -75,6 +79,7 @@ export async function loadContent(root) {
     diagrams: [],
     learnLinks: [],
     standardResults: [],
+    factTables: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -204,6 +209,44 @@ function standardResultErrors(content) {
   return errors;
 }
 
+/**
+ * Items that rely on fact rows (lead 2026-12-11), by row id in relies_on_facts and pinned by
+ * statement hash in verification.relies_on_fact_hashes. A row must exist and must not be held
+ * (no question may use a held row); a stored hash must match the row's current statement, so a
+ * reworded row makes the item stale; and a verified item needs every row verified (a verified row
+ * carries the owner's approval) and pinned.
+ */
+function factRowLinkErrors(content) {
+  const rows = new Map(
+    (content.factTables ?? []).flatMap(({ data }) => (data?.rows ?? []).map((r) => [r.id, r])),
+  );
+  const errors = [];
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const ids = Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [];
+    const hashes = item.verification?.relies_on_fact_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!ids.includes(id)) fail(`stores a hash for fact row ${id}, which it does not rely on`);
+    }
+    for (const id of ids) {
+      const row = rows.get(id);
+      if (!row) {
+        fail(`relies on unknown fact row ${id}`);
+        continue;
+      }
+      if (row.held === true) fail(`relies on fact row ${id}, which is held and may not be used`);
+      if (hashes[id] && hashes[id] !== factHash(row.statement)) {
+        fail(`fact row ${id} has changed since it was checked; re-run the review`);
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (row.verification?.status !== 'verified')
+        fail(`relies on fact row ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for fact row ${id}; re-run the review`);
+    }
+  }
+  return errors;
+}
+
 function* walkTopics(nodes) {
   for (const node of nodes ?? []) {
     yield node;
@@ -222,6 +265,11 @@ function schemaErrors(content, validators) {
           const extra = e.params?.missingProperty ?? e.params?.additionalProperty ?? '';
           errors.push({ file, id: data?.id, message: `${where} ${e.message} ${extra}`.trim() });
         }
+      }
+      // Said here, with the schema errors, because validation stops at them: the schema refuses a
+      // mode in verify.domain, and this is the message that says what to write instead.
+      if (kind === 'items') {
+        for (const message of modeErrors(data ?? {})) errors.push({ file, id: data?.id, message });
       }
     }
   }
@@ -248,6 +296,129 @@ function learningPoints(node, file, errors) {
     map.set(point.id, point.tier ?? null);
   }
   return map;
+}
+
+/**
+ * A-Level-only flags (lead, 2026-12-09, for S9's A-Level Physics tree): a leaf or learning point may
+ * be a_level_only only in an A-Level subject's tree; every learning point of an A-Level-only leaf is
+ * A-Level only too (as with higher_only); and a tree with any such flag records where the flags
+ * came from and whether a person has checked them in level_flags.
+ */
+function levelErrors(content) {
+  const errors = [];
+  const levels = new Map(content.subjects.map(({ data }) => [data.id, data.level]));
+  for (const { file, data: tree } of content.topicTrees) {
+    const level = levels.get(tree.subject);
+    const fail = (id, message) => errors.push({ file, id, message });
+    let flagged = false;
+    for (const node of walkTopics(tree.topics)) {
+      const points = node.learning_points ?? [];
+      const marked = [node.a_level_only ? node.id : null]
+        .concat(points.filter((p) => p.a_level_only).map((p) => p.id))
+        .filter(Boolean);
+      if (marked.length) flagged = true;
+      if (marked.length && level !== 'A-Level') {
+        for (const id of marked) {
+          fail(id, `${id} is A-Level only, but ${tree.subject} is a ${level} subject`);
+        }
+      }
+      if (node.a_level_only) {
+        for (const p of points.filter((p) => !p.a_level_only)) {
+          fail(node.id, `${node.id} is A-Level only, so learning point ${p.id} needs a_level_only`);
+        }
+      }
+    }
+    if (flagged && !tree.level_flags) {
+      fail(tree.id, `${tree.id} has A-Level-only topics, so it needs level_flags`);
+    }
+  }
+  return errors;
+}
+
+/** Every topic node with whether it, or an ancestor, is combined only or separate only. */
+function* walkWithFlags(nodes, inherited = { combined: false, separate: false }) {
+  for (const node of nodes) {
+    const flags = {
+      combined: inherited.combined || node.combined_only === true,
+      separate: inherited.separate || node.separate_only === true,
+    };
+    yield { node, flags };
+    if (node.children) yield* walkWithFlags(node.children, flags);
+  }
+}
+
+/**
+ * Combined Science (docs/design/combined-science-schema.md). A subject with draws_on is built
+ * from other subjects' trees and has none of its own; combined_only topics are in Combined
+ * Science but in no separate science, and cite the combined document.
+ */
+function combinedErrors(content) {
+  const errors = [];
+  const subjects = new Map(content.subjects.map(({ file, data }) => [data.id, { file, data }]));
+  const treesBySubject = new Map();
+  for (const { data } of content.topicTrees) {
+    if (!treesBySubject.has(data.subject)) treesBySubject.set(data.subject, new Set());
+    treesBySubject.get(data.subject).add(data.board);
+  }
+  const drawnOn = new Set();
+  for (const { file, data: subject } of content.subjects) {
+    if (!subject.draws_on) continue;
+    const fail = (message) => errors.push({ file, id: subject.id, message });
+    for (const id of subject.draws_on) {
+      drawnOn.add(id);
+      if (id === subject.id) {
+        fail(`${subject.id} may not draw on itself`);
+        continue;
+      }
+      const other = subjects.get(id)?.data;
+      if (!other) {
+        fail(`${subject.id} draws on ${id}, which does not exist`);
+        continue;
+      }
+      if (other.level !== subject.level) {
+        fail(`${id} is ${other.level}, not ${subject.level}`);
+      }
+      if (other.draws_on) fail(`${id} draws on other subjects itself, so it cannot be drawn on`);
+      for (const board of subject.boards) {
+        if (!treesBySubject.get(id)?.has(board.board)) {
+          fail(`${id} has no ${board.board} topic tree`);
+        }
+        const offered = new Set(other.boards.find((b) => b.board === board.board)?.tiers ?? []);
+        for (const tier of board.tiers ?? []) {
+          if (!offered.has(tier)) fail(`tier ${tier} on ${board.board} is not offered by ${id}`);
+        }
+      }
+    }
+  }
+  for (const { file, data: tree } of content.topicTrees) {
+    const fail = (id, message) => errors.push({ file, id, message });
+    if (subjects.get(tree.subject)?.data.draws_on) {
+      fail(tree.id, `${tree.subject} draws on other subjects, so it has no topic tree`);
+    }
+    let hasCombinedOnly = false;
+    for (const { node, flags } of walkWithFlags(tree.topics)) {
+      if (!flags.combined) continue;
+      hasCombinedOnly = true;
+      if (flags.separate) fail(node.id, `${node.id} is both combined only and separate only`);
+      for (const point of node.learning_points ?? []) {
+        if (point.separate_only) {
+          fail(node.id, `learning point ${point.id} is separate only under a combined only topic`);
+        }
+      }
+      const url = tree.combined_specification?.url;
+      if (!node.children && url && !node.citations.some((c) => c.url === url)) {
+        fail(node.id, `${node.id} is combined only, so it needs a citation of ${url}`);
+      }
+    }
+    if (!hasCombinedOnly) continue;
+    if (!drawnOn.has(tree.subject)) {
+      fail(tree.id, `no subject draws on ${tree.subject}, so it can have no combined only topics`);
+    }
+    if (!tree.combined_specification) {
+      fail(tree.id, `${tree.id} has combined only topics, so it needs combined_specification`);
+    }
+  }
+  return errors;
 }
 
 function linkErrors(content) {
@@ -287,7 +458,7 @@ function linkErrors(content) {
     }
     for (const node of walkTopics(data.topics)) {
       claim(node.id, file);
-      topics.set(node.id, { leaf: !node.children });
+      topics.set(node.id, { leaf: !node.children, tree: data });
       if (node.learning_points) points.set(node.id, learningPoints(node, file, errors));
     }
   }
@@ -297,6 +468,19 @@ function linkErrors(content) {
     const fail = (message) => errors.push({ file, id: item.id, message });
     if (!topic) fail(`topic ${item.topic} does not exist`);
     else if (!topic.leaf) fail(`topic ${item.topic} must be a leaf topic`);
+    // S8 (lead ruling 2026-12-08): Higher-only flags read from page images are provisional until
+    // a person has checked them, and until then nothing in that tree is released.
+    if (topic?.tree.tier_flags === 'provisional' && item.verification?.status === 'verified') {
+      fail(`the tier flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
+    // Lead, 2026-12-09 (S9): A-Level-only flags read from bold text wait for a person's check the
+    // same way.
+    if (
+      topic?.tree.level_flags?.status === 'provisional' &&
+      item.verification?.status === 'verified'
+    ) {
+      fail(`the level flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
     if (declared && !item.learning_point) {
@@ -321,12 +505,19 @@ function linkErrors(content) {
     if (item.type === 'multiple_choice' && item.answer.option >= item.options.length) {
       fail(`answer option ${item.answer.option} is not one of the ${item.options.length} options`);
     }
-    if (MATHS_TYPES.has(item.type) && !item.checked_by.includes('maths-engine')) {
+    if (engineWorked(item) && !item.checked_by.includes('maths-engine')) {
       fail('checked_by must include maths-engine for maths items');
+    }
+    if (item.type === 'multiple_choice' && item.verify) {
+      if (item.verify.options.length !== item.options.length) {
+        fail(`verify.options needs claims for each of the ${item.options.length} options`);
+      }
     }
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
-    if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
+    if (item.type === 'numeric') {
+      [...roundingErrors(item), ...formErrors(item), ...alsoAcceptErrors(item)].forEach(fail);
+    }
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
@@ -370,6 +561,23 @@ const ACCURACY = /decimal place|significant figure|nearest whole number|\bd\.p\.
 // figure", "a mass is 4.6 kg, correct to 1 decimal place") do not count.
 const ASKS_FOR_ROUNDING =
   /\b(?:give|write|leave|round|answers?)\b[^.?!]*?\bto\b[^.?!]*?(?:decimal place|significant figure|nearest whole number|\bd\.p\.|\bs\.f\.)/i;
+
+/** The stored value with its sign changed, as written ("4" -> "-4", "-2.5" -> "2.5"). */
+const negated = (value) => (value.startsWith('-') ? value.slice(1) : `-${value}`);
+
+/**
+ * F53 (owner ruling): answer.also_accept lists other values marked right with a note. For now each
+ * must be exactly the negative of answer.value, written the same way ("-4" for "4").
+ */
+export function alsoAcceptErrors(item) {
+  const value = String(item.answer.value).trim();
+  return (item.answer.also_accept ?? [])
+    .filter((entry) => String(entry.value).trim() !== negated(value) || Number(value) === 0)
+    .map(
+      (entry) =>
+        `answer.also_accept value ${entry.value} must be the negative of answer.value ${value} (${negated(value)})`,
+    );
+}
 
 /** A rounded numeric answer: the question says so, the answer says how, and its value is written so. */
 function roundingErrors(item) {
@@ -418,6 +626,17 @@ function askedForm(prompt) {
   return ASKS_FOR_FORM.find(([, asks]) => asks.test(text))?.[0] ?? null;
 }
 
+/**
+ * One field, one meaning: verify.mode switches the maths engine's mode (complex); verify.domain is
+ * a set of values (the interval an inverse or an integral is meant on). A mode written in
+ * verify.domain is refused, with where it goes.
+ */
+export function modeErrors(item) {
+  const domain = item.verify?.domain;
+  if (typeof domain !== 'string') return [];
+  return [`verify.domain is a set of values, not a mode: write verify.mode: "${domain}"`];
+}
+
 /** A numeric answer in a form: the question asks for it, the answer says so, and is in it. */
 function formErrors(item) {
   const asked = askedForm(item.prompt);
@@ -463,12 +682,18 @@ const wordCount = (text) => text.trim().split(/\s+/).length;
 // Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
 // document (by publisher or by web address) is cited by location only, never quoted. Lead ruling
 // 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR grants no permission to republish its
-// specifications, so OCR documents are cited the same way.
+// specifications, so OCR documents are cited the same way. Lead ruling 2026-12-08 (S8,
+// docs/research/aqa-terms-2026-12.md): AQA's terms forbid download or storage beyond personal use
+// and any AI-related use, so AQA documents are cited the same way too.
 const BOARD_PUBLISHER = /pearson|edexcel|\bocr\b/i;
 const BOARD_HOST = /(^|\.)(pearson\.com|ocr\.org\.uk)$/i;
+const AQA_PUBLISHER = /\baqa\b/i;
+const AQA_HOST = /(^|\.)aqa\.org\.uk$/i;
+const hostMatches = (c, pattern) => URL.canParse(c.url) && pattern.test(new URL(c.url).hostname);
+const isAqaCitation = (c) => AQA_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, AQA_HOST);
 export function isBoardOwnedCitation(c) {
-  if (BOARD_PUBLISHER.test(c.publisher ?? '')) return true;
-  return URL.canParse(c.url) && BOARD_HOST.test(new URL(c.url).hostname);
+  if (BOARD_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, BOARD_HOST)) return true;
+  return isAqaCitation(c);
 }
 const isLocation = (c) => c.source_type === 'location';
 
@@ -486,7 +711,7 @@ function requiredChecks(kind, data) {
   // Extended answers have no single answer: blind marking of three exemplars replaces it.
   const blind = data.type === 'extended_answer' ? 'blind-marking' : 'blind-answer';
   const checks = ['grounded-writing', 'quote-check', blind, 'adversarial-review', 'schema'];
-  if (MATHS_TYPES.has(data.type)) checks.push('maths-engine');
+  if (engineWorked(data)) checks.push('maths-engine');
   // Exact checks (scripts/verify/exact) for the facts an item names in its exact block.
   if (data.exact?.quantity) checks.push('units');
   if (data.exact?.chemical_equation) checks.push('chemical-equation');
@@ -561,7 +786,9 @@ function citationRuleErrors(c) {
   }
   if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
     errors.push(
-      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+      isAqaCitation(c)
+        ? 'AQA sources are cited by location only, with no quote (lead ruling 2026-12-08)'
+        : 'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
     );
   }
   if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
@@ -685,6 +912,10 @@ function versioned(content) {
   for (const { file, data } of content.standardResults ?? []) {
     for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
   }
+  // So is each fact row, by its row id.
+  for (const { file, data } of content.factTables ?? []) {
+    for (const r of data.rows ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -729,29 +960,34 @@ function engineValue(answer) {
  * Content checking and live marking must agree: each worked item's model answer, typed as one
  * line, has to pass the same check a learner's answer gets (form and subject included), and so
  * does the answer written another way (the engine writes it), while a near miss must fail. An
- * answer that is itself an equation is marked another way and is not checked here.
+ * answer that is itself an equation (a line, a circle) is marked as an equation in any form.
  */
 export function liveAnswerChecks(items) {
   const checks = [];
   for (const item of items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
-    if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.domain === 'complex') continue;
-    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-    const expected = { expression: answer.expression };
-    if (form) expected.form = form;
-    if (answer.subject) expected.subject = answer.subject;
-    // The reading content checking used (A-Level methods: e is Euler's number, letters are
-    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
-    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    if (answer.expression === undefined) continue;
+    // The reading content checking used. Live marking must be sent the same options on
+    // /check-working: expected.mode for an item in one of the engine's modes (S7: complex,
+    // matrix), or expected.euler and .real for the A-Level methods (e is Euler's number, letters
+    // are real).
+    const live =
+      verify.mode !== undefined
+        ? { mode: verify.mode }
+        : COMPUTED_METHODS.has(verify.method)
+          ? { euler: true, real: true }
+          : {};
+    // F47: the expected answer live marking sends (core liveExpectedAnswer), so the two agree. Null
+    // where the engine has no live check (a complex-mode equation, a typed line or plane).
+    const expected = liveExpectedAnswer(answer, verify);
+    if (expected === null) continue;
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
       lines: [answer.expression],
       live,
-      expected: { ...expected, ...live },
+      expected,
     });
   }
   return checks;
@@ -761,14 +997,29 @@ export function liveAnswerChecks(items) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
-    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
-    const complex = item.verify?.domain === 'complex';
-    if (item.type === 'numeric') {
+    // Complex mode and matrices (S7): only items that opt in are read that way.
+    const complex = item.verify?.mode === 'complex';
+    const roots = item.verify?.mode === 'roots';
+    const matrix = item.verify?.mode === 'matrix';
+    if (item.type === 'multiple_choice' && item.verify) {
+      // The engine must prove the keyed option and prove every other option wrong.
+      const check = { id: item.id, kind: 'matrix_choice' };
+      if (item.verify.where) check.where = item.verify.where;
+      checks.push({ ...check, options: item.verify.options, answer: item.answer.option });
+    } else if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : (method ?? 'value'),
-        ...(complex ? { expression: item.verify.expression } : fields),
+        kind: complex
+          ? 'complex_value'
+          : matrix
+            ? 'matrix_value'
+            : roots
+              ? 'roots_value'
+              : (method ?? 'value'),
+        ...(complex || matrix || roots ? { expression: item.verify.expression } : fields),
+        // F47: the vectors or matrices the question names (matrix mode only).
+        ...(matrix && item.verify.where ? { where: item.verify.where } : {}),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -787,8 +1038,46 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (roots) {
+        // Roots of polynomials (S7): the answer is plain notation; an answer with an = sign is an
+        // equation, right when it is the expected polynomial = 0 times any number but 0.
+        checks.push({
+          id: item.id,
+          kind: 'roots_expression',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'roots', expression: verify.expression },
+          });
+        }
+        continue;
+      }
+      if (matrix) {
+        // F47: the vectors or matrices the question names go with its expression.
+        const names = verify.where ? { where: verify.where } : {};
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          ...names,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'matrix', expression: verify.expression, ...names },
+          });
+        }
+        continue;
+      }
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -806,6 +1095,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { mode: 'complex', solutions: answer.solutions }
+              : { mode: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {
@@ -819,14 +1117,16 @@ export function mathsChecks(items) {
           ...(verify.real ? { real: true } : {}),
           ...(verify.euler ? { euler: true } : {}),
         });
-        expected = { solutions: answer.solutions };
+        // The steps are read the way the answer was: e as Euler's number where the item says so.
+        expected = { solutions: answer.solutions, ...(verify.euler ? { euler: true } : {}) };
         if (answer.form) expected.form = answer.form;
       } else if (COMPUTED_METHODS.has(verify.method)) {
         const { method, ...fields } = verify;
         const check = { id: item.id, kind: method, ...fields };
         if (SOLUTION_METHODS.has(method)) {
           check.solutions = answer.solutions;
-          expected = { solutions: answer.solutions };
+          // An A-Level method: its steps are read with e as Euler's number and real letters.
+          expected = { solutions: answer.solutions, euler: true, real: true };
         } else {
           check.answer = answer.expression;
           if (answer.subject) check.subject = answer.subject;
@@ -938,9 +1238,13 @@ export async function validateContent(content, { checkMaths, validators = create
   if (errors.length) return errors;
   errors.push(
     ...linkErrors(content),
+    ...combinedErrors(content),
+    ...levelErrors(content),
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
+    ...factTableErrors(content, { citationRuleErrors }),
+    ...factRowLinkErrors(content),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);

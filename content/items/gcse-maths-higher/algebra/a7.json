@@ -665,6 +665,7 @@
   },
   {
     "id": "gcse-maths-h-a7-0108",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 2,
@@ -758,6 +759,7 @@
   },
   {
     "id": "gcse-maths-h-a7-0109",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 2,
@@ -851,6 +853,7 @@
   },
   {
     "id": "gcse-maths-h-a7-0110",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "worked_maths",
     "difficulty": 2,
@@ -1111,6 +1114,7 @@
   },
   {
     "id": "gcse-maths-h-a7-0113",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "flashcard",
     "difficulty": 1,
@@ -1195,6 +1199,7 @@
   },
   {
     "id": "gcse-maths-h-a7-0201",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "worked_maths",
     "difficulty": 4,

@@ -94,7 +94,11 @@ async function seedStudy(ctx: TestContext, studentId: string) {
 describe('GET /v1/student/stats', () => {
   it('gives the student their own week with XP per day, accuracy and personal bests', async () => {
     ctx = await createTestContext();
-    const { studentId, headers } = await ctx.familyStudent('stats_kid');
+    // Study figures count the subjects taken for study (F36).
+    const { studentId, headers } = await ctx.familyStudent('stats_kid', [
+      'gcse-maths',
+      'gcse-physics',
+    ]);
     await seedStudy(ctx, studentId);
 
     const res = await ctx.app.request('/v1/student/stats?period=week', { headers });
@@ -159,7 +163,10 @@ describe('GET /v1/students/:id/stats and /dashboard (parent)', () => {
 
   it('builds the parent dashboard for this week', async () => {
     ctx = await createTestContext();
-    const { studentId, parent } = await ctx.familyStudent('stats_kid');
+    const { studentId, parent } = await ctx.familyStudent('stats_kid', [
+      'gcse-maths',
+      'gcse-physics',
+    ]);
     await seedStudy(ctx, studentId);
     await ctx.db.insert(aiUsage).values({
       studentId,

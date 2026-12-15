@@ -219,6 +219,9 @@ export const students = pgTable(
     // L13: a tester account (an adult testing the app), set only in the operator console. Its bug
     // reports earn no XP or Bug Hunter steps, and Not-a-bug outcomes never rest its bug button.
     tester: boolean('tester').notNull().default(false),
+    // W10: when the student last opened "What's new for you"; unset until then (created_at
+    // stands in). Only this time is kept, never what they looked at.
+    whatsNewSeenAt: timestamp('whats_new_seen_at', { withTimezone: true }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -411,11 +414,18 @@ export const enrolments = pgTable(
     // other is the child's own.
     parentTargetGrade: text('parent_target_grade'),
     studentTargetGrade: text('student_target_grade'),
+    // F36: 'study' counts in grading; 'interest' never does (no targets, no predicted grade, not in
+    // study effort figures) but earns rewards as normal. Only a parent sets or changes it; a pupil
+    // can only add interest subjects.
+    kind: text('kind', { enum: ['study', 'interest'] })
+      .notNull()
+      .default('study'),
     createdAt: createdAt(),
   },
   (t) => [
     primaryKey({ columns: [t.studentId, t.subjectId] }),
     check('enrolments_tier_values', sql`${t.tier} in ('foundation', 'higher', 'none', 'not_sure')`),
+    check('enrolments_kind_values', sql`${t.kind} in ('study', 'interest')`),
   ],
 );
 
@@ -561,9 +571,25 @@ export const topics = pgTable(
     }),
     // Added by workstream F2: order in the topic tree (specification order) for the topic map.
     position: integer('position').notNull().default(0),
+    // F39 (Combined Science): in the separate science only, or in Combined Science only; a mark
+    // on a topic applies to every topic below it (set by content sync).
+    separateOnly: boolean('separate_only').notNull().default(false),
+    combinedOnly: boolean('combined_only').notNull().default(false),
   },
   (t) => [index('topics_subject_board_idx').on(t.subjectId, t.board)],
 );
+
+/**
+ * F39: a subject with `draws_on` in content/subjects (for example Combined Science) and the
+ * subjects whose topics make up its view, in display order. Synced from content/; code reads
+ * this, never a subject id.
+ */
+export const subjectViews = pgTable('subject_views', {
+  subjectId: text('subject_id').primaryKey(),
+  drawsOn: jsonb('draws_on').$type<string[]>().notNull(),
+  /** F40: the subject's award from content (`double` for GCSE Combined Science), else null. */
+  award: text('award'),
+});
 
 export const items = pgTable(
   'items',
@@ -595,6 +621,14 @@ export const items = pgTable(
     // Added by workstream F30: true when the item, its learning point or its topic is for the
     // Higher tier only (content `tier` / `higher_only`). Foundation pupils are never served one.
     higherOnly: boolean('higher_only').notNull().default(false),
+    // F39: from the item's topic (and those above it) and its learning point. A Combined pupil
+    // never gets a separate-only item; a separate-science pupil never gets a combined-only one.
+    separateOnly: boolean('separate_only').notNull().default(false),
+    combinedOnly: boolean('combined_only').notNull().default(false),
+    // W10: when content sync first saw the item as verified (cleared when it stops being
+    // verified, set again when it returns). "What's new for you" lists topics with items newer
+    // than the student's last look. Items verified before W10 are backfilled to 2000-01-01.
+    servableSince: timestamp('servable_since', { withTimezone: true }),
   },
   (t) => [
     index('items_topic_id_idx').on(t.topicId),
