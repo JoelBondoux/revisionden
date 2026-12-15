@@ -713,10 +713,14 @@ the strand asks.
 - **No vector twice.** No two items give the engine the same vector, and at most two rest on a
   3-4-5 triangle or a multiple of it (a test holds both). Lengths are spread over other exact
   values (13, 17, 25, 26) and rounded ones.
-- **Three dimensions under J1.** The quote stored for J1 in the topic tree reads "Use vectors in two
-  dimensions"; the leaf (verified in the topic tree PR) is titled for two and three dimensions.
-  Items in three dimensions cite that leaf. A reviewer may want the quote lengthened in the tree;
-  that is a tree change, not made here.
+- **Three dimensions under J1.** The DfE statement for J1 reads "[Use vectors in two dimensions]
+  and in three dimensions": the square brackets are the document's own mark for the part also
+  required at AS, so the statement straddles a bracket. The nine J1 items quote the whole
+  statement, brackets included, exactly as the document gives it (owner's review, 2026-12-15); it
+  passes the quote check exactly. The topic tree's J1 leaf is already titled "Vectors in two and
+  three dimensions" but still stores the first part only ("Use vectors in two dimensions"), under
+  the tree's rule that quotes leave the brackets out. Lengthening it is a tree change, left to the
+  lead.
 - **Not on this course, so not asked:** the scalar (dot) product and the equation of a line.
 - **Quotes.** 48 of 48 exact against the DfE document. No Pearson document was opened or quoted,
   and no item names the board.

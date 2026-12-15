@@ -243,7 +243,7 @@
     "verify": { "expression": "norm(-2*a)", "mode": "matrix", "where": { "a": "[[5], [-12]]" } },
     "marks": 2,
     "hint": "Multiplying a vector by a number multiplies its length by the size of that number. A length is never negative.",
-    "explanation": "-2a = -10i + 24j, and |-10i + 24j| = √(100 + 576) = √676. This is 2 times |a| = 13.",
+    "explanation": "-2a = -10i + 24j, and |-10i + 24j| = √(100 + 576) = √676. Since |a| = 13, |-2a| = 2 × 13 = 26.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
     "checked_by": ["maths-engine", "author"],
     "facts": [

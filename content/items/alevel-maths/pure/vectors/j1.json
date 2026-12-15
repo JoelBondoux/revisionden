@@ -32,7 +32,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -55,7 +55,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:07Z",
+          "at": "2026-12-15T17:48:30Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -94,7 +94,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -117,7 +117,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:08Z",
+          "at": "2026-12-15T17:48:32Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -162,7 +162,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -185,7 +185,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:10Z",
+          "at": "2026-12-15T17:48:33Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -230,7 +230,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -253,7 +253,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:11Z",
+          "at": "2026-12-15T17:48:34Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -288,7 +288,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -311,7 +311,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:12Z",
+          "at": "2026-12-15T17:48:35Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -340,7 +340,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -363,7 +363,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:13Z",
+          "at": "2026-12-15T17:48:36Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -398,7 +398,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -421,7 +421,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:15Z",
+          "at": "2026-12-15T17:48:37Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -459,7 +459,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -482,7 +482,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:16Z",
+          "at": "2026-12-15T17:48:38Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -521,7 +521,7 @@
         "document_ref": "DFE-00706-2014 (April 2016)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
         "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
-        "quote": "Use vectors in two dimensions",
+        "quote": "[Use vectors in two dimensions] and in three dimensions",
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
@@ -544,7 +544,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:31:18Z",
+          "at": "2026-12-15T17:48:39Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
