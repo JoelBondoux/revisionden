@@ -33,9 +33,6 @@ MAX_VALUE = 1e100         # a value above this is refused before any exact work
 MAX_EXACT_DIGITS = 2000   # a Newton-Raphson fraction longer than this is not followed
 PRECISION = 60            # significant figures a non-fraction trapezium estimate is settled to (twice)
 TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not decided
-# The keys that make an answer a number to compare as one (content_check.ROUNDING; it imports this
-# module, so the names are repeated here and a test holds the two together).
-ROUNDING = ("tolerance", "decimal_places", "significant_figures")
 MAX_WORKING = 1000        # significant figures SymPy may use to get the figures asked for
 SEEN = Rational(1, 10**48)      # what 50 significant figures show of an exact value, with margin
 MAX_ROUNDED_EXACT = 10**40      # rounding is decided on 50 significant figures (content_check)
@@ -159,7 +156,9 @@ def _comparable(value: Expr, check: dict, numeric: bool | None = None) -> Expr:
 def trapezium_value(check: dict) -> Expr:
     ordinates, width = _ordinates(check)
     value = width / 2 * (ordinates[0] + ordinates[-1] + 2 * sum(ordinates[1:-1], S.Zero))
-    if value.is_Rational or not any(key in check for key in ROUNDING):
+    # Only a rounding needs the estimate as figures. A tolerance is compared against the exact
+    # estimate (ordinates e and e give exactly e), like an answer with no rounding at all.
+    if value.is_Rational or not ("decimal_places" in check or "significant_figures" in check):
         return _comparable(value, check)
     # Surds and logarithms that nearly cancel: the estimate is settled to figures that are right
     # (or refused) before the shared rounding, which works on 50 figures, sees it.

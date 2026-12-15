@@ -283,11 +283,6 @@ def test_a_surd_estimate_that_nearly_cancels_is_settled_before_it_is_rounded():
     assert wrong(trapezium("0." + "0" * 45 + "501", decimal_places=48, **table))
 
 
-def test_the_rounding_keys_are_the_ones_content_checking_uses():
-    from app import content_check, numerical
-    assert numerical.ROUNDING == content_check.ROUNDING
-
-
 # --- fourth pass (Codex on #957): an exact value closer to a boundary than the rounding sees ------
 
 def test_an_exact_value_too_close_to_a_rounding_boundary_is_not_decided():
@@ -374,3 +369,19 @@ def test_fractions_that_grow_too_long_are_refused():
     for rounding in ({}, {"decimal_places": 10}):
         result = newton("2.0945514815", steps=10, **fields, **rounding)
         assert refused(result) and "too long" in result["error"], result
+
+
+# --- Codex on the train for #957: a tolerance is compared against the exact estimate ---------------
+
+def test_a_tolerance_is_compared_against_the_exact_estimate_not_an_approximation():
+    # Ordinates e and e, width 1: the estimate is exactly e. Settling it to 120 figures before a
+    # tolerance of 0 rejected "e" and accepted the 120-figure decimal.
+    table = {"ordinates": ["e", "e"], "width": "1"}
+    assert trapezium("e", tolerance=0, **table)["ok"]
+    approx = "2.71828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642742746639193200305992181741359662904357290033429526059563"
+    assert not trapezium(approx[:122], tolerance=0, **table)["ok"]
+    assert not trapezium(approx, tolerance=0, **table)["ok"]
+    assert trapezium("2.718", tolerance=0.001, **table)["ok"]
+    assert wrong(trapezium("2.72", tolerance=0.001, **table))
+    assert trapezium("e", **table)["ok"]                                # compared exactly
+    assert trapezium("2.718", decimal_places=3, **table)["ok"]           # rounding still settles
