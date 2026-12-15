@@ -1081,12 +1081,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fact-check. None is verified: the list has not been signed off by the owner, and the quote and
   fact-check routes need model checks that have not been run (no model-paid run without a
   recorded owner approval).
+- A-Level Further Maths items, typed second order and coupled solutions (S7, 2026-12-15): 19 more
+  draft items in the same folder (I4-0009 to I4-0015, I5-0008 to I5-0010, I7-0010 to I7-0012,
+  I8-0008 to I8-0010, I9-0008 to I9-0010), so strand I has 84 items and 22 learning points. Each
+  asks for a general or particular solution typed as an expression and is checked by the
+  engine's `second_order_equation` or `coupled_equations` check, which puts the answer into the
+  equation; no value is typed in for it. Each key was also checked with a computer algebra
+  system, and the engine refuses each key plus 1. No blind answer, adversarial review or fact
+  check was run.
 - A-Level Further Maths items, differential equations (S7, 2026-12-11): 65 draft items for I1 to
   I9 in `content/items/alevel-further-maths/differential-equations/`, 19 learning points, each
   item with a hint and an explanation. The 20 first order items are checked by the maths engine
   substituting the answer into the equation. The second order topics are only partly
   engine-checked (they were written before the engine's second order and coupled checks, and
-  none asks for a typed solution; typed items that use those checks follow separately): 4 auxiliary equations are solved by the
+  none asks for a typed solution): 4 auxiliary equations are solved by the
   engine, 20 numeric answers are arithmetic it evaluates, and 21 multiple-choice items are
   listed for individual review. Every key was checked with a computer algebra system when
   written. No blind answer, adversarial review or fact check was run. Detail:

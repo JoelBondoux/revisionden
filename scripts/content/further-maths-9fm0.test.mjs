@@ -225,6 +225,25 @@ test('first order differential equations (I1 to I3) are checked by substituting 
   }
 });
 
+test('typed second order and coupled solutions (I4 to I9) are put into the equation by the engine', () => {
+  const typed = differential().filter(
+    (data) => data.type === 'worked_maths' && /-i[4-9]$/.test(data.topic) && data.answer.expression,
+  );
+  assert.ok(typed.length >= 19, `only ${typed.length} typed solutions in I4 to I9`);
+  for (const data of typed) {
+    // No typed-in value: the engine substitutes the answer and counts the arbitrary constants,
+    // or checks the two conditions (or starting values) fix exactly this solution.
+    const method = data.topic.endsWith('-i9') ? 'coupled_equations' : 'second_order_equation';
+    assert.equal(data.verify.method, method, data.id);
+    assert.equal(data.verify.expression, undefined, data.id);
+  }
+  for (const topic of ['i4', 'i5', 'i7', 'i8', 'i9'])
+    assert.ok(
+      typed.some((data) => data.topic === `alevel-fm-core-${topic}`),
+      `no typed solution in ${topic}`,
+    );
+});
+
 const polar = () =>
   items.filter(({ data }) => strandOf(data.topic) === 'G').map(({ data }) => data);
 
@@ -279,7 +298,11 @@ test('the engine refuses a wrong answer to every typed calculus, vectors, polar,
     .map((data) => {
       const answer = { ...data.answer };
       if (answer.value !== undefined) answer.value = `${answer.value} + 1/8`;
-      if (answer.expression !== undefined) answer.expression = `2*(${answer.expression})`;
+      // Twice a general solution of an equation with 0 on the right is still its general solution,
+      // so those answers are changed by adding 1 (none of these equations has a zero constant term).
+      const linear = ['second_order_equation', 'coupled_equations'].includes(data.verify.method);
+      if (answer.expression !== undefined)
+        answer.expression = linear ? `(${answer.expression}) + 1` : `2*(${answer.expression})`;
       if (answer.solutions !== undefined) answer.solutions = answer.solutions.slice(1).concat('7');
       // A changed number is no longer in the form or rounding the question asked for.
       for (const key of ['form', 'significant_figures', 'decimal_places']) delete answer[key];

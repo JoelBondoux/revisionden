@@ -522,5 +522,319 @@
         }
       ]
     }
+  },
+  {
+    "id": "alevel-fm-i9-0008",
+    "topic": "alevel-fm-core-i9",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-i9-lp-solve-a-coupled-pair",
+    "expected_seconds": 300,
+    "prompt": "Two quantities x and y satisfy dx/dt = x + 2y and dy/dt = 3x + 2y. By eliminating y, find the general solution for x. Give x in terms of t, using A and B for the arbitrary constants.",
+    "answer": {
+      "expression": "A*e^(4*t) + B*e^(-t)",
+      "subject": "x"
+    },
+    "verify": {
+      "method": "coupled_equations",
+      "matrix": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ],
+      "find": "x"
+    },
+    "marks": 5,
+    "mark_scheme": [
+      "M1 for differentiating one equation",
+      "M1 for eliminating y and dy/dt",
+      "A1 for the second order equation in x",
+      "M1 for solving its auxiliary equation",
+      "A1 for the general solution for x"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = dx/dt + 2 dy/dt = dx/dt + 6x + 4y. From the first equation 2y = dx/dt - x, so 4y = 2 dx/dt - 2x. So d²x/dt² - 3 dx/dt - 4x = 0. The auxiliary equation m² - 3m - 4 = 0 gives m = 4 or m = -1, so x = Ae^(4t) + Be^(-t).",
+    "hint": "Differentiate the first equation, then use both equations to remove y and dy/dt. You get a second order equation in x alone.",
+    "relies_on": [
+      "alevel-further-maths-result-coupled-first-order-equations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). The key and the matching function for the other variable satisfy both equations for every A and B (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:35Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (coupled_equations)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0009",
+    "topic": "alevel-fm-core-i9",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-i9-lp-solve-a-coupled-pair",
+    "expected_seconds": 300,
+    "prompt": "Two quantities x and y satisfy dx/dt = 2y and dy/dt = -2x. When t = 0, x = 0 and y = 3. Find x in terms of t.",
+    "answer": {
+      "expression": "3*sin(2*t)",
+      "subject": "x"
+    },
+    "verify": {
+      "method": "coupled_equations",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "-2",
+          "0"
+        ]
+      ],
+      "find": "x",
+      "initial": {
+        "at": "0",
+        "values": [
+          "0",
+          "3"
+        ]
+      }
+    },
+    "marks": 5,
+    "mark_scheme": [
+      "M1 for differentiating one equation and eliminating the other variable",
+      "A1 for a second order equation in one variable",
+      "M1 for its general solution",
+      "M1 for using both starting values",
+      "A1 for the answer"
+    ],
+    "explanation": "Differentiate the first equation: d²x/dt² = 2 dy/dt = -4x, so x = A cos 2t + B sin 2t. At t = 0, x = 0 gives A = 0. Also dx/dt = 2y, which is 6 at t = 0; and dx/dt = 2B cos 2t is 2B at t = 0, so B = 3. So x = 3 sin 2t.",
+    "hint": "Differentiate the first equation and use the second to get an equation in x alone. The starting value of y gives you dx/dt at t = 0.",
+    "relies_on": [
+      "alevel-further-maths-result-coupled-first-order-equations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). The key and the matching function for the other variable satisfy both equations and both starting values (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:36Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (coupled_equations)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i9-0010",
+    "topic": "alevel-fm-core-i9",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-i9-lp-solve-a-coupled-pair",
+    "expected_seconds": 300,
+    "prompt": "Two quantities x and y satisfy dx/dt = 2y and dy/dt = -2x. When t = 0, x = 0 and y = 3. Find y in terms of t.",
+    "answer": {
+      "expression": "3*cos(2*t)",
+      "subject": "y"
+    },
+    "verify": {
+      "method": "coupled_equations",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "-2",
+          "0"
+        ]
+      ],
+      "find": "y",
+      "initial": {
+        "at": "0",
+        "values": [
+          "0",
+          "3"
+        ]
+      }
+    },
+    "marks": 5,
+    "mark_scheme": [
+      "M1 for differentiating one equation and eliminating the other variable",
+      "A1 for a second order equation in one variable",
+      "M1 for its general solution",
+      "M1 for using both starting values",
+      "A1 for the answer"
+    ],
+    "explanation": "Differentiate the second equation: d²y/dt² = -2 dx/dt = -4y, so y = A cos 2t + B sin 2t. At t = 0, y = 3 gives A = 3. Also dy/dt = -2x, which is 0 at t = 0; and dy/dt at t = 0 is 2B, so B = 0. So y = 3 cos 2t.",
+    "hint": "Differentiate the second equation and use the first to get an equation in y alone. The starting value of x gives you dy/dt at t = 0.",
+    "relies_on": [
+      "alevel-further-maths-result-coupled-first-order-equations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+        "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I9). The key and the matching function for the other variable satisfy both equations and both starting values (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:37Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (coupled_equations)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
   }
 ]

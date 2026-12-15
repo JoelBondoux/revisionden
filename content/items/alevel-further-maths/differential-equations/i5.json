@@ -511,5 +511,287 @@
         }
       ]
     }
+  },
+  {
+    "id": "alevel-fm-i5-0008",
+    "topic": "alevel-fm-core-i5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 300,
+    "prompt": "Find the general solution of d²y/dx² + 5 dy/dx + 6y = 12. Give y in terms of x, using A and B for the arbitrary constants.",
+    "answer": {
+      "expression": "A*e^(-2*x) + B*e^(-3*x) + 2",
+      "subject": "y"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": [
+        "1",
+        "5",
+        "6"
+      ],
+      "rhs": "12"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the complementary function from the auxiliary equation",
+      "M1 for trying a particular integral of the right form",
+      "A1 for the particular integral",
+      "A1 for the general solution: complementary function plus particular integral"
+    ],
+    "explanation": "Complementary function: m² + 5m + 6 = 0 gives m = -2 or -3, so Ae^(-2x) + Be^(-3x). Particular integral: try y = k, a constant. Then 6k = 12, so k = 2. General solution: y = Ae^(-2x) + Be^(-3x) + 2.",
+    "hint": "Find the complementary function from the auxiliary equation. For a constant on the right, try a constant as the particular integral.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Substituting the key into the equation gives 0 for every A and B, and the two functions they multiply are independent (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:26Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0009",
+    "topic": "alevel-fm-core-i5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 300,
+    "prompt": "Find the general solution of d²y/dx² - dy/dx - 2y = 4e^(3x). Give y in terms of x, using A and B for the arbitrary constants.",
+    "answer": {
+      "expression": "A*e^(2*x) + B*e^(-x) + e^(3*x)",
+      "subject": "y"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": [
+        "1",
+        "-1",
+        "-2"
+      ],
+      "rhs": "4*e^(3*x)"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the complementary function from the auxiliary equation",
+      "M1 for trying a particular integral of the right form",
+      "A1 for the particular integral",
+      "A1 for the general solution: complementary function plus particular integral"
+    ],
+    "explanation": "Complementary function: m² - m - 2 = 0 gives m = 2 or -1, so Ae^(2x) + Be^(-x). Particular integral: try y = ke^(3x). Then 9k - 3k - 2k = 4, so k = 1. General solution: y = Ae^(2x) + Be^(-x) + e^(3x).",
+    "hint": "Find the complementary function from the auxiliary equation. For the particular integral, try a multiple of the exponential on the right.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Substituting the key into the equation gives 0 for every A and B, and the two functions they multiply are independent (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:27Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i5-0010",
+    "topic": "alevel-fm-core-i5",
+    "type": "worked_maths",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-i5-lp-complementary-function-plus-particular-integral",
+    "expected_seconds": 300,
+    "prompt": "Find the general solution of d²y/dx² + y = 3 cos 2x. Give y in terms of x, using A and B for the arbitrary constants.",
+    "answer": {
+      "expression": "A*cos(x) + B*sin(x) - cos(2*x)",
+      "subject": "y"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": [
+        "1",
+        "0",
+        "1"
+      ],
+      "rhs": "3*cos(2*x)"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the complementary function from the auxiliary equation",
+      "M1 for trying a particular integral of the right form",
+      "A1 for the particular integral",
+      "A1 for the general solution: complementary function plus particular integral"
+    ],
+    "explanation": "Complementary function: m² + 1 = 0 gives m = ±i, so A cos x + B sin x. Particular integral: there is no dy/dx term, so try y = k cos 2x. Then -4k + k = 3, so k = -1. General solution: y = A cos x + B sin x - cos 2x.",
+    "hint": "Find the complementary function from the auxiliary equation. With no dy/dx term, a multiple of cos 2x alone is enough for the particular integral.",
+    "relies_on": [
+      "alevel-further-maths-result-complementary-function-and-particular-integral",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": [
+      "maths-engine",
+      "author"
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+        "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+        "retrieved_at": "2026-12-11",
+        "supports": [
+          "question"
+        ],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I5). Substituting the key into the equation gives 0 for every A and B, and the two functions they multiply are independent (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:28Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
   }
 ]
