@@ -227,9 +227,10 @@ test('the separate view of each science never shows a Combined-only leaf, and no
 test('the physics standard results are the 28 DfE Appendix 1 equations, quoted and signed off by the owner', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
   assert.ok(file, 'content/standard-results/gcse-physics.json should exist');
-  const results = file.data.results;
+  const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
+  assert.equal(file.data.results.length, 29, '28 equations and one definition');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
@@ -255,6 +256,34 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
     lists[list[1]] += 1;
   }
   assert.deepEqual(lists, { a: 19, b: 9 });
+});
+
+// Deceleration (S8, lead ruling 2026-12-15). The DfE document names decelerations but does not
+// define the term, so it is a definition for the owner's individual approval (decision 0008).
+// The owner approved it as worded on 2026-12-15 and the lead recorded that approval.
+test('the physics deceleration result is an owner-approved definition resting on the DfE line that names it', () => {
+  const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
+  const others = file.data.results.filter((r) => r.route !== 'quote');
+  assert.deepEqual(
+    others.map((r) => r.id),
+    ['gcse-physics-result-deceleration'],
+  );
+  const [r] = others;
+  assert.equal(r.route, 'definition');
+  assert.equal(r.needs_human_approval, true);
+  assert.equal(r.verification.status, 'verified');
+  const approval = r.verification.checks.find((c) => c.name === 'human-approval');
+  assert.equal(approval?.result, 'pass');
+  assert.equal(approval?.tool, 'human:owner');
+  const quoteCheck = r.verification.checks.find((c) => c.name === 'quote-check');
+  assert.equal(quoteCheck?.result, 'pass');
+  assert.equal(r.citations.length, 1);
+  const [c] = r.citations;
+  assert.equal(c.url, DFE_SINGLE);
+  assert.equal(c.source_type, 'dfe_subject_content');
+  assert.deepEqual(c.supports, ['topic']);
+  assert.match(c.quote, /large decelerations/);
+  assert.match(r.statement, /deceleration of 4 m\/s²/);
 });
 
 // Chemistry calculations (S8, lead rulings 2026-12-08). The DfE document states no chemistry

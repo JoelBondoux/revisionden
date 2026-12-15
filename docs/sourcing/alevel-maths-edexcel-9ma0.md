@@ -434,7 +434,7 @@ before any item, and no answer was ever checked against an equation typed by S6.
   - Blind answer, the 8 format-only failures run again as an accuracy fix: 1 now passes (C3 0107,
     LaTeX). Now 56 pass, 11 fail: the 4 model slips (not re-run); six where the model gave the
     right equation followed by the valid values of x, as the prompt asks; and C1 0113, where it
-    wrote y = -1/2*x + 6 for y = -x/2 + 6. The blind comparison does not yet see two forms of
+    wrote y = -1/2\*x + 6 for y = -x/2 + 6. The blind comparison does not yet see two forms of
     one equation as equal (reported to the lead).
 - **Prompt change after the re-run (six items).** C3 0108 to 0111 and C4 0107, 0108 now ask for
   "the equation only", because asking for the valid values of x "in your working" made the blind

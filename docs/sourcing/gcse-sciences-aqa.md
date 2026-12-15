@@ -154,6 +154,12 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   (#671), so all 28 are verified.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
+- Deceleration (2026-12-15, lead ruling): `gcse-physics-result-deceleration` is a **draft
+  definition** (decision 0008), needed before any braking question. The DfE document names
+  decelerations (page 37; also page 45, as a rate of change of speed) but does not define the
+  term, so the row rests on the page 37 bullet (quote check: exact) and needs the owner's
+  individual approval, which only the lead records. The owner approved it as worded on
+  2026-12-15, so it is verified. No item relies on it yet.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
