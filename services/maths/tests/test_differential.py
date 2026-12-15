@@ -215,3 +215,29 @@ def test_a_function_of_a_constant_that_is_defined_for_every_value_is_allowed():
     assert wrong(second("R cos(k) sin(2t) + R sin(k) sin(2t)", **SHM))
     assert not second("A cos(2t) + sqrt(B) sin(2t)", **SHM)["ok"]       # sqrt(B) needs B >= 0
     assert not second("A cos(2t) + ln(B) sin(2t)", **SHM)["ok"]
+
+
+# --- a number in the statement is a number as written ---------------------------------------------
+
+@pytest.mark.parametrize("fields", [
+    {"coefficients": ["x/x", "-3", "2"]},                               # not 1 where x is 0
+    {"coefficients": ["1", "-3 + k - k", "2"]},
+    {"coefficients": ["1", "-3", "2 + sqrt(-1) - sqrt(-1)"]},
+    {"coefficients": ["1", "-3", "2"], "conditions": [{"at": "x/x - 1", "value": "1"},
+                                                      {"at": "0", "gradient": "0"}]},
+    {"coefficients": ["1", "-3", "2"], "conditions": [{"at": "0", "value": "k/k"},
+                                                      {"at": "0", "gradient": "0"}]},
+])
+def test_a_coefficient_or_condition_that_is_not_a_number_as_written_is_refused(fields):
+    answer = "2e^x - e^(2x)" if "conditions" in fields else "A e^x + B e^(2x)"
+    assert refused(second(answer, **fields))
+
+
+@pytest.mark.parametrize("fields", [
+    {"matrix": [["t/t", "2"], ["3", "2"]], "find": "x"},
+    {"matrix": [["1", "2"], ["3", "2 + sqrt(-1) - sqrt(-1)"]], "find": "x"},
+    {"matrix": [["1", "2"], ["3", "2"]], "find": "x", "initial": {"at": "k - k", "values": ["2", "1"]}},
+    {"matrix": [["1", "2"], ["3", "2"]], "find": "x", "initial": {"at": "0", "values": ["2x/x", "1"]}},
+])
+def test_a_matrix_entry_or_starting_value_that_is_not_a_number_as_written_is_refused(fields):
+    assert refused(coupled("A e^(4t) + B e^(-t)", **fields))

@@ -41,8 +41,8 @@ from sympy import (
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    MAX_SUBSTITUTED_DEGREE, _letter, answer_of, differentiate, expr_domain, piece_domain, read,
-    same,
+    MAX_SUBSTITUTED_DEGREE, _letter, answer_of, differentiate, expr_domain, number_as_written,
+    piece_domain, read, same,
     typed_answer, value_at, written_degree, written_domain,
 )
 from app.equivalence import is_zero, restricted_parts
@@ -54,8 +54,13 @@ ORDERS = {"value": 0, "gradient": 1}
 def _number(text, what: str) -> Expr:
     if not isinstance(text, str):
         raise ValueError(f"{what} must be a number written as text")
-    value = read(text)
-    if value.free_symbols or value.is_real is not True:
+    read(text)                            # the reader's own refusals, in its own words
+    try:
+        # The one rule for a number: no letter as written (x/x is not 1), real in every part.
+        value = number_as_written(text)
+    except ValueError as err:
+        raise ValueError(f"{what} must be a real number, with no letter in it") from err
+    if value.is_real is not True:
         raise ValueError(f"{what} must be a real number")
     return value
 
