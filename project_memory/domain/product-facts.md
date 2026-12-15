@@ -1269,6 +1269,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Vectors in matrix mode (S6, 2026-12-11, in S7's `services/maths/app/matrices.py` by the lead's
+  ruling of that date; `services/maths/app/vectors.py`). The engine has `norm(v)` (magnitude of a
+  vector of numbers), and `abs`, `sqrt` and `arccos` of a number, in matrix expressions;
+  `matrix_value` and the expected side of `/check-working` take `where` (named matrices, at most
+  10; the answer is read without them); and two check kinds for a typed answer, `line_equation`
+  (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
+  expected equation in x, y and z times any number but zero). Engine only so far: the item schema
+  and `scripts/content/validate.mjs` do not yet let an item use `where` in matrix mode or the two
+  kinds, so no item uses them. A Cartesian line and a plane in vector form are not checked.
 - Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
   `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
   of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
