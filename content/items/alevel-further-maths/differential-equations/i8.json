@@ -519,11 +519,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "2",
-        "5"
-      ],
+      "coefficients": ["1", "2", "5"],
       "variable": "t",
       "dependent": "x",
       "conditions": [
@@ -553,10 +549,7 @@
       "alevel-further-maths-result-general-and-particular-solutions"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -567,9 +560,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
         "quote": "Model damped oscillations using",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -626,11 +617,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "4",
-        "4"
-      ],
+      "coefficients": ["1", "4", "4"],
       "variable": "t",
       "dependent": "x",
       "conditions": [
@@ -660,10 +647,7 @@
       "alevel-further-maths-result-general-and-particular-solutions"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -674,9 +658,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
         "quote": "Model damped oscillations using",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -733,11 +715,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "5",
-        "4"
-      ],
+      "coefficients": ["1", "5", "4"],
       "variable": "t",
       "dependent": "x",
       "conditions": [
@@ -767,10 +745,7 @@
       "alevel-further-maths-result-general-and-particular-solutions"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -781,9 +756,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
         "quote": "Model damped oscillations using",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],

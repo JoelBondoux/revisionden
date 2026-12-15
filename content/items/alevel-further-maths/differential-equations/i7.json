@@ -656,11 +656,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "0",
-        "25"
-      ],
+      "coefficients": ["1", "0", "25"],
       "variable": "t",
       "dependent": "x"
     },
@@ -672,14 +668,9 @@
     ],
     "explanation": "Compare with d²x/dt² = -ω²x: ω² = 25, so ω = 5. The general solution of simple harmonic motion is x = A cos ωt + B sin ωt, so x = A cos 5t + B sin 5t.",
     "hint": "Compare with d²x/dt² = -ω²x to find ω. The general solution uses the cosine and the sine of ωt.",
-    "relies_on": [
-      "alevel-further-maths-result-simple-harmonic-motion"
-    ],
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -690,9 +681,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
         "quote": "Solve the equation for simple harmonic motion",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -749,11 +738,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "0",
-        "4"
-      ],
+      "coefficients": ["1", "0", "4"],
       "variable": "t",
       "dependent": "x",
       "conditions": [
@@ -776,14 +761,9 @@
     ],
     "explanation": "Here ω² = 4, so ω = 2 and x = A cos 2t + B sin 2t. At t = 0, x = 0 gives A = 0. Then dx/dt = 2B cos 2t, which is 2B at t = 0, so 2B = 6 and B = 3. So x = 3 sin 2t.",
     "hint": "Write the general solution with cos ωt and sin ωt. Use the starting displacement, then differentiate and use the starting velocity.",
-    "relies_on": [
-      "alevel-further-maths-result-simple-harmonic-motion"
-    ],
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -794,9 +774,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
         "quote": "Solve the equation for simple harmonic motion",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -853,11 +831,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "0",
-        "9"
-      ],
+      "coefficients": ["1", "0", "9"],
       "variable": "t",
       "dependent": "x",
       "conditions": [
@@ -880,14 +854,9 @@
     ],
     "explanation": "Here ω² = 9, so ω = 3 and x = A cos 3t + B sin 3t. At t = 0, x = 2 gives A = 2. At rest means dx/dt = 0: dx/dt = -3A sin 3t + 3B cos 3t, which is 3B at t = 0, so B = 0. So x = 2 cos 3t.",
     "hint": "Write the general solution with cos ωt and sin ωt. \"At rest\" means dx/dt = 0 at that time.",
-    "relies_on": [
-      "alevel-further-maths-result-simple-harmonic-motion"
-    ],
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -898,9 +867,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
         "quote": "Solve the equation for simple harmonic motion",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],

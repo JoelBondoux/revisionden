@@ -526,11 +526,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "5",
-        "6"
-      ],
+      "coefficients": ["1", "5", "6"],
       "rhs": "12"
     },
     "marks": 4,
@@ -547,10 +543,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -561,9 +554,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
         "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -620,11 +611,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "-1",
-        "-2"
-      ],
+      "coefficients": ["1", "-1", "-2"],
       "rhs": "4*e^(3*x)"
     },
     "marks": 4,
@@ -641,10 +628,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -655,9 +639,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
         "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -714,11 +696,7 @@
     },
     "verify": {
       "method": "second_order_equation",
-      "coefficients": [
-        "1",
-        "0",
-        "1"
-      ],
+      "coefficients": ["1", "0", "1"],
       "rhs": "3*cos(2*x)"
     },
     "marks": 4,
@@ -735,10 +713,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I5 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -749,9 +724,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
         "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],

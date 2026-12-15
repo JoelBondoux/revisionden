@@ -538,14 +538,8 @@
     "verify": {
       "method": "coupled_equations",
       "matrix": [
-        [
-          "1",
-          "2"
-        ],
-        [
-          "3",
-          "2"
-        ]
+        ["1", "2"],
+        ["3", "2"]
       ],
       "find": "x"
     },
@@ -564,10 +558,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -578,9 +569,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
         "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -638,22 +627,13 @@
     "verify": {
       "method": "coupled_equations",
       "matrix": [
-        [
-          "0",
-          "2"
-        ],
-        [
-          "-2",
-          "0"
-        ]
+        ["0", "2"],
+        ["-2", "0"]
       ],
       "find": "x",
       "initial": {
         "at": "0",
-        "values": [
-          "0",
-          "3"
-        ]
+        "values": ["0", "3"]
       }
     },
     "marks": 5,
@@ -671,10 +651,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -685,9 +662,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
         "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
@@ -745,22 +720,13 @@
     "verify": {
       "method": "coupled_equations",
       "matrix": [
-        [
-          "0",
-          "2"
-        ],
-        [
-          "-2",
-          "0"
-        ]
+        ["0", "2"],
+        ["-2", "0"]
       ],
       "find": "y",
       "initial": {
         "at": "0",
-        "values": [
-          "0",
-          "3"
-        ]
+        "values": ["0", "3"]
       }
     },
     "marks": 5,
@@ -778,10 +744,7 @@
       "alevel-further-maths-result-auxiliary-equation-solution-forms"
     ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I9 (Differential equations); prescribed core of A-Level Further Maths",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -792,9 +755,7 @@
         "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
         "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
         "retrieved_at": "2026-12-11",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
