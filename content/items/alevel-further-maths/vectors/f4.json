@@ -26,6 +26,10 @@
     "marks": 1,
     "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (1, 2, 3) · (3, 0, -1) = 1 × 3 + 2 × 0 + 3 × (-1) = 0, so these are perpendicular. The other scalar products are 6, 10, 4, none of which is 0.",
     "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -108,6 +112,10 @@
     "marks": 1,
     "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (2, -1, 4) · (1, 6, 1) = 2 × 1 + (-1) × 6 + 4 × 1 = 0, so these are perpendicular. The other scalar products are 19, 4, 16, none of which is 0.",
     "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -190,6 +198,10 @@
     "marks": 1,
     "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (3, 1, -2) · (2, 0, 3) = 3 × 2 + 1 × 0 + (-2) × 3 = 0, so these are perpendicular. The other scalar products are 6, 2, 2, none of which is 0.",
     "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -272,6 +284,10 @@
     "marks": 1,
     "explanation": "Two non-zero vectors are perpendicular when their scalar product is 0. (1, -4, 2) · (2, 1, 1) = 1 × 2 + (-4) × 1 + 2 × 1 = 0, so these are perpendicular. The other scalar products are -11, 2, -4, none of which is 0.",
     "hint": "Work out the scalar product of each option with the given vector.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -345,6 +361,10 @@
     "marks": 1,
     "explanation": "Perpendicular vectors have scalar product 0. The known components give 4, and the remaining pair gives 4k. So 4 + 4k = 0 and k = -1.",
     "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -418,6 +438,10 @@
     "marks": 1,
     "explanation": "Perpendicular vectors have scalar product 0. The known components give 10, and the remaining pair gives 2k. So 10 + 2k = 0 and k = -5.",
     "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -491,6 +515,10 @@
     "marks": 1,
     "explanation": "Perpendicular vectors have scalar product 0. The known components give -6, and the remaining pair gives 2k. So -6 + 2k = 0 and k = 3.",
     "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -564,6 +592,10 @@
     "marks": 1,
     "explanation": "Perpendicular vectors have scalar product 0. The known components give -4, and the remaining pair gives 2k. So -4 + 2k = 0 and k = 2.",
     "hint": "Set the scalar product equal to 0 and solve for k.",
+    "relies_on": [
+      "alevel-further-maths-result-scalar-product-and-angle",
+      "alevel-further-maths-result-scalar-product-in-components"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F4 (Further vectors); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
