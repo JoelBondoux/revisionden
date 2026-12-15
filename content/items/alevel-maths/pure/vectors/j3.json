@@ -1,0 +1,680 @@
+[
+  {
+    "id": "alevel-maths-j3-0101",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j3-lp-adding-and-subtracting-vectors",
+    "expected_seconds": 60,
+    "prompt": "a = 2i - 5j and b = -3i + j. Find the j component of a + b.",
+    "answer": { "value": "-4" },
+    "verify": {
+      "expression": "entry(a + b, 2, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [-5]]", "b": "[[-3], [1]]" }
+    },
+    "marks": 2,
+    "hint": "Add the i parts together and the j parts together. The question asks for the j part.",
+    "explanation": "a + b = (2 - 3)i + (-5 + 1)j = -i - 4j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:32Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0102",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-adding-and-subtracting-vectors",
+    "expected_seconds": 70,
+    "prompt": "a = 5i + 2j - k and b = i - 3j + 6k. Find the k component of a - b.",
+    "answer": { "value": "-7" },
+    "verify": {
+      "expression": "entry(a - b, 3, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[5], [2], [-1]]", "b": "[[1], [-3], [6]]" }
+    },
+    "marks": 2,
+    "hint": "Subtract component by component, keeping the order a then b.",
+    "explanation": "a - b = (5 - 1)i + (2 - (-3))j + (-1 - 6)k = 4i + 5j - 7k.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:34Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0103",
+    "topic": "alevel-maths-j3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-adding-and-subtracting-vectors",
+    "expected_seconds": 70,
+    "prompt": "a = i + 2j and b = 3i - j. Which vector is a - b?",
+    "options": ["-2i + 3j", "2i - 3j", "4i + j", "-2i + j"],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["a - b = [[-2], [3]]"],
+        ["a - b = [[2], [-3]]"],
+        ["a - b = [[4], [1]]"],
+        ["a - b = [[-2], [1]]"]
+      ],
+      "where": { "a": "[[1], [2]]", "b": "[[3], [-1]]" }
+    },
+    "marks": 1,
+    "hint": "Subtract the components of b from the components of a. Take care when you subtract a negative number.",
+    "explanation": "a - b = (1 - 3)i + (2 - (-1))j = -2i + 3j. 2i - 3j is b - a, 4i + j is a + b, and -2i + j comes from working out 2 - 1 instead of 2 - (-1).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:35Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0104",
+    "topic": "alevel-maths-j3",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j3-lp-adding-and-subtracting-vectors",
+    "expected_seconds": 60,
+    "prompt": "A, B and C are three points. Which single vector is equal to the vector AB followed by the vector BC?",
+    "options": ["The vector CA", "The vector BA", "The vector AC", "The vector CB"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Follow the journey: where do you start and where do you finish?",
+    "explanation": "Going from A to B and then from B to C is a journey from A to C, so AB + BC = AC. This is the triangle law for adding vectors.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "By the triangle law, the vector AB followed by the vector BC is the vector AC: AB + BC = AC.",
+        "ask": "What single vector is AB + BC?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:37Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0105",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-multiplying-by-a-scalar",
+    "expected_seconds": 70,
+    "prompt": "a = 5i - 12j. Find the magnitude of -2a.",
+    "answer": { "value": "26" },
+    "verify": { "expression": "norm(-2*a)", "mode": "matrix", "where": { "a": "[[5], [-12]]" } },
+    "marks": 2,
+    "hint": "Multiplying a vector by a number multiplies its length by the size of that number. A length is never negative.",
+    "explanation": "-2a = -10i + 24j, and |-10i + 24j| = √(100 + 576) = √676. Since |a| = 13, |-2a| = 2 × 13 = 26.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The magnitude of the vector xi + yj + zk is the square root of x² + y² + z².",
+        "ask": "What is the magnitude of the vector xi + yj + zk?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:38Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0106",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-multiplying-by-a-scalar",
+    "expected_seconds": 80,
+    "prompt": "a = 2i + j and b = -i + 4j. Find the j component of 3a - 2b.",
+    "answer": { "value": "-5" },
+    "verify": {
+      "expression": "entry(3*a - 2*b, 2, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [1]]", "b": "[[-1], [4]]" }
+    },
+    "marks": 2,
+    "hint": "Multiply each vector by its number first, then subtract component by component.",
+    "explanation": "3a = 6i + 3j and 2b = -2i + 8j, so 3a - 2b = (6 + 2)i + (3 - 8)j = 8i - 5j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:39Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0107",
+    "topic": "alevel-maths-j3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-multiplying-by-a-scalar",
+    "expected_seconds": 90,
+    "prompt": "a = 2i - j + 3k. Which vector has the same direction as a and three times its magnitude?",
+    "options": ["-6i + 3j - 9k", "6i - 3j + 9k", "5i + 2j + 6k", "6i - j + 3k"],
+    "answer": { "option": 1 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["[[-6], [3], [-9]] = 3*a"],
+        ["[[6], [-3], [9]] = 3*a"],
+        ["[[5], [2], [6]] = 3*a"],
+        ["[[6], [-1], [3]] = 3*a"]
+      ],
+      "where": { "a": "[[2], [-1], [3]]" }
+    },
+    "marks": 1,
+    "hint": "Multiplying a vector by a positive number changes its length and keeps its direction. Every component must be multiplied by that number.",
+    "explanation": "3a = 6i - 3j + 9k has the same direction as a and three times its magnitude. -6i + 3j - 9k is -3a: three times the magnitude, but the opposite direction. Adding 3 to each component, or multiplying only the first component, does not give a multiple of a.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:40Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0108",
+    "topic": "alevel-maths-j3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-parallel-vectors-and-scalar-multiples",
+    "expected_seconds": 80,
+    "prompt": "a = 2i - j. Which of these vectors is not parallel to a?",
+    "options": ["-4i + 2j", "6i - 3j", "i - 0.5j", "4i - 5j"],
+    "answer": { "option": 3 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["not parallel(a, [[-4], [2]])"],
+        ["not parallel(a, [[6], [-3]])"],
+        ["not parallel(a, [[1], [-1/2]])"],
+        ["not parallel(a, [[4], [-5]])"]
+      ],
+      "where": { "a": "[[2], [-1]]" }
+    },
+    "marks": 1,
+    "hint": "A vector parallel to a is a multiplied by one number. Test each option: is there a single number that works for both components?",
+    "explanation": "-4i + 2j = -2a, 6i - 3j = 3a and i - 0.5j = 0.5a are all multiples of a, so they are parallel to it. For 4i - 5j the i component is multiplied by 2 and the j component by 5, so no single number works and it is not a multiple.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:41Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0109",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-parallel-vectors-and-scalar-multiples",
+    "expected_seconds": 90,
+    "prompt": "The vector 2i + qj is parallel to the vector 6i - 9j. Find the value of q.",
+    "answer": { "value": "-3", "subject": "q" },
+    "verify": { "expression": "2*(-9)/6" },
+    "marks": 2,
+    "hint": "Find the number that turns 6 into 2, and multiply the j component by the same number.",
+    "explanation": "The i components give the multiplier 2/6 = 1/3, so q = (1/3) × (-9).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:42Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0110",
+    "topic": "alevel-maths-j3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j3-lp-parallel-vectors-and-scalar-multiples",
+    "expected_seconds": 110,
+    "prompt": "a = 3i + 2j and b = i - j. The vector a + λb is parallel to i. Find the value of λ.",
+    "answer": { "value": "2", "subject": "λ" },
+    "verify": { "expression": "2/1" },
+    "marks": 3,
+    "hint": "A vector parallel to i has no j part. Write down the j component of a + λb and make it zero.",
+    "explanation": "a + λb = (3 + λ)i + (2 - λ)j. To be parallel to i its j component must be zero, so 2 - λ = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:31:43Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:52:32Z",
+          "notes": "The owner read all 48 vectors questions (J1 to J5), with their answers and worked solutions, including the j3-0105 explanation and the full J1 quote the owner asked for, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]
