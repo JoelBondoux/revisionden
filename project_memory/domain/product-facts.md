@@ -1221,7 +1221,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (508 in all):
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (543 in all):
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1231,23 +1231,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   exponentials and logarithms (F1 to F7), 64 draft items in
   `content/items/alevel-maths/pure/exponentials-logarithms/`, 21 learning points with at least 3
   items each; integration (H1 to H8), 54 draft items in
-  `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; sequences
-  and series (D1 to D6), 61 draft items in `content/items/alevel-maths/pure/sequences-series/`, 20
-  learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
-  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each.
-  Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). 260 items list
-  `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
-  remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
-  what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
-  items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
-  unmarked. The 64 exponentials and logarithms items (2026-12-15) have had no blind answer,
-  adversarial review or fact-check: no spend is approved for them (lead ruling 2026-12-15), so they
-  stay draft until those run under a budget the owner approves. Seven of them (an equation answered
-  to 3 significant figures) are checked as the value of the writer's rearranged expression; the
-  engine's `solve` check confirmed each rearrangement when the items were built, and that check is
-  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
-  machine-read (Pearson reserves text and data mining and AI rights,
+  `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; numerical
+  methods (I1 to I4), 35 draft items in `content/items/alevel-maths/pure/numerical-methods/`, 11
+  learning points with at least 3 items each; sequences and series (D1 to D6), 61 draft items in
+  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
+  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
+  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
+  numeric or worked answer is worked out or checked by the maths engine from the question itself
+  (none is author-checked). The 87 multiple choice items have no engine check of the option. 288
+  items list `facts` and the fact-check stage has not been run. None can be served: they stay draft
+  until the remaining pipeline checks have run and the owner has signed them off. Live marking is no
+  longer what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for
+  A-Level items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
+  unmarked. The 64 exponentials and logarithms items and the 35 numerical methods items (2026-12-15)
+  have had no blind answer, adversarial review or fact-check: no spend is approved for them (lead
+  ruling 2026-12-15), so they stay draft until those run under a budget the owner approves. Seven of
+  them (an equation answered to 3 significant figures) are checked as the value of the writer's
+  rearranged expression; the engine's `solve` check confirmed each rearrangement when the items were
+  built, and that check is not stored in the item. Rule for this subject: no Pearson document is
+  fetched, stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
   `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
