@@ -1,0 +1,327 @@
+{
+  "b1-lp-quadratic-complex-roots": [
+    "alevel-further-maths-result-conjugate-root-pairs",
+    "alevel-further-maths-result-complex-multiplication"
+  ],
+  "b1-lp-cubic-with-known-root": [
+    "alevel-further-maths-result-conjugate-root-pairs",
+    "alevel-further-maths-result-complex-multiplication"
+  ],
+  "b1-lp-quartic-with-known-factor": [
+    "alevel-further-maths-result-conjugate-root-pairs",
+    "alevel-further-maths-result-complex-multiplication"
+  ],
+  "b2-lp-adding-and-subtracting": ["alevel-further-maths-result-complex-multiplication"],
+  "b2-lp-multiplying": ["alevel-further-maths-result-complex-multiplication"],
+  "b2-lp-dividing": [
+    "alevel-further-maths-result-complex-multiplication",
+    "alevel-further-maths-result-complex-conjugate"
+  ],
+  "b2-lp-real-and-imaginary-parts": ["alevel-further-maths-result-complex-multiplication"],
+  "b3-lp-complex-conjugate": [
+    "alevel-further-maths-result-complex-conjugate",
+    "alevel-further-maths-result-complex-multiplication"
+  ],
+  "b3-lp-conjugate-pairs": [
+    "alevel-further-maths-result-conjugate-root-pairs",
+    "alevel-further-maths-result-complex-conjugate"
+  ],
+  "b4-lp-adding-as-vectors": ["alevel-further-maths-result-argand-diagram"],
+  "b4-lp-distances": [
+    "alevel-further-maths-result-argand-diagram",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b4-lp-plotting-points": ["alevel-further-maths-result-argand-diagram"],
+  "b5-lp-argument": ["alevel-further-maths-result-modulus-and-argument"],
+  "b5-lp-modulus": ["alevel-further-maths-result-modulus-and-argument"],
+  "b5-lp-converting-to-cartesian-form": ["alevel-further-maths-result-modulus-and-argument"],
+  "b5-lp-writing-in-modulus-argument-form": ["alevel-further-maths-result-modulus-and-argument"],
+  "b6-lp-multiplying-in-modulus-argument-form": [
+    "alevel-further-maths-result-modulus-argument-product",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b6-lp-dividing-in-modulus-argument-form": [
+    "alevel-further-maths-result-modulus-argument-product",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b7-lp-circles": [
+    "alevel-further-maths-result-loci-in-the-argand-diagram",
+    "alevel-further-maths-result-argand-diagram"
+  ],
+  "b7-lp-half-lines": [
+    "alevel-further-maths-result-loci-in-the-argand-diagram",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b7-lp-regions": ["alevel-further-maths-result-loci-in-the-argand-diagram"],
+  "b8-lp-powers": [
+    "alevel-further-maths-result-de-moivre",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b8-lp-multiple-angle-formulae": ["alevel-further-maths-result-de-moivre"],
+  "b8-lp-sums-of-series": [
+    "alevel-further-maths-result-de-moivre",
+    "alevel-further-maths-result-euler-form"
+  ],
+  "b9-lp-exponential-form": [
+    "alevel-further-maths-result-euler-form",
+    "alevel-further-maths-result-modulus-and-argument"
+  ],
+  "b9-lp-cos-and-sin-from-exponentials": [
+    "alevel-further-maths-result-cos-and-sin-from-exponentials",
+    "alevel-further-maths-result-euler-form"
+  ],
+  "b9-lp-multiplying-and-dividing-in-exponential-form": [
+    "alevel-further-maths-result-euler-form",
+    "alevel-further-maths-result-modulus-argument-product"
+  ],
+  "b10-lp-finding-nth-roots": [
+    "alevel-further-maths-result-nth-roots-formula",
+    "alevel-further-maths-result-euler-form"
+  ],
+  "b10-lp-roots-as-a-regular-polygon": [
+    "alevel-further-maths-result-nth-roots-form-a-regular-polygon"
+  ],
+  "b11-lp-geometric-problems": [
+    "alevel-further-maths-result-nth-roots-form-a-regular-polygon",
+    "alevel-further-maths-result-nth-roots-formula"
+  ],
+  "b11-lp-properties-of-roots-of-unity": [
+    "alevel-further-maths-result-roots-of-unity-sum-to-zero",
+    "alevel-further-maths-result-nth-roots-formula"
+  ],
+  "c1-lp-adding-and-subtracting": ["alevel-further-maths-result-matrix-arithmetic"],
+  "c1-lp-multiplying-by-a-scalar": ["alevel-further-maths-result-matrix-arithmetic"],
+  "c1-lp-multiplying-matrices": ["alevel-further-maths-result-matrix-arithmetic"],
+  "c2-lp-identity-matrix": [
+    "alevel-further-maths-result-identity-matrix",
+    "alevel-further-maths-result-matrix-arithmetic"
+  ],
+  "c2-lp-zero-matrix": [
+    "alevel-further-maths-result-zero-matrix",
+    "alevel-further-maths-result-matrix-arithmetic"
+  ],
+  "c3-lp-images-of-points": [
+    "alevel-further-maths-result-columns-are-images-of-unit-vectors",
+    "alevel-further-maths-result-matrix-arithmetic"
+  ],
+  "c3-lp-standard-2d-transformations": [
+    "alevel-further-maths-result-standard-transformation-matrices",
+    "alevel-further-maths-result-columns-are-images-of-unit-vectors"
+  ],
+  "c3-lp-successive-transformations": [
+    "alevel-further-maths-result-successive-transformations",
+    "alevel-further-maths-result-matrix-arithmetic"
+  ],
+  "c3-lp-transformations-in-3d": ["alevel-further-maths-result-standard-transformation-matrices"],
+  "c4-lp-invariant-lines": ["alevel-further-maths-result-invariant-points-and-lines"],
+  "c4-lp-invariant-points": ["alevel-further-maths-result-invariant-points-and-lines"],
+  "c5-lp-determinant-of-a-2-by-2-matrix": ["alevel-further-maths-result-determinant-2-by-2"],
+  "c5-lp-determinant-of-a-3-by-3-matrix": ["alevel-further-maths-result-determinant-3-by-3"],
+  "c5-lp-determinant-as-scale-factor": [
+    "alevel-further-maths-result-determinant-as-scale-factor",
+    "alevel-further-maths-result-determinant-2-by-2"
+  ],
+  "c6-lp-inverse-of-a-2-by-2-matrix": [
+    "alevel-further-maths-result-inverse-2-by-2",
+    "alevel-further-maths-result-determinant-2-by-2"
+  ],
+  "c6-lp-inverse-of-a-3-by-3-matrix": [
+    "alevel-further-maths-result-singular-matrix",
+    "alevel-further-maths-result-determinant-3-by-3"
+  ],
+  "c6-lp-properties-of-inverses": ["alevel-further-maths-result-inverse-of-a-product"],
+  "c6-lp-singular-matrices": ["alevel-further-maths-result-singular-matrix"],
+  "c7-lp-solving-with-the-inverse-matrix": [
+    "alevel-further-maths-result-solving-with-the-inverse-matrix"
+  ],
+  "c7-lp-writing-equations-in-matrix-form": [
+    "alevel-further-maths-result-solving-with-the-inverse-matrix",
+    "alevel-further-maths-result-matrix-arithmetic"
+  ],
+  "c8-lp-three-planes": [
+    "alevel-further-maths-result-three-planes",
+    "alevel-further-maths-result-singular-matrix"
+  ],
+  "d1-lp-sum-and-product-of-the-roots": [
+    "alevel-further-maths-result-roots-of-a-quadratic",
+    "alevel-further-maths-result-roots-of-a-cubic",
+    "alevel-further-maths-result-roots-of-a-quartic"
+  ],
+  "d1-lp-symmetric-functions-of-the-roots": [
+    "alevel-further-maths-result-roots-of-a-quadratic",
+    "alevel-further-maths-result-roots-of-a-cubic",
+    "alevel-further-maths-result-roots-of-a-quartic"
+  ],
+  "d1-lp-relations-in-terms-of-the-coefficients": [
+    "alevel-further-maths-result-roots-of-a-quadratic",
+    "alevel-further-maths-result-roots-of-a-cubic",
+    "alevel-further-maths-result-roots-of-a-quartic"
+  ],
+  "d2-lp-multiples-of-the-roots": ["alevel-further-maths-result-equation-with-transformed-roots"],
+  "d2-lp-roots-increased-or-decreased-by-a-constant": [
+    "alevel-further-maths-result-equation-with-transformed-roots"
+  ],
+  "d2-lp-a-linear-change-of-the-roots": [
+    "alevel-further-maths-result-equation-with-transformed-roots"
+  ],
+  "e1-lp-range-extends-to-infinity": ["alevel-further-maths-result-improper-integral"],
+  "e1-lp-integrand-undefined-at-a-limit": ["alevel-further-maths-result-improper-integral"],
+  "e2-lp-rotation-about-the-x-axis": [
+    "alevel-further-maths-result-volume-of-revolution-about-the-x-axis"
+  ],
+  "e2-lp-rotation-about-the-y-axis": [
+    "alevel-further-maths-result-volume-of-revolution-about-the-y-axis"
+  ],
+  "e3-lp-mean-value-of-a-polynomial-or-power": [
+    "alevel-further-maths-result-mean-value-of-a-function"
+  ],
+  "e3-lp-mean-value-of-a-trigonometric-or-exponential-function": [
+    "alevel-further-maths-result-mean-value-of-a-function"
+  ],
+  "e4-lp-integrate-with-a-quadratic-factor": ["alevel-further-maths-result-integral-giving-arctan"],
+  "e4-lp-definite-integrals-with-a-quadratic-factor": [
+    "alevel-further-maths-result-integral-giving-arctan"
+  ],
+  "e5-lp-differentiate-an-inverse-trigonometric-function": [
+    "alevel-further-maths-result-derivative-of-arcsin",
+    "alevel-further-maths-result-derivative-of-arccos",
+    "alevel-further-maths-result-derivative-of-arctan"
+  ],
+  "e5-lp-gradient-at-a-point": [
+    "alevel-further-maths-result-derivative-of-arcsin",
+    "alevel-further-maths-result-derivative-of-arccos",
+    "alevel-further-maths-result-derivative-of-arctan"
+  ],
+  "e6-lp-standard-forms": [
+    "alevel-further-maths-result-integral-giving-arcsin",
+    "alevel-further-maths-result-integral-giving-arctan"
+  ],
+  "e6-lp-choose-a-substitution": [
+    "alevel-further-maths-result-integral-giving-arcsin",
+    "alevel-further-maths-result-integral-giving-arctan"
+  ],
+  "e6-lp-definite-integrals-as-multiples-of-pi": [
+    "alevel-further-maths-result-integral-giving-arcsin",
+    "alevel-further-maths-result-integral-giving-arctan"
+  ],
+  "f1-lp-points-on-a-line": ["alevel-further-maths-result-vector-equation-of-a-line"],
+  "f1-lp-cartesian-form-of-a-line": ["alevel-further-maths-result-vector-equation-of-a-line"],
+  "f1-lp-line-through-two-points": ["alevel-further-maths-result-vector-equation-of-a-line"],
+  "f2-lp-cartesian-equation-from-a-normal": [
+    "alevel-further-maths-result-equation-of-a-plane",
+    "alevel-further-maths-result-scalar-product-in-components"
+  ],
+  "f2-lp-points-in-a-plane": ["alevel-further-maths-result-equation-of-a-plane"],
+  "f2-lp-vector-form-of-a-plane": [
+    "alevel-further-maths-result-equation-of-a-plane",
+    "alevel-further-maths-result-scalar-product-and-angle"
+  ],
+  "f3-lp-scalar-product": ["alevel-further-maths-result-scalar-product-in-components"],
+  "f3-lp-angle-between-two-lines": [
+    "alevel-further-maths-result-scalar-product-and-angle",
+    "alevel-further-maths-result-scalar-product-in-components"
+  ],
+  "f3-lp-angle-between-two-planes": [
+    "alevel-further-maths-result-scalar-product-and-angle",
+    "alevel-further-maths-result-equation-of-a-plane"
+  ],
+  "f3-lp-angle-between-a-line-and-a-plane": [
+    "alevel-further-maths-result-angle-between-a-line-and-a-plane",
+    "alevel-further-maths-result-scalar-product-and-angle"
+  ],
+  "f4-lp-check-with-the-scalar-product": [
+    "alevel-further-maths-result-scalar-product-and-angle",
+    "alevel-further-maths-result-scalar-product-in-components"
+  ],
+  "f4-lp-find-an-unknown-component": [
+    "alevel-further-maths-result-scalar-product-and-angle",
+    "alevel-further-maths-result-scalar-product-in-components"
+  ],
+  "f5-lp-intersection-of-a-line-and-a-plane": [
+    "alevel-further-maths-result-line-meets-plane",
+    "alevel-further-maths-result-vector-equation-of-a-line"
+  ],
+  "f5-lp-distance-from-a-point-to-a-plane": [
+    "alevel-further-maths-result-distance-from-a-point-to-a-plane"
+  ],
+  "f5-lp-distance-from-a-point-to-a-line": [
+    "alevel-further-maths-result-shortest-distances-with-lines"
+  ],
+  "f5-lp-distance-between-two-lines": [
+    "alevel-further-maths-result-shortest-distances-with-lines",
+    "alevel-further-maths-result-scalar-product-and-angle"
+  ],
+  "g1-lp-polar-to-cartesian": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
+  "g1-lp-cartesian-to-polar": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
+  "g1-lp-convert-an-equation": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
+  "g2-lp-values-of-r-on-a-curve": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
+  "g2-lp-where-a-curve-meets-the-pole": ["alevel-further-maths-result-polar-curves"],
+  "g2-lp-recognise-a-curve": ["alevel-further-maths-result-polar-curves"],
+  "g3-lp-area-inside-a-whole-curve": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+  "g3-lp-area-of-one-loop": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+  "g3-lp-area-of-a-sector": ["alevel-further-maths-result-area-enclosed-by-a-polar-curve"],
+  "h1-lp-exponential-definitions": ["alevel-further-maths-result-hyperbolic-definitions"],
+  "h1-lp-cosh-squared-minus-sinh-squared": [
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared",
+    "alevel-further-maths-result-hyperbolic-definitions"
+  ],
+  "h1-lp-domains-ranges-and-graphs": ["alevel-further-maths-result-hyperbolic-definitions"],
+  "h1-lp-equations-with-exponentials": ["alevel-further-maths-result-hyperbolic-definitions"],
+  "h2-lp-differentiate": [
+    "alevel-further-maths-result-derivative-of-sinh",
+    "alevel-further-maths-result-derivative-of-cosh",
+    "alevel-further-maths-result-derivative-of-tanh"
+  ],
+  "h2-lp-gradient-at-a-point": [
+    "alevel-further-maths-result-derivative-of-sinh",
+    "alevel-further-maths-result-derivative-of-cosh",
+    "alevel-further-maths-result-derivative-of-tanh",
+    "alevel-further-maths-result-hyperbolic-definitions"
+  ],
+  "h2-lp-integrate": [
+    "alevel-further-maths-result-derivative-of-sinh",
+    "alevel-further-maths-result-derivative-of-cosh"
+  ],
+  "h2-lp-definite-integrals": [
+    "alevel-further-maths-result-derivative-of-sinh",
+    "alevel-further-maths-result-derivative-of-cosh",
+    "alevel-further-maths-result-hyperbolic-definitions"
+  ],
+  "h2-lp-stationary-points": [
+    "alevel-further-maths-result-derivative-of-sinh",
+    "alevel-further-maths-result-derivative-of-cosh",
+    "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"
+  ],
+  "h3-lp-use-the-definition": [
+    "alevel-further-maths-result-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+  ],
+  "h3-lp-equations-with-an-inverse-function": [
+    "alevel-further-maths-result-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-hyperbolic-definitions"
+  ],
+  "h3-lp-domains-and-ranges": ["alevel-further-maths-result-inverse-hyperbolic-functions"],
+  "h4-lp-logarithmic-form-values": [
+    "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions"
+  ],
+  "h4-lp-equations-with-logarithmic-answers": [
+    "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+  ],
+  "h4-lp-derive-the-logarithmic-form": [
+    "alevel-further-maths-result-logarithmic-forms-of-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-hyperbolic-definitions"
+  ],
+  "h5-lp-one-over-root-x-squared-plus-a-squared": [
+    "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+  ],
+  "h5-lp-one-over-root-x-squared-minus-a-squared": [
+    "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+  ],
+  "h5-lp-choose-a-substitution": [
+    "alevel-further-maths-result-integrals-giving-inverse-hyperbolic-functions",
+    "alevel-further-maths-result-cosh-squared-minus-sinh-squared"
+  ]
+}

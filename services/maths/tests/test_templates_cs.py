@@ -229,6 +229,7 @@ RULE_TEMPLATES = {
     "sql-which-condition", "sql-join-town",
     # Strand 6a (compression): each item declares how its coding method works.
     "rle-encode", "rle-decode", "rle-saving", "dict-encode", "dict-decode",
+    "rle-wrong-pair", "rle-which-shorter", "dict-build", "dict-saving",
     # Strand 6b (linked lists and hash tables): each item declares how its structure works.
     "list-traverse", "list-insert", "list-delete", "hash-place", "hash-search",
     "list-wrong-pointer", "list-new-start", "hash-displaced", "hash-key-in-place",
@@ -456,6 +457,10 @@ LOOK_ALIKE = {
     # 1.3.1 (b)
     "cs-rle": {"rle-encode", "rle-decode", "rle-saving"},
     "cs-dict-coding": {"dict-encode", "dict-decode"},
+    "cs-rle-wrong-pair": {"rle-wrong-pair"},
+    "cs-rle-which-shorter": {"rle-which-shorter"},
+    "cs-dict-build": {"dict-build"},
+    "cs-dict-saving": {"dict-saving"},
 
     # 1.3.2 (d)
     "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
@@ -466,6 +471,10 @@ LOOK_ALIKE = {
     "cs-bin-largest": {"binary-largest"},
     "cs-bin-leftmost-one": {"binary-leftmost-one"},
     "cs-bits-needed": {"bits-needed"},
+
+    # 1.4.1 (d)
+    "cs-bin-missing-addend": {"binary-missing-addend"},
+    "cs-bin-carries": {"binary-carries"},
 
     # 1.4.1 (e)
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
@@ -1124,6 +1133,54 @@ def test_shifting_the_answer_gives_the_stated_register_and_loses_only_zeros():
     ("shift-before", lambda i: {**i, "explanation": re.sub(r"held ([01]{8})", "held 00000000", i["explanation"])}),
 ])
 def test_a_wrong_value_in_a_new_shift_or_mask_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (d) toward 10 families, each a different thing asked and
+# each its own family. Column addition is course content, so these declare no facts.
+ARITH_FORMS = {"binary-missing-addend": "cs-bin-missing-addend",
+               "binary-carries": "cs-bin-carries"}
+
+
+@pytest.mark.parametrize("slug", list(ARITH_FORMS))
+def test_each_new_binary_arithmetic_form_sits_on_1_4_1_d_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-d"
+    assert template.look_alike == ARITH_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_missing_addend_makes_the_stated_total_and_needs_a_carry():
+    for item in generate(_template("binary-missing-addend"), 7, NOW):
+        a, total = re.search(r"^([01]{8}) plus which 8-bit unsigned binary number makes ([01]{8})\?",
+                             item["prompt"]).groups()
+        b = item["answer"]["accepted"][0]
+        assert int(a, 2) + int(b, 2) == int(total, 2)
+        assert int(a, 2) & int(b, 2)  # some column carries, so it is not just bit flipping
+
+
+def test_the_carry_count_is_the_number_of_columns_that_carry():
+    seen = set()
+    for item in generate(_template("binary-carries"), 7, NOW):
+        x, y = re.search(r"numbers ([01]{8}) and ([01]{8}) are added", item["prompt"]).groups()
+        carry, count = 0, 0
+        for a, b in zip(reversed(x), reversed(y)):
+            carry = (int(a) + int(b) + carry) // 2
+            count += carry
+        assert item["answer"]["accepted"] == [str(count)]
+        seen.add(count)
+    assert len(seen) >= 3
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-missing-addend", lambda i: {**i, "explanation": re.sub(r"= (\d+)", lambda m: f"= {int(m.group(1)) + 1}", i["explanation"], count=1)}),
+    ("binary-carries", lambda i: {**i, "explanation": re.sub(r"are ([01]{8}):", "are 00000000:", i["explanation"])}),
+])
+def test_a_wrong_value_in_a_new_binary_arithmetic_explanation_is_caught(slug, change):
     for seed in range(1, 6):
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]

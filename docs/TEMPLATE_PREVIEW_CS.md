@@ -461,6 +461,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-d-binary-missing-addend (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. 10000011 plus which 8-bit unsigned binary number makes 10110000? Give the answer as 8 bits.
+
+- **Answer:** 00101101
+- **Explanation:** 10110000 is 176 and 10000011 is 131 in denary; 176 - 131 = 45, which is 00101101 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 10000110 plus which 8-bit unsigned binary number makes 11110011? Give the answer as 8 bits.
+
+- **Answer:** 01101101
+- **Explanation:** 11110011 is 243 and 10000110 is 134 in denary; 243 - 134 = 109, which is 01101101 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. 01010110 plus which 8-bit unsigned binary number makes 11000100? Give the answer as 8 bits.
+
+- **Answer:** 01101110
+- **Explanation:** 11000100 is 196 and 01010110 is 86 in denary; 196 - 86 = 110, which is 01101110 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 01000101 plus which 8-bit unsigned binary number makes 11110100? Give the answer as 8 bits.
+
+- **Answer:** 10101111
+- **Explanation:** 11110100 is 244 and 01000101 is 69 in denary; 244 - 69 = 175, which is 10101111 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 01011101 plus which 8-bit unsigned binary number makes 01110001? Give the answer as 8 bits.
+
+- **Answer:** 00010100
+- **Explanation:** 01110001 is 113 and 01011101 is 93 in denary; 113 - 93 = 20, which is 00010100 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 10000011 plus which 8-bit unsigned binary number makes 11011110? Give the answer as 8 bits.
+
+- **Answer:** 01011011
+- **Explanation:** 11011110 is 222 and 10000011 is 131 in denary; 222 - 131 = 91, which is 01011011 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 01000100 plus which 8-bit unsigned binary number makes 10000011? Give the answer as 8 bits.
+
+- **Answer:** 00111111
+- **Explanation:** 10000011 is 131 and 01000100 is 68 in denary; 131 - 68 = 63, which is 00111111 in 8-bit binary.
+- **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-d-binary-carries (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. When the 8-bit unsigned binary numbers 01101011 and 01111110 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 6
+- **Explanation:** The sum is 11101001. The carries into the columns, written in place, are 11111100: 6 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When the 8-bit unsigned binary numbers 00011001 and 01010111 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 5
+- **Explanation:** The sum is 01110000. The carries into the columns, written in place, are 00111110: 5 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When the 8-bit unsigned binary numbers 01011010 and 01110101 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 3
+- **Explanation:** The sum is 11001111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When the 8-bit unsigned binary numbers 01010101 and 01010010 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 2
+- **Explanation:** The sum is 10100111. The carries into the columns, written in place, are 10100000: 2 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When the 8-bit unsigned binary numbers 00101000 and 01111110 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 4
+- **Explanation:** The sum is 10100110. The carries into the columns, written in place, are 11110000: 4 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When the 8-bit unsigned binary numbers 00011010 and 01001101 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 2
+- **Explanation:** The sum is 01100111. The carries into the columns, written in place, are 00110000: 2 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When the 8-bit unsigned binary numbers 01010000 and 00110111 are added, how many columns carry a 1 into the next column?
+
+- **Answer:** 3
+- **Explanation:** The sum is 10000111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
+- **Hint:** Add column by column from the right and keep track of each carry.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (alevel-cs-ocr-1-4-1-d, 7 questions)
 
 ### 1. Using 8-bit two's complement, subtract 11001010 from 00011101. Give the answer as 8 bits.
@@ -1692,49 +1794,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** AND | **OR** | XOR
 - **Explanation:** 11110110 AND 01111000 = 01110000, OR gives 11111110 and XOR gives 10001110, so the operation is OR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. Which operation turns the 8-bit binary number 11111000 into 11111101 with the mask 10110101: AND, OR or XOR?
 
 - **Answer:** AND | **OR** | XOR
 - **Explanation:** 11111000 AND 10110101 = 10110000, OR gives 11111101 and XOR gives 01001101, so the operation is OR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. Which operation turns the 8-bit binary number 10111101 into 11111101 with the mask 11111000: AND, OR or XOR?
 
 - **Answer:** AND | **OR** | XOR
 - **Explanation:** 10111101 AND 11111000 = 10111000, OR gives 11111101 and XOR gives 01000101, so the operation is OR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. Which operation turns the 8-bit binary number 00111100 into 00101100 with the mask 10101111: AND, OR or XOR?
 
 - **Answer:** **AND** | OR | XOR
 - **Explanation:** 00111100 AND 10101111 = 00101100, OR gives 10111111 and XOR gives 10010011, so the operation is AND.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. Which operation turns the 8-bit binary number 10111010 into 11011011 with the mask 01100001: AND, OR or XOR?
 
 - **Answer:** AND | OR | **XOR**
 - **Explanation:** 10111010 AND 01100001 = 00100000, OR gives 11111011 and XOR gives 11011011, so the operation is XOR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. Which operation turns the 8-bit binary number 10111101 into 01010011 with the mask 11101110: AND, OR or XOR?
 
 - **Answer:** AND | OR | **XOR**
 - **Explanation:** 10111101 AND 11101110 = 10101100, OR gives 11111111 and XOR gives 01010011, so the operation is XOR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. Which operation turns the 8-bit binary number 00101001 into 01111011 with the mask 01011011: AND, OR or XOR?
 
 - **Answer:** AND | **OR** | XOR
 - **Explanation:** 00101001 AND 01011011 = 00001001, OR gives 01111011 and XOR gives 01110010, so the operation is OR.
 - **Hint:** Work out all three, bit by bit, and see which one matches.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-mask-which-op-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-i-shift-before (alevel-cs-ocr-1-4-1-i, 7 questions)
 
@@ -1743,49 +1845,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00010010
 - **Explanation:** Shifting 10010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00010010.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. An 8-bit register is given a logical shift left by 2 places and then holds 00100100. The 2 bits shifted out were 0s. What did it hold before the shift?
 
 - **Answer:** 00001001
 - **Explanation:** Shifting 00100100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00001001.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. An 8-bit register is given a logical shift right by 1 place and then holds 00111110. The 1 bit shifted out was a 0. What did it hold before the shift?
 
 - **Answer:** 01111100
 - **Explanation:** Shifting 00111110 back left by 1 place and putting back the lost 0 shows that before the shift it held 01111100.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. An 8-bit register is given a logical shift left by 3 places and then holds 00010000. The 3 bits shifted out were 0s. What did it hold before the shift?
 
 - **Answer:** 00000010
 - **Explanation:** Shifting 00010000 back right by 3 places and putting back the lost 0s shows that before the shift it held 00000010.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. An 8-bit register is given a logical shift left by 1 place and then holds 00110010. The 1 bit shifted out was a 0. What did it hold before the shift?
 
 - **Answer:** 00011001
 - **Explanation:** Shifting 00110010 back right by 1 place and putting back the lost 0 shows that before the shift it held 00011001.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. An 8-bit register is given a logical shift right by 3 places and then holds 00000010. The 3 bits shifted out were 0s. What did it hold before the shift?
 
 - **Answer:** 00010000
 - **Explanation:** Shifting 00000010 back left by 3 places and putting back the lost 0s shows that before the shift it held 00010000.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. An 8-bit register is given a logical shift left by 2 places and then holds 10000100. The 2 bits shifted out were 0s. What did it hold before the shift?
 
 - **Answer:** 00100001
 - **Explanation:** Shifting 10000100 back right by 2 places and putting back the lost 0s shows that before the shift it held 00100001.
 - **Hint:** Shift the bits back the other way and put back the bits that were lost.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shift-before-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-3-a-define-a-problem (alevel-cs-ocr-1-4-3-a, 7 questions)
 
@@ -5407,6 +5509,210 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** 5 is red, 3 is blue, 4 is big, 2 is green and 1 is on, so the text is red blue big red green on.
 - **Hint:** Look up each number in turn and write down its word.
 - Seed 7, difficulty 1, `alevel-cs-ocr-1-3-1-b-t-dict-decode-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-wrong-pair (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 5B
+- **Explanation:** The runs are CCC, EEEEE, B, AAAAAA and BBBBBB, so the right encoding is 3C5E1B6A6B. The student wrote 5B where it should be 6B, so the wrong pair is 5B.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A student encoded ECCCCBB as 1E4C3B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3B
+- **Explanation:** The runs are E, CCCC and BB, so the right encoding is 1E4C2B. The student wrote 3B where it should be 2B, so the wrong pair is 3B.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A student encoded BBBCCCCCAAAAAC as 3B5C4A1C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 4A
+- **Explanation:** The runs are BBB, CCCCC, AAAAA and C, so the right encoding is 3B5C5A1C. The student wrote 4A where it should be 5A, so the wrong pair is 4A.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A student encoded CCCCCCEEECCDCCCCC as 6C4E2C1D5C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 4E
+- **Explanation:** The runs are CCCCCC, EEE, CC, D and CCCCC, so the right encoding is 6C3E2C1D5C. The student wrote 4E where it should be 3E, so the wrong pair is 4E.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A student encoded ABBBAAAA as 1A3B3A using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3A
+- **Explanation:** The runs are A, BBB and AAAA, so the right encoding is 1A3B4A. The student wrote 3A where it should be 4A, so the wrong pair is 3A.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A student encoded EEDEECCCCBBBBB as 2E1D2E3C5B using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3C
+- **Explanation:** The runs are EE, D, EE, CCCC and BBBBB, so the right encoding is 2E1D2E4C5B. The student wrote 3C where it should be 4C, so the wrong pair is 3C.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A student encoded CCCCDDDDCC as 4C3D2C using run length encoding, which writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. One pair of the student's encoding is wrong. Which pair is it?
+
+- **Answer:** 3D
+- **Explanation:** The runs are CCCC, DDDD and CC, so the right encoding is 4C4D2C. The student wrote 3D where it should be 4D, so the wrong pair is 3D.
+- **Hint:** Encode the text yourself, then compare the two encodings pair by pair.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-wrong-pair-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-rle-which-shorter (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EABBB, ABBBC or CCCDDDEEEE?
+
+- **Answer:** EABBB | ABBBC | **CCCDDDEEEE**
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EABBB takes 5 bytes, ABBBC takes 5 and CCCDDDEEEE takes 10, so the text is CCCDDDEEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: AAAABBBCCCC, CCCDE or EEEAB?
+
+- **Answer:** **AAAABBBCCCC** | CCCDE | EEEAB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, AAAABBBCCCC takes 11 bytes, CCCDE takes 5 and EEEAB takes 5, so the text is AAAABBBCCCC.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: DEEA, AAAABBCC or EEEAB?
+
+- **Answer:** DEEA | **AAAABBCC** | EEEAB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, DEEA takes 4 bytes, AAAABBCC takes 8 and EEEAB takes 5, so the text is AAAABBCC.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCDEE, CCCCDDEEEE or DDEEA?
+
+- **Answer:** CCDEE | **CCCCDDEEEE** | DDEEA
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCDEE takes 5 bytes, CCCCDDEEEE takes 10 and DDEEA takes 5, so the text is CCCCDDEEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EEABB, EAAABBBB or DDDEA?
+
+- **Answer:** EEABB | **EAAABBBB** | DDDEA
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EEABB takes 5 bytes, EAAABBBB takes 8 and DDDEA takes 5, so the text is EAAABBBB.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CDEE, ABBBC or DDEEEAAA?
+
+- **Answer:** CDEE | ABBBC | **DDEEEAAA**
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CDEE takes 4 bytes, ABBBC takes 5 and DDEEEAAA takes 8, so the text is DDEEEAAA.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCCDDDDEEE, ABCCC or EEABB?
+
+- **Answer:** **CCCDDDDEEE** | ABCCC | EEABB
+- **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCCDDDDEEE takes 10 bytes, ABCCC takes 5 and EEABB takes 5, so the text is CCCDDDDEEE.
+- **Hint:** Count the runs in each text: each run takes two bytes once encoded.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-build (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. A dictionary is built from the text "box red bag big red big" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 4
+- **Explanation:** In order of first appearance the dictionary is 1 box, 2 red, 3 bag and 4 big, so the encoded text is 1 2 3 4 2 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A dictionary is built from the text "in bag in bag big small" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 1 2 3 4
+- **Explanation:** In order of first appearance the dictionary is 1 in, 2 bag, 3 big and 4 small, so the encoded text is 1 2 1 2 3 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A dictionary is built from the text "the box green green small the" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 3 4 1
+- **Explanation:** In order of first appearance the dictionary is 1 the, 2 box, 3 green and 4 small, so the encoded text is 1 2 3 3 4 1.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A dictionary is built from the text "under in in on under small" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 2 3 1 4
+- **Explanation:** In order of first appearance the dictionary is 1 under, 2 in, 3 on and 4 small, so the encoded text is 1 2 2 3 1 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A dictionary is built from the text "bag on under the on bag" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 1
+- **Explanation:** In order of first appearance the dictionary is 1 bag, 2 on, 3 under and 4 the, so the encoded text is 1 2 3 4 2 1.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A dictionary is built from the text "the under small under the blue" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 2 1 4
+- **Explanation:** In order of first appearance the dictionary is 1 the, 2 under, 3 small and 4 blue, so the encoded text is 1 2 3 2 1 4.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A dictionary is built from the text "under bag on blue bag bag" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.
+
+- **Answer:** 1 2 3 4 2 2
+- **Explanation:** In order of first appearance the dictionary is 1 under, 2 bag, 3 on and 4 blue, so the encoded text is 1 2 3 4 2 2.
+- **Hint:** Go through the text from the start, giving each new word the next number.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-build-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-1-b-dict-saving (alevel-cs-ocr-1-3-1-b, 7 questions)
+
+### 1. Dictionary coding is used to store the text "in under the under the small". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 under, 2 small, 3 in, 4 the and 5 cup. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 17
+- **Explanation:** The text has 23 letters, so it takes 23 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 17 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Dictionary coding is used to store the text "the green box on the box". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 green, 2 big, 3 the, 4 on and 5 box. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 13
+- **Explanation:** The text has 19 letters, so it takes 19 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 13 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Dictionary coding is used to store the text "red blue big big red small". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 big, 3 blue, 4 under and 5 red. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 15
+- **Explanation:** The text has 21 letters, so it takes 21 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 15 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Dictionary coding is used to store the text "big the the on under box". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 on, 3 big, 4 under and 5 the. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 13
+- **Explanation:** The text has 19 letters, so it takes 19 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 13 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Dictionary coding is used to store the text "under in bag the under in". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 bag, 2 in, 3 under, 4 red and 5 the. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 14
+- **Explanation:** The text has 20 letters, so it takes 20 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 14 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Dictionary coding is used to store the text "under red box the the cup". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 box, 2 under, 3 the, 4 cup and 5 red. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 14
+- **Explanation:** The text has 20 letters, so it takes 20 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 14 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Dictionary coding is used to store the text "small bag big big bag blue". Dictionary coding writes each word as its number in the dictionary, counting from 1. The dictionary is 1 small, 2 big, 3 blue, 4 bag and 5 under. Each letter of the text is stored in one byte and its spaces are not stored; each number of the encoded form is stored in one byte, and the dictionary itself is not counted. How many bytes are saved?
+
+- **Answer:** 15
+- **Explanation:** The text has 21 letters, so it takes 21 bytes as it is. It has 6 words, each stored as one number, which is 6 bytes, so 15 bytes are saved.
+- **Hint:** Count the letters, leaving out the spaces, then count the words: each word becomes one number.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-dict-saving-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-2-c-list-traverse (alevel-cs-ocr-1-4-2-c, 7 questions)
 

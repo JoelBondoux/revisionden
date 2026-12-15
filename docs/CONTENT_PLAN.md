@@ -302,6 +302,10 @@ Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items,
 denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
 the course).
 
+Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
+missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
+two families to four. No facts (column addition is on the course).
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
@@ -359,6 +363,11 @@ Items, strand 6a (compression, 1.3.1 (b)): 35 template items (5 templates), all 
 encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), each question
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
+
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
 
 Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
 draft: linked-list traversal, insertion and deletion, and hash table placement and search with

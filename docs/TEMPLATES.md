@@ -343,6 +343,27 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+More compression forms on 1.3.1 (b) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and opens differently from the strand 6a forms;
+each states its convention and declares how its coding method works in `facts`, so it needs
+individual approval:
+
+- `rle-wrong-pair` (`cs-rle-wrong-pair`): "A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B
+  using run length encoding ... Which pair is it?" One run's count is one too high or too low and
+  that pair appears once. The recheck finds the runs itself, compares the two encodings pair by
+  pair and checks exactly one pair differs, then checks the right encoding the explanation gives.
+- `rle-which-shorter` (`cs-rle-which-shorter`, multiple choice): "Three texts are to be stored
+  using run length encoding. ... Which text takes fewer bytes once encoded: EABBB, ABBBC or
+  CCCDDDEEEE?" Each text has three runs; one is 8 or more characters and the others 5 or fewer, so
+  none ties. The recheck counts each text's runs and sizes and checks exactly one saves bytes.
+- `dict-build` (`cs-dict-build`): "A dictionary is built from the text "box red bag big red big"
+  by numbering each different word in the order it first appears, counting from 1. Encode the
+  text ..." The engine's new `dict_build` gives the dictionary; the recheck builds its own lookup
+  word by word and checks the dictionary and numbers the explanation gives.
+- `dict-saving` (`cs-dict-saving`): "Dictionary coding is used to store the text "..." ... How many
+  bytes are saved?" Letters take one byte each and spaces are not stored; each number takes one
+  byte; the dictionary is not counted. The recheck counts letters and words itself.
+
 ## Look-alike families (S5, 2026-12-10)
 
 A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each
@@ -421,6 +442,22 @@ declare no facts:
   gives.
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
+More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing and has its own family; column addition is course content, so
+they declare no facts:
+
+- `binary-missing-addend` (`cs-bin-missing-addend`): "10000011 plus which 8-bit unsigned binary
+  number makes 10110000?" Drawn only when some column carries (so the answer is not just the bits
+  that differ). The recheck works out both values by place values, subtracts, converts back by
+  repeated division and checks the denary values and difference the explanation gives.
+- `binary-carries` (`cs-bin-carries`): "When the 8-bit unsigned binary numbers 01101011 and
+  01111110 are added, how many columns carry a 1 into the next column?" At least two columns
+  carry and the sum fits in 8 bits. The recheck adds column by column itself and checks the sum,
+  the carries and the count the explanation gives.
+- Not built: an overflow question (the specification's wording for 1.4.1 (d) does not name
+  overflow) and a missing number in a two's complement subtraction (it feels like the missing
+  addend).
 
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
@@ -695,6 +732,14 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
   no material is named, since a material's value is a fact that needs its own source. The
   units checker gained `specific_heat_capacity` (J/kg °C).
+
+  One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
+  to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
+  rounded and no answer carries a tolerance: at most two of the three factors may be
+  decimals, so the product always ends within two decimal places, and a relation that could
+  need more is refused when it is declared. The engine expression is written in fractions,
+  the second check works in whole tenths and hundredths, and a decimal relation is one
+  difficulty step harder. No committed relation uses decimals yet.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

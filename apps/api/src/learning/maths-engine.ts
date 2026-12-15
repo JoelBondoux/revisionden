@@ -11,9 +11,18 @@ export interface WorkingCheck {
 export interface ExpectedAnswer {
   solutions?: string[];
   expression?: string;
-  form?: 'factorised' | 'expanded';
+  /** An answer that is itself an equation (a line, a circle), right in any form. */
+  equation?: string;
+  form?: string;
   /** The final line may read "<subject> = answer", for example "t = ..." or "f^-1(x) = ...". */
   subject?: string;
+  /** F48: with form partial_fractions, the fraction's letter when it is not x. */
+  variable?: string;
+  /** F47: the engine mode the item opts into (S7): complex, matrix or roots. */
+  mode?: string;
+  /** F47: A-Level reading: e is Euler's number, letters are real. */
+  euler?: true;
+  real?: true;
 }
 
 export interface MathsEngine {
