@@ -374,3 +374,46 @@ def test_a_worker_that_has_used_half_its_allowance_is_replaced_before_it_can_fai
     assert gone(worker) and budget.stopped == 0            # replaced, and not counted as a stop
     assert budget.run("spike", 40).startswith("an answer")
     budget.close()
+
+
+# --- coordinate geometry: the two classes no rule on what is written can bound ------------------
+
+# Found in review of the coordinate checks. Each is short and legal, and the algebra did not
+# finish in 20 seconds: (1) a circle through three points whose coordinates are nested roots and
+# powers of pi and e, where proving the answer is or is not that circle never ends; (2) two
+# curves of degree six and three with irrational coefficients, whose meeting points SymPy does
+# not find. Only the budget bounds them. They are reached through content checking alone: the
+# live service has no route to a coordinate check.
+SLOW_CIRCLE = {
+    "id": "circle", "kind": "circle", "answer": "x^2 + y^2 = 1",
+    "points": [["sqrt(2+sqrt(3+sqrt(5+sqrt(7))))", "pi^e"],
+               ["sqrt(11+sqrt(13+sqrt(17)))", "e^pi"],
+               ["ln(2)^ln(3)", "sqrt(19+sqrt(23+sqrt(29)))"]],
+}
+SLOW_INTERSECTION = {
+    "id": "meet", "kind": "intersection", "find": "x", "solutions": ["1"],
+    "equations": ["x^3y^3 + x - sqrt(2) = 0", "x^3 - y^3 + pi*x*y = 1"],
+}
+
+
+@pytest.mark.parametrize("check", [SLOW_CIRCLE, SLOW_INTERSECTION], ids=["circle", "intersection"])
+def test_a_coordinate_check_that_does_not_finish_is_over_budget_and_its_work_is_stopped(
+        small, check):
+    assert small.run("check", ORDINARY) == {"id": "q", "ok": True}
+    worker = small.worker_pid
+    start = time.monotonic()
+    [result] = run_checks_within(small, [check])
+    assert time.monotonic() - start < 1.5
+    assert result == {"id": check["id"], "ok": False, "outcome": "over_budget",
+                      "error": "too large to check: stopped after going over its time budget "
+                               "of 1 seconds"}
+    assert gone(worker)                                   # stopped, not left running
+    assert small.run("check", ORDINARY) == {"id": "q", "ok": True}
+
+
+def test_a_batch_with_both_slow_coordinate_checks_still_checks_the_rest(small):
+    results = run_checks_within(small, [SLOW_CIRCLE, ORDINARY, SLOW_INTERSECTION,
+                                        {**ORDINARY, "id": "after"}])
+    assert [result.get("outcome") for result in results] == ["over_budget", None, "over_budget",
+                                                             None]
+    assert results[1] == {"id": "q", "ok": True} and results[3] == {"id": "after", "ok": True}

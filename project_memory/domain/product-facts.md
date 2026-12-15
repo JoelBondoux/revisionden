@@ -459,7 +459,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 64 templates, 320 draft items.
+  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
+  templates, 20 draft items, family `heat-capacity-four-ways`), relying on
+  `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
@@ -1125,7 +1129,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
+  (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
+  points with 3 items each, every item with a hint and an explanation; 24 list `facts` and the
+  fact-check stage has not been run. Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
@@ -1141,7 +1148,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
   point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
-  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
+  are refused, c e^x passes). Second order and coupled equations (S6, 2026-12-15,
+  `services/maths/app/differential.py`): `second_order_equation` checks a solution of
+  a y'' + b y' + c y = f(x) with number coefficients, and `coupled_equations` checks one of a pair
+  x' = a x + b y + f, y' = c x + d y + g. A particular solution needs two conditions that fix
+  exactly one solution (else the check is refused); a general solution needs exactly two
+  arbitrary constants that can give every solution, written as A u + B v + p or as amplitude and
+  phase (R sin(wt + k)); A^2 or e^A in place of a constant is not passed. Not decided, so
+  refused: a letter in a coefficient, a right-hand side not defined for every x, and (a limit
+  of the reader) a root inside an exponent such as e^(x sqrt(2)). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -1443,7 +1458,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   answer, commuted products and sums and swapped equation sides (never coordinates or
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
-  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min). `answer.kind: "hex"`
+  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
   and `a = x` either way round). Repeated alternatives on a final line count once, and a line
@@ -1695,6 +1712,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has four families, adding
+  `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
+  three results always differ) and `shift-before` (what an 8-bit register held before a logical
+  shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
+  `cs-shift-before`), 14 draft items with facts that need individual approval.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
