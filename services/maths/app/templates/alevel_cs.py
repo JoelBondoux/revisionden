@@ -275,6 +275,63 @@ def _check_bits_needed(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _count_ones_text(n: int, bits: str) -> str:
+    parts = " + ".join(str(v) for v, b in zip(_PLACES, bits) if b == "1")
+    k = bits.count("1")
+    return (f"{n} = {parts}, so in 8-bit binary it is {bits}, which has {k} "
+            f"{'1' if k == 1 else '1s'}.")
+
+
+def _write_count_ones(p):
+    bits = bases.to_binary(p["n"], 8)
+    return _short(
+        f"How many 1s are there when {p['n']} is written as an 8-bit binary number?",
+        [str(bits.count("1"))],
+        "Write the number as a sum of place values, largest first, then count how many you used.",
+        _count_ones_text(p["n"], bits))
+
+
+def _check_count_ones(p, item):
+    n = int(_match(r"How many 1s are there when (\d+) is written as an 8-bit binary number\?",
+                   item["prompt"]).group(1))
+    bits = _by_division(n, 2, 8)
+    if len(bits) != 8:
+        return [f"{n} does not fit in 8 bits"]
+    errors = _answer_errors(item, str(bits.count("1")))
+    if item.get("explanation") != _count_ones_text(n, bits):
+        errors.append("the explanation's place values, binary form or count are wrong")
+    return errors
+
+
+def _next_text(x: str, n: int, y: str) -> str:
+    return f"{x} is {n} in denary; {n} + 1 = {n + 1}, which is {y} in 8-bit binary."
+
+
+def _write_bin_next(p):
+    x = bases.to_binary(p["n"], 8)
+    y = bases.add_unsigned(x, "00000001").result
+    return _short(
+        f"In 8-bit binary, what number comes straight after {x}? Give the answer as 8 bits.",
+        [y, _nibbles(y)],
+        "Add 1 to the rightmost bit and carry wherever a column goes past 1.",
+        _next_text(x, p["n"], y))
+
+
+def _check_bin_next(p, item):
+    x = _match(r"In 8-bit binary, what number comes straight after ([01]{8})\? Give the answer "
+               r"as 8 bits\.", item["prompt"]).group(1)
+    n = _place_value(x)
+    if n == 255:
+        return ["11111111 has no next number in 8 bits"]
+    y = _by_division(n + 1, 2, 8)
+    errors = _answer_errors(item, y)
+    if item.get("explanation") != _next_text(x, n, y):
+        errors.append("the explanation's denary values or binary form are wrong")
+    return errors
+
+
 # ---- 1.4.1 (c) negative numbers ----
 
 def _write_den_twos(p):
@@ -1639,6 +1696,14 @@ TEMPLATES = [
        difficulty=1, seconds=30, kind="numeric"),
     _t("bits-needed", "b", _write_bits_needed, _check_bits_needed,
        [IntParam("k", 4, 10), IntParam("r", 0, 511)], difficulty=2, seconds=60),
+    _t("binary-count-ones", "b", _write_count_ones, _check_count_ones,
+       [IntParam("n", 20, 255), IntParam("k", 2, 6)],
+       [Rule("the number has the drawn count of 1s, two to six",
+             lambda p: format(p["n"], "b").count("1") == p["k"])],
+       difficulty=1, seconds=60),
+    _t("binary-next", "b", _write_bin_next, _check_bin_next, [IntParam("n", 3, 254)],
+       [Rule("the carry runs through at least two 1s", lambda p: p["n"] % 4 == 3)],
+       difficulty=1, seconds=45),
     _t("denary-to-twos-complement", "c", _write_den_twos, _check_den_twos,
        [IntParam("n", -128, -1)], difficulty=2, seconds=90, facts=(TWOS_PLACES, TWOS_NEGATE)),
     _t("twos-complement-to-denary", "c", _write_twos_den, _check_twos_den,
@@ -1839,6 +1904,8 @@ OWN_LOOK_ALIKE = {
     "cs-bin-largest": ("binary-largest",),
     "cs-bin-leftmost-one": ("binary-leftmost-one",),
     "cs-bits-needed": ("bits-needed",),
+    "cs-bin-count-ones": ("binary-count-ones",),
+    "cs-bin-next": ("binary-next",),
 
     # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",

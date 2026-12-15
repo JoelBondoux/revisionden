@@ -474,6 +474,8 @@ LOOK_ALIKE = {
     "cs-bin-largest": {"binary-largest"},
     "cs-bin-leftmost-one": {"binary-leftmost-one"},
     "cs-bits-needed": {"bits-needed"},
+    "cs-bin-count-ones": {"binary-count-ones"},
+    "cs-bin-next": {"binary-next"},
 
     # 1.4.1 (d)
     "cs-bin-missing-addend": {"binary-missing-addend"},
@@ -1244,6 +1246,53 @@ def test_the_borrow_count_matches_column_subtraction_and_is_at_least_two():
                                                               i["explanation"])}),
 ])
 def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (b) toward 10 families, each its own family and opening.
+# Place values are course content, so these declare no facts.
+BIN_MORE = {"binary-count-ones": "cs-bin-count-ones", "binary-next": "cs-bin-next"}
+
+
+@pytest.mark.parametrize("slug", list(BIN_MORE))
+def test_each_further_binary_form_has_its_own_family_opening_and_no_facts(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-b"
+    assert template.look_alike == BIN_MORE[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+    for item in generate(template, 2, NOW):
+        assert "facts" not in item
+
+
+def test_the_count_of_ones_matches_the_8_bit_form():
+    seen = set()
+    for item in generate(_template("binary-count-ones"), 7, NOW):
+        n = int(re.search(r"when (\d+) is written", item["prompt"]).group(1))
+        ones = format(n, "08b").count("1")
+        assert item["answer"]["accepted"] == [str(ones)] and 2 <= ones <= 6
+        seen.add(ones)
+    assert len(seen) >= 3
+
+
+def test_the_next_number_carries_through_at_least_two_ones():
+    for item in generate(_template("binary-next"), 7, NOW):
+        x = re.search(r"straight after ([01]{8})\?", item["prompt"]).group(1)
+        assert x.endswith("11") and x != "11111111"
+        assert item["answer"]["accepted"][0] == format(int(x, 2) + 1, "08b")
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-count-ones", lambda i: {**i, "explanation": re.sub(r"it is ([01]{8})",
+                                                                "it is 00000000", i["explanation"])}),
+    ("binary-next", lambda i: {**i, "explanation": re.sub(r"is (\d+) in denary",
+                                                          lambda m: f"is {int(m.group(1)) + 2} in denary",
+                                                          i["explanation"], count=1)}),
+])
+def test_a_wrong_value_in_a_further_binary_explanation_is_caught(slug, change):
     for seed in range(1, 6):
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
