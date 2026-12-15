@@ -528,3 +528,12 @@ TEMPLATES = [
        [DISTINCT, Rule("two or three products come from the town", _join_ok)],
        (SELECT_FACT, JOIN_FACT), difficulty=3, seconds=150),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 1.3.2 (d)
+    "cs-sql-product": ("and-count", "or-items", "like-items", "join-items", "delete-count"),
+    "cs-sql-which-condition": ("sql-which-condition",),
+    "cs-sql-join-town": ("sql-join-town",),
+}
