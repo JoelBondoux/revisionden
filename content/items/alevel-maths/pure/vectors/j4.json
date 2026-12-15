@@ -1,0 +1,572 @@
+[
+  {
+    "id": "alevel-maths-j4-0101",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j4-lp-position-vectors",
+    "expected_seconds": 70,
+    "prompt": "The points A and B have position vectors 2i + 3j and 5i - j. Find the j component of the vector AB.",
+    "answer": { "value": "-4" },
+    "verify": {
+      "expression": "entry(b - a, 2, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [3]]", "b": "[[5], [-1]]" }
+    },
+    "marks": 2,
+    "hint": "The vector AB is the position vector of B minus the position vector of A.",
+    "explanation": "AB = b - a = (5 - 2)i + (-1 - 3)j = 3i - 4j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:45Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0102",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j4-lp-position-vectors",
+    "expected_seconds": 80,
+    "prompt": "The point A has position vector i + 4j, and the vector AB is 3i - 6j. Find the j component of the position vector of B.",
+    "answer": { "value": "-2" },
+    "verify": {
+      "expression": "entry(a + v, 2, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[1], [4]]", "v": "[[3], [-6]]" }
+    },
+    "marks": 2,
+    "hint": "To reach B from the origin, go to A first and then along AB.",
+    "explanation": "OB = OA + AB = (1 + 3)i + (4 - 6)j = 4i - 2j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:46Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0103",
+    "topic": "alevel-maths-j4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j4-lp-position-vectors",
+    "expected_seconds": 80,
+    "prompt": "A is the point (1, -2, 3) and B is the point (4, 0, -1). Which is the vector AB?",
+    "options": ["3i + 2j - 4k", "-3i - 2j + 4k", "5i - 2j + 2k", "3i - 2j - 4k"],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["B - A = [[3], [2], [-4]]"],
+        ["B - A = [[-3], [-2], [4]]"],
+        ["B - A = [[5], [-2], [2]]"],
+        ["B - A = [[3], [-2], [-4]]"]
+      ],
+      "where": { "A": "[[1], [-2], [3]]", "B": "[[4], [0], [-1]]" }
+    },
+    "marks": 1,
+    "hint": "Subtract the position vector of A from the position vector of B. Take care with 0 - (-2).",
+    "explanation": "AB = b - a = (4 - 1)i + (0 - (-2))j + (-1 - 3)k = 3i + 2j - 4k. -3i - 2j + 4k is the vector BA, and 5i - 2j + 2k is a + b.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:47Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0104",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
+    "expected_seconds": 70,
+    "prompt": "The points A and B have coordinates (1, 2) and (4, 6). Find the distance AB.",
+    "answer": { "value": "5" },
+    "verify": {
+      "expression": "norm(B - A)",
+      "mode": "matrix",
+      "where": { "A": "[[1], [2]]", "B": "[[4], [6]]" }
+    },
+    "marks": 2,
+    "hint": "Find the vector from A to B, then find its magnitude.",
+    "explanation": "AB = 3i + 4j, so the distance is √(3² + 4²) = √25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The distance between two points is the magnitude of the vector from one to the other.",
+        "ask": "How is the distance between two points found from their position vectors?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:49Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0105",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
+    "expected_seconds": 80,
+    "prompt": "The points A and B have position vectors 2i - j + 3k and 4i + 2j + 9k. Find the distance AB.",
+    "answer": { "value": "7" },
+    "verify": {
+      "expression": "norm(b - a)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [-1], [3]]", "b": "[[4], [2], [9]]" }
+    },
+    "marks": 2,
+    "hint": "Find the vector AB by subtracting, then square its three components, add and take the square root.",
+    "explanation": "AB = 2i + 3j + 6k, so the distance is √(4 + 9 + 36) = √49.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The distance between two points is the magnitude of the vector from one to the other.",
+        "ask": "How is the distance between two points found from their position vectors?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:50Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0106",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
+    "expected_seconds": 90,
+    "prompt": "The points A and B have coordinates (1, 0, 2) and (3, -2, 5). Find the distance AB, correct to 3 significant figures.",
+    "answer": { "value": "4.12", "significant_figures": 3 },
+    "verify": {
+      "expression": "norm(B - A)",
+      "mode": "matrix",
+      "where": { "A": "[[1], [0], [2]]", "B": "[[3], [-2], [5]]" }
+    },
+    "marks": 2,
+    "hint": "Find the vector from A to B, then its magnitude. Round only at the end.",
+    "explanation": "AB = 2i - 2j + 3k, so the distance is √(4 + 4 + 9) = √17 = 4.1231...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The distance between two points is the magnitude of the vector from one to the other.",
+        "ask": "How is the distance between two points found from their position vectors?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:51Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0107",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j4-lp-midpoints-and-dividing-a-line",
+    "expected_seconds": 80,
+    "prompt": "The points A and B have position vectors 2i + 6j and 8i - 2j. M is the midpoint of AB. Find the i component of the position vector of M.",
+    "answer": { "value": "5" },
+    "verify": {
+      "expression": "entry((a + b)/2, 1, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [6]]", "b": "[[8], [-2]]" }
+    },
+    "marks": 2,
+    "hint": "The midpoint is halfway between the two points: average the two position vectors.",
+    "explanation": "OM = (a + b)/2 = (10i + 4j)/2 = 5i + 2j.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The midpoint of AB has position vector (a + b)/2, where a and b are the position vectors of A and B.",
+        "ask": "What is the position vector of the midpoint of AB?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:53Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0108",
+    "topic": "alevel-maths-j4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j4-lp-midpoints-and-dividing-a-line",
+    "expected_seconds": 120,
+    "prompt": "The points A and B have position vectors i + 2j + 3k and 7i - 4j + 9k. The point P lies on AB with AP : PB = 1 : 2. Find the k component of the position vector of P.",
+    "answer": { "value": "5" },
+    "verify": {
+      "expression": "entry(a + (b - a)/3, 3, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[1], [2], [3]]", "b": "[[7], [-4], [9]]" }
+    },
+    "marks": 3,
+    "hint": "P is one third of the way from A to B. Start at A and add one third of the vector AB.",
+    "explanation": "AB = 6i - 6j + 6k, and one third of it is 2i - 2j + 2k. So OP = (1 + 2)i + (2 - 2)j + (3 + 2)k = 3i + 5k.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:54Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j4-0109",
+    "topic": "alevel-maths-j4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-j4-lp-midpoints-and-dividing-a-line",
+    "expected_seconds": 120,
+    "prompt": "ABCD is a parallelogram, with the vertices in that order. A is (1, 2), B is (5, 3) and D is (2, 6). Which is the position vector of C?",
+    "options": ["6i + 7j", "-2i + 5j", "4i - j", "8i + 11j"],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["B + D - A = [[6], [7]]"],
+        ["B + D - A = [[-2], [5]]"],
+        ["B + D - A = [[4], [-1]]"],
+        ["B + D - A = [[8], [11]]"]
+      ],
+      "where": { "A": "[[1], [2]]", "B": "[[5], [3]]", "D": "[[2], [6]]" }
+    },
+    "marks": 1,
+    "hint": "In a parallelogram ABCD the side DC is equal and parallel to the side AB. Go to D, then along the vector AB.",
+    "explanation": "The vector AB is 4i + j, and DC is the same vector. So OC = OD + AB = (2 + 4)i + (6 + 1)j = 6i + 7j. -2i + 5j is A + D - B, which would be the fourth vertex if the order were ABDC.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
+        "ask": "How is the vector AB found from the position vectors a and b?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+        "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J4); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:14:55Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

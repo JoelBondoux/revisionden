@@ -673,3 +673,45 @@ the ones their working leans on in `relies_on`.
 - `pnpm content:validate`: content valid, engine checks included.
 - **Not run:** blind answer, adversarial review and the fact-check stage. Model checks are capped
   (lead ruling 2026-12-09) and no budget was given for this strand.
+
+## Items, Pure: vectors (J1 to J5)
+
+48 draft items in `content/items/alevel-maths/pure/vectors/` (`j1.json` to `j5.json`): 37 numeric
+and 11 multiple choice. 15 learning points, at least 3 items each. Every item has a hint and an
+explanation. No engine change was needed: the matrix mode of the maths engine (S7's reader, with
+the S6 additions of 2026-12-11: `norm`, named vectors with `where`) already works out everything
+the strand asks.
+
+| Reference | Items | Learning points                                                                                |
+| --------- | ----- | ---------------------------------------------------------------------------------------------- |
+| J1        | 9     | components of a vector; equal and parallel vectors; vectors in three dimensions                |
+| J2        | 10    | magnitude of a vector; direction of a vector; magnitude and direction form                     |
+| J3        | 10    | adding and subtracting vectors; multiplying by a scalar; parallel vectors and scalar multiples |
+| J4        | 9     | position vectors; distance between two points; midpoints and dividing a line                   |
+| J5        | 10    | vector problems in geometry; forces as vectors; vectors in context                             |
+
+- **Answers.** All 37 numeric items pass the maths engine. 25 name the question's vectors
+  (`verify.where`) and the engine works the answer out from them in matrix mode: a component
+  (`entry`), a magnitude or a distance (`norm`), a unit vector, a midpoint or a point that divides
+  a line, a resultant. The other 12 give the engine an expression of the question's own numbers:
+  an angle in degrees (`arctan(...)*180/pi`), a component from a magnitude and a direction, or the
+  one step that finds an unknown in a parallel or collinear question.
+- **Multiple choice.** 10 of the 11 are proved by the engine (`matrix_choice`): every claim of the
+  keyed option is proved, and a claim of every other option is proved false, from the vectors in
+  the question (`=`, `parallel`, `not parallel`). The remaining one (the triangle law in words) is
+  checked by the writer only.
+- **Wrong answers are refused.** Each of the 37 numeric answers was changed by one digit and each
+  of the 10 proved keys was moved to the next option; `pnpm content:validate` refused all 47.
+- **Answers are numbers or choices, not i, j, k.** The engine reads an answer as a number or a
+  column vector. Questions are written in i, j, k (or with coordinates) and ask for a component, a
+  magnitude, an angle or a choice between vectors.
+- **Three dimensions under J1.** The quote stored for J1 in the topic tree reads "Use vectors in two
+  dimensions"; the leaf (verified in the topic tree PR) is titled for two and three dimensions.
+  Items in three dimensions cite that leaf. A reviewer may want the quote lengthened in the tree;
+  that is a tree change, not made here.
+- **Not on this course, so not asked:** the scalar (dot) product and the equation of a line.
+- **Quotes.** 48 of 48 exact against the DfE document. No Pearson document was opened or quoted,
+  and no item names the board.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). 38
+  items list `facts` (9 distinct statements, none with an engine proof: they are definitions and
+  rules in words).

@@ -387,3 +387,32 @@ test('A-Level Maths standard results are engine proofs or definitions, and trigo
   const used = new Set(relying.flatMap((d) => d.relies_on));
   for (const id of results.keys()) assert.ok(used.has(id), `${id} backs no item`);
 });
+
+test('vectors (J1 to J5) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 5; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-j${n}`) >= 8, `J${n} has too few items`);
+  }
+});
+
+test('every vectors answer is worked out by the engine from the vectors in the question', () => {
+  const strand = items.filter((d) => /^alevel-maths-j\d$/.test(d.topic));
+  const numeric = strand.filter((d) => d.type === 'numeric');
+  assert.ok(numeric.length >= 30, `only ${numeric.length} numeric items`);
+  for (const d of numeric) {
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+    assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    // A question about named vectors gives the engine those vectors, not the writer's arithmetic.
+    if (d.verify.where) assert.equal(d.verify.mode, 'matrix', d.id);
+  }
+  // A choice between vectors is proved by the engine: the key true, every other option false.
+  const proved = strand.filter((d) => d.type === 'multiple_choice' && d.verify?.options);
+  assert.ok(proved.length >= 8, `only ${proved.length} engine-proved choices`);
+  for (const d of proved) {
+    assert.equal(d.verify.mode, 'matrix', d.id);
+    assert.equal(d.verify.options.length, d.options.length, d.id);
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+  }
+  const unproved = strand.filter((d) => d.type === 'multiple_choice' && !d.verify?.options);
+  assert.ok(unproved.length <= 3, `${unproved.length} choices have no engine proof`);
+});
