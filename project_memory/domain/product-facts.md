@@ -1621,6 +1621,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
   Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
   (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS binary forms (S5, 2026-12-15): 1.4.1 (b) has five families, adding
+  `binary-largest` (multiple choice: which of four 8-bit numbers is largest; the top two share
+  their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
+  `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
+  `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and

@@ -281,7 +281,8 @@ def test_committed_cs_items_record_how_each_answer_was_confirmed():
 
 # Codex review on #437: short answers are compared as text, so a denary answer must be marked by
 # value (numeric: 1.1250 is 1.125, 034 is 34) and hexadecimal must accept 0x and a leading 0.
-DENARY_RESULTS = {"binary-to-denary", "twos-complement-to-denary", "hexadecimal-to-denary",
+DENARY_RESULTS = {"binary-to-denary", "binary-leftmost-one", "twos-complement-to-denary",
+                  "hexadecimal-to-denary",
                   "floating-point-to-denary", "hexadecimal-digit-value", "fp-precision-loss",
                   "fp-sum-denary", "fp-largest-value", "fp-precision-gap"}
 HEX_RESULTS = {"denary-to-hexadecimal", "binary-to-hexadecimal", "hexadecimal-addition",
@@ -458,6 +459,11 @@ LOOK_ALIKE = {
     "cs-sql-product": {"and-count", "or-items", "like-items", "join-items", "delete-count"},
     "cs-sql-which-condition": {"sql-which-condition"},
     "cs-sql-join-town": {"sql-join-town"},
+
+    # 1.4.1 (b)
+    "cs-bin-largest": {"binary-largest"},
+    "cs-bin-leftmost-one": {"binary-leftmost-one"},
+    "cs-bits-needed": {"bits-needed"},
 
     # 1.4.1 (e)
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
@@ -806,6 +812,62 @@ def test_digits_needed_counts_hexadecimal_digits_not_denary_ones():
     ("hexadecimal-digits-needed", lambda i: {**i, "explanation": re.sub(r"\(([0-9A-F]+) in hexadecimal\)", "(1 in hexadecimal)", i["explanation"])}),
 ])
 def test_a_wrong_number_in_a_new_hexadecimal_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+# Lead 2026-12-15: more forms on 1.4.1 (b) toward 10 families, each a different thing asked and
+# each its own family. Binary place values are course content, so these declare no facts.
+BINARY_FORMS = {"binary-largest": "cs-bin-largest", "binary-leftmost-one": "cs-bin-leftmost-one",
+                "bits-needed": "cs-bits-needed"}
+
+
+@pytest.mark.parametrize("slug", list(BINARY_FORMS))
+def test_each_new_binary_form_sits_on_1_4_1_b_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-b" and template.look_alike == BINARY_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_largest_binary_number_is_the_marked_option_and_the_first_four_bits_do_not_decide():
+    for item in generate(_template("binary-largest"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        assert item["prompt"].endswith(", ".join(item["options"][:-1]) + f" or {item['options'][-1]}?")
+        assert all(re.fullmatch(r"[01]{8}", o) for o in item["options"])
+        values = [int(o, 2) for o in item["options"]]
+        assert len(set(values)) == 4
+        assert item["answer"]["option"] == values.index(max(values))
+        runner_up = sorted(values)[-2]
+        assert runner_up >> 4 == max(values) >> 4, item["options"]  # same left-hand four bits
+
+
+def test_the_leftmost_one_is_worth_its_place_value():
+    seen = set()
+    for item in generate(_template("binary-leftmost-one"), 7, NOW):
+        bits = re.search(r"binary number ([01]{8}), what is the leftmost 1 worth", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == 2 ** (7 - bits.index("1"))
+        assert bits.count("1") >= 2  # another 1 to the right, so the place matters
+        seen.add(bits.index("1"))
+    assert len(seen) >= 3
+
+
+def test_bits_needed_counts_binary_digits():
+    seen = set()
+    for item in generate(_template("bits-needed"), 7, NOW):
+        n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(n.bit_length())]
+        seen.add(n.bit_length())
+    assert len(seen) >= 3
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-largest", lambda i: {**i, "explanation": re.sub(r"\d+", lambda m: str(int(m.group()) + 1), i["explanation"], count=1)}),
+    ("binary-leftmost-one", lambda i: {**i, "explanation": re.sub(r"(\d+)s place", lambda m: f"{int(m.group(1)) * 2}s place", i["explanation"], count=1)}),
+    ("bits-needed", lambda i: {**i, "explanation": re.sub(r"reach only (\d+)", lambda m: f"reach only {int(m.group(1)) + 2}", i["explanation"], count=1)}),
+])
+def test_a_wrong_number_in_a_new_binary_explanation_is_caught(slug, change):
     for seed in range(1, 6):
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]

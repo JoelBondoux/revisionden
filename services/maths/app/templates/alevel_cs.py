@@ -176,6 +176,105 @@ def _check_bin_den(p, item):
     return _answer_errors(item, str(_place_value(bits)))
 
 
+# ---- more forms on 1.4.1 (b) (lead 2026-12-15): each asks a different thing ----
+
+def _bin_largest_options(p) -> list[int]:
+    """Four 8-bit values: the largest and the next share their left-hand four bits, so the
+    right-hand four decide; the other two are smaller. ``order`` picks one of the 24 orders."""
+    top, runner = p["hi"] * 16 + max(p["l1"], p["l2"]), p["hi"] * 16 + min(p["l1"], p["l2"])
+    return list(list(permutations([top, runner, p["o1"], p["o2"]]))[p["order"]])
+
+
+def _write_bin_largest(p):
+    values = _bin_largest_options(p)
+    texts = [bases.to_binary(v, 8) for v in values]
+    best = values.index(max(values))
+    return {
+        "prompt": f"Which of these 8-bit unsigned binary numbers has the largest value: "
+                  f"{', '.join(texts[:-1])} or {texts[-1]}?",
+        "options": texts,
+        "answer": {"option": best},
+        "hint": "Compare the bits from the left: the first place where they differ decides.",
+        "explanation": f"In denary they are {_list([str(v) for v in values])}, so {texts[best]} "
+                       "is the largest.",
+    }
+
+
+def _check_bin_largest(p, item):
+    listed = _match(r"Which of these 8-bit unsigned binary numbers has the largest value: "
+                    r"([01]{8}), ([01]{8}), ([01]{8}) or ([01]{8})\?", item["prompt"]).groups()
+    options = item["options"]
+    if list(listed) != options:
+        return ["the options are not the numbers the question lists"]
+    values = [_place_value(o) for o in options]
+    if len(set(values)) != len(values):
+        return ["two options have the same value"]
+    errors = []
+    if item["answer"]["option"] != values.index(max(values)):
+        errors.append("the marked option is not the largest")
+    said = _explained(item, r"^In denary they are (.+), so ([01]{8}) is the largest\.$")
+    if not said or [int(x) for x in re.split(r", | and ", said.group(1))] != values \
+            or said.group(2) != options[values.index(max(values))]:
+        errors.append("the explanation's denary values or choice are wrong")
+    return errors
+
+
+def _write_bin_leftmost(p):
+    bits = bases.to_binary(p["n"], 8)
+    place = _PLACES[bits.index("1")]
+    return _numeric(
+        f"In the 8-bit unsigned binary number {bits}, what is the leftmost 1 worth in denary?",
+        str(place), str(place),
+        "Each place is worth twice the place to its right, and the right-hand place is worth one.",
+        f"The leftmost 1 in {bits} is in the {place}s place, so it is worth {place}.")
+
+
+def _check_bin_leftmost(p, item):
+    bits = _match(r"In the 8-bit unsigned binary number ([01]{8}), what is the leftmost 1 worth "
+                  r"in denary\?", item["prompt"]).group(1)
+    if bits.count("1") < 2:
+        return ["the number has no other 1 to the right of the leftmost"]
+    place = 2 ** (7 - bits.index("1"))
+    errors = _answer_errors(item, str(place))
+    said = _explained(item, r"^The leftmost 1 in ([01]{8}) is in the (\d+)s place, so it is worth "
+                            r"(\d+)\.$")
+    if not said or said.groups() != (bits, str(place), str(place)):
+        errors.append("the explanation's place value is wrong")
+    return errors
+
+
+def _bits_needed_n(p) -> int:
+    """A number that needs exactly ``k`` bits, from ``r``."""
+    low, high = 2 ** (p["k"] - 1), 2 ** p["k"]
+    return low + p["r"] % (high - low)
+
+
+def _write_bits_needed(p):
+    n = _bits_needed_n(p)
+    bits = bases.to_binary(n)
+    k = len(bits)
+    return _short(
+        f"How many bits are needed to write the denary number {n} in unsigned binary?",
+        [str(k)],
+        "Each extra bit doubles the place value, so it roughly doubles how far the bits reach.",
+        f"{k - 1} bits reach only {'1' * (k - 1)}, which is {2 ** (k - 1) - 1}, so {n} needs "
+        f"{k} bits: {bits}.")
+
+
+def _check_bits_needed(p, item):
+    n = int(_match(r"How many bits are needed to write the denary number (\d+) in unsigned "
+                   r"binary\?", item["prompt"]).group(1))
+    bits = _by_division(n, 2)
+    k = len(bits)
+    errors = _answer_errors(item, str(k))
+    said = _explained(item, r"^(\d+) bits reach only ([01]+), which is (\d+), so (\d+) needs "
+                            r"(\d+) bits: ([01]+)\.$")
+    expected = (str(k - 1), "1" * (k - 1), str(sum(2 ** i for i in range(k - 1))), str(n), str(k), bits)
+    if not said or said.groups() != expected:
+        errors.append("the explanation's reach, count or binary form is wrong")
+    return errors
+
+
 # ---- 1.4.1 (c) negative numbers ----
 
 def _write_den_twos(p):
@@ -1301,6 +1400,20 @@ TEMPLATES = [
     _t("denary-to-binary", "b", _write_den_bin, _check_den_bin, [IntParam("n", 20, 255)]),
     _t("binary-to-denary", "b", _write_bin_den, _check_bin_den, [IntParam("n", 20, 255)],
        kind="numeric"),
+    _t("binary-largest", "b", _write_bin_largest, _check_bin_largest,
+       [IntParam("hi", 1, 15), IntParam("l1", 0, 15), IntParam("l2", 0, 15),
+        IntParam("o1", 1, 255), IntParam("o2", 1, 255), IntParam("order", 0, 23)],
+       [Rule("the two largest differ in their right-hand four bits", lambda p: p["l1"] != p["l2"]),
+        Rule("the other two are smaller and different",
+             lambda p: p["o1"] < p["hi"] * 16 and p["o2"] < p["hi"] * 16 and p["o1"] != p["o2"])],
+       difficulty=1, seconds=45, kind="multiple_choice"),
+    _t("binary-leftmost-one", "b", _write_bin_leftmost, _check_bin_leftmost,
+       [IntParam("n", 4, 255)],
+       [Rule("another 1 sits to the right of the leftmost",
+             lambda p: format(p["n"], "b").count("1") >= 2)],
+       difficulty=1, seconds=30, kind="numeric"),
+    _t("bits-needed", "b", _write_bits_needed, _check_bits_needed,
+       [IntParam("k", 4, 10), IntParam("r", 0, 511)], difficulty=2, seconds=60),
     _t("denary-to-twos-complement", "c", _write_den_twos, _check_den_twos,
        [IntParam("n", -128, -1)], difficulty=2, seconds=90, facts=(TWOS_PLACES, TWOS_NEGATE)),
     _t("twos-complement-to-denary", "c", _write_twos_den, _check_twos_den,
@@ -1464,6 +1577,11 @@ TEMPLATES += alevel_cs_structures.TEMPLATES
 # These templates sit on different learning points but their questions read alike (the same stem,
 # a different task), so each family is spread by the app as if it were one learning point.
 OWN_LOOK_ALIKE = {
+    # 1.4.1 (b)
+    "cs-bin-largest": ("binary-largest",),
+    "cs-bin-leftmost-one": ("binary-leftmost-one",),
+    "cs-bits-needed": ("bits-needed",),
+
     # 1.4.1 (g), 1.4.1 (h)
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
