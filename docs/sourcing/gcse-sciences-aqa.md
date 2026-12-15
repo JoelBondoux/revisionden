@@ -157,7 +157,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 425 draft template items from 85 templates (21 two-factor relations, each asked three ways). Batch 1:
+- 470 draft template items from 94 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -178,7 +178,11 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   efficiency = output energy transfer ÷ input energy transfer, the efficiency as a decimal
   with no unit. Squared-term shape (2026-12-15): kinetic energy = 0.5 × mass × speed², asked
   three ways, the speed found by an exact square root; then energy transferred in stretching
-  = 0.5 × spring constant × extension², the extension in tenths of a metre. `docs/TEMPLATES.md`, preview
+  = 0.5 × spring constant × extension², the extension in tenths of a metre. Uniform
+  acceleration (2026-12-15): final velocity² − initial velocity² = 2 × acceleration × distance,
+  from rest and already moving, speeding up only. Power = current² × resistance (2026-12-15):
+  the second form of the DfE electrical power line, whole amperes and ohms, the current found
+  by an exact square root. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.

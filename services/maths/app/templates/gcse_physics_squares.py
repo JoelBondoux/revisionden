@@ -1,4 +1,5 @@
-"""GCSE Physics squared-term templates (S8): the DfE Appendix 1 equations y = half x a x b².
+"""GCSE Physics squared-term templates (S8): the DfE Appendix 1 equations y = half x a x b²,
+and y = b² x a with no half (power = current² x resistance).
 
 Decision 0014: built from the DfE subject content only (Open Government Licence v3.0); no AQA
 document is read or cited. Each relation gives three templates: find y (substitute), find a
@@ -19,7 +20,7 @@ import re
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from app.templates.core import Template
+from app.templates.core import Rule, Template
 from app.templates.gcse_physics import (
     Quantity, Source, _fraction, _leaf, _param, _result, _show, _times,
 )
@@ -36,7 +37,8 @@ _MOST = 5000
 @dataclass(frozen=True)
 class Square:
     """y = half x a x b², with one question sentence for each unknown ({y}, {a}, {b} are the
-    numbers). ``family`` is the look-alike family the three templates share."""
+    numbers). ``family`` is the look-alike family the three templates share. With ``half``
+    false the relation is y = b² x a: no half is worked with or shown anywhere."""
 
     slug: str
     topic: str
@@ -46,6 +48,11 @@ class Square:
     a: Quantity
     b: Quantity
     ask: dict
+    half: bool = True
+    # True where a and b must never show the same number, so that no answer can be copied
+    # from the question (a resistor of 7 Ω carrying 7 A), and no two of a template's items
+    # may share an answer.
+    apart: bool = False
 
     def __post_init__(self):
         if self.y.places:
@@ -63,14 +70,14 @@ class Square:
                         f"{self.slug}: the result must end within two decimal places")
                 # Every hint shows the equation, and so the half in it. A hint must not show
                 # the answer, so no answer may be one half.
-                if _HALF in (self.energy(x, z), Fraction(x, self.scale("a")),
+                if self.half and _HALF in (self.energy(x, z), Fraction(x, self.scale("a")),
                              Fraction(z, self.scale("b"))):
                     raise ValueError(f"{self.slug}: an answer of one half would be in the hint")
 
     def energy(self, a: int, b: int) -> Fraction:
         """The exact result for one draw of the parameters."""
         x, z = Fraction(a, self.scale("a")), Fraction(b, self.scale("b"))
-        return _HALF * x * z * z
+        return (_HALF if self.half else 1) * x * z * z
 
     def scale(self, key: str) -> int:
         """How many of a quantity's smallest shown unit make one (the result: hundredths)."""
@@ -116,7 +123,10 @@ def _template(rel: Square, unknown: str) -> Template:
     half = _show(_HALF)
     ending = f" Give your answer in {target.unit_words}."
     sentence = rel.ask[unknown] + ending
-    equation = f"{names['y']} = {half} × {names['a']} × {names['b']}²"
+    if rel.half:
+        equation = f"{names['y']} = {half} × {names['a']} × {names['b']}²"
+    else:
+        equation = f"{names['y']} = {names['b']}² × {names['a']}"
     substitutes = unknown == "y"
 
     def values(p: dict) -> dict:
@@ -128,24 +138,36 @@ def _template(rel: Square, unknown: str) -> Template:
         v = {key: _show(value) for key, value in exact.items()}
         e = {key: _fraction(value) for key, value in exact.items()}
         answer = v[unknown]
+        # What y is divided by to leave b² (with a) or a (with b²): written in brackets with
+        # the half, bare without it.
+        if rel.half:
+            over = {k: (f"((1/2) * {e[k]}{p})", f"({half} × {v[k]}{q})", f"({half} × {names[k]}{q})")
+                    for k, p, q in (("a", "", ""), ("b", "**2", "²"))}
+        else:
+            over = {k: (f"{e[k]}{p}", f"{v[k]}{q}", f"{names[k]}{q}")
+                    for k, p, q in (("a", "", ""), ("b", "**2", "²"))}
         if unknown == "y":
-            expression = f"(1/2) * {e['a']} * {e['b']}**2"
-            sum_ = f"{half} × {v['a']} × {v['b']}²"
+            if rel.half:
+                expression = f"(1/2) * {e['a']} * {e['b']}**2"
+                sum_ = f"{half} × {v['a']} × {v['b']}²"
+            else:
+                expression = f"{e['b']}**2 * {e['a']}"
+                sum_ = f"{v['b']}² × {v['a']}"
             working = f"{equation} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}."
             marks = [f"M1 for {sum_}", f"A1 for {answer}"]
         elif unknown == "a":
-            expression = f"{e['y']} / ((1/2) * {e['b']}**2)"
-            sum_ = f"{v['y']} ÷ ({half} × {v['b']}²)"
-            form = f"{names['a']} = {names['y']} ÷ ({half} × {names['b']}²)"
+            expression = f"{e['y']} / {over['b'][0]}"
+            sum_ = f"{v['y']} ÷ {over['b'][1]}"
+            form = f"{names['a']} = {names['y']} ÷ {over['b'][2]}"
             working = f"{equation}, so {form} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
             marks = [f"M1 for {sum_}", f"A1 for {answer}"]
         else:
             square = _show(exact["b"] * exact["b"])
-            expression = f"sqrt({e['y']} / ((1/2) * {e['a']}))"
-            sum_ = f"{v['y']} ÷ ({half} × {v['a']})"
-            form = f"{names['b']}² = {names['y']} ÷ ({half} × {names['a']})"
+            expression = f"sqrt({e['y']} / {over['a'][0]})"
+            sum_ = f"{v['y']} ÷ {over['a'][1]}"
+            form = f"{names['b']}² = {names['y']} ÷ {over['a'][2]}"
             working = (f"{equation}, so {form} = {sum_} = {square}, "
                        f"so {names['b']} = √{square} = {answer} {target.unit}")
             hint = (f"Use the equation {equation}, rearrange it to find {names['b']}², "
@@ -169,28 +191,30 @@ def _template(rel: Square, unknown: str) -> Template:
         match = pattern.fullmatch(item["prompt"])
         if not match:
             return ["the question is not in the expected words"]
-        # Whole numbers only: twice the result, in hundredths, times the scales of a and b²
-        # equals one hundred times a times b times b, each in its own smallest unit.
+        # Whole numbers only: twice the result (once, with no half), in hundredths, times the
+        # scales of a and b² equals one hundred times a times b times b, each in its own
+        # smallest unit.
         given = {key: _units(rel, key, text) for key, text in match.groupdict().items()}
         expected = {key: value * rel.scale(key) for key, value in values(p).items()}
         errors = []
         if given != {key: expected[key] for key in given}:
             errors.append("the question's numbers are not the parameters")
         scales = rel.scale("a") * rel.scale("b") * rel.scale("b")
+        twice = 2 if rel.half else 1
         answer = None
         if unknown == "y":
             right = _times(100, _times(given["b"], _times(given["b"], given["a"])))
-            answer, left_over = divmod(right, 2 * scales)
-            if left_over or _times(scales, _times(2, answer)) != right:
+            answer, left_over = divmod(right, twice * scales)
+            if left_over or _times(scales, _times(twice, answer)) != right:
                 errors.append("dividing and multiplying back do not agree")
         elif unknown == "a":
-            left = _times(scales, _times(2, given["y"]))
+            left = _times(scales, _times(twice, given["y"]))
             divisor = _times(100, _times(given["b"], given["b"]))
             answer, left_over = divmod(left, divisor)
             if left_over or _times(answer, divisor) != left:
                 errors.append("dividing and multiplying back do not agree")
         else:
-            left = _times(scales, _times(2, given["y"]))
+            left = _times(scales, _times(twice, given["y"]))
             for candidate in range(1, top + 1):
                 if _times(100, _times(candidate, _times(candidate, given["a"]))) == left:
                     answer = candidate
@@ -222,11 +246,13 @@ def _template(rel: Square, unknown: str) -> Template:
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
         citations=src.citations,
         params=tuple(replace(_param(q), name=key) for key, q in (("a", rel.a), ("b", rel.b))),
-        rules=(),
+        rules=(Rule(f"the {names['b']} and the {names['a']} are different numbers",
+                    lambda p: p["a"] != p["b"]),) if rel.apart else (),
         write=write,
         recheck=recheck,
         tags=("calculation", kind),
         look_alike=rel.family,
+        distinct_answers=rel.apart,
     )
 
 
@@ -270,4 +296,26 @@ SQUARES = (
     ),
 )
 
+# No half: the second form of the DfE line "power = potential difference x current =
+# (current)² x resistance". Whole amperes and ohms, so every answer is a whole number.
+WHOLE_SQUARES = (
+    Square(
+        slug="power-current-squared", topic="gcse-physics-6-4-1", half=False, apart=True,
+        result="gcse-physics-result-electrical-power",
+        family="power-current-squared-three-ways",
+        y=Quantity("power", "W", "watts (W)", "power"),
+        a=Quantity("resistance", "Ω", "ohms (Ω)", "resistance", 2, 40),
+        b=Quantity("current", "A", "amperes (A)", "current", 2, 10),
+        ask={
+            "y": ("A current of {b} A flows through a resistor of resistance {a} Ω. Calculate "
+                  "the power of the resistor."),
+            "a": ("A current of {b} A flows through a resistor. The power of the resistor is "
+                  "{y} W. Calculate the resistance of the resistor."),
+            "b": ("A resistor of resistance {a} Ω has a power of {y} W. Calculate the current "
+                  "through the resistor."),
+        },
+    ),
+)
+
 TEMPLATES = [_template(rel, unknown) for rel in SQUARES for unknown in _KEYS]
+WHOLE_TEMPLATES = [_template(rel, unknown) for rel in WHOLE_SQUARES for unknown in _KEYS]

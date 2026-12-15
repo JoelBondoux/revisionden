@@ -257,6 +257,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-1-4-1-b-binary-count-ones (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. How many 1s are there when 118 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 118 = 64 + 32 + 16 + 4 + 2, so in 8-bit binary it is 01110110, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. How many 1s are there when 199 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 199 = 128 + 64 + 4 + 2 + 1, so in 8-bit binary it is 11000111, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. How many 1s are there when 190 is written as an 8-bit binary number?
+
+- **Answer:** 6
+- **Explanation:** 190 = 128 + 32 + 16 + 8 + 4 + 2, so in 8-bit binary it is 10111110, which has 6 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. How many 1s are there when 172 is written as an 8-bit binary number?
+
+- **Answer:** 4
+- **Explanation:** 172 = 128 + 32 + 8 + 4, so in 8-bit binary it is 10101100, which has 4 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. How many 1s are there when 55 is written as an 8-bit binary number?
+
+- **Answer:** 5
+- **Explanation:** 55 = 32 + 16 + 4 + 2 + 1, so in 8-bit binary it is 00110111, which has 5 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. How many 1s are there when 219 is written as an 8-bit binary number?
+
+- **Answer:** 6
+- **Explanation:** 219 = 128 + 64 + 16 + 8 + 2 + 1, so in 8-bit binary it is 11011011, which has 6 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. How many 1s are there when 37 is written as an 8-bit binary number?
+
+- **Answer:** 3
+- **Explanation:** 37 = 32 + 4 + 1, so in 8-bit binary it is 00100101, which has 3 1s.
+- **Hint:** Write the number as a sum of place values, largest first, then count how many you used.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-count-ones-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-next (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. In 8-bit binary, what number comes straight after 01000111? Give the answer as 8 bits.
+
+- **Answer:** 01001000
+- **Explanation:** 01000111 is 71 in denary; 71 + 1 = 72, which is 01001000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. In 8-bit binary, what number comes straight after 00111111? Give the answer as 8 bits.
+
+- **Answer:** 01000000
+- **Explanation:** 00111111 is 63 in denary; 63 + 1 = 64, which is 01000000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. In 8-bit binary, what number comes straight after 11011011? Give the answer as 8 bits.
+
+- **Answer:** 11011100
+- **Explanation:** 11011011 is 219 in denary; 219 + 1 = 220, which is 11011100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. In 8-bit binary, what number comes straight after 11010011? Give the answer as 8 bits.
+
+- **Answer:** 11010100
+- **Explanation:** 11010011 is 211 in denary; 211 + 1 = 212, which is 11010100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. In 8-bit binary, what number comes straight after 11100111? Give the answer as 8 bits.
+
+- **Answer:** 11101000
+- **Explanation:** 11100111 is 231 in denary; 231 + 1 = 232, which is 11101000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. In 8-bit binary, what number comes straight after 11000111? Give the answer as 8 bits.
+
+- **Answer:** 11001000
+- **Explanation:** 11000111 is 199 in denary; 199 + 1 = 200, which is 11001000 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. In 8-bit binary, what number comes straight after 01100011? Give the answer as 8 bits.
+
+- **Answer:** 01100100
+- **Explanation:** 01100011 is 99 in denary; 99 + 1 = 100, which is 01100100 in 8-bit binary.
+- **Hint:** Add 1 to the rightmost bit and carry wherever a column goes past 1.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-next-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
 ## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
 
 ### 1. Write the denary number -10 as an 8-bit two's complement binary number.
