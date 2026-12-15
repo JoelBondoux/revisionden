@@ -12,6 +12,7 @@ import { clientKey, RETRY_AFTER_SECONDS, type Clock, type RateLimiter } from './
 import type { AppEnv } from './context';
 import { ensureParent } from './families';
 import { studentRoutes } from './routes/students';
+import { subjectCatalogueRoutes } from './routes/subjects';
 import { familyRoutes, recordActivity, studentActivity } from './routes/family';
 import { familyExport } from './routes/export';
 import { familyParentRoutes, removalNotice, removedFromFamily } from './routes/family-parents';
@@ -229,6 +230,7 @@ export function createApp(deps: AppDeps) {
     reviewRoutes(deps.db, { ...deps.verification, now: () => deps.clock.now() }),
   );
 
+  app.route('/v1/subjects', subjectCatalogueRoutes(deps));
   app.route('/v1/error-reports', errorReportRoutes(deps));
   // L14: the lead's triage token (scoped machine credential); 404 when no token hash is set.
   app.route('/v1/triage', triageRoutes(deps));

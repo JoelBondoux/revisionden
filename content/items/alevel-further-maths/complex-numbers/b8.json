@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "alevel-fm-b8-0001",
+    "topic": "alevel-fm-core-b8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b8-lp-powers",
+    "expected_seconds": 90,
+    "prompt": "Use de Moivre's theorem to find the value of (1 + i)^8.",
+    "answer": {
+      "value": "16"
+    },
+    "verify": {
+      "expression": "sqrt(2)^8*cos(8*pi/4)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for modulus √2 and argument π/4",
+      "M1 for (√2)^8 and argument 8 × π/4",
+      "A1 for 16"
+    ],
+    "explanation": "1 + i = √2(cos(π/4) + i sin(π/4)). By de Moivre's theorem, (1 + i)^8 = (√2)^8 (cos 2π + i sin 2π) = 16 × (1 + 0i) = 16.",
+    "hint": "Write 1 + i in modulus-argument form. Then raise the modulus to the power and multiply the argument by the power.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: (1 + i)^8 = 16 exactly. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:16Z",
+          "notes": "model answered \"16\"; expected \"16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0002",
+    "topic": "alevel-fm-core-b8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b8-lp-powers",
+    "expected_seconds": 90,
+    "prompt": "Use de Moivre's theorem to find the value of (√3 + i)^6.",
+    "answer": {
+      "value": "-64"
+    },
+    "verify": {
+      "expression": "2^6*cos(6*pi/6)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for modulus 2 and argument π/6",
+      "M1 for 2^6 and argument 6 × π/6",
+      "A1 for -64"
+    ],
+    "explanation": "√3 + i = 2(cos(π/6) + i sin(π/6)). By de Moivre's theorem, (√3 + i)^6 = 2^6 (cos π + i sin π) = 64 × (-1 + 0i) = -64.",
+    "hint": "Write √3 + i in modulus-argument form. Then raise the modulus to the power and multiply the argument by the power.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: (√3 + i)^6 = -64 exactly. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:20Z",
+          "notes": "model answered \"-117 + 44√3 i\"; expected \"-64\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0003",
+    "topic": "alevel-fm-core-b8",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b8-lp-powers",
+    "expected_seconds": 60,
+    "prompt": "Use de Moivre's theorem to simplify (cos(π/12) + i sin(π/12))^4. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "1/2 + (sqrt(3)/2)i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(cos(pi/12) + i sin(pi/12))^4",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "By de Moivre's theorem the angle is multiplied by 4: (cos(π/12) + i sin(π/12))^4 = cos(π/3) + i sin(π/3) = 1/2 + (√3/2)i.",
+    "hint": "De Moivre's theorem says what happens to the angle when cos θ + i sin θ is raised to a power. Then use exact values.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy to 30 digits: (cos(π/12) + i sin(π/12))^4 = 1/2 + (√3/2)i; none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:36Z",
+          "notes": "model answered \"1/2 + (sqrt(3)/2)i\"; expected \"1/2 + (sqrt(3)/2)i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:00Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0004",
+    "topic": "alevel-fm-core-b8",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b8-lp-powers",
+    "expected_seconds": 100,
+    "prompt": "Use de Moivre's theorem to find (1 - i)^6. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "8i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(1 - i)^6",
+      "mode": "complex",
+      "form": "cartesian"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for modulus √2 and argument -π/4",
+      "M1 for (√2)^6 and argument 6 × (-π/4)",
+      "A1 for 8i"
+    ],
+    "explanation": "1 - i = √2(cos(-π/4) + i sin(-π/4)). By de Moivre's theorem, (1 - i)^6 = (√2)^6 (cos(-3π/2) + i sin(-3π/2)) = 8 × (0 + i) = 8i.",
+    "hint": "Write 1 - i in modulus-argument form (the argument is negative). Raise the modulus to the power and multiply the argument by the power.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: (1 - i)^6 = 8i exactly. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:40Z",
+          "notes": "model answered \"-8i\"; expected \"8i\"; maths engine (complex): not the same answer, or not in the asked form"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:04Z",
+          "notes": "unsupported_claim (mark_scheme): The mark scheme specifies the modulus as √2 and the argument as -π/4, but the only quoted source supports use of de Moivre’s theorem in general and does not explicitly support these specific factual claims for 1 - i without further source evidence.; unsupported_claim (hint): The hint states that the argument of 1 - i is negative. This is a factual claim about this specific complex number, but the quoted source only supports de Moivre’s theorem generally and does not back this specific claim.; unsupported_claim (explanation): The explanation states 1 - i = √2(cos(-π/4) + i sin(-π/4)). This specific modulus-argument form is mathematically correct, but it is a factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states that multiplying the argument gives -3π/2 and evaluates cos(-3π/2)=0 and sin(-3π/2)=1, leading to 8i. These are specific factual claims not supported by the quoted source, which only generally names de Moivre’s theorem."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0005",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b8-lp-powers",
+    "expected_seconds": 30,
+    "prompt": "Which of these is de Moivre's theorem, for an integer n?",
+    "options": [
+      "(cos θ + i sin θ)^n = cos nθ + i sin nθ",
+      "(cos θ + i sin θ)^n = cos^n θ + i sin^n θ",
+      "(cos θ + i sin θ)^n = n cos θ + i n sin θ",
+      "(cos θ + i sin θ)^n = cos(θ^n) + i sin(θ^n)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "Multiplying by cos θ + i sin θ adds θ to the argument and leaves the modulus as 1. Doing it n times gives argument nθ, so (cos θ + i sin θ)^n = cos nθ + i sin nθ.",
+    "hint": "Think about what happens to the argument each time you multiply by cos θ + i sin θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "De Moivre's theorem: for an integer n, (cos θ + i sin θ)^n = cos nθ + i sin nθ.",
+        "ask": "State de Moivre's theorem for raising cos θ + i sin θ to an integer power n."
+      }
+    ],
+    "needs_human_approval": true,
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy for n = 2, 3 and 5: (cos θ + i sin θ)^n - (cos nθ + i sin nθ) is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree). The theorem itself is a standard fact that the cited DfE statement names but does not state, so it is listed in facts for individual approval. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:34Z",
+          "notes": "unsupported_claim (hint): The hint states that multiplying by cos θ + i sin θ affects the argument in a particular way. This is a mathematical claim, but the only cited source is a specification statement saying students should understand de Moivre’s theorem; it does not explicitly support this argument/modulus property.; unsupported_claim (explanation): The explanation claims that multiplying by cos θ + i sin θ adds θ to the argument and leaves the modulus as 1, then concludes the theorem from repeating this n times. These are mathematical claims not backed by the quoted source, which only states that students should understand de Moivre’s theorem."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0006",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b8-lp-multiple-angle-formulae",
+    "expected_seconds": 150,
+    "prompt": "Use de Moivre's theorem to express cos 3θ in terms of cos θ.",
+    "options": ["3cos θ - 4cos^3 θ", "4cos^3 θ + 3cos θ", "cos^3 θ - 3cos θ", "4cos^3 θ - 3cos θ"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "cos 3θ is the real part of (cos θ + i sin θ)^3. Writing c = cos θ and s = sin θ, the real part is c^3 - 3cs^2. With s^2 = 1 - c^2 this is c^3 - 3c(1 - c^2) = 4c^3 - 3c.",
+    "hint": "Expand (cos θ + i sin θ)^3 with the binomial expansion and take the real part. Then replace sin^2 θ using sin^2 θ = 1 - cos^2 θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: cos 3θ - (4cos^3 θ - 3cos θ) is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the three wrong options do not. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:38Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:36Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0007",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b8-lp-multiple-angle-formulae",
+    "expected_seconds": 150,
+    "prompt": "Use de Moivre's theorem to express sin 3θ in terms of sin θ.",
+    "options": ["4sin^3 θ - 3sin θ", "3sin θ + 4sin^3 θ", "3sin θ - 4sin^3 θ", "sin^3 θ - 3sin θ"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "sin 3θ is the imaginary part of (cos θ + i sin θ)^3. Writing c = cos θ and s = sin θ, the imaginary part is 3c^2 s - s^3. With c^2 = 1 - s^2 this is 3s(1 - s^2) - s^3 = 3s - 4s^3.",
+    "hint": "Expand (cos θ + i sin θ)^3 with the binomial expansion and take the imaginary part. Then replace cos^2 θ using cos^2 θ = 1 - sin^2 θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: sin 3θ - (3sin θ - 4sin^3 θ) is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the three wrong options do not. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:38Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:41Z",
+          "notes": "unsupported_claim (hint): The hint uses the identity cos^2 θ = 1 - sin^2 θ. The only quoted source supports using de Moivre’s theorem to find multiple-angle formulae, but does not explicitly support this trigonometric identity, and the instructions require new factual claims in the hint to be backed by a quoted source.; unsupported_claim (explanation): The explanation uses the identities that sin 3θ is the imaginary part of (cos θ + i sin θ)^3 and that cos^2 θ = 1 - sin^2 θ. These factual claims are not explicitly backed by the quoted source, which only states that students should understand de Moivre’s theorem and use it to find multiple-angle formulae.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0008",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-b8-lp-multiple-angle-formulae",
+    "expected_seconds": 200,
+    "prompt": "Use de Moivre's theorem to express cos 4θ in terms of cos θ.",
+    "options": [
+      "8cos^4 θ + 8cos^2 θ + 1",
+      "8cos^4 θ - 8cos^2 θ + 1",
+      "4cos^4 θ - 4cos^2 θ + 1",
+      "8cos^4 θ - 8cos^2 θ - 1"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "cos 4θ is the real part of (cos θ + i sin θ)^4. Writing c = cos θ and s = sin θ, the real part is c^4 - 6c^2 s^2 + s^4. With s^2 = 1 - c^2 this is c^4 - 6c^2(1 - c^2) + (1 - c^2)^2 = 8c^4 - 8c^2 + 1.",
+    "hint": "Expand (cos θ + i sin θ)^4 with the binomial expansion and take the real part. Then replace sin^2 θ with 1 - cos^2 θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: cos 4θ - (8cos^4 θ - 8cos^2 θ + 1) is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree); the three wrong options do not. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:42Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0009",
+    "topic": "alevel-fm-core-b8",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-b8-lp-multiple-angle-formulae",
+    "expected_seconds": 240,
+    "prompt": "De Moivre's theorem gives cos 5θ = 16cos^5 θ + a cos^3 θ + 5cos θ, where a is a constant. Find the value of a.",
+    "answer": {
+      "value": "-20",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "(cos(5*pi/3) - 16*cos(pi/3)^5 - 5*cos(pi/3))/cos(pi/3)^3"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the real part of (c + is)^5",
+      "A1 for c^5 - 10c^3 s^2 + 5c s^4",
+      "M1 for using s^2 = 1 - c^2",
+      "A1 for a = -20"
+    ],
+    "explanation": "Writing c = cos θ and s = sin θ, the real part of (c + is)^5 is c^5 - 10c^3 s^2 + 5c s^4. With s^2 = 1 - c^2: c^5 - 10c^3(1 - c^2) + 5c(1 - c^2)^2 = 16c^5 - 20c^3 + 5c. So a = -20.",
+    "hint": "Take the real part of (cos θ + i sin θ)^5, replace sin^2 θ with 1 - cos^2 θ, and collect the cos^3 θ terms.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: cos 5θ - (16cos^5 θ - 20cos^3 θ + 5cos θ) is 0 at 12 values of θ, to 30 digits (enough points to settle an identity of this degree). The engine expression finds a from the identity at θ = π/3. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:29Z",
+          "notes": "model answered \"-20\"; expected \"-20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0010",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b8-lp-sums-of-series",
+    "expected_seconds": 60,
+    "prompt": "C = 1 + cos θ + cos 2θ + ... + cos (n - 1)θ and S = sin θ + sin 2θ + ... + sin (n - 1)θ. By de Moivre's theorem, C + iS is a geometric series. What is its common ratio?",
+    "options": ["cos nθ + i sin nθ", "cos θ", "i", "cos θ + i sin θ"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "C + iS = 1 + (cos θ + i sin θ) + (cos 2θ + i sin 2θ) + ... By de Moivre's theorem, cos kθ + i sin kθ = (cos θ + i sin θ)^k, so each term is the one before multiplied by cos θ + i sin θ.",
+    "hint": "Pair up each cosine with the matching sine: cos kθ + i sin kθ. Use de Moivre's theorem to write that as a power.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy for k = 2, 3, 4: cos kθ + i sin kθ = (cos θ + i sin θ)^k, so the ratio of consecutive terms is cos θ + i sin θ. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:47Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0011",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b8-lp-sums-of-series",
+    "expected_seconds": 90,
+    "prompt": "Let w = cos θ + i sin θ, with w ≠ 1. Find the sum of the geometric series 1 + w + w^2 + ... + w^(n - 1).",
+    "options": ["(w^n - 1)/(w + 1)", "(w^(n - 1) - 1)/(w - 1)", "(w^n - 1)/(w - 1)", "n × w"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The series is geometric with first term 1, common ratio w and n terms (the powers run from 0 to n - 1). The sum of a geometric series is a(r^n - 1)/(r - 1), which gives (w^n - 1)/(w - 1).",
+    "hint": "It is a geometric series with first term 1. How many terms are there, and what is the common ratio?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy for n = 1, 2 and 5: 1 + w + ... + w^(n-1) = (w^n - 1)/(w - 1); the wrong options fail at n = 5. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:49Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:50Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0012",
+    "topic": "alevel-fm-core-b8",
+    "type": "multiple_choice",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-b8-lp-sums-of-series",
+    "expected_seconds": 120,
+    "prompt": "The infinite series 1 + (1/2)cos θ + (1/4)cos 2θ + (1/8)cos 3θ + ... is the real part of the geometric series 1 + w/2 + w^2/4 + w^3/8 + ..., where w = cos θ + i sin θ. What is the sum to infinity of this geometric series?",
+    "options": ["1/(2 - w)", "2/(2 + w)", "2/(2 - w)", "1/(1 - w)"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The first term is 1 and the common ratio is w/2. Its size is 1/2, which is less than 1, so the series converges to 1/(1 - w/2). Multiplying top and bottom by 2 gives 2/(2 - w).",
+    "hint": "Find the first term and the common ratio, then use the sum to infinity formula a/(1 - r). Tidy up the fraction.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: 1/(1 - w/2) = 2/(2 - w), the wrong options differ, and 200 terms of the series at θ = 1 agree with 2/(2 - w) to 20 digits. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:52Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:55Z",
+          "notes": "unsupported_claim (question): The prompt states that the real series is the real part of the geometric series with w = cos θ + i sin θ. The cited source only says students should 'understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series'; it does not explicitly support or justify this specific identification, so this factual setup is not backed by the quoted source.; unsupported_claim (explanation): The explanation claims 'Its size is 1/2, which is less than 1, so the series converges'. This uses the fact that |w| = 1 for w = cos θ + i sin θ, hence |w/2| = 1/2, but that fact is not quoted from the official source. Any factual claim in the explanation needs support from the quoted source.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b8-0013",
+    "topic": "alevel-fm-core-b8",
+    "type": "numeric",
+    "difficulty": 5,
+    "learning_point": "alevel-fm-core-b8-lp-sums-of-series",
+    "expected_seconds": 150,
+    "prompt": "For w = cos θ + i sin θ, the series 1 + (1/2)cos θ + (1/4)cos 2θ + (1/8)cos 3θ + ... is the real part of 2/(2 - w). Find the sum of the series when θ = π/2. Give your answer as a decimal.",
+    "answer": {
+      "value": "0.8"
+    },
+    "verify": {
+      "expression": "1/(1 + 1/4)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for w = i",
+      "M1 for multiplying 2/(2 - i) by (2 + i)/(2 + i)",
+      "A1 for 0.8"
+    ],
+    "explanation": "When θ = π/2, w = i, so the sum is the real part of 2/(2 - i). Multiply top and bottom by 2 + i: 2(2 + i)/5 = 4/5 + (2/5)i. The real part is 4/5 = 0.8.",
+    "hint": "When θ = π/2, w = i. Put that into 2/(2 - w), make the bottom real, and take the real part.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+        "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: Re(2/(2 - i)) = 4/5. The engine expression sums the series directly: at θ = π/2 the terms are 1 - 1/4 + 1/16 - ..., a geometric series with sum 1/(1 + 1/4). The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:39Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:56Z",
+          "notes": "model answered \"0.8\"; expected \"0.8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:47:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  }
+]

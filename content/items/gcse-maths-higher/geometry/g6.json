@@ -596,6 +596,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0107",
+    "relies_on": ["gcse-maths-result-triangle-exterior-angle"],
     "topic": "gcse-maths-h-g6",
     "type": "multiple_choice",
     "difficulty": 1,

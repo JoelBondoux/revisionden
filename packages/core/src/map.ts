@@ -75,6 +75,11 @@ export const MapSubjectSchema = z.object({
    * lists recent subjects first). Optional so older stored or mocked maps still parse.
    */
   lastPractisedAt: z.string().nullable().optional(),
+  /**
+   * F40: the combined subject (e.g. Combined Science) this subject is reached through, when it is
+   * reached only that way. Missing for a separate subject. The map lists subjects flat.
+   */
+  course: z.string().optional(),
 });
 export type MapSubject = z.infer<typeof MapSubjectSchema>;
 
@@ -119,7 +124,13 @@ export interface BuildTopicMapInput {
   mastery: ReadonlyMap<string, number>;
   progress: { xpToday: number; dailyGoalXp: number; streakDays: number };
   /** The student's subjects in enrolment order, for the subject switcher. */
-  subjects?: readonly { subjectId: string; hasContent: boolean; lastPractisedAt?: string | null }[];
+  subjects?: readonly {
+    subjectId: string;
+    hasContent: boolean;
+    lastPractisedAt?: string | null;
+    /** F40: the combined subject it is reached through only. */
+    course?: string;
+  }[];
 }
 
 const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
@@ -220,6 +231,7 @@ export function buildTopicMap(input: BuildTopicMapInput): TopicMap {
       subject: subjectNames(s.subjectId, 'none').subject,
       hasContent: s.hasContent,
       lastPractisedAt: s.lastPractisedAt ?? null,
+      ...(s.course ? { course: s.course } : {}),
     })),
     ...subjectNames(input.subjectId, input.tier),
     streakDays: input.progress.streakDays,

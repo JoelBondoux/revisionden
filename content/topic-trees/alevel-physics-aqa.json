@@ -1,0 +1,3015 @@
+{
+  "id": "alevel-physics-aqa",
+  "subject": "alevel-physics",
+  "board": "aqa",
+  "specification": {
+    "code": "DfE AS and A level science subject content",
+    "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology (Department for Education)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+    "version": "April 2014 (DFE-00356-2014)"
+  },
+  "level_flags": {
+    "status": "provisional",
+    "source": "A-Level-only content is in bold type in the DfE AS and A level science subject content (Appendix 3 paragraph 35 and Appendix 6); practical lists 5b and 5c are A-Level only by paragraph 4. Bold was read from the PDF's font data on 2026-12-09 and has not been checked by a person against the pages. Two maths skills that are bold only in part (C.0.5, C.3.12) are not flagged."
+  },
+  "notes": "Target board AQA (7408), used as a label only (owner, 2026-11-27). No AQA document was read, quoted or cited, and board_spec_ref stays empty until a person supplies AQA's section numbers. Built from the DfE AS and A level science subject content only (Open Government Licence): this is the common core that every board's specification must cover, about 60 per cent of a specification (DfE paragraph 4). Board-specific content and optional topics are not in the DfE document and are not in this tree. One leaf per DfE bullet, in document order: Appendix 3 (physics, paragraphs 37 to 45), Appendix 5a, 5b and 5c (practical skills) and Appendix 6c (mathematical skills). spec_ref is RevisionDen's own numbering of that order (DfE-A3.<paragraph>.<group>.<bullet>, DfE-A5a.<bullet>, DfE-A6c.C.<n>.<n>), not a board number. Titles are RevisionDen's own wording. AS or A-Level-only: the DfE prints A-Level-only content in bold; the flags were read from the PDF's font data, are provisional until a person has checked them, and are listed in docs/design/alevel-physics-topic-map.md (55 leaves carry a_level_only; the 2 part-flagged leaves do not, as the tree has no learning points).",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-09T13:53:30Z",
+        "notes": "citation 1: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 2: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 3: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 4: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 5: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 6: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 7: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 8: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 9: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 10: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 11: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 12: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 13: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 14: found on page 12 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 15: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 16: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 17: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 18: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 19: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 20: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 21: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 22: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 23: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 24: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 25: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 26: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 27: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 28: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 29: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 30: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 31: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 32: found on page 13 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 33: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 34: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 35: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 36: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 37: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 38: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 39: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 40: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 41: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 42: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 43: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 44: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 45: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 46: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 47: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 48: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 49: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 50: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 51: found on page 14 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 52: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 53: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 54: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 55: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 56: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 57: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 58: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 59: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 60: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 61: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 62: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 63: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 64: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 65: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 66: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 67: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 68: found on page 15 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 69: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 70: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 71: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 72: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 73: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 74: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 75: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 76: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 77: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 78: found on page 19 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 79: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 80: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 81: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 82: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 83: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 84: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 85: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 86: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 87: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 88: found on page 20 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 89: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 90: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 91: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 92: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 93: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 94: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 95: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 96: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 97: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 98: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 99: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 100: found on page 23 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 101: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 102: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 103: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 104: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 105: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 106: found on page 33 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 107: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 108: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 109: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 110: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 111: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 112: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 113: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 114: found on page 34 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 115: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 116: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 117: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 118: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 119: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 120: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 121: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 122: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 123: found on page 35 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 124: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 125: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 126: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 127: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 128: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 129: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 130: found on page 36 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 131: found on page 37 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 132: found on page 37 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 133: found on page 37 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 134: found on page 37 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61); citation 135: found on page 37 (sha256 9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "alevel-physics-37",
+      "title": "Foundations of physics",
+      "children": [
+        {
+          "id": "alevel-physics-37-1",
+          "title": "SI units and prefixes",
+          "spec_ref": ["DfE-A3.37.1"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 37 (page 12)",
+              "quote": "the use of SI units and their prefixes",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-37-2",
+          "title": "The laws of motion",
+          "spec_ref": ["DfE-A3.37.2"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 37 (page 12)",
+              "quote": "Newton’s laws of motion",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-37-3",
+          "title": "Estimating physical quantities",
+          "spec_ref": ["DfE-A3.37.3"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 37 (page 12)",
+              "quote": "the estimation of physical quantities",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-37-4",
+          "title": "Limits of physical measurements",
+          "spec_ref": ["DfE-A3.37.4"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 37 (page 12)",
+              "quote": "the limitations of physical measurements",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-38",
+      "title": "Vectors and scalars",
+      "children": [
+        {
+          "id": "alevel-physics-38-1",
+          "title": "Telling vectors from scalars",
+          "spec_ref": ["DfE-A3.38.1"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 38 (page 12)",
+              "quote": "the distinction between vector and scalar quantities",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-38-2",
+          "title": "Resolving a vector into two perpendicular components",
+          "spec_ref": ["DfE-A3.38.2"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 38 (page 12)",
+              "quote": "resolution of vectors into two components at right angles",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-38-3",
+          "title": "Adding two vectors",
+          "spec_ref": ["DfE-A3.38.3"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 38 (page 12)",
+              "quote": "addition rule for two vectors",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-38-4",
+          "title": "Working with two perpendicular vectors",
+          "spec_ref": ["DfE-A3.38.4"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 38 (page 12)",
+              "quote": "calculations for two perpendicular vectors",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-39",
+      "title": "Mechanics",
+      "children": [
+        {
+          "id": "alevel-physics-39-1",
+          "title": "Kinematics",
+          "children": [
+            {
+              "id": "alevel-physics-39-1-1",
+              "title": "Kinematic equations in one dimension",
+              "spec_ref": ["DfE-A3.39.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, kinematics (page 12)",
+                  "quote": "use of kinematic equations in one dimension with constant velocity or acceleration",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-1-2",
+              "title": "Graphs of accelerated motion",
+              "spec_ref": ["DfE-A3.39.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, kinematics (page 12)",
+                  "quote": "graphical representation of accelerated motion",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-1-3",
+              "title": "Reading velocity-time and displacement-time graphs",
+              "spec_ref": ["DfE-A3.39.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, kinematics (page 12)",
+                  "quote": "interpretation of velocity-time and displacement-time graphs",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-39-2",
+          "title": "Dynamics",
+          "children": [
+            {
+              "id": "alevel-physics-39-2-1",
+              "title": "Using F = ma with constant mass",
+              "spec_ref": ["DfE-A3.39.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, dynamics (page 12)",
+                  "quote": "use of F = ma when mass is constant",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-2-2",
+              "title": "Motion in one and two dimensions under a constant force",
+              "spec_ref": ["DfE-A3.39.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, dynamics (page 12)",
+                  "quote": "one- and two-dimensional motion under constant force",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-2-3",
+              "title": "Independent perpendicular components and projectiles",
+              "spec_ref": ["DfE-A3.39.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, dynamics (page 12)",
+                  "quote": "independent effect of perpendicular components with uniform acceleration, projectile motion",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-39-3",
+          "title": "Energy",
+          "children": [
+            {
+              "id": "alevel-physics-39-3-1",
+              "title": "Work done by a constant force, including at an angle",
+              "spec_ref": ["DfE-A3.39.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, energy (page 13)",
+                  "quote": "calculation of work done for constant forces, including force not along the line of motion",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-3-2",
+              "title": "Gravitational potential and kinetic energy exchanges",
+              "spec_ref": ["DfE-A3.39.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, energy (page 13)",
+                  "quote": "calculation of exchanges between gravitational potential energy and kinetic energy",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-3-3",
+              "title": "Conservation of energy",
+              "spec_ref": ["DfE-A3.39.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, energy (page 13)",
+                  "quote": "principle of conservation of energy",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-39-4",
+          "title": "Momentum",
+          "children": [
+            {
+              "id": "alevel-physics-39-4-1",
+              "title": "Defining momentum",
+              "spec_ref": ["DfE-A3.39.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, momentum (page 13)",
+                  "quote": "momentum: • definition",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-4-2",
+              "title": "Conservation of momentum",
+              "spec_ref": ["DfE-A3.39.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, momentum (page 13)",
+                  "quote": "principle of conservation of momentum",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-4-3",
+              "title": "Momentum calculations in one dimension",
+              "spec_ref": ["DfE-A3.39.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, momentum (page 13)",
+                  "quote": "calculations for one-dimensional problems",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-39-5",
+          "title": "Circular motion",
+          "children": [
+            {
+              "id": "alevel-physics-39-5-1",
+              "title": "Radians and angular velocity",
+              "spec_ref": ["DfE-A3.39.5.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, circular motion (page 13)",
+                  "quote": "radian measure of angle and angular velocity",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-5-2",
+              "title": "Force and acceleration in circular motion",
+              "spec_ref": ["DfE-A3.39.5.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, circular motion (page 13)",
+                  "quote": "application of F = ma = mv 2 /r = mrω 2 to motion in a circle at constant speed",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-39-6",
+          "title": "Oscillations",
+          "children": [
+            {
+              "id": "alevel-physics-39-6-1",
+              "title": "Describing simple harmonic motion",
+              "spec_ref": ["DfE-A3.39.6.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, oscillations (page 13)",
+                  "quote": "simple harmonic motion",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-39-6-2",
+              "title": "Simple harmonic motion equations",
+              "spec_ref": ["DfE-A3.39.6.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 39, oscillations (page 13)",
+                  "quote": "quantitative treatment using a = – ω²x and its solution x = A cos ωt",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-40",
+      "title": "Mechanical properties of matter",
+      "children": [
+        {
+          "id": "alevel-physics-40-1",
+          "title": "Stress, strain and the Young modulus",
+          "spec_ref": ["DfE-A3.40.1"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 40 (page 13)",
+              "quote": "stress, strain, Young modulus",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-40-2",
+          "title": "Force-extension graphs and energy stored",
+          "spec_ref": ["DfE-A3.40.2"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 40 (page 13)",
+              "quote": "force-extension graphs, energy stored",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-41",
+      "title": "Electric circuits",
+      "children": [
+        {
+          "id": "alevel-physics-41-1",
+          "title": "Current",
+          "children": [
+            {
+              "id": "alevel-physics-41-1-1",
+              "title": "Current as rate of flow of charge",
+              "spec_ref": ["DfE-A3.41.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, current (page 13)",
+                  "quote": "electric current as rate of flow of charge, I = Δq/Δ t",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-41-2",
+          "title": "Emf and potential difference",
+          "children": [
+            {
+              "id": "alevel-physics-41-2-1",
+              "title": "Emf and internal resistance",
+              "spec_ref": ["DfE-A3.41.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, emf and potential difference (page 13)",
+                  "quote": "definition of emf and concept of internal resistance",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-2-2",
+              "title": "Potential difference as energy transferred",
+              "spec_ref": ["DfE-A3.41.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, emf and potential difference (page 13)",
+                  "quote": "potential difference in terms of energy transfer",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-41-3",
+          "title": "Resistance",
+          "children": [
+            {
+              "id": "alevel-physics-41-3-1",
+              "title": "Defining resistance",
+              "spec_ref": ["DfE-A3.41.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, resistance (page 13)",
+                  "quote": "resistance: • definition",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-3-2",
+              "title": "Resistivity of a material",
+              "spec_ref": ["DfE-A3.41.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, resistance (page 13)",
+                  "quote": "resistivity",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-3-3",
+              "title": "Ohm’s law",
+              "spec_ref": ["DfE-A3.41.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, resistance (page 13)",
+                  "quote": "resistivity • Ohm’s law",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-41-4",
+          "title": "DC circuits",
+          "children": [
+            {
+              "id": "alevel-physics-41-4-1",
+              "title": "Charge and energy conservation in circuits",
+              "spec_ref": ["DfE-A3.41.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, DC Circuits (page 14)",
+                  "quote": "conservation of charge and energy in circuits",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-4-2",
+              "title": "Series and parallel circuit rules",
+              "spec_ref": ["DfE-A3.41.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, DC Circuits (page 14)",
+                  "quote": "relationships between currents, voltages and resistances in series and parallel circuits",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-4-3",
+              "title": "Power dissipated in a circuit",
+              "spec_ref": ["DfE-A3.41.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, DC Circuits (page 14)",
+                  "quote": "power dissipated",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-4-4",
+              "title": "Potential dividers",
+              "spec_ref": ["DfE-A3.41.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, DC Circuits (page 14)",
+                  "quote": "potential divider circuits",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-41-5",
+          "title": "Capacitance",
+          "children": [
+            {
+              "id": "alevel-physics-41-5-1",
+              "title": "Defining capacitance",
+              "spec_ref": ["DfE-A3.41.5.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, capacitance (page 14)",
+                  "quote": "capacitance: • definition",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-5-2",
+              "title": "Energy stored by a capacitor",
+              "spec_ref": ["DfE-A3.41.5.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, capacitance (page 14)",
+                  "quote": "energy of a capacitor",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-41-5-3",
+              "title": "Capacitor charge and discharge curves",
+              "spec_ref": ["DfE-A3.41.5.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 41, capacitance (page 14)",
+                  "quote": "quantitative treatment of charge and discharge curves",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-42",
+      "title": "Waves",
+      "children": [
+        {
+          "id": "alevel-physics-42-1",
+          "title": "Polarisation and diffraction",
+          "spec_ref": ["DfE-A3.42.1"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 42 (page 14)",
+              "quote": "qualitative treatment of polarisation and diffraction",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-42-2",
+          "title": "Path difference, phase, coherence and interference",
+          "spec_ref": ["DfE-A3.42.2"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 42 (page 14)",
+              "quote": "path difference, phase and coherence, interference",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-42-3",
+          "title": "Superposition and stationary waves on graphs",
+          "spec_ref": ["DfE-A3.42.3"],
+          "board_spec_ref": [],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+              "document_ref": "DFE-00356-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+              "location": "Appendix 3, physics, paragraph 42 (page 14)",
+              "quote": "graphical treatment of superposition and stationary waves",
+              "retrieved_at": "2026-12-09",
+              "supports": ["topic"],
+              "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-43",
+      "title": "Matter",
+      "children": [
+        {
+          "id": "alevel-physics-43-1",
+          "title": "Molecular kinetic theory",
+          "children": [
+            {
+              "id": "alevel-physics-43-1-1",
+              "title": "Ideal gases and pV = NkT",
+              "spec_ref": ["DfE-A3.43.1.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 43, molecular kinetic theory (page 14)",
+                  "quote": "ideal gases; pV = NkT",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-43-1-2",
+              "title": "Absolute zero of temperature",
+              "spec_ref": ["DfE-A3.43.1.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 43, molecular kinetic theory (page 14)",
+                  "quote": "absolute zero",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-43-1-3",
+              "title": "Temperature and average molecular kinetic energy",
+              "spec_ref": ["DfE-A3.43.1.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 43, molecular kinetic theory (page 14)",
+                  "quote": "relationship between temperature and average molecular kinetic energy",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-43-2",
+          "title": "Internal energy",
+          "children": [
+            {
+              "id": "alevel-physics-43-2-1",
+              "title": "What internal energy is",
+              "spec_ref": ["DfE-A3.43.2.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 43, internal energy (page 14)",
+                  "quote": "idea of internal energy",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-43-2-2",
+              "title": "Energy needed for a temperature change",
+              "spec_ref": ["DfE-A3.43.2.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 43, internal energy (page 14)",
+                  "quote": "energy required for temperature change = mcΔθ",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-44",
+      "title": "Quantum and nuclear physics",
+      "children": [
+        {
+          "id": "alevel-physics-44-1",
+          "title": "Photons and particles",
+          "children": [
+            {
+              "id": "alevel-physics-44-1-1",
+              "title": "The photon model",
+              "spec_ref": ["DfE-A3.44.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, photons and particles (page 14)",
+                  "quote": "photon model to explain observable phenomena",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-1-2",
+              "title": "Evidence for the photon model",
+              "spec_ref": ["DfE-A3.44.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, photons and particles (page 14)",
+                  "quote": "evidence supporting the photon model",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-1-3",
+              "title": "Wave-particle duality and particle diffraction",
+              "spec_ref": ["DfE-A3.44.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, photons and particles (page 14)",
+                  "quote": "wave-particle duality, particle diffraction",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-44-2",
+          "title": "Nuclear decay",
+          "children": [
+            {
+              "id": "alevel-physics-44-2-1",
+              "title": "Nature, penetration and range of radioactive emissions",
+              "spec_ref": ["DfE-A3.44.2.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear decay (page 14)",
+                  "quote": "connections between nature, penetration and range of emissions from radioactive substances",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-2-2",
+              "title": "Evidence for the nucleus",
+              "spec_ref": ["DfE-A3.44.2.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear decay (page 15)",
+                  "quote": "evidence for existence of nucleus",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-2-3",
+              "title": "Activity and half-life",
+              "spec_ref": ["DfE-A3.44.2.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear decay (page 15)",
+                  "quote": "activity of radioactive sources and idea of half-life",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-2-4",
+              "title": "Exponential decay from a constant decay probability",
+              "spec_ref": ["DfE-A3.44.2.4"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear decay (page 15)",
+                  "quote": "modelling with constant decay probability leading to exponential decay",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-2-5",
+              "title": "Nuclear changes in radioactive decay",
+              "spec_ref": ["DfE-A3.44.2.5"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear decay (page 15)",
+                  "quote": "nuclear changes in decay",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-44-3",
+          "title": "Nuclear energy",
+          "children": [
+            {
+              "id": "alevel-physics-44-3-1",
+              "title": "Fission and fusion",
+              "spec_ref": ["DfE-A3.44.3.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear energy (page 15)",
+                  "quote": "fission and fusion processes",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-3-2",
+              "title": "E = mc² in nuclear processes",
+              "spec_ref": ["DfE-A3.44.3.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear energy (page 15)",
+                  "quote": "E = mc 2 applied to nuclear processes",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-44-3-3",
+              "title": "Mass difference and energy change calculations",
+              "spec_ref": ["DfE-A3.44.3.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 44, nuclear energy (page 15)",
+                  "quote": "calculations relating mass difference to energy change",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-45",
+      "title": "Fields",
+      "children": [
+        {
+          "id": "alevel-physics-45-1",
+          "title": "Force fields",
+          "children": [
+            {
+              "id": "alevel-physics-45-1-1",
+              "title": "What a force field is",
+              "spec_ref": ["DfE-A3.45.1.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "force fields: • concept and definition",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-1-2",
+              "title": "Gravitational force and inverse square fields",
+              "spec_ref": ["DfE-A3.45.1.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "gravitational force and inverse square field for point (or spherical) masses",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-1-3",
+              "title": "Electric force and field of point charges",
+              "spec_ref": ["DfE-A3.45.1.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "electric force and field for point (or spherical) charges in a vacuum",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-1-4",
+              "title": "Potential and potential energy in fields",
+              "spec_ref": ["DfE-A3.45.1.4"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "electric and gravitational potential and changes in potential energy",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-1-5",
+              "title": "Uniform electric fields",
+              "spec_ref": ["DfE-A3.45.1.5"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "uniform electric field",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-1-6",
+              "title": "Comparing electric and gravitational fields",
+              "spec_ref": ["DfE-A3.45.1.6"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, force fields (page 15)",
+                  "quote": "similarities and differences between electric and gravitational fields",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-45-2",
+          "title": "Magnetic fields",
+          "children": [
+            {
+              "id": "alevel-physics-45-2-1",
+              "title": "Force on a wire and on a moving charge in a magnetic field",
+              "spec_ref": ["DfE-A3.45.2.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, B-fields (page 15)",
+                  "quote": "force on a straight wire and force on a moving charge in a uniform field",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-45-3",
+          "title": "Flux and electromagnetic induction",
+          "children": [
+            {
+              "id": "alevel-physics-45-3-1",
+              "title": "Flux and electromagnetic induction: the ideas",
+              "spec_ref": ["DfE-A3.45.3.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, flux and electromagnetic induction (page 15)",
+                  "quote": "flux and electromagnetic induction: • concept and definition",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-3-2",
+              "title": "The laws of Faraday and Lenz",
+              "spec_ref": ["DfE-A3.45.3.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, flux and electromagnetic induction (page 15)",
+                  "quote": "Faraday’s and Lenz’s laws",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-45-3-3",
+              "title": "Induced emf and rate of change of flux linkage",
+              "spec_ref": ["DfE-A3.45.3.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 3, physics, paragraph 45, flux and electromagnetic induction (page 15)",
+                  "quote": "emf equals rate of change of magnetic flux linkage",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-practical",
+      "title": "Practical skills",
+      "children": [
+        {
+          "id": "alevel-physics-practical-5a",
+          "title": "Practical skills tested in written papers",
+          "children": [
+            {
+              "id": "alevel-physics-practical-5a-1",
+              "title": "Solving problems in practical contexts",
+              "spec_ref": ["DfE-A5a.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "solve problems set in practical contexts",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-2",
+              "title": "Applying knowledge to practical contexts",
+              "spec_ref": ["DfE-A5a.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "apply scientific knowledge to practical contexts",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-3",
+              "title": "Judging experimental design and methods",
+              "spec_ref": ["DfE-A5a.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "comment on experimental design and evaluate scientific methods",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-4",
+              "title": "Presenting data",
+              "spec_ref": ["DfE-A5a.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "present data in appropriate ways",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-5",
+              "title": "Evaluating results with uncertainties and errors",
+              "spec_ref": ["DfE-A5a.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "evaluate results and draw conclusions with reference to measurement uncertainties and errors",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-6",
+              "title": "Identifying variables and controls",
+              "spec_ref": ["DfE-A5a.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "identify variables including those that must be controlled",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-7",
+              "title": "Plotting and reading graphs",
+              "spec_ref": ["DfE-A5a.7"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "plot and interpret graphs",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-8",
+              "title": "Processing and analysing data",
+              "spec_ref": ["DfE-A5a.8"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "process and analyse data using appropriate mathematical skills as exemplified in the mathematical appendix for each science",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-9",
+              "title": "Margins of error, accuracy and precision",
+              "spec_ref": ["DfE-A5a.9"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "consider margins of error, accuracy and precision of data",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5a-10",
+              "title": "Knowing how to use instruments and techniques",
+              "spec_ref": ["DfE-A5a.10"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5a, practical skills identified for indirect assessment (page 19)",
+                  "quote": "know and understand how to use a wide range of experimental and practical instruments, equipment and techniques",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-practical-5b",
+          "title": "Practical skills assessed in the laboratory",
+          "children": [
+            {
+              "id": "alevel-physics-practical-5b-1",
+              "title": "Investigative approaches in practical work",
+              "spec_ref": ["DfE-A5b.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "apply investigative approaches and methods to practical work",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-2",
+              "title": "Using equipment safely and correctly",
+              "spec_ref": ["DfE-A5b.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "safely and correctly use a range of practical equipment and materials",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-3",
+              "title": "Following written instructions",
+              "spec_ref": ["DfE-A5b.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "follow written instructions",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-4",
+              "title": "Making and recording observations",
+              "spec_ref": ["DfE-A5b.4"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "make and record observations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-5",
+              "title": "Keeping records of experiments",
+              "spec_ref": ["DfE-A5b.5"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "keep appropriate records of experimental activities",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-6",
+              "title": "Presenting information scientifically",
+              "spec_ref": ["DfE-A5b.6"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "present information and data in a scientific way",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-7",
+              "title": "Software and tools for data, research and reports",
+              "spec_ref": ["DfE-A5b.7"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "use appropriate software and tools to process data, carry out research and report findings",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-8",
+              "title": "Research skills, online and offline",
+              "spec_ref": ["DfE-A5b.8"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "use online and offline research skills including websites, textbooks and other printed scientific sources of information",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-9",
+              "title": "Citing sources",
+              "spec_ref": ["DfE-A5b.9"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "correctly cite sources of information",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5b-10",
+              "title": "Using a wide range of instruments and techniques",
+              "spec_ref": ["DfE-A5b.10"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5b, practical skills identified for direct assessment (page 20)",
+                  "quote": "use a wide range of experimental and practical instruments, equipment and techniques appropriate to the knowledge and understanding included in the specification",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-practical-5c",
+          "title": "Apparatus and techniques",
+          "children": [
+            {
+              "id": "alevel-physics-practical-5c-1",
+              "title": "Analogue apparatus and reading between scale markings",
+              "spec_ref": ["DfE-A5c.1"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use appropriate analogue apparatus to record a range of measurements",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-2",
+              "title": "Digital instruments, including multimeters",
+              "spec_ref": ["DfE-A5c.2"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use appropriate digital instruments, including electrical multimeters, to obtain a range of measurements",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-3",
+              "title": "Methods that make measurements more accurate",
+              "spec_ref": ["DfE-A5c.3"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use methods to increase accuracy of measurements, such as timing over multiple oscillations, or use of fiducial marker, set square or plumb line",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-4",
+              "title": "Timing with a stopwatch or light gates",
+              "spec_ref": ["DfE-A5c.4"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use stopwatch or light gates for timing",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-5",
+              "title": "Calipers and micrometers for small distances",
+              "spec_ref": ["DfE-A5c.5"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use calipers and micrometers for small distances, using digital or vernier scales",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-6",
+              "title": "Building circuits from circuit diagrams",
+              "spec_ref": ["DfE-A5c.6"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "correctly construct circuits from circuit diagrams using DC power supplies, cells, and a range of circuit components, including those where polarity is important",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-7",
+              "title": "Designing, building and checking circuits",
+              "spec_ref": ["DfE-A5c.7"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "design, construct and check circuits using DC power supplies, cells, and a range of circuit components",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-8",
+              "title": "Signal generator and oscilloscope",
+              "spec_ref": ["DfE-A5c.8"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use signal generator and oscilloscope, including volts/division and time-base",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-9",
+              "title": "Generating and measuring waves",
+              "spec_ref": ["DfE-A5c.9"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "generate and measure waves, using microphone and loudspeaker, or ripple tank, or vibration transducer, or microwave / radio wave source",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-10",
+              "title": "Investigating light with a laser or light source",
+              "spec_ref": ["DfE-A5c.10"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use laser or light source to investigate characteristics of light, including interference and diffraction",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-11",
+              "title": "Computer modelling, data loggers and data software",
+              "spec_ref": ["DfE-A5c.11"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use ICT such as computer modelling, or data logger with a variety of sensors to collect data, or use of software to process data",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-practical-5c-12",
+              "title": "Ionising radiation and detectors",
+              "spec_ref": ["DfE-A5c.12"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 5c, use of apparatus and techniques - physics (page 23)",
+                  "quote": "use ionising radiation, including detectors",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-physics-maths",
+      "title": "Mathematical skills",
+      "children": [
+        {
+          "id": "alevel-physics-maths-c0",
+          "title": "Arithmetic and numerical computation",
+          "children": [
+            {
+              "id": "alevel-physics-maths-c0-1",
+              "title": "Units in calculations",
+              "spec_ref": ["DfE-A6c.C.0.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.1 (page 33)",
+                  "quote": "Recognise and make use of appropriate units in calculations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c0-2",
+              "title": "Decimal and standard form",
+              "spec_ref": ["DfE-A6c.C.0.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.2 (page 33)",
+                  "quote": "Recognise and use expressions in decimal and standard form",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c0-3",
+              "title": "Ratios, fractions and percentages",
+              "spec_ref": ["DfE-A6c.C.0.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.3 (page 33)",
+                  "quote": "Use ratios, fractions and percentages",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c0-4",
+              "title": "Estimating results",
+              "spec_ref": ["DfE-A6c.C.0.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.4 (page 33)",
+                  "quote": "C.0.4 Estimate results",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c0-5",
+              "title": "Powers, exponentials and logarithms on a calculator",
+              "spec_ref": ["DfE-A6c.C.0.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.5 (page 33)",
+                  "quote": "Use calculators to find and use power, exponential and logarithmic functions",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c0-6",
+              "title": "Sine, cosine and tangent on a calculator",
+              "spec_ref": ["DfE-A6c.C.0.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.0.6 (page 33)",
+                  "quote": "Use calculators to handle sin x, cos x, tan x when x is expressed in degrees or radians",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-maths-c1",
+          "title": "Handling data",
+          "children": [
+            {
+              "id": "alevel-physics-maths-c1-1",
+              "title": "Significant figures",
+              "spec_ref": ["DfE-A6c.C.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.1.1 (page 34)",
+                  "quote": "Use an appropriate number of significant figures",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c1-2",
+              "title": "Arithmetic means",
+              "spec_ref": ["DfE-A6c.C.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.1.2 (page 34)",
+                  "quote": "Find arithmetic means",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c1-3",
+              "title": "Simple probability",
+              "spec_ref": ["DfE-A6c.C.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.1.3 (page 34)",
+                  "quote": "Understand simple probability",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c1-4",
+              "title": "Order of magnitude calculations",
+              "spec_ref": ["DfE-A6c.C.1.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.1.4 (page 34)",
+                  "quote": "Make order of magnitude calculations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c1-5",
+              "title": "Uncertainties and combining them",
+              "spec_ref": ["DfE-A6c.C.1.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.1.5 (page 34)",
+                  "quote": "Identify uncertainties in measurements and use simple techniques to determine uncertainty when data are combined by addition, subtraction, multiplication, division and raising to powers",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-maths-c2",
+          "title": "Algebra",
+          "children": [
+            {
+              "id": "alevel-physics-maths-c2-1",
+              "title": "Symbols for equals, inequalities, proportion and change",
+              "spec_ref": ["DfE-A6c.C.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.2.1 (page 34)",
+                  "quote": "C.2.1 Understand and use the symbols",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c2-2",
+              "title": "Changing the subject of an equation",
+              "spec_ref": ["DfE-A6c.C.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.2.2 (page 34)",
+                  "quote": "Change the subject of an equation, including non-linear equations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c2-3",
+              "title": "Substituting values into equations",
+              "spec_ref": ["DfE-A6c.C.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.2.3 (page 34)",
+                  "quote": "Substitute numerical values into algebraic equations using appropriate units for physical quantities",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c2-4",
+              "title": "Solving equations, including quadratics",
+              "spec_ref": ["DfE-A6c.C.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.2.4 (page 35)",
+                  "quote": "Solve algebraic equations, including quadratic equations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c2-5",
+              "title": "Logarithms for quantities over many orders of magnitude",
+              "spec_ref": ["DfE-A6c.C.2.5"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.2.5 (page 35)",
+                  "quote": "Use logarithms in relation to quantities that range over several orders of magnitude",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-maths-c3",
+          "title": "Graphs",
+          "children": [
+            {
+              "id": "alevel-physics-maths-c3-1",
+              "title": "Moving between graphs, numbers and algebra",
+              "spec_ref": ["DfE-A6c.C.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.1 (page 35)",
+                  "quote": "Translate information between graphical, numerical and algebraic forms",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-2",
+              "title": "Plotting two variables",
+              "spec_ref": ["DfE-A6c.C.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.2 (page 35)",
+                  "quote": "Plot two variables from experimental or other data",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-3",
+              "title": "y = mx + c as a straight line",
+              "spec_ref": ["DfE-A6c.C.3.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.3 (page 35)",
+                  "quote": "represents a linear relationship",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-4",
+              "title": "Slope and intercept of a straight-line graph",
+              "spec_ref": ["DfE-A6c.C.3.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.4 (page 35)",
+                  "quote": "Determine the slope and intercept of a linear graph",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-5",
+              "title": "Rate of change from a straight-line graph",
+              "spec_ref": ["DfE-A6c.C.3.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.5 (page 35)",
+                  "quote": "Calculate rate of change from a graph showing a linear relationship",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-6",
+              "title": "Tangents to a curve as rate of change",
+              "spec_ref": ["DfE-A6c.C.3.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.6 (page 35)",
+                  "quote": "Draw and use the slope of a tangent to a curve as a measure of rate of change",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-7",
+              "title": "Instantaneous and average rates of change",
+              "spec_ref": ["DfE-A6c.C.3.7"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.7 (page 35)",
+                  "quote": "Distinguish between instantaneous rate of change and average rate of change",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-8",
+              "title": "Area under a curve and what it means",
+              "spec_ref": ["DfE-A6c.C.3.8"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.8 (page 36)",
+                  "quote": "Understand the possible physical significance of the area between a curve and the x axis and be able to calculate it or estimate it by graphical methods as appropriate",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-9",
+              "title": "Rates of change by graph or spreadsheet, without calculus",
+              "spec_ref": ["DfE-A6c.C.3.9"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.9 (page 36)",
+                  "quote": "Apply the concepts underlying calculus (but without requiring the explicit use of derivatives or integrals) by solving equations involving rates of change",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-10",
+              "title": "Reading logarithmic plots",
+              "spec_ref": ["DfE-A6c.C.3.10"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.10 (page 36)",
+                  "quote": "C.3.10 Interpret logarithmic plots",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-11",
+              "title": "Testing exponential and power laws with log plots",
+              "spec_ref": ["DfE-A6c.C.3.11"],
+              "board_spec_ref": [],
+              "a_level_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.11 (page 36)",
+                  "quote": "Use logarithmic plots to test exponential and power law variations",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c3-12",
+              "title": "Sketching standard graph shapes",
+              "spec_ref": ["DfE-A6c.C.3.12"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.3.12 (page 36)",
+                  "quote": "Sketch relationships which are modelled by",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-physics-maths-c4",
+          "title": "Geometry and trigonometry",
+          "children": [
+            {
+              "id": "alevel-physics-maths-c4-1",
+              "title": "Angles in 2D and 3D structures",
+              "spec_ref": ["DfE-A6c.C.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.1 (page 36)",
+                  "quote": "regular 2D and 3D structures",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-2",
+              "title": "Drawing 2D and 3D forms",
+              "spec_ref": ["DfE-A6c.C.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.2 (page 36)",
+                  "quote": "Visualise and represent 2D and 3D forms",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-3",
+              "title": "Areas, circumferences, surface areas and volumes",
+              "spec_ref": ["DfE-A6c.C.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.3 (page 37)",
+                  "quote": "Calculate areas of triangles, circumferences and areas of circles, surface areas and volumes of rectangular blocks, cylinders and spheres",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-4",
+              "title": "The theorem of Pythagoras and angles in a triangle",
+              "spec_ref": ["DfE-A6c.C.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.4 (page 37)",
+                  "quote": "Use Pythagoras’ theorem, and the angle sum of a triangle",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-5",
+              "title": "Sine, cosine and tangent in physical problems",
+              "spec_ref": ["DfE-A6c.C.4.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.5 (page 37)",
+                  "quote": "Use sin, cos and tan in physical problems",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-6",
+              "title": "Small angle approximations",
+              "spec_ref": ["DfE-A6c.C.4.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.6 (page 37)",
+                  "quote": "Use of small angle approximations including sin",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            },
+            {
+              "id": "alevel-physics-maths-c4-7",
+              "title": "Degrees and radians",
+              "spec_ref": ["DfE-A6c.C.4.7"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for biology, chemistry, physics and psychology",
+                  "document_ref": "DFE-00356-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a807949e5274a2e8ab50599/Science_AS_and_level_formatted.pdf",
+                  "location": "Appendix 6c, physics, mathematical skill C.4.7 (page 37)",
+                  "quote": "Understand the relationship between degrees and radians and translate from one to the other",
+                  "retrieved_at": "2026-12-09",
+                  "supports": ["topic"],
+                  "sha256": "9c86fcfa5a026fad5a36bffae3edb31900b4b37cd7901185abc19c89a6f10d61"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

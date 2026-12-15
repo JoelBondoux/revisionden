@@ -5,17 +5,18 @@
  * item marked `higher_only` in that subject. Every route that picks items for a pupil adds this
  * condition to its own; answering an item already on screen is not affected.
  */
-import { and, eq, inArray, sql, type SQL } from 'drizzle-orm';
-import { hidesHigherOnly, TierSchema } from '@revisionden/core';
-import { enrolments, itemReports, items, students, topics, type Database } from '@revisionden/db';
+import { and, inArray, sql, type SQL } from 'drizzle-orm';
+import { hidesHigherOnly } from '@revisionden/core';
+import { itemReports, items, students, topics, type Database } from '@revisionden/db';
+import { courseAllowedItem, studentCourse } from './course-view';
 
-/** The pupil's subjects in which Higher-only items are hidden. */
+/**
+ * The pupil's content subjects in which Higher-only items are hidden. A science taken through
+ * Combined Science uses the Combined enrolment's one tier (F40).
+ */
 export async function subjectsHidingHigher(db: Database, studentId: string): Promise<string[]> {
-  const rows = await db
-    .select({ subjectId: enrolments.subjectId, tier: enrolments.tier })
-    .from(enrolments)
-    .where(eq(enrolments.studentId, studentId));
-  return rows.filter((r) => hidesHigherOnly(TierSchema.parse(r.tier))).map((r) => r.subjectId);
+  const course = await studentCourse(db, studentId);
+  return course.subjectIds.filter((s) => hidesHigherOnly(course.tierOf(s)));
 }
 
 /** An item condition: not Higher-only, or outside the subjects that hide them. */
@@ -34,11 +35,16 @@ export function notReportedByFamilyOf(studentId: string): SQL {
   return sql`not exists (select 1 from ${itemReports} join ${students} on ${students.familyId} = ${itemReports.familyId} where ${students.id} = ${studentId} and ${itemReports.status} = 'open' and ${itemReports.itemId} = ${items.contentId} and ${itemReports.itemVersion} >= ${items.version})`;
 }
 
-/** `base` narrowed to the items this pupil may be picked. */
+/**
+ * `base` narrowed to the items this pupil may be picked: their tier (F30), their course (F40: a
+ * Combined pupil never gets a separate-only item) and their family's reports (F34).
+ */
 export async function pickableFor(db: Database, studentId: string, base: SQL): Promise<SQL> {
+  const course = await studentCourse(db, studentId);
   return and(
     base,
-    tierAllowedItem(await subjectsHidingHigher(db, studentId)),
+    tierAllowedItem(course.subjectIds.filter((s) => hidesHigherOnly(course.tierOf(s)))),
+    courseAllowedItem(course.routes),
     notReportedByFamilyOf(studentId),
   )!;
 }

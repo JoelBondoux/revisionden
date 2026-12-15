@@ -14,6 +14,7 @@ const FILES = {
   diagram: 'diagram.schema.json',
   learnLinks: 'learn-links.schema.json',
   standardResults: 'standard-results.schema.json',
+  factTable: 'fact-table.schema.json',
 };
 const SHARED = ['common.schema.json'];
 

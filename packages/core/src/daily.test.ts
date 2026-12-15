@@ -160,3 +160,70 @@ describe('daily 5-a-day', () => {
     expect(() => DailySetResponseSchema.parse({ day: 'today' })).toThrow();
   });
 });
+
+describe('look-alikes in the daily set (F42)', () => {
+  it('tops up a one-topic set without two look-alikes in a row while another kind is left', () => {
+    const lmc = [1, 2, 3, 4, 5].map((n) => ({
+      itemId: `lmc${n}`,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group: 'lp-lmc',
+    }));
+    const trace = [1, 2].map((n) => ({
+      itemId: `trace${n}`,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group: 'lp-trace',
+    }));
+    const picked = selectDailySet({
+      topics: [topic('cs', 'computing', 40, 1)],
+      candidates: [...lmc, ...trace],
+      now: NOW,
+      rng: createRng(3),
+    });
+    expect(picked).toHaveLength(5);
+    const groups = picked.map((c) => c.group);
+    for (let i = 1; i < groups.length - 1; i++) expect(groups[i]).not.toBe(groups[i - 1]);
+  });
+});
+
+describe('the top-up carries on from the cards as they were spread (stand-in review of #768, P2)', () => {
+  it('never puts a card and the first question of one kind back to back', () => {
+    const card = (id: string, group: string) => ({
+      itemId: id,
+      topicId: 'cs',
+      kind: 'flashcard' as const,
+      due: true,
+      group,
+    });
+    const question = (id: string, group: string) => ({
+      itemId: id,
+      topicId: 'cs',
+      kind: 'question' as const,
+      group,
+    });
+    // Nothing else practised, so selectNextItems takes 3 and the top-up adds the rest.
+    const picked = selectDailySet({
+      topics: [topic('cs', 'computing', 40, 1)],
+      candidates: [
+        card('c1', 'G1'),
+        card('c2', 'G1'),
+        card('c3', 'G2'),
+        question('q1', 'G1'),
+        question('q2', 'G2'),
+        card('c4', 'G1'),
+        card('c5', 'G1'),
+        card('c6', 'G2'),
+      ],
+      now: NOW,
+      rng: createRng(1),
+      count: 8,
+    });
+    const lastCard = picked.filter((c) => c.kind === 'flashcard').at(-1)!;
+    const firstQuestion = picked.find((c) => c.kind === 'question')!;
+    if (picked.indexOf(firstQuestion) === picked.indexOf(lastCard) + 1) {
+      expect(firstQuestion.group).not.toBe(lastCard.group);
+    }
+    expect(picked).toHaveLength(8);
+  });
+});

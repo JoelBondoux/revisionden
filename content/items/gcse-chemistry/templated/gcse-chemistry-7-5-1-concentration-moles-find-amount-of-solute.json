@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-01",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 0.7 mol/dm³. Calculate the amount of solute in 2.6 dm³ of the solution. Give your answer in moles (mol).",
+    "answer": { "value": "1.82", "unit": "mol" },
+    "verify": { "expression": "(7/10) * (13/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.7 × 2.6", "A1 for 1.82"],
+    "hint": "Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.",
+    "explanation": "Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.7 × 2.6 = 1.82 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute v1",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:02Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:18Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-02",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 0.3 mol/dm³. Calculate the amount of solute in 1.7 dm³ of the solution. Give your answer in moles (mol).",
+    "answer": { "value": "0.51", "unit": "mol" },
+    "verify": { "expression": "(3/10) * (17/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.3 × 1.7", "A1 for 0.51"],
+    "hint": "Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.",
+    "explanation": "Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.3 × 1.7 = 0.51 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute v1",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:02Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:18Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-03",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 1.1 mol/dm³. Calculate the amount of solute in 2.8 dm³ of the solution. Give your answer in moles (mol).",
+    "answer": { "value": "3.08", "unit": "mol" },
+    "verify": { "expression": "(11/10) * (14/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1.1 × 2.8", "A1 for 3.08"],
+    "hint": "Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.",
+    "explanation": "Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.1 × 2.8 = 3.08 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute v1",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:02Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:18Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-04",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 1.5 mol/dm³. Calculate the amount of solute in 2.2 dm³ of the solution. Give your answer in moles (mol).",
+    "answer": { "value": "3.3", "unit": "mol" },
+    "verify": { "expression": "(3/2) * (11/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1.5 × 2.2", "A1 for 3.3"],
+    "hint": "Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.",
+    "explanation": "Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.5 × 2.2 = 3.3 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute v1",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:02Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:18Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-05",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A solution has a concentration of 0.6 mol/dm³. Calculate the amount of solute in 1.8 dm³ of the solution. Give your answer in moles (mol).",
+    "answer": { "value": "1.08", "unit": "mol" },
+    "verify": { "expression": "(3/5) * (9/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.6 × 1.8", "A1 for 1.08"],
+    "hint": "Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.",
+    "explanation": "Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.6 × 1.8 = 1.08 mol.",
+    "exact": { "quantity": "amount" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute v1",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-10T17:45:47Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:02Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-10T17:46:18Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
