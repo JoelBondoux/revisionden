@@ -640,13 +640,20 @@ def _wrong_shape(k: int):
 WRONG_SHAPES = 8
 
 
-def _combinations(x, y, fixed, value, first, second):
-    """Each pair of bits for the two asked letters, with the two expressions' values."""
+def _combinations(x, y, fixed, value, first, second, evaluate=None):
+    """Each pair of bits for the two asked letters, with the two expressions' values. The writer
+    passes the CS engine's evaluator; the recheck uses its own ast evaluator (the default), so a
+    mistake in one cannot pass the other (Codex review, 2026-12-15)."""
+    evaluate = evaluate or (lambda text, row: _value(_tree(text), row))
     out = []
     for bits in ("00", "01", "10", "11"):
         row = {fixed: value, first: int(bits[0]), second: int(bits[1])}
-        out.append((bits, _value(_tree(x), row), _value(_tree(y), row)))
+        out.append((bits, evaluate(x, row), evaluate(y, row)))
     return out
+
+
+def _engine_value(text, row):
+    return logic.evaluate(logic.parse(text), row)
 
 
 def _given(x, y, k):
@@ -655,13 +662,13 @@ def _given(x, y, k):
     choices = [(f, v) for f in "ABC" for v in (0, 1)]
     for fixed, value in choices[k % 6:] + choices[:k % 6]:
         first, second = (c for c in "ABC" if c != fixed)
-        if sum(u != v for _, u, v in _combinations(x, y, fixed, value, first, second)) == 1:
+        if sum(u != v for _, u, v in _combinations(x, y, fixed, value, first, second,
+                                                   _engine_value)) == 1:
             return fixed, value, first, second
     raise ValueError("no letter and value give exactly one difference")
 
 
-def _wrong_row_text(x, y, right, rule, fixed, value, first, second):
-    combos = _combinations(x, y, fixed, value, first, second)
+def _wrong_row_text(x, y, right, rule, fixed, value, first, second, combos):
     shown = "; ".join(f"{b} gives {u} and {v}" for b, u, v in combos)
     [answer] = [b for b, u, v in combos if u != v]
     return (f"With {fixed} = {value}, taking {first} then {second} as two bits, the two "
@@ -672,7 +679,8 @@ def _wrong_row_text(x, y, right, rule, fixed, value, first, second):
 def _write_rule_wrong_row(p):
     rule, x, y, right = _wrong_shape(p["shape"])
     fixed, value, first, second = _given(x, y, p["shape"])
-    [answer] = [b for b, u, v in _combinations(x, y, fixed, value, first, second) if u != v]
+    combos = _combinations(x, y, fixed, value, first, second, _engine_value)
+    [answer] = [b for b, u, v in combos if u != v]
     return {
         "prompt": f"A student rewrites {x} as {y}. When {fixed} = {value}, what values of {first} "
                   f"and {second} make the two give different results? Give {first} then "
@@ -680,7 +688,7 @@ def _write_rule_wrong_row(p):
         "answer": {"accepted": [answer]},
         "hint": f"Keep {fixed} = {value} and try the four pairs of values for {first} and "
                 f"{second}, working out both expressions each time.",
-        "explanation": _wrong_row_text(x, y, right, rule, fixed, value, first, second),
+        "explanation": _wrong_row_text(x, y, right, rule, fixed, value, first, second, combos),
     }
 
 
@@ -701,7 +709,7 @@ def _check_rule_wrong_row(p, item):
     if not right or _column(right.group(2), "ABC") != _column(x, "ABC"):
         return errors + ["the explanation's rewrite is not equivalent to the first expression"]
     if item["explanation"] != _wrong_row_text(x, y, right.group(2), right.group(1), fixed,
-                                              int(value), first, second):
+                                              int(value), first, second, combos):
         errors.append("the explanation's values are wrong")
     return errors
 
