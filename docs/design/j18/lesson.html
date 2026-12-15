@@ -2096,9 +2096,14 @@
         LOOK = id;
         document.documentElement.dataset.look = id;
         lookSel.value = id;
-        const u = new URL(location.href);
-        u.searchParams.set('look', id);
-        history.replaceState(null, '', u);
+        // A sandboxed viewer can refuse to change the address; the look still switches.
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('look', id);
+          history.replaceState(null, '', u);
+        } catch {
+          /* keep going */
+        }
         sc?.restyle();
       }
       lookSel.addEventListener('change', () => setLook(lookSel.value));
