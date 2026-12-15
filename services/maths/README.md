@@ -72,7 +72,10 @@ Decimals are read exactly (as fractions) everywhere, not only in working: `parse
 floating-point number. So `0.1 + 0.2` equals `0.3`, `(6*1.6)*10^10` equals `(6*10^2)*(1.6*10^8)`,
 and `1/3` never equals `0.3333333333`, on every path. Rounding (`decimal_places`,
 `significant_figures`) takes the exact value and rounds half up; a `tolerance` is still a
-tolerance. New code that reads an expression calls `parse` and compares with `same_value`; tests
+tolerance. The rounding itself is exact (`content_check._rounded`, the one rule, used by every
+method that rounds): a fraction is rounded in whole number arithmetic, and any other value is
+worked out to figures that are right, and to more of them until it is clear of a rounding
+boundary. A value that cannot be told from a boundary is an error. New code that reads an expression calls `parse` and compares with `same_value`; tests
 fail if a second reader or a second equality rule appears.
 
 ## Input safety
