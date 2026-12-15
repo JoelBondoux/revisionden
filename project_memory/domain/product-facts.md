@@ -1086,6 +1086,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   a given place), each its own family (`cs-list-wrong-pointer`, `cs-list-new-start`,
   `cs-hash-displaced`, `cs-hash-key-in-place`), 28 draft items that list `facts` (one new: how
   inserting at the front changes the start pointer) and need individual human approval.
+- A-Level CS Karnaugh map forms (S5, 2026-12-15): 1.4.3 (b) has four families, adding
+  `kmap-fewest-groups` (the fewest groups that cover every 1 in a three-letter map, some needing
+  a group that wraps round the edges) and `kmap-group-term` (which product term a named valid
+  group gives; the options are every NOT pattern of the same letters), each its own family
+  (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
+  fact) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

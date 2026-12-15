@@ -2399,6 +2399,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
 - Seed 7, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is ¬C, ¬A ∧ ¬B, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is A ∧ ¬C, ¬A ∧ C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 0; A = 1: 0 1 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 4
+- **Explanation:** The smallest set of groups is A ∧ B ∧ ¬C, A ∧ ¬B ∧ C, ¬A ∧ B ∧ C, ¬A ∧ ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 3 valid groups cover every 1. So the answer is 4.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 0 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 1 1 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 3
+- **Explanation:** The smallest set of groups is A ∧ ¬B, ¬A ∧ B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 1
+- **Explanation:** The smallest set of groups is ¬C, which together cover every 1 and hold only 1s. One group is enough. So the answer is 1.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 13, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-13`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 3
+- **Explanation:** The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 14, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-14`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-b-kmap-group-term (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 0. The group is the cells (A = 0, BC = 01) and (A = 1, BC = 01).
+
+- **Answer:** B ∧ ¬C | **¬B ∧ C** | ¬B ∧ ¬C | B ∧ C
+- **Explanation:** The group covers 2 of the map's 5 1s. In every cell of the group B = 0 and C = 1, while A changes, so the group gives ¬B ∧ C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. The group is the cells (A = 0, BC = 00), (A = 0, BC = 10), (A = 1, BC = 00) and (A = 1, BC = 10).
+
+- **Answer:** C | **¬C** | A | ¬A
+- **Explanation:** The group covers 4 of the map's 5 1s. In every cell of the group C = 0, while A and B change, so the group gives ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 1 0 1. The group is the cells (A = 1, BC = 00) and (A = 1, BC = 10).
+
+- **Answer:** ¬A ∧ ¬C | **A ∧ ¬C** | A ∧ C | ¬A ∧ C
+- **Explanation:** The group covers 2 of the map's 5 1s. In every cell of the group A = 1 and C = 0, while B changes, so the group gives A ∧ ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 0 1 0 0. The group is the cells (A = 0, BC = 00) and (A = 0, BC = 10).
+
+- **Answer:** **¬A ∧ ¬C** | A ∧ C | A ∧ ¬C | ¬A ∧ C
+- **Explanation:** The group covers 2 of the map's 4 1s. In every cell of the group A = 0 and C = 0, while B changes, so the group gives ¬A ∧ ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 0 0 0. The group is the cells (A = 0, BC = 01) and (A = 0, BC = 11).
+
+- **Answer:** A ∧ C | **¬A ∧ C** | A ∧ ¬C | ¬A ∧ ¬C
+- **Explanation:** The group covers 2 of the map's 3 1s. In every cell of the group A = 0 and C = 1, while B changes, so the group gives ¬A ∧ C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 1. The group is the cells (A = 1, BC = 00), (A = 1, BC = 01), (A = 1, BC = 11) and (A = 1, BC = 10).
+
+- **Answer:** C | ¬C | **A** | ¬A
+- **Explanation:** The group covers 4 of the map's 6 1s. In every cell of the group A = 1, while B and C change, so the group gives A: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 17, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-17`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 1 1 1. The group is the cells (A = 1, BC = 11) and (A = 1, BC = 10).
+
+- **Answer:** ¬A ∧ ¬B | **A ∧ B** | A ∧ ¬B | ¬A ∧ B
+- **Explanation:** The group covers 2 of the map's 4 1s. In every cell of the group A = 1 and B = 1, while C changes, so the group gives A ∧ B: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 19, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-19`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-c-de-morgan (alevel-cs-ocr-1-4-3-c, 7 questions)
 
 ### 1. Using De Morgan's laws, which of these is equivalent to ¬(A ∨ ¬B)?

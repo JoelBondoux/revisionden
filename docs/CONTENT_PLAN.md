@@ -401,6 +401,10 @@ items, the wrong pointer in an alphabetical linked list, the start pointer after
 how many keys linear probing moves, and which key ends up in a given place, taking 1.4.2 (c) from
 two families to six. All 28 list `facts` and need individual human approval.
 
+Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft items, the
+fewest groups that cover every 1 in a map and which product term a named group gives, taking
+1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
