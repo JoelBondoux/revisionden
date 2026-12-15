@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "alevel-maths-b3-0101",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-b3-lp-discriminant",
+    "expected_seconds": 40,
+    "prompt": "Find the discriminant of 2x^2 - 5x + 1.",
+    "answer": {
+      "value": "17"
+    },
+    "verify": {
+      "expression": "(-5)^2 - 4*2*1"
+    },
+    "marks": 1,
+    "hint": "The discriminant is b^2 - 4ac. Take care with the sign of b when you square it.",
+    "explanation": "Here a = 2, b = -5 and c = 1. b^2 - 4ac = 25 - 8 = 17.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:40Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"17\"; expected \"17\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0102",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-b3-lp-discriminant",
+    "expected_seconds": 40,
+    "prompt": "Find the discriminant of 3x^2 + 4x - 2.",
+    "answer": {
+      "value": "40"
+    },
+    "verify": {
+      "expression": "4^2 - 4*3*(-2)"
+    },
+    "marks": 1,
+    "hint": "The discriminant is b^2 - 4ac. Take care: c is negative, so you subtract a negative number.",
+    "explanation": "Here a = 3, b = 4 and c = -2. b^2 - 4ac = 16 + 24 = 40.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:41Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "model answered \"40\"; expected \"40\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:40Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0103",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b3-lp-discriminant",
+    "expected_seconds": 40,
+    "prompt": "Find the discriminant of x^2 - 6x + 10.",
+    "answer": {
+      "value": "-4"
+    },
+    "verify": {
+      "expression": "(-6)^2 - 4*1*10"
+    },
+    "marks": 1,
+    "hint": "The discriminant is b^2 - 4ac. It is allowed to come out negative.",
+    "explanation": "Here a = 1, b = -6 and c = 10. b^2 - 4ac = 36 - 40 = -4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:41Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:42Z",
+          "notes": "model answered \"-4\"; expected \"-4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0104",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-equal-roots",
+    "expected_seconds": 100,
+    "prompt": "The equation x^2 + kx + 9 = 0 has two equal roots. Find the possible values of k.",
+    "answer": {
+      "solutions": ["6", "-6"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "k^2 - 4*1*9 = 0",
+      "variable": "k"
+    },
+    "steps": ["k^2 - 4*1*9 = 0", "k^2 - 36 = 0", "k^2 = 36", "k = 6 or k = -6"],
+    "marks": 2,
+    "hint": "Equal roots happen when the discriminant b^2 - 4ac is zero. Write that as an equation in k.",
+    "explanation": "Equal roots need b^2 - 4ac = 0. Here that is k^2 - 36 = 0, so k^2 = 36 and k = 6 or k = -6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      },
+      {
+        "statement": "A quadratic equation ax^2 + bx + c = 0 has two equal (repeated) real roots exactly when its discriminant b^2 - 4ac is zero.",
+        "ask": "What must be true of a, b and c for the quadratic equation ax^2 + bx + c = 0 to have two equal roots?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:42Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:46Z",
+          "notes": "model answered \"6, -6\"; expected \"6, -6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0105",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-equal-roots",
+    "expected_seconds": 100,
+    "prompt": "The equation 2x^2 - 4x + k = 0 has two equal roots. Find the value of k.",
+    "answer": {
+      "solutions": ["2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(-4)^2 - 4*2*k = 0",
+      "variable": "k"
+    },
+    "steps": ["(-4)^2 - 4*2*k = 0", "16 - 8k = 0", "8k = 16", "k = 2"],
+    "marks": 2,
+    "hint": "Equal roots happen when the discriminant b^2 - 4ac is zero. Write that as an equation in k.",
+    "explanation": "Equal roots need b^2 - 4ac = 0. Here that is 16 - 8k = 0, so 8k = 16 and k = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      },
+      {
+        "statement": "A quadratic equation ax^2 + bx + c = 0 has two equal (repeated) real roots exactly when its discriminant b^2 - 4ac is zero.",
+        "ask": "What must be true of a, b and c for the quadratic equation ax^2 + bx + c = 0 to have two equal roots?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:43Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:49Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:50Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0106",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-equal-roots",
+    "expected_seconds": 100,
+    "prompt": "The equation kx^2 + 6x + 1 = 0, where k is not zero, has two equal roots. Find the value of k.",
+    "answer": {
+      "solutions": ["9"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "6^2 - 4*k*1 = 0",
+      "variable": "k"
+    },
+    "steps": ["6^2 - 4*k*1 = 0", "36 - 4k = 0", "4k = 36", "k = 9"],
+    "marks": 2,
+    "hint": "Equal roots happen when the discriminant b^2 - 4ac is zero. Here a is the unknown k.",
+    "explanation": "Equal roots need b^2 - 4ac = 0. Here that is 36 - 4k = 0, so 4k = 36 and k = 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The discriminant of the quadratic ax^2 + bx + c is b^2 - 4ac.",
+        "ask": "What is the discriminant of the quadratic ax^2 + bx + c?"
+      },
+      {
+        "statement": "A quadratic equation ax^2 + bx + c = 0 has two equal (repeated) real roots exactly when its discriminant b^2 - 4ac is zero.",
+        "ask": "What must be true of a, b and c for the quadratic equation ax^2 + bx + c = 0 to have two equal roots?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:44Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:52Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0107",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b3-lp-completing-the-square",
+    "expected_seconds": 70,
+    "prompt": "x^2 + 6x + 2 = (x + p)^2 + q for all values of x. Find the value of q.",
+    "answer": {
+      "value": "-7",
+      "subject": "q"
+    },
+    "verify": {
+      "expression": "2 - (6/2)^2"
+    },
+    "marks": 1,
+    "hint": "Halve the number in front of x to get p. Squaring the bracket adds p^2, so take p^2 away from the number at the end.",
+    "explanation": "Half of 6 is 3, so p = 3. (x + 3)^2 = x^2 + 6x + 9, which is 7 more than x^2 + 6x + 2. So q = 2 - 9 = -7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:45Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:55Z",
+          "notes": "model answered \"-7\"; expected \"-7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0108",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b3-lp-completing-the-square",
+    "expected_seconds": 70,
+    "prompt": "x^2 - 10x + 30 = (x + p)^2 + q for all values of x. Find the value of q.",
+    "answer": {
+      "value": "5",
+      "subject": "q"
+    },
+    "verify": {
+      "expression": "30 - (10/2)^2"
+    },
+    "marks": 1,
+    "hint": "Halve the number in front of x to get p. Squaring the bracket adds p^2, so take p^2 away from the number at the end.",
+    "explanation": "Half of -10 is -5, so p = -5. (x - 5)^2 = x^2 - 10x + 25, which is 5 less than x^2 - 10x + 30. So q = 30 - 25 = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:46Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:58Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0109",
+    "topic": "alevel-maths-b3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-completing-the-square",
+    "expected_seconds": 100,
+    "prompt": "2x^2 - 12x + 5 = 2(x + p)^2 + q for all values of x. Find the value of q.",
+    "answer": {
+      "value": "-13",
+      "subject": "q"
+    },
+    "verify": {
+      "expression": "5 - 2*(12/(2*2))^2"
+    },
+    "marks": 2,
+    "hint": "Take the factor in front of x^2 out of the first two terms. Complete the square inside the bracket, then multiply back out before you deal with the number at the end.",
+    "explanation": "2x^2 - 12x = 2(x^2 - 6x) = 2[(x - 3)^2 - 9] = 2(x - 3)^2 - 18. Adding the 5 gives 2(x - 3)^2 - 13, so q = -13.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:47Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:01Z",
+          "notes": "model answered \"-13\"; expected \"-13\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0110",
+    "topic": "alevel-maths-b3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b3-lp-turning-point",
+    "expected_seconds": 60,
+    "prompt": "What are the coordinates of the turning point of the curve y = x^2 - 4x + 7?",
+    "options": ["(-2, 3)", "(2, 7)", "(2, 3)", "(4, 7)"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Complete the square. The bracket is smallest when it equals zero.",
+    "explanation": "x^2 - 4x + 7 = (x - 2)^2 + 3. The squared bracket is never negative and is zero when x = 2. Then y = 3, so the turning point is (2, 3).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:47Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:04Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:05Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0111",
+    "topic": "alevel-maths-b3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b3-lp-turning-point",
+    "expected_seconds": 60,
+    "prompt": "What are the coordinates of the turning point of the curve y = x^2 + 8x + 10?",
+    "options": ["(4, -6)", "(-4, 10)", "(-8, 10)", "(-4, -6)"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Complete the square. The bracket is smallest when it equals zero.",
+    "explanation": "x^2 + 8x + 10 = (x + 4)^2 - 6. The squared bracket is zero when x = -4. Then y = -6, so the turning point is (-4, -6).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:48Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:07Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0112",
+    "topic": "alevel-maths-b3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-turning-point",
+    "expected_seconds": 80,
+    "prompt": "What are the coordinates of the maximum point of the curve y = 5 + 6x - x^2?",
+    "options": ["(3, 14)", "(-3, 14)", "(3, 5)", "(6, 5)"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Take out a factor of -1 from the x terms, then complete the square. The curve is highest when the squared bracket is zero.",
+    "explanation": "5 + 6x - x^2 = 5 - (x^2 - 6x) = 5 - [(x - 3)^2 - 9] = 14 - (x - 3)^2. This is largest when x = 3, where y = 14. The maximum point is (3, 14).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:49Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:12Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0113",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b3-lp-hidden-quadratics",
+    "expected_seconds": 120,
+    "prompt": "Solve x^4 - 5x^2 + 4 = 0.",
+    "answer": {
+      "solutions": ["1", "-1", "2", "-2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x^4 - 5x^2 + 4 = 0"
+    },
+    "steps": [
+      "x^4 - 5x^2 + 4 = 0",
+      "(x^2 - 1)(x^2 - 4) = 0",
+      "x^2 = 1 or x^2 = 4",
+      "x = 1 or x = -1 or x = 2 or x = -2"
+    ],
+    "marks": 3,
+    "hint": "This is a quadratic in x^2. Factorise it as you would a quadratic, then solve for x^2 before finding x.",
+    "explanation": "Treat x^2 as the unknown: (x^2 - 1)(x^2 - 4) = 0, so x^2 = 1 or x^2 = 4. Each gives a positive and a negative root: x = 1, -1, 2 or -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:50Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:14Z",
+          "notes": "model answered \"-2, -1, 1, 2\"; expected \"1, -1, 2, -2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0114",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b3-lp-hidden-quadratics",
+    "expected_seconds": 120,
+    "prompt": "Solve x - 5√x + 6 = 0.",
+    "answer": {
+      "solutions": ["4", "9"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x - 5sqrt(x) + 6 = 0"
+    },
+    "steps": [
+      "x - 5sqrt(x) + 6 = 0",
+      "(sqrt(x) - 2)(sqrt(x) - 3) = 0",
+      "sqrt(x) = 2 or sqrt(x) = 3",
+      "x = 4 or x = 9"
+    ],
+    "marks": 3,
+    "hint": "This is a quadratic in √x. Factorise it as you would a quadratic, then solve for √x before finding x.",
+    "explanation": "Treat √x as the unknown: (√x - 2)(√x - 3) = 0, so √x = 2 or √x = 3. Squaring gives x = 4 or x = 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:51Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:17Z",
+          "notes": "model answered \"1, 4\"; expected \"4, 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:18Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b3-0115",
+    "topic": "alevel-maths-b3",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b3-lp-hidden-quadratics",
+    "expected_seconds": 120,
+    "prompt": "Solve 2^(2x) - 6(2^x) + 8 = 0.",
+    "answer": {
+      "solutions": ["1", "2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2^(2x) - 6(2^x) + 8 = 0"
+    },
+    "marks": 3,
+    "hint": "This is a quadratic in 2^x, because 2^(2x) is (2^x) squared. Factorise, then solve for 2^x before finding x.",
+    "explanation": "Treat 2^x as the unknown: (2^x - 2)(2^x - 4) = 0, so 2^x = 2 or 2^x = 4. Since 2^1 = 2 and 2^2 = 4, x = 1 or x = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+        "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B3); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:52Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:20Z",
+          "notes": "model answered \"1, 2\"; expected \"1, 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]

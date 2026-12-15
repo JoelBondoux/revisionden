@@ -369,7 +369,11 @@ Two rules hold for every one of these methods:
   `markItem` and by `liveAnswerChecks` here), so a model answer that passes content checking is
   marked right live. Before F47 the app sent only the answer key, so complex, matrix and roots
   answers, and A-Level answers with e, were read as ordinary algebra. A complex-mode equation and
-  a typed line or plane have no live check: the answer is left unmarked, never marked wrong.
+  a typed line or plane have no live check: the answer is left unmarked, never marked wrong. For a
+  `partial_fractions` item the app also sends `form: "partial_fractions"` and the question's
+  fraction (`verify.expression`), with `variable` when it is not x (engine side S6 #910; app side
+  F48): the route marks the final line with the content check itself, so the unsplit fraction is
+  not accepted.
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
