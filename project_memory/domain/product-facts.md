@@ -1699,6 +1699,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
+  `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
+  carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
@@ -1709,7 +1713,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
   three results always differ) and `shift-before` (what an 8-bit register held before a logical
   shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
-  `cs-shift-before`), 14 draft items with facts that need individual approval.
+  `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
+  (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
+  verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
