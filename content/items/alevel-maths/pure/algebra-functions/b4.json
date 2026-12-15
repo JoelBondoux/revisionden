@@ -1,0 +1,548 @@
+[
+  {
+    "id": "alevel-maths-b4-0101",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b4-lp-two-linear-equations",
+    "expected_seconds": 100,
+    "prompt": "Solve the simultaneous equations y = 2x - 1 and 3x + 2y = 12. Find the value of x.",
+    "answer": {
+      "solutions": ["2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x + 2(2x - 1) = 12"
+    },
+    "steps": ["3x + 2(2x - 1) = 12", "7x - 2 = 12", "7x = 14", "x = 2"],
+    "marks": 2,
+    "hint": "The first equation already gives y in terms of x. Put that expression in place of y in the second equation.",
+    "explanation": "Substituting y = 2x - 1 gives 3x + 2(2x - 1) = 12, so 7x - 2 = 12 and x = 2. (Then y = 2 × 2 - 1 = 3.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:53Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b4-0102",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b4-lp-two-linear-equations",
+    "expected_seconds": 100,
+    "prompt": "Solve the simultaneous equations x + y = 7 and 3x - 2y = 1. Find the value of x.",
+    "answer": {
+      "solutions": ["3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x - 2(7 - x) = 1"
+    },
+    "steps": ["3x - 2(7 - x) = 1", "5x - 14 = 1", "5x = 15", "x = 3"],
+    "marks": 2,
+    "hint": "Rearrange the first equation to give y in terms of x. Put that expression in place of y in the second equation.",
+    "explanation": "From the first equation y = 7 - x. Substituting gives 3x - 2(7 - x) = 1, so 5x - 14 = 1 and x = 3. (Then y = 7 - 3 = 4.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:54Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:40Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b4-0103",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b4-lp-two-linear-equations",
+    "expected_seconds": 100,
+    "prompt": "Solve the simultaneous equations 2x + 3y = 9 and y = x - 2. Find the value of x.",
+    "answer": {
+      "solutions": ["3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2x + 3(x - 2) = 9"
+    },
+    "steps": ["2x + 3(x - 2) = 9", "5x - 6 = 9", "5x = 15", "x = 3"],
+    "marks": 2,
+    "hint": "The second equation already gives y in terms of x. Put that expression in place of y in the first equation.",
+    "explanation": "Substituting y = x - 2 gives 2x + 3(x - 2) = 9, so 5x - 6 = 9 and x = 3. (Then y = 3 - 2 = 1.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:54Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:43Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b4-0104",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b4-lp-one-linear-one-quadratic",
+    "expected_seconds": 150,
+    "prompt": "Solve the simultaneous equations y = x + 1 and x^2 + y^2 = 13. Find the values of x.",
+    "answer": {
+      "solutions": ["2", "-3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x^2 + (x + 1)^2 = 13"
+    },
+    "steps": [
+      "x^2 + (x + 1)^2 = 13",
+      "2x^2 + 2x - 12 = 0",
+      "x^2 + x - 6 = 0",
+      "(x - 2)(x + 3) = 0",
+      "x = 2 or x = -3"
+    ],
+    "marks": 3,
+    "hint": "Put the expression for y from the linear equation into the other equation. You get a quadratic in x.",
+    "explanation": "Substituting y = x + 1 gives x^2 + (x + 1)^2 = 13, which simplifies to x^2 + x - 6 = 0. Factorising, (x - 2)(x + 3) = 0, so x = 2 or x = -3. (The points are (2, 3) and (-3, -2).)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:55Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:46Z",
+          "notes": "model answered \"2, -3\"; expected \"2, -3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b4-0105",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b4-lp-one-linear-one-quadratic",
+    "expected_seconds": 150,
+    "prompt": "Solve the simultaneous equations y = 2x - 3 and y = x^2 - 2x. Find the values of x.",
+    "answer": {
+      "solutions": ["1", "3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x^2 - 2x = 2x - 3"
+    },
+    "steps": ["x^2 - 2x = 2x - 3", "x^2 - 4x + 3 = 0", "(x - 1)(x - 3) = 0", "x = 1 or x = 3"],
+    "marks": 3,
+    "hint": "Both equations give y, so put the two expressions equal to each other. You get a quadratic in x.",
+    "explanation": "Setting the two expressions for y equal: x^2 - 2x = 2x - 3, so x^2 - 4x + 3 = 0. Factorising, (x - 1)(x - 3) = 0, so x = 1 or x = 3. (The points are (1, -1) and (3, 3).)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:56Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:49Z",
+          "notes": "model answered \"-1, 4\"; expected \"1, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:50Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b4-0106",
+    "topic": "alevel-maths-b4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b4-lp-one-linear-one-quadratic",
+    "expected_seconds": 150,
+    "prompt": "Solve the simultaneous equations x + y = 5 and xy = 6. Find the values of x.",
+    "answer": {
+      "solutions": ["2", "3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x(5 - x) = 6"
+    },
+    "steps": ["x(5 - x) = 6", "x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x = 2 or x = 3"],
+    "marks": 3,
+    "hint": "Rearrange the linear equation to give y in terms of x, then put that into the other equation. You get a quadratic in x.",
+    "explanation": "From the first equation y = 5 - x. Substituting gives x(5 - x) = 6, so x^2 - 5x + 6 = 0. Factorising, (x - 2)(x - 3) = 0, so x = 2 or x = 3. (The points are (2, 3) and (3, 2).)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+        "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B4); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:57Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "model answered \"2, 3\"; expected \"2, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]
