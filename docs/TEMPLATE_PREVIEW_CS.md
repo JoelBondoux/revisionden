@@ -468,49 +468,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00101101
 - **Explanation:** 10110000 is 176 and 10000011 is 131 in denary; 176 - 131 = 45, which is 00101101 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. 10000110 plus which 8-bit unsigned binary number makes 11110011? Give the answer as 8 bits.
 
 - **Answer:** 01101101
 - **Explanation:** 11110011 is 243 and 10000110 is 134 in denary; 243 - 134 = 109, which is 01101101 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. 01010110 plus which 8-bit unsigned binary number makes 11000100? Give the answer as 8 bits.
 
 - **Answer:** 01101110
 - **Explanation:** 11000100 is 196 and 01010110 is 86 in denary; 196 - 86 = 110, which is 01101110 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. 01000101 plus which 8-bit unsigned binary number makes 11110100? Give the answer as 8 bits.
 
 - **Answer:** 10101111
 - **Explanation:** 11110100 is 244 and 01000101 is 69 in denary; 244 - 69 = 175, which is 10101111 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. 01011101 plus which 8-bit unsigned binary number makes 01110001? Give the answer as 8 bits.
 
 - **Answer:** 00010100
 - **Explanation:** 01110001 is 113 and 01011101 is 93 in denary; 113 - 93 = 20, which is 00010100 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. 10000011 plus which 8-bit unsigned binary number makes 11011110? Give the answer as 8 bits.
 
 - **Answer:** 01011011
 - **Explanation:** 11011110 is 222 and 10000011 is 131 in denary; 222 - 131 = 91, which is 01011011 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. 01000100 plus which 8-bit unsigned binary number makes 10000011? Give the answer as 8 bits.
 
 - **Answer:** 00111111
 - **Explanation:** 10000011 is 131 and 01000100 is 68 in denary; 131 - 68 = 63, which is 00111111 in 8-bit binary.
 - **Hint:** Change both numbers to denary, subtract, then change the difference back to binary.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-binary-missing-addend-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-d-binary-carries (alevel-cs-ocr-1-4-1-d, 7 questions)
 
@@ -519,49 +519,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 6
 - **Explanation:** The sum is 11101001. The carries into the columns, written in place, are 11111100: 6 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. When the 8-bit unsigned binary numbers 00011001 and 01010111 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 5
 - **Explanation:** The sum is 01110000. The carries into the columns, written in place, are 00111110: 5 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. When the 8-bit unsigned binary numbers 01011010 and 01110101 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 3
 - **Explanation:** The sum is 11001111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. When the 8-bit unsigned binary numbers 01010101 and 01010010 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 2
 - **Explanation:** The sum is 10100111. The carries into the columns, written in place, are 10100000: 2 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. When the 8-bit unsigned binary numbers 00101000 and 01111110 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 4
 - **Explanation:** The sum is 10100110. The carries into the columns, written in place, are 11110000: 4 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. When the 8-bit unsigned binary numbers 00011010 and 01001101 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 2
 - **Explanation:** The sum is 01100111. The carries into the columns, written in place, are 00110000: 2 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. When the 8-bit unsigned binary numbers 01010000 and 00110111 are added, how many columns carry a 1 into the next column?
 
 - **Answer:** 3
 - **Explanation:** The sum is 10000111. The carries into the columns, written in place, are 11100000: 3 columns carry a 1.
 - **Hint:** Add column by column from the right and keep track of each carry.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (alevel-cs-ocr-1-4-1-d, 7 questions)
 
