@@ -447,6 +447,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
+  definition-route standard result: "When an object slows down, its acceleration in the direction
+  it is moving is negative. Its deceleration is the size of that acceleration, written as a
+  positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s²." The DfE subject
+  content names decelerations (page 37) but does not define the term, so the row rests on that
+  bullet (quote check exact) and needed the owner's individual approval (decision 0008); the owner
+  approved it as worded on 2026-12-15 (a `human-approval` check), so it is verified. The physics
+  file is 29 results, all verified. Braking questions can now rely on it; marking of a negative
+  deceleration follows the owner's ruling of 2026-12-15 (F53).
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
@@ -460,6 +469,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unit and no units check, and the question ends "Give your answer as a decimal." Energies are
   whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
   items use `gcse-physics-1-2-4-lp-core`.
+- GCSE Physics power from current and resistance (S8, 2026-12-15): power = current² ×
+  resistance, the second form of the DfE electrical power line, on leaf `gcse-physics-6-4-1`
+  (both tiers), relying on `gcse-physics-result-electrical-power`. The squared-term template
+  (`gcse_physics_squares.py`) takes `half=False` for y = b² × a (`WHOLE_SQUARES`,
+  `WHOLE_TEMPLATES`, built last in the physics course). 3 templates, 15 draft items, one
+  look-alike family `power-current-squared-three-ways`: find the power (difficulty 2), the
+  resistance (3) or the current by an exact square root (4, three marks). Current 2 to 10 A,
+  resistance 2 to 40 Ω, whole numbers only, power at most 4000 W, nothing rounded. The 30
+  items with a half were not changed. Lead ruling (2026-12-15): no answer may equal a number
+  given in its question (the current and the resistance are never the same number), and the
+  answers within a template are all different (`Template.distinct_answers` in
+  `services/maths/app/templates/core.py`: the generator skips a seed whose answer repeats an
+  earlier item's; off by default, so no other template changes). The owner approved all 15 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
   velocity² = 2 × acceleration × distance, from
   `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
@@ -492,7 +514,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 91 templates, 455 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 94 templates, 470 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -1208,7 +1230,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (545 in all):
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (593 in all):
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1220,23 +1242,32 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   items each; integration (H1 to H8), 54 draft items in
   `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; numerical
   methods (I1 to I4), 37 draft items in `content/items/alevel-maths/pure/numerical-methods/`, 11
-  learning points with at least 3 items each; sequences and series (D1 to D6), 61 draft items in
-  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
-  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
-  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
-  numeric or worked answer is worked out or checked by the maths engine from the question itself
-  (none is author-checked). The 87 multiple choice items have no engine check of the option. 290
-  items list `facts` and the fact-check stage has not been run. None can be served: they stay draft
-  until the remaining pipeline checks have run and the owner has signed them off. Live marking is no
-  longer what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for
-  A-Level items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
-  unmarked. The 64 exponentials and logarithms items and the 35 numerical methods items (2026-12-15)
-  have had no blind answer, adversarial review or fact-check: no spend is approved for them (lead
-  ruling 2026-12-15), so they stay draft until those run under a budget the owner approves. Seven of
-  them (an equation answered to 3 significant figures) are checked as the value of the writer's
-  rearranged expression; the engine's `solve` check confirmed each rearrangement when the items were
-  built, and that check is not stored in the item. Rule for this subject: no Pearson document is
-  fetched, stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
+  learning points with at least 3 items each; sequences
+  and series (D1 to D6), 61 draft items in `content/items/alevel-maths/pure/sequences-series/`, 20
+  learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
+  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each;
+  vectors (J1 to J5), 48 draft items in `content/items/alevel-maths/pure/vectors/`, 15 learning
+  points with at least 3 items each (the owner approved all 48 on 2026-12-15, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; 37 numeric
+  answers worked out by the engine in matrix mode
+  from the question's own vectors, 10 multiple choice items whose key the engine proves and whose
+  other options it proves false, 1 multiple choice item checked by the writer only; questions may
+  be written in i, j, k, but the engine reads an answer as a number or a column vector, so they ask
+  for a component, a magnitude, an angle or a choice; no blind answer, adversarial review or
+  fact-check has been run, as no spend is approved).
+  Every item has a hint and an explanation, and every numeric or worked answer is worked out or
+  checked by the maths engine from the question itself (none is author-checked). Of the 98 multiple choice items, 88 have no engine check of the option; the engine proves the key of the other 10, all vectors items. 329 items list
+  `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
+  remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
+  what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
+  items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
+  unmarked. The 64 exponentials and logarithms items and the 37 numerical methods items (2026-12-15) have had no blind answer,
+  adversarial review or fact-check: no spend is approved for them (lead ruling 2026-12-15), so they
+  stay draft until those run under a budget the owner approves. Seven of them (an equation answered
+  to 3 significant figures) are checked as the value of the writer's rearranged expression; the
+  engine's `solve` check confirmed each rearrangement when the items were built, and that check is
+  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
   `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
@@ -1856,6 +1887,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS further binary forms (S5, 2026-12-15): 1.4.1 (b) has seven families, adding
+  `binary-count-ones` (how many 1s a number has in 8-bit binary) and `binary-next` (the 8-bit
+  number straight after one ending in at least two 1s), each its own family (`cs-bin-count-ones`,
+  `cs-bin-next`), 14 draft items with no facts. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
