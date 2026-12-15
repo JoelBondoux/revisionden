@@ -868,7 +868,9 @@ ones:
   together). A right answer has the correctly rounded value and is written to that accuracy:
   `28.274` and `28.270` are wrong for 2 decimal places. Whole numbers with trailing zeros may count
   them or not (4500 is 2, 3 or 4 significant figures). The engine rounds the exact value half up,
-  as UK exams do. Validation fails an item whose question asks for the answer itself to be rounded
+  as UK exams do. The rounding is exact: a fraction is rounded in whole number arithmetic, and any other value is worked
+  out to figures that are right until it is clear of a rounding boundary; a value that cannot be told from a boundary is
+  an error, never a guess (`content_check._rounded`, the one rule for every method that rounds). Validation fails an item whose question asks for the answer itself to be rounded
   ("give your answer correct to 2 decimal places", "give the positive solution correct to…",
   "round 7.8463 to 2 decimal places") without one of these fields, one with a field whose question
   never mentions decimal places, significant figures or the nearest whole number, and one whose
