@@ -1085,7 +1085,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   I9 in `content/items/alevel-further-maths/differential-equations/`, 19 learning points, each
   item with a hint and an explanation. The 20 first order items are checked by the maths engine
   substituting the answer into the equation. The second order topics are only partly
-  engine-checked (the engine has no second order check): 4 auxiliary equations are solved by the
+  engine-checked (they were written before the engine's second order and coupled checks, and
+  none asks for a typed solution; typed items that use those checks follow separately): 4 auxiliary equations are solved by the
   engine, 20 numeric answers are arithmetic it evaluates, and 21 multiple-choice items are
   listed for individual review. Every key was checked with a computer algebra system when
   written. No blind answer, adversarial review or fact check was run. Detail:

@@ -636,8 +636,12 @@ leaf's shortened quote); 65 of 65 quotes exact (`pnpm content:quote-check`, 2026
   typed solution into dy/dx = ... and checks that it passes through the given point, or that a
   general solution has exactly one arbitrary constant. An integrating factor is asked as the
   solution of dμ/dx = Pμ that equals 1 at a stated point, so the engine checks that too.
-- **The second order topics (I4 to I9) are only partly engine-checked.** The engine has no check
-  for a second order equation. It solves the auxiliary equation (4 items, one in complex mode),
+- **The second order topics (I4 to I9) are only partly engine-checked.** When these items were
+  written the engine had no check for a second order equation; S6 added one, and one for a
+  coupled pair, on 2026-12-15 (#899). None of these 65 items asks for a typed general or
+  particular solution (those questions are multiple choice), so none uses the new checks yet:
+  typed items that do follow in a separate PR (lead, 2026-12-15). Here the engine solves the
+  auxiliary equation (4 items, one in complex mode),
   and for 20 numeric items it only evaluates arithmetic this workstream wrote (a coefficient of a
   particular integral, a critical value from the discriminant, a period, an amplitude; for I9
   the determinant and trace of the matrix of coefficients, in matrix mode). Their keys rest on
@@ -656,8 +660,9 @@ leaf's shortened quote); 65 of 65 quotes exact (`pnpm content:quote-check`, 2026
   so. The four I6 and four I8 classification items were checked by their discriminants.
 - **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
   recorded owner approval and a ledger; lead, 2026-12-11).
-- **What the engine could not do** (reported to the lead for S6): a second order differential
-  equation (general or particular solution); a pair of coupled equations.
+- **What the engine could not do when these were written** (reported to the lead for S6, and
+  since added in #899): a second order differential equation (general or particular solution);
+  a pair of coupled equations.
 - The 7 standard results these items rest on are in the standard-results file below.
 
 ## Standard results: declared once, and no item leaves draft yet (2026-12-11)
