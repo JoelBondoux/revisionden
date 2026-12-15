@@ -698,56 +698,6 @@ and an explanation. Written engine-first: the `trapezium` and `newton_raphson` c
   e^x - 3x (two steps) and cos x - x (one step), were written with the others and held back until
   the engine could follow a step that is not a fraction without carrying an approximation (#986);
   they were added afterwards, unchanged, as I2 items 0113 and 0114.
-- **Wrong answers are refused.** Every one of the 53 answers was changed to a wrong one (a digit
-  changed, a solution dropped or 1 added) and `pnpm content:validate` refused all 53.
-- **Equations with logarithms** are solved with `real: true`, so a value that would need the
-  logarithm of a negative number is not a solution; a test holds every `solve` item to that. The three items whose quadratic has a root to reject say so in the explanation.
-- **Logarithms to a base** are written log_2 32 in the prompt and `log(32)/log(2)` for the
-  engine. No item asks the student to type a logarithm law in letters: the engine does not take
-  log(xy) = log x + log y as true for every value (letters are not assumed positive), so law
-  items ask for a number.
-- **Multiple choice (11)** has no engine check. Each was checked by the writer; the graph and
-  long-term-behaviour items were also checked numerically.
-- **Citations.** One DfE citation per item, `supports: ["question"]`, with the quote its content
-  reference has in the topic tree.
-- **Unsupported by any cited source** (listed in `facts`, decision 0009), 54 items, 70 facts: 11
-  carry an engine proof (the derivative of e^(kx), dy/dx = ky for y = Ae^(kx), ln 1 = 0). The
-  other 59 have none: the definition of a logarithm, ln as the inverse of e^x, the three laws of
-  logarithms, the two straight-line forms for logarithmic graphs, and how a^x, e^(-kt) and e^(kt)
-  behave. The engine cannot prove a law of logarithms in letters, for the reason above.
-- **Marking note.** The 16 worked items stay draft like the other A-Level worked items.
-
-### Checks run (2026-12-15)
-
-- Quote check: 64 of 64 exact.
-- `pnpm content:validate`: content valid, engine checks included.
-- **Not run:** blind answer, adversarial review and the fact-check stage. Model checks are capped
-  (lead ruling 2026-12-09) and no budget was given for this strand.
-
-## Items, Pure: numerical methods (I1 to I4)
-
-37 draft items in `content/items/alevel-maths/pure/numerical-methods/` (`i1.json` to `i4.json`): 21
-numeric and 16 multiple choice. 11 learning points, at least 3 items each. Every item has a hint
-and an explanation. Written engine-first: the `trapezium` and `newton_raphson` checks
-(`services/maths/app/numerical.py`, #957) were built before any item.
-
-| Reference | Items | Learning points                                                                                            |
-| --------- | ----- | ---------------------------------------------------------------------------------------------------------- |
-| I1        | 9     | locating a root by change of sign; a root to a given accuracy; when change of sign fails                   |
-| I2        | 14    | using an iterative formula; rearranging and diagrams; the Newton-Raphson method; when Newton-Raphson fails |
-| I3        | 10    | trapezium rule with a function; trapezium rule from a table; over and under estimates                      |
-| I4        | 4     | numerical methods in context                                                                               |
-
-- **Answers.** All 21 numeric items pass the maths engine. 17 are worked out by the engine from
-  what the question gives: `trapezium` (7: three from a function and its limits, four from a table
-  of values), `sequence` with `first` and `next` for an iteration (4), `newton_raphson` (5) and
-  `derivative` at a point (1). The other 4 ask for a value of the function at a number, or the
-  area of two rectangles, and the engine evaluates that expression of the question's own numbers.
-  A test holds every trapezium, Newton-Raphson and iteration item to an engine method.
-- **Newton-Raphson items are polynomial only, for now.** The engine follows Newton-Raphson in
-  exact fractions only (#957), so the three items use polynomials, where every step is a
-  fraction. Two more were written, for e^x - 3x and cos x - x, and are held back until the engine
-  has a numerical path: they are not in the repository.
 - **Wrong answers are refused.** Each of the 21 answers was changed by one digit and
   `pnpm content:validate` refused all 21.
 - **One answer was wrong as first written** and was caught before the engine saw it: the build
@@ -763,14 +713,14 @@ and an explanation. Written engine-first: the `trapezium` and `newton_raphson` c
 - **Diagrams.** No item needs a diagram: cobweb and staircase diagrams are described in words.
 - **Citations.** One DfE citation per item, `supports: ["question"]`, with the quote its content
   reference has in the topic tree.
-- **Unsupported by any cited source** (listed in `facts`, decision 0009), 28 items, 31 facts: 7
-  carry an engine proof. The other 24 have none: the change of sign rule, the Newton-Raphson
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 30 items, 35 facts: 9
+  carry an engine proof. The other 26 have none: the change of sign rule, the Newton-Raphson
   formula, the trapezium rule formula, and the statements about diagrams and over and under
   estimates.
 
 ### Checks run (2026-12-15)
 
-- Quote check: 35 of 35 exact.
+- Quote check: 37 of 37 exact.
 - `pnpm content:validate`: content valid, engine checks included.
 - **Not run:** blind answer, adversarial review and the fact-check stage. No spend is approved
   (lead ruling 2026-12-15); the items stay draft until those run under a budget the owner approves.
