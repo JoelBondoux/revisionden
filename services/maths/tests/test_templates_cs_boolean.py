@@ -18,7 +18,8 @@ NOW = "2026-11-27T00:00:00Z"
 BOOLEAN = [t for t in TEMPLATES if t.topic.startswith("alevel-cs-ocr-1-4-3-")]
 SLUGS = {
     "a": {"define-a-problem", "define-a-problem-count", "boolean-which-row"},
-    "b": {"simplify-expression", "karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+    "b": {"simplify-expression", "karnaugh-map-three-letters", "karnaugh-map-four-letters",
+          "kmap-fewest-groups", "kmap-group-term"},
     "c": {"de-morgan", "name-the-rule", "rule-apply", "rule-wrong-row"},
     "d": {"truth-table", "gate-circuit-output", "gate-find-input"},
     "e": {"full-adder", "d-type-flip-flop"},
@@ -232,6 +233,12 @@ ESTABLISHED = {
                       "expressions differ, it is the answer, the values the explanation gives for "
                       "every combination are right, and the rewrite the explanation gives has the "
                       "same truth table as the first expression.",
+    "kmap-fewest-groups": "no fewer valid groups cover every 1 in the map, and the groups the "
+                          "explanation gives are valid, hold only 1s and cover every 1.",
+    "kmap-group-term": "the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, "
+                       "wrapping round the edges allowed) that no larger group of 1s contains, the "
+                       "marked option, and no other option, is 1 on exactly those cells, and the "
+                       "number of 1s the explanation gives is right.",
 }
 
 

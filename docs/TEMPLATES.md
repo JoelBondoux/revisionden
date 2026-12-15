@@ -240,6 +240,28 @@ Both forms draw from a fixed list of expression shapes (10 for `rule-apply`, 8 f
 `rule-wrong-row`), one item per shape, so no two items in a family are the same expression with
 its letters reordered (lead, 2026-12-15); a test checks it.
 
+More Karnaugh map forms on 1.4.3 (b) (lead 2026-12-15: topics furthest below 10 families
+first). Each has its own family and opens differently from the existing map questions; each
+states the map's row and column order and lists OCR's notation and how Karnaugh map groups work
+in `facts`, so it needs individual approval:
+
+- `kmap-fewest-groups` (`cs-kmap-fewest-groups`, `short_answer`): "What is the fewest groups that
+  cover every 1 in this Karnaugh map of Q? ..." Ten three-letter maps from a fixed list, answers
+  from 1 to 4, and several where every smallest set of groups wraps round from the first column
+  to the last (lead: not learnable from simple adjacency). The recheck searches every set of
+  valid groups itself and checks the groups the explanation names.
+- `kmap-group-term` (`cs-kmap-group-term`, `multiple_choice`): "Which product term does one group
+  of this Karnaugh map of Q give? ... The group is the cells (A = 1, BC = 00) and (A = 1,
+  BC = 10)." Seven maps, each group a different set of cells and as large as its map allows;
+  three wrap round the edges. The options are every NOT pattern of the same letters, so none
+  stands out. The recheck confirms the cells are one valid group of 2 or 4 cells (a rectangle,
+  wrapping allowed) that holds only 1s and that no larger group of 1s contains, that exactly one
+  option is 1 on exactly those cells, and the number of 1s the explanation gives (so a change
+  anywhere in the map is caught).
+
+No two items in either family are the same map (or map and group) with its letters renamed or
+flipped; tests check it.
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
