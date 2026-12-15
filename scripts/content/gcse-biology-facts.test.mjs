@@ -70,7 +70,8 @@ test('139 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
   const verified = rows.filter((r) => r.verification.status === 'verified');
   assert.equal(verified.length, 139);
   assert.deepEqual(
-    usableFactRows(content).map((r) => r.id),
+    // Only this table: other subjects' fact tables have their own tests.
+    usableFactRows({ factTables: [table] }).map((r) => r.id),
     verified.map((r) => r.id),
   );
 });

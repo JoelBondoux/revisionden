@@ -13,6 +13,9 @@ import {
   type LearnItem,
   type MarkResult,
   type NumericKey,
+  liveExpectedAnswer,
+  type LiveAnswer,
+  type LiveVerify,
 } from '@revisionden/core';
 import { items } from '@revisionden/db';
 import { ApiError } from '../errors';
@@ -194,11 +197,14 @@ export async function markItem(
     case 'worked_maths': {
       if (typeof answer !== 'object' || answer === null || !('lines' in answer)) throw wrongShape();
       if (!engine) return null;
-      const verify = answerOf(row).verify ?? {};
-      const expected: ExpectedAnswer = {
-        ...(key as ExpectedAnswer),
-        ...(verify.form ? { form: verify.form as ExpectedAnswer['form'] } : {}),
-      };
+      // F47: the same reading content checking used (mode, e and real letters, an equation as
+      // an equation). Where the engine has no live check (a typed line or plane), unmarked.
+      const live = liveExpectedAnswer(
+        key as LiveAnswer,
+        (answerOf(row).verify ?? {}) as LiveVerify,
+      );
+      if (!live) return null;
+      const expected = live as ExpectedAnswer;
       let check;
       try {
         check = await engine.checkWorking((answer as { lines: string[] }).lines, expected);

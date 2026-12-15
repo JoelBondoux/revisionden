@@ -3,9 +3,14 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
+import {
+  ENGINE_COMPUTED_METHODS,
+  ENGINE_SOLUTION_METHODS,
+  liveExpectedAnswer,
+} from '../../packages/core/src/live-expected.ts';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { factTableErrors } from './fact-tables.mjs';
+import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -43,27 +48,12 @@ const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
 const engineWorked = (item) =>
   MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 // Verify methods whose answer is a list of solutions, not one expression.
-const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection']);
+const SOLUTION_METHODS = new Set(ENGINE_SOLUTION_METHODS);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py, coordinate.py). The verify block is sent as it is, under
-// kind = method.
-const COMPUTED_METHODS = new Set([
-  'derivative',
-  'integral',
-  'compose',
-  'inverse',
-  'partial_fractions',
-  'derivative_roots',
-  'tangent',
-  'implicit_derivative',
-  'parametric_derivative',
-  'differential_equation',
-  'line',
-  'circle',
-  'circle_tangent',
-  'intersection',
-  'cartesian',
-]);
+// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py, vectors.py).
+// The verify block is sent as it is, under kind = method. F47: one list, in packages/core
+// (live-expected.ts), shared with live marking.
+const COMPUTED_METHODS = new Set(ENGINE_COMPUTED_METHODS);
 
 async function filesUnder(dir) {
   try {
@@ -214,6 +204,44 @@ function standardResultErrors(content) {
       else if (hashes[id] !== statementHash(r)) {
         fail(`standard result ${id} has changed since it was checked; re-run the review`);
       }
+    }
+  }
+  return errors;
+}
+
+/**
+ * Items that rely on fact rows (lead 2026-12-11), by row id in relies_on_facts and pinned by
+ * statement hash in verification.relies_on_fact_hashes. A row must exist and must not be held
+ * (no question may use a held row); a stored hash must match the row's current statement, so a
+ * reworded row makes the item stale; and a verified item needs every row verified (a verified row
+ * carries the owner's approval) and pinned.
+ */
+function factRowLinkErrors(content) {
+  const rows = new Map(
+    (content.factTables ?? []).flatMap(({ data }) => (data?.rows ?? []).map((r) => [r.id, r])),
+  );
+  const errors = [];
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const ids = Array.isArray(item.relies_on_facts) ? item.relies_on_facts : [];
+    const hashes = item.verification?.relies_on_fact_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!ids.includes(id)) fail(`stores a hash for fact row ${id}, which it does not rely on`);
+    }
+    for (const id of ids) {
+      const row = rows.get(id);
+      if (!row) {
+        fail(`relies on unknown fact row ${id}`);
+        continue;
+      }
+      if (row.held === true) fail(`relies on fact row ${id}, which is held and may not be used`);
+      if (hashes[id] && hashes[id] !== factHash(row.statement)) {
+        fail(`fact row ${id} has changed since it was checked; re-run the review`);
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (row.verification?.status !== 'verified')
+        fail(`relies on fact row ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for fact row ${id}; re-run the review`);
     }
   }
   return errors;
@@ -931,18 +959,10 @@ export function liveAnswerChecks(items) {
         : COMPUTED_METHODS.has(verify.method)
           ? { euler: true, real: true }
           : {};
-    let expected;
-    if (answer.expression.includes('=')) {
-      // An equation is compared as a relation: only the reading of e applies to it. Complex
-      // mode has no equation reader, so no live check there.
-      if (verify.mode === 'complex') continue;
-      expected = { equation: answer.expression, ...(live.euler ? { euler: true } : {}) };
-    } else {
-      const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-      expected = { expression: answer.expression, ...live };
-      if (form) expected.form = form;
-      if (answer.subject) expected.subject = answer.subject;
-    }
+    // F47: the expected answer live marking sends (core liveExpectedAnswer), so the two agree. Null
+    // where the engine has no live check (a complex-mode equation, a typed line or plane).
+    const expected = liveExpectedAnswer(answer, verify);
+    if (expected === null) continue;
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
@@ -960,6 +980,7 @@ export function mathsChecks(items) {
   for (const item of items) {
     // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const roots = item.verify?.mode === 'roots';
     const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'multiple_choice' && item.verify) {
       // The engine must prove the keyed option and prove every other option wrong.
@@ -970,8 +991,16 @@ export function mathsChecks(items) {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
-        ...(complex || matrix ? { expression: item.verify.expression } : fields),
+        kind: complex
+          ? 'complex_value'
+          : matrix
+            ? 'matrix_value'
+            : roots
+              ? 'roots_value'
+              : (method ?? 'value'),
+        ...(complex || matrix || roots ? { expression: item.verify.expression } : fields),
+        // F47: the vectors or matrices the question names (matrix mode only).
+        ...(matrix && item.verify.where ? { where: item.verify.where } : {}),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -990,10 +1019,12 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
-      if (matrix) {
+      if (roots) {
+        // Roots of polynomials (S7): the answer is plain notation; an answer with an = sign is an
+        // equation, right when it is the expected polynomial = 0 times any number but 0.
         checks.push({
           id: item.id,
-          kind: 'matrix_value',
+          kind: 'roots_expression',
           expression: verify.expression,
           answer: answer.expression,
         });
@@ -1002,7 +1033,27 @@ export function mathsChecks(items) {
             id: `${item.id}#steps`,
             kind: 'working',
             lines: item.steps,
-            expected: { mode: 'matrix', expression: verify.expression },
+            expected: { mode: 'roots', expression: verify.expression },
+          });
+        }
+        continue;
+      }
+      if (matrix) {
+        // F47: the vectors or matrices the question names go with its expression.
+        const names = verify.where ? { where: verify.where } : {};
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          ...names,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'matrix', expression: verify.expression, ...names },
           });
         }
         continue;
@@ -1174,6 +1225,7 @@ export async function validateContent(content, { checkMaths, validators = create
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
     ...factTableErrors(content, { citationRuleErrors }),
+    ...factRowLinkErrors(content),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);

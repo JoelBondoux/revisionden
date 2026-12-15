@@ -220,14 +220,32 @@
                   "complex_expression",
                   "complex_solve",
                   "differential_equation",
+                  "second_order_equation",
+                  "coupled_equations",
                   "line",
                   "circle",
                   "circle_tangent",
                   "intersection",
                   "cartesian",
+                  "binomial",
+                  "choose",
+                  "sequence",
+                  "series_sum",
+                  "arithmetic",
+                  "geometric",
+                  "triangle",
+                  "sector",
+                  "trig_graph",
                   "equation",
+                  "trig_solve",
+                  "harmonic_form",
+                  "small_angle",
                   "matrix_value",
-                  "matrix_choice"
+                  "matrix_choice",
+                  "line_equation",
+                  "plane_equation",
+                  "roots_value",
+                  "roots_expression"
                 ]
               }
             }
@@ -249,6 +267,15 @@
       },
       "description": "Ids of shared standard results (content/standard-results/) that the item relies on. A verified item may only rely on verified results, and stores each result's statement hash in verification.relies_on_hashes."
     },
+    "relies_on_facts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Ids of fact rows (content/fact-tables/) that the item relies on (lead 2026-12-11). A row must exist and must not be held. A verified item may only rely on verified rows (owner-approved) and stores each row's statement hash in verification.relies_on_fact_hashes; a reworded row makes the item stale."
+    },
     "code": {
       "type": "string",
       "minLength": 1,
@@ -257,6 +284,12 @@
     "code_language": {
       "enum": ["pseudocode", "lmc", "sql"],
       "description": "The language of code: OCR reference pseudocode, Little Man Computer or an SQL query (lead ruling 2026-12-09). Shown as the code block's caption."
+    },
+    "look_alike": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 40,
+      "description": "The item's look-alike family (lead request 2026-12-10): items in one family read alike although they sit on different learning points, so the app spreads them as if they were one learning point and does not serve them back to back. Set by the template; absent when the item has no look-alikes."
     }
   },
   "allOf": [
@@ -587,10 +620,28 @@
                 },
                 "mode": {
                   "$ref": "#/$defs/maths_mode"
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
                 }
               },
               "additionalProperties": false,
-              "description": "Calculation the maths engine evaluates and compares with answer.value."
+              "description": "Calculation the maths engine evaluates and compares with answer.value.",
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["where"]
+                  },
+                  "then": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "matrix"
+                      }
+                    }
+                  }
+                }
+              ]
             },
             {
               "type": "object",
@@ -892,6 +943,355 @@
               },
               "additionalProperties": false,
               "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.value is the number named by find for the tangent there."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression", "find"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["coefficient", "valid_below", "approximation"]
+                },
+                "power": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.value is the coefficient of x to the power; or the k in |x| < k where the expansion is valid; or the first terms at x = at (an error where the expansion is not valid)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "n"],
+              "properties": {
+                "method": {
+                  "const": "choose"
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "r": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.value is nCr, or n! when r is left out."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "sequence"
+                },
+                "nth_term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "next": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["term", "period"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sequence given by nth_term (a formula in n), or by first and next (the next term in terms of x, the term before). answer.value is the n-th term, or the least number of terms after which the sequence repeats."
+            },
+            {
+              "type": "object",
+              "required": ["method", "term", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "series_sum"
+                },
+                "term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "index": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "lower": {
+                  "type": "integer"
+                },
+                "upper": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "const": "infinity"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Sigma notation: the engine adds the term up from lower to upper. upper may be \"infinity\" only for a geometric term whose ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["term", "sum", "first", "difference", "number_of_terms", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "last": {
+                  "$ref": "#/$defs/maths"
+                },
+                "total": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "An arithmetic sequence given by first and difference, or by two of its terms. answer.value is the number named by find (number_of_terms with last or total; least_n with exactly one of term_above, term_below, sum_above, sum_below)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["term", "sum", "sum_to_infinity", "first", "ratio", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "A geometric sequence given by first and ratio, or by two of its terms (with ratio_sign when two ratios are possible). answer.value is the number named by find; sum_to_infinity is an error unless the ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "triangle"
+                },
+                "a": {
+                  "$ref": "#/$defs/maths"
+                },
+                "b": {
+                  "$ref": "#/$defs/maths"
+                },
+                "c": {
+                  "$ref": "#/$defs/maths"
+                },
+                "A": {
+                  "$ref": "#/$defs/maths"
+                },
+                "B": {
+                  "$ref": "#/$defs/maths"
+                },
+                "C": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "case": {
+                  "enum": ["acute", "obtuse"]
+                },
+                "find": {
+                  "enum": ["a", "b", "c", "A", "B", "C", "area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A triangle with sides a, b, c opposite angles A, B, C: give exactly three, at least one a side, and the unit of the angles. The engine chooses the sine rule, the cosine rule or (1/2)ab sin C; answer.value is the side, angle or area named by find. Two sides and an angle not between them that fit two triangles need case (acute or obtuse)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "sector"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "angle": {
+                  "$ref": "#/$defs/maths"
+                },
+                "arc_length": {
+                  "$ref": "#/$defs/maths"
+                },
+                "area": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["radius", "angle", "arc_length", "area", "perimeter", "segment_area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sector given by exactly two of radius, angle, arc_length and area, with the unit of the angle; answer.value is what find names."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "trig_graph"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["period", "amplitude", "maximum", "minimum"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A graph a + b sin(cx + d) (or cos or tan) in x, with the unit x is measured in; answer.value is its period, amplitude, greatest or least value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression", "target", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "harmonic_form"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "target": {
+                  "enum": ["cos_minus", "cos_plus", "sin_plus", "sin_minus"]
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["R", "alpha", "maximum", "minimum"]
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "a cos x + b sin x written as R cos(x - alpha) (cos_minus), R cos(x + alpha), R sin(x + alpha) or R sin(x - alpha), with alpha between 0 and a right angle; answer.value is R, alpha, or the greatest or least value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "small_angle"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine replaces sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; answer.value is the number that results."
             }
           ]
         },
@@ -994,6 +1394,9 @@
                 },
                 "mode": {
                   "$ref": "#/$defs/maths_mode"
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
                 }
               },
               "additionalProperties": false,
@@ -1032,6 +1435,21 @@
                 },
                 {
                   "if": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "roots"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
+                },
+                {
+                  "if": {
                     "not": {
                       "required": ["mode"]
                     }
@@ -1040,6 +1458,19 @@
                     "properties": {
                       "form": {
                         "enum": ["factorised", "expanded"]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["where"]
+                  },
+                  "then": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "matrix"
                       }
                     }
                   }
@@ -1320,6 +1751,138 @@
             },
             {
               "type": "object",
+              "required": ["method", "coefficients"],
+              "properties": {
+                "method": {
+                  "const": "second_order_equation"
+                },
+                "coefficients": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The numbers a, b, c of a y'' + b y' + c y = rhs."
+                },
+                "rhs": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "object",
+                    "required": ["at"],
+                    "properties": {
+                      "at": {
+                        "$ref": "#/$defs/maths"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/maths"
+                      },
+                      "gradient": {
+                        "$ref": "#/$defs/maths"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": ["value"]
+                      },
+                      {
+                        "required": ["gradient"]
+                      }
+                    ]
+                  },
+                  "description": "Two conditions that fix one solution: the value or the gradient at a value of the variable."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives y in terms of x and solves a y'' + b y' + c y = rhs (rhs defaults to 0): the particular solution the two conditions fix, or without them the general solution with exactly two arbitrary constants."
+            },
+            {
+              "type": "object",
+              "required": ["method", "matrix", "find"],
+              "properties": {
+                "method": {
+                  "const": "coupled_equations"
+                },
+                "matrix": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "$ref": "#/$defs/maths"
+                    }
+                  },
+                  "description": "[[a, b], [c, d]] of dx/dt = a x + b y + f and dy/dt = c x + d y + g."
+                },
+                "forcing": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[f, g], functions of the variable; both 0 when left out."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependents": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z]$"
+                  }
+                },
+                "find": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$",
+                  "description": "Which of the two dependents answer.expression gives."
+                },
+                "initial": {
+                  "type": "object",
+                  "required": ["at", "values"],
+                  "properties": {
+                    "at": {
+                      "$ref": "#/$defs/maths"
+                    },
+                    "values": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "$ref": "#/$defs/maths"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The values of both dependents at one value of the variable."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives one of a coupled pair of first order equations in terms of the variable: the particular solution from the starting values, or without them the general solution with exactly two arbitrary constants."
+            },
+            {
+              "type": "object",
               "required": ["method"],
               "properties": {
                 "method": {
@@ -1501,6 +2064,225 @@
               },
               "additionalProperties": false,
               "description": "The engine eliminates the parameter; answer.expression is the Cartesian equation. Where the parametric equations trace only part of that curve, x_range (or y_range) must state the part, and the engine checks it."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.expression is the full expansion (a positive whole power), or with terms the first terms in ascending powers of x: exactly those, no more and no fewer."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["nth_term", "sum_formula"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term, or the sum of the first n terms, as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["nth_term"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation", "interval", "unit"],
+              "properties": {
+                "method": {
+                  "const": "trig_solve"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "ends": {
+                  "enum": ["closed", "open", "left_open", "right_open"]
+                },
+                "decimal_places": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "significant_figures": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions are exactly the solutions of the equation in the interval (ends closed unless ends says otherwise), exact or rounded to the accuracy stated here. The engine proves the set complete or reports an error."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "small_angle"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the small-angle approximation of the expression."
+            },
+            {
+              "type": "object",
+              "required": ["method", "line"],
+              "properties": {
+                "method": {
+                  "const": "line_equation"
+                },
+                "line": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The expected line: a point plus a parameter times a direction, in matrix notation (vectors written by rows), optionally after r =."
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$",
+                  "description": "The expected line's parameter (default t). The answer may use any one letter."
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
+                }
+              },
+              "additionalProperties": false,
+              "description": "F47 (S6 #890): a typed vector equation of a line. Right when it is a vector of the same shape, of degree one in its one letter, with a non-zero direction that is a multiple of the expected one, through a point on the expected line. Checked in content only: the app leaves a typed line unmarked live until the engine has a route for it."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "plane_equation"
+                },
+                "plane": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The expected plane as an equation in x, y and z."
+                },
+                "normal": {
+                  "$ref": "#/$defs/maths",
+                  "description": "A normal vector (three numbers, or a name in where)."
+                },
+                "point": {
+                  "$ref": "#/$defs/maths",
+                  "description": "A point on the plane (three numbers, or a name in where)."
+                },
+                "where": {
+                  "$ref": "#/$defs/matrix_names"
+                }
+              },
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": ["plane"],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["normal"]
+                      },
+                      {
+                        "required": ["point"]
+                      },
+                      {
+                        "required": ["where"]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "required": ["normal", "point"],
+                  "not": {
+                    "required": ["plane"]
+                  }
+                }
+              ],
+              "description": "F47 (S6 #890): a typed equation of a plane in x, y and z. Right when it is of degree one and is the expected equation times a number that is not zero. The expected plane is an equation, or a normal and a point. Checked in content only: the app leaves a typed plane unmarked live until the engine has a route for it."
             }
           ]
         },
@@ -1536,11 +2318,18 @@
                       "implicit_derivative",
                       "parametric_derivative",
                       "differential_equation",
+                      "second_order_equation",
+                      "coupled_equations",
                       "line",
                       "circle",
                       "circle_tangent",
                       "intersection",
-                      "cartesian"
+                      "cartesian",
+                      "binomial",
+                      "arithmetic",
+                      "geometric",
+                      "trig_solve",
+                      "small_angle"
                     ]
                   }
                 }
@@ -1711,8 +2500,8 @@
       "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     },
     "maths_mode": {
-      "enum": ["complex", "matrix"],
-      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. A mode is never written in verify.domain, which is a set of values."
+      "enum": ["complex", "matrix", "roots"],
+      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. roots: roots(p, x, expression) is the value of a symmetric expression in the roots alpha, beta, gamma, delta of the polynomial p, and transformed(p, x, m x + c, w) is the polynomial in w whose roots are m r + c; the answer is read by the ordinary parser, with no form. A mode is never written in verify.domain, which is a set of values."
     },
     "complex_mode": {
       "const": "complex",
@@ -1721,6 +2510,17 @@
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
+    },
+    "matrix_names": {
+      "type": "object",
+      "maxProperties": 10,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/maths"
+      },
+      "description": "F47: vectors or matrices the question names, each with a single letter (at most 10), written by rows; matrix mode only. The answer and the pupil's lines are read without the names."
     }
   }
 }

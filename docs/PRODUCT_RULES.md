@@ -592,8 +592,12 @@ with a check constraint). It appears in the family data download. Existing enrol
   the unit as written (with `^2` or `²`), its words and symbols (`m` or `metres`, `£9600` or
   `9600 pounds` for pounds, `100p` for pence, `4 h` for hours; F25 adds `°` as degrees or deg,
   ml (mL, millilitres), mg, `%` (percent, per cent), days, N/m² (N/m^2, newtons per square
-  metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words; one
-  list, `unitSpellings`, serves numeric and short answers). A different unit (`15 cm` when the
+  metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
+  F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
+  J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
+  V, C, Ω and kg m/s, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
+  (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths

@@ -182,7 +182,12 @@ def test_powers_of_powers_are_refused_by_degree_before_any_work():
         pytest.fail("the equation check ran for more than 10 seconds instead of refusing")
     results, live = queue.get(timeout=5)
     for result in results:
-        assert not result["ok"] and "too large" in result["error"] and "degree" in result["error"]
+        # Since 2026-12-10 the reader refuses a power of a power itself; the degree rule here
+        # still refuses what the reader lets through (x^50*x).
+        assert not result["ok"] and result["error"].startswith("could not check")
+        assert ("too large" in result["error"] and "degree" in result["error"]
+                or "Exponents larger than 50" in result["error"]), result["error"]
+    assert "degree" in results[-1]["error"]
     assert live == [False] * len(cases)                 # live marking: refused, not hung
     # The reader's own largest power is still inside the limit, on either side of a fraction.
     assert same_equation("y = x^50", "2y = 2x^50")

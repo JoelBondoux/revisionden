@@ -157,7 +157,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 255 draft template items from 51 templates (17 relations, each asked three ways). Batch 1:
+- 340 draft template items from 68 templates (20 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -165,7 +165,13 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
   pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
   potential difference. Decimals batch: force = extension × spring constant, and potential
-  difference and charge flow again with a current to one decimal place. `docs/TEMPLATES.md`, preview
+  difference and charge flow again with a current to one decimal place. Sixth batch
+  (2026-12-11): moment = force × distance (separate-only) and thermal energy for a change of
+  state = mass × specific latent heat, with no material named. Seventh batch (2026-12-15):
+  weight = mass × gravitational field strength, with the field strength given in the question
+  and no planet named. Three-factor batch (2026-12-15): gravitational potential energy = mass ×
+  height × gravitational field strength, asked four ways, whole numbers only; then change in thermal energy = mass × specific heat
+  capacity × change in temperature, with no material named. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
@@ -196,7 +202,9 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
   calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
   (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
-  owner signed off all 22 chemistry results the same day.
+  owner signed off all 22 chemistry results the same day. On 2026-12-11 the owner approved
+  adding the symbol: "For GCSE calculations, the relative atomic mass of chlorine (Cl) is taken
+  as 35.5." (value unchanged).
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.
@@ -213,6 +221,19 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
   equations are facts awaiting a source and the owner's approval, so relative formula mass from
   a formula and atom economy wait.
+- Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
+  DfE-C7.5.1). Same checks pass on all 15.
+- Fourth batch (2026-12-11): 15 draft items from 3 templates, relative formula mass
+  (DfE-C7.2.3). Each states one owner-approved formula row word for word and uses only
+  owner-approved relative atomic masses. The four rows with chlorine are included: the owner
+  approved the chlorine result naming its symbol (Cl) on 2026-12-11.
+- Fifth batch (2026-12-11): 12 draft items from 3 templates, atom economy (DfE-C8.7.4), from the
+  8 owner-approved balanced equations and the owner-approved relative atomic masses. Three
+  equations need rounding; the question says "to 1 decimal place".
+  Reading of the definition (confirmed by the lead, 2026-12-11): the desired product is counted
+  as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
+  methane equation). This is the standard meaning of atom economy and what the approved
+  definition's wording covers; it is why a one-product equation gives 100%.
 
 ## Open
 

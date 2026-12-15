@@ -421,3 +421,357 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Hint:** Use the equation volume of gas = amount of gas × molar gas volume, then rearrange it to make amount of gas the subject.
 - **Marks (2):** M1 for 38.4 ÷ 24; A1 for 1.6
 - Seed 5, difficulty 3, `gcse-chemistry-7-4-1-t-gas-volume-find-amount-of-gas-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-amount-of-solute (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. A solution has a concentration of 0.7 mol/dm³. Calculate the amount of solute in 2.6 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 1.82 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.7 × 2.6 = 1.82 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.7 × 2.6; A1 for 1.82
+- Seed 1, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 0.3 mol/dm³. Calculate the amount of solute in 1.7 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 0.51 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.3 × 1.7 = 0.51 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.3 × 1.7; A1 for 0.51
+- Seed 2, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 1.1 mol/dm³. Calculate the amount of solute in 2.8 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 3.08 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.1 × 2.8 = 3.08 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 1.1 × 2.8; A1 for 3.08
+- Seed 3, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 1.5 mol/dm³. Calculate the amount of solute in 2.2 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 3.3 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.5 × 2.2 = 3.3 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 1.5 × 2.2; A1 for 3.3
+- Seed 4, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 0.6 mol/dm³. Calculate the amount of solute in 1.8 dm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 1.08 mol
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.6 × 1.8 = 1.08 mol.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make amount of solute the subject.
+- **Marks (2):** M1 for 0.6 × 1.8; A1 for 1.08
+- Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-amount-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-concentration (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. 1 mol of a solute is dissolved to make 2.5 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.4 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1 ÷ 2.5 = 0.4 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1 ÷ 2.5; A1 for 0.4
+- Seed 1, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. 0.54 mol of a solute is dissolved to make 0.6 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.9 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 0.54 ÷ 0.6 = 0.9 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 0.54 ÷ 0.6; A1 for 0.9
+- Seed 2, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. 1.08 mol of a solute is dissolved to make 2.7 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.4 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.08 ÷ 2.7 = 0.4 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.08 ÷ 2.7; A1 for 0.4
+- Seed 3, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. 1.56 mol of a solute is dissolved to make 2.6 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.6 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.56 ÷ 2.6 = 0.6 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.56 ÷ 2.6; A1 for 0.6
+- Seed 4, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. 1.44 mol of a solute is dissolved to make 2.4 dm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).
+
+- **Answer:** 0.6 mol/dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution = 1.44 ÷ 2.4 = 0.6 mol/dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution.
+- **Marks (2):** M1 for 1.44 ÷ 2.4; A1 for 0.6
+- Seed 5, difficulty 2, `gcse-chemistry-7-5-1-t-concentration-moles-find-concentration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-5-1-concentration-moles-find-volume-of-solution (gcse-chemistry-7-5-1, 5 questions)
+
+### 1. A solution has a concentration of 1.3 mol/dm³ and contains 2.34 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 1.8 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 2.34 ÷ 1.3 = 1.8 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 2.34 ÷ 1.3; A1 for 1.8
+- Seed 1, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 0.2 mol/dm³ and contains 0.58 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.9 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 0.58 ÷ 0.2 = 2.9 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 0.58 ÷ 0.2; A1 for 2.9
+- Seed 2, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 1.4 mol/dm³ and contains 3.64 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.6 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 3.64 ÷ 1.4 = 2.6 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 3.64 ÷ 1.4; A1 for 2.6
+- Seed 3, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 0.7 mol/dm³ and contains 1.12 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 1.6 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 1.12 ÷ 0.7 = 1.6 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 1.12 ÷ 0.7; A1 for 1.6
+- Seed 4, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 0.8 mol/dm³ and contains 1.84 mol of solute. Calculate the volume of the solution. Give your answer in cubic decimetres (dm³).
+
+- **Answer:** 2.3 dm³
+- **Explanation:** Concentration = amount of solute ÷ volume of solution, so volume of solution = amount of solute ÷ concentration = 1.84 ÷ 0.8 = 2.3 dm³.
+- **Hint:** Use the equation concentration = amount of solute ÷ volume of solution, then rearrange it to make volume of solution the subject.
+- **Marks (2):** M1 for 1.84 ÷ 0.8; A1 for 2.3
+- Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-find-volume-of-solution-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-two-atom-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of calcium oxide is CaO. Relative atomic masses: Ca = 40, O = 16. Calculate the relative formula mass of calcium oxide.
+
+- **Answer:** 56
+- **Explanation:** Add the relative atomic masses of all the atoms in CaO: 40 + 16 = 56.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 40 + 16; A1 for 56
+- Seed 1, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of nitrogen is N2. Relative atomic mass: N = 14. Calculate the relative formula mass of nitrogen.
+
+- **Answer:** 28
+- **Explanation:** Add the relative atomic masses of all the atoms in N2: 2 × 14 = 28.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 2 × 14; A1 for 28
+- Seed 2, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of hydrogen is H2. Relative atomic mass: H = 1. Calculate the relative formula mass of hydrogen.
+
+- **Answer:** 2
+- **Explanation:** Add the relative atomic masses of all the atoms in H2: 2 × 1 = 2.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 2 × 1; A1 for 2
+- Seed 3, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of copper(II) oxide is CuO. Relative atomic masses: Cu = 63.5, O = 16. Calculate the relative formula mass of copper(II) oxide.
+
+- **Answer:** 79.5
+- **Explanation:** Add the relative atomic masses of all the atoms in CuO: 63.5 + 16 = 79.5.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 63.5 + 16; A1 for 79.5
+- Seed 4, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of sodium chloride is NaCl. Relative atomic masses: Na = 23, Cl = 35.5. Calculate the relative formula mass of sodium chloride.
+
+- **Answer:** 58.5
+- **Explanation:** Add the relative atomic masses of all the atoms in NaCl: 23 + 35.5 = 58.5.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 23 + 35.5; A1 for 58.5
+- Seed 6, difficulty 1, `gcse-chemistry-7-2-3-t-rfm-two-atom-formulas-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-three-atom-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of carbon dioxide is CO2. Relative atomic masses: C = 12, O = 16. Calculate the relative formula mass of carbon dioxide.
+
+- **Answer:** 44
+- **Explanation:** Add the relative atomic masses of all the atoms in CO2: 12 + (2 × 16) = 44.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 12 + (2 × 16); A1 for 44
+- Seed 1, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-three-atom-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of calcium chloride is CaCl2. Relative atomic masses: Ca = 40, Cl = 35.5. Calculate the relative formula mass of calcium chloride.
+
+- **Answer:** 111
+- **Explanation:** Add the relative atomic masses of all the atoms in CaCl2: 40 + (2 × 35.5) = 111.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 40 + (2 × 35.5); A1 for 111
+- Seed 2, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-three-atom-formulas-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of water is H2O. Relative atomic masses: H = 1, O = 16. Calculate the relative formula mass of water.
+
+- **Answer:** 18
+- **Explanation:** Add the relative atomic masses of all the atoms in H2O: (2 × 1) + 16 = 18.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 1) + 16; A1 for 18
+- Seed 3, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-three-atom-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of sodium hydroxide is NaOH. Relative atomic masses: Na = 23, O = 16, H = 1. Calculate the relative formula mass of sodium hydroxide.
+
+- **Answer:** 40
+- **Explanation:** Add the relative atomic masses of all the atoms in NaOH: 23 + 16 + 1 = 40.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 23 + 16 + 1; A1 for 40
+- Seed 10, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-three-atom-formulas-10`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of magnesium chloride is MgCl2. Relative atomic masses: Mg = 24, Cl = 35.5. Calculate the relative formula mass of magnesium chloride.
+
+- **Answer:** 95
+- **Explanation:** Add the relative atomic masses of all the atoms in MgCl2: 24 + (2 × 35.5) = 95.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 24 + (2 × 35.5); A1 for 95
+- Seed 13, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-three-atom-formulas-13`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-7-2-3-rfm-larger-formulas (gcse-chemistry-7-2-3, 5 questions)
+
+### 1. The formula of methane is CH4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of methane.
+
+- **Answer:** 16
+- **Explanation:** Add the relative atomic masses of all the atoms in CH4: 12 + (4 × 1) = 16.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 12 + (4 × 1); A1 for 16
+- Seed 1, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. The formula of aluminium oxide is Al2O3. Relative atomic masses: Al = 27, O = 16. Calculate the relative formula mass of aluminium oxide.
+
+- **Answer:** 102
+- **Explanation:** Add the relative atomic masses of all the atoms in Al2O3: (2 × 27) + (3 × 16) = 102.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 27) + (3 × 16); A1 for 102
+- Seed 2, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The formula of ethene is C2H4. Relative atomic masses: C = 12, H = 1. Calculate the relative formula mass of ethene.
+
+- **Answer:** 28
+- **Explanation:** Add the relative atomic masses of all the atoms in C2H4: (2 × 12) + (4 × 1) = 28.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for (2 × 12) + (4 × 1); A1 for 28
+- Seed 3, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The formula of calcium carbonate is CaCO3. Relative atomic masses: Ca = 40, C = 12, O = 16. Calculate the relative formula mass of calcium carbonate.
+
+- **Answer:** 100
+- **Explanation:** Add the relative atomic masses of all the atoms in CaCO3: 40 + 12 + (3 × 16) = 100.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 40 + 12 + (3 × 16); A1 for 100
+- Seed 4, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The formula of copper(II) sulfate is CuSO4. Relative atomic masses: Cu = 63.5, S = 32, O = 16. Calculate the relative formula mass of copper(II) sulfate.
+
+- **Answer:** 159.5
+- **Explanation:** Add the relative atomic masses of all the atoms in CuSO4: 63.5 + 32 + (4 × 16) = 159.5.
+- **Hint:** Count the atoms of each element in the formula, then add up their relative atomic masses.
+- **Marks (2):** M1 for 63.5 + 32 + (4 × 16); A1 for 159.5
+- Seed 5, difficulty 2, `gcse-chemistry-7-2-3-t-rfm-larger-formulas-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-one-product (gcse-chemistry-8-7-4, 3 questions)
+
+### 1. The balanced equation for ethene reacting with steam to make ethanol is C2H4 + H2O → C2H5OH. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is C2H5OH. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
+- **Marks (2):** M1 for 46 ÷ 46 × 100; A1 for 100
+- Seed 1, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for magnesium burning in oxygen is 2Mg + O2 → 2MgO. Relative atomic masses: Mg = 24, O = 16. The desired product is MgO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
+- **Marks (2):** M1 for 80 ÷ 80 × 100; A1 for 100
+- Seed 2, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N2 + 3H2 ⇌ 2NH3. Relative atomic masses: N = 14, H = 1. The desired product is NH3. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 100%
+- **Explanation:** The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.
+- **Hint:** There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?
+- **Marks (2):** M1 for 34 ÷ 34 × 100; A1 for 100
+- Seed 3, difficulty 1, `gcse-chemistry-8-7-4-t-atom-economy-one-product-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-two-products (gcse-chemistry-8-7-4, 4 questions)
+
+### 1. The balanced equation for the thermal decomposition of calcium carbonate is CaCO3 → CaO + CO2. Relative atomic masses: Ca = 40, C = 12, O = 16. The desired product is CO2. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 44%
+- **Explanation:** The desired product CO2 counts for 44. The reactants count for 100. Atom economy = 44 ÷ 100 × 100 = 44%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 44 ÷ 100 × 100; A1 for 44
+- Seed 1, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for the thermal decomposition of calcium carbonate is CaCO3 → CaO + CO2. Relative atomic masses: Ca = 40, C = 12, O = 16. The desired product is CaO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 56%
+- **Explanation:** The desired product CaO counts for 56. The reactants count for 100. Atom economy = 56 ÷ 100 × 100 = 56%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 56 ÷ 100 × 100; A1 for 56
+- Seed 2, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for the complete combustion of methane is CH4 + 2O2 → CO2 + 2H2O. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is CO2. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 55%
+- **Explanation:** The desired product CO2 counts for 44. The reactants count for 16 + (2 × 32) = 80. Atom economy = 44 ÷ 80 × 100 = 55%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 44 ÷ 80 × 100; A1 for 55
+- Seed 3, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 4. The balanced equation for the complete combustion of methane is CH4 + 2O2 → CO2 + 2H2O. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%).
+
+- **Answer:** 45%
+- **Explanation:** The desired product H2O counts for 2 × 18 = 36. The reactants count for 16 + (2 × 32) = 80. Atom economy = 36 ÷ 80 × 100 = 45%.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 36 ÷ 80 × 100; A1 for 45
+- Seed 4, difficulty 2, `gcse-chemistry-8-7-4-t-atom-economy-two-products-04`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+## gcse-chemistry-8-7-4-atom-economy-rounded (gcse-chemistry-8-7-4, 5 questions)
+
+### 1. The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 10.1%
+- **Explanation:** The desired product H2O counts for 18. The reactants count for 79.5 + 98 = 177.5. Atom economy = 18 ÷ 177.5 × 100 = 10.1% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 18 ÷ 177.5 × 100; A1 for 10.1
+- Seed 1, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-01`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 2. The balanced equation for magnesium reacting with hydrochloric acid is Mg + 2HCl → MgCl2 + H2. Relative atomic masses: Mg = 24, H = 1, Cl = 35.5. The desired product is H2. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 2.1%
+- **Explanation:** The desired product H2 counts for 2. The reactants count for 24 + (2 × 36.5) = 97. Atom economy = 2 ÷ 97 × 100 = 2.1% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 2 ÷ 97 × 100; A1 for 2.1
+- Seed 2, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-02`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 3. The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is NaCl. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 76.5%
+- **Explanation:** The desired product NaCl counts for 58.5. The reactants count for 36.5 + 40 = 76.5. Atom economy = 58.5 ÷ 76.5 × 100 = 76.5% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 58.5 ÷ 76.5 × 100; A1 for 76.5
+- Seed 3, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-03`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 4. The balanced equation for copper(II) oxide reacting with sulfuric acid is CuO + H2SO4 → CuSO4 + H2O. Relative atomic masses: Cu = 63.5, O = 16, H = 1, S = 32. The desired product is CuSO4. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 89.9%
+- **Explanation:** The desired product CuSO4 counts for 159.5. The reactants count for 79.5 + 98 = 177.5. Atom economy = 159.5 ÷ 177.5 × 100 = 89.9% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 159.5 ÷ 177.5 × 100; A1 for 89.9
+- Seed 4, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-04`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.
+
+### 5. The balanced equation for hydrochloric acid reacting with sodium hydroxide is HCl + NaOH → NaCl + H2O. Relative atomic masses: H = 1, Cl = 35.5, Na = 23, O = 16. The desired product is H2O. Calculate the atom economy of the reaction. Give your answer as a percentage (%) to 1 decimal place.
+
+- **Answer:** 23.5%
+- **Explanation:** The desired product H2O counts for 18. The reactants count for 36.5 + 40 = 76.5. Atom economy = 18 ÷ 76.5 × 100 = 23.5% to 1 decimal place.
+- **Hint:** Work out the relative formula mass of the desired product and of every reactant, count each as many times as the balanced equation shows, then divide the product's total by the reactants' total and multiply by 100.
+- **Marks (2):** M1 for 18 ÷ 76.5 × 100; A1 for 23.5
+- Seed 7, difficulty 3, `gcse-chemistry-8-7-4-t-atom-economy-rounded-07`. Checks: grounded-writing pass, maths-engine pass, units pass, chemical-equation pass, quote-check pass.

@@ -7,9 +7,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 3, 4, 5 and 5 units of processor time. With round robin scheduling and a time quantum of 2 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process C finish?",
-    "answer": {
-      "accepted": ["16"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["16"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 2, B from 2 to 4, C from 4 to 6, D from 6 to 8, A from 8 to 9, B from 9 to 11, C from 11 to 13, D from 13 to 15, C from 15 to 16 and D from 16 to 17, so process C finishes at time 16.",
@@ -45,11 +44,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -81,9 +76,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 6, 9 and 8 units of processor time. With round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process D finish?",
-    "answer": {
-      "accepted": ["29"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["29"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 4, B from 4 to 8, C from 8 to 12, D from 12 to 16, A from 16 to 19, B from 19 to 21, C from 21 to 25, D from 25 to 29 and C from 29 to 30, so process D finishes at time 29.",
@@ -119,11 +113,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -155,9 +145,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 4, 3, 4 and 4 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?",
-    "answer": {
-      "accepted": ["13"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["13"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 13, C from 13 to 14 and D from 14 to 15, so process A finishes at time 13.",
@@ -193,11 +182,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -229,9 +214,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 4, 3 and 7 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?",
-    "answer": {
-      "accepted": ["14"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["14"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 15 and D from 15 to 19, so process A finishes at time 14.",
@@ -267,11 +251,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -303,9 +283,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 4, 2 and 6 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process D finish?",
-    "answer": {
-      "accepted": ["18"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["18"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 8, D from 8 to 11, A from 11 to 14, B from 14 to 15 and D from 15 to 18, so process D finishes at time 18.",
@@ -341,11 +320,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -377,9 +352,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 8, 6 and 3 units of processor time. With round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?",
-    "answer": {
-      "accepted": ["26"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["26"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 4, B from 4 to 8, C from 8 to 12, D from 12 to 15, A from 15 to 19, B from 19 to 23, C from 23 to 25 and A from 25 to 26, so process A finishes at time 26.",
@@ -415,11 +389,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -451,9 +421,8 @@
     "learning_point": "alevel-cs-ocr-1-2-1-d-lp-round-robin-finish",
     "expected_seconds": 180,
     "prompt": "Processes A, B, C and D all arrive at time 0, queued in that order, and need 9, 3, 8 and 7 units of processor time. With round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes, at what time does process A finish?",
-    "answer": {
-      "accepted": ["24"]
-    },
+    "look_alike": "cs-scheduling",
+    "answer": { "accepted": ["24"] },
     "marks": 1,
     "hint": "Keep a queue of letters and the time each still needs; take one turn at a time from the front.",
     "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21, A from 21 to 24, C from 24 to 26 and D from 26 to 27, so process A finishes at time 24.",
@@ -489,11 +458,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-round-robin-finish", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,

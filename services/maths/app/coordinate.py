@@ -77,8 +77,8 @@ def _number(value, name: str) -> Expr:
         if "real numbers" not in str(err):
             raise
         raise ValueError(f"{name} must be a real number") from err
-    if number.free_symbols:
-        raise ValueError(f"{name} must be a real number")
+    if read(str(value), evaluate=False).free_symbols:    # as written: 1 + 0/k is not 1
+        raise ValueError(f"{name} must be a real number, with no letter in it")
     try:
         return real_here(number, what=name)
     except ValueError as err:

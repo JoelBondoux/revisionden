@@ -2143,3 +2143,717 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 55 ÷ 0.5; A1 for 110
 - Seed 5, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-moment (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force of 45 N acts at right angles to a spanner, 0.8 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 36 N m
+- **Explanation:** Moment = force × distance = 45 × 0.8 = 36 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 45 × 0.8; A1 for 36
+- Seed 1, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force of 15 N acts at right angles to a spanner, 0.6 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 9 N m
+- **Explanation:** Moment = force × distance = 15 × 0.6 = 9 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 15 × 0.6; A1 for 9
+- Seed 2, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force of 10 N acts at right angles to a spanner, 0.4 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 4 N m
+- **Explanation:** Moment = force × distance = 10 × 0.4 = 4 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 10 × 0.4; A1 for 4
+- Seed 3, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force of 5 N acts at right angles to a spanner, 0.5 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 2.5 N m
+- **Explanation:** Moment = force × distance = 5 × 0.5 = 2.5 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 5 × 0.5; A1 for 2.5
+- Seed 4, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force of 55 N acts at right angles to a spanner, 0.9 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 49.5 N m
+- **Explanation:** Moment = force × distance = 55 × 0.9 = 49.5 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 55 × 0.9; A1 for 49.5
+- Seed 5, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-force (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force acts at right angles to a spanner, 0.4 m from the pivot. Its moment about the pivot is 8 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 20 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 8 ÷ 0.4 = 20 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 8 ÷ 0.4; A1 for 20
+- Seed 1, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force acts at right angles to a spanner, 0.3 m from the pivot. Its moment about the pivot is 1.5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 5 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 1.5 ÷ 0.3 = 5 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 1.5 ÷ 0.3; A1 for 5
+- Seed 2, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force acts at right angles to a spanner, 0.5 m from the pivot. Its moment about the pivot is 15 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 30 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 15 ÷ 0.5 = 30 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 15 ÷ 0.5; A1 for 30
+- Seed 3, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force acts at right angles to a spanner, 0.7 m from the pivot. Its moment about the pivot is 3.5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 5 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 3.5 ÷ 0.7 = 5 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 3.5 ÷ 0.7; A1 for 5
+- Seed 4, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force acts at right angles to a spanner, 0.1 m from the pivot. Its moment about the pivot is 5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 50 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 5 ÷ 0.1 = 50 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 5 ÷ 0.1; A1 for 50
+- Seed 5, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-distance (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force of 40 N acts at right angles to a spanner. Its moment about the pivot is 28 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.7 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 28 ÷ 40 = 0.7 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 28 ÷ 40; A1 for 0.7
+- Seed 1, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force of 30 N acts at right angles to a spanner. Its moment about the pivot is 27 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.9 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 27 ÷ 30 = 0.9 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 27 ÷ 30; A1 for 0.9
+- Seed 2, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force of 30 N acts at right angles to a spanner. Its moment about the pivot is 12 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.4 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 12 ÷ 30 = 0.4 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 12 ÷ 30; A1 for 0.4
+- Seed 3, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force of 5 N acts at right angles to a spanner. Its moment about the pivot is 2.5 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.5 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 2.5 ÷ 5 = 0.5 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 2.5 ÷ 5; A1 for 0.5
+- Seed 4, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force of 50 N acts at right angles to a spanner. Its moment about the pivot is 20 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.4 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 20 ÷ 50 = 0.4 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 20 ÷ 50; A1 for 0.4
+- Seed 5, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-thermal-energy (gcse-physics-8-4-2, 5 questions)
+
+### 1. A substance has a specific latent heat of 180 kJ/kg. Calculate the thermal energy needed to change the state of 5 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 900 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 5 × 180 = 900 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 5 × 180; A1 for 900
+- Seed 1, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A substance has a specific latent heat of 270 kJ/kg. Calculate the thermal energy needed to change the state of 7 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 1890 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 7 × 270 = 1890 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 7 × 270; A1 for 1890
+- Seed 2, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A substance has a specific latent heat of 400 kJ/kg. Calculate the thermal energy needed to change the state of 12 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 4800 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 12 × 400 = 4800 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 12 × 400; A1 for 4800
+- Seed 3, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A substance has a specific latent heat of 180 kJ/kg. Calculate the thermal energy needed to change the state of 9 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 1620 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 9 × 180 = 1620 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 9 × 180; A1 for 1620
+- Seed 4, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A substance has a specific latent heat of 170 kJ/kg. Calculate the thermal energy needed to change the state of 5 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 850 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 5 × 170 = 850 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 5 × 170; A1 for 850
+- Seed 5, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-mass (gcse-physics-8-4-2, 5 questions)
+
+### 1. A substance has a specific latent heat of 80 kJ/kg. 880 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 11 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 880 ÷ 80 = 11 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 880 ÷ 80; A1 for 11
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A substance has a specific latent heat of 340 kJ/kg. 2720 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 8 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 2720 ÷ 340 = 8 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2720 ÷ 340; A1 for 8
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A substance has a specific latent heat of 220 kJ/kg. 2420 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 11 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 2420 ÷ 220 = 11 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2420 ÷ 220; A1 for 11
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A substance has a specific latent heat of 100 kJ/kg. 300 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 300 ÷ 100 = 3 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 300 ÷ 100; A1 for 3
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A substance has a specific latent heat of 50 kJ/kg. 300 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 300 ÷ 50 = 6 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 300 ÷ 50; A1 for 6
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-specific-latent-heat (gcse-physics-8-4-2, 5 questions)
+
+### 1. 1800 kJ of thermal energy changes the state of 10 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 180 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 1800 ÷ 10 = 180 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 1800 ÷ 10; A1 for 180
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. 2660 kJ of thermal energy changes the state of 7 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 380 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 2660 ÷ 7 = 380 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 2660 ÷ 7; A1 for 380
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. 2880 kJ of thermal energy changes the state of 8 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 360 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 2880 ÷ 8 = 360 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 2880 ÷ 8; A1 for 360
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. 510 kJ of thermal energy changes the state of 3 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 170 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 510 ÷ 3 = 170 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 510 ÷ 3; A1 for 170
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. 1960 kJ of thermal energy changes the state of 7 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 280 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 1960 ÷ 7 = 280 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 1960 ÷ 7; A1 for 280
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-weight (gcse-physics-2-1-2, 5 questions)
+
+### 1. The gravitational field strength at a planet's surface is 8 N/kg. Calculate the weight of an object of mass 50 kg there. Give your answer in newtons (N).
+
+- **Answer:** 400 N
+- **Explanation:** Weight = mass × gravitational field strength = 50 × 8 = 400 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 50 × 8; A1 for 400
+- Seed 1, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The gravitational field strength at a planet's surface is 7 N/kg. Calculate the weight of an object of mass 6 kg there. Give your answer in newtons (N).
+
+- **Answer:** 42 N
+- **Explanation:** Weight = mass × gravitational field strength = 6 × 7 = 42 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 6 × 7; A1 for 42
+- Seed 2, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The gravitational field strength at a planet's surface is 6 N/kg. Calculate the weight of an object of mass 48 kg there. Give your answer in newtons (N).
+
+- **Answer:** 288 N
+- **Explanation:** Weight = mass × gravitational field strength = 48 × 6 = 288 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 48 × 6; A1 for 288
+- Seed 3, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The gravitational field strength at a planet's surface is 3 N/kg. Calculate the weight of an object of mass 26 kg there. Give your answer in newtons (N).
+
+- **Answer:** 78 N
+- **Explanation:** Weight = mass × gravitational field strength = 26 × 3 = 78 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 26 × 3; A1 for 78
+- Seed 4, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The gravitational field strength at a planet's surface is 19 N/kg. Calculate the weight of an object of mass 4 kg there. Give your answer in newtons (N).
+
+- **Answer:** 76 N
+- **Explanation:** Weight = mass × gravitational field strength = 4 × 19 = 76 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 4 × 19; A1 for 76
+- Seed 5, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-mass (gcse-physics-2-1-2, 5 questions)
+
+### 1. The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 114 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 114 ÷ 19 = 6 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 114 ÷ 19; A1 for 6
+- Seed 1, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The gravitational field strength at a planet's surface is 10 N/kg. An object there has a weight of 380 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 38 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 380 ÷ 10 = 38 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 380 ÷ 10; A1 for 38
+- Seed 2, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The gravitational field strength at a planet's surface is 5 N/kg. An object there has a weight of 250 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 50 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 250 ÷ 5 = 50 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 250 ÷ 5; A1 for 50
+- Seed 3, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 456 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 24 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 456 ÷ 19 = 24 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 456 ÷ 19; A1 for 24
+- Seed 4, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The gravitational field strength at a planet's surface is 16 N/kg. An object there has a weight of 800 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 50 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 800 ÷ 16 = 50 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 800 ÷ 16; A1 for 50
+- Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-gravitational-field-strength (gcse-physics-2-1-2, 5 questions)
+
+### 1. An object of mass 4 kg has a weight of 28 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 7 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 28 ÷ 4 = 7 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 28 ÷ 4; A1 for 7
+- Seed 1, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. An object of mass 60 kg has a weight of 1080 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 18 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 1080 ÷ 60 = 18 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 1080 ÷ 60; A1 for 18
+- Seed 2, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. An object of mass 16 kg has a weight of 144 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 9 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 144 ÷ 16 = 9 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 144 ÷ 16; A1 for 9
+- Seed 3, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. An object of mass 28 kg has a weight of 504 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 18 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 504 ÷ 28 = 18 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 504 ÷ 28; A1 for 18
+- Seed 4, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. An object of mass 20 kg has a weight of 420 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 21 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 420 ÷ 20 = 21 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 420 ÷ 20; A1 for 21
+- Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-gravitational-potential-energy (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg is raised through a height of 10 m. The gravitational field strength is 12 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 240 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 2 × 10 × 12 = 240 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 2 × 10 × 12; A1 for 240
+- Seed 1, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 10 kg is raised through a height of 8 m. The gravitational field strength is 6 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 480 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 10 × 8 × 6 = 480 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 10 × 8 × 6; A1 for 480
+- Seed 2, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 2 kg is raised through a height of 6 m. The gravitational field strength is 2 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 24 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 2 × 6 × 2 = 24 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 2 × 6 × 2; A1 for 24
+- Seed 3, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 12 kg is raised through a height of 3 m. The gravitational field strength is 6 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 216 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 12 × 3 × 6 = 216 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 12 × 3 × 6; A1 for 216
+- Seed 4, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 18 kg is raised through a height of 12 m. The gravitational field strength is 18 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
+
+- **Answer:** 3888 J
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength = 18 × 12 × 18 = 3888 J.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength.
+- **Marks (2):** M1 for 18 × 12 × 18; A1 for 3888
+- Seed 5, difficulty 1, `gcse-physics-1-1-1-t-gpe-find-gravitational-potential-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-mass (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object gains 1000 J of gravitational potential energy when it is raised through a height of 10 m. The gravitational field strength is 10 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 10 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 1000 ÷ (10 × 10) = 10 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 1000 ÷ (10 × 10); A1 for 10
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object gains 360 J of gravitational potential energy when it is raised through a height of 3 m. The gravitational field strength is 20 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 360 ÷ (3 × 20) = 6 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 360 ÷ (3 × 20); A1 for 6
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object gains 960 J of gravitational potential energy when it is raised through a height of 8 m. The gravitational field strength is 20 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 960 ÷ (8 × 20) = 6 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 960 ÷ (8 × 20); A1 for 6
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object gains 792 J of gravitational potential energy when it is raised through a height of 11 m. The gravitational field strength is 4 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 18 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 792 ÷ (11 × 4) = 18 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 792 ÷ (11 × 4); A1 for 18
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object gains 240 J of gravitational potential energy when it is raised through a height of 10 m. The gravitational field strength is 2 N/kg. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 12 kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so mass = gravitational potential energy ÷ (height × gravitational field strength) = 240 ÷ (10 × 2) = 12 kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 240 ÷ (10 × 2); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-height (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg gains 144 J of gravitational potential energy when it is raised. The gravitational field strength is 6 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 144 ÷ (2 × 6) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 144 ÷ (2 × 6); A1 for 12
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 10 kg gains 1440 J of gravitational potential energy when it is raised. The gravitational field strength is 12 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 1440 ÷ (10 × 12) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 1440 ÷ (10 × 12); A1 for 12
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 12 kg gains 960 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 4 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 960 ÷ (12 × 20) = 4 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 960 ÷ (12 × 20); A1 for 4
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 8 kg gains 704 J of gravitational potential energy when it is raised. The gravitational field strength is 8 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 11 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 704 ÷ (8 × 8) = 11 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 704 ÷ (8 × 8); A1 for 11
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 18 kg gains 4320 J of gravitational potential energy when it is raised. The gravitational field strength is 20 N/kg. Calculate the height the object is raised through. Give your answer in metres (m).
+
+- **Answer:** 12 m
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so height = gravitational potential energy ÷ (mass × gravitational field strength) = 4320 ÷ (18 × 20) = 12 m.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 4320 ÷ (18 × 20); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-height-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-gpe-find-gravitational-field-strength (gcse-physics-1-1-1, 5 questions)
+
+### 1. On a planet, an object of mass 2 kg gains 44 J of gravitational potential energy when it is raised through a height of 11 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 44 ÷ (2 × 11) = 2 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 44 ÷ (2 × 11); A1 for 2
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, an object of mass 4 kg gains 800 J of gravitational potential energy when it is raised through a height of 10 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 20 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 800 ÷ (4 × 10) = 20 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 800 ÷ (4 × 10); A1 for 20
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, an object of mass 4 kg gains 96 J of gravitational potential energy when it is raised through a height of 3 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 8 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 96 ÷ (4 × 3) = 8 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 96 ÷ (4 × 3); A1 for 8
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, an object of mass 14 kg gains 896 J of gravitational potential energy when it is raised through a height of 8 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 8 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 896 ÷ (14 × 8) = 8 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 896 ÷ (14 × 8); A1 for 8
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, an object of mass 14 kg gains 2016 J of gravitational potential energy when it is raised through a height of 12 m. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 12 N/kg
+- **Explanation:** Gravitational potential energy = mass × height × gravitational field strength, so gravitational field strength = gravitational potential energy ÷ (mass × height) = 2016 ÷ (14 × 12) = 12 N/kg.
+- **Hint:** Use the equation gravitational potential energy = mass × height × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 2016 ÷ (14 × 12); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-gpe-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-change-in-thermal-energy (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 4 kg. The specific heat capacity of its material is 300 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 15 °C. Give your answer in joules (J).
+
+- **Answer:** 18000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 4 × 300 × 15 = 18000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 4 × 300 × 15; A1 for 18000
+- Seed 1, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 6 kg. The specific heat capacity of its material is 200 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 30 °C. Give your answer in joules (J).
+
+- **Answer:** 36000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 6 × 200 × 30 = 36000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 6 × 200 × 30; A1 for 36000
+- Seed 2, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 5 kg. The specific heat capacity of its material is 800 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 15 °C. Give your answer in joules (J).
+
+- **Answer:** 60000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 5 × 800 × 15 = 60000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 5 × 800 × 15; A1 for 60000
+- Seed 3, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 5 kg. The specific heat capacity of its material is 200 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 5 °C. Give your answer in joules (J).
+
+- **Answer:** 5000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 5 × 200 × 5 = 5000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 5 × 200 × 5; A1 for 5000
+- Seed 4, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 9 kg. The specific heat capacity of its material is 800 J/kg °C. Calculate the change in thermal energy of the block when its temperature rises by 5 °C. Give your answer in joules (J).
+
+- **Answer:** 36000 J
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature = 9 × 800 × 5 = 36000 J.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature.
+- **Marks (2):** M1 for 9 × 800 × 5; A1 for 36000
+- Seed 5, difficulty 1, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-thermal-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-mass (gcse-physics-8-4-2, 5 questions)
+
+### 1. The specific heat capacity of a block's material is 500 J/kg °C. The thermal energy of the block changes by 60000 J when its temperature rises by 15 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 8 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 60000 ÷ (500 × 15) = 8 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 60000 ÷ (500 × 15); A1 for 8
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The specific heat capacity of a block's material is 900 J/kg °C. The thermal energy of the block changes by 13500 J when its temperature rises by 5 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 13500 ÷ (900 × 5) = 3 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 13500 ÷ (900 × 5); A1 for 3
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The specific heat capacity of a block's material is 800 J/kg °C. The thermal energy of the block changes by 28000 J when its temperature rises by 5 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 7 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 28000 ÷ (800 × 5) = 7 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 28000 ÷ (800 × 5); A1 for 7
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The specific heat capacity of a block's material is 900 J/kg °C. The thermal energy of the block changes by 54000 J when its temperature rises by 20 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 54000 ÷ (900 × 20) = 3 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 54000 ÷ (900 × 20); A1 for 3
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The specific heat capacity of a block's material is 600 J/kg °C. The thermal energy of the block changes by 90000 J when its temperature rises by 25 °C. Calculate the mass of the block. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so mass = change in thermal energy ÷ (specific heat capacity × change in temperature) = 90000 ÷ (600 × 25) = 6 kg.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 90000 ÷ (600 × 25); A1 for 6
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-specific-heat-capacity (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 10 kg. Its thermal energy changes by 40000 J when its temperature rises by 10 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 400 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 40000 ÷ (10 × 10) = 400 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 40000 ÷ (10 × 10); A1 for 400
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 9 kg. Its thermal energy changes by 108000 J when its temperature rises by 20 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 600 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 108000 ÷ (9 × 20) = 600 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 108000 ÷ (9 × 20); A1 for 600
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 2 kg. Its thermal energy changes by 24000 J when its temperature rises by 20 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 600 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 24000 ÷ (2 × 20) = 600 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 24000 ÷ (2 × 20); A1 for 600
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 3 kg. Its thermal energy changes by 21000 J when its temperature rises by 10 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 700 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 21000 ÷ (3 × 10) = 700 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 21000 ÷ (3 × 10); A1 for 700
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 6 kg. Its thermal energy changes by 63000 J when its temperature rises by 15 °C. Calculate the specific heat capacity of the block's material. Give your answer in joules per kilogram per degree Celsius (J/kg °C).
+
+- **Answer:** 700 J/kg °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so specific heat capacity = change in thermal energy ÷ (mass × change in temperature) = 63000 ÷ (6 × 15) = 700 J/kg °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make specific heat capacity the subject.
+- **Marks (2):** M1 for 63000 ÷ (6 × 15); A1 for 700
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-specific-heat-capacity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-heat-capacity-find-change-in-temperature (gcse-physics-8-4-2, 5 questions)
+
+### 1. A block has a mass of 6 kg. The specific heat capacity of its material is 800 J/kg °C. The thermal energy of the block changes by 144000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 30 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 144000 ÷ (6 × 800) = 30 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 144000 ÷ (6 × 800); A1 for 30
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A block has a mass of 7 kg. The specific heat capacity of its material is 400 J/kg °C. The thermal energy of the block changes by 42000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 15 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 42000 ÷ (7 × 400) = 15 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 42000 ÷ (7 × 400); A1 for 15
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A block has a mass of 5 kg. The specific heat capacity of its material is 100 J/kg °C. The thermal energy of the block changes by 15000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 30 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 15000 ÷ (5 × 100) = 30 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 15000 ÷ (5 × 100); A1 for 30
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A block has a mass of 4 kg. The specific heat capacity of its material is 500 J/kg °C. The thermal energy of the block changes by 40000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 20 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 40000 ÷ (4 × 500) = 20 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 40000 ÷ (4 × 500); A1 for 20
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A block has a mass of 5 kg. The specific heat capacity of its material is 900 J/kg °C. The thermal energy of the block changes by 90000 J. Calculate the change in temperature of the block. Give your answer in degrees Celsius (°C).
+
+- **Answer:** 20 °C
+- **Explanation:** Change in thermal energy = mass × specific heat capacity × change in temperature, so change in temperature = change in thermal energy ÷ (mass × specific heat capacity) = 90000 ÷ (5 × 900) = 20 °C.
+- **Hint:** Use the equation change in thermal energy = mass × specific heat capacity × change in temperature, then rearrange it to make change in temperature the subject.
+- **Marks (2):** M1 for 90000 ÷ (5 × 900); A1 for 20
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-heat-capacity-find-change-in-temperature-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

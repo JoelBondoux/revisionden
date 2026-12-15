@@ -25,7 +25,7 @@ from sympy.calculus.util import function_range
 
 from app.calculus import (
     CompletenessNotProved,
-    answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
+    answer_of, breaks_in, differentiate, highest_power, inside, number_as_written, parts_domain, piece_domain, read, restricted_parts, roots_in,
     same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
 
@@ -66,7 +66,7 @@ def compose_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("a composite compared as a number needs at")
     _composite(check, x)   # checks the names
-    value = read(check["at"])
+    value = number_as_written(check["at"])
     for name in reversed(check["composite"]):
         # One function at a time, so a value an inner function cannot take is never passed on.
         value = value_at(read(check["functions"][name]), x, value, name,
@@ -187,7 +187,7 @@ def inverse_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("an inverse compared as a number needs at")
     function = read(check["function"])
-    branch, target = _branch(check, function, x), read(check["at"])
+    branch, target = _branch(check, function, x), number_as_written(check["at"])
     try:
         reached = function_range(function, x, branch).contains(target)
     except (NotImplementedError, ValueError):

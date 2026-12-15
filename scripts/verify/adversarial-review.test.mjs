@@ -1407,3 +1407,94 @@ test('the notes record the backing quote, so a person can audit the match', asyn
     /backed by declared_fact 2 \("Vertically opposite angles are equal"\): Fixture claim\./,
   );
 });
+
+// Fact rows (lead 2026-12-11, after #823): the reviewer sees each fact row in the item's
+// relies_on_facts that exists, is verified (owner-approved) and is not held, numbered as declared
+// facts after the standard results. A held, draft or missing row is never shown, so a claim
+// leaning on it stays unbacked.
+const ROW_TEXT = 'Fixture fact row: the fixture compound has formula FX2.';
+const ROW_WORDS = 'the fixture compound has formula FX2';
+const factRow = (id, status = 'verified', held) => ({
+  id,
+  statement: `${ROW_TEXT} (${id})`,
+  ...(held === undefined ? {} : { held }),
+  verification: { status, version: 1, checks: [] },
+});
+const factRows = new Map(
+  [
+    factRow('fixture-fact-ok'),
+    factRow('fixture-fact-draft', 'draft'),
+    factRow('fixture-fact-held', 'draft', true),
+  ].map((r) => [r.id, r]),
+);
+const usingRows = {
+  ...relying,
+  relies_on_facts: [
+    'fixture-fact-draft',
+    'fixture-fact-ok',
+    'fixture-fact-held',
+    'fixture-fact-missing',
+  ],
+};
+
+test('verified, unheld fact rows are numbered after the standard results', () => {
+  const { prompt } = reviewPrompt(usingRows, { standardResults, factRows });
+  assert.match(prompt, /3\. Fixture rule: .*\(standard result fixture-result-c; route: quote\)/);
+  assert.match(
+    prompt,
+    /4\. Fixture fact row: .*\(fixture-fact-ok\) \(fact row fixture-fact-ok; approved by the owner\)/,
+  );
+  assert.doesNotMatch(prompt, /fixture-fact-draft|fixture-fact-held|fixture-fact-missing/);
+});
+
+test('fact rows are shown even with no own facts or standard results', () => {
+  const { prompt } = reviewPrompt({ ...item, relies_on_facts: ['fixture-fact-ok'] }, { factRows });
+  assert.match(
+    prompt,
+    /1\. Fixture fact row: .*\(fact row fixture-fact-ok; approved by the owner\)/,
+  );
+});
+
+test('a fact row the item does not rely on is never shown', () => {
+  const { prompt } = reviewPrompt(item, { factRows });
+  assert.doesNotMatch(prompt, /fact row/);
+});
+
+test('a pointer at a shown fact row resolves and names the row', () => {
+  const at = (ref) =>
+    backing(usingRows, claim('declared_fact', ref, undefined, ROW_WORDS), {
+      standardResults,
+      factRows,
+    });
+  assert.equal(at(4), 'declared_fact 4 (fact row fixture-fact-ok)');
+  assert.equal(at(5), null);
+});
+
+test('a claim backed by a fact row is not counted; the notes name the row', async () => {
+  const r = await runAdversarialReview(
+    usingRows,
+    fake({
+      problems: [claim('declared_fact', 4, undefined, ROW_WORDS)],
+      confidence: 'high',
+      facts_relied_on: [4],
+    }),
+    { now: AT, standardResults, factRows },
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /backed by declared_fact 4 \(fact row fixture-fact-ok\)/);
+  assert.match(r.check.notes, /relied on fact row fixture-fact-ok \(declared fact 4\)/);
+});
+
+test('the two-run review passes the fact rows to both runs', async () => {
+  const backed = {
+    problems: [claim('declared_fact', 4, undefined, ROW_WORDS)],
+    confidence: 'high',
+    facts_relied_on: [],
+  };
+  const r = await runReviewTwice(usingRows, draws(backed, backed), {
+    now: AT,
+    standardResults,
+    factRows,
+  });
+  assert.equal(r.result, 'pass');
+});

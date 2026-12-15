@@ -7,11 +7,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Eraser, 1), (2, Ink, 3), (3, Stapler, 2), (4, Paint, 3) and (5, Marker, 1). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Leeds';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Eraser, Marker", "Eraser,Marker"]
-    },
+    "answer": { "accepted": ["Eraser, Marker", "Eraser,Marker"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 1 is in Leeds, and the products with SupplierID 1 are Eraser and Marker, so the query returns Eraser, Marker.",
@@ -51,11 +50,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -87,11 +82,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Tape, 2), (2, Card, 2), (3, Paint, 3), (4, Pen, 3) and (5, Ink, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Hull';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Tape, Card, Ink", "Tape,Card,Ink"]
-    },
+    "answer": { "accepted": ["Tape, Card, Ink", "Tape,Card,Ink"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 2 is in Hull, and the products with SupplierID 2 are Tape, Card and Ink, so the query returns Tape, Card, Ink.",
@@ -131,11 +125,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -167,11 +157,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Pen, 3), (2, Ink, 2), (3, Stapler, 2), (4, Marker, 3) and (5, Glue, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Pen, Marker, Glue", "Pen,Marker,Glue"]
-    },
+    "answer": { "accepted": ["Pen, Marker, Glue", "Pen,Marker,Glue"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 3 is in York, and the products with SupplierID 3 are Pen, Marker and Glue, so the query returns Pen, Marker, Glue.",
@@ -211,11 +200,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -247,11 +232,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Marker, 2), (2, Paint, 3), (3, Tape, 3), (4, Glue, 1) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Paint, Tape", "Paint,Tape"]
-    },
+    "answer": { "accepted": ["Paint, Tape", "Paint,Tape"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 3 is in York, and the products with SupplierID 3 are Paint and Tape, so the query returns Paint, Tape.",
@@ -291,11 +275,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -327,11 +307,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Ink, 2), (2, Tape, 2), (3, Pencil, 3), (4, Marker, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'Hull';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Ink, Tape, Pen", "Ink,Tape,Pen"]
-    },
+    "answer": { "accepted": ["Ink, Tape, Pen", "Ink,Tape,Pen"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 2 is in Hull, and the products with SupplierID 2 are Ink, Tape and Pen, so the query returns Ink, Tape, Pen.",
@@ -371,11 +350,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -407,11 +382,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Stapler, 1), (2, Glue, 1), (3, Card, 3), (4, Paint, 2) and (5, Ruler, 3). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Card, Ruler", "Card,Ruler"]
-    },
+    "answer": { "accepted": ["Card, Ruler", "Card,Ruler"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 3 is in York, and the products with SupplierID 3 are Card and Ruler, so the query returns Card, Ruler.",
@@ -451,11 +425,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -487,11 +457,10 @@
     "learning_point": "alevel-cs-ocr-1-3-2-d-lp-join-items",
     "expected_seconds": 180,
     "prompt": "Table Product has columns ProductID, Item and SupplierID, and rows (1, Folder, 3), (2, Marker, 2), (3, Eraser, 1), (4, Pencil, 3) and (5, Pen, 2). Table Supplier has columns SupplierID and Town, and rows (1, Leeds), (2, Hull) and (3, York). Which items does this query return? Give them in the order their rows are listed, separated by commas.",
+    "look_alike": "cs-sql-product",
     "code": "SELECT Product.Item\nFROM Product\nINNER JOIN Supplier\nON Product.SupplierID = Supplier.SupplierID\nWHERE Supplier.Town = 'York';",
     "code_language": "sql",
-    "answer": {
-      "accepted": ["Folder, Pencil", "Folder,Pencil"]
-    },
+    "answer": { "accepted": ["Folder, Pencil", "Folder,Pencil"] },
     "marks": 1,
     "hint": "Find the supplier in the named town first, then the products that point to it.",
     "explanation": "Supplier 3 is in York, and the products with SupplierID 3 are Folder and Pencil, so the query returns Folder, Pencil.",
@@ -531,11 +500,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-3-2-d-join-items",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-3-2-d-join-items", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,

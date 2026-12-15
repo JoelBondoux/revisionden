@@ -158,8 +158,30 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics standard results (S9, lead 2026-12-11):
+  `content/standard-results/alevel-physics.json` holds the 79 lines of that list as data, in
+  the list's order. Each
+  statement is the draft row's own cells under their column headings, and
+  `scripts/content/alevel-physics-results.test.mjs` rebuilds it from the draft, so a wording
+  change in either place fails. Routes: lines 1 to 16 `quote` (DfE A-level document); 17 to 33
+  `quote` (the DfE GCSE equation as stating citation, plus the "build on" paragraph as scope);
+  34 to 39 the six BIPM constants, filed as `definition` because the quote route accepts only
+  DfE or gov.uk documents, cited by location with no quote-check (the BIPM host is not on the
+  quote checker's source list); 40 to 79 `definition`, citing only the DfE bullet that names
+  the topic. Quote check: 73 of 73 quoted lines exact. The `ask` questions are the build
+  session's and were not part of what the owner read. Held, not in the data: G, the
+  permittivity of free space, the electron, proton and neutron masses and the atomic mass unit
+  (no permitted source), the five parked equations and the two flux definitions. The paid
+  "quote states the result" check has not been run.
   Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
   71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
+  Owner sign-off (recorded by the lead, 2026-12-11): the owner accepted lines 1 to 79 on
+  2026-12-09, and on 2026-12-11 accepted the new wording of the ten reworded lines above. 44
+  `definition` lines are `verified` with a `human-approval` check. Lines 73 and 75 are back
+  to `draft` with no approval: they say "magnitude" but use signed charges, so the formula as
+  written can be negative (review finding, 2026-12-11); a reworded line needs the owner. The 33 `quote` lines
+  stay `draft` until the paid "quote states the result" check, which needs the owner's
+  go-ahead.
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
@@ -222,7 +244,8 @@ Tags: #product #rules #limits #defaults
   loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
   exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
   "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
-  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  child is not taking. The notice names the course as the clashing subject GET /v1/subjects says
+  draws on others (W38), so a one-to-one pair reads the same whichever order the server lists it. On the parent dashboard (and its PDF) a Combined pupil's Biology,
   Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
   (paired grade)" row shows the pair's grade, with its target from the paired scale. The
   map's Subject selection labels a science reached through Combined Science.
@@ -351,11 +374,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
-  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording with the symbol added on the owner's approval of 2026-12-11: "For GCSE
+  calculations, the relative atomic mass of chlorine (Cl) is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- PubChem (S8, terms read 2026-12-10): not used; parked by the owner on 2026-12-10 ("leave
+  PubChem parked for now"), not rejected, and no compound page was opened. Its terms do not
+  forbid citing it; NCBI restricts nothing itself, but third-party contributors may hold rights;
+  it asks for at most 5 requests a second and a citation by numbered record address. The 29
+  chemistry fact rows do not depend on it. `docs/research/pubchem-terms-2026-12.md`.
 - GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
   `content/items/gcse-chemistry/templated/` from 3 templates
   (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
@@ -369,8 +397,36 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   volume 24 dm³ (DfE-C7.4.1, two ways). They reuse the physics relation template and rely only on
   signed-off results. No substance is named and no formula is shown: a compound's name, formula
   or balanced equation is a chemistry fact that needs a source and the owner's approval (lead's
-  ruling 2026-12-10), so relative formula mass from a formula and atom economy are not built.
+  ruling 2026-12-10), so relative formula mass from a formula and atom economy were not built in that batch.
   The units checker knows `mass_concentration` (g/dm³).
+  Third batch (2026-12-10): 15 more draft items from 3 templates, 65 chemistry items in all:
+  concentration in mol/dm³ (DfE-C7.5.1, three ways), relying on the signed-off
+  concentration-in-moles definition.
+  Fourth batch (2026-12-11, lead's go-ahead once the formula rows were approved and on dev): 15
+  more draft items from 3 templates, 80 chemistry items in all: relative formula mass
+  (DfE-C7.2.3, both tiers). Each question states one owner-approved formula row word for word
+  and gives relative atomic masses from owner-approved results; the code holds no name, formula
+  or mass. An item names its fact row in `relies_on_facts`. All 21 formula rows can be asked, in
+  sets by number of atoms (two, three, four or more); the four rows with chlorine were added
+  once the owner approved the chlorine result naming its symbol (Cl) on 2026-12-11 (recorded by
+  the lead).
+  Fifth batch (2026-12-11, lead's go-ahead): 12 more draft items from 3 templates, 92 chemistry
+  items in all: atom economy (DfE-C8.7.4, separate science only). Each question states one of
+  the 8 owner-approved balanced equations word for word and names the desired product by its
+  formula; the desired product is counted as many times as the equation shows (reading
+  confirmed by the lead on 2026-12-11 and recorded in `docs/sourcing/gcse-sciences-aqa.md`). One-product
+  equations always give 100% (3 items, the easy level, look-alike family
+  `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
+  so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
+  exactly, none on a rounding boundary). A template can set its own `count` of items.
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
+  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
+  `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
+  row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
+  `human-approval` check on each); the relative formula mass templates use the 21 formula rows and the atom economy templates the 8 equations (2026-12-11). Ethanol is written C2H5OH;
+  marking must accept C2H6O as the same formula (owner's note). A compound's name, formula or balanced equation is a
+  fact that needs a source and the owner's approval (lead's ruling 2026-12-10).
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
@@ -391,11 +447,32 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
+  field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
+  look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
+  question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
+  planet is named, because a planet's value would be a new fact needing its own source. The
+  units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
+  from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
+  (find each quantity), whole numbers only, one look-alike family per relation. First relation:
+  gravitational potential energy = mass × height × gravitational field strength on leaf
+  `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
+  `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
+  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
+  templates, 20 draft items, family `heat-capacity-four-ways`), relying on
+  `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`. One decimal place
+  (2026-12-15, lead ruling): a three-factor relation may give up to two of its factors to one
+  decimal place; values are exact fractions, the product always ends within two decimal places,
+  nothing is rounded and no answer carries a tolerance; a relation that could need rounding is
+  refused when declared; decimal relations are one difficulty step harder.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08): 255 draft template items in
-  `content/items/gcse-physics/templated/` from 51 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; seventh batch 2026-12-15): 300 draft template items in
+  `content/items/gcse-physics/templated/` from 60 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
@@ -961,6 +1038,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   people; list answers are in the order the rows are listed. They cite OCR by location and quote
   the DfE line on databases. All 35 list `facts` and need individual human approval. The app shows the
   query captioned "SQL query" (F41, W37).
+- A-Level Computer Science items, strand 6a (S5, 2026-12-10): 35 draft template items on
+  compression (1.3.1 (b)), from `app/templates/alevel_cs_compression.py` with the CS engine's
+  `app/cs/compression.py`: run length encoding (encode, decode, bytes saved) and dictionary coding
+  (encode, decode). Every question states its convention (a run is its length then its character,
+  so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
+  location only: no DfE subject content line or annex topic covers compression. All 35 list
+  `facts` and need individual human approval.
+- A-Level Computer Science items, strand 6b (S5, 2026-12-10): 35 draft template items on linked
+  lists and hash tables (1.4.2 (c)), from `app/templates/alevel_cs_structures.py` with the CS
+  engine's `app/cs/structures.py`: traverse a linked list, the pointer after an insert in order or
+  a delete, where a key lands in a hash table and how many places a search examines. Every question
+  states its conventions (a table of 8 places, null ends the list, alphabetical order, the
+  lowest-numbered free place; key MOD 7 or 11 with linear probing that wraps). They cite OCR by
+  location and quote the DfE line "the concept of data type, including primitive data types and
+  complex data structures". All 35 list `facts` and need individual human approval. Look-alike
+  families: `cs-linked-list` (the three list questions) and `cs-hash-table` (the two hash ones).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -969,20 +1062,113 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
   Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
   pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
-  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
-  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  be cited by location only, which is still to do. All eight optional papers are in scope after Core
+  Pure (owner, 2026-12-01) and are not in the tree yet. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
+  `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
+  each, all with a hint and an explanation. 100 are checked by the maths engine: 40 numeric (a
+  real value) and 60 worked maths with a one-line answer in complex mode (a complex number or a
+  root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
+  check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
+  individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agreed, 12 did not and each keyed answer
+  was recomputed; 3 of the passes were withdrawn on 2026-12-11 (below), so 117 are on record. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
+- A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
+  `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
+  with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
+  answer is a matrix typed by rows (matrix mode), 27 numeric (a determinant or one entry worked
+  out in matrix mode, or plain arithmetic), and 41 multiple choice whose options carry engine
+  claims (the engine proves the key and disproves every other option). 6 multiple-choice items
+  ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
+  how planes meet); the engine cannot derive those, and they are listed in the sourcing record
+  for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
+  each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 7 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, three rewordings) and wait for one more review.
+  Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  it cannot be read.
+- A-Level Further Maths items, roots of polynomials (S7, 2026-12-01): 28 draft items for D1 and D2
+  in `content/items/alevel-further-maths/roots-of-polynomials/`, 6 learning points, at least 3
+  items each, all with a hint and an explanation. All 28 are worked out by the maths engine in
+  roots mode (from the coefficients, without solving the equation): 15 numeric and 13 worked maths
+  (4 answers in letters, 9 equations, each accepted as any non-zero multiple). No multiple choice.
+  All 28 quotes exact. Every key was also recomputed from the numerical roots. Blind answer (OpenAI
+  only): 20 agreed, 8 did not (model arithmetic slips, listed in the sourcing record); 2 of the
+  passes were withdrawn on 2026-12-11, so 18 are on record. The blind-answer instruction's notation
+  examples had been the keyed answer of five items (B1-0002, B5-0010, B9-0001, D1-0016, D1-0018):
+  the examples were replaced, a test now forbids an example that is any item's key, and those five
+  wait for one blind run each, which needs a recorded owner approval. Adversarial
+  review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
+  a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
+  `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
+  hint and an explanation. For all 52 the maths engine differentiates or integrates the function
+  in the question itself (improper integrals, volumes of revolution, mean values, partial
+  fractions with a quadratic factor, inverse trigonometric derivatives, trigonometric
+  substitution). The 8 improper integrals moved to the engine's own integral on 2026-12-15, once
+  it could take an infinite limit or a limit where the function has no value; before that it
+  only evaluated a limiting value written for it. Every key was also checked numerically
+  by a second method. No blind answer, adversarial review or fact check was run (no model-paid
+  run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, further vectors (S7, 2026-12-11): 71 draft items for F1 to F5 in
+  `content/items/alevel-further-maths/vectors/`, 16 learning points, each item with a hint and an
+  explanation. All 71 are worked out by the maths engine: 23 numbers in matrix mode (a vector is
+  a column matrix), 30 numbers from an expression built from the question's own numbers (angles,
+  distances) and 18 multiple-choice items whose key the engine proves and whose other options it
+  disproves. Every key was also worked out with exact fractions when the item was written. No
+  blind answer, adversarial review or fact check was run (no model-paid run without a recorded
+  owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
+  those questions ask for a number or are multiple choice. Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, polar coordinates (S7, 2026-12-11): 40 draft items for G1 to G3
+  in `content/items/alevel-further-maths/polar-coordinates/`, 9 learning points, each item with a
+  hint and an explanation. 32 are worked out by the maths engine (conversions, values of r, and
+  11 areas that the engine integrates itself from half of r squared); 8 multiple-choice items
+  (converting an equation, recognising a curve) are listed for individual review. There is no
+  sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
+  fact check was run (no model-paid run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 80 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 18 learning points, each item
+  with a hint and an explanation. 67 are worked out by the maths engine (equations, derivatives,
+  stationary points, integrals and numbers; real answers, no mode); 13 multiple-choice items
+  (domains, ranges, graphs and the logarithmic forms in a letter) are listed for individual
+  review. The first 74 were written before the engine read the arcosh form of an integral; once
+  S6's #840 was on `dev`, 6 were added (three arcosh integrals on a stated domain, three
+  stationary points). No blind answer, adversarial review or fact check was run: no model-paid
+  run is made without a recorded owner approval and a ledger (lead, 2026-12-11). Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
-  Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
-  mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
-  document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
-  follow-up. Sourcing record: `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (444 in all):
+  algebra and functions (B1 to B11), 120 draft items in
+  `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
+  coordinate geometry (C1 to C4), 67 draft items in
+  `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with at least 3 items
+  each; differentiation (G1 to G6), 69 draft items in
+  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each;
+  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
+  learning points with 3 items each; sequences and series (D1 to D6), 61 draft items in
+  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
+  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
+  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
+  numeric or worked answer is worked out or checked by the maths engine from the question itself
+  (none is author-checked). 206 items list `facts` and the fact-check stage has not been run. None
+  can be served: they stay draft, and A-Level items are not live-markable until the app sends the
+  engine's options (F27 part two, F48). Rule for this subject: no Pearson document is fetched,
+  stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
+  `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
+  holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
+  `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
@@ -994,7 +1180,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
   point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
-  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
+  are refused, c e^x passes). Second order and coupled equations (S6, 2026-12-15,
+  `services/maths/app/differential.py`): `second_order_equation` checks a solution of
+  a y'' + b y' + c y = f(x) with number coefficients, and `coupled_equations` checks one of a pair
+  x' = a x + b y + f, y' = c x + d y + g. A particular solution needs two conditions that fix
+  exactly one solution (else the check is refused); a general solution needs exactly two
+  arbitrary constants that can give every solution, written as A u + B v + p or as amplitude and
+  phase (R sin(wt + k)); A^2 or e^A in place of a constant is not passed. Not decided, so
+  refused: a letter in a coefficient, a right-hand side not defined for every x, and (a limit
+  of the reader) a root inside an exponent such as e^(x sqrt(2)). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -1004,15 +1198,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
   live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
-  `expected.real` so live marking can read an A-Level item the way content checking did; the
-  app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
-  "these are all the roots" (`derivative_roots`) only where that is proved (polynomials, a
-  polynomial in one wave, and what identities reduce to those); otherwise it returns the outcome
-  `completeness_not_proved`, never a pass. Such items are not supported yet: they fail content
-  validation, and no approval route exists (if one is ever needed it will be a named check in
-  the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
-  `docs/VERIFICATION.md`.
+  `expected.real` so live marking can read an A-Level item the way content checking did; since
+  F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
+  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
+  (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
+  returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:
+  they fail content validation, and no approval route exists (if one is ever needed it will be a
+  named check in the verification record, owned by S5's reviewer tools; lead decision,
+  2026-12-08). Details: `docs/VERIFICATION.md`.
+- Partial fractions with a quadratic factor (S6, 2026-12-11, `services/maths/app/partial_fractions.py`).
+  A term may be a linear numerator (Ax + B) over a power of one quadratic factor that does not
+  factorise: number coefficients and a negative discriminant (`x^2 + 1`, `x^2 + 2x + 5`). `x^2 - 2`
+  factorises with surds, so `1/(x^2 - 2)` is not a partial fraction; nor is anything over a cubic
+  or higher factor, or over a quadratic with a letter in it (not decided).
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
@@ -1032,12 +1231,66 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   refused before it is expanded. Any equation or expression it reads of more than 500 terms or degree above 50
   when multiplied out, counted from how it is written (((x + y)^50)^50 is degree 2500), is an
   error before anything is expanded (2026-12-10). In `services/maths/app/coordinate.py`.
+- A-Level sequences and series methods (S6, 2026-12-01): `binomial` (the engine expands
+  (a + bx)^n: the full expansion, the first terms, one coefficient, the range of validity |x| < k
+  for a power that is not a positive whole number, or an approximation, which is refused outside
+  that range), `choose` (nCr and n!), `sequence` (a term or the period of a formula or a
+  recurrence, in exact fractions; increasing, decreasing, periodic or neither as a fact proof),
+  `series_sum` (sigma notation added term by term; to infinity only for a geometric term with
+  ratio between -1 and 1), `arithmetic` and `geometric` (from first term and difference or
+  ratio, or from two terms; term, sum, number of terms, the first term to pass a value, and sum
+  to infinity only when the ratio is between -1 and 1). Limits: 20 terms of an expansion, 1,000
+  steps of a recurrence, 10,000 terms of a sum. As written (self-review, 2026-12-09): a binomial
+  expression must have the form (a + bx)^n as written, a binomial answer must be defined
+  wherever the expansion is used (8x^4/x is not 8x^3), and a formula answer in n must be defined
+  at every term. "Every term" means every whole number the formula is used at, not every real
+  number (review, 2026-12-10): (4n - 1)(2n - 3)/(2n - 3) and 2(-3)^(n - 1) are accepted, and a
+  formula with no value at some term (0/(n - 200)) is refused for an nth-term or sum-formula
+  answer, for a period or a periodic, increasing or decreasing claim, and for the term of a sum
+  to infinity. Undecided is an error. A numeric answer is real in every part as written, like
+  the givens: 120 + sqrt(-1) - sqrt(-1) is an error, not 120. A binomial's bracket and power
+  are taken from the form as written, so (1 + x)^1 is read as a power, and a constant in it that
+  is not real is an error even when it cancels. The written power has no letter in it, and a
+  power of a power is only combined when the outer power is whole (sqrt((x - 1)^2) is refused,
+  1/(1 - 3x)^2 is read; 1/sqrt(1 + x) is read because its bracket is positive near 0). Own
+  review, 2026-12-10: a field that holds a number has no letter in it as written (x/x is not 1,
+  35 + 0/x is not 35) and a formula, given or answer, only its own letter; 0 to a power that is not
+  positive and a fractional power of a negative number count as not defined at a term; a
+  binomial expansion answer must be written expanded (the live-marking rule); `neither` is
+  judged from `from_term`; arithmetic formulas are compared at the terms, as geometric ones
+  are. Not yet closed, in shared code: a modulus hides a part that is not real
+  (|sqrt(-4)| reads as 2), and an answer compared with rounding or a tolerance is not checked
+  as written. In `services/maths/app/sequences.py`.
+- A-Level trigonometry methods, part A (S6, 2026-12-01): `triangle` (three of the sides and
+  angles, at least one side: the engine picks the sine rule, the cosine rule or (1/2)ab sin C;
+  impossible triangles are errors and the ambiguous case must say acute or obtuse), `sector`
+  (two of radius, angle, arc length and area give the rest, plus perimeter and segment area) and
+  `trig_graph` (period, amplitude, greatest and least value of a + b sin(cx + d), or cos or
+  tan; it must be one plain wave as written, so 3 + 2sin(x)\*x/x is an error). Every angle
+  states its unit, degrees or radians. An answer is real in every part as written, like the
+  givens (review, 2026-12-10): 6 + sqrt(-1) - sqrt(-1) is an error, not 6, and so is a graph's
+  function with such a part. A field that holds a number has no letter in it as written (3x/x
+  is not 3). In
+  `services/maths/app/trigonometry.py`.
+  There was no earlier GCSE triangle or sector code in the engine, so this is the one
+  implementation.
+- A-Level trigonometry methods, part B (S6, 2026-12-01): `trig_solve` (exactly the solutions of
+  an equation in an interval, in degrees or radians; each must satisfy the equation as written;
+  the set passes only when it is proved complete (see "Complete, or not claimed" above); a
+  numeric scan of 3,600 steps can only show a set is wrong;
+  ends are closed unless the item says otherwise; a rounded solution within rounding of an end
+  needs the item to say), `harmonic_form` (a cos x + b sin x as R cos(x - α) and the three
+  related forms, with α between 0 and a right angle) and `small_angle` (sin kx and tan kx become
+  kx, cos kx becomes 1 - (kx)²/2). As written (self-review, 2026-12-09): a harmonic expression
+  must have its form as written (3cos x + 4sin x + 0/x is an error), each small angle must be a
+  multiple of the letter as written, and a small-angle answer must be defined wherever the
+  expression is within 0.1 of zero (2x³/x is not 2x²).
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
   an independent recheck of the question text) and the build fails on any disagreement. Built
   with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
-  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  hand; pytest checks they match a fresh generation; a clean `pnpm content:templates` leaves no diff, because the build writes compact JSON that prettier lays out as the content tools do, and test:scripts checks every template file is in that layout and pytest that the GCSE maths preview is current, from 2026-12-10). A rebuild keeps unchanged items' review
   records. They are ordinary `draft` items in the same pipeline and review queue. Template
   citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
   A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.
@@ -1049,9 +1302,50 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
 - Deployed maths engine (Cloud Run, `deploy-maths.yml`): 512 MiB, 1 CPU, 0 to 2 instances, and a
   30-second request timeout (`--timeout 30s`, G21; Cloud Run's default is 300 s): the caller gets
-  HTTP 504 at 30 s, but the check itself may keep running until the instance is recycled; a
-  deadline inside the service is a follow-up. Only live marking calls it over HTTP; content checks
+  HTTP 504 at 30 s. The check itself does not run that long: the engine's own budget (next
+  line) stops it at 5 seconds. Only live marking calls it over HTTP; content checks
   run the engine locally (`createPythonChecker`).
+- Not a number anywhere (S6, 2026-12-09): the engine's one reader looks at every written part
+  of an expression, so one that divides by zero inside ((1/0)^-1, x/(1/0), 1/log(0), which
+  SymPy would otherwise read as 0) is not a number, equals nothing and is marked wrong. It is
+  not an unreadable line. In `services/maths/app/equivalence.py` (`parse`).
+- Powers of powers (S6, 2026-12-10): the reader's limit of 50 on an exponent applies to the
+  product of the exponents of a power of a power: (x^10)^10 is refused as x^100 is, and
+  ((((3^50)^50)^50)^50)^50 is refused at once (it used not to finish being read). An exponent
+  counts as the number it works out to (x - x + 50 is 50) and is checked before its power is
+  worked out. A root counts as 1 (sqrt(x)^4 is 4); a written 0, 1 or -1 to any power is exempt.
+  One pass over the written tree, in `services/maths/app/equivalence.py`
+  (`_hidden_non_number`). The same pass keeps one more limit: no number of more than 4300 digits
+  is built while reading, as a whole number or as the top or bottom of a fraction (a power, product, sum and e^(...) are sized from their parts before
+  they are built, and what any other function returns is measured), so exp(50 ln(...)) towers
+  and exp(10^9) are refused as "too large to read". And a number written as functions inside
+  functions is refused past two deep (`MAX_NESTED = 2`: sin(arccos(3/5)) is read, sin(cos(tan(1)))
+  is not), before the outer one is worked out: each layer roughly trebles SymPy's work, and
+  eight deep took 6 to 18 seconds within 200 characters. Round a letter depth is not limited
+  (sin(cos(tan(x))) is read). No string in the question bank nests past one. This removes the
+  growth, it is not a bound on time: the engine's budget is.
+- A number is a number as written, in every A-Level method (S6, 2026-12-10): an answer that
+  reads as a number, and every number a method is given (a point, a limit, a gradient, a centre,
+  a radius), has no letter in it (2x/x is not 2, 3 + 0/k is not 3) and is real in every part
+  (3 + sqrt(-1) - sqrt(-1) is not 3). One rule, `number_as_written` in
+  `services/maths/app/calculus.py`, applied by `content_check` to every accepted answer and in
+  the shared rounding path (`decimal_places`, `significant_figures`, `tolerance`), which used to
+  skip each method's own checks. The reader's as-written tree (`parse(text, evaluate=False)`)
+  has nothing worked out in it, not even inside a modulus (|sqrt(-4)| is not already 2). And a
+  power is defined where the point-by-point rule gives it a value: x^(1/3) for x >= 0 only, 0^x
+  for x >= 0 only (`piece_domain`); for a periodic base, sin(x)^(1/3), in every period of the
+  interval asked about, and undecided over all the reals. These are content checks (item answers); live marking of
+  typed working (`/check-working`) reads through the same `parse`.
+- The maths engine's budget (S6, 2026-12-10): every piece of engine work runs in a separate
+  worker process and is killed if it goes over its budget (`services/maths/app/budget.py`).
+  Live requests: 5 seconds and 256 MB each; over budget is HTTP 413 with `too_large: true`, which
+  the API treats as not marked (never right, never wrong). Content checks
+  (`python -m app.content_check`): 20 seconds and 256 MB each; over budget is
+  `outcome: "over_budget"`, the item fails and the rest of the batch still runs. The memory figure
+  is an allowance above the loaded engine. Waiting for the worker counts against the time: a
+  live request still waiting when its 5 seconds are up is HTTP 503 with `busy: true` (also not
+  marked). An answer worked out after a MemoryError is never used, even if the work caught it. `MATHS_BUDGET_SECONDS` and `MATHS_BUDGET_MEMORY_MB`
+  override the numbers. One worker per service instance (one CPU, 512 MB).
 - `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
   kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
   optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
@@ -1075,6 +1369,26 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Vectors in matrix mode (S6, 2026-12-11, in S7's `services/maths/app/matrices.py` by the lead's
+  ruling of that date; `services/maths/app/vectors.py`). The engine has `norm(v)` (magnitude of a
+  vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
+  one list of names) of a number with no letter, in matrix expressions;
+  `matrix_value` and content checking's working check take `where` (named matrices, at most
+  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
+  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
+  (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
+  expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
+  them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
+  `line_equation` and `plane_equation` (schema and `scripts/content/validate.mjs`). Live marking
+  leaves a typed line or plane unmarked (no route yet). A Cartesian line and a plane in vector form are not checked.
+- Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.mode: "roots"`.
+  `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
+  of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
+  changes when the roots are renamed is refused. `transformed(p, x, m x + c, w)` gives the
+  polynomial whose roots are a linear change of the roots. When the item asks for an equation
+  (`transformed(...) = 0`) the answer is accepted as any non-zero multiple, arranged any way; an
+  expression is never accepted for an equation or the other way round. Lines of working go through
+  `/check-working` with `mode: "roots"`. `services/maths/README.md`.
 - Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
   item counts as engine-checked only when the engine derives its answer. It carries claims for
   each option (`verify.mode: "matrix"`, `verify.options`); the `matrix_choice` check passes only
@@ -1104,10 +1418,32 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
-  reciprocal written out and are undefined where it is. `services/maths/README.md`.
+  reciprocal written out and are undefined where it is. `sech(x)`, `cosech(x)` and `coth(x)` are
+  read the same way (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`), from the same table (S7,
+  2026-12-01, for Further Maths strand H). `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
+- Hyperbolic functions in the calculus checks (S6, 2026-12-11, `services/maths/app/calculus.py`
+  `same_on`, `_exponential_roots`; `equivalence.is_zero`). A derivative or an integral is compared
+  where the function is defined (and inside the item's `domain`), so `1/sqrt(x^2 - 1)` is the
+  derivative of `arcosh(x)` and `arcosh(x/4) + c` integrates `1/sqrt(x^2 - 16)` on `["4", null]`;
+  without a domain that covers only x > 4 the integral is still refused, because arcosh(x/4)
+  does not exist for x < -4; the refusal asks for the domain ("state the domain the integral is
+  meant on"), in the same words as for `ln(x) + c` against `1/x` (S6, 2026-12-11). A number with cosh or sinh under a root (`sqrt(cosh(2)^2 - 1)`) is
+  proved equal to its plain form, so a definite integral may have a limit such as `3*cosh(2)`.
+  `derivative_roots` proves the full set of roots of a polynomial in one e^(rx + s) (which covers
+  sinh and cosh of one angle), up to degree 12, with or without an interval.
+- Improper integrals (S6, 2026-12-11, `calculus._improper_value`). The `integral` check takes
+  `infinity` or `-infinity` (those words only) as a limit, and a function with no value at a
+  limit (`1/sqrt(x)` from 0 to 1). It is accepted only when the function is defined everywhere
+  strictly between the limits, an antiderivative has a finite limit at each end, that
+  antiderivative is proved valid on the whole stretch (its derivative is exactly the function, it
+  is defined all the way between the limits, and it has no floor, sign or piecewise part that
+  could hide a jump), and a numeric integral does not disagree. SymPy's own definite integral is
+  not asked: for some of these it does not finish. An integral
+  that does not converge (`1/x` from 1 to infinity), or has a gap between its limits (`1/x^2`
+  from -1 to 1), is refused. `infinity` is not an answer and not a number anywhere else.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -1156,7 +1492,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   answer, commuted products and sums and swapped equation sides (never coordinates or
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
-  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min). `answer.kind: "hex"`
+  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
   and `a = x` either way round). Repeated alternatives on a final line count once, and a line
@@ -1311,9 +1649,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
   summary check "End-to-end result" is the one to require in branch protection.
 - Every workflow job has a `timeout-minutes` of about twice its usual run (G19): the TypeScript
-  test job 30 (usually 13-17), the Playwright shards and tier 1 contrast 15, tier 2 contrast 45,
-  deploys 15 (maths 30), small jobs 5-10. Jobs that call a reusable workflow inherit the called
-  jobs' limits. `scripts/workflow-timeouts.test.mjs` fails if a job has none.
+  test job 30 (usually 13-17), the maths engine (Python) tests 30 (usually 12-15, G23), the
+  Playwright shards and tier 1 contrast 15, tier 2 contrast 45, deploys 15 (maths 30), small jobs
+  5-10. Jobs that call a reusable workflow inherit the called jobs' limits.
+  `scripts/workflow-timeouts.test.mjs` fails if a job has none; it reads `.yml` and `.yaml` files,
+  any job id (capitals, underscores) and trailing comments, and fails if a workflow has no jobs
+  block it can read (G22).
+- CI runs the maths engine tests in parallel with pytest-xdist (`-n auto`, one worker per core):
+  about 8-9 minutes on CI instead of 12-17 for about 8,500 tests (about 6 instead of 14 locally).
+  Tests that time themselves (they read the clock, wait with a `timeout=` or set a time budget;
+  about 125 including both budget files) run alone afterwards and add to the same coverage report
+  (`--cov-append`), which keeps the 90% gate (G23). `scripts/maths-timed-tests.py` lists them
+  from the test source, so a new one is picked up without a list to maintain. Under parallel load
+  an 8-second check failed its 30-second limit on #871.
 - Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
@@ -1344,6 +1692,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Recording checks (S4, lead ruling 2026-12-10): `content:quote-check` and `content:exact-check`
+  `--write` over the whole folder needs `--all` (otherwise it writes nothing and prints how many
+  files it would rewrite); `--only <id>` writes one entry. A rerun replaces a check in place and
+  gives it a fresh `at` (kept on purpose: the failed-batch recheck, `recheckedSince`, reads it),
+  so a second run changes nothing else. `docs/VERIFICATION.md` section 9.
 - Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
   source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
   by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
@@ -1359,6 +1712,97 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
   `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
   flashcards route use (F41), and read aloud (W37).
+- Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
+  to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
+  characters). Items in one family read alike although they sit on different learning points, so
+  the app should spread them as if they were one learning point (reader: F44). Templates set it
+  and their items carry it; a change to it keeps the item's review record (`SERVING_KEYS` in
+  `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
+  templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
+  `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
+  `alevel_cs.LOOK_ALIKE`, which merges each topic module's own `LOOK_ALIKE` (grouped by topic,
+  S5 2026-12-11) with `alevel_cs.OWN_LOOK_ALIKE`; a test fails
+  if two templates on different learning points open with the same six words without sharing one.
+- A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
+  question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
+  (h)), `define-a-problem-count` (1.4.3 (a)), `gate-circuit-output` (1.4.3 (d)) and
+  `global-final-value` (2.2.1 (c)), 35 draft items, each with its own opening. Families:
+  subtraction joins `cs-floating-point` (same set-up and answer, so it feels the same: lead
+  2026-12-10); `global-final-value` has its own, `cs-scope-final-value`. Existing stems are not reworded. Reversed forms, each its own family
+  (owner 2026-12-10: no identically feeling question twice): `hexadecimal-missing-addend`,
+  `boolean-which-row`, `gate-find-input` and `scope-start-value` (28 more draft items). All declare
+  facts and need individual approval. Owner decision 2026-12-10: 1.4.1 (e), 1.4.1 (h), 2.2.1 (c)
+  and 1.3.4 (c) get shorter lessons (their distinct forms); the other CS topics target 10 families.
+  Proposed lengths (S5 ceilings, lead 2026-12-10, going to the owner): 1.4.1 (e) 6 families, 1.4.1
+  (h) 4, 2.2.1 (c) 6, 1.3.4 (c) 5 (PageRank waits on a citable source for its formula).
+- A-Level CS binary forms (S5, 2026-12-15): 1.4.1 (b) has five families, adding
+  `binary-largest` (multiple choice: which of four 8-bit numbers is largest; the top two share
+  their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
+  `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
+  `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
+  `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
+  carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
+- A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
+  `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
+  first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
+  `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
+  as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
+  `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has four families, adding
+  `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
+  three results always differ) and `shift-before` (what an 8-bit register held before a logical
+  shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
+  `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
+  (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
+  verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
+- A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
+  adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
+  bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
+  (`cs-fp-which-normalised`, `cs-fp-largest`, `cs-fp-compare`, `cs-fp-gap`); 28 draft items
+  needing individual approval. S5's estimate (lead asked 2026-12-11): 1.4.1 (g) reaches about 6
+  honest families, so it is a short-lesson candidate for the owner.
+
+- A-Level CS scheduling forms (S5, 2026-12-11): 1.2.1 (d) has six families, adding
+  `sched-waiting`, `sched-which-algorithm`, `sched-sjf-saving`, `rr-switches` and
+  `srt-running-at`, each its own family (`cs-sched-waiting`, `cs-sched-which`,
+  `cs-sched-saving`, `cs-sched-switches`, `cs-sched-running-at`); 35 draft items needing
+  individual approval. A process's waiting time is its finish less its arrival less its need.
+
+- A-Level CS reversed SQL forms (S5, 2026-12-11): 1.3.2 (d) has three families, adding
+  `sql-which-condition` (pick the condition that gives the stated items, a letter) and
+  `sql-join-town` (the town a join's WHERE clause names), each its own family
+  (`cs-sql-which-condition`, `cs-sql-join-town`); 14 draft items needing individual approval.
+  More SQL forms would need statements the items do not yet use (INSERT, UPDATE, ORDER BY,
+  aggregates), and OCR is cited by location only, so S5 asked the lead whether they are in scope.
+
+- A-Level CS Little Man Computer forms (S5, 2026-12-11): 1.2.4 (c) has four families, adding
+  `lmc-machine-code`, `lmc-mailbox-after` and `lmc-missing-input`, each its own family
+  (`cs-lmc-machine-code`, `cs-lmc-memory`, `cs-lmc-missing-input`); 21 draft items needing
+  individual approval. LMC machine code: ADD 1xx, SUB 2xx, STA 3xx, LDA 5xx, BRA 6xx, BRZ 7xx,
+  BRP 8xx, INP 901, OUT 902, HLT 000 (`LMC_CODES_FACT`, the engine's `app/cs/lmc.py`).
+
+- A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
+  `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
+  `cs-recursion-missing-base`); 14 draft items needing individual approval.
+
+- A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
+  `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,
+  `cs-function-missing-arg`); 14 draft items needing individual approval.
+- A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
+  (which variables are local to a procedure), `scope-error-variable` (which variable stops a
+  program because it is out of scope) and `scope-which-changes` (which of three procedures changes
+  a global), each its own family (`cs-scope-local-names`, `cs-scope-error-variable`,
+  `cs-scope-which-changes`); 21 draft items, each declaring `LOCAL_FACT`, needing individual
+  approval.
+
+- A-Level CS floating point forms (S5, 2026-12-11): 1.4.1 (h) has four families, adding
+  `fp-align-shift` (which mantissa moves right before adding, and how far), `fp-precision-loss`
+  (how much is lost when a positive sum is stored with extra mantissa bits cut off: the engine's
+  `floating.encode_truncated`) and `fp-sum-denary` (A + B in denary, the weakest form), each its
+  own family (`cs-fp-align`, `cs-fp-precision`, `cs-fp-denary`); 21 draft items, needing
+  individual approval.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1398,6 +1842,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
   `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
   wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Items that rely on fact rows (S4, lead 2026-12-11): `relies_on_facts` (fact-row ids) with
+  `verification.relies_on_fact_hashes` (row id to SHA-256 of the statement, as `statement_sha256`).
+  The validator refuses an unknown or held row (even on a draft item), a hash for an unlisted row
+  and a stale hash (reworded row); a verified item needs every row verified (owner-approved, not
+  held) and pinned. The reviewer sees each verified, unheld row as a numbered declared fact
+  ("fact row <id>; approved by the owner"), and a two-run review pass writes
+  `relies_on_fact_hashes` for the shown rows only. `docs/VERIFICATION.md` section 3.
 - Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
@@ -1412,6 +1863,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
   regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
+  A-Level Maths has its own file, `content/standard-results/alevel-maths.json` (S6, 2026-12-08): 22
+  trigonometry results, 20 by engine proof and 2 definitions, all draft until the owner signs off
+  the list; 51 trigonometry items rely on them. No paid check was run for them.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
