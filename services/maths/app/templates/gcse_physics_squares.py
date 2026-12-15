@@ -1,0 +1,246 @@
+"""GCSE Physics squared-term templates (S8): the DfE Appendix 1 equations y = half x a x b².
+
+Decision 0014: built from the DfE subject content only (Open Government Licence v3.0); no AQA
+document is read or cited. Each relation gives three templates: find y (substitute), find a
+(rearrange) and find b (rearrange, then take a square root).
+
+Nothing is ever rounded. The parameters are a and b; y is built from them, so when b is the
+unknown its square root is exact by construction, and only the positive root is asked for (a
+speed, an extension). When a relation is declared every possible question is worked out once:
+a relation whose result could need more than two decimal places is refused, not rounded.
+
+The answer is checked twice: by the maths engine (the item's ``verify`` expression) and by
+``recheck``, which reads the numbers back out of the question text and works in whole numbers
+by a different route: repeated addition, division checked by multiplying back, and for the
+root a search through the allowed values for the one whose square fits.
+"""
+
+import re
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from app.templates.core import Template
+from app.templates.gcse_physics import (
+    Quantity, Source, _fraction, _leaf, _param, _result, _show, _times,
+)
+
+_KEYS = ("y", "a", "b")
+_WHOLE = r"[1-9]\d*"
+# A plain exact decimal: a leading digit, no leading zeros, at most two places, no trailing zero.
+_PLAIN = r"(?:0|[1-9]\d*)(?:\.\d|\.\d[1-9])?"
+_HALF = Fraction(1, 2)
+# The most questions a relation may have: each is worked out once when it is declared.
+_MOST = 5000
+
+
+@dataclass(frozen=True)
+class Square:
+    """y = half x a x b², with one question sentence for each unknown ({y}, {a}, {b} are the
+    numbers). ``family`` is the look-alike family the three templates share."""
+
+    slug: str
+    topic: str
+    result: str
+    family: str
+    y: Quantity
+    a: Quantity
+    b: Quantity
+    ask: dict
+
+    def __post_init__(self):
+        if self.y.places:
+            raise ValueError(f"{self.slug}: the result's decimal places come from a and b")
+        if any(q.places not in (0, 1) for q in (self.a, self.b)):
+            raise ValueError(f"{self.slug}: a value has at most one decimal place")
+        a, b = _param(self.a).values(), _param(self.b).values()
+        if len(a) * len(b) > _MOST:
+            raise ValueError(f"{self.slug}: too many possible questions to check")
+        for x in a:
+            for z in b:
+                hundredths = self.energy(x, z) * 100
+                if hundredths.denominator != 1:
+                    raise ValueError(
+                        f"{self.slug}: the result must end within two decimal places")
+
+    def energy(self, a: int, b: int) -> Fraction:
+        """The exact result for one draw of the parameters."""
+        x, z = Fraction(a, self.scale("a")), Fraction(b, self.scale("b"))
+        return _HALF * x * z * z
+
+    def scale(self, key: str) -> int:
+        """How many of a quantity's smallest shown unit make one (the result: hundredths)."""
+        return 100 if key == "y" else 10 ** getattr(self, key).places
+
+    @property
+    def decimal(self) -> bool:
+        return bool(self.a.places or self.b.places)
+
+
+def _source(rel: Square) -> Source:
+    leaf = _leaf(rel.topic)
+    citations = ({**leaf["citations"][0], "supports": ["question"]},
+                 _result(rel.result)["citations"][0])
+    return Source("physics", leaf, citations, (rel.result,))
+
+
+def _written(rel: Square, key: str) -> str:
+    """How a quantity's number must be written: whole, or a plain exact decimal."""
+    return _PLAIN if rel.scale(key) > 1 else _WHOLE
+
+
+def _pattern(rel: Square, sentence: str) -> re.Pattern:
+    """The sentence as a pattern that reads its numbers back."""
+    escaped = re.escape(sentence)
+    for key in _KEYS:
+        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_written(rel, key)})")
+    return re.compile(escaped)
+
+
+def _units(rel: Square, key: str, text: str) -> int:
+    """A written number as a whole count of its quantity's smallest shown unit."""
+    scaled = Fraction(text) * rel.scale(key)
+    if scaled.denominator != 1 or scaled <= 0:
+        raise ValueError(f"{text} has too many decimal places")
+    return scaled.numerator
+
+
+def _template(rel: Square, unknown: str) -> Template:
+    src = _source(rel)
+    target: Quantity = getattr(rel, unknown)
+    names = {key: getattr(rel, key).name for key in _KEYS}
+    half = _show(_HALF)
+    ending = f" Give your answer in {target.unit_words}."
+    sentence = rel.ask[unknown] + ending
+    equation = f"{names['y']} = {half} × {names['a']} × {names['b']}²"
+    substitutes = unknown == "y"
+
+    def values(p: dict) -> dict:
+        a, b = Fraction(p["a"], rel.scale("a")), Fraction(p["b"], rel.scale("b"))
+        return {"a": a, "b": b, "y": rel.energy(p["a"], p["b"])}
+
+    def write(p: dict) -> dict:
+        exact = values(p)
+        v = {key: _show(value) for key, value in exact.items()}
+        e = {key: _fraction(value) for key, value in exact.items()}
+        answer = v[unknown]
+        if unknown == "y":
+            expression = f"(1/2) * {e['a']} * {e['b']}**2"
+            sum_ = f"{half} × {v['a']} × {v['b']}²"
+            working = f"{equation} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}."
+            marks = [f"M1 for {sum_}", f"A1 for {answer}"]
+        elif unknown == "a":
+            expression = f"{e['y']} / ((1/2) * {e['b']}**2)"
+            sum_ = f"{v['y']} ÷ ({half} × {v['b']}²)"
+            form = f"{names['a']} = {names['y']} ÷ ({half} × {names['b']}²)"
+            working = f"{equation}, so {form} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
+            marks = [f"M1 for {sum_}", f"A1 for {answer}"]
+        else:
+            square = _show(exact["b"] * exact["b"])
+            expression = f"sqrt({e['y']} / ((1/2) * {e['a']}))"
+            sum_ = f"{v['y']} ÷ ({half} × {v['a']})"
+            form = f"{names['b']}² = {names['y']} ÷ ({half} × {names['a']})"
+            working = (f"{equation}, so {form} = {sum_} = {square}, "
+                       f"so {names['b']} = √{square} = {answer} {target.unit}")
+            hint = (f"Use the equation {equation}, rearrange it to find {names['b']}², "
+                    "then take the square root.")
+            marks = [f"M1 for {sum_}", f"M1 for √{square}", f"A1 for {answer}"]
+        return {
+            "prompt": sentence.format(**v),
+            "answer": {"value": answer, "unit": target.unit},
+            "verify": {"expression": expression},
+            "mark_scheme": marks,
+            "hint": hint,
+            "explanation": working[0].upper() + working[1:] + ".",
+            "exact": {"quantity": target.kind},
+            "relies_on": list(src.relies_on),
+        }
+
+    pattern = _pattern(rel, sentence)
+    top = _param(rel.b).high  # the root search never looks past the largest allowed value
+
+    def recheck(p: dict, item: dict) -> list[str]:
+        match = pattern.fullmatch(item["prompt"])
+        if not match:
+            return ["the question is not in the expected words"]
+        # Whole numbers only: twice the result, in hundredths, times the scales of a and b²
+        # equals one hundred times a times b times b, each in its own smallest unit.
+        given = {key: _units(rel, key, text) for key, text in match.groupdict().items()}
+        expected = {key: value * rel.scale(key) for key, value in values(p).items()}
+        errors = []
+        if given != {key: expected[key] for key in given}:
+            errors.append("the question's numbers are not the parameters")
+        scales = rel.scale("a") * rel.scale("b") * rel.scale("b")
+        answer = None
+        if unknown == "y":
+            right = _times(100, _times(given["b"], _times(given["b"], given["a"])))
+            answer, left_over = divmod(right, 2 * scales)
+            if left_over or _times(scales, _times(2, answer)) != right:
+                errors.append("dividing and multiplying back do not agree")
+        elif unknown == "a":
+            left = _times(scales, _times(2, given["y"]))
+            divisor = _times(100, _times(given["b"], given["b"]))
+            answer, left_over = divmod(left, divisor)
+            if left_over or _times(answer, divisor) != left:
+                errors.append("dividing and multiplying back do not agree")
+        else:
+            left = _times(scales, _times(2, given["y"]))
+            for candidate in range(1, top + 1):
+                if _times(100, _times(candidate, _times(candidate, given["a"]))) == left:
+                    answer = candidate
+                    break
+            if answer is None:
+                errors.append("no allowed value has a square that fits: a root is never rounded")
+        value = item["answer"]["value"]
+        if answer is not None and (
+                not re.fullmatch(_written(rel, unknown), value)
+                or Fraction(value) * rel.scale(unknown) != answer):
+            errors.append(f"answer {value!r} is not {_show(Fraction(answer, rel.scale(unknown)))}")
+        if item["answer"].get("unit") != target.unit:
+            errors.append(f"the answer's unit is not {target.unit}")
+        return errors
+
+    kind = "substitute" if substitutes else "rearrange"
+    return Template(
+        id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
+        version=1,
+        topic=rel.topic,
+        learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
+        type="numeric",
+        # Squaring makes each a step harder than a plain product; the root is the hardest;
+        # a decimal relation is one step harder again.
+        difficulty={"y": 2, "a": 3, "b": 4}[unknown] + (1 if rel.decimal else 0),
+        expected_seconds={"y": 90, "a": 120, "b": 150}[unknown],
+        marks=3 if unknown == "b" else 2,
+        source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
+        citations=src.citations,
+        params=tuple(replace(_param(q), name=key) for key, q in (("a", rel.a), ("b", rel.b))),
+        rules=(),
+        write=write,
+        recheck=recheck,
+        tags=("calculation", kind),
+        look_alike=rel.family,
+    )
+
+
+SQUARES = (
+    Square(
+        slug="kinetic-energy", topic="gcse-physics-1-1-1",
+        result="gcse-physics-result-kinetic-energy",
+        family="kinetic-energy-three-ways",
+        y=Quantity("kinetic energy", "J", "joules (J)", "energy"),
+        a=Quantity("mass", "kg", "kilograms (kg)", "mass", 2, 20),
+        b=Quantity("speed", "m/s", "metres per second (m/s)", "speed", 2, 12),
+        ask={
+            "y": ("A trolley of mass {a} kg moves at a speed of {b} m/s. Calculate the "
+                  "kinetic energy of the trolley."),
+            "a": ("A trolley moving at a speed of {b} m/s has a kinetic energy of {y} J. "
+                  "Calculate the mass of the trolley."),
+            "b": ("A trolley of mass {a} kg has a kinetic energy of {y} J. Calculate the "
+                  "speed of the trolley."),
+        },
+    ),
+)
+
+TEMPLATES = [_template(rel, unknown) for rel in SQUARES for unknown in _KEYS]

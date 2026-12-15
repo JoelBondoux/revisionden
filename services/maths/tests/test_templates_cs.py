@@ -215,11 +215,13 @@ RULE_TEMPLATES = {
     "digit-sum", "array-maximum",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
     # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes",
     # 2.2.1 (d)
     "by-ref-and-by-val", "function-calls", "byref-which-param", "function-missing-arg",
+    "byref-swapped-calls", "function-nested-call", "function-true-count",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -517,6 +519,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": {"recursion-call-count"},
     "cs-recursion-missing-base": {"recursion-missing-base"},
+    "cs-recursion-never-stops": {"recursion-never-stops"},
+    "cs-recursion-waiting": {"recursion-waiting-calls"},
+    "cs-recursion-unwind": {"recursion-unwind"},
 
     # 2.2.1 (c)
     "cs-scope-final-value": {"global-final-value"},
@@ -528,6 +533,9 @@ LOOK_ALIKE = {
     # 2.2.1 (d)
     "cs-byref-which": {"byref-which-param"},
     "cs-function-missing-arg": {"function-missing-arg"},
+    "cs-byref-swapped": {"byref-swapped-calls"},
+    "cs-function-nested": {"function-nested-call"},
+    "cs-function-true-count": {"function-true-count"},
 
     # 2.3.1 (f)
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},

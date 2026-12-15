@@ -120,6 +120,10 @@ RECURSION_FACT = _fact(
     "A recursive subroutine calls itself on a smaller case until it reaches a base case, which "
     "does not call itself.",
     "What is a recursive subroutine, and what stops the recursion?")
+CALL_FACT = _fact(
+    "When a subroutine calls another subroutine, it waits until that call returns and then "
+    "carries on from the statement after the call.",
+    "What does a subroutine do while a subroutine it has called is running?")
 SCOPE_FACT = _fact(
     "A parameter is local to its subroutine: changing it does not change a global variable with "
     "the same name.",
@@ -894,6 +898,150 @@ def _check_missing_base(p, item):
     return errors
 
 
+# ---- more forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _never_program(base: int, k: int) -> str:
+    return (f"function f(n)\n    if n == {base} then\n        return 0\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction")
+
+
+def _path(n: int, base: int, k: int) -> list[int]:
+    """n, n - k, ... down to the base value, or to the first value below it."""
+    out = [n]
+    while out[-1] > base:
+        out.append(out[-1] - k)
+    return out
+
+
+def _never_text(calls, base: int, k: int, stuck: int) -> str:
+    parts = []
+    for n in calls:
+        path = _path(n, base, k)
+        if path[-1] == base:
+            parts.append(f"f({n}) goes {_commas(path)}")
+        else:
+            parts.append(f"f({n}) goes {_commas(path)} and on, never equal to {base}")
+    return (f"Only a call with n = {base} stops, and each call takes {k} off n: "
+            f"{'; '.join(parts)}, so the call that never stops is f({stuck}).")
+
+
+def _never_calls(p) -> list[int]:
+    good = [p["base"] + p[g] * p["k"] for g in ("g1", "g2")]
+    return sorted(good + [p["base"] + p["q"] * p["k"] + p["r"]])
+
+
+def _write_never_stops(p):
+    base, k = p["base"], p["k"]
+    program = _never_program(base, k)
+    calls = _never_calls(p)
+    stuck = []
+    for n in calls:  # the engine runs each call; an endless recursion stops with an error
+        try:
+            pseudocode.run(program + f"\nprint(f({n}))")
+        except pseudocode.PseudocodeError:
+            stuck.append(n)
+    if len(stuck) != 1:
+        raise ValueError(f"{len(stuck)} calls never stop: {stuck}")
+    return _short(
+        f"Which of the calls f({calls[0]}), f({calls[1]}) and f({calls[2]}) never reaches its "
+        "base case? Give the number passed to f.\n\n" + program,
+        str(stuck[0]),
+        "Follow each call, taking the step off n each time, and see whether n ever equals the "
+        "value the base case tests for.",
+        _never_text(calls, base, k, stuck[0]))
+
+
+def _check_never_stops(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n == (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    calls = [int(x) for x in re.search(r"Which of the calls f\((-?\d+)\), f\((-?\d+)\) and "
+                                       r"f\((-?\d+)\)", item["prompt"]).groups()]
+    stuck = [n for n in calls if n < base or (n - base) % k]  # by remainders, not by running
+    if len(stuck) != 1:
+        return [f"{len(stuck)} of the calls never reach the base case, not exactly one"]
+    errors = _same(item, str(stuck[0]))
+    if item.get("explanation") != _never_text(calls, base, k, stuck[0]):
+        errors.append("the explanation's values of n are wrong")
+    return errors
+
+
+def _waiting_program(base: int, k: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {base} then\n        return n\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _waiting_text(base: int, k: int, waiting, last: int) -> str:
+    return (f"A call with n <= {base} returns at once; any other call waits for f(n - {k}). The "
+            f"calls are f({'), f('.join(str(w) for w in waiting)}) and f({last}), and f({last}) "
+            f"is the base case, so the calls waiting are {_commas(waiting)}.")
+
+
+def _write_waiting(p):
+    base, k, n = p["base"], p["k"], p["n"]
+    program = _waiting_program(base, k, n)
+    # the engine traces the calls: the same program printing n as each call starts
+    traced = program.replace("function f(n)\n", "function f(n)\n    print(n)\n")
+    entered = [int(x) for x in _run(traced)[:-1]]
+    waiting, last = entered[:-1], entered[-1]
+    return _short(
+        "When this program runs, which calls of f are still waiting to finish at the moment the "
+        "call that reaches the base case starts? Give the numbers passed to them, first call "
+        "first, separated by commas.\n\n" + program,
+        _commas(waiting),
+        "Follow the calls down: each one waits for the call it makes to return.",
+        _waiting_text(base, k, waiting, last))
+
+
+def _check_waiting(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n <= (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    waiting = list(range(n, base, -k))  # every value above the base, by a range
+    last = waiting[-1] - k if waiting else n
+    errors = _same(item, _commas(waiting))
+    if item.get("explanation") != _waiting_text(base, k, waiting, last):
+        errors.append("the explanation's calls or base test are wrong")
+    return errors
+
+
+def _unwind_program(k: int, n: int) -> str:
+    return (f"procedure up(n)\n    if n > 0 then\n        up(n - {k})\n        print(n)\n"
+            f"    endif\nendprocedure\nup({n})")
+
+
+def _unwind_text(k: int, printed, stop: int) -> str:
+    return (f"Each call with n > 0 calls up(n - {k}) before it prints, so nothing is printed "
+            f"until the call with n = {stop}, which is not more than 0, returns; the waiting "
+            f"calls then print on the way back, so the program prints {_commas(printed)}.")
+
+
+def _write_unwind(p):
+    k, n = p["k"], p["n"]
+    program = _unwind_program(k, n)
+    out = _run(program)
+    return _short(
+        "In what order does this program print its numbers? Give them in order, separated by "
+        "commas.\n\n" + program,
+        ", ".join(out),
+        "Each call makes its own call before it prints, so work out the deepest call first.",
+        _unwind_text(k, [int(x) for x in out], int(out[0]) - k))
+
+
+def _check_unwind(p, item):
+    src = _program(item)
+    k = int(_find(r"^        up\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^up\((\d+)\)$", src).group(1))
+    if src.index("up(n - ") > src.index("print(n)"):
+        return ["the program prints before its recursive call"]
+    printed = sorted(range(n, 0, -k))  # every value above 0, smallest first
+    errors = _same(item, _commas(printed))
+    if item.get("explanation") != _unwind_text(k, printed, printed[0] - k):
+        errors.append("the explanation's stopping value or order is wrong")
+    return errors
+
+
 # ---- more forms on 2.2.1 (d) (lead 2026-12-11): each its own family ----
 
 def _change_program(x: int, y: int, k: int, header: str = "procedure change(amount, extra)") -> str:
@@ -984,6 +1132,130 @@ def _check_missing_arg(p, item):
     errors = _same(item, k)
     if item.get("explanation") != explanation:
         errors.append("the explanation's working is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (d) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _swap_program(x: int, y: int, k: int) -> str:
+    return (f"procedure change(a:byRef, b:byVal)\n    a = a + b * {k}\nendprocedure\n"
+            f"x = {x}\ny = {y}\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)")
+
+
+def _swap_text(x: int, y: int, k: int) -> tuple[str, str]:
+    x1 = x + y * k
+    y1 = y + x1 * k
+    return (f"In change(x, y), a refers to x, so x becomes {x} + {y} × {k} = {x1} and y stays "
+            f"{y}. In change(y, x), a refers to y, so y becomes {y} + {x1} × {k} = {y1} and x "
+            f"stays {x1}. The program prints {x1}, then {y1}."), f"{x1}, {y1}"
+
+
+def _write_swapped(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    program = _swap_program(x, y, k)
+    out = _run(program)
+    explanation, _ = _swap_text(x, y, k)
+    return _short(
+        "The procedure change is called twice, with its arguments swapped the second time. What "
+        "does the program print? Give the two numbers in order, separated by commas.\n\n"
+        + program,
+        ", ".join(out),
+        "In each call, only the variable passed to a can change; b is a copy.",
+        explanation)
+
+
+def _check_swapped(p, item):
+    src = _program(item)
+    if not re.search(r"^procedure change\(a:byRef, b:byVal\)$", src, re.M):
+        return ["the parameters are not a:byRef, b:byVal"]
+    if "change(x, y)\nchange(y, x)" not in src:
+        return ["the calls are not change(x, y) then change(y, x)"]
+    k = int(_find(r"^    a = a \+ b \* (\d+)$", src).group(1))
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    explanation, answer = _swap_text(x, y, k)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's values after each call are wrong")
+    return errors
+
+
+def _nested_program(m: int, k: int, scale_inside: bool) -> str:
+    call = "shift(scale(n))" if scale_inside else "scale(shift(n))"
+    return (f"function scale(n)\n    return n * {m}\nendfunction\n"
+            f"function shift(n)\n    return n + {k}\nendfunction\nprint({call})")
+
+
+def _nested_text(m: int, k: int, n: int, scale_inside: bool) -> tuple[str, str]:
+    if scale_inside:
+        mid, out = n * m, n * m + k
+        steps = f"scale({n}) returns {mid}, then shift({mid}) returns {out}"
+    else:
+        mid, out = n + k, (n + k) * m
+        steps = f"shift({n}) returns {mid}, then scale({mid}) returns {out}"
+    return f"The inner call runs first: {steps}, so the program prints {out}.", str(out)
+
+
+def _write_nested(p):
+    m, k, n, inside = p["m"], p["k"], p["n"], bool(p["order"])
+    program = _nested_program(m, k, inside).replace("(n))", f"({n}))")
+    explanation, _ = _nested_text(m, k, n, inside)
+    return _short(
+        "This program passes the result of one function straight into another. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out the inner call first, then give its result to the outer function.",
+        explanation)
+
+
+def _check_nested(p, item):
+    src = _program(item)
+    m = int(_find(r"^    return n \* (\d+)$", src).group(1))
+    k = int(_find(r"^    return n \+ (\d+)$", src).group(1))
+    outer, inner, n = _find(r"^print\((\w+)\((\w+)\((\d+)\)\)\)$", src).groups()
+    if {outer, inner} != {"scale", "shift"}:
+        return ["the print does not nest scale and shift"]
+    explanation, out = _nested_text(m, k, int(n), inner == "scale")
+    errors = _same(item, out)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's return values are wrong")
+    return errors
+
+
+def _count_program(k: int, r: int, top: int) -> str:
+    return (f"function check(n)\n    return n MOD {k} == {r}\nendfunction\ncount = 0\n"
+            f"for i = 1 to {top}\n    if check(i) then\n        count = count + 1\n"
+            f"    endif\nnext i\nprint(count)")
+
+
+def _count_text(k: int, r: int, top: int, hits) -> str:
+    return (f"check(i) is true when i MOD {k} is {r}, which for i from 1 to {top} means "
+            f"{_list([str(h) for h in hits])}, so the program prints {len(hits)}.")
+
+
+def _write_true_count(p):
+    k, r, top = p["k"], p["r"], p["top"]
+    program = _count_program(k, r, top)
+    # the engine traces which values pass: the same program printing i when check is true
+    traced = program.replace("        count = count + 1\n",
+                             "        count = count + 1\n        print(i)\n")
+    hits = [int(v) for v in _run(traced)[:-1]]
+    return _short(
+        "This program counts how many times the function check returns true. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out which values of i make check return true, then count them.",
+        _count_text(k, r, top, hits))
+
+
+def _check_true_count(p, item):
+    src = _program(item)
+    k, r = map(int, _find(r"^    return n MOD (\d+) == (\d+)$", src).groups())
+    top = int(_find(r"^for i = 1 to (\d+)$", src).group(1))
+    hits = list(range(r if r else k, top + 1, k))  # by a range of the right remainder
+    errors = _same(item, str(len(hits)))
+    if item.get("explanation") != _count_text(k, r, top, hits):
+        errors.append("the explanation's values of i are wrong")
     return errors
 
 
@@ -1171,6 +1443,13 @@ ESTABLISHED = {
                             "explanation lists for each n are right.",
     "recursion-missing-base": "that base value makes the program print the stated number, and "
                               "the values of f the explanation lists are right.",
+    "recursion-never-stops": "exactly one of the calls never reaches the base case, it is the "
+                             "answer, and the values of n the explanation follows for each call "
+                             "are right.",
+    "recursion-waiting-calls": "those calls are waiting, in that order, when the base case starts, "
+                               "and the base test and step the explanation gives are right.",
+    "recursion-unwind": "the program prints those numbers in that order, and the stopping test "
+                        "and step the explanation gives are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -1190,6 +1469,12 @@ ESTABLISHED = {
                          "states for x and y are right.",
     "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
                          "the explanation gives for each case are right.",
+    "byref-swapped-calls": "the program prints those two numbers, and the value each call gives "
+                           "its byRef variable, as the explanation states, is right.",
+    "function-nested-call": "the program prints that number, and the inner and outer return "
+                            "values the explanation gives are right.",
+    "function-true-count": "the program prints that count, and the values of i the explanation "
+                           "lists are exactly those that make check return true.",
     "function-missing-arg": "that argument makes the program print the stated number, and the "
                             "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -1296,6 +1581,20 @@ TEMPLATES = [
     _t("recursion-missing-base", "b", "2-2-1", _write_missing_base, _check_missing_base,
        [_p("m", 2, 5), _p("n", 3, 5), _p("start", 0, 60)],
        facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-never-stops", "b", "2-2-1", _write_never_stops, _check_never_stops,
+       [_p("base", 0, 2), _p("k", 2, 4), _p("g1", 2, 6), _p("g2", 2, 6), _p("q", 1, 6),
+        _p("r", 1, 3)],
+       [Rule("the step leaves a remainder, and the three calls are different",
+             lambda p: p["r"] < p["k"] and len(set(_never_calls(p))) == 3)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-waiting-calls", "b", "2-2-1", _write_waiting, _check_waiting,
+       [_p("base", 1, 3), _p("k", 2, 4), _p("n", 10, 25)],
+       [Rule("three to five calls wait", lambda p: 3 <= len(range(p["n"], p["base"], -p["k"])) <= 5)],
+       facts=(RECURSION_FACT, FUNCTION_FACT, CALL_FACT), difficulty=3, seconds=150),
+    _t("recursion-unwind", "b", "2-2-1", _write_unwind, _check_unwind,
+       [_p("k", 2, 4), _p("n", 7, 18)],
+       [Rule("it prints three to six numbers", lambda p: 3 <= len(range(p["n"], 0, -p["k"])) <= 6)],
+       facts=(RECURSION_FACT, CALL_FACT), difficulty=3, seconds=150),
     _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
@@ -1330,6 +1629,19 @@ TEMPLATES = [
     _t("byref-which-param", "d", "2-2-1", _write_byref_which, _check_byref_which,
        [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4), _p("ref", 0, 1)],
        facts=(BYREF_FACT,), difficulty=3, seconds=120),
+    _t("byref-swapped-calls", "d", "2-2-1", _write_swapped, _check_swapped,
+       [_p("x", 2, 12), _p("y", 2, 9), _p("k", 2, 3)],
+       [Rule("x and y start different", lambda p: p["x"] != p["y"])],
+       facts=(BYREF_FACT,), difficulty=3, seconds=150),
+    _t("function-nested-call", "d", "2-2-1", _write_nested, _check_nested,
+       [_p("m", 2, 5), _p("k", 2, 9), _p("n", 2, 9), _p("order", 0, 1)],
+       facts=(FUNCTION_FACT,)),
+    _t("function-true-count", "d", "2-2-1", _write_true_count, _check_true_count,
+       [_p("k", 3, 5), _p("r", 0, 4), _p("top", 10, 20)],
+       [Rule("the remainder is below the divisor and three to six values pass",
+             lambda p: p["r"] < p["k"]
+             and 3 <= len(range(p["r"] if p["r"] else p["k"], p["top"] + 1, p["k"])) <= 6)],
+       facts=(FUNCTION_FACT, MOD_FACT, FOR_FACT, IF_FACT)),
     _t("function-missing-arg", "d", "2-2-1", _write_missing_arg, _check_missing_arg,
        [_p("a", 2, 9), _p("k", 1, 20), _p("c", 2, 9), _p("d", 2, 9)],
        facts=(FUNCTION_FACT,), difficulty=2, seconds=90),
@@ -1373,6 +1685,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": ("recursion-call-count",),
     "cs-recursion-missing-base": ("recursion-missing-base",),
+    "cs-recursion-never-stops": ("recursion-never-stops",),
+    "cs-recursion-waiting": ("recursion-waiting-calls",),
+    "cs-recursion-unwind": ("recursion-unwind",),
 
     # 2.2.1 (c)
     "cs-scope-final-value": ("global-final-value",),
@@ -1384,4 +1699,7 @@ LOOK_ALIKE = {
     # 2.2.1 (d)
     "cs-byref-which": ("byref-which-param",),
     "cs-function-missing-arg": ("function-missing-arg",),
+    "cs-byref-swapped": ("byref-swapped-calls",),
+    "cs-function-nested": ("function-nested-call",),
+    "cs-function-true-count": ("function-true-count",),
 }

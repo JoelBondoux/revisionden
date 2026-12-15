@@ -54,7 +54,7 @@ from sympy import Float, N, PrecisionExhausted, Rational, simplify, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, differential, equation, facts, functions, matrices,
-    matrix_choice, partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
+    matrix_choice, numerical, partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
@@ -333,6 +333,7 @@ COMPUTED_VALUES = {
     **coordinate.VALUES,
     **sequences.VALUES,
     **trigonometry.VALUES,
+    **numerical.VALUES,
 }
 
 
@@ -365,7 +366,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 # is held to the form the item asks for.
 _METHODS = {
     **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
-    **sequences.KINDS, **trigonometry.KINDS, **differential.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS, **differential.KINDS, **numerical.KINDS,
 }
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}
