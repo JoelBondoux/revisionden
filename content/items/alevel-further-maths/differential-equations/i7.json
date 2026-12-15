@@ -641,5 +641,273 @@
         }
       ]
     }
+  },
+  {
+    "id": "alevel-fm-i7-0010",
+    "topic": "alevel-fm-core-i7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 300,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -25x. Find the general solution. Give x in terms of t, using A and B for the arbitrary constants.",
+    "answer": {
+      "expression": "A*cos(5*t) + B*sin(5*t)",
+      "subject": "x"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": ["1", "0", "25"],
+      "variable": "t",
+      "dependent": "x"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for ω = 5",
+      "M1 for a solution in cos 5t and sin 5t",
+      "A1 for the general solution with two arbitrary constants"
+    ],
+    "explanation": "Compare with d²x/dt² = -ω²x: ω² = 25, so ω = 5. The general solution of simple harmonic motion is x = A cos ωt + B sin ωt, so x = A cos 5t + B sin 5t.",
+    "hint": "Compare with d²x/dt² = -ω²x to find ω. The general solution uses the cosine and the sine of ωt.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). Substituting the key into the equation gives 0 for every A and B, and the two functions they multiply are independent (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:29Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0011",
+    "topic": "alevel-fm-core-i7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 300,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -4x. When t = 0, x = 0 and dx/dt = 6. Find x in terms of t.",
+    "answer": {
+      "expression": "3*sin(2*t)",
+      "subject": "x"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": ["1", "0", "4"],
+      "variable": "t",
+      "dependent": "x",
+      "conditions": [
+        {
+          "at": "0",
+          "value": "0"
+        },
+        {
+          "at": "0",
+          "gradient": "6"
+        }
+      ]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for ω from the equation",
+      "M1 for the general solution in cos ωt and sin ωt",
+      "M1 for using both starting conditions",
+      "A1 for the particular solution"
+    ],
+    "explanation": "Here ω² = 4, so ω = 2 and x = A cos 2t + B sin 2t. At t = 0, x = 0 gives A = 0. Then dx/dt = 2B cos 2t, which is 2B at t = 0, so 2B = 6 and B = 3. So x = 3 sin 2t.",
+    "hint": "Write the general solution with cos ωt and sin ωt. Use the starting displacement, then differentiate and use the starting velocity.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). Substituting the key into the equation gives 0 and it meets both conditions (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:30Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i7-0012",
+    "topic": "alevel-fm-core-i7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-i7-lp-general-solution",
+    "expected_seconds": 300,
+    "prompt": "A particle moves so that its displacement x metres at time t seconds satisfies d²x/dt² = -9x. When t = 0, x = 2 and the particle is at rest. Find x in terms of t.",
+    "answer": {
+      "expression": "2*cos(3*t)",
+      "subject": "x"
+    },
+    "verify": {
+      "method": "second_order_equation",
+      "coefficients": ["1", "0", "9"],
+      "variable": "t",
+      "dependent": "x",
+      "conditions": [
+        {
+          "at": "0",
+          "value": "2"
+        },
+        {
+          "at": "0",
+          "gradient": "0"
+        }
+      ]
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for ω from the equation",
+      "M1 for the general solution in cos ωt and sin ωt",
+      "M1 for using both starting conditions",
+      "A1 for the particular solution"
+    ],
+    "explanation": "Here ω² = 9, so ω = 3 and x = A cos 3t + B sin 3t. At t = 0, x = 2 gives A = 2. At rest means dx/dt = 0: dx/dt = -3A sin 3t + 3B cos 3t, which is 3B at t = 0, so B = 0. So x = 2 cos 3t.",
+    "hint": "Write the general solution with cos ωt and sin ωt. \"At rest\" means dx/dt = 0 at that time.",
+    "relies_on": ["alevel-further-maths-result-simple-harmonic-motion"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I7 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+        "quote": "Solve the equation for simple harmonic motion",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-15",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I7). Substituting the key into the equation gives 0 and it meets both conditions (checked with a computer algebra system when the item was written). The maths engine puts the typed answer into the equation from the verify block; no value is typed in for it.",
+          "at": "2026-12-15T03:50:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T03:56:31Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-15T03:57:23Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (second_order_equation)",
+          "at": "2026-12-15T03:57:23Z"
+        }
+      ]
+    }
   }
 ]
