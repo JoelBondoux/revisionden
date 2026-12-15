@@ -57,3 +57,53 @@ describe('GCSE physics kinetic energy items, as a student types the answer', () 
     expect('tolerance' in energy!.answer).toBe(false);
   });
 });
+
+// Owner ruling (2026-12-15, F53): where a question asks for "the deceleration", the positive
+// number is right, and the same number with a minus sign is also right, with a note. Finding
+// the distance or the initial velocity stays strict: a negative answer there is wrong.
+describe('GCSE physics braking items, as a student types the answer', () => {
+  const note = 'A deceleration is written as a positive number: 4 m/s², not −4 m/s².';
+  const deceleration = load('gcse-physics-3-4-4-braking-to-rest-find-deceleration').find(
+    (item) => item.answer.value === '4',
+  );
+  const distance = load('gcse-physics-3-4-4-braking-to-rest-find-distance').find(
+    (item) => item.answer.value === '9',
+  );
+
+  it('has a committed find-deceleration item stored as 4 m/s² that also accepts -4', () => {
+    expect(deceleration?.answer).toEqual({
+      value: '4',
+      unit: 'm/s²',
+      also_accept: [{ value: '-4', note }],
+    });
+  });
+
+  it.each(['4', '4.0', ' 4 ', '4 m/s²', '4m/s²'])(
+    'marks a deceleration of 4 m/s² right, with no note, when typed as "%s"',
+    (typed) => {
+      expect(markNumeric(deceleration!.answer, typed)).toEqual({ correct: true, score: 1 });
+    },
+  );
+
+  it.each(['-4', '−4', '-4.0', ' -4 ', '-4 m/s²', '−4 m/s²'])(
+    'marks it right with the note when typed with a minus sign as "%s"',
+    (typed) => {
+      expect(markNumeric(deceleration!.answer, typed)).toEqual({ correct: true, score: 1, note });
+    },
+  );
+
+  it.each(['-40', '40', '0', '-0', '', '--4', '4-', '-3.9', 'minus four', '1/0', 'NaN'])(
+    'still marks it wrong when typed as "%s"',
+    (typed) => {
+      expect(right(deceleration!, typed)).toBe(false);
+    },
+  );
+
+  it('has a committed find-distance item of 9 m that accepts nothing else', () => {
+    expect(distance?.answer).toEqual({ value: '9', unit: 'm' });
+  });
+
+  it.each(['-9', '−9', '-9 m'])('marks a distance of 9 m wrong when typed as "%s"', (typed) => {
+    expect(right(distance!, typed)).toBe(false);
+  });
+});

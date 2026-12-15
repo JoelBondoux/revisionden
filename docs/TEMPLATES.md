@@ -835,8 +835,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 96 templates
-     and 480 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 97 templates
+     and 485 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -902,18 +902,22 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   Braking to rest (`services/maths/app/templates/gcse_physics_braking.py`, 2026-12-15): a car
   brakes with a uniform deceleration until it comes to rest. The same DfE equation with a final
   velocity of zero and a negative acceleration (the deceleration definition) gives initial
-  velocity² = 2 × deceleration × distance. Two ways of asking: the distance the car travels
-  while braking (difficulty 3) and the initial velocity by an exact square root (4, three
-  marks). Initial velocity 4 to 30 m/s, deceleration 1 to 8 m/s² (given as a positive number),
+  velocity² = 2 × deceleration × distance. Three ways of asking: the distance the car travels
+  while braking (difficulty 3), the initial velocity by an exact square root (4, three
+  marks) and the deceleration (3). Initial velocity 4 to 30 m/s, deceleration 1 to 8 m/s² (given as a positive number),
   distance a whole number of metres from 4 to 200. The question never shows a zero or a minus
   sign; the working explains both. No answer is 2 or a number the question gives, the
   answers within a template are all different, and no question is another one run backwards
   (a later template refuses the pairs of numbers the family's earlier items use). A
-  deceleration appears in at most two of a template's items. One look-alike family (`braking-to-rest`), 2
-  templates, 10 items on leaf `gcse-physics-3-4-4`. Each item relies on two results: the
+  deceleration appears in at most two of a template's items. One look-alike family (`braking-to-rest`), 3
+  templates, 15 items on leaf `gcse-physics-3-4-4`. Each item relies on two results: the
   uniform-acceleration equation and the deceleration definition (owner-approved). Finding
-  the deceleration is not built: by the owner's ruling (2026-12-15) an answer of −4 m/s² must
-  be marked right with a note, which the marker cannot do yet.
+  the deceleration (owner's ruling, 2026-12-15): the answer is stored as a positive number
+  and the item lists the same number with a minus sign in `answer.also_accept` (F53), so
+  −4 m/s² is also marked right, with the note "A deceleration is written as a positive
+  number: 4 m/s², not −4 m/s²." The second check allows exactly that one extra value and
+  that note, and none on the other two templates. These questions never give the same
+  number twice, and an initial velocity appears in at most two of them.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
