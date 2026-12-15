@@ -489,7 +489,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the initial velocity by an exact square root (4, three marks). Initial velocity 4 to 30 m/s,
   deceleration 1 to 8 m/s² given as a positive number, distance 4 to 200 m, whole numbers,
   nothing rounded; no zero or minus sign in a question; no answer is 2 or a number its question
-  gives; answers within a template all differ. Owner ruling (2026-12-15, relayed by the lead):
+  gives; answers within a template all differ; no question is another of the family run
+  backwards (a later template refuses the number pairs earlier items use). Owner ruling (2026-12-15, relayed by the lead):
   where a question asks for "the deceleration", 4 m/s² is right and −4 m/s² is also right,
   with the note "A deceleration is written as a positive number: 4 m/s², not −4 m/s²."; a
   positive answer is required only where the question asks for the magnitude or size. The

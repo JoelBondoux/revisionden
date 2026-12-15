@@ -71,7 +71,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-braking-to-rest-find-initial-velocity v1",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Generated from template gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -79,7 +79,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -87,7 +87,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:27Z",
+          "at": "2026-12-15T17:56:06Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -95,7 +95,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:28Z",
+          "at": "2026-12-15T17:56:07Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -108,14 +108,14 @@
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-4-lp-braking-to-rest-rearrange",
     "expected_seconds": 150,
-    "prompt": "A car travelling along a straight road brakes with a uniform deceleration of 3 m/s² and comes to rest after travelling 96 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).",
+    "prompt": "A car travelling along a straight road brakes with a uniform deceleration of 1 m/s² and comes to rest after travelling 32 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).",
     "look_alike": "braking-to-rest",
-    "answer": { "value": "24", "unit": "m/s" },
-    "verify": { "expression": "sqrt(2 * 3 * 96)" },
+    "answer": { "value": "8", "unit": "m/s" },
+    "verify": { "expression": "sqrt(2 * 1 * 32)" },
     "marks": 3,
-    "mark_scheme": ["M1 for 2 × 3 × 96", "M1 for √576", "A1 for 24"],
+    "mark_scheme": ["M1 for 2 × 1 × 32", "M1 for √64", "A1 for 8"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 3 × 96 = 576, so initial velocity = √576 = 24 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 1 × 32 = 64, so initial velocity = √64 = 8 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
     "tags": ["calculation", "rearrange"],
@@ -173,7 +173,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-braking-to-rest-find-initial-velocity v1",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Generated from template gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -181,7 +181,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -189,7 +189,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:28Z",
+          "at": "2026-12-15T17:56:08Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -197,7 +197,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:30Z",
+          "at": "2026-12-15T17:56:09Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -275,7 +275,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-braking-to-rest-find-initial-velocity v1",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Generated from template gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -283,7 +283,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -291,7 +291,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:31Z",
+          "at": "2026-12-15T17:56:10Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -299,7 +299,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:32Z",
+          "at": "2026-12-15T17:56:11Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -377,7 +377,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-braking-to-rest-find-initial-velocity v1",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Generated from template gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -385,7 +385,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -393,7 +393,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:33Z",
+          "at": "2026-12-15T17:56:12Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -401,7 +401,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:34Z",
+          "at": "2026-12-15T17:56:13Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -479,7 +479,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-braking-to-rest-find-initial-velocity v1",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Generated from template gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -487,7 +487,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T17:17:57Z",
+          "at": "2026-12-15T17:55:39Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -495,7 +495,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:35Z",
+          "at": "2026-12-15T17:56:13Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -503,7 +503,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:18:36Z",
+          "at": "2026-12-15T17:56:15Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

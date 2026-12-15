@@ -23,7 +23,7 @@ root a search through the allowed velocities for the one whose square fits.
 import re
 from dataclasses import dataclass
 
-from app.templates.core import IntParam, Rule, Template
+from app.templates.core import IntParam, Rule, Template, draw_params, generate
 from app.templates.gcse_physics import Source, _leaf, _result, _times
 
 _WHOLE = r"[1-9]\d*"
@@ -54,6 +54,7 @@ class Braking:
     top_deceleration: int = 8
     low_distance: int = 4
     top_distance: int = 200
+    count: int = 5  # how many items each way of asking gets
 
     def __post_init__(self):
         if self.top_velocity * self.top_deceleration > _MOST:
@@ -104,7 +105,9 @@ def _pattern(sentence: str) -> re.Pattern:
     return re.compile(escaped)
 
 
-def _template(rel: Braking, unknown: str) -> Template:
+def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Template:
+    """``taken`` holds the (initial velocity, deceleration) pairs the family's earlier items
+    use: this template never draws them, so no question is another one run backwards."""
     src = _source(rel)
     name, unit, unit_words, kind = _ASKED[unknown]
     sentence = rel.ask[unknown] + f" Give your answer in {unit_words}."
@@ -193,13 +196,15 @@ def _template(rel: Braking, unknown: str) -> Template:
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
         citations=src.citations,
         params=rel.params(),
-        rules=(Rule("the car stops over a whole number of metres, and the answer is neither 2 "
-                    "nor a number in the question", lambda p: rel.allows(p, unknown)),),
+        rules=(Rule("the car stops over a whole number of metres, the answer is neither 2 nor "
+                    "a number in the question, and the family has not used these numbers",
+                    lambda p: rel.allows(p, unknown) and (p["u"], p["d"]) not in taken),),
         write=write,
         recheck=recheck,
         tags=("calculation", "rearrange"),
         look_alike=rel.family,
         distinct_answers=True,
+        count=rel.count,
     )
 
 
@@ -217,4 +222,19 @@ BRAKING = Braking(
     },
 )
 
-TEMPLATES = [_template(BRAKING, unknown) for unknown in ("s", "u")]
+
+
+def _family(rel: Braking) -> list[Template]:
+    """The family's templates, each refusing the draws its earlier ones' items use. The items
+    are worked out here once (a few per template) only to learn which draws they take."""
+    templates, taken = [], set()
+    for unknown in rel.ask:
+        template = _template(rel, unknown, frozenset(taken))
+        templates.append(template)
+        for item in generate(template, rel.count, "2026-12-15T00:00:00Z"):
+            p = draw_params(template, item["template"]["seed"])
+            taken.add((p["u"], p["d"]))
+    return templates
+
+
+TEMPLATES = _family(BRAKING)

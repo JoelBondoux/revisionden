@@ -170,6 +170,26 @@ def test_the_answers_within_a_template_are_all_different(template):
     assert len(set(answers)) == COURSE.count, answers
 
 
+def test_no_question_is_another_one_of_the_family_run_backwards():
+    """24 m/s and 3 m/s² giving 96 m, then 3 m/s² and 96 m giving 24 m/s, would feel like the
+    same question twice (lead, 2026-12-15): the family never uses a pair of numbers twice."""
+    used = []
+    for template in TEMPLATES:
+        assert template.count == COURSE.count == BRAKING.count
+        for item in generate(template, COURSE.count, NOW):
+            p = draw_params(template, item["template"]["seed"])
+            used.append((p["u"], p["d"], BRAKING.distance(p)))
+    assert len(used) == len(set(used)) == 2 * COURSE.count, used
+    # The later template refuses the earlier one's draws outright, at any seed.
+    taken = {(u, d) for u, d, _ in used[:COURSE.count]}
+    for seed in range(1, 200):
+        p = draw_params(FIND_VELOCITY, seed)
+        assert (p["u"], p["d"]) not in taken
+    for u, d in taken:
+        assert not FIND_VELOCITY.rules[0].holds({"u": u, "d": d})
+        assert FIND_DISTANCE.rules[0].holds({"u": u, "d": d})
+
+
 def test_the_working_shows_why_the_signs_cancel():
     distance = FIND_DISTANCE.write({"u": 12, "d": 4})
     assert distance["prompt"] == (

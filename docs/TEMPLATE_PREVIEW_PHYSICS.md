@@ -4002,12 +4002,12 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (3):** M1 for 2 × 6 × 75; M1 for √900; A1 for 30
 - Seed 1, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 2. A car travelling along a straight road brakes with a uniform deceleration of 3 m/s² and comes to rest after travelling 96 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+### 2. A car travelling along a straight road brakes with a uniform deceleration of 1 m/s² and comes to rest after travelling 32 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
-- **Answer:** 24 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 3 × 96 = 576, so initial velocity = √576 = 24 m/s.
+- **Answer:** 8 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 1 × 32 = 64, so initial velocity = √64 = 8 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
-- **Marks (3):** M1 for 2 × 3 × 96; M1 for √576; A1 for 24
+- **Marks (3):** M1 for 2 × 1 × 32; M1 for √64; A1 for 8
 - Seed 2, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A car travelling along a straight road brakes with a uniform deceleration of 2 m/s² and comes to rest after travelling 9 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
