@@ -18,6 +18,7 @@ import {
   meetsRounding,
   roundingOf,
   indexForm,
+  percentAsDecimal,
   inForm,
   standardForm,
   withoutSubject,
@@ -119,11 +120,20 @@ export interface NumericKey extends Rounding {
   form?: AnswerForm;
 }
 
+/** F51: whether a numeric answer is a proportion, a plain number from 0 to 1 inclusive. */
+function isProportion(value: string): boolean {
+  const n = parseNumber(value);
+  return n !== null && n >= 0 && n <= 1;
+}
+
 export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
   if (typeof raw !== 'string' || raw.trim() === '') return wrong;
-  const answer = withoutThousands(
+  const typed = withoutThousands(
     withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit),
   );
+  // F51: a decimal answer from 0 to 1 with no unit may be typed as a percentage ("80%" for 0.8).
+  const asDecimal = !key.unit && !key.form && isProportion(key.value) && percentAsDecimal(typed);
+  const answer = asDecimal || typed;
   if (key.form && !inForm(answer, key.form)) return wrong;
   if (key.form === 'index_form') {
     const expected = indexForm(key.value) ?? (/^\d+$/.test(key.value) ? BigInt(key.value) : null);

@@ -157,7 +157,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 360 draft template items from 72 templates (20 two-factor relations, each asked three ways). Batch 1:
+- 410 draft template items from 82 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -172,7 +172,12 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   and no planet named. Three-factor batch (2026-12-15): gravitational potential energy = mass ×
   height × gravitational field strength, asked four ways, whole numbers only; then change in thermal energy = mass × specific heat
   capacity × change in temperature, with no material named; then force on a conductor =
-  magnetic flux density × current × length (Higher), always at right angles to the field. `docs/TEMPLATES.md`, preview
+  magnetic flux density × current × length (Higher), always at right angles to the field;
+  then pressure due to a column of liquid = height × density × gravitational field strength
+  (Higher, separate-only), with no liquid and no planet named. Efficiency (2026-12-15):
+  efficiency = output energy transfer ÷ input energy transfer, the efficiency as a decimal
+  with no unit. Squared-term shape (2026-12-15): kinetic energy = 0.5 × mass × speed², asked
+  three ways, the speed found by an exact square root. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.

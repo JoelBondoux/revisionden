@@ -2522,6 +2522,132 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (2):** M1 for 420 ÷ 20; A1 for 21
 - Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
+## gcse-physics-1-2-4-efficiency-find-output-energy-transfer (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an efficiency of 0.5. Its input energy transfer is 370 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 185 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.5 × 370 = 185 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.5 × 370; A1 for 185
+- Seed 1, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A machine has an efficiency of 0.8. Its input energy transfer is 410 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 328 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.8 × 410 = 328 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.8 × 410; A1 for 328
+- Seed 2, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A machine has an efficiency of 0.3. Its input energy transfer is 70 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 21 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.3 × 70 = 21 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.3 × 70; A1 for 21
+- Seed 3, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A machine has an efficiency of 0.3. Its input energy transfer is 340 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 102 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.3 × 340 = 102 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.3 × 340; A1 for 102
+- Seed 4, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A machine has an efficiency of 0.6. Its input energy transfer is 200 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 120 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.6 × 200 = 120 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.6 × 200; A1 for 120
+- Seed 5, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-2-4-efficiency-find-efficiency (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an input energy transfer of 160 J and an output energy transfer of 128 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.8
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 128 ÷ 160 = 0.8.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 128 ÷ 160; A1 for 0.8
+- Seed 1, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. A machine has an input energy transfer of 240 J and an output energy transfer of 96 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.4
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 96 ÷ 240 = 0.4.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 96 ÷ 240; A1 for 0.4
+- Seed 2, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. A machine has an input energy transfer of 110 J and an output energy transfer of 66 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.6
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 66 ÷ 110 = 0.6.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 66 ÷ 110; A1 for 0.6
+- Seed 3, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. A machine has an input energy transfer of 120 J and an output energy transfer of 48 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.4
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 48 ÷ 120 = 0.4.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 48 ÷ 120; A1 for 0.4
+- Seed 4, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. A machine has an input energy transfer of 240 J and an output energy transfer of 72 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.3
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 72 ÷ 240 = 0.3.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 72 ÷ 240; A1 for 0.3
+- Seed 5, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-physics-1-2-4-efficiency-find-input-energy-transfer (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an efficiency of 0.8. Its output energy transfer is 328 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 410 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 328 ÷ 0.8 = 410 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 328 ÷ 0.8; A1 for 410
+- Seed 1, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A machine has an efficiency of 0.1. Its output energy transfer is 22 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 220 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 22 ÷ 0.1 = 220 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 22 ÷ 0.1; A1 for 220
+- Seed 2, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A machine has an efficiency of 0.8. Its output energy transfer is 64 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 80 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 64 ÷ 0.8 = 80 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 64 ÷ 0.8; A1 for 80
+- Seed 3, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A machine has an efficiency of 0.7. Its output energy transfer is 63 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 90 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 63 ÷ 0.7 = 90 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 63 ÷ 0.7; A1 for 90
+- Seed 4, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A machine has an efficiency of 0.1. Its output energy transfer is 50 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 500 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 50 ÷ 0.1 = 500 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 50 ÷ 0.1; A1 for 500
+- Seed 5, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
 ## gcse-physics-1-1-1-gpe-find-gravitational-potential-energy (gcse-physics-1-1-1, 5 questions)
 
 ### 1. On a planet, an object of mass 2 kg is raised through a height of 10 m. The gravitational field strength is 12 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
@@ -3025,3 +3151,297 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
 - **Marks (2):** M1 for 2.52 ÷ (0.4 × 9); A1 for 0.7
 - Seed 6, difficulty 3, `gcse-physics-7-2-4-t-conductor-find-length-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-pressure (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, a column of liquid is 11 m high. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 8 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 114400 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 11 × 1300 × 8 = 114400 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 11 × 1300 × 8; A1 for 114400
+- Seed 1, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, a column of liquid is 12 m high. The density of the liquid is 900 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 43200 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 12 × 900 × 4 = 43200 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 12 × 900 × 4; A1 for 43200
+- Seed 2, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, a column of liquid is 5 m high. The density of the liquid is 800 kg/m³ and the gravitational field strength is 20 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 80000 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 5 × 800 × 20 = 80000 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 5 × 800 × 20; A1 for 80000
+- Seed 3, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, a column of liquid is 8 m high. The density of the liquid is 800 kg/m³ and the gravitational field strength is 8 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 51200 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 8 × 800 × 8 = 51200 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 8 × 800 × 8; A1 for 51200
+- Seed 4, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, a column of liquid is 4 m high. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 20800 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 4 × 1300 × 4 = 20800 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 4 × 1300 × 4; A1 for 20800
+- Seed 5, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-height (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid is 52000 Pa. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 10 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 52000 ÷ (1300 × 4) = 10 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 52000 ÷ (1300 × 4); A1 for 10
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid is 72000 Pa. The density of the liquid is 1200 kg/m³ and the gravitational field strength is 20 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 72000 ÷ (1200 × 20) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 72000 ÷ (1200 × 20); A1 for 3
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid is 43200 Pa. The density of the liquid is 900 kg/m³ and the gravitational field strength is 16 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 43200 ÷ (900 × 16) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 43200 ÷ (900 × 16); A1 for 3
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid is 115200 Pa. The density of the liquid is 900 kg/m³ and the gravitational field strength is 16 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 8 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 115200 ÷ (900 × 16) = 8 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 115200 ÷ (900 × 16); A1 for 8
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid is 36000 Pa. The density of the liquid is 1200 kg/m³ and the gravitational field strength is 10 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 36000 ÷ (1200 × 10) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 36000 ÷ (1200 × 10); A1 for 3
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-density (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid 3 m high is 54000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1000 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (3 × 18) = 1000 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 54000 ÷ (3 × 18); A1 for 1000
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid 7 m high is 46200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 46200 ÷ (7 × 6) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 46200 ÷ (7 × 6); A1 for 1100
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid 5 m high is 99000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 99000 ÷ (5 × 18) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 99000 ÷ (5 × 18); A1 for 1100
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid 2 m high is 13200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 13200 ÷ (2 × 6) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 13200 ÷ (2 × 6); A1 for 1100
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid 9 m high is 54000 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1000 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (9 × 6) = 1000 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 54000 ÷ (9 × 6); A1 for 1000
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-gravitational-field-strength (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid 12 m high is 19200 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 19200 ÷ (12 × 800) = 2 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 19200 ÷ (12 × 800); A1 for 2
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid 6 m high is 9600 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 9600 ÷ (6 × 800) = 2 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 9600 ÷ (6 × 800); A1 for 2
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid 9 m high is 108000 Pa. The density of the liquid is 1200 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 10 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 108000 ÷ (9 × 1200) = 10 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 108000 ÷ (9 × 1200); A1 for 10
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid 11 m high is 140800 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 16 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 140800 ÷ (11 × 800) = 16 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 140800 ÷ (11 × 800); A1 for 16
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid 2 m high is 26400 Pa. The density of the liquid is 1100 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 12 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 26400 ÷ (2 × 1100) = 12 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 26400 ÷ (2 × 1100); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 12 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 864 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 12 × 12² = 864 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 12 × 12²; A1 for 864
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 13 kg moves at a speed of 3 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 58.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 13 × 3² = 58.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 13 × 3²; A1 for 58.5
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 9 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 112.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 5² = 112.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 5²; A1 for 112.5
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 9 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 648 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 12² = 648 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 12²; A1 for 648
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 15 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 187.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 15 × 5² = 187.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 15 × 5²; A1 for 187.5
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-mass (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley moving at a speed of 9 m/s has a kinetic energy of 688.5 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 17 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 688.5 ÷ (0.5 × 9²) = 17 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 688.5 ÷ (0.5 × 9²); A1 for 17
+- Seed 1, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley moving at a speed of 9 m/s has a kinetic energy of 567 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 567 ÷ (0.5 × 9²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 567 ÷ (0.5 × 9²); A1 for 14
+- Seed 2, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley moving at a speed of 2 m/s has a kinetic energy of 28 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 28 ÷ (0.5 × 2²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 28 ÷ (0.5 × 2²); A1 for 14
+- Seed 3, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley moving at a speed of 9 m/s has a kinetic energy of 729 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 18 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 729 ÷ (0.5 × 9²) = 18 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 729 ÷ (0.5 × 9²); A1 for 18
+- Seed 4, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley moving at a speed of 7 m/s has a kinetic energy of 49 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 2 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 49 ÷ (0.5 × 7²) = 2 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 49 ÷ (0.5 × 7²); A1 for 2
+- Seed 5, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-speed (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 8 kg has a kinetic energy of 576 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 12 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 576 ÷ (0.5 × 8) = 144, so speed = √144 = 12 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 576 ÷ (0.5 × 8); M1 for √144; A1 for 12
+- Seed 1, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 18 kg has a kinetic energy of 729 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 9 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 729 ÷ (0.5 × 18) = 81, so speed = √81 = 9 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 729 ÷ (0.5 × 18); M1 for √81; A1 for 9
+- Seed 2, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 19 kg has a kinetic energy of 237.5 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 5 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 237.5 ÷ (0.5 × 19) = 25, so speed = √25 = 5 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 237.5 ÷ (0.5 × 19); M1 for √25; A1 for 5
+- Seed 3, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 18 kg has a kinetic energy of 81 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 3 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 81 ÷ (0.5 × 18) = 9, so speed = √9 = 3 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 81 ÷ (0.5 × 18); M1 for √9; A1 for 3
+- Seed 5, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 2 kg has a kinetic energy of 100 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 10 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 100 ÷ (0.5 × 2) = 100, so speed = √100 = 10 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 100 ÷ (0.5 × 2); M1 for √100; A1 for 10
+- Seed 6, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

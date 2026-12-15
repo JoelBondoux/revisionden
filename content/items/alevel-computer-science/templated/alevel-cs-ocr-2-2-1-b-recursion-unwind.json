@@ -1,0 +1,527 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-01",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 3)\n        print(n)\n    endif\nendprocedure\nup(9)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3, 6, 9"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-03",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 2)\n        print(n)\n    endif\nendprocedure\nup(8)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["2, 4, 6, 8"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 2) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 4, 6, 8.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-04",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 3)\n        print(n)\n    endif\nendprocedure\nup(13)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["1, 4, 7, 10, 13"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7, 10, 13.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-06",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 3)\n        print(n)\n    endif\nendprocedure\nup(7)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["1, 4, 7"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 1, 4, 7.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-07",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 3)\n        print(n)\n    endif\nendprocedure\nup(17)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["2, 5, 8, 11, 14, 17"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = -1, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 5, 8, 11, 14, 17.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-09",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 4)\n        print(n)\n    endif\nendprocedure\nup(18)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["2, 6, 10, 14, 18"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 4) before it prints, so nothing is printed until the call with n = -2, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 2, 6, 10, 14, 18.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 9 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 9) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-unwind-10",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-unwind",
+    "expected_seconds": 150,
+    "prompt": "In what order does this program print its numbers? Give them in order, separated by commas.",
+    "look_alike": "cs-recursion-unwind",
+    "code": "procedure up(n)\n    if n > 0 then\n        up(n - 3)\n        print(n)\n    endif\nendprocedure\nup(12)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3, 6, 9, 12"] },
+    "marks": 1,
+    "hint": "Each call makes its own call before it prints, so work out the deepest call first.",
+    "explanation": "Each call with n > 0 calls up(n - 3) before it prints, so nothing is printed until the call with n = 0, which is not more than 0, returns; the waiting calls then print on the way back, so the program prints 3, 6, 9, 12.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-unwind", "version": 1, "seed": 10 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-unwind v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-unwind (version 1, seed 10) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those numbers in that order, and the stopping test and step the explanation gives are right."
+        }
+      ]
+    }
+  }
+]
