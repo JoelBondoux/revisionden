@@ -1245,7 +1245,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (508 in all):
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (556 in all):
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1258,9 +1258,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; sequences
   and series (D1 to D6), 61 draft items in `content/items/alevel-maths/pure/sequences-series/`, 20
   learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
-  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each.
+  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each;
+  vectors (J1 to J5), 48 draft items in `content/items/alevel-maths/pure/vectors/`, 15 learning
+  points with at least 3 items each (the owner approved all 48 on 2026-12-15, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; 37 numeric
+  answers worked out by the engine in matrix mode
+  from the question's own vectors, 10 multiple choice items whose key the engine proves and whose
+  other options it proves false, 1 multiple choice item checked by the writer only; questions may
+  be written in i, j, k, but the engine reads an answer as a number or a column vector, so they ask
+  for a component, a magnitude, an angle or a choice; no blind answer, adversarial review or
+  fact-check has been run, as no spend is approved).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). 260 items list
+  checked by the maths engine from the question itself (none is author-checked). 298 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
@@ -1644,7 +1653,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,

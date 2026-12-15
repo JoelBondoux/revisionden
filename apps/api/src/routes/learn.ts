@@ -537,6 +537,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         ? {
             correctAnswer: correctAnswerText(row),
             ...(explanation ? { explanation } : {}),
+            // F53: an also-accepted answer's note, in Learn mode only (Test mode shows nothing).
+            ...(marked.note ? { note: marked.note } : {}),
             ...(marked.firstWrongLine !== undefined
               ? { firstWrongLine: marked.firstWrongLine }
               : {}),

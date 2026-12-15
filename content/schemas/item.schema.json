@@ -590,6 +590,25 @@
             },
             "form": {
               "$ref": "#/$defs/answer_form"
+            },
+            "also_accept": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["value", "note"],
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "note": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "description": "F53 (owner ruling): other values also marked right, with full marks, each with a short note shown with the mark in Learn mode (\"the deceleration\" stored as 4: -4 is also right). Read like value (unit, rounding, minus signs). For now each value must be exactly the negative of value."
             }
           },
           "not": {

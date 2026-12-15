@@ -84,6 +84,8 @@ function card(n: number, front: string, back: string, origin: Flashcard['origin'
 interface State {
   help: Record<string, MockHelp>;
   shaky: boolean;
+  /** F53: the note the next right answer comes with (an also-accepted answer). */
+  note: string | null;
   nextRewards: RewardCardResponse[];
   sessionCards: string[];
   xpToday: number;
@@ -109,6 +111,7 @@ const fresh = (): State => ({
   nextRewards: [],
   help: {},
   shaky: false,
+  note: null,
   choiceCard: false,
   programCard: false,
   programQuestion: false,
@@ -174,6 +177,11 @@ function takeRewards() {
   const earned = state.nextRewards;
   state.nextRewards = [];
   return earned;
+}
+
+/** F53: the next right answer matched an also-accepted value and comes with this note. */
+export function mockNextNote(note: string) {
+  state.note = note;
 }
 
 /** Puts the mock back to its starting point (called after each test). */
@@ -338,6 +346,7 @@ export const learnHandlers: RequestHandler[] = [
           : {
               correctAnswer: key.display,
               explanation: 'Demo explanation',
+              ...(correct && state.note ? { note: state.note } : {}),
               ...(working ? { firstWrongLine: correct ? null : 0 } : {}),
             },
       progress: progress(),
