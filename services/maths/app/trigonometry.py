@@ -482,7 +482,9 @@ def trig_solve(check: dict) -> str | None:
     if "ends" not in check and _near_an_end(check, solutions, steps):
         raise ValueError("a solution is within rounding of an end of the interval: say with "
                          "ends whether the ends are included")
-    if sorted(rounded) == sorted(_exact_decimal(g) for g in given):
+    written = [_exact_decimal(g) for g in given]
+    # An answer that is not a terminating decimal is not a rounded value (and does not sort).
+    if not any(g.is_nan() for g in written) and sorted(rounded) == sorted(written):
         return _certified(gap)
     return wrong
 

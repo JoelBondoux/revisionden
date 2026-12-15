@@ -1121,14 +1121,24 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Further Maths standard results (S7, lead ruling 2026-12-11): **no Further Maths item
-  leaves draft until every standard result it rests on is verified.** 60 results for strands B
-  to H are declared once in `content/standard-results/alevel-further-maths.json`, and each of
-  the 488 draft items names the ones it uses in `relies_on` (the map from learning point to
+  leaves draft until every standard result it rests on is verified.** 67 results for strands B
+  to I are declared once in `content/standard-results/alevel-further-maths.json`, and each of
+  the 553 draft items names the ones it uses in `relies_on` (the map from learning point to
   results is `scripts/content/further-maths-relies.json`; a test fails on any item that differs
-  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 16 definition, 23
+  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 18 definition, 28
   fact-check. None is verified: the list has not been signed off by the owner, and the quote and
   fact-check routes need model checks that have not been run (no model-paid run without a
   recorded owner approval).
+- A-Level Further Maths items, differential equations (S7, 2026-12-11): 65 draft items for I1 to
+  I9 in `content/items/alevel-further-maths/differential-equations/`, 19 learning points, each
+  item with a hint and an explanation. The 20 first order items are checked by the maths engine
+  substituting the answer into the equation. The second order topics are only partly
+  engine-checked (they were written before the engine's second order and coupled checks, and
+  none asks for a typed solution; typed items that use those checks follow separately): 4 auxiliary equations are solved by the
+  engine, 20 numeric answers are arithmetic it evaluates, and 21 multiple-choice items are
+  listed for individual review. Every key was checked with a computer algebra system when
+  written. No blind answer, adversarial review or fact check was run. Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
   `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
   hint and an explanation. For all 52 the maths engine differentiates or integrates the function
@@ -1523,6 +1533,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   is made in floating point. Before that, those content checks read decimals as floating point
   and could refuse a correct decimal key; live marking was not affected (it already read
   exactly). Rounding is unchanged: the exact value, half up.
+- Rounding is exact (S6, 2026-12-15, `content_check._rounded` in `services/maths`, the one rounding
+  rule for `value`, every A-Level method, `complex_value`, `matrix_value`, `roots_value` and
+  `trig_solve`). Before, the value was read to 50 significant figures and then rounded, so a value
+  off a rounding boundary by less than that (1/2 - 10^-80 to 0 places) was rounded the wrong way,
+  and an answer of more than 28 figures could not be compared. Now a fraction is rounded in whole
+  number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures SymPy
+  confirms are right, and to more of them (up to 2,000) until what is unknown is smaller than its
+  distance from a boundary; a value exactly on a boundary without looking it is simplified first;
+  one that still cannot be decided, or cannot be worked out (a hidden zero), is an error.
+  Significant figures find the first figure exactly. The answer is read to every digit it has, with
+  no fixed precision (an answer that is not a terminating decimal, 1/3, is never a rounded value); a
+  number of more than 4,300 digits cannot be written out and is an error. Half still rounds away
+  from zero. A `tolerance` is not rounding and is unchanged. Live marking of a number compares what
+  is typed with the stored answer and does not round, so it is not affected.
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
   blind check. A number answer whose question names a letter that is not the answer may instead
@@ -1808,6 +1832,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts. The owner
   approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest
   of the verification pipeline runs.
+- A-Level CS further binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has six families, adding
+  `twos-missing-subtrahend` (which 8-bit two's complement number X minus it gives R; declares
+  `TWOS_NEGATE`) and `binary-borrows` (how many columns borrow in an unsigned subtraction; no
+  facts), each its own family (`cs-twos-missing-subtrahend`, `cs-bin-borrows`); 14 draft items.
+  The 14 owner-approved 1.4.1 (d) items (2026-12-15) are unchanged. The engine gains
+  `bases.subtract_unsigned`.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
