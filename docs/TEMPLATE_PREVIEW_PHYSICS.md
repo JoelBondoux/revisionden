@@ -3025,3 +3025,171 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation force = magnetic flux density × current × length, then rearrange it to make length the subject.
 - **Marks (2):** M1 for 2.52 ÷ (0.4 × 9); A1 for 0.7
 - Seed 6, difficulty 3, `gcse-physics-7-2-4-t-conductor-find-length-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-pressure (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, a column of liquid is 11 m high. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 8 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 114400 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 11 × 1300 × 8 = 114400 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 11 × 1300 × 8; A1 for 114400
+- Seed 1, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, a column of liquid is 12 m high. The density of the liquid is 900 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 43200 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 12 × 900 × 4 = 43200 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 12 × 900 × 4; A1 for 43200
+- Seed 2, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, a column of liquid is 5 m high. The density of the liquid is 800 kg/m³ and the gravitational field strength is 20 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 80000 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 5 × 800 × 20 = 80000 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 5 × 800 × 20; A1 for 80000
+- Seed 3, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, a column of liquid is 8 m high. The density of the liquid is 800 kg/m³ and the gravitational field strength is 8 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 51200 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 8 × 800 × 8 = 51200 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 8 × 800 × 8; A1 for 51200
+- Seed 4, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, a column of liquid is 4 m high. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the pressure due to the column of liquid. Give your answer in pascals (Pa).
+
+- **Answer:** 20800 Pa
+- **Explanation:** Pressure = height × density × gravitational field strength = 4 × 1300 × 4 = 20800 Pa.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength.
+- **Marks (2):** M1 for 4 × 1300 × 4; A1 for 20800
+- Seed 5, difficulty 1, `gcse-physics-2-5-3-t-liquid-pressure-find-pressure-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-height (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid is 52000 Pa. The density of the liquid is 1300 kg/m³ and the gravitational field strength is 4 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 10 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 52000 ÷ (1300 × 4) = 10 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 52000 ÷ (1300 × 4); A1 for 10
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid is 72000 Pa. The density of the liquid is 1200 kg/m³ and the gravitational field strength is 20 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 72000 ÷ (1200 × 20) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 72000 ÷ (1200 × 20); A1 for 3
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid is 43200 Pa. The density of the liquid is 900 kg/m³ and the gravitational field strength is 16 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 43200 ÷ (900 × 16) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 43200 ÷ (900 × 16); A1 for 3
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid is 115200 Pa. The density of the liquid is 900 kg/m³ and the gravitational field strength is 16 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 8 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 115200 ÷ (900 × 16) = 8 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 115200 ÷ (900 × 16); A1 for 8
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid is 36000 Pa. The density of the liquid is 1200 kg/m³ and the gravitational field strength is 10 N/kg. Calculate the height of the column. Give your answer in metres (m).
+
+- **Answer:** 3 m
+- **Explanation:** Pressure = height × density × gravitational field strength, so height = pressure ÷ (density × gravitational field strength) = 36000 ÷ (1200 × 10) = 3 m.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make height the subject.
+- **Marks (2):** M1 for 36000 ÷ (1200 × 10); A1 for 3
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-height-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-density (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid 3 m high is 54000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1000 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (3 × 18) = 1000 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 54000 ÷ (3 × 18); A1 for 1000
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid 7 m high is 46200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 46200 ÷ (7 × 6) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 46200 ÷ (7 × 6); A1 for 1100
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid 5 m high is 99000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 99000 ÷ (5 × 18) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 99000 ÷ (5 × 18); A1 for 1100
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid 2 m high is 13200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1100 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 13200 ÷ (2 × 6) = 1100 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 13200 ÷ (2 × 6); A1 for 1100
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid 9 m high is 54000 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).
+
+- **Answer:** 1000 kg/m³
+- **Explanation:** Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (9 × 6) = 1000 kg/m³.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.
+- **Marks (2):** M1 for 54000 ÷ (9 × 6); A1 for 1000
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-density-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-5-3-liquid-pressure-find-gravitational-field-strength (gcse-physics-2-5-3, 5 questions)
+
+### 1. On a planet, the pressure due to a column of liquid 12 m high is 19200 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 19200 ÷ (12 × 800) = 2 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 19200 ÷ (12 × 800); A1 for 2
+- Seed 1, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. On a planet, the pressure due to a column of liquid 6 m high is 9600 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 2 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 9600 ÷ (6 × 800) = 2 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 9600 ÷ (6 × 800); A1 for 2
+- Seed 2, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. On a planet, the pressure due to a column of liquid 9 m high is 108000 Pa. The density of the liquid is 1200 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 10 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 108000 ÷ (9 × 1200) = 10 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 108000 ÷ (9 × 1200); A1 for 10
+- Seed 3, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. On a planet, the pressure due to a column of liquid 11 m high is 140800 Pa. The density of the liquid is 800 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 16 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 140800 ÷ (11 × 800) = 16 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 140800 ÷ (11 × 800); A1 for 16
+- Seed 4, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. On a planet, the pressure due to a column of liquid 2 m high is 26400 Pa. The density of the liquid is 1100 kg/m³. Calculate the gravitational field strength. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 12 N/kg
+- **Explanation:** Pressure = height × density × gravitational field strength, so gravitational field strength = pressure ÷ (height × density) = 26400 ÷ (2 × 1100) = 12 N/kg.
+- **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 26400 ÷ (2 × 1100); A1 for 12
+- Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

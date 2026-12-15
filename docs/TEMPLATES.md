@@ -566,6 +566,22 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
 
+Further recursion forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening, and declares its facts (two declare
+the new `CALL_FACT`: a subroutine waits for a call it makes to return, then carries on):
+
+- `recursion-never-stops` (`cs-recursion-never-stops`): "Which of the calls f(11), f(14) and
+  f(21) never reaches its base case?" for a function whose base case tests n == base and whose
+  recursive call takes k off n. The engine runs each call and exactly one ends in its "too many
+  nested calls" error; the recheck decides by remainders instead and checks each path of n the
+  explanation follows.
+- `recursion-waiting-calls` (`cs-recursion-waiting`): which calls are still waiting when the call
+  that reaches the base case starts. The engine traces the calls by printing n as each starts;
+  the recheck lists every value above the base by a range.
+- `recursion-unwind` (`cs-recursion-unwind`): "In what order does this program print its
+  numbers?" for a procedure that prints after its recursive call, so the numbers come out
+  smallest first. The recheck sorts the values above 0 and checks the stopping value.
+
 More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
 families first), in `alevel_cs_programs.py`. Each has its own family:
 
@@ -733,14 +749,15 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 3 relations, 12 templates, 60 items; the physics course now has 72 templates
-     and 360 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 76 templates
+     and 380 items:
 
-  | Relation                                                                         | Leaf                 | Tier   |
-  | -------------------------------------------------------------------------------- | -------------------- | ------ |
-  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both   |
-  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both   |
-  | force = magnetic flux density × current × length                                 | `gcse-physics-7-2-4` | Higher |
+  | Relation                                                                         | Leaf                 | Tier                  |
+  | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
+  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both                  |
+  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both                  |
+  | force = magnetic flux density × current × length                                 | `gcse-physics-7-2-4` | Higher                |
+  | pressure = height × density × gravitational field strength                       | `gcse-physics-2-5-3` | Higher; separate-only |
 
   The field strength is given in the question for "a planet"; no real planet is named. A
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
@@ -748,7 +765,9 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   units checker gained `specific_heat_capacity` (J/kg °C). Every
   force-on-a-conductor question says the wire is at right angles to the field; it uses sizes a
   school experiment could have (0.1 to 0.9 T, 2 to 10 A, 0.1 to 0.9 m, so forces from 0.02 N
-  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla).
+  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla). A
+  liquid-pressure question gives the density (800 to 1300 kg/m³) and the field strength as
+  numbers and names no liquid and no planet.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
