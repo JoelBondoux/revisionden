@@ -49,7 +49,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:33Z",
+          "at": "2026-12-15T17:22:41Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -105,7 +105,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:35Z",
+          "at": "2026-12-15T17:22:42Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -167,7 +167,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:36Z",
+          "at": "2026-12-15T17:22:44Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -181,8 +181,8 @@
     "learning_point": "alevel-maths-j3-lp-adding-and-subtracting-vectors",
     "expected_seconds": 60,
     "prompt": "A, B and C are three points. Which single vector is equal to the vector AB followed by the vector BC?",
-    "options": ["The vector AC", "The vector CA", "The vector BA", "The vector CB"],
-    "answer": { "option": 0 },
+    "options": ["The vector CA", "The vector BA", "The vector AC", "The vector CB"],
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Follow the journey: where do you start and where do you finish?",
     "explanation": "Going from A to B and then from B to C is a journey from A to C, so AB + BC = AC. This is the triangle law for adding vectors.",
@@ -225,7 +225,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:37Z",
+          "at": "2026-12-15T17:22:45Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -283,7 +283,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:38Z",
+          "at": "2026-12-15T17:22:46Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -339,7 +339,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:40Z",
+          "at": "2026-12-15T17:22:47Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -352,84 +352,22 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j3-lp-multiplying-by-a-scalar",
     "expected_seconds": 90,
-    "prompt": "a = i - 2j + k and b = 3i + j - 2k. Which vector is 2a - b?",
-    "options": ["-i - 5j + 4k", "5i - 3j", "-i - 3j + 4k", "-i - 5j"],
-    "answer": { "option": 0 },
+    "prompt": "a = 2i - j + 3k. Which vector has the same direction as a and three times its magnitude?",
+    "options": ["-6i + 3j - 9k", "6i - 3j + 9k", "5i + 2j + 6k", "6i - j + 3k"],
+    "answer": { "option": 1 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["2*a - b = [[-1], [-5], [4]]"],
-        ["2*a - b = [[5], [-3], [0]]"],
-        ["2*a - b = [[-1], [-3], [4]]"],
-        ["2*a - b = [[-1], [-5], [0]]"]
+        ["[[-6], [3], [-9]] = 3*a"],
+        ["[[6], [-3], [9]] = 3*a"],
+        ["[[5], [2], [6]] = 3*a"],
+        ["[[6], [-1], [3]] = 3*a"]
       ],
-      "where": { "a": "[[1], [-2], [1]]", "b": "[[3], [1], [-2]]" }
+      "where": { "a": "[[2], [-1], [3]]" }
     },
     "marks": 1,
-    "hint": "Double every component of a, then subtract the components of b. Watch the signs in the k part.",
-    "explanation": "2a = 2i - 4j + 2k, so 2a - b = (2 - 3)i + (-4 - 1)j + (2 - (-2))k = -i - 5j + 4k. 5i - 3j is 2a + b.",
-    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
-    "checked_by": ["maths-engine", "author"],
-    "citations": [
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "DfE",
-        "title": "Mathematics AS and A level content",
-        "document_ref": "DFE-00706-2014 (April 2016)",
-        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
-        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
-        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
-        "retrieved_at": "2026-12-01",
-        "supports": ["question"],
-        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
-      }
-    ],
-    "verification": {
-      "status": "draft",
-      "version": 1,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "tool": "anthropic:content-session",
-          "tool_version": "S6 writer 2026-12-15",
-          "result": "pass",
-          "at": "2026-12-15T17:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:41Z",
-          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        }
-      ]
-    }
-  },
-  {
-    "id": "alevel-maths-j3-0108",
-    "topic": "alevel-maths-j3",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "learning_point": "alevel-maths-j3-lp-parallel-vectors-and-scalar-multiples",
-    "expected_seconds": 80,
-    "prompt": "a = 2i - j. Which of these vectors is not parallel to a?",
-    "options": ["2i + j", "-4i + 2j", "6i - 3j", "i - 0.5j"],
-    "answer": { "option": 0 },
-    "verify": {
-      "mode": "matrix",
-      "options": [
-        ["not parallel(a, [[2], [1]])"],
-        ["not parallel(a, [[-4], [2]])"],
-        ["not parallel(a, [[6], [-3]])"],
-        ["not parallel(a, [[1], [-1/2]])"]
-      ],
-      "where": { "a": "[[2], [-1]]" }
-    },
-    "marks": 1,
-    "hint": "A vector parallel to a is a multiplied by one number. Test each option: is there a single number that works for both components?",
-    "explanation": "-4i + 2j = -2a, 6i - 3j = 3a and i - 0.5j = 0.5a are all multiples of a, so they are parallel to it. For 2i + j the i component is multiplied by 1 and the j component by -1, so it is not a multiple.",
+    "hint": "Multiplying a vector by a positive number changes its length and keeps its direction. Every component must be multiplied by that number.",
+    "explanation": "3a = 6i - 3j + 9k has the same direction as a and three times its magnitude. -6i + 3j - 9k is -3a: three times the magnitude, but the opposite direction. Adding 3 to each component, or multiplying only the first component, does not give a multiple of a.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -469,7 +407,75 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:42Z",
+          "at": "2026-12-15T17:22:49Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-j3-0108",
+    "topic": "alevel-maths-j3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-j3-lp-parallel-vectors-and-scalar-multiples",
+    "expected_seconds": 80,
+    "prompt": "a = 2i - j. Which of these vectors is not parallel to a?",
+    "options": ["-4i + 2j", "6i - 3j", "i - 0.5j", "4i - 3j"],
+    "answer": { "option": 3 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["not parallel(a, [[-4], [2]])"],
+        ["not parallel(a, [[6], [-3]])"],
+        ["not parallel(a, [[1], [-1/2]])"],
+        ["not parallel(a, [[4], [-3]])"]
+      ],
+      "where": { "a": "[[2], [-1]]" }
+    },
+    "marks": 1,
+    "hint": "A vector parallel to a is a multiplied by one number. Test each option: is there a single number that works for both components?",
+    "explanation": "-4i + 2j = -2a, 6i - 3j = 3a and i - 0.5j = 0.5a are all multiples of a, so they are parallel to it. For 4i - 3j the i component is multiplied by 2 and the j component by 3, so no single number works and it is not a multiple.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two vectors are parallel when one is a scalar multiple of the other.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+        "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T17:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference J3); no Pearson document was read. The maths engine proves the keyed option true and every other option false from the vectors in the question (verify.options, matrix mode); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T17:22:50Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -527,7 +533,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:43Z",
+          "at": "2026-12-15T17:22:51Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -585,7 +591,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:44Z",
+          "at": "2026-12-15T17:22:52Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

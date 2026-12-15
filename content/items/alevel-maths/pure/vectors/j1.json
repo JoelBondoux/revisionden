@@ -55,7 +55,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:11Z",
+          "at": "2026-12-15T17:22:18Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -117,7 +117,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:12Z",
+          "at": "2026-12-15T17:22:19Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -131,14 +131,14 @@
     "learning_point": "alevel-maths-j1-lp-components-of-a-vector",
     "expected_seconds": 80,
     "prompt": "P is the point (3, -1, 2) and Q is the point (1, 4, 2). Which is the vector from P to Q?",
-    "options": ["-2i + 5j", "2i - 5j", "4i + 3j + 4k", "-2i + 5j + 2k"],
-    "answer": { "option": 0 },
+    "options": ["2i - 5j", "4i + 3j + 4k", "-2i + 5j", "-2i + 5j + 2k"],
+    "answer": { "option": 2 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["Q - P = [[-2], [5], [0]]"],
         ["Q - P = [[2], [-5], [0]]"],
         ["Q - P = [[4], [3], [4]]"],
+        ["Q - P = [[-2], [5], [0]]"],
         ["Q - P = [[-2], [5], [2]]"]
       ],
       "where": { "P": "[[3], [-1], [2]]", "Q": "[[1], [4], [2]]" }
@@ -185,7 +185,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:13Z",
+          "at": "2026-12-15T17:22:20Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -199,13 +199,13 @@
     "learning_point": "alevel-maths-j1-lp-equal-and-parallel-vectors",
     "expected_seconds": 80,
     "prompt": "Which of these vectors is parallel to 2i - 3j + k?",
-    "options": ["-4i + 6j - 2k", "4i - 6j - 2k", "2i + 3j + k", "3i - 2j + k"],
-    "answer": { "option": 0 },
+    "options": ["4i - 6j - 2k", "-4i + 6j - 2k", "2i + 3j + k", "3i - 2j + k"],
+    "answer": { "option": 1 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["parallel(a, [[-4], [6], [-2]])"],
         ["parallel(a, [[4], [-6], [-2]])"],
+        ["parallel(a, [[-4], [6], [-2]])"],
         ["parallel(a, [[2], [3], [1]])"],
         ["parallel(a, [[3], [-2], [1]])"]
       ],
@@ -253,7 +253,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:14Z",
+          "at": "2026-12-15T17:22:21Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -311,7 +311,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:15Z",
+          "at": "2026-12-15T17:22:23Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -363,7 +363,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:16Z",
+          "at": "2026-12-15T17:22:24Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -421,7 +421,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:17Z",
+          "at": "2026-12-15T17:22:25Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -435,15 +435,15 @@
     "learning_point": "alevel-maths-j1-lp-vectors-in-three-dimensions",
     "expected_seconds": 70,
     "prompt": "Which of these vectors has no component in the direction of j?",
-    "options": ["3i - 2k", "3i + 2j", "j + k", "i + j + k"],
-    "answer": { "option": 0 },
+    "options": ["3i + 2j", "j + k", "i + j + k", "3i - 2k"],
+    "answer": { "option": 3 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["entry([[3], [0], [-2]], 2, 1) = 0"],
         ["entry([[3], [2], [0]], 2, 1) = 0"],
         ["entry([[0], [1], [1]], 2, 1) = 0"],
-        ["entry([[1], [1], [1]], 2, 1) = 0"]
+        ["entry([[1], [1], [1]], 2, 1) = 0"],
+        ["entry([[3], [0], [-2]], 2, 1) = 0"]
       ]
     },
     "marks": 1,
@@ -482,7 +482,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:19Z",
+          "at": "2026-12-15T17:22:27Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -544,7 +544,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:20Z",
+          "at": "2026-12-15T17:22:28Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

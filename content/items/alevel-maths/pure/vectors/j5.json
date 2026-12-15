@@ -8,17 +8,17 @@
     "expected_seconds": 110,
     "prompt": "A, B and C are the points (1, 2), (3, 5) and (7, 11). Which statement is true?",
     "options": [
-      "A, B and C lie on a straight line, because the vector BC is 2 times the vector AB",
       "A, B and C do not lie on a straight line, because the vectors AB and BC are not parallel",
+      "A, B and C lie on a straight line, because the vector BC is 2 times the vector AB",
       "A, B and C lie on a straight line, because the vector AC is 2 times the vector AB",
       "A, B and C lie on a straight line, because the vector BC is 3 times the vector AB"
     ],
-    "answer": { "option": 0 },
+    "answer": { "option": 1 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["C - B = 2*(B - A)"],
         ["not parallel(B - A, C - B)"],
+        ["C - B = 2*(B - A)"],
         ["C - A = 2*(B - A)"],
         ["C - B = 3*(B - A)"]
       ],
@@ -70,7 +70,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:57Z",
+          "at": "2026-12-15T17:23:06Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -128,7 +128,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:58Z",
+          "at": "2026-12-15T17:23:07Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -190,7 +190,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:59Z",
+          "at": "2026-12-15T17:23:08Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -256,7 +256,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:00Z",
+          "at": "2026-12-15T17:23:09Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -318,7 +318,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:01Z",
+          "at": "2026-12-15T17:23:11Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -331,7 +331,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
     "expected_seconds": 110,
-    "prompt": "Two forces, (2i + 5j) N and (4i - j) N, act on a particle. Find the angle that the resultant force makes with the direction of i. Give your answer in degrees, correct to 1 decimal place.",
+    "prompt": "Two forces, (2i + 5j) N and (4i - j) N, act on a particle. Find the angle that the resultant force makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
     "answer": { "value": "33.7", "decimal_places": 1, "unit": "°" },
     "verify": { "expression": "arctan(4/6)*180/pi" },
     "marks": 3,
@@ -376,7 +376,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:02Z",
+          "at": "2026-12-15T17:23:12Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -390,15 +390,15 @@
     "learning_point": "alevel-maths-j5-lp-forces-as-vectors",
     "expected_seconds": 90,
     "prompt": "Two forces, (2i - 3j + k) N and (-5i + j + 2k) N, act on a particle. A third force keeps the particle in equilibrium. Which is the third force?",
-    "options": ["(3i + 2j - 3k) N", "(-3i - 2j + 3k) N", "(7i - 4j - k) N", "(3i + 2j + 3k) N"],
-    "answer": { "option": 0 },
+    "options": ["(-3i - 2j + 3k) N", "(7i - 4j - k) N", "(3i + 2j + 3k) N", "(3i + 2j - 3k) N"],
+    "answer": { "option": 3 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["F + G + [[3], [2], [-3]] = [[0], [0], [0]]"],
         ["F + G + [[-3], [-2], [3]] = [[0], [0], [0]]"],
         ["F + G + [[7], [-4], [-1]] = [[0], [0], [0]]"],
-        ["F + G + [[3], [2], [3]] = [[0], [0], [0]]"]
+        ["F + G + [[3], [2], [3]] = [[0], [0], [0]]"],
+        ["F + G + [[3], [2], [-3]] = [[0], [0], [0]]"]
       ],
       "where": { "F": "[[2], [-3], [1]]", "G": "[[-5], [1], [2]]" }
     },
@@ -444,7 +444,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:04Z",
+          "at": "2026-12-15T17:23:13Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -506,7 +506,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:05Z",
+          "at": "2026-12-15T17:23:14Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -564,7 +564,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:06Z",
+          "at": "2026-12-15T17:23:16Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -626,7 +626,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:15:07Z",
+          "at": "2026-12-15T17:23:17Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

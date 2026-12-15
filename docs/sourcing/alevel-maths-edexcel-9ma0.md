@@ -705,6 +705,11 @@ the strand asks.
 - **Answers are numbers or choices, not i, j, k.** The engine reads an answer as a number or a
   column vector. Questions are written in i, j, k (or with coordinates) and ask for a component, a
   magnitude, an angle or a choice between vectors.
+- **One angle convention.** Every question that asks for a direction says how the angle is
+  measured (anticlockwise from the direction of i, between 0° and 360°), and the engine accepts that
+  angle only: for 5i - 5j it is 315°, not 45° or -45°.
+- **Choices.** The keyed option is spread over the four positions (2, 3, 3 and 3 of the 11), and
+  no two choices ask the same thing of the same kind of vectors.
 - **Three dimensions under J1.** The quote stored for J1 in the topic tree reads "Use vectors in two
   dimensions"; the leaf (verified in the topic tree PR) is titled for two and three dimensions.
   Items in three dimensions cite that leaf. A reviewer may want the quote lengthened in the tree;

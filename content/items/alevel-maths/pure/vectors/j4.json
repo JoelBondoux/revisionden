@@ -55,7 +55,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:45Z",
+          "at": "2026-12-15T17:22:54Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -117,7 +117,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:46Z",
+          "at": "2026-12-15T17:22:55Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -129,29 +129,29 @@
     "type": "multiple_choice",
     "difficulty": 2,
     "learning_point": "alevel-maths-j4-lp-position-vectors",
-    "expected_seconds": 80,
-    "prompt": "A is the point (1, -2, 3) and B is the point (4, 0, -1). Which is the vector AB?",
-    "options": ["3i + 2j - 4k", "-3i - 2j + 4k", "5i - 2j + 2k", "3i - 2j - 4k"],
+    "expected_seconds": 90,
+    "prompt": "The point A has position vector 4i - 2j + k relative to the origin O. The point B is such that O is the midpoint of AB. Which is the position vector of B?",
+    "options": ["-4i + 2j - k", "4i + 2j + k", "2i - j + 0.5k", "-4i - 2j - k"],
     "answer": { "option": 0 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["B - A = [[3], [2], [-4]]"],
-        ["B - A = [[-3], [-2], [4]]"],
-        ["B - A = [[5], [-2], [2]]"],
-        ["B - A = [[3], [-2], [-4]]"]
+        ["(a + [[-4], [2], [-1]])/2 = [[0], [0], [0]]"],
+        ["(a + [[4], [2], [1]])/2 = [[0], [0], [0]]"],
+        ["(a + [[2], [-1], [1/2]])/2 = [[0], [0], [0]]"],
+        ["(a + [[-4], [-2], [-1]])/2 = [[0], [0], [0]]"]
       ],
-      "where": { "A": "[[1], [-2], [3]]", "B": "[[4], [0], [-1]]" }
+      "where": { "a": "[[4], [-2], [1]]" }
     },
     "marks": 1,
-    "hint": "Subtract the position vector of A from the position vector of B. Take care with 0 - (-2).",
-    "explanation": "AB = b - a = (4 - 1)i + (0 - (-2))j + (-1 - 3)k = 3i + 2j - 4k. -3i - 2j + 4k is the vector BA, and 5i - 2j + 2k is a + b.",
+    "hint": "The midpoint of AB has position vector (a + b)/2. Here the midpoint is the origin, whose position vector is the zero vector.",
+    "explanation": "The midpoint is the origin, so (a + b)/2 is the zero vector and b = -a. Every component changes sign: b = -4i + 2j - k. 2i - j + 0.5k is half of a, the midpoint of OA.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The vector from A to B is the position vector of B minus the position vector of A: AB = b - a.",
-        "ask": "How is the vector AB found from the position vectors a and b?"
+        "statement": "The midpoint of AB has position vector (a + b)/2, where a and b are the position vectors of A and B.",
+        "ask": "What is the position vector of the midpoint of AB?"
       }
     ],
     "citations": [
@@ -185,7 +185,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:47Z",
+          "at": "2026-12-15T17:22:57Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -247,7 +247,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:49Z",
+          "at": "2026-12-15T17:22:58Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -309,7 +309,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:50Z",
+          "at": "2026-12-15T17:22:59Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -371,7 +371,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:51Z",
+          "at": "2026-12-15T17:23:00Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -433,7 +433,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:53Z",
+          "at": "2026-12-15T17:23:02Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -495,7 +495,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:54Z",
+          "at": "2026-12-15T17:23:03Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -509,14 +509,14 @@
     "learning_point": "alevel-maths-j4-lp-midpoints-and-dividing-a-line",
     "expected_seconds": 120,
     "prompt": "ABCD is a parallelogram, with the vertices in that order. A is (1, 2), B is (5, 3) and D is (2, 6). Which is the position vector of C?",
-    "options": ["6i + 7j", "-2i + 5j", "4i - j", "8i + 11j"],
-    "answer": { "option": 0 },
+    "options": ["-2i + 5j", "4i - j", "6i + 7j", "8i + 11j"],
+    "answer": { "option": 2 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["B + D - A = [[6], [7]]"],
         ["B + D - A = [[-2], [5]]"],
         ["B + D - A = [[4], [-1]]"],
+        ["B + D - A = [[6], [7]]"],
         ["B + D - A = [[8], [11]]"]
       ],
       "where": { "A": "[[1], [2]]", "B": "[[5], [3]]", "D": "[[2], [6]]" }
@@ -563,7 +563,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:55Z",
+          "at": "2026-12-15T17:23:04Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

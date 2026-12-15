@@ -51,7 +51,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:21Z",
+          "at": "2026-12-15T17:22:29Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -109,7 +109,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:22Z",
+          "at": "2026-12-15T17:22:30Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -167,7 +167,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:23Z",
+          "at": "2026-12-15T17:22:31Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -233,7 +233,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:25Z",
+          "at": "2026-12-15T17:22:33Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -246,7 +246,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
     "expected_seconds": 90,
-    "prompt": "Find the angle that the vector 3i + 4j makes with the direction of i. Give your answer in degrees, correct to 1 decimal place.",
+    "prompt": "Find the angle that the vector 3i + 4j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
     "answer": { "value": "53.1", "decimal_places": 1, "unit": "°" },
     "verify": { "expression": "arctan(4/3)*180/pi" },
     "marks": 2,
@@ -285,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:26Z",
+          "at": "2026-12-15T17:22:34Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -298,7 +298,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
     "expected_seconds": 110,
-    "prompt": "Find the angle that the vector -2i + 5j makes with the direction of i, measured anticlockwise. Give your answer in degrees, correct to 1 decimal place.",
+    "prompt": "Find the angle that the vector -2i + 5j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
     "answer": { "value": "111.8", "decimal_places": 1, "unit": "°" },
     "verify": { "expression": "180 - arctan(5/2)*180/pi" },
     "marks": 3,
@@ -337,7 +337,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:27Z",
+          "at": "2026-12-15T17:22:35Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -347,15 +347,15 @@
     "id": "alevel-maths-j2-0107",
     "topic": "alevel-maths-j2",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
-    "expected_seconds": 80,
-    "prompt": "The vector 5i - 5j points below the direction of i. Find the size of the angle between the vector and the direction of i, in degrees.",
-    "answer": { "value": "45", "unit": "°" },
-    "verify": { "expression": "arctan(5/5)*180/pi" },
-    "marks": 2,
-    "hint": "Draw the right-angled triangle made by the two components. What is special about a triangle whose two shorter sides are equal?",
-    "explanation": "The two components have the same size, so tan θ = 5/5 = 1 and the triangle is isosceles and right-angled.",
+    "expected_seconds": 100,
+    "prompt": "Find the angle that the vector 5i - 5j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees.",
+    "answer": { "value": "315", "unit": "°" },
+    "verify": { "expression": "360 - arctan(5/5)*180/pi" },
+    "marks": 3,
+    "hint": "Sketch the vector: it points right and down. Find the acute angle it makes below the direction of i, then measure anticlockwise all the way round to the vector.",
+    "explanation": "The two components have the same size, so the acute angle below the direction of i is 45°. Measured anticlockwise from the direction of i, the angle is 360° - 45°.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -389,7 +389,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:28Z",
+          "at": "2026-12-15T17:22:36Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -402,7 +402,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
     "expected_seconds": 90,
-    "prompt": "A vector has magnitude 10 and makes an angle of 30° with the direction of i, measured anticlockwise. Find its i component, correct to 2 decimal places.",
+    "prompt": "A vector has magnitude 10 and makes an angle of 30° with the direction of i, measured anticlockwise from the direction of i. Find its i component, correct to 2 decimal places.",
     "answer": { "value": "8.66", "decimal_places": 2 },
     "verify": { "expression": "10*cos(30*pi/180)" },
     "marks": 2,
@@ -447,7 +447,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:30Z",
+          "at": "2026-12-15T17:22:37Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -460,7 +460,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
     "expected_seconds": 100,
-    "prompt": "A vector has magnitude 8 and makes an angle of 120° with the direction of i, measured anticlockwise. Find its i component.",
+    "prompt": "A vector has magnitude 8 and makes an angle of 120° with the direction of i, measured anticlockwise from the direction of i. Find its i component.",
     "answer": { "value": "-4" },
     "verify": { "expression": "8*cos(120*pi/180)" },
     "marks": 2,
@@ -505,7 +505,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:31Z",
+          "at": "2026-12-15T17:22:39Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -518,7 +518,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j2-lp-magnitude-and-direction-form",
     "expected_seconds": 90,
-    "prompt": "A vector has magnitude 6 and makes an angle of 40° with the direction of i, measured anticlockwise. Find its j component, correct to 2 decimal places.",
+    "prompt": "A vector has magnitude 6 and makes an angle of 40° with the direction of i, measured anticlockwise from the direction of i. Find its j component, correct to 2 decimal places.",
     "answer": { "value": "3.86", "decimal_places": 2 },
     "verify": { "expression": "6*sin(40*pi/180)" },
     "marks": 2,
@@ -563,7 +563,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:14:32Z",
+          "at": "2026-12-15T17:22:40Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
