@@ -73,6 +73,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -151,6 +159,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:03:43Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -229,6 +245,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -307,6 +331,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -385,6 +417,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -463,6 +503,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -541,6 +589,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(c) 'rule apply' and 'wrong row' Boolean rules templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
