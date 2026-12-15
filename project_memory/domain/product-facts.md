@@ -472,7 +472,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   given in its question (the current and the resistance are never the same number), and the
   answers within a template are all different (`Template.distinct_answers` in
   `services/maths/app/templates/core.py`: the generator skips a seed whose answer repeats an
-  earlier item's; off by default, so no other template changes).
+  earlier item's; off by default, so no other template changes). The owner approved all 15 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
   velocity² = 2 × acceleration × distance, from
   `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
