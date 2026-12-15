@@ -566,6 +566,22 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
 
+Further recursion forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening, and declares its facts (two declare
+the new `CALL_FACT`: a subroutine waits for a call it makes to return, then carries on):
+
+- `recursion-never-stops` (`cs-recursion-never-stops`): "Which of the calls f(11), f(14) and
+  f(21) never reaches its base case?" for a function whose base case tests n == base and whose
+  recursive call takes k off n. The engine runs each call and exactly one ends in its "too many
+  nested calls" error; the recheck decides by remainders instead and checks each path of n the
+  explanation follows.
+- `recursion-waiting-calls` (`cs-recursion-waiting`): which calls are still waiting when the call
+  that reaches the base case starts. The engine traces the calls by printing n as each starts;
+  the recheck lists every value above the base by a range.
+- `recursion-unwind` (`cs-recursion-unwind`): "In what order does this program print its
+  numbers?" for a procedure that prints after its recursive call, so the numbers come out
+  smallest first. The recheck sorts the values above 0 and checks the stopping value.
+
 More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
 families first), in `alevel_cs_programs.py`. Each has its own family:
 
@@ -575,6 +591,19 @@ families first), in `alevel_cs_programs.py`. Each has its own family:
   words so a one-letter answer never shows up inside the hint.
 - `function-missing-arg` (`cs-function-missing-arg`): `print(area(a, k) + area(c, d))` prints a
   stated number; what is k (1 to 20)? The engine tries every candidate and needs exactly one.
+
+Further parameter and function forms on 2.2.1 (d) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening:
+
+- `byref-swapped-calls` (`cs-byref-swapped`): `change(a:byRef, b:byVal)` adds b × k to a and is
+  called as `change(x, y)` then `change(y, x)`, so each call changes a different variable. The
+  recheck works out both calls itself and checks the values the explanation gives after each.
+- `function-nested-call` (`cs-function-nested`): `print(shift(scale(n)))` or the other way
+  round, with `scale` returning n × m and `shift` n + k. The recheck finds which call is inner
+  from the print line and checks both return values.
+- `function-true-count` (`cs-function-true-count`): a loop counts how many i from 1 to a top value
+  make `check(i)` (n MOD k == r) return true; three to six do. The engine traces the passing
+  values; the recheck lists them by a range and checks the explanation names exactly those.
 
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
@@ -644,6 +673,26 @@ key ends up) and `hash-search` (how many places a search examines).
 - Look-alike families: the three list questions open alike (`cs-linked-list`) and so do the two
   hash questions (`cs-hash-table`).
 
+More linked list and hash table forms on 1.4.2 (c) (lead 2026-12-15: topics furthest below 10
+families first). Each asks a different thing, has its own family and opens differently from the
+strand 6b forms; each states its conventions and declares how its structure works in `facts`, so
+it needs individual approval:
+
+- `list-wrong-pointer` (`cs-list-wrong-pointer`): "One pointer in the following linked list is
+  wrong. ... Which place holds the wrong pointer?" The list is alphabetical and one pointer skips
+  the next item (or ends the list early). The recheck sorts the items, works out the pointer each
+  place should hold and checks exactly one differs.
+- `list-new-start` (`cs-list-new-start`): "What is the start pointer after Bat is added to the
+  following linked list? ..." The new item comes before every item, so it takes the
+  lowest-numbered free place and the start pointer. Declares a new fact on inserting at the front
+  (`START_FACT`).
+- `hash-displaced` (`cs-hash-displaced`): "Linear probing moves some keys away from their hashed
+  place. ... How many of the keys are not stored in place key MOD 7?" At least one key is moved
+  and at least one is not. The recheck inserts every key with its own probe.
+- `hash-key-in-place` (`cs-hash-key-in-place`): "Which key is stored in place 0 of the following
+  hash table? ..." The key asked about was moved there by a collision. The recheck rebuilds the
+  table and checks the place of every key the explanation gives.
+
 ## GCSE Physics, first calculations (S8, 2026-12-08)
 
 Built from the DfE subject content only (decision 0014; no AQA document). `app/templates/gcse_physics.py`,
@@ -653,8 +702,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 20 relations, 60
-  templates, 300 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 21 relations, 63
+  templates, 315 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -689,6 +738,7 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   units checker gained `specific_latent_heat` (J/kg, kJ/kg).
 
   | weight = mass × gravitational field strength (N, N/kg) | `gcse-physics-2-1-2` | both |
+  | efficiency = output energy transfer ÷ input energy transfer (efficiency to 1 decimal place, no unit) | `gcse-physics-1-2-4` | both |
 
   Seventh batch (2026-12-15): the question gives the gravitational field strength as a number
   for "a planet's surface" and names no real planet (a planet's value is a fact that needs its
@@ -696,22 +746,52 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
   `gravitational_field_strength` (N/kg).
 
+  Efficiency (2026-12-15): the efficiency is a decimal from 0.1 to 0.9 with no unit, so that
+  answer carries no unit and no units check, and its question ends "Give your answer as a
+  decimal." The input energy is a multiple of 10 J, so every energy is a whole number of
+  joules and the output is always less than the input. The three ways of asking are one
+  look-alike family (`efficiency-three-ways`). This leaf declares its learning points in the
+  topic tree, so the items use `gcse-physics-1-2-4-lp-core` (a relation can name its learning
+  point).
+
   Three-factor relations (`services/maths/app/templates/gcse_physics_products.py`, 2026-12-15):
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 2 relations, 8 templates, 40 items; the physics course now has 68 templates
-     and 340 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 82 templates
+     and 410 items:
 
-  | Relation                                                                         | Leaf                 | Tier |
-  | -------------------------------------------------------------------------------- | -------------------- | ---- |
-  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both |
-  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both |
+  | Relation                                                                         | Leaf                 | Tier                  |
+  | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
+  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both                  |
+  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both                  |
+  | force = magnetic flux density × current × length                                 | `gcse-physics-7-2-4` | Higher                |
+  | pressure = height × density × gravitational field strength                       | `gcse-physics-2-5-3` | Higher; separate-only |
 
   The field strength is given in the question for "a planet"; no real planet is named. A
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
   no material is named, since a material's value is a fact that needs its own source. The
-  units checker gained `specific_heat_capacity` (J/kg °C).
+  units checker gained `specific_heat_capacity` (J/kg °C). Every
+  force-on-a-conductor question says the wire is at right angles to the field; it uses sizes a
+  school experiment could have (0.1 to 0.9 T, 2 to 10 A, 0.1 to 0.9 m, so forces from 0.02 N
+  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla). A
+  liquid-pressure question gives the density (800 to 1300 kg/m³) and the field strength as
+  numbers and names no liquid and no planet.
+
+  Squared-term relations (`services/maths/app/templates/gcse_physics_squares.py`, 2026-12-15):
+  a DfE equation of the form y = 0.5 × a × b² gives three templates: find y (substitute,
+  difficulty 2), find a (rearrange, 3) and find b (rearrange to b², then take the square
+  root, 4; three marks). a and b are the parameters and y is built from them, so the root
+  is always exact and only the positive root is asked for. Nothing is rounded: when a
+  relation is declared every possible question is worked out once, and a relation whose
+  result could need more than two decimal places is refused. The engine expression uses
+  `(1/2)` and `sqrt(...)`, never a decimal; the second check works in whole numbers and
+  finds the root by searching the allowed values for the one whose square fits. 1 relation,
+  3 templates, 15 items:
+
+  | Relation                             | Leaf                 | Tier |
+  | ------------------------------------ | -------------------- | ---- |
+  | kinetic energy = 0.5 × mass × speed² | `gcse-physics-1-1-1` | both |
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
@@ -719,7 +799,7 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   decimals, so the product always ends within two decimal places, and a relation that could
   need more is refused when it is declared. The engine expression is written in fractions,
   the second check works in whole tenths and hundredths, and a decimal relation is one
-  difficulty step harder. No committed relation uses decimals yet.
+  difficulty step harder. The force on a conductor is the first relation to use them.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

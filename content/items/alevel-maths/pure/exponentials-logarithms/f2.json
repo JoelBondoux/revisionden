@@ -1,0 +1,542 @@
+[
+  {
+    "id": "alevel-maths-f2-0101",
+    "topic": "alevel-maths-f2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-f2-lp-gradient-of-e-to-the-kx",
+    "expected_seconds": 45,
+    "prompt": "y = e^(5x). Find dy/dx.",
+    "answer": { "expression": "5e^(5x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "e^(5x)" },
+    "marks": 1,
+    "hint": "e^(kx) differentiates to k times e^(kx).",
+    "explanation": "Here k = 5, so dy/dx = 5e^(5x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:07Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0102",
+    "topic": "alevel-maths-f2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f2-lp-gradient-of-e-to-the-kx",
+    "expected_seconds": 60,
+    "prompt": "y = 6e^(-2x). Find dy/dx.",
+    "answer": { "expression": "-12e^(-2x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "6e^(-2x)" },
+    "marks": 2,
+    "hint": "e^(kx) differentiates to k times e^(kx). Here k is negative, and the number in front stays as a multiplier.",
+    "explanation": "e^(-2x) differentiates to -2e^(-2x). Multiplying by 6 gives dy/dx = -12e^(-2x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:08Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0103",
+    "topic": "alevel-maths-f2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f2-lp-gradient-of-e-to-the-kx",
+    "expected_seconds": 70,
+    "prompt": "y = 4e^(x/2) + 3. Find dy/dx.",
+    "answer": { "expression": "2e^(x/2)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "4e^(x/2) + 3" },
+    "marks": 2,
+    "hint": "Write x/2 as (1/2)x so that k = 1/2. A constant differentiates to 0.",
+    "explanation": "e^(x/2) differentiates to (1/2)e^(x/2). Multiplying by 4 gives 2e^(x/2), and the constant 3 differentiates to 0. So dy/dx = 2e^(x/2).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:09Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0104",
+    "topic": "alevel-maths-f2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f2-lp-gradient-at-a-point",
+    "expected_seconds": 70,
+    "prompt": "y = 3e^(2x). Find the gradient of the curve at the point where x = 0.",
+    "answer": { "value": "6" },
+    "verify": { "method": "derivative", "function": "3e^(2x)", "at": "0" },
+    "marks": 2,
+    "hint": "Differentiate first, then put in the value of x.",
+    "explanation": "dy/dx = 6e^(2x). When x = 0, e^0 = 1, so the gradient is 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:10Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0105",
+    "topic": "alevel-maths-f2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f2-lp-gradient-at-a-point",
+    "expected_seconds": 90,
+    "prompt": "y = e^(0.5x). Find the gradient of the curve at the point where x = 4. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "3.69", "significant_figures": 3 },
+    "verify": { "method": "derivative", "function": "e^(0.5x)", "at": "4" },
+    "marks": 2,
+    "hint": "Differentiate first, then put in the value of x. Round only at the end.",
+    "explanation": "dy/dx = 0.5e^(0.5x). When x = 4 this is 0.5e^2 = 3.694... The gradient is 3.69 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:12Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0106",
+    "topic": "alevel-maths-f2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f2-lp-gradient-at-a-point",
+    "expected_seconds": 90,
+    "prompt": "y = 10e^(-x). Find the exact gradient of the curve at the point where x = ln 2.",
+    "answer": { "value": "-5" },
+    "verify": { "method": "derivative", "function": "10e^(-x)", "at": "ln(2)" },
+    "marks": 2,
+    "hint": "Differentiate first. Then use the fact that e^(-ln 2) is 1 over e^(ln 2).",
+    "explanation": "dy/dx = -10e^(-x). When x = ln 2, e^(-x) = 1/e^(ln 2) = 1/2, so the gradient is -10 × 1/2 = -5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      },
+      {
+        "statement": "ln x is the logarithm of x to base e: for positive x, ln x = y means e^y = x, so ln x and e^x are inverse functions.",
+        "ask": "How are ln x and e^x related?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:13Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0107",
+    "topic": "alevel-maths-f2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f2-lp-rate-of-change-proportional-to-the-value",
+    "expected_seconds": 70,
+    "prompt": "P = 200e^(0.3t). Which statement is true for every value of t?",
+    "options": ["dP/dt = 0.3P", "dP/dt = 200P", "dP/dt = 0.3t", "dP/dt = 60"],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Differentiate P, then compare your answer with P itself.",
+    "explanation": "dP/dt = 0.3 × 200e^(0.3t) = 0.3P. The rate of change of P is always 0.3 times P: it is proportional to P.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      },
+      {
+        "statement": "If y = Ae^(kx) then dy/dx = ky: the rate of change of y is proportional to y.",
+        "ask": "If y = Ae^(kx), how is dy/dx related to y?",
+        "engine": { "kind": "derivative", "function": "A e^(k x)", "answer": "k*(A e^(k x))" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:14Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0108",
+    "topic": "alevel-maths-f2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f2-lp-rate-of-change-proportional-to-the-value",
+    "expected_seconds": 90,
+    "prompt": "The mass M grams of a substance after t years is M = 80e^(-0.05t). Find the value of dM/dt at the moment when M = 60.",
+    "answer": { "value": "-3", "subject": "dM/dt" },
+    "verify": { "expression": "-0.05*60" },
+    "marks": 2,
+    "hint": "Differentiate M and write your answer in terms of M itself. You do not need to find t.",
+    "explanation": "dM/dt = -0.05 × 80e^(-0.05t) = -0.05M. When M = 60, dM/dt = -0.05 × 60 = -3: the mass is falling at 3 grams per year.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:16Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f2-0109",
+    "topic": "alevel-maths-f2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f2-lp-rate-of-change-proportional-to-the-value",
+    "expected_seconds": 100,
+    "prompt": "N = 500e^(kt), where k is a constant. When N = 2000, dN/dt = 40. Find the value of k.",
+    "answer": { "value": "0.02", "subject": "k" },
+    "verify": { "expression": "40/2000" },
+    "marks": 2,
+    "hint": "Differentiate N and write your answer in terms of N itself. Then put in the two numbers you are given.",
+    "explanation": "dN/dt = k × 500e^(kt) = kN. So 40 = k × 2000, and k = 40 ÷ 2000 = 0.02.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+        "quote": "and hence understand why the exponential model is suitable in many applications",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:17Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

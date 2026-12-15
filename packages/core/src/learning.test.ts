@@ -6,6 +6,7 @@ import {
   localDate,
   markMultipleChoice,
   markNumeric,
+  type NumericKey,
   markShortAnswer,
   pickStartingTest,
   previewReviews,
@@ -431,5 +432,45 @@ describe('daily goal and streak', () => {
     expect(weekStartOf('2026-11-24')).toBe('2026-11-23');
     expect(weekStartOf('2026-11-23')).toBe('2026-11-23');
     expect(weekStartOf('2026-11-29')).toBe('2026-11-23');
+  });
+});
+
+describe('a percentage for a decimal answer with no unit (F51)', () => {
+  // S8's efficiency items (#940): the answer is a decimal from 0 to 1 with no unit.
+  const right = (key: NumericKey, answer: string) => markNumeric(key, answer).correct;
+
+  it('accepts the percentage of equal value', () => {
+    for (const answer of ['80%', '80 %', '0.8', ' 80% ']) {
+      expect(right({ value: '0.8' }, answer), answer).toBe(true);
+    }
+    expect(right({ value: '0.125' }, '12.5%')).toBe(true);
+    expect(right({ value: '0.08' }, '8%')).toBe(true);
+    expect(right({ value: '1' }, '100%')).toBe(true);
+    expect(right({ value: '0' }, '0%')).toBe(true);
+  });
+
+  it('keeps a plain number with no % sign wrong', () => {
+    expect(right({ value: '0.8' }, '80')).toBe(false);
+  });
+
+  it('keeps a different percentage wrong', () => {
+    expect(right({ value: '0.8' }, '8%')).toBe(false);
+    expect(right({ value: '0.8' }, '0.8%')).toBe(false);
+  });
+
+  it('judges the percentage by the item’s own rounding', () => {
+    // 80% shows the same accuracy as 0.80; 75% is not 0.8 to 1 d.p. as written.
+    expect(right({ value: '0.80', decimal_places: 2 }, '80%')).toBe(true);
+    expect(right({ value: '0.8', decimal_places: 1 }, '75%')).toBe(false);
+    expect(right({ value: '0.67', decimal_places: 2 }, '67%')).toBe(true);
+    expect(right({ value: '0.67', significant_figures: 2 }, '67%')).toBe(true);
+    expect(right({ value: '0.8', tolerance: 0.01 }, '79.5%')).toBe(true);
+  });
+
+  it('only for values from 0 to 1 with no unit', () => {
+    expect(right({ value: '2.5' }, '250%')).toBe(false);
+    expect(right({ value: '0.8', unit: 'J' }, '80%')).toBe(false);
+    expect(right({ value: '80', unit: '%' }, '80%')).toBe(true);
+    expect(right({ value: '-0.5' }, '-50%')).toBe(false);
   });
 });

@@ -453,13 +453,29 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
+  input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
+  items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
+  efficiency is a decimal from 0.1 to 0.9 with no unit (not a percentage): that answer has no
+  unit and no units check, and the question ends "Give your answer as a decimal." Energies are
+  whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
+  items use `gcse-physics-1-2-4-lp-core`.
+- GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
+  come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
+  (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
+  look-alike family per relation. The root is exact by construction (b is a parameter), only the
+  positive root is asked for, nothing is rounded, and a relation whose result could need more
+  than two decimal places is refused when declared. First relation: kinetic energy = 0.5 × mass ×
+  speed² on leaf `gcse-physics-1-1-1` (3 templates, 15 draft items, family
+  `kinetic-energy-three-ways`, mass 2 to 20 kg, speed 2 to 12 m/s), relying on
+  `gcse-physics-result-kinetic-energy`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  lists: 82 templates, 410 draft items (with the squared-term list below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -467,12 +483,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (2026-12-15, lead ruling): a three-factor relation may give up to two of its factors to one
   decimal place; values are exact fractions, the product always ends within two decimal places,
   nothing is rounded and no answer carries a tolerance; a relation that could need rounding is
-  refused when declared; decimal relations are one difficulty step harder.
+  refused when declared; decimal relations are one difficulty step harder. Third relation
+  (2026-12-15): force on a conductor = magnetic flux density × current × length on the
+  Higher-only leaf `gcse-physics-7-2-4` (4 templates, 20 draft items, family
+  `conductor-four-ways`), relying on `gcse-physics-result-force-on-conductor`; every question
+  says the wire is at right angles to the field; realistic sizes using the decimals above (0.1
+  to 0.9 T, 2 to 10 A, 0.1 to 0.9 m); the units checker knows `magnetic_flux_density` and the
+  unit T. Fourth relation (2026-12-15): pressure due to a column of liquid = height ×
+  density × gravitational field strength on leaf `gcse-physics-2-5-3` (Higher, separate-only;
+  4 templates, 20 draft items, family `liquid-pressure-four-ways`), relying on
+  `gcse-physics-result-liquid-column-pressure`; whole numbers (2 to 12 m, 800 to 1300 kg/m³, 2
+  to 20 N/kg); no liquid and no planet is named.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08; seventh batch 2026-12-15): 300 draft template items in
-  `content/items/gcse-physics/templated/` from 60 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; efficiency 2026-12-15): 315 draft template items in
+  `content/items/gcse-physics/templated/` from 63 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
@@ -1036,6 +1062,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   location and quote the DfE line "the concept of data type, including primitive data types and
   complex data structures". All 35 list `facts` and need individual human approval. Look-alike
   families: `cs-linked-list` (the three list questions) and `cs-hash-table` (the two hash ones).
+- A-Level CS linked list and hash table forms (S5, 2026-12-15): 1.4.2 (c) has six families,
+  adding `list-wrong-pointer` (the one wrong pointer in an alphabetical list), `list-new-start`
+  (the start pointer after a new first item is added), `hash-displaced` (how many keys linear
+  probing moves away from key MOD size) and `hash-key-in-place` (which key a collision moved into
+  a given place), each its own family (`cs-list-wrong-pointer`, `cs-list-new-start`,
+  `cs-hash-displaced`, `cs-hash-key-in-place`), 28 draft items that list `facts` (one new: how
+  inserting at the front changes the start pointer) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -1158,23 +1191,33 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (444 in all):
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (508 in all):
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
   `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with at least 3 items
   each; differentiation (G1 to G6), 69 draft items in
   `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each;
-  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
-  learning points with 3 items each; sequences and series (D1 to D6), 61 draft items in
-  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
-  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
-  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
-  numeric or worked answer is worked out or checked by the maths engine from the question itself
-  (none is author-checked). 206 items list `facts` and the fact-check stage has not been run. None
-  can be served: they stay draft, and A-Level items are not live-markable until the app sends the
-  engine's options (F27 part two, F48). Rule for this subject: no Pearson document is fetched,
-  stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
+  exponentials and logarithms (F1 to F7), 64 draft items in
+  `content/items/alevel-maths/pure/exponentials-logarithms/`, 21 learning points with at least 3
+  items each; integration (H1 to H8), 54 draft items in
+  `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; sequences
+  and series (D1 to D6), 61 draft items in `content/items/alevel-maths/pure/sequences-series/`, 20
+  learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
+  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each.
+  Every item has a hint and an explanation, and every numeric or worked answer is worked out or
+  checked by the maths engine from the question itself (none is author-checked). 260 items list
+  `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
+  remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
+  what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
+  items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
+  unmarked. The 64 exponentials and logarithms items (2026-12-15) have had no blind answer,
+  adversarial review or fact-check: no spend is approved for them (lead ruling 2026-12-15), so they
+  stay draft until those run under a budget the owner approves. Seven of them (an equation answered
+  to 3 significant figures) are checked as the value of the writer's rearranged expression; the
+  engine's `solve` check confirmed each rearrangement when the items were built, and that check is
+  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
   `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
@@ -1296,6 +1339,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   must have its form as written (3cos x + 4sin x + 0/x is an error), each small angle must be a
   multiple of the letter as written, and a small-angle answer must be defined wherever the
   expression is within 0.1 of zero (2x³/x is not 2x²).
+- Numerical methods in the maths engine (S6, 2026-12-15, `services/maths/app/numerical.py`): two
+  numeric check kinds. `trapezium` gives the trapezium rule estimate from a function, its limits and
+  1 to 100 equal strips, or from 2 to 101 ordinates and the strip width; the function as written
+  must be defined and real on the whole interval. `newton_raphson` gives the value after 1 to 10
+  steps of x - f(x)/f'(x) from a start, in exact fractions only (lead ruling 2026-12-15): every
+  point, height and gradient must be a fraction, and then each step is exact. A step that meets
+  anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
+  a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
+  outside the domain (the last one included), a fraction of more than 2,000 digits, a rounding too
+  close to call (an exact value that is off a boundary by less than the 50 figures the shared
+  rounding reads) or a value too large for the rounding asked for is an error. Bounds: a function of
+  at most 200 operations and degree 50 as written, no point or value above 10^100. Iteration uses
+  `sequence` (`first`, `next`) and a change of sign the fact kind `sign_change`.
+  `docs/VERIFICATION.md`, "Numerical methods".
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -1370,6 +1427,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
   before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".
+- `/check-working` partial fractions and named matrices (S6, 2026-12-15, #910):
+  `expected.form: "partial_fractions"` with `expected.expression` (the fraction) and an optional
+  `expected.variable` (one letter, default x; refused with any other form). The final line is
+  marked by the same `partial_fractions` content check (equal to the fraction and written as
+  partial fractions), so the fraction typed back unsplit is not correct. `expected.where` (named
+  matrices, at most 10) is read only with `mode: "matrix"`. The app sends the partial fractions form (and the
+  variable when it is not x) for items with `verify.method: "partial_fractions"`, since F48
+  (#926, `packages/core/src/live-expected.ts`, `apps/api/src/learning/items.ts`). It does not
+  send `where` yet: live marking sends the item's answer, which holds no names.
+  `services/maths/README.md`.
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
@@ -1385,8 +1452,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
   one list of names) of a number with no letter, in matrix expressions;
   `matrix_value` and content checking's working check take `where` (named matrices, at most
-  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
-  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
+  10; the answer is read without them; since 2026-12-15 the HTTP route `/check-working` takes it
+  too, only with `mode: "matrix"`, else 422); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
   expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
   them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
@@ -1504,7 +1571,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -1799,10 +1866,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
   `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
   `cs-recursion-missing-base`); 14 draft items needing individual approval.
+- A-Level CS further recursion forms (S5, 2026-12-15): 2.2.1 (b) has six families, adding
+  `recursion-never-stops` (which of three calls never reaches its base case),
+  `recursion-waiting-calls` (the calls still waiting when the base case starts) and
+  `recursion-unwind` (the print order when each call prints after its recursive call), each its
+  own family (`cs-recursion-never-stops`, `cs-recursion-waiting`, `cs-recursion-unwind`); 21 draft
+  items needing individual approval, two declaring the new `CALL_FACT`.
 
 - A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
   `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,
   `cs-function-missing-arg`); 14 draft items needing individual approval.
+- A-Level CS further parameter and function forms (S5, 2026-12-15): 2.2.1 (d) has six families,
+  adding `byref-swapped-calls` (a byRef procedure called with its arguments swapped),
+  `function-nested-call` (one function's result passed into another) and `function-true-count`
+  (how many times a MOD test function returns true in a loop), each its own family
+  (`cs-byref-swapped`, `cs-function-nested`, `cs-function-true-count`); 21 draft items needing
+  individual approval.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes
@@ -1877,8 +1956,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
   regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
   A-Level Maths has its own file, `content/standard-results/alevel-maths.json` (S6, 2026-12-08): 22
-  trigonometry results, 20 by engine proof and 2 definitions, all draft until the owner signs off
-  the list; 51 trigonometry items rely on them. No paid check was run for them.
+  trigonometry results, 20 by engine proof and 2 definitions; the owner signed off all 22 as worded
+  on 2026-12-08 (`human-approval`, tool `human:owner`, recorded 2026-12-15), so all 22 are verified;
+  51 trigonometry items rely on them. No paid check was run for them.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
