@@ -937,7 +937,8 @@ or `normal` and `point` with optional `where`) on a worked item, sent as checks 
 Live marking sends a matrix item its answer (which has no names) in matrix mode, so it does not
 need `where`; the engine's `/check-working` route does not take `where` today (its request model
 drops it). A typed line or plane is checked in content only: the app leaves it unmarked live
-until the engine has a route for those two kinds.
+until the engine has a route for those two kinds. Neither may have model `steps` (the schema refuses them, as for the
+other computed methods): the engine cannot follow a vector line or plane line by line.
 
 **Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
 `method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use
