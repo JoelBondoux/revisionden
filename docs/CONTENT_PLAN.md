@@ -252,7 +252,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 425 draft physics calculation items (85
+`content/items/gcse-physics/templated/` holds the first 470 draft physics calculation items (94
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -303,6 +303,10 @@ Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items,
 8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
 denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
 the course).
+
+Further binary forms (lead 2026-12-15, 1.4.1 (b) from five families to seven): 14 draft items,
+how many 1s a number has in 8-bit binary and the binary number that comes straight after a given
+one. No facts (place values are on the course).
 
 Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from

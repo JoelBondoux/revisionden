@@ -475,6 +475,8 @@ LOOK_ALIKE = {
     "cs-bin-largest": {"binary-largest"},
     "cs-bin-leftmost-one": {"binary-leftmost-one"},
     "cs-bits-needed": {"bits-needed"},
+    "cs-bin-count-ones": {"binary-count-ones"},
+    "cs-bin-next": {"binary-next"},
 
     # 1.4.1 (d)
     "cs-bin-missing-addend": {"binary-missing-addend"},
@@ -1316,6 +1318,452 @@ def test_exactly_one_shift_turns_the_first_number_into_the_second():
                                                               i["explanation"], count=1)}),
 ])
 def test_a_wrong_value_in_a_further_shift_or_mask_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (b) toward 10 families, each a different thing asked and
+# each its own family. Binary place values are course content, so these declare no facts.
+BINARY_FORMS = {"binary-largest": "cs-bin-largest", "binary-leftmost-one": "cs-bin-leftmost-one",
+                "bits-needed": "cs-bits-needed"}
+
+
+@pytest.mark.parametrize("slug", list(BINARY_FORMS))
+def test_each_new_binary_form_sits_on_1_4_1_b_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-b" and template.look_alike == BINARY_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_largest_binary_number_is_the_marked_option_and_the_first_four_bits_do_not_decide():
+    for item in generate(_template("binary-largest"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        assert item["prompt"].endswith(", ".join(item["options"][:-1]) + f" or {item['options'][-1]}?")
+        assert all(re.fullmatch(r"[01]{8}", o) for o in item["options"])
+        values = [int(o, 2) for o in item["options"]]
+        assert len(set(values)) == 4
+        assert item["answer"]["option"] == values.index(max(values))
+        runner_up = sorted(values)[-2]
+        assert runner_up >> 4 == max(values) >> 4, item["options"]  # same left-hand four bits
+
+
+def test_the_leftmost_one_is_worth_its_place_value():
+    seen = set()
+    for item in generate(_template("binary-leftmost-one"), 7, NOW):
+        bits = re.search(r"binary number ([01]{8}), what is the leftmost 1 worth", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == 2 ** (7 - bits.index("1"))
+        assert bits.count("1") >= 2  # another 1 to the right, so the place matters
+        seen.add(bits.index("1"))
+    assert len(seen) >= 3
+
+
+def test_bits_needed_counts_binary_digits():
+    seen = set()
+    for item in generate(_template("bits-needed"), 7, NOW):
+        n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
+        assert item["answer"]["accepted"] == [str(n.bit_length())]
+        seen.add(n.bit_length())
+    assert len(seen) >= 3
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-largest", lambda i: {**i, "explanation": re.sub(r"\d+", lambda m: str(int(m.group()) + 1), i["explanation"], count=1)}),
+    ("binary-leftmost-one", lambda i: {**i, "explanation": re.sub(r"(\d+)s place", lambda m: f"{int(m.group(1)) * 2}s place", i["explanation"], count=1)}),
+    ("bits-needed", lambda i: {**i, "explanation": re.sub(r"reach only (\d+)", lambda m: f"reach only {int(m.group(1)) + 2}", i["explanation"], count=1)}),
+])
+def test_a_wrong_number_in_a_new_binary_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+# Lead 2026-12-10: three more forms on 1.4.1 (h) (ceiling 4), each its own family. The denary
+# answer form is the weakest (a different answer format only) and was built last.
+FP_FORMS = {"fp-align-shift": "cs-fp-align", "fp-precision-loss": "cs-fp-precision",
+            "fp-sum-denary": "cs-fp-denary"}
+FP_FORM_RECORDS = {
+    "fp-align-shift": "the number with the smaller exponent is the one named, the shift is the "
+                      "difference of the exponents, and the exponent values and shifted mantissa "
+                      "the explanation states are right.",
+    "fp-precision-loss": "the answer is the exact sum minus the value stored with the extra "
+                         "mantissa bits cut off, and the values, stored bits and difference the "
+                         "explanation states are right.",
+    "fp-sum-denary": "the answer is the sum of the two values, and the two values the "
+                     "explanation states are right.",
+}
+
+
+def _ab(item):
+    return re.search(r"A has mantissa ([01]{8}) and exponent ([01]{4}), and B has mantissa "
+                     r"([01]{8}) and exponent ([01]{4})", item["prompt"]).groups()
+
+
+def _bits_value(bits):
+    return -int(bits[0]) * 2 ** (len(bits) - 1) + int(bits[1:], 2)
+
+
+@pytest.mark.parametrize("slug", list(FP_FORMS))
+def test_each_new_floating_point_form_sits_on_1_4_1_h_with_its_own_family_and_record(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-h" and template.look_alike == FP_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        assert FP_FORMAT_WORDS in item["prompt"]
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith("The recheck established that " + FP_FORM_RECORDS[slug])
+
+
+FP_FORMAT_WORDS = "the mantissa is 8 bits and the exponent is 4 bits, both in two's complement"
+
+
+def test_the_shifted_number_is_the_one_with_the_smaller_exponent():
+    letters = set()
+    for item in generate(_fp_template("fp-align-shift"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        x, y = _bits_value(ea), _bits_value(eb)
+        assert x != y
+        letter = "A" if x < y else "B"
+        assert item["answer"]["accepted"][0] == f"{letter} {abs(x - y)}"
+        letters.add(letter)
+    assert letters == {"A", "B"}
+
+
+def test_the_precision_loss_is_the_exact_sum_minus_the_truncated_value():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-precision-loss"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        exact = floating.decode(ma, ea) + floating.decode(mb, eb)
+        stored = floating.decode(*floating.encode_truncated(exact, 8, 4))
+        loss = Fraction(item["answer"]["value"])
+        assert loss == exact - stored and loss > 0
+        assert ma[:2] == "01" and mb[:2] == "01"  # positive numbers only
+        assert "cut off" in item["prompt"]
+
+
+def test_the_denary_sum_is_the_two_values_added():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-sum-denary"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        assert Fraction(item["answer"]["value"]) == floating.decode(ma, ea) + floating.decode(mb, eb)
+
+
+FP_FORM_BREAKS = {
+    "fp-align-shift": [r"A's exponent [01]{4} is (-?\d+)", r"B's exponent [01]{4} is (-?\d+)",
+                       r"smaller by (\d+)"],
+    "fp-precision-loss": [r"^A is ([\d.]+)", r" and B is ([\d.]+),", r"the exact sum is ([\d.]+)\.",
+                          r"worth ([\d.]+)\.", r"= ([\d.]+)\.$"],
+    "fp-sum-denary": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+)\.", r"A \+ B is (-?[\d.]+)\."],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in FP_FORM_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_new_floating_point_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_shifted_mantissa_in_the_alignment_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-align-shift")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = re.sub(r"becomes ([01]+)", lambda m: "becomes " + m.group(1)[::-1]
+                                     if m.group(1) != m.group(1)[::-1] else "becomes 1" + m.group(1),
+                                     item["explanation"])
+        assert cross_check(template, draw_params(template, seed), item), seed
+
+
+# Lead 2026-12-11: more forms on 1.4.1 (g) (floating point representation and normalisation),
+# each its own family and engine record, version 1.
+G_FORMS = {"fp-which-normalised": "cs-fp-which-normalised", "fp-largest-value": "cs-fp-largest",
+           "fp-compare": "cs-fp-compare", "fp-precision-gap": "cs-fp-gap"}
+
+
+@pytest.mark.parametrize("slug", list(G_FORMS))
+def test_each_new_representation_form_sits_on_1_4_1_g_with_its_own_family(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-g" and template.look_alike == G_FORMS[slug]
+    assert template.version == 1
+    for item in generate(template, 3, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert "The recheck established that" in engine["notes"]
+
+
+def test_exactly_one_listed_mantissa_is_normalised_and_it_is_the_marked_option():
+    for item in generate(_fp_template("fp-which-normalised"), 7, NOW):
+        assert item["type"] == "multiple_choice"
+        normal = [o[0] != o[1] and set(o) != {"0"} for o in item["options"]]
+        assert normal.count(True) == 1 and item["answer"]["option"] == normal.index(True)
+        assert all(o in item["prompt"] for o in item["options"])
+
+
+def _format(prompt):
+    return [int(x) for x in re.search(r"the mantissa is (\d+) bits and the exponent is (\d+) "
+                                      r"bits", prompt).groups()]
+
+
+def test_the_largest_value_is_the_largest_mantissa_times_the_largest_power():
+    seen = set()
+    for item in generate(_fp_template("fp-largest-value"), 7, NOW):
+        m, e = _format(item["prompt"])
+        expected = (1 - Fraction(1, 2 ** (m - 1))) * Fraction(2) ** (2 ** (e - 1) - 1)
+        assert Fraction(item["answer"]["value"]) == expected
+        seen.add((m, e))
+    assert len({e for _, e in seen}) > 1 and len({m for m, _ in seen}) > 1
+
+
+def test_the_larger_number_is_not_the_one_with_the_larger_mantissa_alone():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-compare"), 7, NOW):
+        ma, ea, mb, eb = _ab(item)
+        va, vb = floating.decode(ma, ea), floating.decode(mb, eb)
+        assert va != vb and item["answer"]["accepted"][0] == ("A" if va > vb else "B")
+        # the mantissas alone point the other way, so the exponents matter
+        assert (_bits_value(ma) > _bits_value(mb)) != (va > vb)
+
+
+def test_the_precision_gap_is_the_last_mantissa_bit_times_the_power_of_two():
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        exponent = re.search(r"exponent ([01]{4})", item["prompt"]).group(1)
+        assert Fraction(item["answer"]["value"]) == Fraction(1, 128) * Fraction(2) ** _bits_value(exponent)
+
+
+G_BREAKS = {
+    "fp-largest-value": [r"worth ([\d.]+), and", r"worth (\d+), so", r"= ([\d.]+)\.$"],
+    "fp-compare": [r"^A is (-?[\d.]+)", r" and B is (-?[\d.]+),"],
+    "fp-precision-gap": [r"the exponent [01]{4} is (-?\d+)", r"= ([\d.]+)\.$"],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in G_BREAKS.items() for p in ps])
+def test_a_wrong_number_in_a_representation_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
+
+
+def test_a_wrong_reason_in_the_normalised_explanation_is_caught():
+    from app.templates.core import cross_check
+    template = _fp_template("fp-which-normalised")
+    for seed in range(1, 6):
+        item = dict(make_item(template, seed, NOW))
+        item["explanation"] = item["explanation"].replace("starts 01", "starts 00", 1).replace(
+            "starts 10", "starts 11", 1)
+        assert cross_check(template, draw_params(template, seed), item), seed
+
+
+def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change():
+    # Codex on #851: 01000111 + 1 = 01001000 changes four bits, so "differs only in its last
+    # bit" teaches a wrong increment rule. The gap is one unit of the last place's value.
+    for item in generate(_fp_template("fp-precision-gap"), 7, NOW):
+        for text in (item["hint"], item["explanation"]):
+            assert "only in its last bit" not in text and "differ by the last bit" not in text
+        assert "one unit of the last place" in item["explanation"]
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (i) toward 10 families, each a different thing asked and
+# each its own family; they declare the same facts as the forward forms.
+SHIFT_MASK_FORMS = {"mask-which-op": "cs-mask-which-op", "shift-before": "cs-shift-before"}
+
+
+@pytest.mark.parametrize("slug", list(SHIFT_MASK_FORMS))
+def test_each_new_shift_or_mask_form_sits_on_1_4_1_i_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-i"
+    assert template.look_alike == SHIFT_MASK_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_exactly_one_operation_turns_the_number_into_the_result_and_it_is_marked():
+    seen = set()
+    for item in generate(_template("mask-which-op"), 7, NOW):
+        assert item["type"] == "multiple_choice" and item["options"] == ["AND", "OR", "XOR"]
+        a, result, mask = re.search(r"8-bit binary number ([01]{8}) into ([01]{8}) with the mask "
+                                    r"([01]{8})", item["prompt"]).groups()
+        a, mask = int(a, 2), int(mask, 2)
+        outs = {"AND": a & mask, "OR": a | mask, "XOR": a ^ mask}
+        fits = [op for op, v in outs.items() if format(v, "08b") == result]
+        assert fits == [item["options"][item["answer"]["option"]]]
+        assert len(set(outs.values())) == 3
+        seen.add(fits[0])
+    assert seen == {"AND", "OR", "XOR"}
+
+
+def test_shifting_the_answer_gives_the_stated_register_and_loses_only_zeros():
+    from app.cs import bases
+    seen = set()
+    for item in generate(_template("shift-before"), 7, NOW):
+        direction, k, after = re.search(r"logical shift (left|right) by (\d) places? and then holds "
+                                        r"([01]{8})", item["prompt"]).groups()
+        before = item["answer"]["accepted"][0]
+        assert bases.shift(before, int(k), direction=direction, kind="logical") == after
+        lost = before[:int(k)] if direction == "left" else before[-int(k):]
+        assert set(lost) == {"0"}
+        seen.add(direction)
+    assert seen == {"left", "right"}
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("mask-which-op", lambda i: {**i, "explanation": re.sub(r"[01]{8}", "11111111", i["explanation"], count=1)}),
+    ("shift-before", lambda i: {**i, "explanation": re.sub(r"held ([01]{8})", "held 00000000", i["explanation"])}),
+])
+def test_a_wrong_value_in_a_new_shift_or_mask_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (d) toward 10 families, each a different thing asked and
+# each its own family. Column addition is course content, so these declare no facts.
+ARITH_FORMS = {"binary-missing-addend": "cs-bin-missing-addend",
+               "binary-carries": "cs-bin-carries"}
+
+
+@pytest.mark.parametrize("slug", list(ARITH_FORMS))
+def test_each_new_binary_arithmetic_form_sits_on_1_4_1_d_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-d"
+    assert template.look_alike == ARITH_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_missing_addend_makes_the_stated_total_and_needs_a_carry():
+    for item in generate(_template("binary-missing-addend"), 7, NOW):
+        a, total = re.search(r"^([01]{8}) plus which 8-bit unsigned binary number makes ([01]{8})\?",
+                             item["prompt"]).groups()
+        b = item["answer"]["accepted"][0]
+        assert int(a, 2) + int(b, 2) == int(total, 2)
+        assert int(a, 2) & int(b, 2)  # some column carries, so it is not just bit flipping
+
+
+def test_the_carry_count_is_the_number_of_columns_that_carry():
+    seen = set()
+    for item in generate(_template("binary-carries"), 7, NOW):
+        x, y = re.search(r"numbers ([01]{8}) and ([01]{8}) are added", item["prompt"]).groups()
+        carry, count = 0, 0
+        for a, b in zip(reversed(x), reversed(y)):
+            carry = (int(a) + int(b) + carry) // 2
+            count += carry
+        assert item["answer"]["accepted"] == [str(count)]
+        seen.add(count)
+    assert len(seen) >= 3
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-missing-addend", lambda i: {**i, "explanation": re.sub(r"= (\d+)", lambda m: f"= {int(m.group(1)) + 1}", i["explanation"], count=1)}),
+    ("binary-carries", lambda i: {**i, "explanation": re.sub(r"are ([01]{8}):", "are 00000000:", i["explanation"])}),
+])
+def test_a_wrong_value_in_a_new_binary_arithmetic_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15 (second set): more forms on 1.4.1 (d), new families only; the approved items
+# stay as they are.
+ARITH_MORE = {"twos-missing-subtrahend": "cs-twos-missing-subtrahend",
+              "binary-borrows": "cs-bin-borrows"}
+
+
+@pytest.mark.parametrize("slug", list(ARITH_MORE))
+def test_each_further_binary_arithmetic_form_has_its_own_family_and_opening(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-d"
+    assert template.look_alike == ARITH_MORE[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_missing_subtrahend_gives_the_stated_result():
+    for item in generate(_template("twos-missing-subtrahend"), 7, NOW):
+        x, r = re.search(r"^([01]{8}) minus which 8-bit two's complement number gives ([01]{8})\?",
+                         item["prompt"]).groups()
+        y = item["answer"]["accepted"][0]
+        assert _bits_value(x) - _bits_value(y) == _bits_value(r)
+        assert item["facts"] and item["needs_human_approval"] is True
+
+
+def test_the_borrow_count_matches_column_subtraction_and_is_at_least_two():
+    for item in generate(_template("binary-borrows"), 7, NOW):
+        x, y = re.search(r"^When the 8-bit unsigned binary number ([01]{8}) is taken from "
+                         r"([01]{8})", item["prompt"]).groups()[::-1]
+        borrow, count = 0, 0
+        for a, b in zip(reversed(x), reversed(y)):
+            column = int(a) - int(b) - borrow
+            borrow = 1 if column < 0 else 0
+            count += borrow
+        assert borrow == 0 and count >= 2
+        assert item["answer"]["accepted"] == [str(count)]
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("twos-missing-subtrahend", lambda i: {**i, "explanation": re.sub(r"is (-?\d+) and",
+                                                                       lambda m: f"is {int(m.group(1)) + 1} and",
+                                                                       i["explanation"], count=1)}),
+    ("binary-borrows", lambda i: {**i, "explanation": re.sub(r"The difference is ([01]{8})",
+                                                              "The difference is 00000000",
+                                                              i["explanation"])}),
+])
+def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (b) toward 10 families, each its own family and opening.
+# Place values are course content, so these declare no facts.
+BIN_MORE = {"binary-count-ones": "cs-bin-count-ones", "binary-next": "cs-bin-next"}
+
+
+@pytest.mark.parametrize("slug", list(BIN_MORE))
+def test_each_further_binary_form_has_its_own_family_opening_and_no_facts(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-b"
+    assert template.look_alike == BIN_MORE[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+    for item in generate(template, 2, NOW):
+        assert "facts" not in item
+
+
+def test_the_count_of_ones_matches_the_8_bit_form():
+    seen = set()
+    for item in generate(_template("binary-count-ones"), 7, NOW):
+        n = int(re.search(r"when (\d+) is written", item["prompt"]).group(1))
+        ones = format(n, "08b").count("1")
+        assert item["answer"]["accepted"] == [str(ones)] and 2 <= ones <= 6
+        seen.add(ones)
+    assert len(seen) >= 3
+
+
+def test_the_next_number_carries_through_at_least_two_ones():
+    for item in generate(_template("binary-next"), 7, NOW):
+        x = re.search(r"straight after ([01]{8})\?", item["prompt"]).group(1)
+        assert x.endswith("11") and x != "11111111"
+        assert item["answer"]["accepted"][0] == format(int(x, 2) + 1, "08b")
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("binary-count-ones", lambda i: {**i, "explanation": re.sub(r"it is ([01]{8})",
+                                                                "it is 00000000", i["explanation"])}),
+    ("binary-next", lambda i: {**i, "explanation": re.sub(r"is (\d+) in denary",
+                                                          lambda m: f"is {int(m.group(1)) + 2} in denary",
+                                                          i["explanation"], count=1)}),
+])
+def test_a_wrong_value_in_a_further_binary_explanation_is_caught(slug, change):
     for seed in range(1, 6):
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
