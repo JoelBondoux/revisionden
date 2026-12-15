@@ -784,8 +784,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 91 templates
-     and 455 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 94 templates
+     and 470 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -834,6 +834,19 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   2 of the equation and a hint must not show the answer. Slowing down (braking) and finding
   the initial velocity are later work. 2 families, 6 templates, 30 items on leaf
   `gcse-physics-3-4-4` (both tiers).
+
+  Squared term with no half (`gcse_physics_squares.py`, `WHOLE_SQUARES`, 2026-12-15): the
+  squared-term template takes a switch, `half=False`, for y = b² × a. The first relation is
+  power = current² × resistance, the second form of the DfE electrical power line, on leaf
+  `gcse-physics-6-4-1` (both tiers): find the power (difficulty 2), the resistance (3) or the
+  current by an exact square root (4, three marks). Whole amperes (2 to 10) and ohms (2 to
+  40), so every answer is a whole number, at most 4000 W. No half is shown or worked with, so
+  the one-half guard does not apply. One look-alike family
+  (`power-current-squared-three-ways`), 3 templates, 15 items. The 30 items with a half are
+  unchanged. The current and the resistance are never the same number (`apart=True`), so no
+  answer can be copied from its question, and no two items of a template share an answer: a
+  template may set `distinct_answers`, and the generator then skips a seed whose answer an
+  earlier item already has, just as it skips a repeated question.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

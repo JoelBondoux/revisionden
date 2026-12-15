@@ -86,6 +86,9 @@ class Template:
     # How many items to make, when the template has fewer different questions than its course
     # asks for (S8: three one-product equations). None: the course's number.
     count: int | None = None
+    # True where no two of a template's items may share an answer (S8, lead 2026-12-15): a seed
+    # whose answer repeats an earlier item's is skipped, as a repeated question is.
+    distinct_answers: bool = False
 
     @property
     def slug(self) -> str:
@@ -252,10 +255,11 @@ def generate(template: Template, count: int, now: str, avoid=frozenset()) -> lis
     """``count`` items with different questions, from seeds 1, 2, 3, ...
 
     Seeds that repeat an earlier question, or a question in ``avoid`` (the hand-written bank),
-    are skipped, so each item still records the one seed that remakes it.
+    are skipped, so each item still records the one seed that remakes it. A template with
+    ``distinct_answers`` also skips a seed whose answer an earlier item already has.
     """
     count = template.count or count
-    items, prompts = [], list(avoid)
+    items, prompts, answers = [], list(avoid), []
     seed = 0
     while len(items) < count:
         seed += 1
@@ -267,6 +271,10 @@ def generate(template: Template, count: int, now: str, avoid=frozenset()) -> lis
         question = item["prompt"] + ("\n" + item["code"] if "code" in item else "")
         if repeats(question, prompts):
             continue
+        if template.distinct_answers:
+            if item["answer"] in answers:
+                continue
+            answers.append(item["answer"])
         prompts.append(question)
         items.append(item)
     return items
