@@ -1,0 +1,844 @@
+[
+  {
+    "id": "alevel-maths-i2-0101",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-i2-lp-using-an-iterative-formula",
+    "expected_seconds": 90,
+    "prompt": "An iteration is defined by x_(n+1) = (x_n^3 + 1)/4, with x_1 = 1. Find the exact value of x_3 as a decimal.",
+    "answer": { "value": "0.28125" },
+    "verify": { "method": "sequence", "first": "1", "next": "(x^3 + 1)/4", "find": "term", "n": 3 },
+    "marks": 2,
+    "hint": "Put x_1 into the formula to get x_2, then put x_2 into the formula to get x_3.",
+    "explanation": "x_2 = (1^3 + 1)/4 = 0.5. x_3 = (0.5^3 + 1)/4 = 1.125/4 = 0.28125.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method sequence); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:33:55Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0102",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-i2-lp-using-an-iterative-formula",
+    "expected_seconds": 110,
+    "prompt": "An iteration is defined by x_(n+1) = √(2x_n + 5), with x_1 = 2. Find x_4, correct to 4 decimal places.",
+    "answer": { "value": "3.4108", "decimal_places": 4 },
+    "verify": {
+      "method": "sequence",
+      "first": "2",
+      "next": "sqrt(2x + 5)",
+      "find": "term",
+      "n": 4
+    },
+    "marks": 2,
+    "hint": "Apply the formula three times, keeping every digit on your calculator between steps. Round only at the end.",
+    "explanation": "x_2 = √9 = 3. x_3 = √11 = 3.31662... x_4 = √(2 × 3.31662... + 5) = 3.41075... This is 3.4108 to 4 decimal places.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method sequence); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:33:56Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0103",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-using-an-iterative-formula",
+    "expected_seconds": 110,
+    "prompt": "An iteration is defined by x_(n+1) = ln(x_n + 4), with x_1 = 1.5. Find x_3, correct to 3 decimal places.",
+    "answer": { "value": "1.741", "decimal_places": 3 },
+    "verify": { "method": "sequence", "first": "1.5", "next": "ln(x + 4)", "find": "term", "n": 3 },
+    "marks": 2,
+    "hint": "Apply the formula twice, keeping every digit on your calculator between steps. Round only at the end.",
+    "explanation": "x_2 = ln 5.5 = 1.70474... x_3 = ln(1.70474... + 4) = 1.74129... This is 1.741 to 3 decimal places.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method sequence); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:33:57Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0104",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-i2-lp-rearranging-and-diagrams",
+    "expected_seconds": 80,
+    "prompt": "Which equation is a rearrangement of x^3 - 5x + 1 = 0?",
+    "options": ["x = (x^3 - 1)/5", "x = ∛(5x + 1)", "x = (x^3 + 1)/5", "x = 5x - x^3 + 1"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Move the 5x to the other side, then divide by the number in front of x.",
+    "explanation": "x^3 - 5x + 1 = 0 gives 5x = x^3 + 1, so x = (x^3 + 1)/5. This form gives the iteration x_(n+1) = (x_n^3 + 1)/5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "x = (x^3 + 1)/5 is a rearrangement of x^3 - 5x + 1 = 0.",
+        "ask": "How can x^3 - 5x + 1 = 0 be rearranged into the form x = g(x) by making the 5x term the subject?",
+        "engine": { "kind": "identity", "equation": "x^3 - 5x + 1 = 5((x^3 + 1)/5 - x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:33:59Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0105",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-rearranging-and-diagrams",
+    "expected_seconds": 90,
+    "prompt": "The equation x^2 - 3x - 1 = 0 has a positive root. Which iterative formula comes from a correct rearrangement of the equation?",
+    "options": [
+      "x_(n+1) = √(3x_n - 1)",
+      "x_(n+1) = (x_n^2 + 1)/3",
+      "x_(n+1) = 3 - 1/x_n",
+      "x_(n+1) = √(3x_n + 1)"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Make x^2 the subject, then take the square root of both sides.",
+    "explanation": "x^2 - 3x - 1 = 0 gives x^2 = 3x + 1, so for the positive root x = √(3x + 1). This gives x_(n+1) = √(3x_n + 1). The others come from sign errors: for example dividing x^2 = 3x + 1 by x gives x = 3 + 1/x, not 3 - 1/x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "x^2 - 3x - 1 = 0 can be written as x^2 = 3x + 1.",
+        "ask": "How can x^2 - 3x - 1 = 0 be rearranged to make x^2 the subject?",
+        "engine": { "kind": "identity", "equation": "x^2 - 3x - 1 = x^2 - (3x + 1)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:00Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0106",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-rearranging-and-diagrams",
+    "expected_seconds": 80,
+    "prompt": "An iteration x_(n+1) = g(x_n) converges to a root α. Near α the gradient of y = g(x) is negative, between -1 and 0. What does the diagram of the iteration, drawn with the lines y = x and y = g(x), look like?",
+    "options": [
+      "A staircase: the values approach α from one side only",
+      "A cobweb: the values are alternately above and below α",
+      "A staircase that moves away from α",
+      "A single straight line"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "With a negative gradient, a value above α gives a next value on which side of α?",
+    "explanation": "When the gradient of g is negative near α, a value above α is sent to a value below α, and the other way round. So the values alternate from side to side while closing in on α, and the path spirals round the point where the two graphs meet: a cobweb diagram. A positive gradient between 0 and 1 gives a staircase.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "An iteration x_(n+1) = g(x_n) that converges gives a cobweb diagram when the gradient of g near the root is negative, and a staircase diagram when it is positive.",
+        "ask": "When does a convergent iteration x_(n+1) = g(x_n) give a cobweb diagram, and when a staircase?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:02Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0107",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-i2-lp-the-newton-raphson-method",
+    "expected_seconds": 50,
+    "prompt": "Which is the Newton-Raphson formula for solving f(x) = 0?",
+    "options": [
+      "x_(n+1) = x_n - f'(x_n)/f(x_n)",
+      "x_(n+1) = x_n + f(x_n)/f'(x_n)",
+      "x_(n+1) = f(x_n)/f'(x_n)",
+      "x_(n+1) = x_n - f(x_n)/f'(x_n)"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "The next value is where the tangent to the curve at the current value meets the x-axis.",
+    "explanation": "The tangent at x_n has gradient f'(x_n) and passes through (x_n, f(x_n)). It meets the x-axis where x = x_n - f(x_n)/f'(x_n), and that is the next value.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:03Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0108",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-i2-lp-the-newton-raphson-method",
+    "expected_seconds": 110,
+    "prompt": "f(x) = x^3 - 2x - 5. Use the Newton-Raphson method once, starting from x_1 = 2, to find x_2.",
+    "answer": { "value": "2.1" },
+    "verify": { "method": "newton_raphson", "function": "x^3 - 2x - 5", "start": "2" },
+    "marks": 3,
+    "hint": "Differentiate f first. Then work out f and f' at the starting value and use the Newton-Raphson formula.",
+    "explanation": "f'(x) = 3x^2 - 2. At the start, f = 8 - 4 - 5 = -1 and f' = 12 - 2 = 10. So x_2 is the start minus (-1)/10, which is the start plus 0.1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:04Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0109",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-the-newton-raphson-method",
+    "expected_seconds": 150,
+    "prompt": "f(x) = x^2 - 7. Use the Newton-Raphson method twice, starting from x_1 = 3, to find x_3. Give your answer correct to 4 decimal places.",
+    "answer": { "value": "2.6458", "decimal_places": 4 },
+    "verify": { "method": "newton_raphson", "function": "x^2 - 7", "start": "3", "steps": 2 },
+    "marks": 4,
+    "hint": "f'(x) = 2x. Apply the Newton-Raphson formula once to get x_2, then again from x_2. Keep fractions or every calculator digit between steps.",
+    "explanation": "f'(x) = 2x. x_2 = 3 - (9 - 7)/6 = 8/3. Then f(8/3) = 64/9 - 7 = 1/9 and f'(8/3) = 16/3, so x_3 = 8/3 - (1/9)/(16/3) = 8/3 - 1/48 = 127/48 = 2.64583... to 4 decimal places.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:06Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0110",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-the-newton-raphson-method",
+    "expected_seconds": 150,
+    "prompt": "f(x) = e^x - 3x. Use the Newton-Raphson method twice, starting from x_1 = 0, to find x_3. Give your answer correct to 4 decimal places.",
+    "answer": { "value": "0.6101", "decimal_places": 4 },
+    "verify": { "method": "newton_raphson", "function": "e^x - 3x", "start": "0", "steps": 2 },
+    "marks": 4,
+    "hint": "f'(x) = e^x - 3. Apply the Newton-Raphson formula once to get x_2, then again from x_2. Round only at the end.",
+    "explanation": "f'(x) = e^x - 3. x_2 = 0 - (1 - 0)/(1 - 3) = 0.5. Then f(0.5) = e^0.5 - 1.5 = 0.14872... and f'(0.5) = e^0.5 - 3 = -1.35127..., so x_3 = 0.5 - 0.14872.../(-1.35127...) = 0.61005...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      },
+      {
+        "statement": "e^(kx) differentiates to k e^(kx).",
+        "ask": "What is the derivative of e^(kx) with respect to x?",
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:07Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0111",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-i2-lp-the-newton-raphson-method",
+    "expected_seconds": 150,
+    "prompt": "f(x) = cos x - x, where x is in radians. Use the Newton-Raphson method once, starting from x_1 = 1, to find x_2. Give your answer correct to 4 decimal places.",
+    "answer": { "value": "0.7504", "decimal_places": 4 },
+    "verify": { "method": "newton_raphson", "function": "cos(x) - x", "start": "1" },
+    "marks": 4,
+    "hint": "f'(x) = -sin x - 1. Make sure your calculator is in radians. Round only at the end.",
+    "explanation": "f'(x) = -sin x - 1. f(1) = cos 1 - 1 = -0.45969... and f'(1) = -sin 1 - 1 = -1.84147... So x_2 = 1 - (-0.45969...)/(-1.84147...) = 1 - 0.24963... = 0.75036...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      },
+      {
+        "statement": "cos x differentiates to -sin x, with x in radians.",
+        "ask": "What is the derivative of cos x, with x in radians?",
+        "engine": { "kind": "derivative", "function": "cos(x)", "answer": "-sin(x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:09Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0112",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-when-newton-raphson-fails",
+    "expected_seconds": 90,
+    "prompt": "f(x) = x^3 - 3x + 3. Why does the Newton-Raphson method fail when it starts from x_1 = 1?",
+    "options": [
+      "Because f(1) = 0",
+      "Because f'(1) = 0: the tangent at x = 1 is horizontal and never meets the x-axis",
+      "Because f(x) = 0 has no real root",
+      "Because the starting value must be negative"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Differentiate f and work out the gradient at the starting value.",
+    "explanation": "f'(x) = 3x^2 - 3, so f'(1) = 0. The formula divides by f'(x_1), which is not possible. On the graph, the tangent at x = 1 is horizontal, so it never crosses the x-axis and gives no next value.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      },
+      {
+        "statement": "The gradient of x^3 - 3x + 3 at x = 1 is 0.",
+        "ask": "What is the gradient of y = x^3 - 3x + 3 at x = 1?",
+        "engine": { "kind": "derivative", "function": "x^3 - 3x + 3", "at": "1", "answer": "0" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:10Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0113",
+    "topic": "alevel-maths-i2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-i2-lp-when-newton-raphson-fails",
+    "expected_seconds": 70,
+    "prompt": "f(x) = x^3 - 12x + 4. The Newton-Raphson method cannot start from a value where f'(x) = 0. Find f'(2).",
+    "answer": { "value": "0", "subject": "f'(2)" },
+    "verify": { "method": "derivative", "function": "x^3 - 12x + 4", "at": "2" },
+    "marks": 2,
+    "hint": "Differentiate f, then put in the value of x.",
+    "explanation": "f'(x) = 3x^2 - 12. When x = 2 this is 12 - 12, so the gradient there is zero and the method cannot start from x = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:11Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-i2-0114",
+    "topic": "alevel-maths-i2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-i2-lp-when-newton-raphson-fails",
+    "expected_seconds": 90,
+    "prompt": "The Newton-Raphson method is started from a value very close to a stationary point of y = f(x). What is likely to happen?",
+    "options": [
+      "The next value is exactly the root",
+      "The method always converges faster",
+      "The next value is far from the starting value, because the tangent is almost horizontal",
+      "Nothing: the starting value does not affect the method"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Think about where an almost horizontal tangent meets the x-axis.",
+    "explanation": "Close to a stationary point the gradient f'(x) is close to zero, so the tangent is almost horizontal and meets the x-axis a long way off. Dividing by a very small f'(x) in the formula gives a very large step, so the next value can be far from the root being looked for.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The Newton-Raphson formula is x_(n+1) = x_n - f(x_n)/f'(x_n).",
+        "ask": "What is the Newton-Raphson formula for solving f(x) = 0?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+        "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T11:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T10:34:12Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

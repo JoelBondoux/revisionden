@@ -354,6 +354,32 @@ test('every exponentials and logarithms answer is checked by the engine', () => 
   }
 });
 
+test('numerical methods (I1 to I4) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 4; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-i${n}`) >= 4, `I${n} has too few items`);
+  }
+});
+
+test('every numerical methods answer is worked out by the engine from the question', () => {
+  const methods = new Set(['trapezium', 'newton_raphson', 'sequence', 'derivative']);
+  const strand = items.filter((d) => /^alevel-maths-i\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric');
+  assert.ok(checked.length >= 20, `only ${checked.length} items`);
+  for (const d of checked) {
+    assert.ok(d.checked_by.includes('maths-engine'), d.id);
+    // A value of the function, or an area of rectangles, is an expression of the question's numbers.
+    if (!d.verify.method) assert.ok(d.verify.expression, `${d.id} has nothing to evaluate`);
+    else assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method}`);
+  }
+  // No trapezium, Newton-Raphson or iteration item carries a writer-supplied expression.
+  for (const d of checked.filter((i) =>
+    /-lp-(trapezium-rule|the-newton-raphson|using-an-iterative)/.test(i.learning_point),
+  )) {
+    assert.ok(d.verify.method, `${d.id} is not worked out by the engine`);
+  }
+});
+
 test('a trigonometric equation item states its interval and the unit of the angle', () => {
   const solved = items.filter((d) => d.verify?.method === 'trig_solve');
   assert.ok(solved.length >= 15, `only ${solved.length} items`);
