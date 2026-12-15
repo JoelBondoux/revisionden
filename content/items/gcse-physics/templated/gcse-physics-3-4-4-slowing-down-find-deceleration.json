@@ -1,0 +1,557 @@
+[
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-deceleration-01",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road slows from 15 m/s to 3 m/s with uniform deceleration over a distance of 108 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "slowing-down",
+    "answer": {
+      "value": "1",
+      "unit": "m/s²",
+      "also_accept": [
+        {
+          "value": "-1",
+          "note": "A deceleration is written as a positive number: 1 m/s², not −1 m/s²."
+        }
+      ]
+    },
+    "verify": { "expression": "(15**2 - 3**2) / (2 * 108)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (15² − 3²) ÷ (2 × 108)", "A1 for 1"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (15² − 3²) ÷ (2 × 108) = 1 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-deceleration",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-deceleration v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-deceleration (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:36Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:38Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-deceleration-03",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road slows from 30 m/s to 18 m/s with uniform deceleration over a distance of 72 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "slowing-down",
+    "answer": {
+      "value": "4",
+      "unit": "m/s²",
+      "also_accept": [
+        {
+          "value": "-4",
+          "note": "A deceleration is written as a positive number: 4 m/s², not −4 m/s²."
+        }
+      ]
+    },
+    "verify": { "expression": "(30**2 - 18**2) / (2 * 72)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (30² − 18²) ÷ (2 × 72)", "A1 for 4"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (30² − 18²) ÷ (2 × 72) = 4 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-deceleration",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-deceleration v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-deceleration (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:38Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:40Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-deceleration-04",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road slows from 9 m/s to 5 m/s with uniform deceleration over a distance of 4 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "slowing-down",
+    "answer": {
+      "value": "7",
+      "unit": "m/s²",
+      "also_accept": [
+        {
+          "value": "-7",
+          "note": "A deceleration is written as a positive number: 7 m/s², not −7 m/s²."
+        }
+      ]
+    },
+    "verify": { "expression": "(9**2 - 5**2) / (2 * 4)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (9² − 5²) ÷ (2 × 4)", "A1 for 7"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (9² − 5²) ÷ (2 × 4) = 7 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-deceleration",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-deceleration v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-deceleration (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:40Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:41Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-deceleration-06",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road slows from 27 m/s to 7 m/s with uniform deceleration over a distance of 68 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "slowing-down",
+    "answer": {
+      "value": "5",
+      "unit": "m/s²",
+      "also_accept": [
+        {
+          "value": "-5",
+          "note": "A deceleration is written as a positive number: 5 m/s², not −5 m/s²."
+        }
+      ]
+    },
+    "verify": { "expression": "(27**2 - 7**2) / (2 * 68)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (27² − 7²) ÷ (2 × 68)", "A1 for 5"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (27² − 7²) ÷ (2 × 68) = 5 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-deceleration",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-deceleration v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-deceleration (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:42Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:43Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-deceleration-07",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A car travelling along a straight road slows from 29 m/s to 11 m/s with uniform deceleration over a distance of 45 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).",
+    "look_alike": "slowing-down",
+    "answer": {
+      "value": "8",
+      "unit": "m/s²",
+      "also_accept": [
+        {
+          "value": "-8",
+          "note": "A deceleration is written as a positive number: 8 m/s², not −8 m/s²."
+        }
+      ]
+    },
+    "verify": { "expression": "(29**2 - 11**2) / (2 * 45)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (29² − 11²) ÷ (2 × 45)", "A1 for 8"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (29² − 11²) ÷ (2 × 45) = 8 m/s².",
+    "exact": { "quantity": "acceleration" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-deceleration",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-deceleration v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-deceleration (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:44Z",
+          "notes": "m/s² is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:45Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

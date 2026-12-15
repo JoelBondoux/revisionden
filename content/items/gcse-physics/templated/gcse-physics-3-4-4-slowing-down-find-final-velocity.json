@@ -1,0 +1,512 @@
+[
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-final-velocity-01",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A car travelling along a straight road at 16 m/s slows with a uniform deceleration of 3 m/s² over a distance of 32 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).",
+    "look_alike": "slowing-down",
+    "answer": { "value": "8", "unit": "m/s" },
+    "verify": { "expression": "sqrt(16**2 - 2 * 3 * 32)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 16² − 2 × 3 × 32", "M1 for √64", "A1 for 8"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 16² − 2 × 3 × 32 = 64, so final velocity = √64 = 8 m/s.",
+    "exact": { "quantity": "velocity" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-final-velocity",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-final-velocity v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-final-velocity (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:55Z",
+          "notes": "m/s is a unit of velocity"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:57Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-final-velocity-02",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A car travelling along a straight road at 27 m/s slows with a uniform deceleration of 2 m/s² over a distance of 50 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).",
+    "look_alike": "slowing-down",
+    "answer": { "value": "23", "unit": "m/s" },
+    "verify": { "expression": "sqrt(27**2 - 2 * 2 * 50)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 27² − 2 × 2 × 50", "M1 for √529", "A1 for 23"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 27² − 2 × 2 × 50 = 529, so final velocity = √529 = 23 m/s.",
+    "exact": { "quantity": "velocity" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-final-velocity",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-final-velocity v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-final-velocity (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:57Z",
+          "notes": "m/s is a unit of velocity"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:58Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-final-velocity-03",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A car travelling along a straight road at 26 m/s slows with a uniform deceleration of 8 m/s² over a distance of 40 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).",
+    "look_alike": "slowing-down",
+    "answer": { "value": "6", "unit": "m/s" },
+    "verify": { "expression": "sqrt(26**2 - 2 * 8 * 40)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 26² − 2 × 8 × 40", "M1 for √36", "A1 for 6"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 8 m/s² is an acceleration of −8 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 26² − 2 × 8 × 40 = 36, so final velocity = √36 = 6 m/s.",
+    "exact": { "quantity": "velocity" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-final-velocity",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-final-velocity v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-final-velocity (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:37:59Z",
+          "notes": "m/s is a unit of velocity"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:38:00Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-final-velocity-04",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A car travelling along a straight road at 24 m/s slows with a uniform deceleration of 1 m/s² over a distance of 88 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).",
+    "look_alike": "slowing-down",
+    "answer": { "value": "20", "unit": "m/s" },
+    "verify": { "expression": "sqrt(24**2 - 2 * 1 * 88)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 24² − 2 × 1 × 88", "M1 for √400", "A1 for 20"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 24² − 2 × 1 × 88 = 400, so final velocity = √400 = 20 m/s.",
+    "exact": { "quantity": "velocity" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-final-velocity",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-final-velocity v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-final-velocity (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:38:01Z",
+          "notes": "m/s is a unit of velocity"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:38:02Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-slowing-down-find-final-velocity-06",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-4-lp-slowing-down-rearrange",
+    "expected_seconds": 150,
+    "prompt": "A car travelling along a straight road at 23 m/s slows with a uniform deceleration of 1 m/s² over a distance of 120 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).",
+    "look_alike": "slowing-down",
+    "answer": { "value": "17", "unit": "m/s" },
+    "verify": { "expression": "sqrt(23**2 - 2 * 1 * 120)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 23² − 2 × 1 × 120", "M1 for √289", "A1 for 17"],
+    "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 23² − 2 × 1 × 120 = 289, so final velocity = √289 = 17 m/s.",
+    "exact": { "quantity": "velocity" },
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["topic"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-slowing-down-find-final-velocity",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-slowing-down-find-final-velocity v1",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Generated from template gcse-physics-3-4-4-slowing-down-find-final-velocity (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T20:37:06Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:38:03Z",
+          "notes": "m/s is a unit of velocity"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T20:38:04Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
