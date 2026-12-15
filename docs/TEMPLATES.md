@@ -422,6 +422,22 @@ declare no facts:
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
 
+More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing and has its own family; column addition is course content, so
+they declare no facts:
+
+- `binary-missing-addend` (`cs-bin-missing-addend`): "10000011 plus which 8-bit unsigned binary
+  number makes 10110000?" Drawn only when some column carries (so the answer is not just the bits
+  that differ). The recheck works out both values by place values, subtracts, converts back by
+  repeated division and checks the denary values and difference the explanation gives.
+- `binary-carries` (`cs-bin-carries`): "When the 8-bit unsigned binary numbers 01101011 and
+  01111110 are added, how many columns carry a 1 into the next column?" At least two columns
+  carry and the sum fits in 8 bits. The recheck adds column by column itself and checks the sum,
+  the carries and the count the explanation gives.
+- Not built: an overflow question (the specification's wording for 1.4.1 (d) does not name
+  overflow) and a missing number in a two's complement subtraction (it feels like the missing
+  addend).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 

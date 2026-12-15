@@ -1,0 +1,617 @@
+[
+  {
+    "id": "alevel-maths-c4-0101",
+    "topic": "alevel-maths-c4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c4-lp-position-at-a-time",
+    "expected_seconds": 80,
+    "prompt": "A ball is thrown from ground level. Its position t seconds later is modelled by x = 12t, y = 16t - 5t^2, where x metres is the horizontal distance and y metres is the height. Find the height of the ball, in metres, after 2 seconds.",
+    "answer": { "value": "12", "unit": "metres" },
+    "verify": { "expression": "16*2 - 5*2^2" },
+    "marks": 1,
+    "hint": "The parameter t is the time. Put the given time into the equation for the coordinate you need.",
+    "explanation": "The height is y. Putting t = 2 into y = 16t - 5t^2 gives y = 32 - 20 = 12. The ball is 12 metres high.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:02Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:24Z",
+          "notes": "model answered \"12 m\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:25Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0102",
+    "topic": "alevel-maths-c4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c4-lp-position-at-a-time",
+    "expected_seconds": 110,
+    "prompt": "A drone starts at the origin. Its position t seconds later is modelled by x = 3t, y = 4t, where x and y are distances in metres east and north. Find the distance, in metres, of the drone from the origin after 5 seconds.",
+    "answer": { "value": "25", "unit": "metres" },
+    "verify": { "expression": "sqrt((3*5)^2 + (4*5)^2)" },
+    "marks": 2,
+    "hint": "Find both coordinates at the given time. The distance from the origin to the point (x, y) is √(x^2 + y^2).",
+    "explanation": "At t = 5, x = 15 and y = 20. The distance from the origin is √(15^2 + 20^2) = √625 = 25 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:03Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:28Z",
+          "notes": "model answered \"25 m\"; expected \"25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0103",
+    "topic": "alevel-maths-c4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c4-lp-position-at-a-time",
+    "expected_seconds": 100,
+    "prompt": "A seat on a big wheel is modelled by x = 10sin t, y = 12 - 10cos t, where x and y are in metres, y is the height above the ground and t is in radians. Find the height of the seat, in metres, when t = π.",
+    "answer": { "value": "22", "unit": "metres" },
+    "verify": { "expression": "12 - 10cos(pi)" },
+    "marks": 1,
+    "hint": "Each value of t gives one position of the seat. Put the given value of t into the equation for the coordinate you need.",
+    "explanation": "The height is y. At t = π, cos t = -1, so y = 12 - 10 × (-1) = 12 + 10 = 22. The seat is 22 metres above the ground, at the top of the wheel.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:04Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:33Z",
+          "notes": "model answered \"22 m\"; expected \"22\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0104",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c4-lp-times-from-the-model",
+    "expected_seconds": 100,
+    "prompt": "A ball is thrown from ground level. Its height y metres after t seconds is modelled by y = 16t - 5t^2. Find the two times, in seconds, at which the model gives a height of 0.",
+    "answer": { "solutions": ["0", "16/5"] },
+    "verify": { "method": "solve", "equation": "16t - 5t^2 = 0", "variable": "t" },
+    "marks": 2,
+    "hint": "Put the expression for the coordinate equal to the given value. This gives an equation in t to solve.",
+    "explanation": "Setting y = 0: 16t - 5t^2 = 0. Factorising, t(16 - 5t) = 0, so t = 0 or t = 16/5. The ball leaves the ground at t = 0 and lands at t = 16/5 = 3.2 seconds.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:05Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:37Z",
+          "notes": "model answered \"0, 3.2\"; expected \"0, 16/5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:38Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0105",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c4-lp-times-from-the-model",
+    "expected_seconds": 80,
+    "prompt": "A ball is thrown so that its horizontal distance x metres after t seconds is modelled by x = 12t. Find the time, in seconds, at which the ball has travelled 30 metres horizontally.",
+    "answer": { "solutions": ["5/2"] },
+    "verify": { "method": "solve", "equation": "12t = 30", "variable": "t" },
+    "marks": 1,
+    "hint": "Put the expression for the coordinate equal to the given value. This gives an equation in t to solve.",
+    "explanation": "Setting x = 30: 12t = 30, so t = 30/12 = 5/2. The ball has travelled 30 metres horizontally after 2.5 seconds.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:06Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:40Z",
+          "notes": "model answered \"2.5\"; expected \"5/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:47Z",
+          "notes": "unsupported_claim (explanation): The statement 'The ball has travelled 30 metres horizontally after 2.5 seconds' is a contextual modelling claim not backed by the quoted source. The source only supports using parametric equations in modelling; it does not state this specific interpretation or result."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0106",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c4-lp-times-from-the-model",
+    "expected_seconds": 130,
+    "prompt": "A ball is thrown from ground level. Its height y metres after t seconds is modelled by y = 16t - 5t^2. Find the two times, in seconds, at which the ball is 12 metres high.",
+    "answer": { "solutions": ["6/5", "2"] },
+    "verify": { "method": "solve", "equation": "16t - 5t^2 = 12", "variable": "t" },
+    "marks": 3,
+    "hint": "Put the expression for the coordinate equal to the given value. This gives an equation in t to solve.",
+    "explanation": "Setting y = 12: 16t - 5t^2 = 12, so 5t^2 - 16t + 12 = 0. This factorises as (5t - 6)(t - 2) = 0, so t = 6/5 or t = 2. The ball is 12 metres high on the way up (t = 1.2) and on the way down (t = 2).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Solutions backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:07Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:45Z",
+          "notes": "model answered \"1, 2.2\"; expected \"6/5, 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0107",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c4-lp-path-of-the-model",
+    "expected_seconds": 170,
+    "prompt": "A ball is thrown from ground level. For 0 ≤ t ≤ 16/5 its position is modelled by x = 12t, y = 16t - 5t^2, where t is the time in seconds and x and y are in metres. Find a Cartesian equation of the path of the ball in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = 4x/3 - 5x^2/144" },
+    "verify": {
+      "method": "cartesian",
+      "x": "12t",
+      "y": "16t - 5t^2",
+      "parameter_range": ["0", "16/5"],
+      "x_range": [["0", "192/5"]]
+    },
+    "marks": 4,
+    "hint": "Make t the subject of the equation for x, then substitute it into the equation for y. The times the model covers decide which values of x the path uses.",
+    "explanation": "From x = 12t, t = x/12. Substituting, y = 16(x/12) - 5(x/12)^2 = 4x/3 - 5x^2/144. The model runs from t = 0 to t = 16/5, so x runs from 0 to 12 × 16/5 = 38.4. The path is valid for 0 ≤ x ≤ 38.4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:08Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:42Z",
+          "notes": "model answered \"y = (4/3)x - (5/144)x^2\"; expected \"y = 4x/3 - 5x^2/144\"; maths engine: not the same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0108",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c4-lp-path-of-the-model",
+    "expected_seconds": 170,
+    "prompt": "A jet of water leaves a fountain at ground level. For 0 ≤ t ≤ 6 the position of the water is modelled by x = 2t, y = 6t - t^2, where x and y are in metres. Find a Cartesian equation of the path of the water in the form y = f(x). Give the equation only as your answer.",
+    "answer": { "expression": "y = 3x - x^2/4" },
+    "verify": {
+      "method": "cartesian",
+      "x": "2t",
+      "y": "6t - t^2",
+      "parameter_range": ["0", "6"],
+      "x_range": [["0", "12"]]
+    },
+    "marks": 4,
+    "hint": "Make t the subject of the equation for x, then substitute it into the equation for y. The times the model covers decide which values of x the path uses.",
+    "explanation": "From x = 2t, t = x/2. Substituting, y = 6(x/2) - (x/2)^2 = 3x - x^2/4. The model runs from t = 0 to t = 6, so x runs from 0 to 12. The path is valid for 0 ≤ x ≤ 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:09Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:29:44Z",
+          "notes": "model answered \"y = 3x - x^2/4\"; expected \"y = 3x - x^2/4\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c4-0109",
+    "topic": "alevel-maths-c4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c4-lp-path-of-the-model",
+    "expected_seconds": 160,
+    "prompt": "A seat on a big wheel is modelled by x = 10sin t, y = 12 - 10cos t, where x and y are in metres and t can be any real number. Find a Cartesian equation of the path of the seat.",
+    "answer": { "expression": "x^2 + (y - 12)^2 = 100" },
+    "verify": { "method": "cartesian", "x": "10sin(t)", "y": "12 - 10cos(t)" },
+    "marks": 4,
+    "hint": "Make sin t and cos t the subjects of the two equations. Then use cos^2 t + sin^2 t = 1 to remove t.",
+    "explanation": "Rearranging, sin t = x/10 and cos t = (12 - y)/10. Using cos^2 t + sin^2 t = 1: x^2/100 + (12 - y)^2/100 = 1, so x^2 + (y - 12)^2 = 100. The path is a circle with centre (0, 12) and radius 10 metres.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos^2 t + sin^2 t = 1 for every angle t.",
+        "ask": "What does cos^2 t + sin^2 t equal for any angle t?",
+        "engine": { "kind": "identity", "equation": "cos(t)^2 + sin(t)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+        "quote": "Use parametric equations in modelling in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C4); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:58:11Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:59Z",
+          "notes": "model answered \"x^2 + (y - 12)^2 = 100\"; expected \"x^2 + (y - 12)^2 = 100\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:53Z",
+          "notes": "unsupported_claim (explanation): The statement 'The path is a circle with centre (0, 12) and radius 10 metres' is not backed by the quoted source or a declared fact. Although it follows mathematically from the derived equation, the review instructions require any factual claim in the explanation to have a quoted source unless it matches a declared fact or definition.; relied on declared fact 1 (cos^2 t + sin^2 t = 1 for every angle t.)"
+        }
+      ]
+    }
+  }
+]

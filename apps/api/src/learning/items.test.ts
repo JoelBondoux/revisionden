@@ -36,3 +36,75 @@ describe('answer format when marking', () => {
     expect(correctAnswerText(row('worked_maths', { expression: '2x' }))).toBe('2x');
   });
 });
+
+describe('live marking reads the item the way content checking did (F47)', () => {
+  const spy = () => {
+    const sent: unknown[] = [];
+    const engine: MathsEngine = {
+      async checkWorking(_lines, expected) {
+        sent.push(expected);
+        return { firstWrongLine: null, finalAnswerCorrect: true };
+      },
+    };
+    return { engine, sent };
+  };
+
+  it('sends a matrix item its mode, so square brackets are read as matrices', async () => {
+    const { engine, sent } = spy();
+    const item = row(
+      'worked_maths',
+      { expression: 'sqrt(10)' },
+      {
+        method: 'expression',
+        mode: 'matrix',
+        expression: 'norm(u - v)',
+        where: { u: '[[1], [2], [2]]', v: '[[2], [-1], [2]]' },
+      },
+    );
+    await markItem(item, { lines: ['norm([[-1], [3], [0]])', 'sqrt(10)'] }, engine);
+    // The answer has no names in it, so the question's `where` is not needed live (the engine's
+    // /check-working does not take it; content checking checks the answer against it).
+    expect(sent).toEqual([{ expression: 'sqrt(10)', mode: 'matrix' }]);
+  });
+
+  it('sends a complex item its mode and form, and an A-Level method e and real letters', async () => {
+    const { engine, sent } = spy();
+    await markItem(
+      row(
+        'worked_maths',
+        { expression: '3 + 4i' },
+        { method: 'expression', mode: 'complex', expression: '(2 + i)^2', form: 'cartesian' },
+      ),
+      { lines: ['3 + 4i'] },
+      engine,
+    );
+    await markItem(
+      row('worked_maths', { expression: 'e^x + c' }, { method: 'integral', function: 'e^x' }),
+      { lines: ['e^x + c'] },
+      engine,
+    );
+    expect(sent).toEqual([
+      { expression: '3 + 4i', mode: 'complex', form: 'cartesian' },
+      { expression: 'e^x + c', euler: true, real: true },
+    ]);
+  });
+
+  it('leaves a typed line or plane unmarked, with no engine call (no live route yet)', async () => {
+    const { engine, sent } = spy();
+    const line = row(
+      'worked_maths',
+      { expression: 'r = [[3], [2], [2]] + s*[[-4], [0], [2]]' },
+      { method: 'line_equation', line: 'a + t*(b - a)' },
+    );
+    const plane = row(
+      'worked_maths',
+      { expression: '4x + 6y = 2z + 10' },
+      { method: 'plane_equation', plane: '2x + 3y - z = 5' },
+    );
+    expect(
+      await markItem(line, { lines: ['r = [[3], [2], [2]] + s*[[-4], [0], [2]]'] }, engine),
+    ).toBeNull();
+    expect(await markItem(plane, { lines: ['4x + 6y = 2z + 10'] }, engine)).toBeNull();
+    expect(sent).toEqual([]);
+  });
+});
